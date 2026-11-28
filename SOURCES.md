@@ -1,4 +1,4 @@
-# Lähderekisteri — Espanjan talviarki
+# Lähderekisteri — Espanjaopas
 
 Sisältölähteet tarkistettu 27.10.2026; ilmastokattavuuden lisäykset tarkistettu 28.10.2026; kuvalähteiden tarkistuspäivät on merkitty erikseen kuvalähteiden osioon. Aikaan sidotut markkina-, hallinto- ja liikennetiedot pitää tarkistaa uudelleen ennen julkista julkaisua. Tutkimuskansion alkuperäisiä raportteja ei ole muutettu.
 
