@@ -268,7 +268,7 @@ function renderHead({ title, description, canonical, breadcrumb }) {
 function renderHeader(activeHref = "") {
   const link = (href, label) => `<a href="${href}"${activeHref === href ? ' aria-current="page"' : ""}>${label}</a>`;
   return `<a class="skip-link" href="#sisalto">Siirry sisältöön</a>
-    <header class="site-header"><a class="brand" href="/" aria-label="Espanjaopas – etusivu"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio">${link("/", "Vertaa")}${link("/kohteet/", "Kohteet")}${link("/vuokraus/", "Vuokraus")}${link("/budjetti/", "Budjetti")}${link("/elinkustannukset/", "Elinkustannukset")}${link("/talvehtiminen-espanjassa/", "Talvehtimisen opas")}${link("/palvelut-ja-linkit/", "Palvelut ja linkit")}</nav></header>`;
+    <header class="site-header"><a class="brand" href="/" aria-label="Espanjaopas – etusivu"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio">${link("/", "Vertaa")}${link("/kohteet/", "Kohteet")}${link("/artikkelit/", "Oppaat")}${link("/vuokraus/", "Vuokraus")}${link("/budjetti/", "Budjetti")}${link("/elinkustannukset/", "Elinkustannukset")}${link("/palvelut-ja-linkit/", "Palvelut ja linkit")}</nav></header>`;
 }
 
 function renderFooter() {
@@ -462,12 +462,15 @@ function renderTravelGuide(record, guide, stationCoverage) {
   const areas = guide.areas.map(([name, text]) => `<article><h3>${escapeHtml(name)}</h3><p>${escapeHtml(text)}</p></article>`).join("");
   const days = guide.days.map(([name, text], index) => `<li><strong>${index === 2 ? "Lisäpäivä" : `Päivä ${index + 1}`} · ${escapeHtml(name)}</strong><p>${escapeHtml(text)}</p></li>`).join("");
   const seasons = guide.seasons.map((text) => `<li>${escapeHtml(text)}</li>`).join("");
+  const arrivalLink = record.id === "torrevieja"
+    ? '<a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Katso lentoasemabussin liput, pysäkit ja paluumatka</a>. '
+    : "";
   return `<section class="destination-profile-section" aria-labelledby="majoitusalueet">
         <div class="section-heading"><h2 id="majoitusalueet">Missä kannattaa majoittua?</h2></div>
         <div class="destination-fit-grid">${areas}</div>
         <p class="small-note">${renderTravelSources(guide.areaSources)}</p>
         <h3 id="saapuminen">Lentoasemalta perille</h3>
-        <p>${escapeHtml(guide.arrival)} <a href="/espanja-ilman-autoa/">Vertaa muita kohteita ja yhteyksiä ilman autoa</a>.</p>
+        <p>${escapeHtml(guide.arrival)} ${arrivalLink}<a href="/espanja-ilman-autoa/">Vertaa muita kohteita ja yhteyksiä ilman autoa</a>.</p>
         <p class="small-note">${renderTravelSources(guide.arrivalSources)}</p>
       </section>
       <section class="destination-profile-section" aria-labelledby="tekemista">
