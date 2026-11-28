@@ -60,7 +60,7 @@ import {
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicRoot = path.join(projectRoot, "public");
-const canonicalOrigin = "https://espanjan-talvi.netlify.app";
+const canonicalOrigin = "https://espanjaopas.fi";
 const htmlFiles = [];
 
 function walk(directory) {
@@ -349,6 +349,7 @@ for (const filePath of pages) {
   assert.equal(canonical, expectedCanonical, `Canonical does not match route: ${route}`);
   assert.equal(openGraphUrl, expectedCanonical, `Open Graph URL does not match canonical: ${route}`);
   assert.ok(!html.includes("espanjan-talvi.pages.dev"), `Legacy Cloudflare host remains in indexable page metadata: ${route}`);
+  assert.ok(!html.includes("espanjan-talvi.netlify.app"), `Legacy Netlify host remains in indexable page metadata: ${route}`);
   canonicalRoutes.add(expectedCanonical);
 
   const robotsMetaTags = [...html.matchAll(/<meta\b[^>]*>/gi)]
@@ -459,6 +460,29 @@ const redirectRules = new Map(redirectsText.split(/\r?\n/)
   .map(([source, destination, code]) => [source, { destination, code }]));
 for (const legacyRoute of ["/aluevertailu", "/aluevertailu/"]) {
   assert.deepEqual(redirectRules.get(legacyRoute), { destination: "/", code: "301!" }, `Legacy comparison URL must force a permanent redirect over the existing fallback file: ${legacyRoute}`);
+  assert.deepEqual(redirectRules.get(`https://espanjan-talvi.netlify.app${legacyRoute}`), { destination: `${canonicalOrigin}/`, code: "301!" }, `Legacy host comparison URL must redirect directly to the new homepage: ${legacyRoute}`);
+}
+assert.deepEqual(redirectRules.get("https://espanjan-talvi.netlify.app/*"), { destination: `${canonicalOrigin}/:splat`, code: "301!" }, "Old Netlify URLs must permanently redirect to the same paths on the new canonical origin");
+assert.ok(!redirectRules.has(`${canonicalOrigin}/*`), "The primary domain must not redirect back to a legacy host");
+const vercelConfig = JSON.parse(readFileSync(path.join(projectRoot, "vercel.json"), "utf8"));
+assert.equal(vercelConfig.outputDirectory, "public", "Vercel must publish only the static public directory");
+assert.equal(vercelConfig.framework, null, "The static site must not use an application framework build");
+assert.equal(vercelConfig.installCommand, "", "The static Vercel build must not install dependencies");
+assert.equal(vercelConfig.trailingSlash, true, "Vercel must preserve the existing canonical route format");
+assert.ok(!vercelConfig.cleanUrls, "Google's existing verification HTML filename must remain accessible");
+assert.ok(!vercelConfig.rewrites?.length, "Unknown routes must not be rewritten to the homepage");
+for (const command of ["node scripts/generate-destination-pages.mjs --check", "node scripts/generate-organic-guides.mjs --check", "node scripts/check-site.mjs"]) {
+  assert.ok(vercelConfig.buildCommand.includes(command), `Vercel build must validate generated static content: ${command}`);
+}
+for (const legacyRoute of ["/aluevertailu", "/aluevertailu/"]) {
+  assert.deepEqual(vercelConfig.redirects.find(({ source }) => source === legacyRoute), { source: legacyRoute, destination: `${canonicalOrigin}/`, statusCode: 301 }, "Vercel must permanently redirect the legacy comparison route");
+}
+for (const rule of vercelConfig.redirects.filter(({ source }) => source === "/:path*")) {
+  assert.equal(rule.statusCode, 301);
+  assert.equal(rule.destination, `${canonicalOrigin}/:path*`);
+  assert.equal(rule.has?.length, 1, "Catch-all redirects must be restricted to a legacy or alternative host");
+  assert.equal(rule.has[0].type, "host");
+  assert.notEqual(rule.has[0].value, new URL(canonicalOrigin).hostname, "The primary host must never redirect to itself");
 }
 for (const url of sitemapUrls) {
   assert.ok(!redirectRules.has(new URL(url).pathname), `Sitemap must not list a redirecting route: ${url}`);
@@ -479,7 +503,7 @@ assert.ok(!sitemapUrls.some((url) => new URL(url).pathname.startsWith("/aluevert
 
 const comparisonRedirect = readFileSync(comparisonRedirectPath, "utf8");
 assert.match(comparisonRedirect, /<meta name="robots" content="noindex, follow">/i, "Legacy-route fallback must not be indexable");
-assert.match(comparisonRedirect, /<link rel="canonical" href="https:\/\/espanjan-talvi\.netlify\.app\/">/i, "Legacy-route fallback must canonicalize to the homepage");
+assert.ok(comparisonRedirect.includes(`<link rel="canonical" href="${canonicalOrigin}/">`), "Legacy-route fallback must canonicalize to the homepage");
 assert.match(comparisonRedirect, /<meta http-equiv="refresh" content="0; url=\/">/i, "Local static preview must provide a redirect fallback");
 assert.doesNotMatch(comparisonRedirect, /id="comparison-app"|id="comparison-source"/, "Comparison experience must not be duplicated at the legacy URL");
 

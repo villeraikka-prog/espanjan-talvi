@@ -7,7 +7,7 @@ import { DESTINATION_SEA_TEMPERATURES, DESTINATION_STATIONS, noaaOisstCellUrl } 
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicRoot = path.join(projectRoot, "public");
-const canonicalOrigin = "https://espanjan-talvi.netlify.app";
+const canonicalOrigin = "https://espanjaopas.fi";
 const analyticsToken = "3417bf6e12fa4f4cb95039eddd2e5af8";
 const regionsByHeading = new Map(DESTINATION_REGIONS.map(({ name, id }) => [name, id]));
 

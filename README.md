@@ -1,6 +1,6 @@
 # Espanjan talviarki — staattinen sivusto
 
-Suomenkielinen staattinen opas 1–6 kuukauden talvehtimisen suunnitteluun. Tuotantosivusto on [Netlifyssä](https://espanjan-talvi.netlify.app/); tämän repositorion GitHub-etärepo on [villeraikka-prog/espanjan-talvi](https://github.com/villeraikka-prog/espanjan-talvi). Google Search Console -omistajuus on vahvistettu, ja sitemapin tila on aiemmin ilmoitettu onnistuneeksi; nykyistä Search Console -raporttia ei ole tässä julkaisusprintissä voitu avata. Cloudflare Web Analytics -tagi on koodissa kaikilla 35 indeksoitavalla HTML-sivulla; tagin näkyminen HTML:ssä ei yksin vahvista mittauspyynnön onnistumista tai raporttidatan kertymistä. Cloudflaren asetuksia tai infrastruktuuritason lokitus- ja säilytyskäytäntöjä ei ole itsenäisesti varmennettu. Sivusto julkaistaan staattisena `public/`-hakemistosta ilman build-komentoa. Kun budjettilaskurin JavaScript-moduuli toimii, se käsittelee syötteet selaimessa ja estää lomakkeen tavallisen lähetyksen. HTML-lomake ei määritä `method`-arvoa, joten jos JavaScript ei toimi, selaimen oletusarvoinen GET-lähetys voi liittää nimetyt kenttäarvot URL:iin. Paikallisessa projektissa ei ole omaa backendia, kirjautumista, uutiskirjettä, mainoksia tai affiliate-seurantaa.
+Suomenkielinen staattinen opas 1–6 kuukauden talvehtimisen suunnitteluun. Ensisijainen tuotanto-osoite on [espanjaopas.fi](https://espanjaopas.fi/), ja hosting siirretään Verceliin; tämän repositorion GitHub-etärepo on [villeraikka-prog/espanjan-talvi](https://github.com/villeraikka-prog/espanjan-talvi). Google Search Console -omistajuus on vahvistettu, ja sitemapin tila on aiemmin ilmoitettu onnistuneeksi; nykyistä Search Console -raporttia ei ole tässä julkaisusprintissä voitu avata. Cloudflare Web Analytics -tagi on koodissa kaikilla 35 indeksoitavalla HTML-sivulla; tagin näkyminen HTML:ssä ei yksin vahvista mittauspyynnön onnistumista tai raporttidatan kertymistä. Cloudflaren asetuksia tai infrastruktuuritason lokitus- ja säilytyskäytäntöjä ei ole itsenäisesti varmennettu. Sivusto julkaistaan staattisena `public/`-hakemistosta. Vercelin build-komento tarkistaa generaattorien tuotokset ja sivuston ennen julkaisua. Kun budjettilaskurin JavaScript-moduuli toimii, se käsittelee syötteet selaimessa ja estää lomakkeen tavallisen lähetyksen. HTML-lomake ei määritä `method`-arvoa, joten jos JavaScript ei toimi, selaimen oletusarvoinen GET-lähetys voi liittää nimetyt kenttäarvot URL:iin. Paikallisessa projektissa ei ole omaa backendia, kirjautumista, uutiskirjettä, mainoksia tai affiliate-seurantaa.
 
 ## Rakenne
 
@@ -10,7 +10,7 @@ Suomenkielinen staattinen opas 1–6 kuukauden talvehtimisen suunnitteluun. Tuot
 - `IMAGE-SOURCES.md` — kuvien lähdesivut, kuvaajat, käyttöehdot ja paikalliset tiedostot.
 - Tutkimuskansiossa olevia alkuperäisiä raportteja ei ole muokattu.
 
-Sivuston arkkitehtuuri on HTML/CSS/JavaScript ilman palvelinpuolen sovellusta tai riippuvuuksien asennusta. Netlifyn julkaistava hakemisto on `public/`; automaattisen tuotantojulkaisun build-komento on tyhjä. Kohdesivujen generaattori ylläpitää staattista hakemistoa ja profiileja, ja se ajetaan ennen näiden sivujen julkaisemista. Kun laskurin JavaScript toimii, laskenta tapahtuu käyttäjän selaimessa. Tämän repositorion lomakkeen tavallinen GET-varatapa voi JavaScriptin puuttuessa liittää syötteet URL:iin. Tässä projektikoodissa ei ole omaa backendia, CMS:ää, tietokantaa tai ulkoisia kuvapyyntöjä.
+Sivuston arkkitehtuuri on HTML/CSS/JavaScript ilman palvelinpuolen sovellusta tai riippuvuuksien asennusta. Vercelin julkaistava hakemisto on `public/`; versionhallittu `vercel.json` määrittää staattisen julkaisun ja tarkistuskomennon ilman riippuvuuksien asennusta. Kohdesivujen generaattori ylläpitää staattista hakemistoa ja profiileja, ja se ajetaan ennen näiden sivujen julkaisemista. Kun laskurin JavaScript toimii, laskenta tapahtuu käyttäjän selaimessa. Tämän repositorion lomakkeen tavallinen GET-varatapa voi JavaScriptin puuttuessa liittää syötteet URL:iin. Tässä projektikoodissa ei ole omaa backendia, CMS:ää, tietokantaa tai ulkoisia kuvapyyntöjä.
 
 ## Paikallinen käyttö ja testit
 
@@ -23,7 +23,7 @@ py -m http.server 4173 --directory public
 
 Avaa `http://localhost:4173/`. Pysäytä käynnistetty palvelin `Ctrl+C`-näppäinyhdistelmällä. Jos Python Launcher `py` puuttuu, kokeile `python -m http.server 4173 --directory public`.
 
-**Build-komentoa ei tarvita.** `node scripts/check-site.mjs` on projektin tarkistuskomento; sivuston lähdetiedostot toimivat suoraan julkaisujuuren `public/` kautta. Node.js 24 tai uudempi on testattu, mutta itse julkaistu staattinen sivu ei tarvitse Nodea palvelimella.
+**Erillistä sovelluksen käännöstä ei tarvita.** `node scripts/check-site.mjs` on projektin tarkistuskomento; sivuston lähdetiedostot toimivat suoraan julkaisujuuren `public/` kautta. Node.js 24 tai uudempi on testattu, mutta itse julkaistu staattinen sivu ei tarvitse Nodea palvelimella.
 
 ## Sivuarkkitehtuuri ja sisältö
 
@@ -39,7 +39,7 @@ Avaa `http://localhost:4173/`. Pysäytä käynnistetty palvelin `Ctrl+C`-näppä
 - `/toimitusperiaatteet/` ja `/tietosuoja/` — sivuston rajat, lähteet ja tietosuojakuvaus.
 - `/aluevertailu/` — vanha reitti ohjataan uudelleen etusivulle.
 
-Kaikilla 35 indeksoitavalla URL-osoitteella on oma sivu ja itseensä osoittava canonical. `public/sitemap.xml` sisältää kaikki 35 kanonista sivua eikä listaa noindex- tai uudelleenohjattuja reittejä. `public/sitemap-google.xml` on vaihtoehtoinen, sisällöltään identtinen sitemap. Vanha `/aluevertailu/`-osoite ohjataan `public/_redirects`-säännöllä etusivulle. `robots.txt` osoittaa ensisijaiseen sitemap-tiedostoon. SEO-URL-osoitteiden ensisijainen origin on `https://espanjan-talvi.netlify.app/`; originin vaihtuessa päivitä HTML:n canonical- ja `og:url`-arvot, molemmat sitemap-tiedostot, robots.txt sekä tarkistusskriptin origin yhdessä.
+Kaikilla 35 indeksoitavalla URL-osoitteella on oma sivu ja itseensä osoittava canonical. `public/sitemap.xml` sisältää kaikki 35 kanonista sivua eikä listaa noindex- tai uudelleenohjattuja reittejä. `public/sitemap-google.xml` on vaihtoehtoinen, sisällöltään identtinen sitemap. Vanha `/aluevertailu/`-osoite ohjataan etusivulle Vercelin `vercel.json`-säännöillä ja Netlifyn `public/_redirects`-säännöillä. `robots.txt` osoittaa ensisijaiseen sitemap-tiedostoon. SEO-URL-osoitteiden ensisijainen origin on `https://espanjaopas.fi/`; originin vaihtuessa päivitä HTML:n canonical- ja `og:url`-arvot, molemmat sitemap-tiedostot, robots.txt sekä tarkistusskriptin origin yhdessä.
 
 ## Lähteet ja päiväykset
 
@@ -49,18 +49,22 @@ Kaupunki- ja liikkumiskuvaukset linkittävät paikalliseen liikenneviranomaiseen
 
 Kuvat on kopioitu paikallisesti `public/assets/`-kansioon, pienennettyä JPEG-resoluutiota käyttäen, ja sivut valitsevat `srcset`-kautta 700 tai 1 400 pikselin version. Tekijät ja kuvasivut on hyvän tavan mukaisesti krediitoitu kuvateksteissä. Lisenssien tiedot ovat [IMAGE-SOURCES.md](IMAGE-SOURCES.md).
 
-## Netlify — tuotanto ja julkaisu
+## Vercel — tuotanto ja julkaisu
 
-Tuotanto-osoite on <https://espanjan-talvi.netlify.app/>. Netlify käyttää GitHub-repositoriota `villeraiikka-prog/espanjan-talvi`, tuotantohaaraa `main` ja julkaistavaa hakemistoa `public`; build-komento on tyhjä ja automaattijulkaisut ovat käytössä. Sivusto on staattinen eikä tarvitse build-vaihetta. `main`-haaraan pushaaminen voi käynnistää tuotantodeployn automaattisesti. Tarkista Netlifyn deploy-tila ennen kuin ilmoitat julkaisun onnistuneeksi.
+Ensisijainen osoite on <https://espanjaopas.fi/>. Vercel-projekti `espanjan-talvi` käyttää GitHub-repositoriota `villeraikka-prog/espanjan-talvi`, tuotantohaaraa `main` ja julkaistavaa hakemistoa `public`. Framework-asetus on Other. `vercel.json` määrittää build-komennon: molempien generaattorien `--check` ja `node scripts/check-site.mjs`. Valmiit HTML-tiedostot säilyvät versionhallinnassa. Riippuvuuksia ei asenneta. Tarkista todellinen Production-deploy, commit ja HTTPS ennen kuin ilmoitat julkaisun onnistuneeksi.
 
-Ylläpitäjän nimeä tai yhteystietoa ei ole toimitettu projektitiedostoihin. Täydennä ne sivuille `public/toimitusperiaatteet/index.html` ja `public/tietosuoja/index.html`, jos haluat julkaista ne; älä arvaa puuttuvia tietoja. Hosting-palvelun teknisiä loki- tai säilytyskäytäntöjä ei voi todentaa sivuston lähdekoodista. Ennen julkaisua tarkista lähderekisterin ja BOE-/viranomaislinkkien ajantasaisuus sekä aja `node scripts/check-site.mjs`.
+DNS säilyy Zonerissa. Vaihda vain Vercelin edellyttämät apex-/www-verkkotietueet ja lisää tarvittaessa Googlen vahvistus-TXT; säilytä sähköpostin MX- ja SPF-tietueet. `www` ohjataan pysyvästi apexiin ja nykyiset sivupolut säilyttävät loppukauttaviivan. Google-vahvistuksen HTML-tiedoston nimeä ei muuteta.
 
-## Google Search Console — omistajuus vahvistettu
+Vanha `espanjan-talvi.netlify.app` ohjataan hostiin rajatuilla `public/_redirects`-säännöillä uuteen osoitteeseen. Vanha `espanjan-talvi.pages.dev` ohjataan Cloudflare Pagesin `functions/_middleware.js`-tiedostolla suoraan uuteen osoitteeseen. Molempien vanhojen palvelujen on julkaistava päivitetty ohjaus, jotta se on voimassa tuotannossa. Älä poista vanhoja projekteja tai Search Console -propertyjä.
+
+Julkinen yhteysosoite on `nettisaitit@gmail.com`, ja se on toimitusperiaatteissa ja tietosuojasivulla. Hosting-palvelun teknisiä loki- tai säilytyskäytäntöjä ei voi todentaa sivuston lähdekoodista. Cloudflare Web Analytics säilyy erillisenä analytiikkapalveluna.
+
+## Google Search Console — domainmigraatio
 
 Google Search Console -omistajuus on vahvistettu URL-prefix-ominaisuudelle `https://espanjan-talvi.netlify.app/`. Etusivun `google-site-verification`-meta-tunniste tarvitaan tähän vahvistukseen, joten älä poista sitä. Search Console -vahvistus itsessään ei asenna Google Analyticsia tai muuta kävijämittausta; Cloudflare Web Analytics on tästä erillinen, HTML-koodissa oleva toteutus.
 
-1. Sitemap `https://espanjan-talvi.netlify.app/sitemap.xml` on ilmoitettu Search Consolessa vastaanotetuksi. Seuraa edelleen Sitemaps- ja Page indexing -raportteja; sitemapin käsittely ei takaa sivujen indeksointia. [Googlen sitemap-ohje](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
-2. Käytä URL inspection -työkalua etusivuun ja tärkeimpiin laskeutumissivuihin. Tarkista canonicalit, crawl- ja indexing-virheet sekä löytyneiden sivujen tila.
+1. Vanhan hostin sitemap on aiemmin vastaanotettu. Uuden hostin sitemap on `https://espanjaopas.fi/sitemap.xml`; varmista uuden propertyn omistajuus ja lähetä tämä sitemap. Tee vanhassa URL-prefix-propertyssä osoitteenmuutos vasta, kun uuden domainin HTTPS ja vanhan hostin 301-ohjaukset on testattu. Seuraa edelleen Sitemaps- ja Page indexing -raportteja; sitemapin käsittely ei takaa sivujen indeksointia. [Googlen sitemap-ohje](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+2. Käytä URL inspection -työkalua etusivun ja tärkeimpien laskeutumissivujen tilan lukemiseen. Älä käytä Request indexing -painiketta (käyttäjän pysyvä ohje; kiintiö ylittyy). Tarkista canonicalit, crawl- ja indexing-virheet sekä löytyneiden sivujen tila.
 3. Performance-raportista voi seurata näyttökertoja, klikkauksia, CTR:ää, keskimääräistä sijaintia ja hakukyselyjä sekä laskeutumissivuja. Tuloksia ei pidä olettaa ennen kuin ne näkyvät raportissa.
 
 ## Mittaussuunnitelma ja mitä ei vielä mitata
@@ -73,8 +77,8 @@ Google Search Console -omistajuus on vahvistettu URL-prefix-ominaisuudelle `http
 
 ## Avoimet tietotäydennykset ja ylläpito
 
-- Lisää sivuston ylläpitäjän nimi, julkinen korjauskanava ja tietosuojayhteyshenkilön tiedot.
+- Julkinen korjaus- ja tietosuojakanava on `nettisaitit@gmail.com`. Ylläpitäjän henkilönimeä ei ole vahvistettu; älä päättele sitä Git-tiedoista.
 - Tarkista vuokrausta koskevat lakilinkit ja omaan tilanteeseen soveltuvat viranomaisohjeet uudelleen; yleisopas ei ole juridinen tarkistus.
 - Varmista kaikki vuokraraporttien syyskuu 2026 arvot uudestaan, jos julkaisu siirtyy tai raportointi päivittyy. Päivitä taulukko ja lähderekisteri yhdessä.
-- Ensisijainen canonical-origin on `https://espanjan-talvi.netlify.app/`; tarkista se sekä Search Consolen propertyn host ennen mahdollista uutta domainmigraatiota.
+- Ensisijainen canonical-origin on `https://espanjaopas.fi/`; pidä generaattorit, HTML, sitemapit, robots.txt ja tarkistin samassa originissa.
 - Harkitse omistajan tarkistusta kaupungin arjen kuvauksiin sekä kunkin lainatun kuvan käyttöön ennen kaupallista muutosta. Sivuston kuvat ovat peräisin useista lähteistä, kuten Unsplashista ja Wikimedia Commonsista. Kuvatiedostojen lähteet, tekijätiedot ja käyttöoikeudet on dokumentoitu `IMAGE-SOURCES.md`-tiedostossa; yksittäisten kuvien lisenssit ja attribuutiovaatimukset vaihtelevat lähteen mukaan.

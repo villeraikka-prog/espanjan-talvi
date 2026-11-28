@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://espanjan-talvi.netlify.app/sitemap.xml
+Sitemap: https://espanjaopas.fi/sitemap.xml
