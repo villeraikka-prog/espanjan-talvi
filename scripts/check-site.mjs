@@ -106,7 +106,7 @@ assert.match(carFreeGuideHtml, /arvioita ei yhdistetä yhdeksi autottomuuspistee
 assert.match(carFreeGuideHtml, /Finavian talvikauden 2026–2027 reittilistassa/);
 assert.match(carFreeGuideHtml, /kohteet varmistetuiksi 8\.10\.2026/);
 assert.match(carFreeGuideHtml, /Alicante-Elche Miguel Hernández/);
-assert.match(carFreeGuideHtml, /aria-label=\"24 talvikohteen käveltävyys-, joukkoliikenne- ja lentoasemavertailu\"/);
+assert.match(carFreeGuideHtml, /aria-label=\"24 kohteen käveltävyys-, joukkoliikenne- ja lentoasemavertailu\"/);
 const alicanteTorreviejaGuideHtml = readFileSync(path.join(publicRoot, "alicante-vai-torrevieja", "index.html"), "utf8");
 assert.match(alicanteTorreviejaGuideHtml, /Linjojen 1, 2 ja 8 muutokset tulivat voimaan 2\.11\.2026/);
 assert.match(alicanteTorreviejaGuideHtml, /alicanteturismo\.com\/en\/public-transport/);
