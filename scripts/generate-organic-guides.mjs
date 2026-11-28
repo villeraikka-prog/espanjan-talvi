@@ -9,7 +9,7 @@ import { normalizeRentalPlaceName } from "../public/assets/rental-index.mjs";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicRoot = path.join(projectRoot, "public");
-const canonicalOrigin = "https://espanjan-talvi.netlify.app";
+const canonicalOrigin = "https://espanjaopas.fi";
 const checkedOn = "6.11.2026";
 
 function escapeHtml(value) {

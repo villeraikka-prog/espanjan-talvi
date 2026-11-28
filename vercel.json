@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node scripts/generate-destination-pages.mjs --check && node scripts/generate-organic-guides.mjs --check && node scripts/check-site.mjs",
+  "outputDirectory": "public",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/aluevertailu",
+      "destination": "https://espanjaopas.fi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/aluevertailu/",
+      "destination": "https://espanjaopas.fi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.espanjaopas.fi" }],
+      "destination": "https://espanjaopas.fi/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "espanjan-talvi.vercel.app" }],
+      "destination": "https://espanjaopas.fi/:path*",
+      "statusCode": 301
+    }
+  ]
+}
