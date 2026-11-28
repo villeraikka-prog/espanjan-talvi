@@ -91,7 +91,7 @@ for (const [filePath, expectedHtml] of generatedDestinationOutputs) {
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated destination page is stale: ${path.relative(publicRoot, filePath)}`);
 }
 const generatedOrganicGuideOutputs = renderOrganicGuideOutputs();
-assert.equal(generatedOrganicGuideOutputs.size, 2, "Organic guide generator must produce exactly the two approved decision guides");
+assert.equal(generatedOrganicGuideOutputs.size, 6, "Guide generator must produce five guides and their directory");
 for (const [filePath, expectedHtml] of generatedOrganicGuideOutputs) {
   assert.ok(existsSync(filePath), `Generated organic guide is missing: ${path.relative(publicRoot, filePath)}`);
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated organic guide is stale: ${path.relative(publicRoot, filePath)}`);
@@ -113,6 +113,21 @@ assert.match(alicanteTorreviejaGuideHtml, /alicanteturismo\.com\/en\/public-tran
 assert.match(alicanteTorreviejaGuideHtml, /torrevieja\.es\/es\/noticias\/2026-10-26/);
 for (const guideRoute of ["/espanja-ilman-autoa/", "/alicante-vai-torrevieja/"]) {
   assert.ok(existsSync(path.join(publicRoot, guideRoute.slice(1), "index.html")), `Organic guide route is missing: ${guideRoute}`);
+}
+const articleDirectoryHtml = readFileSync(path.join(publicRoot, "artikkelit", "index.html"), "utf8");
+for (const guideRoute of ["/espanja-ilman-autoa/", "/alicante-vai-torrevieja/", "/talvehtiminen-espanjassa/"]) {
+  assert.ok(articleDirectoryHtml.includes(`href="${guideRoute}"`), `Guide directory must link to the existing guide: ${guideRoute}`);
+}
+for (const [slug, heading] of [
+  ["milloin-espanjaan", "Milloin Espanjaan?"],
+  ["alicanten-lentokentalta-torreviejaan", "Alicanten lentokentältä Torreviejaan"],
+  ["costa-blanca-vai-aurinkorannikko", "Costa Blanca vai Aurinkorannikko?"],
+]) {
+  const route = `/artikkelit/${slug}/`;
+  const articleHtml = readFileSync(path.join(publicRoot, "artikkelit", slug, "index.html"), "utf8");
+  assert.ok(articleDirectoryHtml.includes(`<a href="${route}">${heading}</a>`), `Guide directory must list the new guide: ${route}`);
+  assert.ok(articleHtml.includes(`<h1>${heading}</h1>`), `New guide must use its editorial title: ${route}`);
+  assert.ok(articleHtml.includes('<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>'), `Guide breadcrumbs must link to the directory: ${route}`);
 }
 const destinationDirectoryHtml = readFileSync(path.join(publicRoot, "kohteet", "index.html"), "utf8");
 const destinationDirectoryCards = [...destinationDirectoryHtml.matchAll(/<article class="destination-directory-card" data-destination-card\b[^>]*data-name="([^"]+)"[^>]*data-region="([^"]+)"/g)];
@@ -144,14 +159,14 @@ for (const [filePath, html] of generatedDestinationOutputs) {
   for (const item of breadcrumbData.itemListElement) assert.ok(breadcrumbNav.includes(item.name), `Structured breadcrumb item is not visible: ${item.name}`);
   assert.doesNotMatch(jsonLd, /"@type"\s*:\s*"(?:Article|BlogPosting)"/);
 }
-assert.equal(pages.length, 35, "The indexable site should contain eight core pages, directory, 24 profiles and two organic decision guides");
+assert.equal(pages.length, 39, "The indexable site should contain eight core pages, 24 profiles, five guides and two directories");
 const expectedPrimaryNavigation = [
   ["/", "Vertaa"],
   ["/kohteet/", "Kohteet"],
+  ["/artikkelit/", "Oppaat"],
   ["/vuokraus/", "Vuokraus"],
   ["/budjetti/", "Budjetti"],
   ["/elinkustannukset/", "Elinkustannukset"],
-  ["/talvehtiminen-espanjassa/", "Talvehtimisen opas"],
   ["/palvelut-ja-linkit/", "Palvelut ja linkit"],
 ];
 const activeNavigationByRoute = new Map([
@@ -160,7 +175,7 @@ const activeNavigationByRoute = new Map([
   ["/vuokraus/", ["/vuokraus/"]],
   ["/budjetti/", ["/budjetti/"]],
   ["/elinkustannukset/", ["/elinkustannukset/"]],
-  ["/talvehtiminen-espanjassa/", ["/talvehtiminen-espanjassa/"]],
+  ["/artikkelit/", ["/artikkelit/"]],
   ["/toimitusperiaatteet/", []],
   ["/palvelut-ja-linkit/", ["/palvelut-ja-linkit/"]],
   ["/kohteet/", ["/kohteet/"]],
@@ -405,7 +420,7 @@ for (const filePath of pages) {
   }
 }
 
-assert.equal(htmlFiles.length, 37, "Expected thirty-seven static HTML files, including 24 destination profiles, the directory, 10 main pages, the 404 and legacy-route fallback");
+assert.equal(htmlFiles.length, pages.length + 2, "Only the 404 and legacy comparison fallback should be outside the indexable page set");
 let configuredAnalyticsToken = null;
 let analyticsTaggedPages = 0;
 for (const filePath of htmlFiles) {
@@ -550,7 +565,7 @@ assert.ok(servicesPage.includes(`<link rel="canonical" href="${canonicalOrigin}/
 assert.ok(servicesPage.includes("https://sede.carm.es/web/pagina?IDCONTENIDO=3749&amp;IDTIPO=240&amp;RASTRO=c%24m40293"), "Services directory must include the verified regional Murcia transport source");
 const guidePage = readFileSync(path.join(publicRoot, "talvehtiminen-espanjassa", "index.html"), "utf8");
 assert.ok(guidePage.includes('href="/palvelut-ja-linkit/"'), "The wintering guide must link to the services directory");
-assert.ok(guidePage.includes('href="/kohteet/"'), "The wintering guide must make the destination directory discoverable without changing the primary navigation");
+assert.ok(guidePage.includes('href="/kohteet/"'), "The wintering guide must link to the destination directory");
 assert.ok(!guidePage.includes("https://www.renfe.com/es/en"), "The wintering guide should not duplicate the directory's long transport link list");
 for (const destination of expectedDestinations) {
   assert.ok(comparison.includes(`id="${destination}"`), `Missing destination profile: ${destination}`);
