@@ -94,6 +94,7 @@ function renderHead({ title, description, route, breadcrumb }) {
     <meta name="description" content="${escapeHtml(description)}">
     <link rel="canonical" href="${canonical}">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta property="og:site_name" content="Espanjaopas">
     <meta property="og:type" content="article">
     <meta property="og:title" content="${escapeHtml(title)}">
     <meta property="og:description" content="${escapeHtml(description)}">
@@ -108,11 +109,11 @@ function renderHead({ title, description, route, breadcrumb }) {
 
 function renderHeader(activeHref) {
   const links = [["/", "Vertaa"], ["/kohteet/", "Kohteet"], ["/vuokraus/", "Vuokraus"], ["/budjetti/", "Budjetti"], ["/elinkustannukset/", "Elinkustannukset"], ["/talvehtiminen-espanjassa/", "Talvehtimisen opas"], ["/palvelut-ja-linkit/", "Palvelut ja linkit"]];
-  return `<a class="skip-link" href="#sisalto">Siirry sisältöön</a><header class="site-header"><a class="brand" href="/" aria-label="Espanjan talviarki – etusivu"><span class="brand-mark" aria-hidden="true">ET</span><span>Espanjan<br>talviarki</span></a><nav class="site-nav" aria-label="Päänavigaatio">${links.map(([href, label]) => `<a href="${href}"${href === activeHref ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav></header>`;
+  return `<a class="skip-link" href="#sisalto">Siirry sisältöön</a><header class="site-header"><a class="brand" href="/" aria-label="Espanjaopas – etusivu"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio">${links.map(([href, label]) => `<a href="${href}"${href === activeHref ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav></header>`;
 }
 
 function renderFooter() {
-  return `<footer class="site-footer"><a class="footer-brand" href="/">Espanjan talviarki</a><p>Suunnitteluapua pidempään talveen — lähteet näkyviin, oletukset erilleen faktoista.</p><nav aria-label="Alatunniste"><a href="/toimitusperiaatteet/">Tietoa ja toimitusperiaatteet</a><a href="/tietosuoja/">Tietosuoja</a></nav><p class="footer-meta">Liikennelähteet tarkistettu ${checkedOn}. Reitit, aikataulut ja lentoaseman yhteydet on tarkistettava ennen matkaa.</p></footer>`;
+  return `<footer class="site-footer"><a class="footer-brand" href="/">Espanjaopas</a><p>Suomenkielinen opas Espanjan-matkoihin ja pidempään oleskeluun.</p><nav aria-label="Alatunniste"><a href="/toimitusperiaatteet/">Tietoa ja toimitusperiaatteet</a><a href="/tietosuoja/">Tietosuoja</a></nav><p class="footer-meta">Liikennelähteet tarkistettu ${checkedOn}. Reitit, aikataulut ja lentoaseman yhteydet on tarkistettava ennen matkaa.</p></footer>`;
 }
 
 function renderBreadcrumbs(name) {
@@ -137,7 +138,7 @@ function renderAirportOptions(destination) {
 
 function renderCarFreeGuide(destinations) {
   const route = "/espanja-ilman-autoa/";
-  const title = "Espanja ilman autoa talvella – 24 kohteen vertailu | Espanjan talviarki";
+  const title = "Espanja ilman autoa talvella – 24 kohteen vertailu | Espanjaopas";
   const description = "Vertaa 24 Espanjan talvikohteen käveltävyyttä, joukkoliikennettä, palvelujen sijaintia ja lentoasemavaihtoehtoja. Arvioi myös oma vuokraosoitteesi.";
   const canonical = `${canonicalOrigin}${route}`;
   const breadcrumb = [{ name: "Etusivu", url: `${canonicalOrigin}/` }, { name: "Espanja ilman autoa talvella", url: canonical }];
@@ -176,7 +177,7 @@ function renderCarFreeGuide(destinations) {
 
 function renderAlicanteTorreviejaGuide() {
   const route = "/alicante-vai-torrevieja/";
-  const title = "Alicante vai Torrevieja talvella? Arjen vertailu | Espanjan talviarki";
+  const title = "Alicante vai Torrevieja talvella? Arjen vertailu | Espanjaopas";
   const description = "Alicante vai Torrevieja 1–6 kuukauden talveen? Vertaa kaupunkirakennetta, palveluja, joukkoliikennettä, lentoasemaa ja asunnon sijaintia.";
   const canonical = `${canonicalOrigin}${route}`;
   const breadcrumb = [{ name: "Etusivu", url: `${canonicalOrigin}/` }, { name: "Alicante vai Torrevieja?", url: canonical }];

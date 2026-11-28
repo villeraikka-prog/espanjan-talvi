@@ -55,7 +55,7 @@ export const DESTINATION_ASSESSMENT_METHOD = Object.freeze({
   categoryMethods: Object.freeze({
     "beaches-and-outdoors": "Arviossa huomioidaan rantojen, ulkoiluympäristöjen ja reittien monipuolisuus sekä sijaintien erot. Piste ei kuvaa kulloisia olosuhteita tai jokaisen asunnon etäisyyttä.",
     "culture-and-sights": "Arviossa huomioidaan nähtävyyksien ja kulttuurin erilaiset muodot. Aukioloajat ja talvikauden tarjonta on tarkistettava lähteistä.",
-    events: "Arvio kuvaa lähteistettyä tapahtumaprofiilia, ei tulevan talven ohjelmaa. Tulevat tapahtumapäivät tarkistetaan järjestäjän ajantasaisesta kalenterista; jos tarjontaa ei voi kohdistaa kohteeseen, tulos jätetään arvioimatta.",
+    events: "Arvio kuvaa lähteiden perusteella kohteen tapahtumatarjontaa yleisellä tasolla. Tarkista omien matkapäiviesi ohjelma järjestäjän kalenterista. Jos tarjontaa ei voi kohdistaa kohteeseen, tulos jätetään arvioimatta.",
     "restaurants-and-shopping": "Arvio kuvaa ravintoloiden ja ostosmahdollisuuksien yleistä valikoimaa. Palvelujen sijainti ja aukiolo voivat vaihdella alueittain ja vuodenajoittain.",
     nightlife: "Arviossa huomioidaan iltaelämän valikoima ja eri alueiden luonne. Yksittäisten paikkojen talviaukiolo tarkistetaan ennen vierailua.",
     walkability: "Arviossa huomioidaan kaupunkirakenne, keskeisten palvelujen etäisyydet ja maasto. Keskustan käveltävyys ei automaattisesti kuvaa koko kuntaa.",
@@ -93,7 +93,7 @@ export const DESTINATION_RECORDS = Object.freeze([
     comparisonFallbackSummary: "Harkitse, jos haluat merenrantakaupungin ja pystyt valitsemaan asunnon palvelujen sekä bussireittien mukaan.",
     comparisonFallbackPracticalSummary: "Torrevieja on rannikon kaupunkialue, jossa keskustan käveltävyys ei automaattisesti jatku hajautuneille asuinalueille. Kaupungilla on kaupunkibusseja ja linja-autoasema sekä bussiyhteyksiä Alicanteen ja Murciaan; sillä ei ole omaa rautatieasemaa. Kaupunkibussiverkkoa uudistetaan vaiheittain, joten vanha reittikartta voi olla vanhentunut. Tarkista matkustusviikon reitit ja aikataulut.",
     profilePage: {
-      title: "Talvehtiminen Torreviejassa – luonto, kulttuuri ja arjen liikkuminen | Espanjan talviarki",
+      title: "Talvehtiminen Torreviejassa – luonto, kulttuuri ja arjen liikkuminen | Espanjaopas",
       description: "Torreviejan talviprofiili kokoaa rantojen ja laguunien ulkoilureittejä, merihistoriaa sekä käytännön tietoa liikkumisesta.",
       introduction: "Suolalagoonit ja Vía Verde tarjoavat ulkoilua. Tarkista palvelumatkat asunnon osoitteesta.",
     },
@@ -122,7 +122,7 @@ export const DESTINATION_RECORDS = Object.freeze([
       {
         categoryId: "events",
         title: "Tarkista talvikauden ohjelma lähempänä matkaa",
-        text: "Torreviejan kunnan syksylle 2026 julkaisemaan ohjelmaan kuuluu konsertteja, teatteria, tanssia, flamencoa ja musikaaleja. Seuraavan talven tarjonta selviää vasta, kun uusi ohjelma julkaistaan.",
+        text: "Torreviejan kunnan syys–joulukuulle 2026 julkaistuun ohjelmaan kuului konsertteja, teatteria, tanssia, flamencoa ja musikaaleja. Tarkista oman matkasi tapahtumat kaupungin ajantasaisesta ohjelmasta.",
         period: "Syys–joulukuu 2026",
         source: "https://torrevieja.es/es/noticias/2026-08-06-cultura-torrevieja-presenta-su-programacion-para-ultimo-cuatrimestre-2026-tras",
         checkedOn: "2026-11-01",
@@ -211,7 +211,7 @@ export const DESTINATION_RECORDS = Object.freeze([
     comparisonFallbackSummary: "Harkitse, jos haluat rantakaupungin palveluja ja suoran lähijunayhteyden Málagan suuntaan.",
     comparisonFallbackPracticalSummary: "Keskusta, asema, Los Boliches ja Torreblanca eivät ole sama sijainti: tarkista nousut, kävelymatka ja reitin talvikäyttö. C-1-lähijuna yhdistää Fuengirolan Málagaan ja lentoasemaan. Radan läheisyys voi vähentää auton tarvetta, mutta lähijuna ei ratkaise jokaista asiointimatkaa tai retkeä.",
     profilePage: {
-      title: "Talvehtiminen Fuengirolassa – kulttuuri, ranta ja C-1-juna | Espanjan talviarki",
+      title: "Talvehtiminen Fuengirolassa – kulttuuri, ranta ja C-1-juna | Espanjaopas",
       description: "Fuengirolan talviprofiilissa tutustut rantapromenadiin, Sohailin linnaan, kaupungin kulttuuriohjelmaan ja C-1-junaan.",
       introduction: "Rantapromenadi ja C-1-juna helpottavat liikkumista; kaupunginosien etäisyydet vaihtelevat.",
     },
@@ -248,7 +248,7 @@ export const DESTINATION_RECORDS = Object.freeze([
       {
         categoryId: "events",
         title: "Joulumarkkinat keskustassa",
-        text: "Fuengirolan kunta ilmoitti Plaza de la Constituciónin joulumarkkinoiden ajaksi 26.11.–20.12.2026. Kyse on yhden vuoden ohjelmasta; tarkista seuraavan talven päivät lähempänä matkaa.",
+        text: "Fuengirolan kunta ilmoitti Plaza de la Constituciónin joulumarkkinoiden ajaksi 26.11.–20.12.2026. Päivämäärät koskevat vuoden 2026 markkinoita. Tarkista matkasi ajankohdan tapahtumat kunnan kalenterista.",
         period: "26.11.–20.12.2026",
         source: "https://www.fuengirola.es/la-plaza-de-la-constitucion-acogera-del-26-de-noviembre-al-20-de-diciembre-el-mercado-navideno-de-fuengirola/",
         checkedOn: "2026-11-01",
@@ -278,7 +278,7 @@ export const DESTINATION_RECORDS = Object.freeze([
         role: "regional",
         elevationMeters: 7,
         period: "1981–2010",
-        geographicCoverage: "Málagan lentoasema-asema käytetään Fuengirolan alueellisena vertailuasemana, ei paikallisena kaupunkimittauksena.",
+        geographicCoverage: "Málagan lentoaseman sääasemaa käytetään Fuengirolan alueellisena vertailuasemana, ei paikallisena kaupunkimittauksena.",
         sourceUrl: "https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=6155A",
       },
       january: { meanC: 12.1, dayHighMeanC: 16.8, nightLowMeanC: 7.4, precipitationMm: 69, sunshineHours: 180 },
@@ -336,7 +336,7 @@ export const DESTINATION_RECORDS = Object.freeze([
     comparisonFallbackSummary: "Harkitse, jos arvostat tiivistä palvelu- ja rantavyöhykettä ja pidät tiiviistä, korkeasta kaupunkimaisemasta.",
     comparisonFallbackPracticalSummary: "Benidormin rantavyöhykkeen korkea ja tiivis rakentaminen eroaa selvästi pienemmistä rannikkokaupungeista. Keskustan palvelut ovat monin paikoin lähellä, mutta asunnon sijainti mäessä tai lomavyöhykkeen laidalla voi muuttaa kävelyn vaivattomuutta. TRAM d’Alacant yhdistää Benidormin pohjoiseen Costa Blancaan ja Alicanteen; tarkista vaihtojen ja pysäkin sopivuus kotiovelta.",
     profilePage: {
-      title: "Talvehtiminen Benidormissa – kaupunkielämä, ulkoilu ja talven tapahtumat | Espanjan talviarki",
+      title: "Talvehtiminen Benidormissa – kaupunkielämä, ulkoilu ja talven tapahtumat | Espanjaopas",
       description: "Benidormin talviprofiili esittelee tiiviin rantakaupungin, Serra Geladan reitit ja käytännön kysymykset asunnon sijainnista.",
       introduction: "Ranta ja tiivis keskusta kohtaavat; rinteet vaikuttavat kävelymatkoihin.",
     },
@@ -349,7 +349,7 @@ export const DESTINATION_RECORDS = Object.freeze([
       {
         categoryId: "events",
         title: "Virallinen tapahtumakalenteri on päiväkohtainen",
-        text: "Benidormin kunnan tapahtumakalenterista voi hakea ohjelmaa päivämäärän mukaan. Tarkista kalenteri omalle matkustusajallesi, sillä tämän vuoden tapahtumat eivät takaa saman ohjelman toistumista ensi talvena.",
+        text: "Benidormin kunnan tapahtumakalenterista voi hakea ohjelmaa omille matkapäiville.",
         period: "Tarkista matkustuspäiville",
         source: "https://benidorm.org/es/agenda",
         checkedOn: "2026-11-01",
@@ -402,7 +402,7 @@ export const DESTINATION_RECORDS = Object.freeze([
         role: "regional",
         elevationMeters: 81,
         period: "1981–2010",
-        geographicCoverage: "Alicanten kaupunkiasema käytetään Benidormin alueellisena vertailuasemana, ei paikallisena kaupunkimittauksena.",
+        geographicCoverage: "Alicanten kaupunkiasemaa käytetään Benidormin alueellisena vertailuasemana, ei paikallisena kaupunkimittauksena.",
         sourceUrl: "https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=8025",
       },
       january: { meanC: 11.7, dayHighMeanC: 17.0, nightLowMeanC: 6.3, precipitationMm: 23, sunshineHours: 181 },
@@ -460,7 +460,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "alicante",
     profilePage: {
-      title: "Talvehtiminen Alicantessa – kaupunkiranta, palvelut ja liikkuminen | Espanjan talviarki",
+      title: "Talvehtiminen Alicantessa – kaupunkiranta, palvelut ja liikkuminen | Espanjaopas",
       description: "Alicanten talviprofiili yhdistää keskustan palvelut, kaupunkirannat, kulttuurin ja käytännön tiedot liikkumisesta.",
       introduction: "Alicante on kaupunki, jossa satama, historiallinen keskusta ja rannat ovat osa samaa arkea. Asunnon sijainti ratkaisee, kuinka helposti liikut keskustan ja kauempana sijaitsevan Playa de San Juanin välillä.",
     },
@@ -488,7 +488,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
       {
         categoryId: "events",
         title: "Kunnan kalenterista näet päiväkohtaisen ohjelman",
-        text: "Alicanten virallisessa tapahtumakalenterissa on näyttelyitä ja tapahtumia eri päiville. Tarkista oma matkustusjakso lähempänä ajankohtaa: tämänhetkinen listaus ei lupaa samaa ohjelmaa tulevalle talvelle.",
+        text: "Alicanten virallisesta tapahtumakalenterista voit etsiä näyttelyitä ja muita tapahtumia omille matkapäivillesi.",
         period: "Tarkista matkustuspäiville",
         source: "https://alicanteturismo.com/en/agenda/",
         checkedOn: profileCheckedOn,
@@ -518,7 +518,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "orihuela-costa",
     profilePage: {
-      title: "Talvehtiminen Orihuela Costassa – rannikkoalueet ja arjen etäisyydet | Espanjan talviarki",
+      title: "Talvehtiminen Orihuela Costassa – rannikkoalueet ja arjen etäisyydet | Espanjaopas",
       description: "Orihuela Costan talviprofiili auttaa hahmottamaan hajautuneen rannikkoalueen rantoja, urbanisaatioita ja liikkumista.",
       introduction: "Orihuela Costa ei ole yksi tiivis rantakaupunki vaan laaja rannikkoalue, jonka arki rakentuu eri urbanisaatioiden ja palvelukeskusten ympärille. Asunnon tarkka sijainti vaikuttaa sekä rantaan että kauppaan, joukkoliikenteeseen ja autontarpeeseen.",
     },
@@ -585,7 +585,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "guardamar-del-segura",
     profilePage: {
-      title: "Talvehtiminen Guardamar del Segurassa – dyynit, mäntymetsä ja rannat | Espanjan talviarki",
+      title: "Talvehtiminen Guardamar del Segurassa – dyynit, mäntymetsä ja rannat | Espanjaopas",
       description: "Guardamarin talviprofiilissa korostuvat dyynit, mäntymetsä, pitkät rannat ja pienen kaupungin arjen mittakaava.",
       introduction: "Guardamarissa luonto ei jää kaupungin ulkopuolelle: dyynit ja mäntymetsä muodostavat rannan ja keskustan väliin oman retkeilymaisemansa. Kohde sopii rauhallisempaa rannikkoympäristöä etsivälle, kunhan palvelut ja bussiyhteydet tarkistetaan valitusta osoitteesta.",
     },
@@ -652,7 +652,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "denia",
     profilePage: {
-      title: "Talvehtiminen Déniassa – satama, vanhakaupunki ja arjen palvelut | Espanjan talviarki",
+      title: "Talvehtiminen Déniassa – satama, vanhakaupunki ja arjen palvelut | Espanjaopas",
       description: "Dénian talviprofiili kokoaa sataman, linnan, ruokakulttuurin, rannat ja käytännön liikkumisen yhteen.",
       introduction: "Dénia on satamakaupunki, jonka arki ei rajaudu yhteen rantavyöhykkeeseen: vanhakaupunki, satama, markkinat ja eri rannat muodostavat omat kohteensa. Talvehtijalle se tarjoaa palveluja ja nähtävää, mutta osoite vaikuttaa siihen, mitä voi hoitaa kävellen.",
     },
@@ -672,7 +672,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
       {
         categoryId: "events",
         title: "Kulttuurikalenteri vaihtelee kuukausittain",
-        text: "Kaupunki julkaisee päivättyjä kulttuuriohjelmia ja opastuksia. Vuoden 2026 ohjelmat ovat historiallisia esimerkkejä; tarkista seuraavan talven tapahtumat vasta, kun ajantasainen kalenteri on julkaistu.",
+        text: "Kaupunki julkaisee kulttuuriohjelmia ja opastuksia päivämäärineen. Lähteen ohjelma koskee vuotta 2026. Katso tuorein ohjelma kaupungin sivulta omalle matka-ajallesi.",
         period: "Kunnan tapahtumakalenteri; tarkista kausi",
         source: "https://denia.net/en/discover/heritage-and-culture/",
         checkedOn: profileCheckedOn,
@@ -727,7 +727,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "javea-xabia",
     profilePage: {
-      title: "Talvehtiminen Jáveassa eli Xàbiassa – kolme keskusta ja rannikon maisemat | Espanjan talviarki",
+      title: "Talvehtiminen Jáveassa eli Xàbiassa – kolme keskusta ja rannikon maisemat | Espanjaopas",
       description: "Xàbian talviprofiili auttaa hahmottamaan vanhankaupungin, sataman ja Arenal-rannan erilliset keskukset sekä niiden väliset matkat.",
       introduction: "Jávea, valencian kielellä Xàbia, rakentuu usean erillisen keskuksen ympärille: vanhakaupunki, satama ja Arenal-ranta tarjoavat erilaisen ympäristön. Rannikon maisemat ja Montgón läheisyys ovat vahvuuksia, mutta palvelut ja matkat kannattaa tarkistaa alueittain.",
     },
@@ -755,7 +755,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
       {
         categoryId: "events",
         title: "Juhlaperinteet painottuvat eri vuodenaikoihin",
-        text: "Kunnan matkailun vuosien 2023–2026 suunnitelma kuvaa merellisiin perinteisiin liittyviä juhlia eri vuodenaikoina. Se on taustatietoa aiemmasta tapahtumakierrosta, ei vahvistus tulevan talven ohjelmasta; tarkista nykyinen kalenteri erikseen.",
+        text: "Kunnan matkailun vuosien 2023–2026 suunnitelma kuvaa merellisiin perinteisiin liittyviä juhlia eri vuodenaikoina. Tarkista oman matkasi tapahtumat kunnan ajantasaisesta kalenterista.",
         period: "Historiallinen vuosikello; tuleva ohjelma tarkistettava",
         source: "https://www.xabia.org/ver/9309/Plan-Estrat%C3%A9gico-2023-2026.html",
         checkedOn: profileCheckedOn,
@@ -794,7 +794,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "calp",
     profilePage: {
-      title: "Talvehtiminen Calpissa eli Calpessa – Peñón de Ifach, rannat ja palvelut | Espanjan talviarki",
+      title: "Talvehtiminen Calpissa eli Calpessa – Peñón de Ifach, rannat ja palvelut | Espanjaopas",
       description: "Calpin talviprofiili vertailee Peñón de Ifachin luontoa, kaupunkirantoja, vanhaakaupunkia ja liikkumisen käytännön ehtoja.",
       introduction: "Calpin maisemaa hallitsee Peñón de Ifach, mutta talvehtijan arki rakentuu myös Arenal-Bolin ja La Fossan rantavyöhykkeiden sekä vanhan keskustan ympärille. Palvelut ovat rannikon tuntumassa, mutta mäet ja etäisyydet tekevät asunnon sijainnista tärkeän.",
     },
@@ -830,7 +830,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
       {
         categoryId: "events",
         title: "Kunnan agenda näyttää ajankohtaiset tapahtumat",
-        text: "Calpin virallinen tapahtumaluettelo on paikka tarkistaa päivämääräkohtainen ohjelma. Yksittäisten aiempien juhlien toistumista tai tulevan talven tapahtumia ei voi päätellä vanhoista ohjelmista.",
+        text: "Calpin virallisesta tapahtumaluettelosta löydät omille matkapäivillesi vahvistetun ohjelman.",
         period: "Tarkista matkustuspäiville",
         source: "https://www.calpe.es/es/eventos",
         checkedOn: profileCheckedOn,
@@ -869,7 +869,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "cartagena",
     profilePage: {
-      title: "Talvehtiminen Cartagenassa – roomalainen historia ja kaupunkipalvelut | Espanjan talviarki",
+      title: "Talvehtiminen Cartagenassa – roomalainen historia ja kaupunkipalvelut | Espanjaopas",
       description: "Cartagenan talviprofiili kokoaa historiallisen keskustan, rannat, paikallisen ruokakulttuurin ja alueelliset yhteydet.",
       introduction: "Cartagena on Costa Cálidan selvästi kaupunkimaisin vaihtoehto: sataman ja historiallisen keskustan ympärille rakentuu arkea, jonka rinnalla on laaja roomalainen nähtävyyskokonaisuus. Rannat eivät kuitenkaan muodosta yhtä yhtenäistä lomakeskusta, joten asunnon sijainti ja kulkuyhteydet kannattaa arvioida erikseen.",
     },
@@ -897,7 +897,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
       {
         categoryId: "events",
         title: "Kunnan agenda näyttää päivätyn kulttuuriohjelman",
-        text: "Cartagenan matkailuagenda kokoaa näyttelyitä, esityksiä ja opastuksia päivämäärineen. Tarkista oma matkustusjakso julkaistusta kalenterista; aiempi tai tällä hetkellä näkyvä ohjelma ei takaa tulevan talven tarjontaa.",
+        text: "Cartagenan matkailuagenda kokoaa näyttelyitä, esityksiä ja opastuksia päivämäärineen. Tarkista kalenterista omien matkapäiviesi ohjelma.",
         period: "Päiväkohtainen agenda; tarkista ennen matkaa",
         source: "https://turismo.cartagena.es/listado_agenda.asp",
         checkedOn: profileCheckedOn,
@@ -936,7 +936,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "los-alcazares",
     profilePage: {
-      title: "Talvehtiminen Los Alcázaresissa – Mar Menorin rantapromenadi ja rauhallinen arki | Espanjan talviarki",
+      title: "Talvehtiminen Los Alcázaresissa – Mar Menorin rantapromenadi ja rauhallinen arki | Espanjaopas",
       description: "Los Alcázaresin talviprofiili tarkastelee Mar Menorin rantaa, pitkää promenadia, luontokohteita ja arjen etäisyyksiä.",
       introduction: "Los Alcázaresissa rantaviiva on osa jokapäiväistä ympäristöä: kunnan matkailusivusto kuvaa noin 5,5 kilometrin promenadin, joka kulkee seitsemän rannan vierellä. Rantakävely ja kylämäinen rytmi ovat vahvuuksia, mutta talvehtijan kannattaa varmistaa palvelujen aukiolo sekä yhteydet oman majoituksen sijainnista.",
     },
@@ -1012,7 +1012,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "san-pedro-del-pinatar",
     profilePage: {
-      title: "Talvehtiminen San Pedro del Pinatarissa – suolajärvet, rannat ja arjen yhteydet | Espanjan talviarki",
+      title: "Talvehtiminen San Pedro del Pinatarissa – suolajärvet, rannat ja arjen yhteydet | Espanjaopas",
       description: "San Pedro del Pinatarin talviprofiili yhdistää suojellun kosteikkoluonnon, kaksi rantaympäristöä ja käytännön palvelut.",
       introduction: "San Pedro del Pinatarin omaleimaisin piirre on kahden vesialueen väliin sijoittuva luonto: kunnan rannat ulottuvat sekä Mar Menorille että Välimerelle, ja Salinasin alue tuo arkeen suolatasankoja sekä kosteikkoreittejä. Talvehtijan kannattaa sovittaa majoitus omaan rytmiin: luonnon äärellä oleminen ja palvelujen äärelle pääsy eivät aina tarkoita samaa sijaintia.",
     },
@@ -1087,7 +1087,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "la-manga-del-mar-menor",
     profilePage: {
-      title: "Talvehtiminen La Manga del Mar Menorissa – kaksi rannikkoa ja pitkät etäisyydet | Espanjan talviarki",
+      title: "Talvehtiminen La Manga del Mar Menorissa – kaksi rannikkoa ja pitkät etäisyydet | Espanjaopas",
       description: "La Mangan talviprofiili auttaa hahmottamaan kahden meren välisen rannikkokaistaleen sijainteja, palvelukeskittymiä ja liikkumista.",
       introduction: "La Manga ei ole tiivis kaupunki vaan noin 21 kilometrin mittainen kapea rannikkokaistale Mar Menorin ja Välimeren välissä. Kaksi erilaista rantaympäristöä on sen vetovoima, mutta sama pitkä muoto tekee osoitteesta ratkaisevan: ravintolat, kaupat ja kulkuyhteydet voivat olla kaukana toisistaan.",
     },
@@ -1162,7 +1162,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "puerto-de-mazarron",
     profilePage: {
-      title: "Talvehtiminen Puerto de Mazarrónissa – satama, rantapromenadi ja kunnan palvelut | Espanjan talviarki",
+      title: "Talvehtiminen Puerto de Mazarrónissa – satama, rantapromenadi ja kunnan palvelut | Espanjaopas",
       description: "Puerto de Mazarrónin talviprofiili erottaa sataman rannikkokohteen Mazarrónin kunnasta ja kokoaa rannat, historian ja liikkumisen.",
       introduction: "Puerto de Mazarrón on Mazarrónin kunnan rannikkokohde, jossa satama ja rantapromenadi ovat keskeisiä paikallisia kiintopisteitä. Se on eri vertailutaso kuin kunnan laajempi Mazarrón: profiilin ranta- ja palvelukuvaukset koskevat sataman ympäristöä, kun taas aikataulut ja retket voivat kattaa laajemman alueen.",
     },
@@ -1229,7 +1229,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "aguilas",
     profilePage: {
-      title: "Talvehtiminen Águilasissa – kaupunkirannat, kulttuuriperintö ja yhteydet | Espanjan talviarki",
+      title: "Talvehtiminen Águilasissa – kaupunkirannat, kulttuuriperintö ja yhteydet | Espanjaopas",
       description: "Águilasin talviprofiili kokoaa rannat, teollisen ja merellisen historian, paikallisen ruoan sekä liikenteen ajankohtaiset rajaukset.",
       introduction: "Águilas yhdistää kunnallisen matkailusivuston mukaan lukuisia rantoja ja poukamia varsinaiseen rannikkokaupunkiin. Kaupungin profiilia erottavat myös San Juanin linna ja vanha Hornillon malmilaituri. Talvehtijalle olennainen käytännön huomio on tarkistaa liikenneyhteydet tuoreista lähteistä: Renfe on ilmoittanut C2-linjan junaliikenteen korvautuvan ratatöiden aikana maantieliikenteellä.",
     },
@@ -1257,7 +1257,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
       {
         categoryId: "events",
         title: "Carnaval on tunnistettava juhla, mutta tulevat päivät tarkistetaan erikseen",
-        text: "Águilasin matkailusivusto kertoo kansainvälisesti tunnustetusta karnevaalista ja näyttää lisäksi päiväkohtaisen agendan. Älä oleta tulevan talven ohjelmaa tai päivämääriä vahvistetuiksi ennen virallista ilmoitusta.",
+        text: "Águilasin matkailusivusto kertoo kansainvälisesti tunnustetusta karnevaalista ja näyttää lisäksi päiväkohtaisen agendan. Tarkista karnevaalin päivät ja ohjelma järjestäjän julkaisemista tiedoista.",
         period: "Vuosittainen juhla; seuraavan ohjelman vahvistus tarkistettava",
         source: "https://aguilas.es/experiencias-en-aguilas/fiestas/",
         checkedOn: profileCheckedOn,
@@ -1304,7 +1304,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "almeria",
     profilePage: {
-      title: "Talvehtiminen Almeríassa – Alcazaba, kaupunkirannat ja arjen yhteydet | Espanjan talviarki",
+      title: "Talvehtiminen Almeríassa – Alcazaba, kaupunkirannat ja arjen yhteydet | Espanjaopas",
       description: "Almerían talviprofiili yhdistää Alcazaban ja vanhankaupungin, kaupunkirannat, keskustan palvelut sekä lentoaseman ja liikkumisen lähteet.",
       introduction: "Almería on varsinainen rannikkokaupunki, jossa historiallinen keskusta, Paseo de Almería ja satama muodostavat kaupunkimaisen arjen rungon. Alcazaba kohoaa vanhan kaupungin ylle, ja keskustan tuntumassa on myös kaupunkirantaa. Lentoasema on kaupungin matkailusivuston mukaan lähellä, mutta yksittäisten yhteyksien sopivuus kannattaa tarkistaa matkustuspäivälle.",
     },
@@ -1327,7 +1327,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "roquetas-de-mar",
     profilePage: {
-      title: "Talvehtiminen Roquetas de Marissa – pitkä rannikko ja erilliset palvelukeskukset | Espanjan talviarki",
+      title: "Talvehtiminen Roquetas de Marissa – pitkä rannikko ja erilliset palvelukeskukset | Espanjaopas",
       description: "Roquetas de Marin talviprofiili tarkastelee pitkää rannikkoa, kunnan eri keskuksia, paikallista ruokaa ja osoitekohtaisia yhteyksiä.",
       introduction: "Roquetas de Mar on rannikkokunta, ei yksi yhtenäinen rantakeskus. Kunnan matkailusivusto luettelee pitkän rannikon ja useita ranta-alueita; palveluja ja ravintoloita löytyy eri keskuksista, kuten Roquetasista, Aguadulcesta ja rannan urbanisaatioista. Talvehtijan kannattaa siksi valita asunto sen mukaan, missä päivittäiset palvelut ja sopiva bussipysäkki todella sijaitsevat.",
     },
@@ -1338,7 +1338,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     seasonalHighlights: [
       { categoryId: "beaches-and-outdoors", title: "Rantaviiva ulottuu usean erilaisen keskuksen alueelle", text: "Kunnan mukaan sen 16 kilometrin rantaviivasta 15 kilometriä on rantoja. Kaupunkimaiset rannat ja Punta Entinas-Sabinarin luonnonalue ovat erilaisia ympäristöjä; osa rantapalveluista on nimenomaisesti kesäkauden palveluja.", period: "Kunnan rannikko; rannan palvelut tarkistettava kauden mukaan", source: "https://roquetasdemar.es/tu-ayuntamiento/areas-municipales/turismo-y-playas/playas", checkedOn: profileCheckedOn },
       { categoryId: "culture-and-sights", title: "Satama, Santa Anan linna ja kulttuuritilat ovat eri käyntipisteitä", text: "Kunnan matkailubussin pysäkkikartta kokoaa El Puerton linnan, majakan ja sataman sekä muualla sijaitsevia kulttuuri- ja palvelukohteita. Kartta auttaa hahmottamaan alueen hajautunutta rakennetta, mutta turistibussia ei pidä tulkita päivittäiseksi joukkoliikenteeksi.", period: "Kunnan eri keskukset; reitit ja kohteiden aukiolo tarkistettava", source: "https://roquebus.roquetasdemar.es/", checkedOn: profileCheckedOn },
-      { categoryId: "events", title: "Kulttuuriohjelmassa on muutakin kuin kesäjuhlia", text: "Faro Culturalin kunta-agendalla on teatterin, musiikin, näyttelyiden ja kirjastojen ohjelmia eri päiville. Ohjelman julkaisija varoittaa, että päivät ja sisältö voivat muuttua; tarkista ajantasainen agenda omalle matkalle.", period: "Kunnan vaihtuva kulttuuriohjelma; ei tulevan talven ohjelmalupaus", source: "https://farocultural.roquetasdemar.es/agenda", additionalSources: [{ label: "Roquetas de Marin kulttuuriohjelma", url: "https://www.roquetasdemar.es/tu-ayuntamiento/areas-municipales/deportes-tiempo-libre-y-cultura/cultura/programacion-cultural" }], checkedOn: profileCheckedOn },
+      { categoryId: "events", title: "Kulttuuriohjelmassa on muutakin kuin kesäjuhlia", text: "Faro Culturalin kunta-agendalla on teatterin, musiikin, näyttelyiden ja kirjastojen ohjelmia eri päiville. Ohjelman julkaisija varoittaa, että päivät ja sisältö voivat muuttua; tarkista ajantasainen agenda omalle matkalle.", period: "Kunnan ajantasainen kulttuurikalenteri", source: "https://farocultural.roquetasdemar.es/agenda", additionalSources: [{ label: "Roquetas de Marin kulttuuriohjelma", url: "https://www.roquetasdemar.es/tu-ayuntamiento/areas-municipales/deportes-tiempo-libre-y-cultura/cultura/programacion-cultural" }], checkedOn: profileCheckedOn },
       { categoryId: "culture-and-sights", title: "Paikallista ruokaa voi etsiä sataman ja kauppahallien suunnalta", text: "Kunnan gastronomiasivu nostaa esiin paikallisen kalan ja arroz aparte -ruoan. Kunnan kauppahalleja on Roquetasissa, Aguadulcessa ja Las Marinasissa, joten ne eivät muodosta yhtä keskustaan rajautuvaa asiointialuetta.", period: "Ruokakulttuuri ja eri keskusten kauppahallit; aukiolot tarkistettava", source: "https://roquetasdemar.es/la-ciudad/gastronomia", additionalSources: [{ label: "Kunnan kauppahallit", url: "https://www.roquetasdemar.es/node/154" }], checkedOn: profileCheckedOn },
     ],
     claims: [
@@ -1350,7 +1350,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "almerimar",
     profilePage: {
-      title: "Talvehtiminen Almerimarissa – satama, rannat ja El Ejidon palvelut | Espanjan talviarki",
+      title: "Talvehtiminen Almerimarissa – satama, rannat ja El Ejidon palvelut | Espanjaopas",
       description: "Almerimarin talviprofiili erottaa rannikkopaikallisuuden El Ejidon kunnasta ja tarkastelee satamaa, rantoja, golfia sekä yhteyksiä.",
       introduction: "Almerimar ei ole oma kunta vaan El Ejidon kunnan matkailupaikallisuus, joka rakentuu venesataman ympärille. Sataman lähistölle painottuvat monet ravintolat ja vapaa-ajan paikat, kun taas Punta Entinas-Sabinarin luontoalue ja golf tuovat ulkoiluun oman suunnan. El Ejidon kaupunkikeskus ja Almerimar ovat erillisiä asutuskeskuksia, joiden välillä kulkee paikallisbusseja.",
     },
@@ -1374,7 +1374,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "vera",
     profilePage: {
-      title: "Talvehtiminen Verassa – historiallinen keskusta ja erillinen Vera Playa | Espanjan talviarki",
+      title: "Talvehtiminen Verassa – historiallinen keskusta ja erillinen Vera Playa | Espanjaopas",
       description: "Veran talviprofiili erottaa sisämaan kaupunkikeskuksen Vera Playan rannikkoalueesta ja kokoaa reitti-, ranta- ja palvelutiedot.",
       introduction: "Vera on kunta, jossa historiallinen kaupunkikeskus ja rannikon asutusalueet ovat eri paikkoja. Kunnan matkailusivusto nimeää rannikolta muun muassa Las Marinasin, Pueblo Lagunan, Puerto Reyn ja El Playazon sekä kertoo säännöllisestä bussista Vera Pueblon ja Vera Playan välillä. Kunnan majoitushakemisto antaa keskustan ja rantojen etäisyydestä noin seitsemän kilometrin esimerkin, mutta yksittäisen asunnon matka riippuu sen tarkasta sijainnista. Talvehtijalle ero vaikuttaa päivittäisiin kävelymatkoihin ja liikkumiseen.",
     },
@@ -1385,7 +1385,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     seasonalHighlights: [
       { categoryId: "beaches-and-outdoors", title: "Kunnan rannikko ja vanha keskusta ovat erilliset kohdeympäristöt", text: "Vera nimeää rannikon asutusalueiksi muun muassa Las Marinasin, Pueblo Lagunan, Puerto Reyn ja El Playazon. Rantapalvelut ovat osin kausiluonteisia: kunta ilmoittaa uimakauden ja pelastuspalvelun rajautuvan kesäkauteen.", period: "Rannikko; palvelu- ja valvontakausi tarkistettava", source: "https://www.vera.es/turismo/index.php?page=ven_a_vera&subpage=como_llegar", additionalSources: [{ label: "Veran kunta: rantojen kausi ja turvallisuus", url: "https://www.vera.es/turismo/index.php?page=playas&subpage=info" }], checkedOn: profileCheckedOn },
       { categoryId: "culture-and-sights", title: "Veran historiallista ydintä voi kiertää kunnan kävelyreiteillä", text: "Kunnan matkailusivuston reiteissä kuljetaan muun muassa Plaza Mayorin, Encarnaciónin kirkko-linnoituksen, aukioiden ja vanhojen katujen kautta. Kunnan reittikuvaus huomauttaa, että joillakin osuuksilla voi käyttää ajoneuvoa.", period: "Vanhakaupunki; yksittäisen reitin soveltuvuus tarkistettava", source: "https://www.vera.es/turismo/index.php?page=rutas&subpage=index", additionalSources: [{ label: "Veran monumentit ja museot", url: "https://www.vera.es/turismo/index.php?page=monumentos_museos" }], checkedOn: profileCheckedOn },
-      { categoryId: "events", title: "Kunnalla on päivättyä kulttuuriohjelmaa myös syksyllä ja talven alussa", text: "Veran virallisella matkailusivustolla julkaistiin vuoden 2026 viimeiselle neljännekselle konsertti-, teatteri- ja tanssiohjelmaa lokakuusta joulukuuhun. Tämä kuvaa julkaistua vuoden 2026 ohjelmaa, ei tulevien talvien varmaa tarjontaa.", period: "Julkaistu ohjelma 1.10.–28.12.2026; tulevat vuodet tarkistettava", source: "https://www.vera.es/turismo/", checkedOn: profileCheckedOn },
+      { categoryId: "events", title: "Kunnalla on päivättyä kulttuuriohjelmaa myös syksyllä ja talven alussa", text: "Veran virallisella matkailusivustolla julkaistiin vuoden 2026 viimeiselle neljännekselle konsertti-, teatteri- ja tanssiohjelmaa lokakuusta joulukuuhun. Tarkista matkasi ajankohdan ohjelma kunnan sivulta.", period: "Julkaistu ohjelma 1.10.–28.12.2026; tulevat vuodet tarkistettava", source: "https://www.vera.es/turismo/", checkedOn: profileCheckedOn },
       { categoryId: "culture-and-sights", title: "Ravintoloita ja iltaelämää on sekä keskustassa että rannalla", text: "Kunnan matkailuhakemisto esittelee ravintoloita historiallisessa keskustassa ja rannikon alueilla. Eri keskusten välillä on etäisyyttä, ja aukiolo kannattaa varmistaa suoraan etenkin talvikaudella.", period: "Keskusta ja rannikko; yrityskohtaiset tiedot tarkistettava", source: "https://vera.es/turismo/index.php?page=donde_comer&page_no=4", additionalSources: [{ label: "Veran iltaelämän hakemisto", url: "https://vera.es/turismo/index.php?page=vera_noche" }], checkedOn: profileCheckedOn },
     ],
     claims: [
@@ -1398,7 +1398,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "malaga",
     profilePage: {
-      title: "Talvehtiminen Málagassa – kaupunkipalvelut, kulttuuri ja rannikko | Espanjan talviarki",
+      title: "Talvehtiminen Málagassa – kaupunkipalvelut, kulttuuri ja rannikko | Espanjaopas",
       description: "Málagan talviprofiili auttaa vertaamaan keskustan, kaupunkirannan ja eri asuinalueiden arkea sekä liikkumista kaupungissa.",
       introduction: "Málaga on suuri rannikkokaupunki, jossa historiallinen keskusta, kaupunkiranta, asema- ja satama-alueet sekä laajemmat asuinalueet muodostavat erilaisia arkiympäristöjä. Atarazanasin kauppahalli, museot ja kaupungin kulttuurikalenteri tuovat tekemistä myös rannan ulkopuolelle. Talvehtijan kannattaa valita asunto sen mukaan, mitä käyttää päivittäin: metropolialueen yhteydet ovat hyödyllisiä, mutta ne eivät tee koko rannikkoa yhdeksi kävelykeskustaksi.",
     },
@@ -1422,7 +1422,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "valencia",
     profilePage: {
-      title: "Talvehtiminen Valenciassa – keskusta, rantakaupunginosat ja Albufera | Espanjan talviarki",
+      title: "Talvehtiminen Valenciassa – keskusta, rantakaupunginosat ja Albufera | Espanjaopas",
       description: "Valencian talviprofiili erottaa historiallisen keskustan, merenrantakaupunginosat ja Albuferan sekä kokoaa liikkumisen käytännön näkökulmat.",
       introduction: "Valencia on suuri kaupunki, jossa historiallinen keskusta, Cabanyalin ja Malvarrosan suunnan rantakaupunginosat sekä kaupungin eteläpuolinen Albuferan luonnonalue tarjoavat erilaisia ympäristöjä. Museot, kulttuurikalenteri ja laaja joukkoliikenne tekevät pitkän oleskelun suunnittelusta monipuolista, mutta kaupungin koko merkitsee, ettei yksi majoitusosoite ole lähellä kaikkea. Valitse ensin arjen painopiste ja tarkista sen jälkeen yhteydet rantaan, keskustaan ja lähiluontoon.",
     },
@@ -1446,7 +1446,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "murcia",
     profilePage: {
-      title: "Talvehtiminen Murciassa – sisämaan kaupunkielämää, kulttuuria ja ratikka | Espanjan talviarki",
+      title: "Talvehtiminen Murciassa – sisämaan kaupunkielämää, kulttuuria ja ratikka | Espanjaopas",
       description: "Murcian talviprofiili esittelee sisämaan kaupunkiarjen, kulttuurikohteet sekä bussi- ja raitiovaunuyhteydet ilman rannikkokaupungin oletusta.",
       introduction: "Murcia on sisämaan kaupunki, joten täällä talvehtiminen tarkoittaa kaupunkiarkea eikä asumista rannan äärellä. Historiallisen keskustan nähtävyydet, ravintolat ja kauppapalvelut täydentyvät kaupungin pohjoisosaan kulkevalla raitiovaunulla ja kaupunkibusseilla. Jos meri on tärkeä osa päivittäistä oleskelua, suunnittele rannikkoretket erikseen; kaupungin valinta kannattaa tehdä keskustan ja sen oman palveluverkoston perusteella.",
     },
@@ -1457,7 +1457,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     seasonalHighlights: [
       { categoryId: "beaches-and-outdoors", title: "Kaupungin ulkoilu on puistoja ja huerta-ympäristöä, ei rantaa", text: "Murcian matkailusivusto erottaa kaupungin nähtävyydet, huertan ja luontokohteet. Rannalle lähtö ei ole keskustan kävelyretki, vaan se pitää suunnitella erillisenä matkana.", period: "Sisämaan kaupunki; rannikko erillinen retkikohde", source: "https://www.turismodemurcia.es/es/deporte-naturaleza", additionalSources: [{ label: "Murcian matkailusivusto: liikkuminen", url: "https://www.turismodemurcia.es/es/como-moverse" }], checkedOn: profileCheckedOn },
       { categoryId: "culture-and-sights", title: "Katedraali, museo ja historiallinen keskusta muodostavat kaupunkipäivän rungon", text: "Murcian matkailusivusto kokoaa kaupungin monumentteja, museoita ja historiallisia kohteita. Vierailun ajantasaiset ajat ja mahdolliset opastukset tarkistetaan kohdekohtaisesti.", period: "Keskustan kulttuurikohteet; aukiolot tarkistettava", source: "https://www.turismodemurcia.es/es/que-ver-visitar", checkedOn: profileCheckedOn },
-      { categoryId: "events", title: "Kulttuurikalenteri täydentää kaupungin museo- ja ravintola-arkea", text: "Murcian kaupungin matkailusivusto kokoaa kulttuuria ja vapaa-aikaa. Tarkista ajankohtainen ohjelma matkapäiville; yksittäisen tapahtuman tai tulevan talven päivämääriä ei voi päätellä yleisestä kalenterista.", period: "Kaupungin vaihtuva kulttuuriagenda; tarkista ajankohta", source: "https://www.turismodemurcia.es/es/cultura-ocio", checkedOn: profileCheckedOn },
+      { categoryId: "events", title: "Kulttuurikalenteri täydentää kaupungin museo- ja ravintola-arkea", text: "Murcian kaupungin matkailusivusto kokoaa kulttuuria ja vapaa-aikaa. Tarkista oman matkasi ohjelma ja tapahtumakohtaiset tiedot kalenterista.", period: "Kaupungin vaihtuva kulttuuriagenda; tarkista ajankohta", source: "https://www.turismodemurcia.es/es/cultura-ocio", checkedOn: profileCheckedOn },
       { categoryId: "restaurants-and-shopping", title: "Huerta ja paikallinen ruokakulttuuri näkyvät keskustan valikoimassa", text: "Murcian matkailusivusto nostaa esiin huertan ja gastronomian osana kaupungin identiteettiä. Ravintolan ja päivittäisten ostosten käytännöllisyys riippuu kuitenkin majoituksen kaupunginosasta.", period: "Kaupunkipalvelut ja ruokakulttuuri; yritystiedot tarkistettava", source: "https://www.turismodemurcia.es/es/gastronomia", checkedOn: profileCheckedOn },
     ],
     claims: [
@@ -1469,7 +1469,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "cadiz",
     profilePage: {
-      title: "Talvehtiminen Cádizissa – historiallinen niemimaa, rannat ja kaupunkibussit | Espanjan talviarki",
+      title: "Talvehtiminen Cádizissa – historiallinen niemimaa, rannat ja kaupunkibussit | Espanjaopas",
       description: "Cádizin talviprofiili erottaa historiallisen kaupungin maakunnan retkikohteista ja tarkastelee rantoja, arkipalveluja sekä liikkumista.",
       introduction: "Cádiz on Atlantin ympäröimä historiallinen niemimaakaupunki, jossa vanhakaupunki, rantareitit ja uudemmat kaupunginosat ovat saman kunnan sisällä mutta erilaisia asuinympäristöjä. Keskusmarkkina, historialliset nähtävyydet ja kaupungin tapahtumakalenteri tuovat sisältöä pidempäänkin oleskeluun. Maakunnan valkoiset kylät ja muut retkikohteet eivät ole osa kaupungin käveltävää arkea; valitse asunto sen mukaan, haluatko asua vanhassa keskustassa vai rantojen ja uudempien alueiden tuntumassa.",
     },
@@ -1492,7 +1492,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "huelva",
     profilePage: {
-      title: "Talvehtiminen Huelvassa – Odielin suisto, kaupunkiarki ja lähiluonto | Espanjan talviarki",
+      title: "Talvehtiminen Huelvassa – Odielin suisto, kaupunkiarki ja lähiluonto | Espanjaopas",
       description: "Huelvan talviprofiili erottaa suistokaupungin arjen lähialueiden rannoista ja kosteikoista sekä kokoaa bussiliikenteen käytännöt.",
       introduction: "Huelva on Tinton ja Odielin jokien suistoalueella sijaitseva kaupunki, ei tavanomainen rantakaupunki. Paseo de la Ría, sataman historia ja Marismas del Odielin kosteikko tuovat luontoa kaupungin läheisyyteen, mutta ranta- ja luontokäynnit ovat eri asia kuin keskustassa asuminen. Talvehtijalle Huelva tarjoaa paikallista kaupunkiarkea ja bussiverkon; tarkista etukäteen, miten valitusta asunnosta pääsee päivittäisiin palveluihin ja suunnittelemillesi rannikkoretkille.",
     },
@@ -1510,7 +1510,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
       { id: "estuary-city-setting", categoryId: "beaches-and-outdoors", kind: "source-linked-description", statement: "Huelvan kaupungin matkailusivusto sijoittaa kaupungin Tinton ja Odielin yhtymäkohtaan sekä kuvaa Paseo de la Rían yhdistävän kaupungin, meren ja sataman. Tämä ei tee kaupungin keskustasta rantakohdetta.", geographicScope: "Huelvan kaupunki ja Odielin suiston reunama; lähirannat ja luonnonalueet ovat erillisiä käyntikohteita.", checkedOn: profileCheckedOn, sources: ["https://turismo.huelva.es/rutas-y-monumentos/ruta-naturaleza-original/"] },
       { id: "urban-bus-lines", categoryId: "public-transport", kind: "source-linked-description", statement: "EMTUSA julkaisee Huelvan kaupunkibussien linjat, pysäkit ja reaaliaikaiset saapumistiedot. Tarkista reitti ja palveluaika omalle osoitteelle; verkkosivun linja- ja pysäkkimäärät voivat muuttua.", geographicScope: "Huelvan kaupunkibussiverkko; ei koko maakunnan tai kaikkien ranta-alueiden yhteyskuvaus.", checkedOn: profileCheckedOn, sources: ["https://www.emtusahuelva.com/lineas"] },
       { id: "odiel-wetlands", categoryId: "beaches-and-outdoors", kind: "source-linked-description", statement: "Huelvan matkailusivusto kuvaa Marismas del Odielin suojeltua kosteikkoaluetta kaupungin lähellä. Reittien, vierailijapalvelujen ja kulkuyhteyksien ajantasaisuus tulee tarkistaa ennen retkeä.", geographicScope: "Marismas del Odielin luonnonalue; ei Huelvan keskusta.", checkedOn: profileCheckedOn, sources: ["https://turismo.huelva.es/rutas-y-monumentos/ruta-naturaleza-original/paraje-natural-marismas-del-odiel/"] },
-      { id: "city-events-calendar", categoryId: "events", kind: "source-linked-description", statement: "Huelvan kaupungin matkailuagenda julkaisee tapahtumakohtaisia tietoja. Vuotuiset festivaalit eivät takaa tulevan talven tarkkoja päivämääriä tai ohjelmaa.", geographicScope: "Huelvan kaupungin tapahtumalistaukset.", checkedOn: profileCheckedOn, sources: ["https://turismo.huelva.es/eventos-es/"] },
+      { id: "city-events-calendar", categoryId: "events", kind: "source-linked-description", statement: "Huelvan kaupungin matkailuagenda julkaisee tapahtumakohtaisia tietoja. Tarkista vuosittaisten festivaalien päivät ja ohjelma järjestäjältä.", geographicScope: "Huelvan kaupungin tapahtumalistaukset.", checkedOn: profileCheckedOn, sources: ["https://turismo.huelva.es/eventos-es/"] },
     ],
   },
 ]);

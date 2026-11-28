@@ -70,7 +70,7 @@ const profileDescriptions = {
   alicante: [
     "Postiguetin kaupunkiranta on keskustan tuntumassa, ja Playa de San Juan tarjoaa toisenlaisen rantaympäristön kaupungin pohjoispuolella. Asunnon sijainti vaikuttaa siihen, kumpi on arjessa lähempänä.",
     "Santa Bárbaran linna, museot ja historiallinen keskusta tekevät Alicanten kulttuuritarjonnasta monipuolisen myös rannan ulkopuolella.",
-    "Kunnan tapahtuma- ja kulttuurikalenteri kattaa erilaisia näyttelyitä ja ohjelmia. Tarkista omien matkustuspäivien tarjonta, sillä tulevan talven ohjelmaa ei voi päätellä nykyisestä listauksesta.",
+    "Kunnan tapahtuma- ja kulttuurikalenteri kattaa erilaisia näyttelyitä ja ohjelmia. Tarkista kalenterista omien matkapäiviesi ohjelma.",
     "Keskustan ravintolat, keskusmarkkina ja ostosalueet tarjoavat laajan kaupunkivalikoiman. Palvelut ja tunnelma vaihtelevat kaupunginosittain.",
     "Alicantessa on useita illanvieton alueita ravintoloista tapahtumiin. Yksittäisen paikan talviaukiolo kannattaa tarkistaa erikseen.",
     "Keskustassa, satamassa ja rantavyöhykkeellä moni matka onnistuu kävellen. Kauempana sijaitsevat rannat ja asuinalueet vaativat kulkuyhteyden suunnittelua.",
@@ -97,7 +97,7 @@ const profileDescriptions = {
   denia: [
     "Rannat, satama ja Montgón ulkoiluympäristö tarjoavat keskenään erilaisia merellisiä ja luonnonläheisiä retkiä.",
     "Linna, historiallinen keskusta, museot ja opastukset muodostavat vahvan nähtävyyskokonaisuuden kaupungin mittakaavassa.",
-    "Dénian juhla- ja kulttuurikalenterissa on eri vuodenaikoihin sijoittuvia tapahtumia. Tulevan talven päivät on tarkistettava julkaistusta ohjelmasta.",
+    "Dénian juhla- ja kulttuurikalenterissa on eri vuodenaikoihin sijoittuvia tapahtumia. Katso matkasi tapahtumat kaupungin ajantasaisesta ohjelmasta.",
     "Sataman ravintolat, paikalliset markkinat ja tunnettu ruokakulttuuri antavat Dénialle poikkeuksellisen vahvan ravintolaprofiilin.",
     "Ravintoloita ja iltaohjelmaa löytyy satamasta ja keskustasta, mutta talven iltatarjonta on suurkaupunkeja rajatumpaa.",
     "Vanhakaupunki ja keskusta ovat käveltäviä, mutta rantojen ja muiden alueiden etäisyys kasvattaa liikkumistarvetta.",
@@ -106,7 +106,7 @@ const profileDescriptions = {
   "javea-xabia": [
     "Rannikon poukamat, Arenal-ranta ja Montgón maisemat tarjoavat monipuolista ulkoilua, vaikka eri kohteisiin kulkeminen vaatii suunnittelua.",
     "Vanhakaupunki, satama ja rannikon maamerkit tarjoavat erilaisia vierailukohteita useassa erillisessä keskuksessa.",
-    "Kunnan tapahtumaperinteet sijoittuvat eri vuodenaikoihin. Tulevan talven ohjelmaa ei pidä päätellä aiempien vuosien juhlista.",
+    "Kunnan tapahtumaperinteet sijoittuvat eri vuodenaikoihin. Tarkista juhlien päivämäärät omalle matkallesi kunnan kalenterista.",
     "Ravintoloita ja ostospaikkoja on vanhassakaupungissa, satamassa ja Arenalissa. Valikoima on monipuolinen mutta hajautunut.",
     "Iltaelämässä on ravintoloita ja baareja eri keskuksissa, mutta tarjonta ja aukiolo vaihtelevat alueen ja kauden mukaan.",
     "Vanhakaupunki, satama ja Arenal ovat erillisiä keskuksia. Käveltävyys on hyvä paikallisesti, mutta alueiden väliset matkat rajaavat kokonaisuutta.",
@@ -124,7 +124,7 @@ const profileDescriptions = {
   cartagena: [
     "Cala Cortina tuo kaupungin yhteyteen rantapromenadin ja palveluja, mutta laajempi rannikko vaatii retkien ja kulkemisen suunnittelua.",
     "Roomalainen teatteri, Forum-museo ja arkeologiset kohteet muodostavat kaupungin kokoon nähden poikkeuksellisen vahvan historiallisen kokonaisuuden.",
-    "Kunnan agenda tarjoaa näyttelyitä, opastuksia ja esityksiä eri päiville; tulevan talven ohjelma pitää tarkistaa ajankohtaisesta kalenterista.",
+    "Kunnan tapahtumakalenteri kokoaa näyttelyitä, opastuksia ja esityksiä päivämäärineen.",
     "Paikallinen ruokaperinne, satama ja keskustan ostosalueet tarjoavat kaupunkimaista valinnanvaraa, vaikka oma asuinalue ratkaisee palvelujen läheisyyden.",
     "Ravintoloita, baareja ja kulttuuri-iltoja löytyy, mutta tarjonta ei muodosta Benidormin kaltaista yöelämäkeskittymää.",
     "Historiallisen keskustan nähtävyyskierros sopii käveltäväksi, mutta rannat ja kunnan reuna-alueet ovat eri etäisyyksillä.",
@@ -169,7 +169,7 @@ const profileDescriptions = {
   aguilas: [
     "Kunnan matkailuportaali kokoaa kaupunkirantoja ja poukamia, ja rannikkoretkiä täydentävät kallioiset maisemat.",
     "San Juanin linna, vanha kasino ja Hornillon teollinen satamaperintö antavat Águilasille monipuolisen paikallishistorian.",
-    "Kunnan agenda ja tunnettu Carnaval tuovat tapahtumatarjontaan vahvan perinteen; seuraavan talven päivät ja ohjelma on silti vahvistettava erikseen.",
+    "Karnevaali on kaupungin vahva perinne. Vuoden tapahtumapäivät ja ohjelma löytyvät järjestäjän kalenterista, kun ne on julkaistu.",
     "Matkailuportaali esittelee paikallista kala- ja riisiruokakulttuuria sekä ravintoloita, joiden aukiolo on syytä tarkistaa talvikaudella.",
     "Ravintolaillat ja juhlat tarjoavat vaihtoehtoja, mutta kokonaisuus on rannikkokaupungin mittakaavassa.",
     "Keskustan ja sataman nähtävyydet ovat paikallisesti saavutettavissa, mutta eri rannat ja poukamat eivät ole yhden kävelyalueen sisällä.",
@@ -205,7 +205,7 @@ const profileDescriptions = {
   vera: [
     "Vera Playa tarjoaa pitkän rannikon ja useita ranta-alueita, mutta ne ovat erillään Veran historiallisesta kaupunkikeskuksesta. Rantapalvelut ovat osin kausiluonteisia.",
     "Veran keskustan aukioita, kirkko-linnoitusta ja muita kohteita voi kiertää kunnan matkailureiteillä; osa reiteistä voi vaatia ajoneuvoa.",
-    "Kunnan matkailusivulla julkaistiin kulttuuriohjelmaa vuoden 2026 viimeiselle neljännekselle. Se on päivätty esimerkki, ei lupaus tulevan talven ohjelmasta.",
+    "Kunnan matkailusivulla julkaistiin kulttuuriohjelmaa vuoden 2026 viimeiselle neljännekselle. Tarkista oman matkasi ohjelma kunnan ajantasaisesta kalenterista.",
     "Kunnan hakemistossa ravintoloita on sekä vanhassa keskustassa että rannikon alueilla. Valinta ja aukiolo riippuvat siitä, kummassa ympäristössä asut.",
     "Rannikolta löytyy iltaelämän ja ravintoloiden hakemistomerkintöjä, mutta niiden määrä ja talvikauden aukiolo on varmistettava erikseen.",
     "Historiallinen keskusta tarjoaa oman kävely-ympäristönsä. Vera Playa on erillinen rannikkoalue, joten näiden väliä ei pidä laskea kävelyetäisyydeksi.",
@@ -223,7 +223,7 @@ const profileDescriptions = {
   valencia: [
     "Kaupunkirannat, Turian viheralueet ja erillinen Albuferan luonnonpuisto tarjoavat monipuolisia ulkoilukohteita eri puolilla kaupunkia ja sen lähialuetta.",
     "Historiallinen keskusta, arkeologiset kohteet, taidemuseot ja modernit kulttuuripaikat tekevät tarjonnasta poikkeuksellisen laajan.",
-    "Kaupungin laaja tapahtumakalenteri ja suuret vuosittaiset juhlat tarjoavat ohjelmaa eri aikoina. Tulevan talven päivät ja tapahtumapaikat on tarkistettava.",
+    "Kaupungin laaja tapahtumakalenteri ja suuret vuosittaiset juhlat tarjoavat ohjelmaa eri aikoina. Tarkista päivät ja tapahtumapaikat kaupungin ajantasaisesta kalenterista.",
     "Keskustan markkinat, ravintolat ja eri kaupunginosien ostosalueet tarjoavat paljon vaihtoehtoja. Valikoiman käytännöllisyys riippuu asuinalueesta.",
     "Valenciassa on suurkaupungin ravintola-, baari- ja kulttuuritarjontaa useissa kaupunginosissa. Rauhallinen tai vilkas ilta riippuu aluevalinnasta.",
     "Historiallinen keskusta on käveltävä, mutta ranta-alueet ja Albufera ovat erillisiä kohteita. Kävelyn rinnalla tarvitaan usein joukkoliikennettä.",
@@ -482,7 +482,7 @@ export const DESTINATION_SCORE_RECORDS = Object.freeze(scoreRows.map(([id, regio
     const categoryId = DESTINATION_SCORE_CATEGORY_IDS[index];
     const isUnassessedEvent = categoryId === "events" && score === null && unassessedEventIds.has(id);
     const scope = categoryId === "events"
-      ? "Tapahtumaprofiili on toimituksellinen yleiskuva, ei tulevan talven ohjelmalupaus. Vuoden 2026 talvikauden esimerkit ovat historiallisia; tarkista tulevat päivät virallisesta kalenterista."
+      ? "Tapahtuma-arvio kuvaa kohteen tarjontaa yleisellä tasolla. Päivätyt esimerkit koskevat niissä ilmoitettuja ajankohtia. Tarkista oman matkasi tapahtumapäivät järjestäjän kalenterista."
       : "Toimituksellinen yleiskuva kohteen tarjonnasta. Kaupunginosat, etäisyydet, aukiolot ja saavutettavuus vaihtelevat; tarkista yksittäinen kohde ja matkustusajankohta alkuperäislähteestä.";
     return Object.freeze({
       categoryId,
