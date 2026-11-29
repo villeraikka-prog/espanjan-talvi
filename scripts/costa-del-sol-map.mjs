@@ -21,6 +21,14 @@ const marbellaEsteponaBus = "https://malaga.avanzagrupo.com/es/itinerarios-y-hor
 const esteponaBuses = "https://malaga.avanzagrupo.com/es/transporte-urbano-de-estepona";
 const esteponaOldTown = "https://turismo.estepona.es/lugares/ruta-rincones-con-encanto/";
 const esteponaPort = "https://turismo.estepona.es/lugares/puerto-deportivo/";
+const nerjaBus = "https://www.alsa.com/en/coach/malaga-nerja";
+const nerjaLocalBus = "https://visitanerja.es/establecimientos/autobus-urbano-linea-azul/";
+const nerjaGuide = "https://visitanerja.es/atracciones/balcon-de-europa/";
+const rinconBus = "https://siu.ctmam.ctan.es/es/horarios_lineas_tabla.php?linea=19";
+const rinconGuide = "https://www.turismoenrincon.es/descubre-rincon-de-la-victoria/rincon-de-la-victoria";
+const rinconBeaches = "https://turismoenrincon.es/descubre-rincon-de-la-victoria/playas";
+const laCalaGuide = "https://turismoenrincon.es/descubre-rincon-de-la-victoria/la-cala-del-moral";
+const elCantal = "https://www.turismoenrincon.es/al-aire-libre-rincon-de-la-victoria/acantilados";
 
 const centroAlameda = {
   id: "centro-alameda",
@@ -78,29 +86,50 @@ const esteponaBusStation = {
   links: [[airportBuses, "Aenan lentoasemabussit"], ["https://malaga.avanzagrupo.com/es/destinos/estepona", "Avanzan Esteponan asematiedot"], [esteponaBuses, "Esteponan paikallisbussit"]],
 };
 
+const nerjaBusStation = {
+  id: "avenida-pescia",
+  name: "Avenida de Pescia, Nerjan bussipysäkki",
+  kind: "transfer",
+  category: "Kaukoliikenteen bussipysäkki",
+  coordinates: [-3.87726, 36.75130],
+  description: "Alsan bussit pysähtyvät Avenida de Pescialla keskustan pohjoislaidalla. Katso ensin suora vuoro lentoasemalta. Jos sopivaa vuoroa ei ole, etsi yhteys Málagan linja-autoasemalta.",
+  links: [[nerjaBus, "Alsan Málaga–Nerja-reitti"], [airportBuses, "Aenan lentoasemabussit"]],
+};
+const rinconTownHall = {
+  id: "ayuntamiento",
+  name: "Ayuntamiento, Rincónin keskusta",
+  kind: "transfer",
+  category: "Keskustan bussipysäkki",
+  coordinates: [-4.28521, 36.71516],
+  description: "M-160 pysähtyy Ayuntamiento-pysäkillä Málagan suuntaan. Jos yövyt keskustan rantakadun varrella, tarkista tämä pysäkki paluumatkaa varten. Málagasta tullessa vertaa Iglesia- ja Jardines de la Estación -pysäkkejä majoitusosoitteesi mukaan.",
+  links: [[rinconBus, "M-160:n aikataulu ja pysäkit"], [rinconGuide, "Rincón de la Victorian kohdeopas"]],
+};
+
 // Extents match the IGNBaseTodo WMS exports in EPSG:4326, with longitude first.
 const views = [
   {
-    id: "yleiskuva", label: "Yleiskuva", image: "overview", title: "Lentoasema, C1-asemat ja läntisen rannikon bussit",
-    bounds: [-5.19, 36.393, -4.37, 36.755], dimensions: [1200, 680],
-    alt: "Málaga ja lentoasema idässä, Torremolinos, Benalmádena ja Fuengirola niiden lounaispuolella sekä Marbella ja Estepona lännessä.",
-    intro: "C1 yhdistää lentoaseman Málagan keskustaan, Torremolinosiin, Benalmádenaan ja Fuengirolaan. Marbellaan ja Esteponaan voit jatkaa lentoasemalta Avanzan bussilla.",
+    id: "yleiskuva", label: "Yleiskuva", image: "overview", title: "Lentoasema, C1-asemat ja bussiyhteydet",
+    bounds: [-5.235, 36.360, -3.780, 36.900], dimensions: [1440, 700],
+    alt: "Lännessä Estepona, Marbella ja C1:n rannikkokohteet. Málaga ja lentoasema ovat keskellä, Rincón de la Victoria ja Nerja idässä.",
+    intro: "C1 yhdistää lentoaseman Málagan keskustaan ja Fuengirolaan. Marbellaan, Esteponaan ja Nerjaan voit etsiä bussivuoroa lentoasemalta. Rincón de la Victoriaan voit jatkaa Málagasta M-160-bussilla.",
     places: [
       {
         id: "lentoasema",
         name: "Málagan lentoasema (AGP)",
         kind: "airport",
         coordinates: [-4.49019, 36.67770],
-        offset: [-20, 7],
-        description: "C1 kulkee lentoasemalta Málagan keskustaan tai Fuengirolan suuntaan. Marbellaan ja Esteponaan lähtevien bussien pysäkit ja yhteydet löydät Aenan bussioppaasta.",
+        offset: [-9, -25],
+        description: "C1 kulkee lentoasemalta Málagan keskustaan tai Fuengirolan suuntaan. Aenan bussioppaasta löydät lentoasemayhteydet Marbellaan, Esteponaan ja Nerjaan.",
         links: [[airportTrains, "Aenan ohje junalle"], [c1Timetable, "C1-junan aikataulu"], [cercanias, "Renfen lähijunakartta"], [airportBuses, "Aenan lentoasemabussit"]],
       },
-      { ...centroAlameda, offset: [-1, 3] },
-      { ...fuengirolaStation, offset: [10, 17] },
-      { ...torremolinosStation, id: "torremolinos", offset: [9, 30], links: [["#kartta-torremolinos", "Torremolinosin lähikartta"], ...torremolinosStation.links] },
-      { ...arroyoStation, id: "benalmadena", offset: [-48, -2], links: [["#kartta-benalmadena", "Benalmádenan lähikartta"], ...arroyoStation.links] },
-      { ...marbellaBusStation, id: "marbella", offset: [0, -8], links: [["#kartta-marbella", "Marbellan lähikartta"], ...marbellaBusStation.links] },
-      { ...esteponaBusStation, id: "estepona", offset: [0, -6], links: [["#kartta-estepona", "Esteponan lähikartta"], ...esteponaBusStation.links] },
+      { ...centroAlameda, offset: [18, 15] },
+      { ...fuengirolaStation, offset: [-7, 27] },
+      { ...torremolinosStation, id: "torremolinos", offset: [6, 31], links: [["#kartta-torremolinos", "Torremolinosin lähikartta"], ...torremolinosStation.links] },
+      { ...arroyoStation, id: "benalmadena", offset: [-39, -13], links: [["#kartta-benalmadena", "Benalmádenan lähikartta"], ...arroyoStation.links] },
+      { ...marbellaBusStation, id: "marbella", offset: [0, 10], links: [["#kartta-marbella", "Marbellan lähikartta"], ...marbellaBusStation.links] },
+      { ...esteponaBusStation, id: "estepona", offset: [0, -4], links: [["#kartta-estepona", "Esteponan lähikartta"], ...esteponaBusStation.links] },
+      { ...nerjaBusStation, id: "nerja", offset: [-5, 0], links: [["#kartta-nerja", "Nerjan lähikartta"], ...nerjaBusStation.links] },
+      { ...rinconTownHall, id: "rincon-de-la-victoria", offset: [29, 20], links: [["#kartta-rincon-de-la-victoria", "Rincón de la Victorian lähikartta"], ...rinconTownHall.links] },
     ],
   },
   {
@@ -456,6 +485,122 @@ const views = [
         offset: [-14, 7],
         description: "Poukamaranta sataman länsipuolella. Jos aiot käydä täällä useimpina päivinä, vertaa sataman lähimajoituksia keskustan La Radan rannan vaihtoehtoihin.",
         links: [["https://turismo.estepona.es/lugares/playa-del-cristo/", "Playa del Criston rantatiedot"]],
+      },
+    ],
+  },
+  {
+    id: "nerja", label: "Nerja", image: "nerja", title: "Nerjan bussipysäkit, keskusta ja rannat",
+    bounds: [-3.900, 36.733, -3.853, 36.763], dimensions: [1200, 800],
+    alt: "Avenida de Pescian kaukoliikenteen pysäkki pohjoisessa, La Torrecilla lännessä, Balcón de Europa keskellä ja Burriana idässä.",
+    intro: "Vanhakaupunki sopii, jos haluat illalliselle ja rannalle jalan. La Torrecillan suunnalla ranta on lähellä myös keskustan länsipuolella. Burrianasta keskustaan palatessa kannattaa katsoa kävelyreitin nousu.",
+    places: [
+      { ...nerjaBusStation, offset: [-8, -12] },
+      {
+        id: "el-chaparil",
+        name: "El Chaparil, paikallisbussi",
+        kind: "transfer",
+        category: "Paikallisbussin lähtöpysäkki",
+        coordinates: [-3.88480, 36.74526],
+        offset: [-22, -10],
+        description: "Nerjan paikallisbussin (Línea Azul) lähtö- ja päätepysäkki keskustan länsipuolella. Tarkista vuorot kaupungin oppaasta. Málagaan lähtevää Alsan bussia varten mene Avenida de Pescialle.",
+        links: [[nerjaLocalBus, "Paikallisbussin pysäkkitiedot ja aikataulu"]],
+      },
+      {
+        id: "balcon-de-europa",
+        name: "Vanhakaupunki ja Balcón de Europa",
+        kind: "stay",
+        coordinates: [-3.87551, 36.74433],
+        offset: [-15, 21],
+        description: "Katso majoitusta Balcón de Europan ja vanhankaupungin kävelykatujen ympäriltä, jos haluat ravintolat ja keskustan pienet rannat lähelle. Tarkista viimeinen osuus bussipysäkiltä laukkujen kanssa.",
+        links: [[nerjaGuide, "Balcón de Europan virallinen opas"], ["https://www.spain.info/es/destino/nerja/", "Nerjan kohdeopas"]],
+      },
+      {
+        id: "la-torrecilla",
+        name: "Playa de la Torrecilla",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-3.88359, 36.74172],
+        offset: [-27, 24],
+        description: "Keskustan länsipuolen kaupunkiranta. Vertaile rannan ja El Chaparilin välisiä majapaikkoja, jos haluat kävellä sekä uimaan että keskustan palveluihin.",
+        links: [["https://www.spain.info/es/playa/torrecilla/", "La Torrecillan rantatiedot"]],
+      },
+      {
+        id: "calahonda",
+        name: "Playa de Calahonda",
+        kind: "beach",
+        coordinates: [-3.87514, 36.74494],
+        offset: [24, 17],
+        description: "Pieni poukama Balcón de Europan alapuolella. Katso kulkureitti alas rannalle etukäteen, jos haluat välttää jyrkkiä osuuksia.",
+        links: [["https://www.spain.info/es/playa/calahonda-nerja/", "Calahondan rantatiedot"]],
+      },
+      {
+        id: "burriana",
+        name: "Playa de Burriana",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-3.86636, 36.75040],
+        offset: [14, 4],
+        description: "Rantakadun ympäristö sopii, jos vietät useimmat päivät rannalla. Jos käyt usein vanhassakaupungissa, vertaa eri majoitusosoitteiden kävelyreittejä ja nousua rannalta.",
+        links: [["https://visitanerja.es/atracciones/playa-de-burriana/", "Burrianan virallinen rantaopas"]],
+      },
+    ],
+  },
+  {
+    id: "rincon-de-la-victoria", label: "Rincón de la Victoria", image: "rincon-de-la-victoria", title: "Rincón de la Victorian bussipysäkit ja rannat",
+    bounds: [-4.330, 36.698, -4.255, 36.741], dimensions: [1200, 800],
+    alt: "La Cala del Moral lännessä, El Cantal sen ja Rincónin keskustan välissä sekä Gran Sol keskustan pohjoispuolella.",
+    intro: "Valitse Rincónin keskustasta majoitus Avenida del Mediterráneon ja rantakadun välistä, jos haluat bussin ja rannan lähelle. La Cala del Moral on toinen käveltävä tukikohta. Rantareitti yhdistää alueet El Cantalin tunnelien kautta.",
+    places: [
+      {
+        id: "iglesia-la-cala",
+        name: "Iglesia La Cala (Serramar)",
+        kind: "transfer",
+        category: "Bussipysäkki",
+        coordinates: [-4.30785, 36.71530],
+        offset: [-12, -24],
+        description: "M-160:n pysäkki La Cala del Moralin keskustassa. Katso reittikartasta pysäkin puoli: vastasuunnan pysäkki on hieman eri kohdassa Avenida de Málagalla.",
+        links: [[rinconBus, "M-160:n aikataulu ja pysäkit"], [laCalaGuide, "La Cala del Moralin alueopas"]],
+      },
+      {
+        id: "posada-del-mar",
+        name: "Posada del Mar (La Aurora)",
+        kind: "transfer",
+        category: "Bussipysäkki",
+        coordinates: [-4.29209, 36.71611],
+        offset: [-8, -20],
+        description: "M-160:n pysäkki Rincónin keskustan länsilaidalla. Tarkista tämä pysäkki, jos majoituksesi on El Cantalin ja keskustan välisellä rantaosuudella.",
+        links: [[rinconBus, "M-160:n aikataulu ja pysäkit"], [elCantal, "El Cantalin rantareitti"]],
+      },
+      { ...rinconTownHall, offset: [2, 21] },
+      {
+        id: "gran-sol",
+        name: "Gran Sol (Cotomar)",
+        kind: "transfer",
+        category: "Bussin päätepysäkki",
+        coordinates: [-4.28018, 36.71765],
+        offset: [20, -31],
+        description: "M-160:n Cotomarin päätepysäkki. Käytä sitä, jos majoituksesi on Gran Solin ympäristössä. Tarkista majoitusosoitteen korkeusero rantaan ja sopiva kävelyreitti ennen varausta.",
+        links: [[rinconBus, "M-160:n aikataulu ja pysäkit"]],
+      },
+      {
+        id: "la-cala-del-moral",
+        name: "La Cala del Moral",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-4.30550, 36.71420],
+        offset: [-10, 22],
+        description: "Yövy Avenida de Málagan ja rantakadun välissä, jos haluat yhdistää rantapäivän bussiretkeen Málagaan. Idässä El Cantalin rantareitti vie jalan Rincónin puolelle.",
+        links: [[laCalaGuide, "La Cala del Moralin alueopas"], [elCantal, "El Cantalin rantareitti"]],
+      },
+      {
+        id: "playa-rincon",
+        name: "Playa de Rincón ja Paseo Virgen del Carmen",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-4.28083, 36.71417],
+        offset: [27, 22],
+        description: "Rincónin keskustan pitkä ranta ja kävelykatu. Valitse majapaikka sen mukaan, haluatko olla lähellä keskustan pysäkkejä vai El Cantalin suuntaan jatkuvaa rantareittiä.",
+        links: [[rinconBeaches, "Rincón de la Victorian rantaopas"], ["https://turismoenrincon.es/paseo-maritimo-virgen-del-carmen-de-rincon-de-la-victoria", "Paseo Virgen del Carmenin opas"]],
       },
     ],
   },
