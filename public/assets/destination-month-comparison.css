@@ -1,0 +1,85 @@
+.destination-month-comparison {
+  scroll-margin-block-start: 1rem;
+}
+
+.destination-month-comparison__controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem .75rem;
+  margin: .7rem 0;
+}
+
+.destination-month-comparison__controls label {
+  display: grid;
+  gap: .25rem;
+  color: var(--ink-soft);
+  font-size: .85rem;
+  font-weight: 650;
+}
+
+.destination-month-comparison__controls select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .35rem .45rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--white);
+}
+
+.destination-month-comparison__controls select:focus-visible,
+.destination-month-comparison summary:focus-visible,
+.destination-month-comparison .table-wrap:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.destination-month-comparison__table {
+  margin-bottom: .65rem;
+}
+
+.destination-month-comparison__table th,
+.destination-month-comparison__table td {
+  min-width: 0;
+  padding: .55rem .4rem;
+  vertical-align: middle;
+}
+
+.destination-month-comparison__table th:not(:first-child),
+.destination-month-comparison__table td {
+  width: 25%;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.destination-month-comparison__table tbody th {
+  color: var(--ink-soft);
+  font-size: .85rem;
+}
+
+.destination-month-comparison summary {
+  width: fit-content;
+  padding-block: .4rem;
+  color: var(--green);
+  cursor: pointer;
+}
+
+.destination-month-comparison .table-wrap {
+  margin: .35rem 0 0;
+}
+
+.destination-month-comparison .table-wrap td {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.destination-month-comparison__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
