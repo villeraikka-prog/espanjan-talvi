@@ -44,6 +44,15 @@ const sanPedroAirportBus = "https://malaga.avanzagrupo.com/es/itinerarios-y-hora
 const sanPedroBuses = "https://malaga.avanzagrupo.com/es/destinos/san-pedro-de-alcantara";
 const sanPedroGuide = "https://turismo.marbella.es/images/media/attachments/area-profesional/material-turistico/la_colonia_san_pedro.pdf";
 const sanPedroPromenade = "https://turismo.marbella.es/servicios/ruta-fotografica-de-marbella/paseo-maritimo-de-san-pedro-alcantara.html";
+const manilvaBus = "https://malaga.avanzagrupo.com/es/itinerarios-y-horarios/lineas/24o-m240-estepona-la-linea";
+const casaresBus = "https://malaga.avanzagrupo.com/es/itinerarios-y-horarios/lineas/077-l77-hospital-costa-del-sol-estepona-casares";
+const casaresBeaches = "https://www.casares.es/turismo/playas-2/";
+const casaresCoastalWalk = "https://www.casares.es/2023/01/16/casares-ya-tiene-lista-su-franja-completa-de-la-senda-litoral/";
+const casaresPerlaWalk = "https://www.casares.es/2025/06/12/mejora-el-alumbrado-publico-en-el-paseo-de-la-perla-y-el-puente-de-la-jordana/";
+const manilvaGuide = "https://blog.visitacostadelsol.com/es/manilva";
+const manilvaBeaches = "https://manilva.es/las-playas-de-manilva/";
+const sabinillasGuide = "https://manilva.es/turismo/punto-de-informacion-turistica-en-sabinillas/";
+const duquesaOffice = "https://www.spain.info/es/info/oficina-municipal-turismo-manilva/";
 
 const centroAlameda = {
   id: "centro-alameda",
@@ -158,35 +167,56 @@ const sanPedroTerminal = {
   links: [[sanPedroAirportBus, "L-628:n lentoasemavuorot"], [sanPedroBuses, "Avanzan terminaali- ja reittitiedot"]],
 };
 
+const casaresJunction = {
+  id: "cruce-casares",
+  name: "Cruce Casares (4123)",
+  kind: "transfer",
+  category: "Rannikon bussipysäkki",
+  coordinates: [-5.21551, 36.38094],
+  description: "M-240:n ja L-77:n pysäkki Casares Costassa. L-77 jatkaa myös sisämaan Casaresin kylään. Tarkista ajosuunnan pysäkkipuoli ja jalankulkureitti majapaikkaan ennen lähtöä.",
+  links: [[manilvaBus, "M-240:n pysäkit ja aikataulu"], [casaresBus, "L-77:n pysäkit ja aikataulu"]],
+};
+const sabinillasCentreStop = {
+  id: "sabinillas-centro",
+  name: "Sabinillas Centro (2192)",
+  kind: "transfer",
+  category: "Keskustan bussipysäkki",
+  coordinates: [-5.22766, 36.36788],
+  description: "M-240:n pysäkki San Luis de Sabinillasin keskustassa. Tämä on vaihtoehto myös Marina de Casaresin länsipäähän, josta pääsee rantareittiä ja Río Manilvan siltaa pitkin Sabinillasiin.",
+  links: [[manilvaBus, "M-240:n pysäkit ja aikataulu"]],
+};
+
 // Extents match the IGNBaseTodo WMS exports in EPSG:4326, with longitude first.
 const views = [
   {
     id: "yleiskuva", label: "Yleiskuva", image: "overview", title: "Lentoasema, C1-asemat ja bussiyhteydet",
-    bounds: [-5.235, 36.360, -3.780, 36.900], dimensions: [1440, 700],
-    alt: "Kohteet Esteponasta Nerjaan. San Pedro Alcántara on Marbellan länsipuolella ja La Cala de Mijas Marbellan ja Fuengirolan välissä.",
-    intro: "C1 yhdistää lentoaseman Málagan keskustaan ja Fuengirolaan. Marbellaan, San Pedro Alcántaraan, Esteponaan ja Nerjaan voit etsiä lentoasemabussia. La Cala de Mijasiin jatkat bussilla Fuengirolasta. Rincón de la Victoriaan, Torre del Mariin ja Torrox Costaan pääset bussilla Málagasta.",
+    bounds: [-5.320, 36.300, -3.775, 36.915], dimensions: [1440, 840],
+    alt: "Kohteet Manilvan rannikolta Nerjaan. Casares Costa ja Sabinillas ovat Esteponan länsipuolella, Nerja Málagan itäpuolella.",
+    intro: "C1 yhdistää lentoaseman Málagan keskustaan ja Fuengirolaan. Marbellaan, San Pedro Alcántaraan, Esteponaan ja Nerjaan voit etsiä lentoasemabussia. Esteponasta jatkat M-240:llä kohti Casares Costaa ja Manilvan rannikkoa. La Cala de Mijasiin jatkat bussilla Fuengirolasta. Rincón de la Victoriaan, Torre del Mariin ja Torrox Costaan pääset bussilla Málagasta.",
     places: [
       {
         id: "lentoasema",
         name: "Málagan lentoasema (AGP)",
         kind: "airport",
         coordinates: [-4.49019, 36.67770],
-        offset: [-9, -25],
+        offset: [-8, -23],
         description: "C1 kulkee lentoasemalta Málagan keskustaan tai Fuengirolan suuntaan. Aenan bussioppaasta löydät lentoasemayhteydet Marbellaan, Esteponaan ja Nerjaan.",
         links: [[airportTrains, "Aenan ohje junalle"], [c1Timetable, "C1-junan aikataulu"], [cercanias, "Renfen lähijunakartta"], [airportBuses, "Aenan lentoasemabussit"]],
       },
-      { ...centroAlameda, offset: [18, 15] },
-      { ...fuengirolaStation, offset: [-7, 27] },
-      { ...torremolinosStation, id: "torremolinos", offset: [6, 31], links: [["#kartta-torremolinos", "Torremolinosin lähikartta"], ...torremolinosStation.links] },
-      { ...arroyoStation, id: "benalmadena", offset: [-39, -13], links: [["#kartta-benalmadena", "Benalmádenan lähikartta"], ...arroyoStation.links] },
-      { ...marbellaBusStation, id: "marbella", offset: [0, 10], links: [["#kartta-marbella", "Marbellan lähikartta"], ...marbellaBusStation.links] },
-      { ...esteponaBusStation, id: "estepona", offset: [0, -4], links: [["#kartta-estepona", "Esteponan lähikartta"], ...esteponaBusStation.links] },
-      { ...nerjaBusStation, id: "nerja", offset: [-5, 0], links: [["#kartta-nerja", "Nerjan lähikartta"], ...nerjaBusStation.links] },
-      { ...rinconTownHall, id: "rincon-de-la-victoria", offset: [29, 20], links: [["#kartta-rincon-de-la-victoria", "Rincón de la Victorian lähikartta"], ...rinconTownHall.links] },
-      { ...torreDelMarStation, id: "torre-del-mar", offset: [-4, -18], links: [["#kartta-torre-del-mar", "Torre del Marin lähikartta"], ...torreDelMarStation.links] },
-      { ...torroxEmpalme, id: "torrox-costa", offset: [8, 47], links: [["#kartta-torrox-costa", "Torrox Costan lähikartta"], ...torroxEmpalme.links] },
-      { ...laCalaCentreStop, id: "la-cala-de-mijas", offset: [-50, -62], links: [["#kartta-la-cala-de-mijas", "La Cala de Mijasin lähikartta"], ...laCalaCentreStop.links] },
-      { ...sanPedroTerminal, id: "san-pedro-alcantara", offset: [-25, -28], links: [["#kartta-san-pedro-alcantara", "San Pedro Alcántaran lähikartta"], ...sanPedroTerminal.links] },
+      { ...centroAlameda, offset: [20, -27] },
+      { ...fuengirolaStation, offset: [13, 18] },
+      { ...torremolinosStation, id: "torremolinos", offset: [0, 1], links: [["#kartta-torremolinos", "Torremolinosin lähikartta"], ...torremolinosStation.links] },
+      { ...arroyoStation, id: "benalmadena", offset: [-39, -26], links: [["#kartta-benalmadena", "Benalmádenan lähikartta"], ...arroyoStation.links] },
+      { ...marbellaBusStation, id: "marbella", offset: [20, -8], links: [["#kartta-marbella", "Marbellan lähikartta"], ...marbellaBusStation.links] },
+      { ...esteponaBusStation, id: "estepona", offset: [24, 15], links: [["#kartta-estepona", "Esteponan lähikartta"], ...esteponaBusStation.links] },
+      { ...nerjaBusStation, id: "nerja", offset: [-1, -16], links: [["#kartta-nerja", "Nerjan lähikartta"], ...nerjaBusStation.links] },
+      { ...rinconTownHall, id: "rincon-de-la-victoria", offset: [2, 12], links: [["#kartta-rincon-de-la-victoria", "Rincón de la Victorian lähikartta"], ...rinconTownHall.links] },
+      { ...torreDelMarStation, id: "torre-del-mar", offset: [-1, -20], links: [["#kartta-torre-del-mar", "Torre del Marin lähikartta"], ...torreDelMarStation.links] },
+      { ...torroxEmpalme, id: "torrox-costa", offset: [-2, 18], links: [["#kartta-torrox-costa", "Torrox Costan lähikartta"], ...torroxEmpalme.links] },
+      { ...laCalaCentreStop, id: "la-cala-de-mijas", offset: [-16, 27], links: [["#kartta-la-cala-de-mijas", "La Cala de Mijasin lähikartta"], ...laCalaCentreStop.links] },
+      { ...sanPedroTerminal, id: "san-pedro-alcantara", offset: [-1, -11], links: [["#kartta-san-pedro-alcantara", "San Pedro Alcántaran lähikartta"], ...sanPedroTerminal.links] },
+      { ...casaresJunction, id: "casares-costa", offset: [1, -39], links: [["#kartta-casares-costa", "Casares Costan lähikartta"], ...casaresJunction.links] },
+      { ...sabinillasCentreStop, id: "manilva", offset: [3, -2], links: [["#kartta-manilva", "Sabinillasin ja La Duquesan lähikartta"], ...sabinillasCentreStop.links] },
     ],
   },
   {
@@ -888,6 +918,118 @@ const views = [
         offset: [-18, 20],
         description: "Ranta La Salidan länsipuolella Linda Vistan suunnalla. Jos valitset majoituksen täältä, vertaa reittiä ruokakauppaan ja terminaaliin. Rantakatu on kätevä silloin, kun liikut rantojen välillä.",
         links: [["https://turismo.marbella.es/vive/mar/playas/linda-vista.html", "Linda Vistan rantaopas"], [sanPedroPromenade, "San Pedron rantakatu"]],
+      },
+    ],
+  },
+  {
+    id: "casares-costa", label: "Casares Costa", image: "casares-costa", title: "Casares Costan bussit, majoitusalueet ja rannat",
+    bounds: [-5.240, 36.362, -5.204, 36.392], dimensions: [1200, 800],
+    alt: "Cruce Casares on rannikon päätien varrella. Playa Chica ja La Perla ovat Playa Anchasta itään. Sabinillas on lännessä Río Manilvan toisella puolella.",
+    intro: "Marina de Casares sopii, jos haluat rannalle ja jalkaisin Sabinillasiin. La Perla de la Bahían suunnalta pääset rantareitille Playa Chican luo. Vertaa ennen varausta kävelyä kauppaan ja lähtösuunnan bussipysäkille.",
+    places: [
+      { ...casaresJunction, offset: [-5, -16] },
+      {
+        id: "marina-de-casares",
+        name: "Marina de Casares",
+        kind: "stay",
+        coordinates: [-5.22569, 36.37453],
+        offset: [-3, 0],
+        description: "Rantakortteleita Playa Anchan länsipäässä. Jos haluat käydä Sabinillasissa jalan, valitse osoite, josta pääset rantareitille ja Río Manilvan ylittävälle kävelysillalle.",
+        links: [[casaresCoastalWalk, "Casaresin rantareitti ja kävelysilta"], ["#kartta-manilva", "Sabinillasin lähikartta"]],
+      },
+      {
+        id: "playa-ancha",
+        name: "Playa Ancha",
+        kind: "beach",
+        coordinates: [-5.21944, 36.37722],
+        offset: [-13, 0],
+        description: "Pitkä ranta Marina de Casaresin edustalla. Senda Litoral jatkuu Arroyo Parrillan kävelysillan kautta Playa Chicalle.",
+        links: [[casaresBeaches, "Casaresin virallinen rantaopas"], [casaresCoastalWalk, "Kävelyreitti Playa Chicalle"]],
+      },
+      {
+        id: "perla-de-la-bahia",
+        name: "La Perla de la Bahía",
+        kind: "stay",
+        coordinates: [-5.21330, 36.38107],
+        offset: [17, 0],
+        description: "Rantamajoitusta Playa Chican ja Torre de la Salin suunnalla. Täältä on helppo lähteä rantakävelylle. Tarkista kauppareitti ja kulku Cruce Casaresin pysäkille erikseen.",
+        links: [[casaresPerlaWalk, "Casaresin kunnan kuvaus La Perlan rantareitistä"]],
+      },
+      {
+        id: "playa-chica",
+        name: "Playa Chica",
+        kind: "beach",
+        coordinates: [-5.21652, 36.37976],
+        offset: [3, 16],
+        description: "Pieni ranta Playa Anchan ja Torre de la Salin välissä. Rannalle kuljetaan jalan. Käytä Senda Litoral -rantareittiä, jos tulet Marina de Casaresin suunnalta.",
+        links: [[casaresBeaches, "Playa Chica Casaresin rantaoppaassa"]],
+      },
+      { ...sabinillasCentreStop, offset: [0, -1], links: [...sabinillasCentreStop.links, ["#kartta-manilva", "Sabinillasin ja La Duquesan lähikartta"]] },
+    ],
+  },
+  {
+    id: "manilva", label: "Sabinillas ja La Duquesa", image: "manilva", title: "Manilvan rannikon bussit, majoitusalueet ja rannat",
+    bounds: [-5.258, 36.338, -5.203, 36.383], dimensions: [1200, 800],
+    alt: "Sabinillas on pohjoisessa, Puerto de la Duquesa sen eteläpuolella ja El Castillo kauempana lounaassa.",
+    intro: "Valitse Sabinillasin keskusta, jos arjen ostokset ja bussimatkat painavat eniten. La Duquesan satamakorttelit sopivat rantakävelyihin ja ravintoloihin, El Castillo puolestaan Playa de la Duquesan lähelle. Valitse pysäkki majoitusosoitteen mukaan.",
+    places: [
+      { ...sabinillasCentreStop, offset: [-14, -5] },
+      {
+        id: "puerto-la-duquesa-pysakki",
+        name: "Puerto La Duquesa (4124)",
+        kind: "transfer",
+        category: "Rannikon bussipysäkki",
+        coordinates: [-5.23207, 36.35791],
+        offset: [-27, -4],
+        description: "M-240:n pysäkki päätien varrella sataman kohdalla. Tarkista Avanzalta oikea pysäkkipuoli ja jalankulkureitti majoitukseen, jos saavut matkalaukkujen kanssa.",
+        links: [[manilvaBus, "M-240:n pysäkit ja aikataulu"], [duquesaOffice, "La Duquesan matkailutoimiston sijainti"]],
+      },
+      {
+        id: "castillo",
+        name: "Castillo (4125)",
+        kind: "transfer",
+        category: "Rannikon bussipysäkki",
+        coordinates: [-5.23518, 36.35122],
+        offset: [-6, 7],
+        description: "M-240:n pysäkki El Castillon puolella La Duquesan satamasta lounaaseen. Tarkista tämä pysäkki, jos majapaikkasi on El Castillon rantakadun suunnalla.",
+        links: [[manilvaBus, "M-240:n pysäkit ja aikataulu"]],
+      },
+      {
+        id: "sabinillas-keskusta",
+        name: "Sabinillasin keskusta ja Plaza del Cali",
+        kind: "stay",
+        coordinates: [-5.22536, 36.36616],
+        offset: [13, -17],
+        description: "Katso majoitusta Sabinillas Centro -pysäkin ja Paseo Marítimon välistä, jos haluat yhdistää arjen asioinnin ja rantapäivät. Plaza del Cali on maamerkki rantakadulla.",
+        links: [[sabinillasGuide, "Sabinillasin matkailuneuvonnan sijainti"], [manilvaGuide, "Manilvan virallinen kohdeopas"]],
+      },
+      {
+        id: "puerto-de-la-duquesa",
+        name: "Puerto de la Duquesan satamakorttelit",
+        kind: "stay",
+        coordinates: [-5.23076, 36.35745],
+        offset: [6, -10],
+        description: "Katso majoitusta satama-altaan lähellä, jos haluat kävellä rantaan ja syömään. Jos aiot liikkua usein bussilla, tarkista osoitteesta reitti päätien pysäkille erikseen.",
+        links: [[manilvaGuide, "Manilvan virallinen kohdeopas"], [duquesaOffice, "La Duquesan matkailutoimisto"]],
+      },
+      {
+        id: "playa-de-sabinillas",
+        name: "Playa de Sabinillas",
+        kind: "beach",
+        coordinates: [-5.22539, 36.36554],
+        offset: [17, 20],
+        description: "Sabinillasin keskustan edustan ranta. Jos majoitut rantakadun tuntumassa, vertaa osoitteita myös sen mukaan, mistä pääset kätevimmin pysäkille.",
+        links: [["https://www.spain.info/es/playa/sabinillas/", "Sabinillasin virallinen rantaopas"]],
+      },
+      {
+        id: "playa-de-la-duquesa",
+        name: "Playa de la Duquesa ja El Castillo",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-5.23067, 36.35443],
+        offset: [10, 17],
+        description: "Ranta sataman ja El Castillon suunnalla. Katso majoitusta El Castillon rantakadulta, jos haluat kävellä päivittäin rannalle, ja vertaa reittiä Castillo-pysäkille.",
+        links: [[manilvaBeaches, "Manilvan kunnan rantaopas"], ["https://www.spain.info/es/playa/duquesa/", "Playa de la Duquesan virallinen rantaopas"]],
       },
     ],
   },

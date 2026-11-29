@@ -179,14 +179,14 @@ assert.match(sunMapPage, /<link rel="stylesheet" href="\/assets\/costa-blanca-ma
 assert.match(sunMapPage, /<script type="module" src="\/assets\/costa-blanca-map\.mjs"><\/script>/);
 assert.match(sunMapPage, /https:\/\/creativecommons\.org\/licenses\/by\/4\.0\//);
 assert.ok(sunMapPage.includes('href="/?kohteet=malaga,fuengirola#comparison-app"'));
-assert.equal((sunMapPage.match(/data-map-panel\b/g) || []).length, 13);
-const linkedSunMapViews = ["marbella", "estepona", "nerja", "rincon-de-la-victoria", "torre-del-mar", "torrox-costa", "la-cala-de-mijas", "san-pedro-alcantara"];
+assert.equal((sunMapPage.match(/data-map-panel\b/g) || []).length, 15);
+const linkedSunMapViews = ["marbella", "estepona", "nerja", "rincon-de-la-victoria", "torre-del-mar", "torrox-costa", "la-cala-de-mijas", "san-pedro-alcantara", "casares-costa", "manilva"];
 for (const view of linkedSunMapViews) {
   assert.ok(sunMapPage.includes(`href="#kartta-${view}"`), `Guide must link to the map view: ${view}`);
 }
 assert.ok(sunMapPage.includes('href="https://www.aena.es/en/malaga-costa-del-sol/getting-there/bus.html"'), "Western destinations need the airport bus link");
 for (const [view, image, points] of [
-  ["yleiskuva", "overview", ["lentoasema", "centro-alameda", "asema", "torremolinos", "benalmadena", "marbella", "estepona", "nerja", "rincon-de-la-victoria", "torre-del-mar", "torrox-costa", "la-cala-de-mijas", "san-pedro-alcantara"]],
+  ["yleiskuva", "overview", ["lentoasema", "centro-alameda", "asema", "torremolinos", "benalmadena", "marbella", "estepona", "nerja", "rincon-de-la-victoria", "torre-del-mar", "torrox-costa", "la-cala-de-mijas", "san-pedro-alcantara", "casares-costa", "manilva"]],
   ["malaga", "malaga", ["maria-zambrano", "centro-alameda", "vanhakaupunki", "la-malagueta", "pedregalejo"]],
   ["fuengirola", "fuengirola", ["asema", "los-boliches-asema", "keskusta", "playa-fuengirola", "los-boliches-ranta"]],
   ["torremolinos", "torremolinos", ["asema", "los-alamos-asema", "la-colina", "montemar-alto", "el-pinillo", "el-bajondillo", "la-carihuela", "los-alamos-ranta"]],
@@ -199,6 +199,8 @@ for (const [view, image, points] of [
   ["torrox-costa", "torrox-costa", ["empalme", "el-morche-pysakki", "faro", "ferrara", "playa-el-morche", "el-penoncillo"]],
   ["la-cala-de-mijas", "la-cala-de-mijas", ["keskustan-pysakki", "cala-azul", "torrenueva", "torreon", "butibamba", "el-bombo"]],
   ["san-pedro-alcantara", "san-pedro-alcantara", ["bussiterminaali", "boulevard", "plaza-de-la-iglesia", "nueva-alcantara", "la-salida", "linda-vista"]],
+  ["casares-costa", "casares-costa", ["cruce-casares", "marina-de-casares", "playa-ancha", "perla-de-la-bahia", "playa-chica", "sabinillas-centro"]],
+  ["manilva", "manilva", ["sabinillas-centro", "puerto-la-duquesa-pysakki", "castillo", "sabinillas-keskusta", "puerto-de-la-duquesa", "playa-de-sabinillas", "playa-de-la-duquesa"]],
 ]) {
   const panelId = `kartta-${view}`;
   const start = sunMapPage.indexOf(`<section id="${panelId}" class="coast-map-panel" data-map-panel`);
@@ -255,6 +257,11 @@ for (const [view, image, points] of [
       if (point === "bussiterminaali") assert.ok(card.includes("628-l628"), "San Pedro terminal must link to the airport bus");
       else if (card.includes("coast-map-kind--transfer")) assert.ok(card.includes("079-l79"), `Bus stop must link to the L-79 route: ${id}`);
       else assert.ok(card.includes("turismo.marbella.es"), `Map card must link to the Marbella travel guide: ${id}`);
+    }
+    if (view === "casares-costa" || view === "manilva") {
+      if (card.includes("coast-map-kind--transfer")) assert.ok(card.includes("24o-m240"), `Bus stop must link to the M-240 route: ${id}`);
+      else assert.match(card, view === "casares-costa" ? /https:\/\/www\.casares\.es\// : /https:\/\/(?:manilva\.es|www\.spain\.info)\//, `Map card must link to an official guide: ${id}`);
+      if (point === "cruce-casares") assert.ok(card.includes("077-l77"), "Cruce Casares must link to the L-77 route");
     }
   }
 }
