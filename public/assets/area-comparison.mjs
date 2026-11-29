@@ -1,4 +1,5 @@
 import { DESTINATION_RECORDS_BY_ID, DESTINATION_REGIONS } from "./destinations.mjs";
+import { seaTemperatureForMonth } from "./sea-temperature.mjs";
 
 export const MAX_COMPARISON_ITEMS = 4;
 const REGION_ID_BY_HEADING_ID = new Map(DESTINATION_REGIONS.map(({ headingId, id }) => [headingId, id]));
@@ -49,6 +50,11 @@ export function sortDestinationOptions(destinations, region) {
   return [...destinations].sort((a, b) => collator.compare(a.name, b.name));
 }
 
+export function comparisonMonth(search, today = new Date()) {
+  const value = new URLSearchParams(search).get("kuukausi");
+  return /^(?:[1-9]|1[0-2])$/.test(value ?? "") ? Number(value) : today.getMonth() + 1;
+}
+
 export function addComparisonItem(currentIds, id, maxItems = MAX_COMPARISON_ITEMS) {
   if (currentIds.includes(id)) return { ids: [...currentIds], result: "duplicate" };
   if (currentIds.length >= maxItems) return { ids: [...currentIds], result: "limit" };
@@ -82,7 +88,6 @@ const pilotStation = (id) => {
 const pilotSeaCell = (id) => {
   const sea = DESTINATION_RECORDS_BY_ID.get(id)?.seaSurface;
   return {
-    value: sea.valueC,
     place: sea.place,
     latitude: sea.gridCenter.latitude,
     longitude: sea.gridCenter.longitude,
@@ -119,31 +124,34 @@ export const DESTINATION_STATIONS = new Map([
 // NOAA OISST 1991–2020 January normals, sampled at the nearest valid 0.25° ocean grid cell.
 // Values are rounded to whole degrees for display; grid coordinates are the cell centers.
 export const DESTINATION_SEA_TEMPERATURES = new Map([
-  ["alicante", { value: 14, place: "Alicantesta itään, Välimeri", latitude: 38.375, longitude: -0.375 }],
+  ["alicante", { place: "Alicantesta itään, Välimeri", latitude: 38.375, longitude: -0.375 }],
   ["torrevieja", pilotSeaCell("torrevieja")],
   ["benidorm", pilotSeaCell("benidorm")],
-  ["orihuela-costa", { value: 14, place: "Torreviejan ja Orihuela Costan edusta", latitude: 37.875, longitude: -0.625 }],
-  ["guardamar-del-segura", { value: 14, place: "Guardamarin edusta", latitude: 38.125, longitude: -0.625 }],
-  ["denia", { value: 14, place: "Dénian pohjoisrannikon edusta", latitude: 38.875, longitude: 0.125 }],
-  ["javea-xabia", { value: 14, place: "Dénian ja Xàbian välinen merialue", latitude: 38.875, longitude: 0.125 }],
-  ["calp", { value: 14, place: "Calpin edusta", latitude: 38.625, longitude: 0.125 }],
-  ["malaga", { value: 15, place: "Málagan edusta", latitude: 36.625, longitude: -4.375 }],
+  ["orihuela-costa", { place: "Torreviejan ja Orihuela Costan edusta", latitude: 37.875, longitude: -0.625 }],
+  ["guardamar-del-segura", { place: "Guardamarin edusta", latitude: 38.125, longitude: -0.625 }],
+  ["denia", { place: "Dénian pohjoisrannikon edusta", latitude: 38.875, longitude: 0.125 }],
+  ["javea-xabia", { place: "Dénian ja Xàbian välinen merialue", latitude: 38.875, longitude: 0.125 }],
+  ["calp", { place: "Calpin edusta", latitude: 38.625, longitude: 0.125 }],
+  ["malaga", { place: "Málagan edusta", latitude: 36.625, longitude: -4.375 }],
   ["fuengirola", pilotSeaCell("fuengirola")],
-  ["cartagena", { value: 15, place: "Cartagenan eteläpuolinen Välimeri", latitude: 37.375, longitude: -0.875 }],
-  ["los-alcazares", { value: 14, place: "Mar Menorin kaakkoispuolinen Välimeri", latitude: 37.625, longitude: -0.625 }],
-  ["san-pedro-del-pinatar", { value: 14, place: "San Pedro del Pinatarin itäpuolinen Välimeri", latitude: 37.875, longitude: -0.625 }],
-  ["la-manga-del-mar-menor", { value: 14, place: "Mar Menorin kaakkoispuolinen Välimeri, ei laguunin sisäosa", latitude: 37.625, longitude: -0.625 }],
-  ["puerto-de-mazarron", { value: 15, place: "Puerto de Mazarrónin rannikon edusta", latitude: 37.375, longitude: -1.375 }],
-  ["aguilas", { value: 15, place: "Águilasin edusta", latitude: 37.375, longitude: -1.625 }],
-  ["almeria", { value: 15, place: "Almerían rannikon edusta", latitude: 36.625, longitude: -2.375 }],
-  ["roquetas-de-mar", { value: 15, place: "Roquetas de Marin edusta", latitude: 36.625, longitude: -2.625 }],
-  ["almerimar", { value: 15, place: "Almerimarin edusta", latitude: 36.625, longitude: -2.875 }],
-  ["vera", { value: 15, place: "Vera Playan rannikon edusta", latitude: 37.125, longitude: -1.875 }],
-  ["valencia", { value: 14, place: "Valencian rannikon merialue", latitude: 39.375, longitude: -0.125 }],
-  ["murcia", { value: 14, place: "Murcian kaupungin lähirannikko, Mar Menorin itäpuoli", latitude: 37.875, longitude: -0.625 }],
-  ["cadiz", { value: 15, place: "Cádizlahden edusta", latitude: 36.625, longitude: -6.375 }],
-  ["huelva", { value: 15, place: "Huelvan edustan Atlantti", latitude: 37.125, longitude: -6.875 }],
-]);
+  ["cartagena", { place: "Cartagenan eteläpuolinen Välimeri", latitude: 37.375, longitude: -0.875 }],
+  ["los-alcazares", { place: "Mar Menorin kaakkoispuolinen Välimeri", latitude: 37.625, longitude: -0.625 }],
+  ["san-pedro-del-pinatar", { place: "San Pedro del Pinatarin itäpuolinen Välimeri", latitude: 37.875, longitude: -0.625 }],
+  ["la-manga-del-mar-menor", { place: "Mar Menorin kaakkoispuolinen Välimeri, ei laguunin sisäosa", latitude: 37.625, longitude: -0.625 }],
+  ["puerto-de-mazarron", { place: "Puerto de Mazarrónin rannikon edusta", latitude: 37.375, longitude: -1.375 }],
+  ["aguilas", { place: "Águilasin edusta", latitude: 37.375, longitude: -1.625 }],
+  ["almeria", { place: "Almerían rannikon edusta", latitude: 36.625, longitude: -2.375 }],
+  ["roquetas-de-mar", { place: "Roquetas de Marin edusta", latitude: 36.625, longitude: -2.625 }],
+  ["almerimar", { place: "Almerimarin edusta", latitude: 36.625, longitude: -2.875 }],
+  ["vera", { place: "Vera Playan rannikon edusta", latitude: 37.125, longitude: -1.875 }],
+  ["valencia", { place: "Valencian rannikon merialue", latitude: 39.375, longitude: -0.125 }],
+  ["murcia", { place: "Murcian kaupungin lähirannikko, Mar Menorin itäpuoli", latitude: 37.875, longitude: -0.625 }],
+  ["cadiz", { place: "Cádizlahden edusta", latitude: 36.625, longitude: -6.375 }],
+  ["huelva", { place: "Huelvan edustan Atlantti", latitude: 37.125, longitude: -6.875 }],
+].map(([id, cell]) => {
+  const january = seaTemperatureForMonth(cell, 1);
+  return [id, { ...cell, value: january === null ? null : Math.round(january) }];
+}));
 
 export function noaaOisstGridIndices(latitude, longitude) {
   const eastLongitude = longitude < 0 ? longitude + 360 : longitude;
@@ -153,9 +161,9 @@ export function noaaOisstGridIndices(latitude, longitude) {
   };
 }
 
-export function noaaOisstCellUrl(latitude, longitude) {
+export function noaaOisstCellUrl(latitude, longitude, month = 1) {
   const indices = noaaOisstGridIndices(latitude, longitude);
-  const query = `sst[1][${indices.latitude}][${indices.longitude}],valid_yr_count[1][${indices.latitude}][${indices.longitude}]`;
+  const query = `sst[${month - 1}][${indices.latitude}][${indices.longitude}],valid_yr_count[${month - 1}][${indices.latitude}][${indices.longitude}]`;
   return `https://comet.nefsc.noaa.gov/erddap/griddap/noaa_psl_55a2_880b_1f29.htmlTable?${encodeURIComponent(query)}`;
 }
 
@@ -209,6 +217,14 @@ function formatTemperature(value) {
   return value === null ? "—" : `${value.toLocaleString("fi-FI", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} °C`;
 }
 
+function formatRainfall(value) {
+  return value === null ? "—" : `${value.toLocaleString("fi-FI")} mm`;
+}
+
+function formatSeaTemperature(value) {
+  return value === null ? "—" : `noin ${Math.round(value)} °C`;
+}
+
 function createIcon(kind) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
@@ -217,6 +233,7 @@ function createIcon(kind) {
     sun: ["circle:cx=12,cy=12,r=4", "path:M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"],
     moon: ["path:M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.7 8.7 0 1 0 20.5 15.2Z"],
     wave: ["path:M2 8c2.5-3 5-3 7.5 0s5 3 7.5 0 5-3 7 0M2 15c2.5-3 5-3 7.5 0s5 3 7.5 0 5-3 7 0"],
+    rain: ["path:M12 2c4 5 6 8 6 11a6 6 0 1 1-12 0c0-3 2-6 6-11Z"],
     home: ["path:m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"],
   };
   for (const descriptor of paths[kind] || []) {
@@ -301,26 +318,27 @@ function initializeComparison() {
     const stationId = summary?.textContent.match(/asema\s+([\dA-Z]+)/i)?.[1];
     if (!stationId) continue;
     const table = details.querySelector("table");
-    const january = [...(table?.querySelectorAll("tbody tr") || [])].find((row) => /^tammi/i.test(row.querySelector("th")?.textContent.trim() || ""));
-    const values = january ? [...january.querySelectorAll("td")].map((cell) => readFinnishNumber(cell.textContent)) : [];
+    const months = [...(table?.querySelectorAll("tbody tr") || [])].map((row) => {
+      const [, high, low, rain] = [...row.querySelectorAll("td")].map((cell) => readFinnishNumber(cell.textContent));
+      return { high, low, rain };
+    });
     stationDetails.set(stationId, {
       name: summary.textContent.trim().replace(/\s*·\s*asema\s+[\dA-Z]+.*$/i, ""),
       period: summary.textContent.match(/\b(\d{4}–\d{4})\b/)?.[1] || "",
-      high: values[1] ?? null,
-      low: values[2] ?? null,
+      months,
       sourceUrl: table?.querySelector("caption a[href]")?.getAttribute("href") || "",
     });
   }
 
   for (const destination of destinations) {
-    if (destination.climate && destination.sea) continue;
     const station = DESTINATION_STATIONS.get(destination.id);
     const stationData = station ? stationDetails.get(station.stationId) : null;
-    if (!destination.climate) destination.climate = stationData ? { ...stationData, role: station.role } : null;
+    if (stationData) destination.climate = { ...stationData, role: station.role };
     const sea = DESTINATION_SEA_TEMPERATURES.get(destination.id);
     if (!destination.sea) destination.sea = sea ? { ...sea, sourceUrl: noaaOisstCellUrl(sea.latitude, sea.longitude) } : null;
   }
 
+  const monthSelect = document.getElementById("comparison-month");
   const regionSelect = document.getElementById("comparison-region");
   const destinationSelect = document.getElementById("comparison-destination");
   const addButton = document.getElementById("comparison-add");
@@ -364,6 +382,9 @@ function initializeComparison() {
   const viewButtons = [...app.querySelectorAll("[data-view]")];
   let selectedId = byId.has("torrevieja") ? "torrevieja" : destinations[0]?.id;
   let comparisonIds = ["torrevieja", "malaga", "aguilas"].filter((id) => byId.has(id));
+  let month = comparisonMonth(location.search);
+  monthSelect.value = String(month);
+  monthSelect.disabled = false;
 
   const appendOption = (select, value, label) => {
     const option = document.createElement("option");
@@ -394,6 +415,19 @@ function initializeComparison() {
     if (element) element.textContent = value;
   }
 
+  function monthName() {
+    return monthSelect.selectedOptions[0].textContent;
+  }
+
+  function climateValue(destination, field) {
+    return destination.climate?.months?.[month - 1]?.[field] ?? null;
+  }
+
+  function seaSource(destination) {
+    const { sea } = destination;
+    return sea ? noaaOisstCellUrl(sea.latitude, sea.longitude, month) : "";
+  }
+
   function stationNote(destination) {
     const climate = destination.climate;
     const sea = destination.sea;
@@ -410,7 +444,7 @@ function initializeComparison() {
         ? " Ruudukko ei kuvaa Mar Menorin laguunin sisäosaa."
         : "";
     const seaText = sea
-      ? ` Merivesi: ${sea.place}, NOAA/OISST tammikuun 1991–2020 keskiarvo, noin ${sea.value} °C (0,25° ruutu, pyöristetty).${locationCaveat}`
+      ? ` Merivesi: ${sea.place}. NOAA/OISST 1991–2020 (0,25° ruutu, pyöristetty).${locationCaveat}`
       : "";
     return `${stationText}${seaText}`;
   }
@@ -434,6 +468,18 @@ function initializeComparison() {
     parent.append(document.createTextNode(" "), link);
   }
 
+  function renderSelectedClimate(destination) {
+    setText("climate-summary-title", `Ilmasto · ${monthName().toLocaleLowerCase("fi")}`);
+    setText("selected-day-temperature", formatTemperature(climateValue(destination, "high")));
+    setText("selected-night-temperature", formatTemperature(climateValue(destination, "low")));
+    setText("selected-rainfall", formatRainfall(climateValue(destination, "rain")));
+    setText("selected-sea-temperature", formatSeaTemperature(seaTemperatureForMonth(destination.sea, month)));
+    setText("selected-station-caveat", visibleStationCaveat(destination));
+    selectedStationNote.replaceChildren(document.createTextNode(stationNote(destination)));
+    appendSourceLink(selectedStationNote, destination.climate?.sourceUrl, "AEMET-lähde");
+    appendSourceLink(selectedStationNote, seaSource(destination), "NOAA/OISST-ruutu");
+  }
+
   function renderSelectedDestination() {
     const destination = byId.get(selectedId);
     if (!destination) return;
@@ -441,13 +487,7 @@ function initializeComparison() {
     setText("selected-destination-name", destination.name);
     setText("selected-destination-description", destination.description);
     setText("selected-destination-badge", `${destination.name} · ${destination.regionName}`);
-    setText("selected-day-temperature", formatTemperature(destination.climate?.high ?? null));
-    setText("selected-night-temperature", formatTemperature(destination.climate?.low ?? null));
-    setText("selected-sea-temperature", destination.sea ? `noin ${destination.sea.value} °C` : "—");
-    setText("selected-station-caveat", visibleStationCaveat(destination));
-    selectedStationNote.replaceChildren(document.createTextNode(stationNote(destination)));
-    appendSourceLink(selectedStationNote, destination.climate?.sourceUrl, "AEMET-lähde");
-    appendSourceLink(selectedStationNote, destination.sea?.sourceUrl, "NOAA/OISST-ruutu");
+    renderSelectedClimate(destination);
     updatePictureSources(selectedPicture, destination.srcset, selectedImageSizes);
     selectedImage.src = destination.image;
     if (destination.srcset) selectedImage.srcset = destination.srcset;
@@ -543,10 +583,20 @@ function initializeComparison() {
       }
     }
 
+    renderComparisonRows(active);
+    comparisonEmpty.hidden = active.length > 0;
+    comparisonWrap.hidden = active.length === 0;
+    addButton.disabled = !selectedId || active.length >= MAX_COMPARISON_ITEMS;
+    renderPracticalCards();
+  }
+
+  function renderComparisonRows(active) {
+    setText("comparison-climate-month", `Ilmasto · ${monthName().toLocaleLowerCase("fi")}`);
     const rows = [
-      { type: "climate", icon: "sun", label: "Tammikuu – päivän ylin keskimäärin", value: (destination) => destination.climate ? formatTemperature(destination.climate.high) : "—", source: (destination) => destination.climate?.sourceUrl },
-      { type: "climate", icon: "moon", label: "Tammikuu – yön alin keskimäärin", value: (destination) => destination.climate ? formatTemperature(destination.climate.low) : "—", source: (destination) => destination.climate?.sourceUrl },
-      { type: "climate", icon: "wave", label: "Meriveden pintalämpötila (tammi)", value: (destination) => destination.sea ? `noin ${destination.sea.value} °C` : "—", source: (destination) => destination.sea?.sourceUrl },
+      { type: "climate", icon: "sun", label: "Päivän ylin keskimäärin", value: (destination) => formatTemperature(climateValue(destination, "high")), source: (destination) => destination.climate?.sourceUrl },
+      { type: "climate", icon: "moon", label: "Yön alin keskimäärin", value: (destination) => formatTemperature(climateValue(destination, "low")), source: (destination) => destination.climate?.sourceUrl },
+      { type: "climate", icon: "rain", label: "Kuukauden sademäärä", value: (destination) => formatRainfall(climateValue(destination, "rain")), source: (destination) => destination.climate?.sourceUrl },
+      { type: "climate", icon: "wave", label: "Meriveden pintalämpötila", value: (destination) => formatSeaTemperature(seaTemperatureForMonth(destination.sea, month)), source: seaSource },
       { type: "rent", icon: "home", label: "Vuokraindeksi (€/m²/kk)", value: (destination) => destination.rent ? `${destination.rent.label} €/m²/kk` : "—", source: (destination) => destination.rent?.url },
       { type: "rent", icon: "home", label: "Laskennallinen kuukausivuokra, 40 m²", value: (destination) => destination.rent?.value === null || !destination.rent ? "—" : `${calculateIndexedRent(destination.rent.value, 40).toLocaleString("fi-FI")} €/kk` },
       { type: "rent", icon: "home", label: "Laskennallinen kuukausivuokra, 60 m²", value: (destination) => destination.rent?.value === null || !destination.rent ? "—" : `${calculateIndexedRent(destination.rent.value, 60).toLocaleString("fi-FI")} €/kk` },
@@ -575,10 +625,6 @@ function initializeComparison() {
       }
       comparisonBody.append(tr);
     }
-    comparisonEmpty.hidden = active.length > 0;
-    comparisonWrap.hidden = active.length === 0;
-    addButton.disabled = !selectedId || active.length >= MAX_COMPARISON_ITEMS;
-    renderPracticalCards();
   }
 
   function setStatus(message) {
@@ -615,6 +661,15 @@ function initializeComparison() {
     else setStatus("");
   }
 
+  monthSelect.addEventListener("change", () => {
+    month = Number(monthSelect.value);
+    const url = new URL(location.href);
+    url.searchParams.set("kuukausi", String(month));
+    history.replaceState(history.state, "", url);
+    const selected = byId.get(selectedId);
+    if (selected) renderSelectedClimate(selected);
+    renderComparisonRows(comparisonIds.map((id) => byId.get(id)).filter(Boolean));
+  });
   regionSelect.addEventListener("change", () => updateDestinationOptions());
   destinationSelect.addEventListener("change", () => {
     selectedId = destinationSelect.value;

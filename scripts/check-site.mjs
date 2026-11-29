@@ -27,6 +27,7 @@ import {
   addComparisonItem,
   applyDestinationRecord,
   calculateIndexedRent,
+  comparisonMonth,
   comparisonRegionId,
   filterDestinations,
   sortDestinationOptions,
@@ -41,6 +42,7 @@ import {
   readComparisonRentRows,
   rentalRowsForRegion,
 } from "../public/assets/rental-index.mjs";
+import { seaTemperatureForMonth } from "../public/assets/sea-temperature.mjs";
 import { renderDestinationOutputs, renderRatingCard } from "./generate-destination-pages.mjs";
 import { renderOrganicGuideOutputs } from "./generate-organic-guides.mjs";
 import {
@@ -294,14 +296,14 @@ const expectedClimateAssignments = new Map([
   ["valencia", ["8416", "city"]], ["murcia", ["7178I", "city"]], ["cadiz", ["5973", "city"]], ["huelva", ["4642E", "city"]],
 ]);
 const expectedSeaCells = new Map([
-  ["alicante", [14, 38.375, -0.375]], ["torrevieja", [14, 37.875, -0.625]], ["benidorm", [14, 38.375, -0.125]],
-  ["orihuela-costa", [14, 37.875, -0.625]], ["guardamar-del-segura", [14, 38.125, -0.625]], ["denia", [14, 38.875, 0.125]],
-  ["javea-xabia", [14, 38.875, 0.125]], ["calp", [14, 38.625, 0.125]], ["malaga", [15, 36.625, -4.375]],
-  ["fuengirola", [15, 36.375, -4.625]], ["cartagena", [15, 37.375, -0.875]], ["los-alcazares", [14, 37.625, -0.625]],
-  ["san-pedro-del-pinatar", [14, 37.875, -0.625]], ["la-manga-del-mar-menor", [14, 37.625, -0.625]],
+  ["alicante", [15, 38.375, -0.375]], ["torrevieja", [15, 37.875, -0.625]], ["benidorm", [15, 38.375, -0.125]],
+  ["orihuela-costa", [15, 37.875, -0.625]], ["guardamar-del-segura", [15, 38.125, -0.625]], ["denia", [14, 38.875, 0.125]],
+  ["javea-xabia", [14, 38.875, 0.125]], ["calp", [15, 38.625, 0.125]], ["malaga", [15, 36.625, -4.375]],
+  ["fuengirola", [16, 36.375, -4.625]], ["cartagena", [15, 37.375, -0.875]], ["los-alcazares", [15, 37.625, -0.625]],
+  ["san-pedro-del-pinatar", [15, 37.875, -0.625]], ["la-manga-del-mar-menor", [15, 37.625, -0.625]],
   ["puerto-de-mazarron", [15, 37.375, -1.375]], ["aguilas", [15, 37.375, -1.625]], ["almeria", [15, 36.625, -2.375]],
   ["roquetas-de-mar", [15, 36.625, -2.625]], ["almerimar", [15, 36.625, -2.875]], ["vera", [15, 37.125, -1.875]],
-  ["valencia", [14, 39.375, -0.125]], ["murcia", [14, 37.875, -0.625]], ["cadiz", [15, 36.625, -6.375]], ["huelva", [15, 37.125, -6.875]],
+  ["valencia", [14, 39.375, -0.125]], ["murcia", [15, 37.875, -0.625]], ["cadiz", [16, 36.625, -6.375]], ["huelva", [15, 37.125, -6.875]],
 ]);
 const expectedRents = new Map([["Alicante / Alacant", "13,9"], ["Torrevieja", "12,7"], ["Benidorm", "17,7"], ["Málaga", "16,5"], ["Fuengirola", "17,2"], ["Almería", "9,4"], ["Valencia", "16,3"], ["Murcia", "9,9"], ["Cádiz", "12,4"], ["Huelva", "10,7"]]);
 const expectedComparisonRents = new Map([...expectedRents, ["Orihuela Costa", "13,2"], ["Guardamar del Segura", "11,4"], ["Dénia", "13,9"], ["Jávea / Xàbia", "15,4"], ["Calp / Calpe", "15,0"], ["Cartagena", "9,4"], ["Los Alcázares", "10,5"], ["San Pedro del Pinatar", "10,2"], ["La Manga del Mar Menor", "11,7"], ["Puerto de Mazarrón", "10,8"], ["Águilas", "8,3"], ["Roquetas de Mar", "9,2"], ["Almerimar", "9,4"], ["Vera", "9,5"]]);
@@ -896,6 +898,7 @@ for (let index = 0; index < climateBlocks.length; index += 1) {
   assert.ok(tableBody, `Climate table has no tbody: ${expectedStations[index]}`);
   const rows = [...tableBody.matchAll(/<tr>([\s\S]*?)<\/tr>/g)];
   assert.equal(rows.length, 12, `Climate station ${expectedStations[index]} must have 12 monthly rows`);
+  assert.deepEqual(rows.map(([, row]) => row.match(/<th>([^<]+)<\/th>/)?.[1]), ["Tammi", "Helmi", "Maalis", "Huhti", "Touko", "Kesä", "Heinä", "Elo", "Syys", "Loka", "Marras", "Joulu"], `AEMET rows must run from January to December: ${expectedStations[index]}`);
   for (const [, row] of rows) {
     assert.equal((row.match(/<th\b/gi) || []).length, 1, `Climate month row should have one row heading: ${expectedStations[index]}`);
     assert.equal((row.match(/<td\b/gi) || []).length, 5, `Climate month row should contain T, TM, Tm, R and I: ${expectedStations[index]}`);
@@ -905,6 +908,16 @@ const cadizBlock = climateBlocks.find(([, block]) => block.includes("asema 5973"
 assert.equal((cadizBlock.match(/<td>–<\/td>/g) || []).length, 2, "Cádiz missing sunshine values must remain missing, not be treated as zero");
 
 const comparisonUi = comparison.slice(comparison.indexOf('<section id="comparison-app"'), comparison.indexOf('<details id="comparison-source"'));
+const monthOptions = comparisonUi.match(/<select id="comparison-month" disabled>([\s\S]*?)<\/select>/)?.[1] || "";
+assert.match(comparisonUi, /<label for="comparison-month">Matkakuukausi<\/label>/);
+assert.deepEqual([...monthOptions.matchAll(/<option value="(\d+)">([^<]+)<\/option>/g)].map(([, number, name]) => [Number(number), name]), [
+  [1, "Tammikuu"], [2, "Helmikuu"], [3, "Maaliskuu"], [4, "Huhtikuu"], [5, "Toukokuu"], [6, "Kesäkuu"],
+  [7, "Heinäkuu"], [8, "Elokuu"], [9, "Syyskuu"], [10, "Lokakuu"], [11, "Marraskuu"], [12, "Joulukuu"],
+], "Month selector must include all months in order");
+const november = new Date(2026, 10, 29);
+assert.equal(comparisonMonth("", november), 11);
+assert.equal(comparisonMonth("?kuukausi=7&utm_source=opas", november), 7);
+for (const invalidMonth of ["0", "13", "1e1", "heinäkuu"]) assert.equal(comparisonMonth("?kuukausi=" + invalidMonth, november), 11);
 assert.doesNotMatch(comparisonUi, /Ei nimettyä asemaa|Ei aineistossa/, "Interactive climate summary must not contain missing-data placeholder copy");
 assert.ok(comparisonUi.includes("Päivän ylin keskimäärin") && comparisonUi.includes("Yön alin keskimäärin"), "Interactive climate summary must distinguish average daily maximum and minimum");
 assert.ok(comparisonUi.includes("NOAA/OISST-aineiston 1991–2020") && comparisonUi.includes("0,25° meriruudussa"), "Climate comparison must disclose the historical sea-surface source and grid resolution");
@@ -951,7 +964,7 @@ for (const record of DESTINATION_RECORDS) {
     [record.climate.station.name, record.climate.station.period, record.climate.january.meanC, record.climate.january.dayHighMeanC, record.climate.january.nightLowMeanC, record.climate.january.precipitationMm, record.climate.january.sunshineHours, record.climate.station.sourceUrl],
     "Pilot dataset climate metadata and January observations must match the pre-migration source table",
   );
-  assert.equal(record.seaSurface.valueC, expectedSeaCells.get(record.id)[0], "Pilot NOAA value changed from the pre-migration comparison baseline");
+  assert.equal(record.seaSurface.valueC, expectedSeaCells.get(record.id)[0], "Pilot NOAA value must match the verified calendar January observation");
   assert.deepEqual([record.seaSurface.gridCenter.latitude, record.seaSurface.gridCenter.longitude], expectedSeaCells.get(record.id).slice(1), "Pilot NOAA grid changed from the pre-migration comparison baseline");
 }
 for (const [destination, [value, latitude, longitude]] of expectedSeaCells) {
@@ -960,10 +973,20 @@ for (const [destination, [value, latitude, longitude]] of expectedSeaCells) {
   assert.ok(Number.isInteger((latitude + 89.875) / 0.25), `Latitude is not a NOAA OISST grid center for ${destination}`);
   const eastLongitude = longitude < 0 ? longitude + 360 : longitude;
   assert.ok(Number.isInteger((eastLongitude - 0.125) / 0.25), `Longitude is not a NOAA OISST grid center for ${destination}`);
-  const queryUrl = noaaOisstCellUrl(latitude, longitude);
-  assert.ok(queryUrl.startsWith("https://comet.nefsc.noaa.gov/erddap/griddap/noaa_psl_55a2_880b_1f29.htmlTable?"), `Missing direct NOAA ERDDAP source for ${destination}`);
-  assert.match(decodeURIComponent(queryUrl), /sst\[1\].*valid_yr_count\[1\]/, `NOAA source link must request the January SST and valid-year count for ${destination}`);
+  assert.equal(Math.round(seaTemperatureForMonth(sea, 1)), value, `NOAA January must match the verified observation: ${destination}`);
+  for (let month = 1; month <= 12; month += 1) {
+    const temperature = seaTemperatureForMonth(sea, month);
+    assert.ok(Number.isFinite(temperature) && temperature > 0 && temperature < 35, `Missing or invalid NOAA value: ${destination}/${month}`);
+    const indices = noaaOisstGridIndices(latitude, longitude);
+    const slice = `[${month - 1}][${indices.latitude}][${indices.longitude}]`;
+    const queryUrl = new URL(noaaOisstCellUrl(latitude, longitude, month));
+    assert.equal(queryUrl.origin + queryUrl.pathname, "https://comet.nefsc.noaa.gov/erddap/griddap/noaa_psl_55a2_880b_1f29.htmlTable");
+    assert.equal(decodeURIComponent(queryUrl.search.slice(1)), `sst${slice},valid_yr_count${slice}`, `NOAA source must link to the correct month and grid cell: ${destination}/${month}`);
+  }
 }
+// Reference values from the PSL January, July and December slices of the Torrevieja grid cell.
+assert.deepEqual([1, 7, 12].map((month) => seaTemperatureForMonth(DESTINATION_SEA_TEMPERATURES.get("torrevieja"), month)), [14.855193, 24.616373, 16.289698]);
+assert.equal(seaTemperatureForMonth(null, 1), null);
 const sourceRegistry = readFileSync(path.join(projectRoot, "SOURCES.md"), "utf8");
 assert.ok(sourceRegistry.includes("## Meriveden pintalämpötila — NOAA OISST"), "SOURCES.md must document the NOAA sea-surface dataset and method");
 assert.ok(sourceRegistry.includes("| Huelva | 37,125; −6,875 | 15 |"), "SOURCES.md must preserve the Huelva NOAA grid and rounded value");

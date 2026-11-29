@@ -39,6 +39,7 @@ export const travelArticles = [
         html: `<ol class="numbered-list"><li>Vertaa ensin alueita <a href="https://www.spain.info/en/weather/">Espanjan virallisesta ilmasto-oppaasta</a>. Sama kuukausi voi tarkoittaa erilaista säätä Atlantin rannikolla, Välimeren rannikolla ja saarilla.</li>
         <li>Kun tiedät kohteen, tarkista kuukauden ilmastotiedot ja mittausasema. Katso esimerkiksi <a href="/kohteet/alicante/#vuodenajat">Alicanten</a>, <a href="/kohteet/malaga/#vuodenajat">Málagan</a> tai <a href="/kohteet/valencia/#vuodenajat">Valencian</a> vuodenaikaopas.</li>
         <li>Lähellä lähtöä katso oman paikkakuntasi <a href="https://www.aemet.es/es/eltiempo/prediccion/municipios">AEMET-ennuste</a> ja tarvittaessa <a href="https://www.aemet.es/es/eltiempo/prediccion/playas">rantaennuste</a>. Ilmastokeskiarvo auttaa valitsemaan kuukauden, ennuste auttaa valitsemaan päivän.</li></ol>
+        <p>Katso kohteiden lämpö, sateet ja merivesi rinnakkain <a href="/?kuukausi=5#comparison-app">toukokuussa</a>, <a href="/?kuukausi=7#comparison-app">heinäkuussa</a> tai <a href="/?kuukausi=9#comparison-app">syyskuussa</a>. Voit vaihtaa vertailussa myös muihin kuukausiin.</p>
         <p>Jos olet jo rajannut matkan Välimeren rannikolle, <a href="/artikkelit/costa-blanca-vai-aurinkorannikko/">vertaa Costa Blancaa ja Aurinkorannikkoa</a>. Katso myös, <a href="/espanja-ilman-autoa/">missä pärjäät ilman autoa</a>.</p>`,
       },
     ],

@@ -157,7 +157,7 @@ export const DESTINATION_RECORDS = Object.freeze([
       january: { meanC: 11.6, dayHighMeanC: 16.7, nightLowMeanC: 6.5, precipitationMm: 21, sunshineHours: 184 },
     },
     seaSurface: {
-      valueC: 14,
+      valueC: 15,
       place: "Torreviejan ja Orihuela Costan edusta",
       gridCenter: { latitude: 37.875, longitude: -0.625 },
       dataset: "NOAA/NCEI OISST AVHRR-only v2.1",
@@ -284,7 +284,7 @@ export const DESTINATION_RECORDS = Object.freeze([
       january: { meanC: 12.1, dayHighMeanC: 16.8, nightLowMeanC: 7.4, precipitationMm: 69, sunshineHours: 180 },
     },
     seaSurface: {
-      valueC: 15,
+      valueC: 16,
       place: "Fuengirolan eteläpuolinen Välimeri",
       gridCenter: { latitude: 36.375, longitude: -4.625 },
       dataset: "NOAA/NCEI OISST AVHRR-only v2.1",
@@ -408,7 +408,7 @@ export const DESTINATION_RECORDS = Object.freeze([
       january: { meanC: 11.7, dayHighMeanC: 17.0, nightLowMeanC: 6.3, precipitationMm: 23, sunshineHours: 181 },
     },
     seaSurface: {
-      valueC: 14,
+      valueC: 15,
       place: "Benidormin edusta",
       gridCenter: { latitude: 38.375, longitude: -0.125 },
       dataset: "NOAA/NCEI OISST AVHRR-only v2.1",

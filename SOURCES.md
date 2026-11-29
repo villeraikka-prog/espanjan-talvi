@@ -52,26 +52,26 @@ Kaupunkiasema tarkoittaa profiilin kanssa samannimistä AEMET-asemaa, lentoasema
 
 ## Meriveden pintalämpötila — NOAA OISST
 
-Lähde on [NOAA/NCEI OISST AVHRR-only v2.1:n 1991–2020 kuukausittainen pitkäaikaiskeskiarvo, ERDDAP-aineistokuvaus](https://comet.nefsc.noaa.gov/erddap/griddap/noaa_psl_55a2_880b_1f29.html); tuotteen kuvaus ja tausta ovat [NOAA/NCEI:n OISST-sivulla](https://www.ncei.noaa.gov/products/optimum-interpolation-sst). Käytetty muuttuja on kuukausittaisen meriveden pintalämpötilan pitkän aikavälin keskiarvo `sst` (°C), tammikuun ruutu (aineiston tammikuuindeksi 1). Aineiston normaalijakso on 1991–2020, ruudukon askel 0,25° ja jokaisen tässä käytetyn ruudun kelvollisten vuosien määrä 30. Profiilille valittiin sen rannikon lähellä oleva kelvollinen meriruutu; koordinaatit alla ovat ruudun keskipisteitä. Arvot pyöristetään käyttöliittymään lähimpään kokonaisasteeseen. Jokaisen profiilin NOAA/OISST-arvo linkittyy käyttöliittymästä kyseisen ruudun suoraan ERDDAP-kyselyyn.
+Lähde on NOAA/NCEI:n OISST AVHRR-only v2.1:n kuukausittainen normaalitaso 1991–2020. Etusivun 12 kuukauden arvot luettiin [NOAA PSL:n 0,25° OPeNDAP-aineistosta](https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.html). Muuttuja on `sst` (°C). Jokaisessa 19 meriruudussa on 30 kelvollista vuotta jokaiselle kuukaudelle (`valid_yr_count`). Kuukausijärjestys varmistettiin aineiston `climatology_bounds`-arvoista: indeksi 0 alkaa 1.1.1991, indeksi 1 alkaa 1.2.1991. ERDDAPin ankkurivuoden kalenteriesitys voi näyttää päivämäärän edellisen kuukauden lopulla. Aiemmin tammikuuksi merkityt arvot haettiin indeksistä 1; tammikuun luvut ja lähdelinkit on oikaistu indeksiin 0. Näkyvä arvo pyöristetään lähimpään kokonaisasteeseen. Vertailusolut linkittävät [NOAA ERDDAPiin](https://comet.nefsc.noaa.gov/erddap/griddap/noaa_psl_55a2_880b_1f29.html) valitulle kuukaudelle ja ruudulle.
 
 Ruudukko kuvaa laajempaa merialuetta, ei rantaveden paikallista lämpötilaa. 0,25° resoluutio ei erota yksittäisiä rantoja eikä Mar Menorin laguunia. Los Alcázaresin ja La Mangan kohdalla käytetään Mar Menorin kaakkoispuolen Välimerta, ei laguunin sisäosaa. Murcian sisämaakaupungille esitetään lähirannikon meriruutu vertailutietona, ei Murcian mittauspisteenä. Toistuvat tai lähekkäiset koordinaatit tarkoittavat, että profiilit käyttävät samaa ruutua.
 
 | Profiili | NOAA-ruudun keskipiste (leveys, pituus) | Tammikuu, °C (pyöristetty) |
 |---|---:|---:|
-| Alicante / Alacant | 38,375; −0,375 | 14 |
-| Torrevieja | 37,875; −0,625 | 14 |
-| Benidorm | 38,375; −0,125 | 14 |
-| Orihuela Costa | 37,875; −0,625 | 14 |
-| Guardamar del Segura | 38,125; −0,625 | 14 |
+| Alicante / Alacant | 38,375; −0,375 | 15 |
+| Torrevieja | 37,875; −0,625 | 15 |
+| Benidorm | 38,375; −0,125 | 15 |
+| Orihuela Costa | 37,875; −0,625 | 15 |
+| Guardamar del Segura | 38,125; −0,625 | 15 |
 | Dénia | 38,875; 0,125 | 14 |
 | Jávea / Xàbia | 38,875; 0,125 | 14 |
-| Calp / Calpe | 38,625; 0,125 | 14 |
+| Calp / Calpe | 38,625; 0,125 | 15 |
 | Málaga | 36,625; −4,375 | 15 |
-| Fuengirola | 36,375; −4,625 | 15 |
+| Fuengirola | 36,375; −4,625 | 16 |
 | Cartagena | 37,375; −0,875 | 15 |
-| Los Alcázares | 37,625; −0,625 | 14 |
-| San Pedro del Pinatar | 37,875; −0,625 | 14 |
-| La Manga del Mar Menor | 37,625; −0,625 | 14 |
+| Los Alcázares | 37,625; −0,625 | 15 |
+| San Pedro del Pinatar | 37,875; −0,625 | 15 |
+| La Manga del Mar Menor | 37,625; −0,625 | 15 |
 | Puerto de Mazarrón | 37,375; −1,375 | 15 |
 | Águilas | 37,375; −1,625 | 15 |
 | Almería | 36,625; −2,375 | 15 |
@@ -79,11 +79,11 @@ Ruudukko kuvaa laajempaa merialuetta, ei rantaveden paikallista lämpötilaa. 0,
 | Almerimar | 36,625; −2,875 | 15 |
 | Vera | 37,125; −1,875 | 15 |
 | Valencia / València | 39,375; −0,125 | 14 |
-| Murcia (lähirannikko) | 37,875; −0,625 | 14 |
-| Cádiz | 36,625; −6,375 | 15 |
+| Murcia (lähirannikko) | 37,875; −0,625 | 15 |
+| Cádiz | 36,625; −6,375 | 16 |
 | Huelva | 37,125; −6,875 | 15 |
 
-Tarkistettu 28.10.2026. Raaka-aineiston arvoja tai 30 vuoden kattavuutta ei tässä toisteta desimaalitarkkuudella käyttöliittymään; näkyvät kokonaisasteet ovat pyöristettyjä normaalikeskiarvoja, eivät nykyisiä olosuhteita tai ennusteita.
+Kuukausisarjat ja kattavuus tarkistettu 29.11.2026. Käyttöliittymän kokonaisasteet kuvaavat historiallista normaalitasoa.
 
 **Tarkistus 27.10.2026:** kahdeksan aseman kaikkien kuukausien T-, TM-, Tm-, R- ja I-arvot (yhteensä 480 solua) verrattiin linkitettyihin AEMETin CSV-vienteihin. Arvot täsmäsivät; Cádiz-aseman puuttuvat heinä- ja elokuun I-arvot säilytettiin puuttuvina.
 
