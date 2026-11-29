@@ -5,6 +5,7 @@ import { destinationTravelGuides, travelGuideSourcesCheckedOn } from "./destinat
 import { DESTINATION_ASSESSMENT_METHOD, DESTINATION_CATEGORY_LABELS, DESTINATION_PROFILE_CONTENT_RECORDS, DESTINATION_PROFILE_CONTENT_RECORDS_BY_ID, DESTINATION_RECORDS, DESTINATION_RECORDS_BY_ID, DESTINATION_REGIONS } from "../public/assets/destinations.mjs";
 import { DESTINATION_SCORE_CATEGORY_IDS, DESTINATION_SCORE_RECORDS_BY_ID } from "../public/assets/destination-scores.mjs";
 import { DESTINATION_SEA_TEMPERATURES, DESTINATION_STATIONS, noaaOisstCellUrl } from "../public/assets/area-comparison.mjs";
+import { seaTemperatureForMonth } from "../public/assets/sea-temperature.mjs";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicRoot = path.join(projectRoot, "public");
@@ -241,8 +242,11 @@ function breadcrumbJsonLd(items) {
   }).replaceAll("</script", "<\\/script");
 }
 
-function renderHead({ title, description, canonical, breadcrumb }) {
+function renderHead({ title, description, canonical, breadcrumb, monthComparison = false }) {
   const ld = breadcrumbJsonLd(breadcrumb);
+  const monthAssets = monthComparison ? `
+    <link rel="stylesheet" href="/assets/destination-month-comparison.css">
+    <script type="module" src="/assets/destination-month-comparison.mjs"></script>` : "";
   return `<!doctype html>
 <html lang="fi">
   <head>
@@ -257,7 +261,7 @@ function renderHead({ title, description, canonical, breadcrumb }) {
     <meta property="og:title" content="${escapeHtml(title)}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:url" content="${canonical}">
-    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/assets/site.css">${monthAssets}
     <script type="application/ld+json">${ld}</script>
     <script defer src="/assets/web-analytics.js"></script>
     <!-- Cloudflare Web Analytics -->
@@ -443,23 +447,59 @@ function renderTravelSources(sources) {
   return sources.map(([label, url]) => `<a href="${escapeHtml(url)}">${escapeHtml(label)}</a>`).join(" · ");
 }
 
-function renderMonthlyClimate(record, stationCoverage) {
+function renderMonthComparison(record, stationCoverage) {
   const station = getClimateStations().get(record.climate.station.id);
+  const sea = record.seaSurface;
   const months = ["Tammikuu", "Helmikuu", "Maaliskuu", "Huhtikuu", "Toukokuu", "Kesäkuu", "Heinäkuu", "Elokuu", "Syyskuu", "Lokakuu", "Marraskuu", "Joulukuu"];
   const byMonth = new Map(station?.monthly.map(({ month, values }) => [month, values]));
-  const format = (value) => value.toLocaleString("fi-FI", { maximumFractionDigits: 1 });
-  const rows = months.map((month) => {
-    const values = byMonth.get(month.replace(/kuu$/, ""));
-    if (!values || !values.slice(1, 4).every(Number.isFinite)) {
-      throw new Error(`Missing monthly AEMET values for ${record.id}: ${month}`);
+  const fields = [
+    ["mean", "Kuukauden keskilämpötila", "°C"],
+    ["high", "Päivän ylin keskimäärin", "°C"],
+    ["low", "Yön alin keskimäärin", "°C"],
+    ["rain", "Sademäärä", "mm"],
+    ["sunshine", "Auringonpaistetta", "h"],
+    ["sea", "Meriveden pintalämpötila", "°C"],
+  ];
+  const comparedFields = [1, 2, 3, 5];
+  const defaultMonths = [6, 9];
+  const rows = months.map((name, index) => {
+    const air = byMonth.get(name.replace(/kuu$/, ""));
+    const seaTemperature = seaTemperatureForMonth(sea.gridCenter, index + 1);
+    if (!air || !air.slice(0, 4).every(Number.isFinite) || (air[4] !== null && !Number.isFinite(air[4])) || !Number.isFinite(seaTemperature)) {
+      throw new Error(`Missing monthly AEMET or NOAA/OISST values for ${record.id}: ${name}`);
     }
-    return `<tr><th scope="row">${month}</th>${values.slice(1, 4).map((value) => `<td>${format(value)}</td>`).join("")}</tr>`;
+    const values = [...air, Math.round(seaTemperature)];
+    const formatted = fields.map(([, , unit], column) => {
+      const value = values[column];
+      return value === null ? "—" : `${value.toLocaleString("fi-FI", { maximumFractionDigits: 1 })} ${unit}`;
+    });
+    return { name, values: formatted };
+  });
+  const pickers = defaultMonths.map((initial, index) => {
+    const label = index === 0 ? "Ensimmäinen kuukausi" : "Toinen kuukausi";
+    const options = months.map((name, month) => `<option value="${month + 1}"${initial === month + 1 ? " selected" : ""}>${name}</option>`).join("");
+    return `<label>${label}<select data-month-picker disabled>${options}</select></label>`;
   }).join("");
-  return `<p class="small-note">Ilmastotiedot: AEMET, ${escapeHtml(station.name)} (asema ${escapeHtml(station.id)}, ${escapeHtml(station.period)}). ${escapeHtml(stationCoverage)} Luvut ovat historiallisia keskiarvoja.</p>
-        <details><summary>Katso lämpötilat ja sademäärät kuukausittain</summary><div class="table-wrap" role="region" tabindex="0" aria-label="Ilmastotaulukko kuukausittain"><table><caption>AEMETin ilmastonormaalit · ${escapeHtml(station.period)}</caption><thead><tr><th scope="col">Kuukausi</th><th scope="col">Päivän ylin keskimäärin (°C)</th><th scope="col">Yön alin keskimäärin (°C)</th><th scope="col">Sadetta (mm/kk)</th></tr></thead><tbody>${rows}</tbody></table></div><p class="small-note"><a href="${escapeHtml(station.sourceUrl)}">AEMETin asematiedot ja mittarit</a></p></details>`;
+  const headings = defaultMonths.map((month) => `<th scope="col" data-compared-month>${rows[month - 1].name}</th>`).join("");
+  const comparisonRows = comparedFields.map((index) => {
+    const [id, label] = fields[index];
+    return `<tr data-compared-metric="${id}"><th scope="row">${label}</th>${defaultMonths.map((month) => `<td>${rows[month - 1].values[index]}</td>`).join("")}</tr>`;
+  }).join("");
+  const annualHeadings = fields.map(([, label]) => `<th scope="col">${label}</th>`).join("");
+  const annualRows = rows.map(({ name, values }, index) => `<tr data-climate-month="${index + 1}"><th scope="row">${name}</th>${values.map((value, column) => `<td data-climate-metric="${fields[column][0]}">${value}</td>`).join("")}</tr>`).join("");
+  return `<article id="kuukausivertailu" class="destination-background-card destination-month-comparison" aria-labelledby="${record.id}-climate-title">
+          <h3 id="${record.id}-climate-title">Vertaa kahta matkakuukautta</h3>
+          <div class="destination-month-comparison__controls" role="group" aria-label="Vertailtavat kuukaudet">${pickers}</div>
+          <table class="destination-month-comparison__table"><caption class="destination-month-comparison__sr-only">Valittujen kuukausien ilmastokeskiarvot</caption><thead><tr><th scope="col">Mittari</th>${headings}</tr></thead><tbody>${comparisonRows}</tbody></table>
+          <p class="destination-month-comparison__sr-only" role="status" data-month-status></p>
+          <noscript><p class="small-note">Kuukausivalinta tarvitsee JavaScriptin. Kaikki kuukaudet löytyvät alla olevasta taulukosta.</p></noscript>
+          <p class="small-note">Luvut ovat historiallisia keskiarvoja. <a href="${escapeHtml(station.sourceUrl)}">AEMETin asema ${escapeHtml(station.id)}</a> · ${escapeHtml(station.name)} · ${escapeHtml(station.period)}. ${escapeHtml(stationCoverage)}</p>
+          <p class="small-note">Merivesi · ${escapeHtml(sea.place)}, <a href="${escapeHtml(sea.sourceUrl)}">NOAA/OISST ${escapeHtml(sea.period)}</a>. Arvio kuvaa merialueen 0,25° ruutua. Rannan tai Mar Menorin laguunin vesi voi poiketa ruudun arvosta.</p>
+          <details><summary>Katso koko vuoden ilmastotaulukko</summary><div class="table-wrap" role="region" tabindex="0" aria-label="Koko vuoden ilmastotaulukko"><table><caption>AEMET ja NOAA/OISST kuukausittain</caption><thead><tr><th scope="col">Kuukausi</th>${annualHeadings}</tr></thead><tbody>${annualRows}</tbody></table></div></details>
+        </article>`;
 }
 
-function renderTravelGuide(record, guide, stationCoverage) {
+function renderTravelGuide(record, guide) {
   const areas = guide.areas.map(([name, text]) => `<article><h3>${escapeHtml(name)}</h3><p>${escapeHtml(text)}</p></article>`).join("");
   const days = guide.days.map(([name, text], index) => `<li><strong>${index === 2 ? "Lisäpäivä" : `Päivä ${index + 1}`} · ${escapeHtml(name)}</strong><p>${escapeHtml(text)}</p></li>`).join("");
   const seasons = guide.seasons.map((text) => `<li>${escapeHtml(text)}</li>`).join("");
@@ -482,7 +522,7 @@ function renderTravelGuide(record, guide, stationCoverage) {
       <section class="destination-profile-section" aria-labelledby="vuodenajat">
         <div class="section-heading"><h2 id="vuodenajat">Milloin kannattaa matkustaa?</h2></div>
         <ul>${seasons}</ul>
-        ${renderMonthlyClimate(record, stationCoverage)}
+        <p><a href="#kuukausivertailu">Vertaa kahden kuukauden lämpöä, sateita ja merivettä</a>.</p>
         <p class="small-note">Matkailu- ja reittilähteet tarkistettu ${travelGuideSourcesCheckedOn}. ${renderTravelSources(guide.seasonSources)}</p>
       </section>`;
 }
@@ -516,21 +556,21 @@ function renderProfile(record) {
     ...record.seasonalHighlights.map(({ checkedOn }) => checkedOn),
   ])].sort();
   const latestCheckedDate = checkedDates.at(-1);
-  return `${renderHead({ title: page.title, description: page.description, canonical, breadcrumb })}
+  return `${renderHead({ title: page.title, description: page.description, canonical, breadcrumb, monthComparison: true })}
   <body>
     ${renderHeader("/kohteet/")}
     <main id="sisalto" class="article-shell article-shell-wide destination-profile-page">
       ${renderBreadcrumbs([{ name: "Etusivu", href: "/" }, { name: "Kohteet", href: "/kohteet/" }, { name: record.region.name, href: regionAnchor }], record.name)}
       <div class="destination-profile-hero">
-        <header class="page-heading destination-profile-heading"><p class="eyebrow">${escapeHtml(record.region.name)} · ${escapeHtml(record.placeType)}</p><h1>${escapeHtml(record.name)}</h1><p class="lede">${escapeHtml(page.introduction)}</p></header>
+        <header class="page-heading destination-profile-heading"><p class="eyebrow">${escapeHtml(record.region.name)} · ${escapeHtml(record.placeType)}</p><h1>${escapeHtml(record.name)}</h1><p class="lede">${escapeHtml(page.introduction)}</p><a class="profile-link" href="#kuukausivertailu">Vertaa matkakuukausia</a></header>
         ${renderImage(record.image, { eager: true })}
       </div>
-      ${travelGuide ? renderTravelGuide(record, travelGuide, stationCoverage) + "\n      " : ""}${renderAssessments(record)}
+      ${travelGuide ? renderTravelGuide(record, travelGuide) + "\n      " : ""}${renderAssessments(record)}
       ${renderHighlights(record)}
       ${renderClaims(record) ? `<section class="destination-profile-section" aria-labelledby="${record.id}-daily-title"><div class="section-heading"><p class="eyebrow">Käytännön arki</p><h2 id="${record.id}-daily-title">Liikkuminen ja arjen palvelut</h2><p>Yhteydet ja kävelymatkat kannattaa tarkistaa juuri harkittavan asunnon osoitteesta.</p></div><div class="destination-profile-claims">${renderClaims(record)}</div></section>` : ""}
 ${renderTorreviejaWinterStay(record)}
       <section class="destination-profile-section destination-fit-guidance" aria-labelledby="${record.id}-fit-title"><div class="section-heading"><p class="eyebrow">Talvehtijan valinta</p><h2 id="${record.id}-fit-title">Kenelle kohde voi sopia?</h2></div><div class="destination-fit-grid"><article><h3>Kohteen vetovoima</h3><p>${escapeHtml(record.fitGuidance.maySuit)}</p></article><article><h3>Huomioi tämä</h3><p>${escapeHtml(record.fitGuidance.weigh)}</p></article></div></section>
-      <section class="destination-profile-section destination-profile-context" aria-labelledby="${record.id}-context-title"><div class="section-heading"><p class="eyebrow">Taustatietoa</p><h2 id="${record.id}-context-title">Ilmasto ja vuokran vertailuluku</h2></div><div class="destination-background-grid"><article class="destination-background-card destination-profile-climate" aria-labelledby="${record.id}-climate-title"><h3 id="${record.id}-climate-title">Tammikuu vertailuasemalla</h3><p>Historialliset AEMET-ilmastonormaalit, eivät nykyinen sää tai ennuste. ${escapeHtml(climate.station.name)} (${climate.station.id}), ${escapeHtml(climate.station.period)}. ${escapeHtml(stationCoverage)}</p><dl class="destination-climate-metrics"><div><dt>Keskimääräinen lämpötila</dt><dd>${climate.january.meanC.toLocaleString("fi-FI", { maximumFractionDigits: 1 })} °C</dd></div><div><dt>Päivän keskimääräinen ylin</dt><dd>${climate.january.dayHighMeanC.toLocaleString("fi-FI", { maximumFractionDigits: 1 })} °C</dd></div><div><dt>Yön keskimääräinen alin</dt><dd>${climate.january.nightLowMeanC.toLocaleString("fi-FI", { maximumFractionDigits: 1 })} °C</dd></div><div><dt>Sademäärä</dt><dd>${climate.january.precipitationMm.toLocaleString("fi-FI")} mm</dd></div><div><dt>Auringonpaistetta</dt><dd>${climate.january.sunshineHours.toLocaleString("fi-FI")} h</dd></div></dl><div class="destination-sea-note"><h4>Meriveden pintalämpötila</h4><p>${sea.valueC.toLocaleString("fi-FI")} °C tammikuun alueellisessa NOAA/OISST-meriruudussa (${escapeHtml(sea.period)}): ${escapeHtml(sea.place)}. Ruutuarvo ei ole paikallinen rantamittaus eikä kuvaa esimerkiksi suojaisan lahden tai laguunin vettä.</p></div></article><article class="destination-background-card destination-profile-rent" aria-labelledby="${record.id}-rent-title"><p class="eyebrow">Idealistan vuokrailmoitusindeksi</p><h3 id="${record.id}-rent-title">Pitkäaikaisen vuokrauksen pyyntihinta</h3><p class="destination-profile-rent-value">${rent.value.toLocaleString("fi-FI", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} <span>${escapeHtml(rent.unit)}</span></p><p>Raporttialue: <strong>${escapeHtml(rent.reportArea)}</strong> · ${escapeHtml(rent.period)}. Luku kuvaa ilmoitusten pyyntihintaa, ei toteutunutta vuokraa eikä kalustetun talvikauden asunnon hintaa.</p><p><a href="${escapeHtml(rent.sourceUrl)}" rel="noopener">Avaa Idealistan ${escapeHtml(rent.reportArea)}-raportti</a></p></article></div></section>
+      <section class="destination-profile-section destination-profile-context" aria-labelledby="${record.id}-context-title"><div class="section-heading"><p class="eyebrow">Taustatietoa</p><h2 id="${record.id}-context-title">Ilmasto ja vuokran vertailuluku</h2></div><div class="destination-background-grid">${renderMonthComparison(record, stationCoverage)}<article class="destination-background-card destination-profile-rent" aria-labelledby="${record.id}-rent-title"><p class="eyebrow">Idealistan vuokrailmoitusindeksi</p><h3 id="${record.id}-rent-title">Pitkäaikaisen vuokrauksen pyyntihinta</h3><p class="destination-profile-rent-value">${rent.value.toLocaleString("fi-FI", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} <span>${escapeHtml(rent.unit)}</span></p><p>Raporttialue: <strong>${escapeHtml(rent.reportArea)}</strong> · ${escapeHtml(rent.period)}. Luku kuvaa ilmoitusten pyyntihintaa, ei toteutunutta vuokraa eikä kalustetun talvikauden asunnon hintaa.</p><p><a href="${escapeHtml(rent.sourceUrl)}" rel="noopener">Avaa Idealistan ${escapeHtml(rent.reportArea)}-raportti</a></p></article></div></section>
       <section class="destination-profile-section destination-profile-sources" aria-labelledby="${record.id}-sources-title"><div class="section-heading"><p class="eyebrow">Lisätietoa</p><h2 id="${record.id}-sources-title">Lähteet ja rajaukset</h2><p>Avaa lähteet, jos haluat tarkistaa kohdetta ja vertailutietoja koskevat lisätiedot.</p></div><details><summary>Avaa ilmasto-, meri- ja vuokralähteet</summary><ul>${sourceLinks.map(({ label, url }) => `<li><a href="${escapeHtml(url)}" rel="noopener">${escapeHtml(label)}</a></li>`).join("")}</ul><p class="small-note">Käytännön kohdekuvaukset ja arviot on tarkistettu ${escapeHtml(latestCheckedDate)}. Tapahtumien, aukiolojen ja reittien ajantasaisuus on tarkistettava alkuperäislähteistä.</p></details></section>
       <nav class="destination-profile-related" aria-label="Aiheeseen liittyvät sivut"><h2>Jatka suunnittelua</h2><ul><li><a href="/#comparison-app">Vertaa tätä kohdetta etusivun työkalussa</a></li><li><a href="/kohteet/">Takaisin 24 kohteen hakemistoon</a></li><li><a href="/espanja-ilman-autoa/">Käveltävyys ja joukkoliikenne 24 kohteessa</a></li>${["alicante", "torrevieja"].includes(record.id) ? `<li><a href="/alicante-vai-torrevieja/">Alicante vai Torrevieja?</a></li>` : ""}<li><a href="/vuokraus/">Talviasunnon vuokraamisen tarkistuslista</a></li><li><a href="/budjetti/">Laske oma budjetti</a></li><li><a href="/elinkustannukset/">Elinkustannusten vertailu</a></li><li><a href="/talvehtiminen-espanjassa/">Talvehtimisen yleisopas</a></li></ul></nav>
     </main>

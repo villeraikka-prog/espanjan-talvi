@@ -961,6 +961,9 @@ for (const [, block] of climateBlocks) {
   const period = summary.match(/\b(\d{4}–\d{4})\b/)?.[1];
   const january = block.match(/<tr><th>Tammi<\/th>((?:<td>[^<]*<\/td>){5})<\/tr>/i)?.[1] || "";
   const values = [...january.matchAll(/<td>([^<]*)<\/td>/g)].map(([, value]) => Number(value.replace(",", ".")));
+  const monthly = [...block.matchAll(/<tr><th>[^<]+<\/th>((?:<td>[^<]+<\/td>){5})<\/tr>/g)].map(([, cells]) =>
+    [...cells.matchAll(/<td>([^<]+)<\/td>/g)].map(([, value]) => value === "–" ? null : Number(value.replace(",", "."))),
+  );
   assert.ok(stationId && period, "Each station table must expose its station ID and comparison period");
   assert.equal(values.length, 5, `Station ${stationId} must have complete January T/TM/Tm/R/I values`);
   stationRows.set(stationId, {
@@ -971,6 +974,7 @@ for (const [, block] of climateBlocks) {
     low: values[2],
     precipitation: values[3],
     sunshine: values[4],
+    monthly,
     sourceUrl: (block.match(/<a href="(https:\/\/www\.aemet\.es\/[^\"]+)"/)?.[1] || "").replaceAll("&amp;", "&"),
   });
 }
@@ -980,7 +984,34 @@ for (const [destination, [stationId, role]] of expectedClimateAssignments) {
   assert.ok(["city", "airport", "regional"].includes(role), `Unknown station role for ${destination}`);
   assert.ok(Number.isFinite(station.high) && Number.isFinite(station.low), `Destination ${destination} must receive numeric January TM/Tm values`);
   assert.ok(station.period && station.sourceUrl, `Destination ${destination} must retain the AEMET station period and source`);
+  const html = generatedDestinationOutputs.get(path.join(publicRoot, "kohteet", destination, "index.html"));
+  const comparisonCard = html?.match(/<article id="kuukausivertailu"[\s\S]*?<\/article>/)?.[0] || "";
+  assert.ok(comparisonCard && html.includes('href="#kuukausivertailu"'), `Profile must link to its month comparison: ${destination}`);
+  assert.ok(html.includes('src="/assets/destination-month-comparison.mjs"') && html.includes('href="/assets/destination-month-comparison.css"'), `Profile must load the month comparison assets: ${destination}`);
+  assert.ok(comparisonCard.includes(`>AEMETin asema ${stationId}</a>`) && comparisonCard.includes(station.name) && comparisonCard.includes(station.period), `Profile comparator must identify its source station and period: ${destination}`);
+  const pickers = [...comparisonCard.matchAll(/<select data-month-picker disabled>([\s\S]*?)<\/select>/g)].map(([, options]) => options);
+  assert.equal(pickers.length, 2, `Profile comparator must have two selectors: ${destination}`);
+  assert.deepEqual(pickers.map((options) => Number(options.match(/<option value="(\d+)" selected>/)?.[1])), [6, 9], `Profile comparator must show June and September before JavaScript runs: ${destination}`);
+  for (const options of pickers) {
+    assert.deepEqual([...options.matchAll(/<option value="(\d+)"/g)].map(([, value]) => Number(value)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  }
+  const readValues = (cells) => [...cells.matchAll(/<td(?: [^>]*)?>([^<]+)<\/td>/g)].map(([, value]) =>
+    value === "—" ? null : Number(value.split(" ")[0].replace(",", ".")),
+  );
+  const yearRows = [...comparisonCard.matchAll(/<tr data-climate-month="(\d+)">([\s\S]*?)<\/tr>/g)];
+  assert.deepEqual(yearRows.map(([, month]) => Number(month)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  const sea = DESTINATION_SEA_TEMPERATURES.get(destination);
+  const annualValues = yearRows.map(([, month, cells]) => {
+    const values = readValues(cells);
+    assert.deepEqual(values, [...station.monthly[Number(month) - 1], Math.round(seaTemperatureForMonth(sea, Number(month)))], `Profile values must match its mapped AEMET station and NOAA/OISST cell: ${destination}/${month}`);
+    return values;
+  });
+  const defaultRows = [...comparisonCard.matchAll(/<tr data-compared-metric="([^"]+)">([\s\S]*?)<\/tr>/g)];
+  assert.deepEqual(defaultRows.map(([, field]) => field), ["high", "low", "rain", "sea"]);
+  assert.deepEqual(defaultRows.map(([, , cells]) => readValues(cells)), [1, 2, 3, 5].map((column) => [annualValues[5][column], annualValues[8][column]]), `Default comparison must show the correct June and September cells: ${destination}`);
 }
+assert.doesNotMatch(comparison, /destination-month-comparison\.(?:mjs|css)/, "The homepage must not load profile comparison assets");
+assert.doesNotMatch(destinationDirectoryHtml, /destination-month-comparison\.(?:mjs|css)/, "The destination directory must not load profile comparison assets");
 for (const record of DESTINATION_RECORDS) {
   const station = stationRows.get(record.climate.station.id);
   assert.ok(station, "Pilot AEMET station is absent from the static climate tables");
@@ -1074,11 +1105,6 @@ for (const id of expectedNewProfileIds) {
   assert.equal(profileAttrs.srcset, cardAttrs.srcset, `New profile must reuse the homepage responsive image source: ${id}`);
   assert.ok(html.includes(`>${rent.value} <span>€/m²/kk</span></p>`), `New profile rent value must match the homepage source table: ${id}`);
   assert.ok(html.includes(`href="${rent.source}"`), `New profile rent link must match the homepage source table: ${id}`);
-  assert.ok(html.includes(`${station.name} (${assignment.stationId}), ${station.period}`), `New profile must use the existing AEMET station and period: ${id}`);
-  for (const value of [station.mean, station.high, station.low, station.precipitation, station.sunshine]) {
-    assert.ok(html.includes(value.toLocaleString("fi-FI")), `New profile climate value must match its AEMET table: ${id}/${value}`);
-  }
-  assert.ok(html.includes(`${sea.value} °C tammikuun alueellisessa NOAA/OISST-meriruudussa`), `New profile must use its existing NOAA/OISST cell: ${id}`);
   assert.ok(!Object.hasOwn(DESTINATION_PROFILE_CONTENT_RECORDS_BY_ID.get(id), "rentalIndex")
     && !Object.hasOwn(DESTINATION_PROFILE_CONTENT_RECORDS_BY_ID.get(id), "climate")
     && !Object.hasOwn(DESTINATION_PROFILE_CONTENT_RECORDS_BY_ID.get(id), "seaSurface"), `Editorial data must not duplicate maintained source facts: ${id}`);
