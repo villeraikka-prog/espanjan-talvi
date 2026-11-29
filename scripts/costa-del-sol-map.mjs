@@ -36,6 +36,14 @@ const torreDelMarDirectBus = "https://siu.ctmam.ctan.es/es/horarios_lineas_tabla
 const coastalBus = "https://siu.ctmam.ctan.es/es/horarios_lineas_tabla.php?linea=325";
 const alsaTimetables = "https://www.alsa.com/en/bus-schedules";
 const torroxGuide = "https://www.spain.info/es/destino/torrox/";
+const mijasCoastalBus = "https://siu.ctmam.ctan.es/es/horarios_lineas_tabla.php?linea=21";
+const laCalaDirectBus = "https://siu.ctmam.ctan.es/es/horarios_lineas_tabla.php?linea=313";
+const mijasCoastalWalk = "https://turismo.mijas.es/es/ocio/senda-litoral";
+const laCalaMaps = "https://turismo.mijas.es/es/de-utilidad/horario-planos-folletos";
+const sanPedroAirportBus = "https://malaga.avanzagrupo.com/es/itinerarios-y-horarios/lineas/628-l628-malaga-aeropuerto-marbella-san-pedro-estepona-la-linea-algeciras";
+const sanPedroBuses = "https://malaga.avanzagrupo.com/es/destinos/san-pedro-de-alcantara";
+const sanPedroGuide = "https://turismo.marbella.es/images/media/attachments/area-profesional/material-turistico/la_colonia_san_pedro.pdf";
+const sanPedroPromenade = "https://turismo.marbella.es/servicios/ruta-fotografica-de-marbella/paseo-maritimo-de-san-pedro-alcantara.html";
 
 const centroAlameda = {
   id: "centro-alameda",
@@ -131,13 +139,32 @@ const torroxEmpalme = {
   links: [[alsaTimetables, "Alsan aikataulut ja pysäkkihaku"], [torroxGuide, "Torroxin kohdeopas"]],
 };
 
+const laCalaCentreStop = {
+  id: "keskustan-pysakki",
+  name: "La Cala de Mijas, keskustan pysäkki",
+  kind: "transfer",
+  category: "Keskustan bussipysäkki",
+  coordinates: [-4.68042, 36.50541],
+  description: "M-220 ja M-060B pysähtyvät La Calan keskustassa. Merkki näyttää Fuengirolasta tulevan bussin pysäkin. Katso paluumatkaa varten pysäkki tien toiselta puolelta reittikartasta.",
+  links: [[mijasCoastalBus, "M-220:n aikataulu ja pysäkit"], [laCalaDirectBus, "M-060B:n aikataulu ja pysäkit"]],
+};
+const sanPedroTerminal = {
+  id: "bussiterminaali",
+  name: "Terminal San Pedro (1077)",
+  kind: "transfer",
+  category: "Bussiterminaali",
+  coordinates: [-4.98992, 36.48181],
+  description: "Avenida Norberto Goizuetan terminaali. Lentoasemalta tuleva Avanzan L-628 pysähtyy täällä. Tarkista oman saapumispäiväsi vuorot ja kävelyreitti majoitukseen.",
+  links: [[sanPedroAirportBus, "L-628:n lentoasemavuorot"], [sanPedroBuses, "Avanzan terminaali- ja reittitiedot"]],
+};
+
 // Extents match the IGNBaseTodo WMS exports in EPSG:4326, with longitude first.
 const views = [
   {
     id: "yleiskuva", label: "Yleiskuva", image: "overview", title: "Lentoasema, C1-asemat ja bussiyhteydet",
     bounds: [-5.235, 36.360, -3.780, 36.900], dimensions: [1440, 700],
-    alt: "Kohteet lännen Esteponasta Málagan kautta Rincón de la Victoriaan, Torre del Mariin, Torrox Costaan ja Nerjaan.",
-    intro: "C1 yhdistää lentoaseman Málagan keskustaan ja Fuengirolaan. Marbellaan, Esteponaan ja Nerjaan voit etsiä bussivuoroa lentoasemalta. Rincón de la Victoriaan, Torre del Mariin ja Torrox Costaan pääset bussilla Málagasta.",
+    alt: "Kohteet Esteponasta Nerjaan. San Pedro Alcántara on Marbellan länsipuolella ja La Cala de Mijas Marbellan ja Fuengirolan välissä.",
+    intro: "C1 yhdistää lentoaseman Málagan keskustaan ja Fuengirolaan. Marbellaan, San Pedro Alcántaraan, Esteponaan ja Nerjaan voit etsiä lentoasemabussia. La Cala de Mijasiin jatkat bussilla Fuengirolasta. Rincón de la Victoriaan, Torre del Mariin ja Torrox Costaan pääset bussilla Málagasta.",
     places: [
       {
         id: "lentoasema",
@@ -158,6 +185,8 @@ const views = [
       { ...rinconTownHall, id: "rincon-de-la-victoria", offset: [29, 20], links: [["#kartta-rincon-de-la-victoria", "Rincón de la Victorian lähikartta"], ...rinconTownHall.links] },
       { ...torreDelMarStation, id: "torre-del-mar", offset: [-4, -18], links: [["#kartta-torre-del-mar", "Torre del Marin lähikartta"], ...torreDelMarStation.links] },
       { ...torroxEmpalme, id: "torrox-costa", offset: [8, 47], links: [["#kartta-torrox-costa", "Torrox Costan lähikartta"], ...torroxEmpalme.links] },
+      { ...laCalaCentreStop, id: "la-cala-de-mijas", offset: [-50, -62], links: [["#kartta-la-cala-de-mijas", "La Cala de Mijasin lähikartta"], ...laCalaCentreStop.links] },
+      { ...sanPedroTerminal, id: "san-pedro-alcantara", offset: [-25, -28], links: [["#kartta-san-pedro-alcantara", "San Pedro Alcántaran lähikartta"], ...sanPedroTerminal.links] },
     ],
   },
   {
@@ -744,6 +773,121 @@ const views = [
         offset: [13, 21],
         description: "Ranta majakan ja Torroxin jokisuun itäpuolella. Valitse täältä majoitus, jos rannan läheisyys on tärkeintä. Katso etukäteen kävelyreitti ruokakauppaan ja bussipysäkille.",
         links: [["https://www.spain.info/es/playa/penoncillo/", "El Peñoncillon rantaopas"]],
+      },
+    ],
+  },
+  {
+    id: "la-cala-de-mijas", label: "La Cala de Mijas", image: "la-cala-de-mijas", title: "La Cala de Mijasin bussipysäkit ja ranta-alueet",
+    bounds: [-4.708, 36.482, -4.662, 36.515], dimensions: [1200, 800],
+    alt: "Torrenueva ja El Bombo lännessä, Cala Azul niiden ja La Calan keskustan välissä sekä Torreón ja La Butibamba keskustan rannalla.",
+    intro: "Keskustan pysäkin ja Torreónin väliltä pääset jalan bussille, kauppoihin ja rannalle. Cala Azulin tai Torrenuevan suunnalla valitse osoite oman pysäkin ja rannan kulkureitin mukaan.",
+    places: [
+      { ...laCalaCentreStop, offset: [-3, -16] },
+      {
+        id: "cala-azul",
+        name: "Cala Azulin bussipysäkki",
+        kind: "transfer",
+        category: "Bussipysäkki",
+        coordinates: [-4.68619, 36.50044],
+        offset: [-17, -13],
+        description: "M-220:n pysäkki keskustan länsipuolella. Katso tästä pysäkistä kävelyreitti majoitukseen, jos yövyt La Butibamban länsipään tai Cala Azulin suunnalla. Tarkista pysäkin puoli ajosuunnan mukaan.",
+        links: [[mijasCoastalBus, "M-220:n aikataulu ja pysäkit"], [laCalaMaps, "La Calan opaskartat"]],
+      },
+      {
+        id: "torrenueva",
+        name: "Torrenuevan bussipysäkki",
+        kind: "transfer",
+        category: "Bussipysäkki",
+        coordinates: [-4.69062, 36.49522],
+        offset: [-31, -8],
+        description: "Valitse tämä M-220:n pysäkki, jos majapaikkasi on Torrenuevan tai El Bombon tuntumassa. Tarkista asunnolta kävely sekä pysäkille että rantareitille ennen varausta.",
+        links: [[mijasCoastalBus, "M-220:n aikataulu ja pysäkit"], [mijasCoastalWalk, "Mijasin rantareitti"]],
+      },
+      {
+        id: "torreon",
+        name: "Keskusta ja Torreón de La Cala",
+        kind: "stay",
+        coordinates: [-4.67871, 36.50338],
+        offset: [23, -3],
+        description: "Katso majoitusta keskustan pysäkin ja Torreónin välisiltä kaduilta, jos haluat kaupat, ravintolat ja rannan kävelyetäisyydelle. Vartiotorni on hyvä maamerkki rantakadulla.",
+        links: [[laCalaMaps, "La Calan opaskartat"], [mijasCoastalWalk, "Mijasin rantareitti"]],
+      },
+      {
+        id: "butibamba",
+        name: "Playa de La Butibamba",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-4.67925, 36.50238],
+        offset: [12, 30],
+        description: "Keskustan kaupunkiranta. Majoitus rantakadun lähellä sopii, jos haluat uimaan ja asioille jalan. Rantareitti jatkuu länteen El Bombon suuntaan.",
+        links: [["https://www.spain.info/es/playa/butibamba/", "La Butibamban rantaopas"], [mijasCoastalWalk, "Mijasin rantareitti"]],
+      },
+      {
+        id: "el-bombo",
+        name: "Playa El Bombo",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-4.68948, 36.49469],
+        offset: [14, 23],
+        description: "Ranta Torrenuevan kohdalla keskustan länsipuolella. Jos yövyt täällä, katso Senda Litoral -kävelyreitti keskustaan ja paluureitti rannalta majoitukseen.",
+        links: [["https://turismo.mijas.es/es/naturaleza/playas/playa-el-bombo", "El Bombon virallinen rantaopas"], [mijasCoastalWalk, "Mijasin rantareitti"]],
+      },
+    ],
+  },
+  {
+    id: "san-pedro-alcantara", label: "San Pedro Alcántara", image: "san-pedro-alcantara", title: "San Pedro Alcántaran bussit, keskusta ja rannat",
+    bounds: [-5.015, 36.461, -4.961, 36.495], dimensions: [1200, 800],
+    alt: "Plaza de la Iglesia pohjoisessa, terminaali ja Bulevar kauempana etelässä, Nueva Alcántara niiden ja rannan välissä sekä Linda Vista lounaisrannikolla.",
+    intro: "Valitse Plaza de la Iglesian seutu, jos käyt usein kaupoilla, ravintoloissa tai bussilla. Nueva Alcántara sopii, kun haluat kävellä useammin rannalle. Tarkista kävelyreitti rantakortteleista keskustan pysäkeille.",
+    places: [
+      { ...sanPedroTerminal, offset: [-25, 5] },
+      {
+        id: "boulevard",
+        name: "Boulevard San Pedro (8007)",
+        kind: "transfer",
+        category: "Keskustan bussipysäkki",
+        coordinates: [-4.98724, 36.48347],
+        offset: [29, -11],
+        description: "L-79:n pysäkki Bulevarin kohdalla Esteponan suuntaan. Hae vuoro ja pysäkki ajosuunnan mukaan, jos olet menossa Puerto Banúsiin tai Marbellaan.",
+        links: [[marbellaEsteponaBus, "L-79:n reitti ja pysäkit"], ["https://turismo.marbella.es/vive/naturaleza/parques-y-jardines/bulevar-san-pedro-alcantara.html", "Bulevarin tiedot"]],
+      },
+      {
+        id: "plaza-de-la-iglesia",
+        name: "Plaza de la Iglesia ja vanha keskusta",
+        kind: "stay",
+        coordinates: [-4.98980, 36.48728],
+        offset: [-12, -15],
+        description: "Keskustan korttelit Plaza de la Iglesian ja Marqués del Dueron kävelykadun ympärillä. Valitse tämä alue, jos päivittäiset ostokset ja bussiyhteydet ovat läheistä rantaa tärkeämpiä.",
+        links: [["https://turismo.marbella.es/localizaciones/avenida-marques-del-duero.html", "Marqués del Dueron kävelykatu"], [sanPedroGuide, "San Pedro Alcántaran kaupunginosaopas (PDF, 7,9 Mt)"]],
+      },
+      {
+        id: "nueva-alcantara",
+        name: "Nueva Alcántara ja Avenida del Mediterráneo",
+        kind: "stay",
+        coordinates: [-4.98671, 36.47656],
+        offset: [33, 4],
+        description: "Rantapainotteinen tukikohta Bulevarin eteläpuolella. Katso majoitusta Avenida del Mediterráneon ympäriltä ja vertaa kävelyä rantakadulle, kauppaan ja bussiterminaaliin.",
+        links: [[sanPedroPromenade, "San Pedron rantakatu"]],
+      },
+      {
+        id: "la-salida",
+        name: "Playa de San Pedro Alcántara (La Salida)",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-4.98385, 36.47365],
+        offset: [21, 27],
+        description: "San Pedron kaupunkiranta Paseo Marítimon varrella. Jos ranta on tärkein päivittäinen meno, katso rantakadun lähellä olevia osoitteita ja tarkista reitti keskustaan erikseen.",
+        links: [["https://turismo.marbella.es/vive/mar/playas/san-pedro-alcantara-la-salida.html", "La Salidan rantaopas"], [sanPedroPromenade, "San Pedron rantakatu"]],
+      },
+      {
+        id: "linda-vista",
+        name: "Playa Linda Vista",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-4.99093, 36.46914],
+        offset: [-18, 20],
+        description: "Ranta La Salidan länsipuolella Linda Vistan suunnalla. Jos valitset majoituksen täältä, vertaa reittiä ruokakauppaan ja terminaaliin. Rantakatu on kätevä silloin, kun liikut rantojen välillä.",
+        links: [["https://turismo.marbella.es/vive/mar/playas/linda-vista.html", "Linda Vistan rantaopas"], [sanPedroPromenade, "San Pedron rantakatu"]],
       },
     ],
   },
