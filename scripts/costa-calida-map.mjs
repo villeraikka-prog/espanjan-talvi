@@ -5,9 +5,18 @@ const airportTimetables = "https://www.interbusmurcia.es/servicio-aeropuerto-2/"
 const cartagenaBusInfo = "https://www.cartagena.es/plantillas/13.asp?idPaginaOriginal=1485&pt_idpag=1482";
 const line43 = "https://www.transportesurbanoscartagena.es/linea/43";
 const line44Stops = "https://www.transportesurbanoscartagena.es/tiempos-de-espera/linea/44";
+const line46Route = "https://www.alsa.es/documents/21643679/36127710/linea-46-san-pedro-cabo-de-palos.pdf";
+const line47Route = "https://www.alsa.es/documents/21643679/36127710/linea-47-san-pedro-cartagena-por-los-alcazares.pdf";
+const movibus = "https://movibus.carm.es/";
+const alcazaresInterbus = "https://www.interbusmurcia.es/mur-055-los-narejos-los-alcazares/";
 const beachBus = "https://www.cartagena.es/detalle_noticias.asp?id=88594";
 const cartagenaGuide = "/kohteet/cartagena/";
 const laMangaGuide = "/kohteet/la-manga-del-mar-menor/";
+const alcazaresGuide = "/kohteet/los-alcazares/";
+const pinatarGuide = "/kohteet/san-pedro-del-pinatar/";
+const alcazaresPromenade = "https://turismo.losalcazares.es/paseo-maritimo/";
+const pinatarTransit = "https://www.sanpedrodelpinatar.es/concejalias/transportes/";
+const salinasGuide = "https://www.sanpedrodelpinatar.es/concejalias/turismo/lugares-de-interes/centro-de-visitantes-las-salinas/";
 
 const cartagenaBusStation = {
   id: "linja-autoasema",
@@ -36,14 +45,32 @@ const pedruchillo = {
   description: "Cartagenasta tulevan linjan 43 tavallinen päätepysäkki. Linja 44 pysähtyy myös täällä ja jatkaa kohti Tomás Maestrea ja Veneziolaa. Tarkista paluusuunnan pysäkki ennen iltaretkeä.",
   links: [[line43, "Linjan 43 aikataulu"], [line44Stops, "Linjan 44 pysäkit ja lähtöarviot"]],
 };
+const alcazaresTownHall = {
+  id: "ayuntamiento",
+  name: "Los Alcázares – Ayuntamiento",
+  kind: "transfer",
+  category: "Keskustan bussipysäkki",
+  coordinates: [-0.85229, 37.73927],
+  description: "Avenida de la Libertadin pysäkki kaupungintalon kohdalla. Linja 47 kulkee tästä Cartagenan ja San Pedro del Pinatarin suuntiin. Tarkista kummalta puolelta katua oma vuorosi lähtee.",
+  links: [[line47Route, "Linjan 47 reittikaavio (PDF)"], [movibus, "Movibúsin reittihaku"]],
+};
+const pinatarBusStation = {
+  id: "linja-autoasema",
+  name: "San Pedro del Pinatarin linja-autoasema",
+  kind: "transfer",
+  category: "Bussiasema",
+  coordinates: [-0.78733, 37.83718],
+  description: "Keskustan linja-autoasema. Linja 47 yhdistää aseman Lo Pagániin, Los Alcázaresiin ja Cartagenaan. Cabo de Palosiin tarkista linjan 46 vuoro.",
+  links: [[line47Route, "Linjan 47 reittikaavio (PDF)"], [line46Route, "Linjan 46 reittikaavio (PDF)"], [pinatarTransit, "Kunnan liikenneohjeet"]],
+};
 
 // Extents match the IGNBaseTodo WMS exports in EPSG:4326, with longitude first.
 const views = [
   {
     id: "yleiskuva", label: "Yleiskuva", image: "overview", title: "Murcian lentoasema ja rannikon vaihtopaikat",
-    bounds: [-1.185, 37.545, -0.665, 37.850], dimensions: [1200, 900],
-    alt: "Murcian lentoasema on luoteessa, Cartagenan linja-autoasema lounaassa ja Cabo de Palos La Mangan eteläpäässä idässä.",
-    intro: "Katso Interbusin vuoro Murcian lentoasemalta Cartagenaan. La Mangaan jatkat Cartagenasta linjalla 43. Jos majapaikkasi on El Pedruchillosta pohjoiseen, suunnittele myös jatko linjalla 44.",
+    bounds: [-1.185, 37.545, -0.665, 37.884], dimensions: [1200, 980],
+    alt: "Murcian lentoasema on lännessä ja Cartagena etelässä. Los Alcázares ja San Pedro del Pinatar ovat Mar Menorin länsi- ja pohjoisrannalla, La Manga idässä.",
+    intro: "Katso Interbusin vuoro Murcian lentoasemalta Cartagenaan. La Mangaan jatkat linjalla 43 ja sen pohjoisosaan tarvittaessa linjalla 44. Los Alcázaresiin ja San Pedro del Pinatariin tarkista Cartagenasta linja 47.",
     places: [
       {
         id: "lentoasema",
@@ -56,6 +83,8 @@ const views = [
       { ...cartagenaBusStation, offset: [0, -7], links: [["#kartta-cartagena", "Cartagenan lähikartta"], ...cartagenaBusStation.links] },
       { ...caboDePalos, offset: [-12, 12], links: [["#kartta-la-manga-del-mar-menor-cabo-de-palos", "Cabo de Palos La Mangan kartalla"], ...caboDePalos.links] },
       { ...pedruchillo, offset: [-6, -8], links: [["#kartta-la-manga-del-mar-menor", "La Mangan lähikartta"], ...pedruchillo.links] },
+      { ...alcazaresTownHall, id: "los-alcazares", offset: [-14, -19], links: [["#kartta-los-alcazares", "Los Alcázaresin lähikartta"], ...alcazaresTownHall.links] },
+      { ...pinatarBusStation, id: "san-pedro-del-pinatar", offset: [10, -4], links: [["#kartta-san-pedro-del-pinatar", "San Pedro del Pinatarin lähikartta"], ...pinatarBusStation.links] },
     ],
   },
   {
@@ -181,6 +210,139 @@ const views = [
       },
     ],
   },
+  {
+    id: "los-alcazares", label: "Los Alcázares", image: "los-alcazares", title: "Los Alcázaresin pysäkit, majoitusalueet ja rannat",
+    bounds: [-0.875, 37.724, -0.820, 37.779], dimensions: [1100, 1400],
+    alt: "Los Alcázaresin keskusta ja Manzanares ovat etelässä, Los Narejos pohjoisessa. Mar Menor on rantakadun itäpuolella.",
+    intro: "Valitse La Encarnaciónin korttelit, jos haluat vanhan keskustan ja rantakadun lähelle. Los Narejosissa vertaile Avenida Río Nalónin, rannan ja oman pysäkin välistä kävelyä.",
+    places: [
+      { ...alcazaresTownHall, offset: [-25, 3], links: [...alcazaresTownHall.links, [alcazaresGuide, "Los Alcázaresin kohdeopas"]] },
+      {
+        id: "narejos-avenida-cartagena",
+        name: "Narejos – Avenida de Cartagena",
+        kind: "transfer",
+        category: "Los Narejosin bussipysäkki",
+        coordinates: [-0.84446, 37.76400],
+        offset: [-18, -6],
+        description: "Linjojen 46 ja 47 pysäkki Los Narejosin pohjoisosassa. Tarkista pysäkki suhteessa majapaikkaan. Murcian kaupungin suuntaan katso erikseen Interbusin MUR 055:n reitti ja lähtöpaikka.",
+        links: [[line47Route, "Linjan 47 reittikaavio (PDF)"], [line46Route, "Linjan 46 reittikaavio (PDF)"], [alcazaresInterbus, "Interbusin MUR 055:n aikataulut"]],
+      },
+      {
+        id: "la-encarnacion",
+        name: "Vanha keskusta ja La Encarnación",
+        kind: "stay",
+        coordinates: [-0.84876, 37.73894],
+        offset: [21, 15],
+        description: "Katso majoitusta vanhan kylpylän ja Avenida Trece de Octubren väliltä, jos haluat kulkea keskustan palveluihin ja Manzanaresin rantaan jalan.",
+        links: [[alcazaresGuide, "Los Alcázaresin kohdeopas"], [alcazaresPromenade, "Kunnan kuvaus rantapromenadista"]],
+      },
+      {
+        id: "rio-nalon",
+        name: "Los Narejos ja Avenida Río Nalón",
+        kind: "stay",
+        coordinates: [-0.84434, 37.75451],
+        offset: [-16, -5],
+        description: "Río Nalónin ja Avenida de la Libertadin ympäristössä on ravintoloita ja kauppoja. Valitse osoite, josta pääset sekä näihin palveluihin että Los Narejosin rannalle. Varmista aukiolo omalle matkakuukaudelle.",
+        links: [[alcazaresGuide, "Los Alcázaresin kohdeopas"], ["https://comercio.losalcazares.es/", "Kunnan kauppa- ja ravintolahakemisto"]],
+      },
+      {
+        id: "playa-manzanares",
+        name: "Playa Manzanares",
+        kind: "beach",
+        category: "Mar Menorin ranta",
+        coordinates: [-0.84897, 37.74159],
+        offset: [20, -17],
+        description: "Vanhankaupungin ranta La Encarnaciónin ja Plaza de la Pescaderían kohdalla. Rantapromenadi jatkuu pohjoiseen kohti El Espejoa ja Los Narejosia.",
+        links: [["https://turismo.losalcazares.es/puntos-de-interes/playa-manzanares/", "Manzanaresin rantaopas"], [alcazaresPromenade, "Rantapromenadi ja sen rannat"]],
+      },
+      {
+        id: "playa-los-narejos",
+        name: "Playa de Los Narejos",
+        kind: "beach",
+        category: "Mar Menorin ranta",
+        coordinates: [-0.83484, 37.75432],
+        offset: [13, 8],
+        description: "Los Narejosin pitkä ranta Mar Menorilla. Jos yövyt lähempänä Río Nalónin ravintolakortteleita, tarkista kävelyreitti rannalle ja paluu lähimmältä bussipysäkiltä.",
+        links: [["https://turismo.losalcazares.es/puntos-de-interes/playa-de-los-narejos/", "Los Narejosin rantaopas"]],
+      },
+    ],
+  },
+  {
+    id: "san-pedro-del-pinatar", label: "San Pedro del Pinatar", image: "san-pedro-del-pinatar", title: "San Pedro del Pinatarin bussit, majoitusalueet ja rannat",
+    bounds: [-0.808, 37.800, -0.742, 37.856], dimensions: [1200, 1300],
+    alt: "San Pedro del Pinatarin keskusta ja linja-autoasema ovat luoteessa, Lo Pagán Mar Menorin rannalla lounaassa ja Torre Derribada Välimeren puolella idässä.",
+    intro: "Yövy keskustassa, jos asioit usein kaupoissa tai liikut linja-autoasemalta. Lo Pagánin satamakorttelit sopivat rantapäiviin kävellen. Välimeren puolelle tarvitset erillisen reittisuunnitelman.",
+    places: [
+      { ...pinatarBusStation, offset: [9, -17], links: [...pinatarBusStation.links, [pinatarGuide, "San Pedro del Pinatarin kohdeopas"]] },
+      {
+        id: "lo-pagan-feria",
+        name: "Lo Pagán – Feria",
+        kind: "transfer",
+        category: "Ranta-alueen bussipysäkki",
+        coordinates: [-0.78597, 37.81710],
+        offset: [-20, -20],
+        description: "Linjojen 46 ja 47 pysäkki Lo Pagánin sataman tuntumassa. Valitse se, jos majapaikkasi on Villananitosin tai Explanadan suunnalla. La Puntican eteläpäässä tarkista myös Hotel Neptunon pysäkki.",
+        links: [[line47Route, "Linjan 47 reittikaavio (PDF)"], [movibus, "Movibúsin reittihaku"]],
+      },
+      {
+        id: "plaza-constitucion",
+        name: "Keskusta ja Plaza de la Constitución",
+        kind: "stay",
+        coordinates: [-0.79127, 37.83490],
+        offset: [-18, 13],
+        description: "Katso majoitusta aukion ja linja-autoaseman välistä, jos haluat kävellä keskustan palveluihin ja tehdä päiväretkiä bussilla. Tarkista Lo Pagánin bussivuorot erikseen, jos käyt usein rannalla.",
+        links: [[pinatarGuide, "San Pedro del Pinatarin kohdeopas"], [pinatarTransit, "Kunnan liikenneohjeet"]],
+      },
+      {
+        id: "lo-pagan-satama",
+        name: "Lo Pagánin satamakorttelit",
+        kind: "stay",
+        coordinates: [-0.78547, 37.81563],
+        offset: [20, 4],
+        description: "Explanada de Lo Pagánin tuntumasta voit kävellä satamaan sekä Villananitosin ja La Puntican rannoille. Katso majoitusta rantakadun ja Feria-pysäkin välistä, jos teet myös bussiretkiä.",
+        links: [[pinatarGuide, "San Pedro del Pinatarin kohdeopas"], ["https://www.sanpedrodelpinatar.es/concejalias/turismo/puertos/club-nautico-lo-pagan/", "Lo Pagánin sataman sijainti"]],
+      },
+      {
+        id: "playa-villananitos",
+        name: "Playa de Villananitos",
+        kind: "beach",
+        category: "Mar Menorin ranta",
+        coordinates: [-0.78412, 37.81898],
+        offset: [20, -14],
+        description: "Ranta Lo Pagánin sataman pohjoispuolella. Rantakatu jatkuu Molino de Quintínin myllylle, josta alkaa La Motan kävelyreitti.",
+        links: [["https://www.sanpedrodelpinatar.es/concejalias/turismo/playas/playa-de-villananitos/", "Villananitosin rantaopas"]],
+      },
+      {
+        id: "playa-la-puntica",
+        name: "Playa de La Puntica",
+        kind: "beach",
+        category: "Mar Menorin ranta",
+        coordinates: [-0.78671, 37.81432],
+        offset: [-16, 19],
+        description: "Lo Pagánin eteläinen ranta Santiago de la Riberan suuntaan. Rantaa reunustaa käveltävä rantakatu. Tarkista, kumpi on majapaikalta lähempänä, Feria vai Hotel Neptuno.",
+        links: [["https://www.sanpedrodelpinatar.es/concejalias/turismo/playas/playa-de-la-puntica/", "La Puntican rantaopas"]],
+      },
+      {
+        id: "las-salinas",
+        name: "Centro de Visitantes Las Salinas",
+        kind: "outdoors",
+        category: "Luontokeskus",
+        coordinates: [-0.77839, 37.83462],
+        offset: [18, 10],
+        description: "Luontokeskus flamingoveistosten liikenneympyrän tuntumassa. Kunnan reittioppaasta voit valita kävelyn suola-altaille. Tarkista reitti luontokeskukselle omasta majoituksesta.",
+        links: [[salinasGuide, "Luontokeskus Las Salinas"], ["https://www.sanpedrodelpinatar.es/concejalias/turismo/lugares-de-interes/", "Kunnan luontokohteet ja reitit"]],
+      },
+      {
+        id: "torre-derribada",
+        name: "Playa de Torre Derribada",
+        kind: "beach",
+        category: "Välimeren ranta",
+        coordinates: [-0.75875, 37.82713],
+        description: "Ranta Salinasin luonnonpuiston Välimeren puolella. Kunnan mukaan rannalle pääsee kävellen myös El Mojónin rannalta. Tarkista pääsy lähtöpaikasta ja koko paluureitti ennen retkeä.",
+        links: [["https://www.sanpedrodelpinatar.es/concejalias/turismo/playas/playa-de-torre-derribada/", "Torre Derribadan rantaopas"]],
+      },
+    ],
+  },
 ];
 
 export function renderCostaCalidaMapSection() {
@@ -191,6 +353,7 @@ export function renderCostaCalidaMapSection() {
     comparisonHeading: "Vertaa kaupunki- ja rantatukikohtaa",
     comparisonLinks: [
       ["/?kohteet=cartagena,la-manga-del-mar-menor#comparison-app", "Vertaa Cartagenaa ja La Mangaa"],
+      ["/?kohteet=los-alcazares,san-pedro-del-pinatar#comparison-app", "Vertaa Los Alcázaresia ja San Pedro del Pinataria"],
     ],
   });
 }
