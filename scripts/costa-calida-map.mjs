@@ -14,6 +14,16 @@ const cartagenaGuide = "/kohteet/cartagena/";
 const laMangaGuide = "/kohteet/la-manga-del-mar-menor/";
 const alcazaresGuide = "/kohteet/los-alcazares/";
 const pinatarGuide = "/kohteet/san-pedro-del-pinatar/";
+const mazarronGuide = "/kohteet/puerto-de-mazarron/";
+const aguilasGuide = "/kohteet/aguilas/";
+const line30Stops = "https://www.transportesurbanoscartagena.es/tiempos-de-espera/linea/30";
+const mazarronArrival = "https://visitamazarron.com/page/show/como-llegar";
+const mazarronTimetables = "https://visitamazarron.com/page/show/guias-y-horarios-descargas";
+const busBam = "https://www.busbam.com/horarios/almeria-cartagena-alicante/";
+const busBamStops = "https://www.busbam.com/taquillas/";
+const interbusWest = "https://www.interbusmurcia.es/mur-026-aguilas-lorca-mazarron-bolnuevo/";
+const aguilasCityBus = "https://www.aguilasmovilidad.com/horarios-y-rutas/";
+const aguilasTourism = "https://www.turismoregiondemurcia.es/es/aguilas/";
 const alcazaresPromenade = "https://turismo.losalcazares.es/paseo-maritimo/";
 const pinatarTransit = "https://www.sanpedrodelpinatar.es/concejalias/transportes/";
 const salinasGuide = "https://www.sanpedrodelpinatar.es/concejalias/turismo/lugares-de-interes/centro-de-visitantes-las-salinas/";
@@ -64,13 +74,32 @@ const pinatarBusStation = {
   links: [[line47Route, "Linjan 47 reittikaavio (PDF)"], [line46Route, "Linjan 46 reittikaavio (PDF)"], [pinatarTransit, "Kunnan liikenneohjeet"]],
 };
 
+const mazarronBusStation = {
+  id: "linja-autoasema",
+  name: "Puerto de Mazarrónin linja-autoasema",
+  kind: "transfer",
+  category: "Keskustan linja-autoasema",
+  coordinates: [-1.26256, 37.56701],
+  description: "Vía Axialin asema on Calle Sierra del Algarrobolla kauppahallin vieressä. Cartagenaan voit tarkistaa linjan 30 tai Bus BAMin vuoron. Águilasiin tarkista Bus BAM ja Murcian kaupunkiin Interbus.",
+  links: [[mazarronArrival, "Aseman osoite kunnan saapumisoppaassa"], [busBam, "Bus BAMin rannikkoreitti"], [interbusWest, "Interbusin MUR 026:n aikataulut"], [mazarronTimetables, "Kunnan kokoamat bussiaikataulut"]],
+};
+const aguilasBusStation = {
+  id: "linja-autoasema",
+  name: "Águilasin linja-autoasema",
+  kind: "transfer",
+  category: "Linja-autoasema rautatieaseman vieressä",
+  coordinates: [-1.57248, 37.40935],
+  description: "Paseo de la Estaciónin asemalta lähtee Bus BAMin vuoroja Puerto de Mazarrónin ja Cartagenan suuntaan. Lorcaan ja Murcian kaupunkiin tarkista Interbus. Jos matkustat Renfen korvaavalla bussilla, tarkista sen lähtöpaikka erikseen.",
+  links: [[busBamStops, "Bus BAMin lähtöpisteet"], [busBam, "Bus BAMin rannikkoreitti"], [interbusWest, "Interbusin MUR 026:n aikataulut"], ["https://www.renfe.com/es/es/cercanias/cercanias-murcia-alicante", "Renfen C2-linjan liikennetiedot"]],
+};
+
 // Extents match the IGNBaseTodo WMS exports in EPSG:4326, with longitude first.
 const views = [
   {
     id: "yleiskuva", label: "Yleiskuva", image: "overview", title: "Murcian lentoasema ja rannikon vaihtopaikat",
-    bounds: [-1.185, 37.545, -0.665, 37.884], dimensions: [1200, 980],
-    alt: "Murcian lentoasema on lännessä ja Cartagena etelässä. Los Alcázares ja San Pedro del Pinatar ovat Mar Menorin länsi- ja pohjoisrannalla, La Manga idässä.",
-    intro: "Katso Interbusin vuoro Murcian lentoasemalta Cartagenaan. La Mangaan jatkat linjalla 43 ja sen pohjoisosaan tarvittaessa linjalla 44. Los Alcázaresiin ja San Pedro del Pinatariin tarkista Cartagenasta linja 47.",
+    bounds: [-1.655, 37.360, -0.650, 37.895], dimensions: [1440, 960],
+    alt: "Águilas ja Puerto de Mazarrón ovat rannikon länsiosassa, Cartagena niiden itäpuolella. Mar Menor ja La Manga sijaitsevat kauempana idässä.",
+    intro: "Tarkista Interbusin lentoasemavuoro Cartagenaan. Cartagenasta pääset La Mangaan linjalla 43 ja Los Alcázaresiin sekä San Pedro del Pinatariin linjalla 47. Länteen Puerto de Mazarróniin ja Águilasiin tarkista Bus BAMin rannikkovuoro.",
     places: [
       {
         id: "lentoasema",
@@ -80,11 +109,13 @@ const views = [
         description: "Interbus liikennöi lentoaseman ja Cartagenan linja-autoaseman välillä. Tarkista meno- ja paluuvuoron sopivuus lentoaikoihin, sillä vuoroja ei ole kaikille lennoille.",
         links: [[airportTimetables, "Interbusin lentoasemavuorot"], [airportBuses, "Aenan ohje lentoasemabusseihin"]],
       },
-      { ...cartagenaBusStation, offset: [0, -7], links: [["#kartta-cartagena", "Cartagenan lähikartta"], ...cartagenaBusStation.links] },
-      { ...caboDePalos, offset: [-12, 12], links: [["#kartta-la-manga-del-mar-menor-cabo-de-palos", "Cabo de Palos La Mangan kartalla"], ...caboDePalos.links] },
-      { ...pedruchillo, offset: [-6, -8], links: [["#kartta-la-manga-del-mar-menor", "La Mangan lähikartta"], ...pedruchillo.links] },
-      { ...alcazaresTownHall, id: "los-alcazares", offset: [-14, -19], links: [["#kartta-los-alcazares", "Los Alcázaresin lähikartta"], ...alcazaresTownHall.links] },
-      { ...pinatarBusStation, id: "san-pedro-del-pinatar", offset: [10, -4], links: [["#kartta-san-pedro-del-pinatar", "San Pedro del Pinatarin lähikartta"], ...pinatarBusStation.links] },
+      { ...cartagenaBusStation, offset: [0, 0], links: [["#kartta-cartagena", "Cartagenan lähikartta"], ...cartagenaBusStation.links] },
+      { ...caboDePalos, offset: [-5, 19], links: [["#kartta-la-manga-del-mar-menor-cabo-de-palos", "Cabo de Palos La Mangan kartalla"], ...caboDePalos.links] },
+      { ...pedruchillo, offset: [2, 7], links: [["#kartta-la-manga-del-mar-menor", "La Mangan lähikartta"], ...pedruchillo.links] },
+      { ...alcazaresTownHall, id: "los-alcazares", offset: [-9, -3], links: [["#kartta-los-alcazares", "Los Alcázaresin lähikartta"], ...alcazaresTownHall.links] },
+      { ...pinatarBusStation, id: "san-pedro-del-pinatar", offset: [10, 1], links: [["#kartta-san-pedro-del-pinatar", "San Pedro del Pinatarin lähikartta"], ...pinatarBusStation.links] },
+      { ...mazarronBusStation, id: "puerto-de-mazarron", links: [["#kartta-puerto-de-mazarron", "Puerto de Mazarrónin lähikartta"], ...mazarronBusStation.links] },
+      { ...aguilasBusStation, id: "aguilas", offset: [4, -4], links: [["#kartta-aguilas", "Águilasin lähikartta"], ...aguilasBusStation.links] },
     ],
   },
   {
@@ -343,6 +374,152 @@ const views = [
       },
     ],
   },
+  {
+    id: "puerto-de-mazarron", label: "Puerto de Mazarrón", image: "puerto-de-mazarron", title: "Puerto de Mazarrónin pysäkit, majoitusalueet ja rannat",
+    bounds: [-1.306, 37.539, -1.235, 37.588], dimensions: [1200, 1040],
+    alt: "Puerto de Mazarrónin linja-autoasema on satamakorttelien luoteispuolella. El Rihuete on idässä, Bahía ja Playa Grande lännessä.",
+    intro: "Aloita sataman ja kauppahallin välisistä kortteleista, jos haluat rannalle, kauppoihin ja bussille kävellen. Bahían suunnalla voit asua lähempänä rantaa. Tarkista silloin kävelyreitti kauppaan ja lähimmälle pysäkille.",
+    places: [
+      { ...mazarronBusStation, offset: [-19, -19], links: [...mazarronBusStation.links, [mazarronGuide, "Puerto de Mazarrónin kohdeopas"]] },
+      {
+        id: "los-colegios",
+        name: "Los Colegios",
+        kind: "transfer",
+        category: "Linjan 30 bussipysäkki",
+        coordinates: [-1.25289, 37.57268],
+        offset: [-5, -18],
+        description: "Pysäkki El Rihueten rannan pohjoispuolella. Jos majoitus on Puerto de Mazarrónin itäpäässä, vertaa kävelyä tälle pysäkille ja linja-autoasemalle. Hae oikea ajosuunta operaattorin pysäkkilistasta.",
+        links: [[line30Stops, "Los Colegios ja muut linjan 30 pysäkit"]],
+      },
+      {
+        id: "playa-grande-pysakki",
+        name: "Playa Grande (pysäkki)",
+        kind: "transfer",
+        category: "Länsipuolen bussipysäkki",
+        coordinates: [-1.28977, 37.56330],
+        description: "Pysäkki keskustan länsipuolella Bolnuevon suunnalla. Kaikki linjan 30 vuorot eivät jatka linja-autoasemalta Playa Grandeen. Tarkista, että valitsemasi lähtö palvelee tätä pysäkkiä.",
+        links: [[line30Stops, "Playa Grande ja linjan 30 reittivaihtoehdot"], [mazarronTimetables, "Kunnan kokoamat bussiaikataulut"]],
+      },
+      {
+        id: "satamakorttelit",
+        name: "Sataman ja kauppahallin korttelit",
+        kind: "stay",
+        coordinates: [-1.25975, 37.56559],
+        offset: [3, 29],
+        description: "Etsi majoitusta kauppahallin (Plaza de Abastos) ja sataman väliltä. Täältä voit hoitaa ruokaostokset, käydä keskustan rannalla ja nousta kaukoliikenteen bussiin ilman erillistä kyytiä.",
+        links: [[mazarronGuide, "Puerto de Mazarrónin kohdeopas"], [mazarronArrival, "Kunnan kartta ja aseman sijainti"]],
+      },
+      {
+        id: "bahia-la-isla",
+        name: "Bahía ja La Isla",
+        kind: "stay",
+        coordinates: [-1.27092, 37.55991],
+        offset: [-1, -12],
+        description: "Etsi osoitteita Bahían ja La Islan rantojen väliltä, jos ranta on tärkeämpi kuin lyhyt kävely linja-autoasemalle. Katso ennen varausta, missä lähin omaan arkeen sopiva ruokakauppa on.",
+        links: [[mazarronGuide, "Puerto de Mazarrónin kohdeopas"], ["https://visitamazarron.com/beaches/3", "Bahían rannan sijainti"]],
+      },
+      {
+        id: "playa-del-puerto",
+        name: "Playa del Puerto",
+        kind: "beach",
+        coordinates: [-1.25766, 37.56594],
+        offset: [36, 19],
+        description: "Keskustan hiekkaranta sataman itäpuolella. Rantakadulta pääset kävellen kohti El Rihuetea, joten molempiin rantoihin voi tutustua yhdellä kävelyllä.",
+        links: [["https://visitamazarron.com/beaches/6", "Playa del Puerton virallinen rantaopas"]],
+      },
+      {
+        id: "el-rihuete",
+        name: "Playa del Rihuete",
+        kind: "beach",
+        coordinates: [-1.25410, 37.57020],
+        offset: [43, -1],
+        description: "Ranta Playa del Puerton itäpuolella saman rantakadun varrella. Jos palaat linjalla 30, katso jalankulkureitti rannalta Los Colegiosin pysäkille.",
+        links: [["https://visitamazarron.com/beaches/1", "El Rihueten virallinen rantaopas"], ["#kartta-puerto-de-mazarron-los-colegios", "Los Colegiosin pysäkki kartalla"]],
+      },
+      {
+        id: "playa-bahia",
+        name: "Playa de Bahía",
+        kind: "beach",
+        coordinates: [-1.27489, 37.55826],
+        offset: [-4, 16],
+        description: "Hiekkaranta keskustan lounaispuolella. Keskustasta kävellessä voit yhdistää käyntiin La Islan rannan. Bussilla palatessa tarkista pysäkki ja vuoro ennen lähtöä.",
+        links: [["https://visitamazarron.com/beaches/3", "Bahían virallinen rantaopas"]],
+      },
+    ],
+  },
+  {
+    id: "aguilas", label: "Águilas", image: "aguilas", title: "Águilasin pysäkit, majoitusalueet ja rannat",
+    bounds: [-1.610, 37.385, -1.535, 37.432], dimensions: [1200, 950],
+    alt: "Águilasin vanha keskusta on Ponienten ja Levanten lahtien välissä. La Colonia ja Poniente ovat lännessä, linja-autoasema, Las Delicias ja El Hornillo idässä.",
+    intro: "Águilasissa voit majoittua vanhan keskustan palvelujen tuntumaan tai Levanten rannalle lähemmäs linja-autoasemaa. Kaupunkibussilla pääset myös keskustan ulkopuolelle. Tarkista meno ja paluu omalle viikonpäivällesi.",
+    places: [
+      { ...aguilasBusStation, offset: [-4, -32], links: [...aguilasBusStation.links, [aguilasGuide, "Águilasin kohdeopas"]] },
+      {
+        id: "paseo-de-parra-pysakki",
+        name: "Paseo de Parra (Mapfre)",
+        kind: "transfer",
+        category: "Kaupunkibussipysäkki",
+        coordinates: [-1.57761, 37.40644],
+        offset: [11, 2],
+        description: "Levanten rantakadun pysäkki Paseo de Parran alkupäässä. Liikennöitsijän reitillä L on tästä yhteyksiä Calabardinan ja Calarreonan suuntiin. Tarkista viikonpäivä, ajosuunta ja paluuvuoro.",
+        links: [[aguilasCityBus, "Águilas Movilidadin kaupunkibussit"]],
+      },
+      {
+        id: "plaza-de-espana",
+        name: "Vanhakaupunki ja Plaza de España",
+        kind: "stay",
+        coordinates: [-1.58249, 37.40452],
+        offset: [-10, -30],
+        description: "Valitse Plaza de Españan ja Conde de Arandan korttelit, jos haluat asioida keskustassa jalan. Voit kävellä kauppahalliin Calle Isabel la Católicalle tai jatkaa La Colonian rannalle.",
+        links: [[aguilasGuide, "Águilasin kohdeopas"], ["https://www.turismoregiondemurcia.es/es/ruta/aguilas-ciudad-ilustrada-2481/", "Vanhankaupungin virallinen kävelyreitti"], ["https://www.turismoregiondemurcia.es/es/mercados_de_abastos/", "Kauppahallin osoite alueen hakemistossa"]],
+      },
+      {
+        id: "levante-las-delicias",
+        name: "Levanten rantakorttelit ja Las Delicias",
+        kind: "stay",
+        coordinates: [-1.56689, 37.40931],
+        offset: [16, -32],
+        description: "Katso majoitusta linja-autoaseman ja Las Deliciasin välisistä kortteleista, jos haluat kulkea rannalle ja aluebusseille jalan. Vanhankaupungin ravintoloihin voit kävellä Levanten rantakatua pitkin.",
+        links: [[aguilasGuide, "Águilasin kohdeopas"], [aguilasTourism, "Murcian alueen Águilas-opas"]],
+      },
+      {
+        id: "la-colonia",
+        name: "Playa de la Colonia",
+        kind: "beach",
+        coordinates: [-1.58526, 37.40305],
+        offset: [1, 16],
+        description: "Keskustan hiekkaranta Ponienten lahden itäpäässä. Plaza de Españan suunnalta voit kävellä rannalle kaupunkikorttelien läpi ja jatkaa rantakatua länteen.",
+        links: [["https://www.turismoregiondemurcia.es/es/playa/playa-de-la-colonia-612/", "La Colonian virallinen rantaopas"]],
+      },
+      {
+        id: "poniente",
+        name: "Playa de Poniente",
+        kind: "beach",
+        coordinates: [-1.59379, 37.40025],
+        offset: [-10, 4],
+        description: "Ponienten lahden ranta La Coloniasta länteen. Voit yhdistää molemmat rannat samaan kävelyyn. Jos majoitut lähempänä Ponienten länsipäätä, katso kävelyreitti erikseen keskustaan ja linja-autoasemalle.",
+        links: [["https://www.turismoregiondemurcia.es/es/playa/playa-de-las-delicias-596/", "Ponienten virallinen rantaopas"]],
+      },
+      {
+        id: "las-delicias",
+        name: "Playa de las Delicias",
+        kind: "beach",
+        coordinates: [-1.56766, 37.40716],
+        offset: [16, 22],
+        description: "Levanten lahden hiekkaranta venesataman itäpuolella. Rantakatu yhdistää sen keskustan suuntaan. Linja-autoasema on rannan länsipäästä sisämaahan päin.",
+        links: [["https://www.turismoregiondemurcia.es/es/playa/playa-las-delicias-660/", "Las Deliciasin virallinen rantaopas"]],
+      },
+      {
+        id: "el-hornillo",
+        name: "Playa del Hornillo",
+        kind: "beach",
+        coordinates: [-1.56047, 37.41093],
+        offset: [34, 1],
+        description: "Poukama Las Deliciasin itäpuolella. Jos jatkat rannalle jalkaisin Levantelta, katso etukäteen myös nousut ja varsinainen sisäänkäynti. Alueen matkailuopas esittelee lisäksi Hornillon kävelyreitin.",
+        links: [["https://www.turismoregiondemurcia.es/es/playa/-playa-de-el-hornillo-614/", "El Hornillon virallinen rantaopas"], [aguilasTourism, "Hornillon kävelyreitti Águilas-oppaassa"]],
+      },
+    ],
+  },
 ];
 
 export function renderCostaCalidaMapSection() {
@@ -354,6 +531,7 @@ export function renderCostaCalidaMapSection() {
     comparisonLinks: [
       ["/?kohteet=cartagena,la-manga-del-mar-menor#comparison-app", "Vertaa Cartagenaa ja La Mangaa"],
       ["/?kohteet=los-alcazares,san-pedro-del-pinatar#comparison-app", "Vertaa Los Alcázaresia ja San Pedro del Pinataria"],
+      ["/?kohteet=puerto-de-mazarron,aguilas#comparison-app", "Vertaa Puerto de Mazarrónia ja Águilasia"],
     ],
   });
 }

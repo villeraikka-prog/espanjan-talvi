@@ -270,15 +270,18 @@ const calidaMapPage = readFileSync(path.join(publicRoot, "artikkelit", "costa-ca
 assert.match(calidaMapPage, /<link rel="stylesheet" href="\/assets\/costa-blanca-map\.css">/);
 assert.match(calidaMapPage, /<script type="module" src="\/assets\/costa-blanca-map\.mjs"><\/script>/);
 assert.match(calidaMapPage, /https:\/\/creativecommons\.org\/licenses\/by\/4\.0\//);
-assert.equal((calidaMapPage.match(/data-map-panel\b/g) || []).length, 5);
+assert.equal((calidaMapPage.match(/data-map-panel\b/g) || []).length, 7);
 assert.ok(calidaMapPage.includes('href="/?kohteet=cartagena,la-manga-del-mar-menor#comparison-app"'));
 assert.ok(calidaMapPage.includes('href="/?kohteet=los-alcazares,san-pedro-del-pinatar#comparison-app"'));
+assert.ok(calidaMapPage.includes('href="/?kohteet=puerto-de-mazarron,aguilas#comparison-app"'));
 for (const [view, image, points, guide] of [
-  ["yleiskuva", "overview", ["lentoasema", "linja-autoasema", "cabo-de-palos", "el-pedruchillo", "los-alcazares", "san-pedro-del-pinatar"]],
+  ["yleiskuva", "overview", ["lentoasema", "linja-autoasema", "cabo-de-palos", "el-pedruchillo", "los-alcazares", "san-pedro-del-pinatar", "puerto-de-mazarron", "aguilas"]],
   ["cartagena", "cartagena", ["linja-autoasema", "rautatieasema", "plaza-de-san-francisco", "satamakorttelit", "cala-cortina"], "/kohteet/cartagena/"],
   ["la-manga-del-mar-menor", "la-manga", ["cabo-de-palos", "entremares", "plaza-bohemia", "playa-galua", "cala-del-pino", "el-pedruchillo", "puerto-tomas-maestre", "playa-mistral", "veneziola"], "/kohteet/la-manga-del-mar-menor/"],
   ["los-alcazares", "los-alcazares", ["ayuntamiento", "narejos-avenida-cartagena", "la-encarnacion", "rio-nalon", "playa-manzanares", "playa-los-narejos"], "/kohteet/los-alcazares/"],
   ["san-pedro-del-pinatar", "san-pedro-del-pinatar", ["linja-autoasema", "lo-pagan-feria", "plaza-constitucion", "lo-pagan-satama", "playa-villananitos", "playa-la-puntica", "las-salinas", "torre-derribada"], "/kohteet/san-pedro-del-pinatar/"],
+  ["puerto-de-mazarron", "puerto-de-mazarron", ["linja-autoasema", "los-colegios", "playa-grande-pysakki", "satamakorttelit", "bahia-la-isla", "playa-del-puerto", "el-rihuete", "playa-bahia"], "/kohteet/puerto-de-mazarron/"],
+  ["aguilas", "aguilas", ["linja-autoasema", "paseo-de-parra-pysakki", "plaza-de-espana", "levante-las-delicias", "la-colonia", "poniente", "las-delicias", "el-hornillo"], "/kohteet/aguilas/"],
 ]) {
   const panelId = `kartta-${view}`;
   const start = calidaMapPage.indexOf(`<section id="${panelId}" class="coast-map-panel" data-map-panel`);
@@ -292,7 +295,7 @@ for (const [view, image, points, guide] of [
     assert.ok(panel.includes(`href="#${id}"`) && panel.includes(`<article id="${id}"`), `Missing Costa Cálida marker or card: ${id}`);
   }
 }
-for (const route of ["/servicio-aeropuerto-2/", "/linea/43", "/tiempos-de-espera/linea/44", "detalle_noticias.asp?id=88594", "linea-46-san-pedro-cabo-de-palos.pdf", "linea-47-san-pedro-cartagena-por-los-alcazares.pdf", "https://movibus.carm.es/", "/mur-055-los-narejos-los-alcazares/"]) {
+for (const route of ["/servicio-aeropuerto-2/", "/linea/43", "/tiempos-de-espera/linea/44", "detalle_noticias.asp?id=88594", "linea-46-san-pedro-cabo-de-palos.pdf", "linea-47-san-pedro-cartagena-por-los-alcazares.pdf", "https://movibus.carm.es/", "/mur-055-los-narejos-los-alcazares/", "/tiempos-de-espera/linea/30", "busbam.com/horarios/almeria-cartagena-alicante/", "/mur-026-aguilas-lorca-mazarron-bolnuevo/", "aguilasmovilidad.com/horarios-y-rutas/"]) {
   assert.ok(calidaMapPage.includes(route), `Costa Cálida map must link to the transport source: ${route}`);
 }
 const destinationDirectoryHtml = readFileSync(path.join(publicRoot, "kohteet", "index.html"), "utf8");
