@@ -179,13 +179,19 @@ assert.match(sunMapPage, /<link rel="stylesheet" href="\/assets\/costa-blanca-ma
 assert.match(sunMapPage, /<script type="module" src="\/assets\/costa-blanca-map\.mjs"><\/script>/);
 assert.match(sunMapPage, /https:\/\/creativecommons\.org\/licenses\/by\/4\.0\//);
 assert.ok(sunMapPage.includes('href="/?kohteet=malaga,fuengirola#comparison-app"'));
-assert.equal((sunMapPage.match(/data-map-panel\b/g) || []).length, 5);
+assert.equal((sunMapPage.match(/data-map-panel\b/g) || []).length, 7);
+for (const view of ["marbella", "estepona"]) {
+  assert.ok(sunMapPage.includes(`href="#kartta-${view}"`), `Guide must link to the map view: ${view}`);
+}
+assert.ok(sunMapPage.includes('href="https://www.aena.es/en/malaga-costa-del-sol/getting-there/bus.html"'), "Western destinations need the airport bus link");
 for (const [view, image, points] of [
-  ["yleiskuva", "overview", ["lentoasema", "centro-alameda", "asema", "torremolinos", "benalmadena"]],
+  ["yleiskuva", "overview", ["lentoasema", "centro-alameda", "asema", "torremolinos", "benalmadena", "marbella", "estepona"]],
   ["malaga", "malaga", ["maria-zambrano", "centro-alameda", "vanhakaupunki", "la-malagueta", "pedregalejo"]],
   ["fuengirola", "fuengirola", ["asema", "los-boliches-asema", "keskusta", "playa-fuengirola", "los-boliches-ranta"]],
   ["torremolinos", "torremolinos", ["asema", "los-alamos-asema", "la-colina", "montemar-alto", "el-pinillo", "el-bajondillo", "la-carihuela", "los-alamos-ranta"]],
   ["benalmadena", "benalmadena", ["arroyo-de-la-miel", "torremuelle", "puerto-marina", "santa-ana", "bil-bil", "playa-bonita"]],
+  ["marbella", "marbella", ["linja-autoasema", "ricardo-soriano", "casco-antiguo", "la-venus", "la-fontanilla", "puerto-banus-pysakki", "puerto-banus"]],
+  ["estepona", "estepona", ["linja-autoasema", "juan-carlos-i", "puerta-del-mar", "casco-antiguo", "la-rada", "puerto-deportivo", "playa-del-cristo"]],
 ]) {
   const panelId = `kartta-${view}`;
   const start = sunMapPage.indexOf(`<section id="${panelId}" class="coast-map-panel" data-map-panel`);
@@ -207,6 +213,15 @@ for (const [view, image, points] of [
       const guideHost = view === "torremolinos" ? "turismotorremolinos.es" : "thisisbenalmadena.travel";
       const isRailCard = card.includes("coast-map-kind--transfer");
       if (isRailCard) assert.match(card, /horarios_lineas_tabla\.php\?linea=160/, `C1 station must link to the timetable: ${id}`);
+      else assert.ok(card.includes(guideHost), `Map card must link to the official guide: ${id}`);
+    }
+    if (view === "yleiskuva" && (point === "marbella" || point === "estepona")) {
+      assert.ok(card.includes(`href="#kartta-${point}"`), `Overview card must link to the close-up map: ${id}`);
+    }
+    if (view === "marbella" || view === "estepona") {
+      const guideHost = view === "marbella" ? "turismo.marbella.es" : "turismo.estepona.es";
+      if (point === "linja-autoasema") assert.ok(card.includes("/getting-there/bus.html"), `Station must link to the airport bus: ${id}`);
+      else if (card.includes("coast-map-kind--transfer")) assert.ok(card.includes("malaga.avanzagrupo.com"), `Bus stop must link to Avanza: ${id}`);
       else assert.ok(card.includes(guideHost), `Map card must link to the official guide: ${id}`);
     }
   }
