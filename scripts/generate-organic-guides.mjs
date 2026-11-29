@@ -9,6 +9,7 @@ import { normalizeRentalPlaceName } from "../public/assets/rental-index.mjs";
 import { travelGuideSourcesCheckedOn } from "./destination-travel-guides.mjs";
 import { articleDirectoryRoute, travelArticles } from "./travel-articles.mjs";
 import { renderCostaBlancaMapSection } from "./costa-blanca-map.mjs";
+import { renderCostaDelSolMapSection } from "./costa-del-sol-map.mjs";
 import { getClimateStations } from "./generate-destination-pages.mjs";
 import { costaBlancaArticles, guideComparisonHref } from "./travel-guide-expansion.mjs";
 import { DESTINATION_SEA_TEMPERATURES, DESTINATION_STATIONS, noaaOisstCellUrl } from "../public/assets/area-comparison.mjs";
@@ -314,6 +315,11 @@ function renderTravelSection({ id, heading, html }) {
         </section>`;
 }
 
+const travelMapRenderers = new Map([
+  ["costa-blanca", renderCostaBlancaMapSection],
+  ["aurinkorannikko-ilman-autoa", renderCostaDelSolMapSection],
+]);
+
 function renderTravelArticle({ slug, title, pageTitle, description, topic, lede, quickGuide, sections }, destinationsById, stations) {
   const route = `${articleDirectoryRoute}${slug}/`;
   const breadcrumb = [
@@ -322,16 +328,16 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     { name: title, url: `${canonicalOrigin}${route}` },
   ];
   const parentLink = `<a href="${articleDirectoryRoute}">Oppaat</a><span aria-hidden="true">/</span>`;
-  const hasMap = slug === "costa-blanca";
-  const articleSections = hasMap ? [renderCostaBlancaMapSection(), ...sections] : sections;
+  const mapSection = travelMapRenderers.get(slug)?.();
+  const articleSections = mapSection ? [mapSection, ...sections] : sections;
   const articleHtml = articleSections.map(renderTravelSection).join("\n        ");
   const firstSection = quickGuide?.climateComparison
     ? { ...quickGuide, html: renderSeasonalClimate(quickGuide.climateComparison, destinationsById, stations) }
     : quickGuide;
   const outlineSections = firstSection ? [firstSection, ...articleSections] : articleSections;
   const outline = outlineSections.map(({ id, heading }) => `<li><a href="#${id}">${escapeHtml(heading)}</a></li>`).join("");
-  const mapStyles = hasMap ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "";
-  const mapScript = hasMap ? '\n    <script type="module" src="/assets/costa-blanca-map.mjs"></script>' : "";
+  const mapStyles = mapSection ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "";
+  const mapScript = mapSection ? '\n    <script type="module" src="/assets/costa-blanca-map.mjs"></script>' : "";
   return `${renderHead({ title: `${pageTitle} | Espanjaopas`, description, route, breadcrumb, mapStyles })}
   <body>
     ${renderHeader("")}

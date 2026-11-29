@@ -131,7 +131,7 @@ export const travelArticles = [
         id: "liikenne",
         heading: "Ilman autoa reitit ratkaisevat",
         html: `<p><strong>Costa Blanca.</strong> ALC-lentoasemalta kulkevat <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">C6 Alicanten keskustaan ja erillinen bussi Torreviejaan</a>. Alicantesta voit jatkaa <a href="https://www.tramalacant.es/">TRAMilla</a> kohti El Campelloa ja Benidormia. Torreviejan suunta kannattaa suunnitella bussiyhteyksien varaan. <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Katso lentoasemareitti Torreviejaan</a> tai valitse tukikohta <a href="/artikkelit/costa-blanca/">Costa Blancan alueoppaasta</a>.</p>
-        <p><strong>Aurinkorannikko.</strong> <a href="https://www.aena.es/en/malaga-costa-del-sol/getting-there/trains.html">AGP-lentoaseman C1</a> yhdistää Málagan ja Fuengirolan samaan junalinjaan. <a href="https://www.renfe.com/es/es/cercanias/cercanias-malaga/mapas">Tarkista Renfen kartalta</a>, onko oma tukikohta radan varrella. Junan ulkopuolelle jääviin kohteisiin tarvitset muun yhteyden.</p>
+        <p><strong>Aurinkorannikko.</strong> <a href="https://www.aena.es/en/malaga-costa-del-sol/getting-there/trains.html">AGP-lentoaseman C1</a> yhdistää Málagan ja Fuengirolan samaan junalinjaan. <a href="https://www.renfe.com/es/es/cercanias/cercanias-malaga/mapas">Tarkista Renfen kartalta</a>, onko oma tukikohta radan varrella. Junan ulkopuolelle jääviin kohteisiin tarvitset muun yhteyden. <a href="/artikkelit/aurinkorannikko-ilman-autoa/#kartta">Avaa Málagan ja Fuengirolan autottoman matkailijan kartta</a>.</p>
         <p>Vertaa ensin yhtä oikeaa, ovelta ovelle ulottuvaa matkaa kumpaankin vaihtoehtoon. Lisää siihen matkatavarat, saapumisaika ja viimeinen kävelyosuus. <a href="/espanja-ilman-autoa/">Autottoman matkan oppaassa</a> on lisää tukikohtia ja päiväretkiä.</p>`,
       },
       {
@@ -145,6 +145,28 @@ export const travelArticles = [
         heading: "Laske koko matkan hinta ennen varausta",
         html: `<p>Vertaa samalle ajalle lennot, lentoasemasiirrot, asunto ja arjen liikkuminen. Edullisempi asunto voi tarkoittaa enemmän bussimatkoja tai takseja. Kuukaudeksi jäävän kannattaa käyttää <a href="/vuokraus/">vuokrauksen tarkistuslistaa</a> ja merkitä omat tarjoukset <a href="/budjetti/">budjettilaskuriin</a>.</p>
         <p>Jos vaihtoehdot ovat jo Alicanten maakunnassa, <a href="/alicante-vai-torrevieja/">Alicante vai Torrevieja?</a> auttaa vertailemaan kaupunkeja alueittain. Voit myös <a href="/#comparison-app">verrata 24 kohteen ilmasto- ja vuokratietoja</a>.</p>`,
+      },
+    ],
+  },
+  {
+    slug: "aurinkorannikko-ilman-autoa",
+    title: "Aurinkorannikko ilman autoa",
+    pageTitle: "Aurinkorannikko ilman autoa – Málagan ja Fuengirolan kartta",
+    description: "Katso kartalta Málagan ja Fuengirolan C1-asemat, majoitusalueet ja rannat. Valitse sopiva pysäkki Málagan lentoasemalta ja suunnittele matka majapaikkaan.",
+    topic: "Aurinkorannikko",
+    lede: "Málagan lentoasemalta pääsee C1-junalla sekä Málagan keskustaan että Fuengirolaan. Valitse kartalta asema ja katso, miten sieltä pääsee majapaikkaan ja lähimmälle rannalle.",
+    sections: [
+      {
+        id: "lentoasemalta-perille",
+        heading: "Valitse asema ennen lähtöä",
+        html: `<p><strong>Málagaan.</strong> Jää María Zambranolla, jos jatkat kaukojunaan. Centro-Alameda on hyvä lähtöpiste Sohoa ja vanhaakaupunkia kohti. Jos yövyt Pedregalejossa, katso vielä paikallisbussi majapaikkaan. <a href="#kartta-malaga">Avaa Málagan kartta</a> · <a href="/kohteet/malaga/">Málagan kohdeopas</a></p>
+        <p><strong>Fuengirolaan.</strong> Keskustaan ja sataman tuntumaan jatka pääteasemalle. Jos yövyt Los Bolichesissa, tarkista reitti tämän kaupunginosan omalta asemalta. <a href="#kartta-fuengirola">Avaa Fuengirolan kartta</a> · <a href="/kohteet/fuengirola/">Fuengirolan kohdeopas</a></p>
+        <p>Jos lentosi saapuu myöhään, tarkista viimeinen juna ja vaihtoehtoinen kyyti etukäteen. <a href="https://www.aena.es/en/malaga-costa-del-sol/getting-there/trains.html">Aenan junaohje</a> · <a href="https://siu.ctmam.ctan.es/es/horarios_lineas_tabla.php?linea=160">C1-junan aikataulu</a></p>`,
+      },
+      {
+        id: "seuraava-askel",
+        heading: "Kun valitset tukikohtaa",
+        html: `<p>Merkitse ensin kartalle se ranta, jolle menisit useimpina päivinä. Vertaa sitten kahta oikeaa majoitusosoitetta sen mukaan, miten helposti pääset rannalle, kauppaan ja junalle. Jos harkitset myös Alicantea tai Torreviejaa, <a href="/artikkelit/costa-blanca-vai-aurinkorannikko/">vertaa Costa Blancaa ja Aurinkorannikkoa</a>.</p>`,
       },
     ],
   },
