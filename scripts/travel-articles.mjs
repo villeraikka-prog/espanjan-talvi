@@ -131,7 +131,7 @@ export const travelArticles = [
         id: "liikenne",
         heading: "Ilman autoa reitit ratkaisevat",
         html: `<p><strong>Costa Blanca.</strong> ALC-lentoasemalta kulkevat <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">C6 Alicanten keskustaan ja erillinen bussi Torreviejaan</a>. Alicantesta voit jatkaa <a href="https://www.tramalacant.es/">TRAMilla</a> kohti El Campelloa ja Benidormia. Torreviejan suunta kannattaa suunnitella bussiyhteyksien varaan. <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Katso lentoasemareitti Torreviejaan</a> tai valitse tukikohta <a href="/artikkelit/costa-blanca/">Costa Blancan alueoppaasta</a>.</p>
-        <p><strong>Aurinkorannikko.</strong> <a href="https://www.aena.es/en/malaga-costa-del-sol/getting-there/trains.html">AGP-lentoaseman C1</a> yhdistää Málagan ja Fuengirolan samaan junalinjaan. <a href="https://www.renfe.com/es/es/cercanias/cercanias-malaga/mapas">Tarkista Renfen kartalta</a>, onko oma tukikohta radan varrella. Marbellaan ja Esteponaan voit jatkaa lentoasemalta Avanzan bussilla. <a href="/artikkelit/aurinkorannikko-ilman-autoa/#kartta">Avaa Aurinkorannikon autottoman matkailijan kartta</a>.</p>
+        <p><strong>Aurinkorannikko.</strong> <a href="https://www.aena.es/en/malaga-costa-del-sol/getting-there/trains.html">AGP-lentoaseman C1</a> yhdistää Málagan ja Fuengirolan samaan junalinjaan. <a href="https://www.renfe.com/es/es/cercanias/cercanias-malaga/mapas">Tarkista Renfen kartalta</a>, onko oma tukikohta radan varrella. Marbellaan, Esteponaan ja Nerjaan voit etsiä bussivuoroa lentoasemalta. Rincón de la Victoriaan voit jatkaa Málagasta M-160-bussilla. <a href="/artikkelit/aurinkorannikko-ilman-autoa/#kartta">Avaa Aurinkorannikon autottoman matkailijan kartta</a>.</p>
         <p>Vertaa ensin yhtä oikeaa, ovelta ovelle ulottuvaa matkaa kumpaankin vaihtoehtoon. Lisää siihen matkatavarat, saapumisaika ja viimeinen kävelyosuus. <a href="/espanja-ilman-autoa/">Autottoman matkan oppaassa</a> on lisää tukikohtia ja päiväretkiä.</p>`,
       },
       {
@@ -152,9 +152,9 @@ export const travelArticles = [
     slug: "aurinkorannikko-ilman-autoa",
     title: "Aurinkorannikko ilman autoa",
     pageTitle: "Aurinkorannikko ilman autoa – juna-asemat, bussit ja rannat kartalla",
-    description: "Löydä asemat, bussipysäkit, rannat ja käveltävät majoitusalueet kuudessa kohteessa Málagasta Marbellan kautta Esteponaan.",
+    description: "Löydä asemat, bussipysäkit, rannat ja käveltävät majoitusalueet kahdeksassa kohteessa Esteponasta Nerjaan.",
     topic: "Aurinkorannikko",
-    lede: "Málagan lentoasemalta pääset C1-junalla Málagaan, Torremolinosiin, Benalmádenaan ja Fuengirolaan. Marbellaan ja Esteponaan kulkee bussi. Valitse kartalta asema tai pysäkki ja tarkista viimeinen osuus majapaikkaan ja lähimmälle rannalle.",
+    lede: "Málagan lentoasemalta pääset C1-junalla Málagaan, Torremolinosiin, Benalmádenaan ja Fuengirolaan. Marbellaan, Esteponaan ja Nerjaan voit etsiä bussivuoroa lentoasemalta. Rincón de la Victoriaan pääset bussilla Málagasta. Valitse kartalta pysäkki ja tarkista reitti majapaikkaan ja rannalle.",
     sections: [
       {
         id: "lentoasemalta-perille",
@@ -165,6 +165,8 @@ export const travelArticles = [
         <p><strong>Fuengirolaan.</strong> Keskustaan ja sataman tuntumaan jatka pääteasemalle. Jos yövyt Los Bolichesissa, tarkista reitti tämän kaupunginosan omalta asemalta. <a href="#kartta-fuengirola">Avaa Fuengirolan kartta</a> · <a href="/kohteet/fuengirola/">Fuengirolan kohdeopas</a></p>
         <p><strong>Marbellaan.</strong> Lentoasemabussi vie vanhankaupungin pohjoispuolelle. Jos haluat asua lähellä sekä keskustan palveluja että rantaa, katso vanhankaupungin ja Paseo Marítimon välistä aluetta. Puerto Banúsin satamakortteleihin tarkista jatkobussi. <a href="#kartta-marbella">Avaa Marbellan kartta</a> · <a href="https://turismo.marbella.es/servicios/ruta-fotografica-de-marbella/casco-antiguo-de-marbella.html">Marbellan vanhankaupungin opas</a></p>
         <p><strong>Esteponaan.</strong> Lentoasemabussi saapuu Avenida del Litoralin asemalle keskustan itäpuolelle. Katso majoitusta vanhankaupungin ja La Radan välistä, jos haluat tehdä arjen matkat jalan, tai sataman suunnalta, jos Playa del Cristo on lähirantasi. <a href="#kartta-estepona">Avaa Esteponan kartta</a> · <a href="https://turismo.estepona.es/lugares/ruta-rincones-con-encanto/">Esteponan vanhankaupungin kävelyopas</a></p>
+        <p><strong>Nerjaan.</strong> Tarkista Alsalta, sopiiko suora lentoasemavuoro saapumisaikaasi. Toinen vaihtoehto on jatkaa Málagan linja-autoasemalta Avenida de Pescialle. Vanhakaupunki ja La Torrecillan suunta sopivat, kun haluat liikkua jalan kaupungissa. Burrianan rannan tuntumasta kannattaa tarkistaa nousu keskustaan. <a href="#kartta-nerja">Avaa Nerjan kartta</a> · <a href="https://www.spain.info/es/destino/nerja/">Nerjan kohdeopas</a></p>
+        <p><strong>Rincón de la Victoriaan.</strong> Jatka lentoasemalta ensin Málagan keskustaan ja vaihda M-160-bussiin Muelle Heredian terminaalissa. La Cala del Moral ja Rincónin keskusta ovat eri tukikohtia, joita El Cantalin rantareitti yhdistää. Valitse pysäkki majoitusosoitteen mukaan. <a href="#kartta-rincon-de-la-victoria">Avaa Rincón de la Victorian kartta</a> · <a href="https://www.turismoenrincon.es/descubre-rincon-de-la-victoria/rincon-de-la-victoria">Rincón de la Victorian kohdeopas</a></p>
         <p>Jos lentosi saapuu myöhään, tarkista viimeinen juna tai bussi ja vaihtoehtoinen kyyti etukäteen. <a href="https://www.aena.es/en/malaga-costa-del-sol/getting-there/trains.html">Aenan junaohje</a> · <a href="https://siu.ctmam.ctan.es/es/horarios_lineas_tabla.php?linea=160">C1-junan aikataulu</a> · <a href="https://www.aena.es/en/malaga-costa-del-sol/getting-there/bus.html">Aenan lentoasemabussit</a></p>`,
       },
       {
