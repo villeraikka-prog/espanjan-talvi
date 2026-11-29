@@ -29,6 +29,13 @@ const rinconGuide = "https://www.turismoenrincon.es/descubre-rincon-de-la-victor
 const rinconBeaches = "https://turismoenrincon.es/descubre-rincon-de-la-victoria/playas";
 const laCalaGuide = "https://turismoenrincon.es/descubre-rincon-de-la-victoria/la-cala-del-moral";
 const elCantal = "https://www.turismoenrincon.es/al-aire-libre-rincon-de-la-victoria/acantilados";
+const torreDelMarGuide = "https://turismo.velezmalaga.es/localidades/torre-del-mar";
+const torreDelMarBeach = "https://turismo.velezmalaga.es/actividades/playas/playa-de-torre-del-mar";
+const torreDelMarBus = "https://www.alsa.com/en/coach/malaga-torre-del-mar";
+const torreDelMarDirectBus = "https://siu.ctmam.ctan.es/es/horarios_lineas_tabla.php?linea=334";
+const coastalBus = "https://siu.ctmam.ctan.es/es/horarios_lineas_tabla.php?linea=325";
+const alsaTimetables = "https://www.alsa.com/en/bus-schedules";
+const torroxGuide = "https://www.spain.info/es/destino/torrox/";
 
 const centroAlameda = {
   id: "centro-alameda",
@@ -105,13 +112,32 @@ const rinconTownHall = {
   links: [[rinconBus, "M-160:n aikataulu ja pysäkit"], [rinconGuide, "Rincón de la Victorian kohdeopas"]],
 };
 
+const torreDelMarStation = {
+  id: "linja-autoasema",
+  name: "Torre del Marin linja-autoasema",
+  kind: "transfer",
+  category: "Linja-autoasema",
+  coordinates: [-4.09836, 36.74077],
+  description: "Málagan bussit saapuvat Torre del Marin linja-autoasemalle. Tarkista myös M-380:n suorat vuorot. Paseo de Lariosin tai majakan suunnalle voit jatkaa jalan, kun olet katsonut reitin majoitusosoitteeseen.",
+  links: [[torreDelMarBus, "Alsan Málaga–Torre del Mar -vuorot"], [torreDelMarDirectBus, "M-380:n suorat vuorot"]],
+};
+const torroxEmpalme = {
+  id: "empalme",
+  name: "Torrox (Empalme), Torrox Costan pysäkki",
+  kind: "transfer",
+  category: "Kaukoliikenteen bussipysäkki",
+  coordinates: [-3.96114, 36.73019],
+  description: "Empalme on rannikon pysäkki lähellä Ferraraa ja majakan kortteleita. Tarkista Alsan vuorohaussa rannikon pysäkki ja valitse oikea ajosuunta. Torrox Pueblo sijaitsee sisämaassa.",
+  links: [[alsaTimetables, "Alsan aikataulut ja pysäkkihaku"], [torroxGuide, "Torroxin kohdeopas"]],
+};
+
 // Extents match the IGNBaseTodo WMS exports in EPSG:4326, with longitude first.
 const views = [
   {
     id: "yleiskuva", label: "Yleiskuva", image: "overview", title: "Lentoasema, C1-asemat ja bussiyhteydet",
     bounds: [-5.235, 36.360, -3.780, 36.900], dimensions: [1440, 700],
-    alt: "Lännessä Estepona, Marbella ja C1:n rannikkokohteet. Málaga ja lentoasema ovat keskellä, Rincón de la Victoria ja Nerja idässä.",
-    intro: "C1 yhdistää lentoaseman Málagan keskustaan ja Fuengirolaan. Marbellaan, Esteponaan ja Nerjaan voit etsiä bussivuoroa lentoasemalta. Rincón de la Victoriaan voit jatkaa Málagasta M-160-bussilla.",
+    alt: "Kohteet lännen Esteponasta Málagan kautta Rincón de la Victoriaan, Torre del Mariin, Torrox Costaan ja Nerjaan.",
+    intro: "C1 yhdistää lentoaseman Málagan keskustaan ja Fuengirolaan. Marbellaan, Esteponaan ja Nerjaan voit etsiä bussivuoroa lentoasemalta. Rincón de la Victoriaan, Torre del Mariin ja Torrox Costaan pääset bussilla Málagasta.",
     places: [
       {
         id: "lentoasema",
@@ -130,6 +156,8 @@ const views = [
       { ...esteponaBusStation, id: "estepona", offset: [0, -4], links: [["#kartta-estepona", "Esteponan lähikartta"], ...esteponaBusStation.links] },
       { ...nerjaBusStation, id: "nerja", offset: [-5, 0], links: [["#kartta-nerja", "Nerjan lähikartta"], ...nerjaBusStation.links] },
       { ...rinconTownHall, id: "rincon-de-la-victoria", offset: [29, 20], links: [["#kartta-rincon-de-la-victoria", "Rincón de la Victorian lähikartta"], ...rinconTownHall.links] },
+      { ...torreDelMarStation, id: "torre-del-mar", offset: [-4, -18], links: [["#kartta-torre-del-mar", "Torre del Marin lähikartta"], ...torreDelMarStation.links] },
+      { ...torroxEmpalme, id: "torrox-costa", offset: [8, 47], links: [["#kartta-torrox-costa", "Torrox Costan lähikartta"], ...torroxEmpalme.links] },
     ],
   },
   {
@@ -601,6 +629,121 @@ const views = [
         offset: [27, 22],
         description: "Rincónin keskustan pitkä ranta ja kävelykatu. Valitse majapaikka sen mukaan, haluatko olla lähellä keskustan pysäkkejä vai El Cantalin suuntaan jatkuvaa rantareittiä.",
         links: [[rinconBeaches, "Rincón de la Victorian rantaopas"], ["https://turismoenrincon.es/paseo-maritimo-virgen-del-carmen-de-rincon-de-la-victoria", "Paseo Virgen del Carmenin opas"]],
+      },
+    ],
+  },
+  {
+    id: "torre-del-mar", label: "Torre del Mar", image: "torre-del-mar", title: "Torre del Marin bussipysäkit, keskusta ja rannat",
+    bounds: [-4.118, 36.725, -4.064, 36.760], dimensions: [1200, 800],
+    alt: "Linja-autoasema keskustan länsilaidalla, Paseo de Larios keskustassa, majakka lounaisrannalla ja sairaalan pysäkki koillisessa.",
+    intro: "Paseo de Lariosin ympäristö sopii, jos haluat rannalle, ravintoloihin ja linja-autoasemalle jalan. Majakan suunnalla kannattaa katsoa majoitusta Paseo Marítimo de Ponienten ääreltä.",
+    places: [
+      { ...torreDelMarStation, offset: [-17, -12] },
+      {
+        id: "comisaria",
+        name: "Comisaría, Torre del Marin itäosa",
+        kind: "transfer",
+        category: "Bussipysäkki",
+        coordinates: [-4.08738, 36.74517],
+        offset: [32, -4],
+        description: "Rannikkolinjan M-363 pysäkki. Tarkista tämä pysäkki, jos majoitut keskustan itäpuolella Avenida de Andalucían lähellä. Linjan reittikartta näyttää pysäkit ajosuunnittain.",
+        links: [[coastalBus, "M-363:n pysäkit ja aikataulu"]],
+      },
+      {
+        id: "hospital-comarcal",
+        name: "Hospital Comarcal Vélez Málaga",
+        kind: "transfer",
+        category: "Bussipysäkki",
+        coordinates: [-4.08797, 36.75056],
+        offset: [-7, -15],
+        description: "Sairaalan pysäkki rannasta sisämaahan päin. Katso M-363:n vuorot, jos olet menossa sairaalalle tai yövyt sen lähellä. Keskustaan ja rannalle linja-autoasema on yleensä parempi lähtöpiste.",
+        links: [[coastalBus, "M-363:n pysäkit ja aikataulu"]],
+      },
+      {
+        id: "paseo-de-larios",
+        name: "Paseo de Larios ja keskusta",
+        kind: "stay",
+        coordinates: [-4.09273, 36.74093],
+        offset: [5, -3],
+        description: "Keskustan kävelykadun ympäristö sopii, kun haluat tehdä arjen ostokset ja ravintolareissut jalan. Katso majoitusosoitteesta erikseen kävelyreitti rannalle ja linja-autoasemalle.",
+        links: [[torreDelMarGuide, "Torre del Marin virallinen kohdeopas"], ["https://turismo.velezmalaga.es/recursos/folletos-turisticos/folleto-plano-guia-torre-del-mar", "Torre del Marin opaskartta"]],
+      },
+      {
+        id: "faro-poniente",
+        name: "El Faro ja Paseo Marítimo de Poniente",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-4.09608, 36.73503],
+        offset: [-23, 21],
+        description: "Majakan puoleinen rantaosuus keskustan lounaispuolella. Jos yövyt Ponienten rantakadun lähellä, pääset rantakävelylle heti ovelta. Keskustaan voi jatkaa rantakatua pitkin.",
+        links: [[torreDelMarBeach, "Torre del Marin rantaopas"], ["https://turismo.velezmalaga.es/visitas/monumentos/faro-de-torre-del-mar", "Majakan tiedot"]],
+      },
+      {
+        id: "playa-torre-del-mar",
+        name: "Playa de Torre del Mar",
+        kind: "beach",
+        coordinates: [-4.08778, 36.74278],
+        offset: [25, 34],
+        description: "Keskustaa reunustava kaupunkiranta. Rantakatua pitkin voi jatkaa itään Caleta de Vélezin suuntaan. Jos haluat yhdistää rannan keskustassa asiointiin, katso majoitusta Paseo de Lariosin suunnalta.",
+        links: [[torreDelMarBeach, "Torre del Marin rantaopas"]],
+      },
+    ],
+  },
+  {
+    id: "torrox-costa", label: "Torrox Costa", image: "torrox-costa", title: "Torrox Costan bussipysäkit ja ranta-alueet",
+    bounds: [-4.010, 36.714, -3.927, 36.757], dimensions: [1200, 800],
+    alt: "El Morche lännessä, Ferrara ja Empalmen bussipysäkki keskellä sekä majakka ja El Peñoncillo idässä.",
+    intro: "Ferraran ja majakan väliltä löydät majoitusta läheltä rantakatua ja Empalmen pysäkkiä. El Morchessa kannattaa verrata osoitteita oman rannan ja bussipysäkin mukaan. El Peñoncillosta keskustan palveluihin on erillinen kävelymatka.",
+    places: [
+      { ...torroxEmpalme, offset: [-3, -25] },
+      {
+        id: "el-morche-pysakki",
+        name: "El Morchen bussipysäkki",
+        kind: "transfer",
+        category: "Kaukoliikenteen bussipysäkki",
+        coordinates: [-3.99001, 36.73827],
+        offset: [-12, -23],
+        description: "Lännen rannikkoalueen pysäkki Carretera de Almeríalla. Jos yövyt El Morchessa, etsi vuorohaussa El Morchen pysäkkiä ja tarkista, kummalta puolelta tietä bussi lähtee.",
+        links: [[alsaTimetables, "Alsan aikataulut ja pysäkkihaku"], ["https://www.spain.info/es/playa/morche/", "El Morchen rantaopas"]],
+      },
+      {
+        id: "faro",
+        name: "Majakan korttelit",
+        kind: "stay",
+        coordinates: [-3.95740, 36.72637],
+        offset: [-2, 16],
+        description: "Katso majoitusta majakan ja Avenida García Peñalverin ympäriltä, jos haluat rannalle ja Empalmen pysäkille jalan. Majakka on jokisuulla, Ferraran ja El Peñoncillon välisellä rannikolla.",
+        links: [[torroxGuide, "Torroxin kohdeopas"], ["https://www.puertosdeandalucia.es/la-agencia/calidad-y-medio-ambiente/arquitectura-y-patrimonio/faro-de-torrox", "Torroxin majakan tiedot"]],
+      },
+      {
+        id: "ferrara",
+        name: "Playa de Ferrara ja rantakatu",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-3.97583, 36.73194],
+        offset: [2, 21],
+        description: "Rantakadun varsi sopii tukikohdaksi, jos vietät useimmat päivät rannalla. Ferraran eri osuuksilta on eri matka kauppaan ja Empalmen pysäkille, joten tarkista kävelyreitit juuri omasta osoitteesta.",
+        links: [["https://www.spain.info/es/playa/ferrara/", "Ferraran rantaopas"]],
+      },
+      {
+        id: "playa-el-morche",
+        name: "Playa de El Morche ja rantakatu",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-3.99206, 36.73773],
+        offset: [-9, 22],
+        description: "Oma ranta-alue Torrox Costan länsipuolella. Katso majapaikkaa rantakadun tuntumasta ja tarkista kävely Carretera de Almerían bussipysäkille, jos aiot tehdä retkiä Málagaan tai Nerjaan.",
+        links: [["https://www.spain.info/es/playa/morche/", "El Morchen rantaopas"]],
+      },
+      {
+        id: "el-penoncillo",
+        name: "Playa de El Peñoncillo",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-3.94460, 36.73134],
+        offset: [13, 21],
+        description: "Ranta majakan ja Torroxin jokisuun itäpuolella. Valitse täältä majoitus, jos rannan läheisyys on tärkeintä. Katso etukäteen kävelyreitti ruokakauppaan ja bussipysäkille.",
+        links: [["https://www.spain.info/es/playa/penoncillo/", "El Peñoncillon rantaopas"]],
       },
     ],
   },
