@@ -137,6 +137,28 @@ for (const [slug, heading] of [
   assert.ok(articleHtml.includes(`<h1>${heading}</h1>`), `New guide must use its editorial title: ${route}`);
   assert.ok(articleHtml.includes('<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>'), `Guide breadcrumbs must link to the directory: ${route}`);
 }
+const coastMapPage = readFileSync(path.join(publicRoot, "artikkelit", "costa-blanca", "index.html"), "utf8");
+assert.match(coastMapPage, /<link rel="stylesheet" href="\/assets\/costa-blanca-map\.css">/);
+assert.match(coastMapPage, /<script type="module" src="\/assets\/costa-blanca-map\.mjs"><\/script>/);
+assert.match(coastMapPage, /https:\/\/creativecommons\.org\/licenses\/by\/4\.0\//);
+assert.ok(articleDirectoryHtml.includes('href="/artikkelit/costa-blanca/#kartta"'));
+for (const [view, image, points] of [
+  ["yleiskuva", "overview", ["lentoasema", "luceros", "bussiasema"]],
+  ["alicante", "alicante", ["luceros", "vanhakaupunki", "postiguet", "san-juan"]],
+  ["torrevieja", "torrevieja", ["bussiasema", "keskusta", "playa-del-cura", "los-locos", "la-mata"]],
+]) {
+  const panelId = `kartta-${view}`;
+  const start = coastMapPage.indexOf(`<section id="${panelId}" class="coast-map-panel" data-map-panel`);
+  assert.ok(start > 0, `Map panel must be present without JavaScript: ${view}`);
+  const panel = coastMapPage.slice(start, coastMapPage.indexOf("</section>", start));
+  assert.ok(panel.includes(`src="/assets/costa-blanca-map-${image}.webp"`), `Map needs the matching basemap: ${view}`);
+  for (const point of points) {
+    const id = `${panelId}-${point}`;
+    assert.ok(panel.includes(`href="#${id}" class="coast-map-pin"`), `Map marker missing: ${id}`);
+    assert.ok(panel.includes(`<article id="${id}" class="coast-map-card`), `Map point needs a static detail card: ${id}`);
+  }
+  assert.equal((panel.match(/data-map-place\b/g) || []).length, points.length);
+}
 const destinationDirectoryHtml = readFileSync(path.join(publicRoot, "kohteet", "index.html"), "utf8");
 const destinationDirectoryCards = [...destinationDirectoryHtml.matchAll(/<article class="destination-directory-card" data-destination-card\b[^>]*data-name="([^"]+)"[^>]*data-region="([^"]+)"/g)];
 assert.equal(destinationDirectoryCards.length, 24, "Destination directory must display all 24 places");
