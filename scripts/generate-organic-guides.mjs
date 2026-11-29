@@ -101,6 +101,7 @@ function renderHead({ title, description, route, breadcrumb, type = "article" })
     <meta property="og:url" content="${canonical}">
     <link rel="stylesheet" href="/assets/site.css">
     <script type="application/ld+json">${jsonLd}</script>
+    <script defer src="/assets/web-analytics.js"></script>
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${token}"}'></script>
     <!-- End Cloudflare Web Analytics -->
