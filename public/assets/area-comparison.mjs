@@ -193,7 +193,7 @@ export function applyDestinationRecord(fallback, record) {
     alt: record.image.alt,
     imageWidth: record.image.width,
     imageHeight: record.image.height,
-    profileId: record.id,
+    profileUrl: `/kohteet/${record.slug}/`,
     rent: { value: record.rentalIndex.value, label: rentLabel, url: record.rentalIndex.sourceUrl },
     climate: {
       stationId: record.climate.station.id,
@@ -286,7 +286,7 @@ function initializeComparison() {
       alt: photo?.getAttribute("alt") || "",
       imageWidth: Number(photo?.getAttribute("width")) || 1400,
       imageHeight: Number(photo?.getAttribute("height")) || 933,
-      profileId: card.id,
+      profileUrl: `/kohteet/${card.id}/`,
       rent: null,
       climate: null,
     };
@@ -505,7 +505,7 @@ function initializeComparison() {
     selectedImage.height = destination.imageHeight;
     selectedImage.loading = "eager";
     const profileLink = document.getElementById("selected-destination-link");
-    profileLink.href = `#${destination.profileId}`;
+    profileLink.href = destination.profileUrl;
     renderPracticalCards();
   }
 
@@ -651,7 +651,7 @@ function initializeComparison() {
       article.className = "practical-card";
       const heading = document.createElement("h3");
       const link = document.createElement("a");
-      link.href = `#${destination.profileId}`;
+      link.href = destination.profileUrl;
       link.textContent = destination.name;
       heading.append(link);
       article.append(heading, createCell("p", destination.practical));

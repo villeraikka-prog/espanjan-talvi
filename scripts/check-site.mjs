@@ -911,6 +911,12 @@ assert.equal((cadizBlock.match(/<td>–<\/td>/g) || []).length, 2, "Cádiz missi
 const comparisonUi = comparison.slice(comparison.indexOf('<section id="comparison-app"'), comparison.indexOf('<details id="comparison-source"'));
 const monthOptions = comparisonUi.match(/<select id="comparison-month" disabled>([\s\S]*?)<\/select>/)?.[1] || "";
 assert.match(comparisonUi, /<label for="comparison-month">Matkakuukausi<\/label>/);
+assert.match(comparisonUi, /id="selected-destination-link"[^>]+href="\/kohteet\/torrevieja\/"/, "The initial destination link must open the full Torrevieja profile");
+for (const id of expectedDestinations) {
+  const slug = DESTINATION_RECORDS_BY_ID.get(id)?.slug || id;
+  const profile = readFileSync(path.join(publicRoot, "kohteet", slug, "index.html"), "utf8");
+  assert.ok(profile.includes(`href="/?kohteet=${encodeURIComponent(id)}#comparison-app">Vertaa tätä kohdetta`), `The profile must open the comparison with its own destination: ${id}`);
+}
 assert.deepEqual([...monthOptions.matchAll(/<option value="(\d+)">([^<]+)<\/option>/g)].map(([, number, name]) => [Number(number), name]), [
   [1, "Tammikuu"], [2, "Helmikuu"], [3, "Maaliskuu"], [4, "Huhtikuu"], [5, "Toukokuu"], [6, "Kesäkuu"],
   [7, "Heinäkuu"], [8, "Elokuu"], [9, "Syyskuu"], [10, "Lokakuu"], [11, "Marraskuu"], [12, "Joulukuu"],
@@ -928,20 +934,29 @@ assert.deepEqual(
   ["valencia", "alicante", "malaga", "torrevieja"],
   "Shared comparisons must keep the first four distinct, valid destinations in order",
 );
-for (const [guidePath, expectedMonth, expectedIds] of [
-  ["artikkelit/milloin-espanjaan", 9, ["torrevieja", "guardamar-del-segura", "fuengirola"]],
-  ["espanja-ilman-autoa", 5, ["alicante", "malaga", "valencia"]],
+for (const [guidePath, expectedPresets] of [
+  ["artikkelit/milloin-espanjaan", [
+    [2, ["alicante", "malaga"]],
+    [5, ["alicante", "malaga", "valencia"]],
+    [6, ["alicante", "guardamar-del-segura", "fuengirola"]],
+    [8, ["valencia", "calp", "fuengirola"]],
+    [9, ["torrevieja", "guardamar-del-segura", "fuengirola"]],
+    [11, ["alicante", "malaga", "torrevieja"]],
+  ]],
+  ["espanja-ilman-autoa", [[5, ["alicante", "malaga", "valencia"]]]],
 ]) {
   const guide = readFileSync(path.join(publicRoot, guidePath, "index.html"), "utf8");
   const links = [...guide.matchAll(/href="(\/\?[^"]*kohteet=[^"]*)"/g)];
-  assert.equal(links.length, 1, `Guide must have one comparison preset: ${guidePath}`);
-  const href = links[0][1];
-  assert.ok(href.includes("&amp;kohteet="), `Escape the guide link's query separator: ${guidePath}`);
-  const preset = new URL(href.replaceAll("&amp;", "&"), canonicalOrigin);
-  assert.equal(preset.pathname, "/");
-  assert.equal(preset.hash, "#comparison-app");
-  assert.equal(comparisonMonth(preset.search, november), expectedMonth, `Guide preset month: ${guidePath}`);
-  assert.deepEqual(comparisonDestinationIds(preset.search, DESTINATION_STATIONS), expectedIds, `Guide preset destinations: ${guidePath}`);
+  assert.equal(links.length, expectedPresets.length, `Unexpected number of comparison presets: ${guidePath}`);
+  for (const [index, [, href]] of links.entries()) {
+    assert.ok(href.includes("&amp;kohteet="), `Escape the guide link's query separator: ${guidePath}`);
+    const preset = new URL(href.replaceAll("&amp;", "&"), canonicalOrigin);
+    const [expectedMonth, expectedIds] = expectedPresets[index];
+    assert.equal(preset.pathname, "/");
+    assert.equal(preset.hash, "#comparison-app");
+    assert.equal(comparisonMonth(preset.search, november), expectedMonth, `Guide preset month: ${guidePath}`);
+    assert.deepEqual(comparisonDestinationIds(preset.search, DESTINATION_STATIONS), expectedIds, `Guide preset destinations: ${guidePath}`);
+  }
 }
 assert.doesNotMatch(comparisonUi, /Ei nimettyä asemaa|Ei aineistossa/, "Interactive climate summary must not contain missing-data placeholder copy");
 assert.ok(comparisonUi.includes("Päivän ylin keskimäärin") && comparisonUi.includes("Yön alin keskimäärin"), "Interactive climate summary must distinguish average daily maximum and minimum");

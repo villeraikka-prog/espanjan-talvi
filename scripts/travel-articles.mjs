@@ -7,7 +7,23 @@ export const travelArticles = [
     pageTitle: "Milloin Espanjaan? Valitse vuodenaika matkan mukaan",
     description: "Milloin Espanjaan kannattaa matkustaa? Vertaa kevättä, kesää, syksyä ja talvea rantaloman, kaupunkiloman ja pidemmän oleskelun kannalta.",
     topic: "Matka-aika",
-    lede: "Jos haluat kävellä paljon, harkitse huhti–toukokuuta. Jos matkan pääasia on uiminen meressä, aloita kesästä. Talven aurinkoisia päiviä varten kannattaa verrata sekä kohteita että majoituksia. Valitse kuukausi sen mukaan, mitä aiot tehdä useimpina matkapäivinä.",
+    lede: "Huhti–toukokuu sopii kaupunkilomalle ja kävelyyn. Jos haluat uida meressä, vertaile kesäkuuta ja syyskuuta. Talviaurinkoa etsivän kannattaa katsoa myös Kanariansaaria.",
+    quickGuide: {
+      id: "kuukausittain",
+      heading: "Valitse kuukausi matkan mukaan",
+      html: `<div class="table-wrap"><table class="travel-month-table">
+          <caption>Esimerkit Manner-Espanjasta. Valitse vertailulinkki, niin kuukausi ja kohteet avautuvat valmiiksi.</caption>
+          <thead><tr><th scope="col">Ajankohta</th><th scope="col">Mihin se sopii?</th><th scope="col">Avaa vertailu</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tammi–maaliskuu</th><td>Kaupunkipäiviä ja pitkiä kävelyjä. Tarkista yön lämpötila, jos vuokraat asunnon.</td><td><a href="/?kuukausi=2&amp;kohteet=alicante,malaga#comparison-app">Helmikuu</a></td></tr>
+            <tr><th scope="row">Huhti–toukokuu</th><td>Kaupunkiloma ilman autoa. Varaa aikaa kävelylle ja päiväretkille.</td><td><a href="/?kuukausi=5&amp;kohteet=alicante,malaga,valencia#comparison-app">Toukokuu</a></td></tr>
+            <tr><th scope="row">Kesäkuu</th><td>Rantaloma. Vertaa meriveden lämpöä, jos uinti on matkan pääasia.</td><td><a href="/?kuukausi=6&amp;kohteet=alicante,guardamar-del-segura,fuengirola#comparison-app">Kesäkuu</a></td></tr>
+            <tr><th scope="row">Heinä–elokuu</th><td>Rantaloma kuumimpaan aikaan. Tarkista majoituksen viilennys ja reitin varjoisuus.</td><td><a href="/?kuukausi=8&amp;kohteet=valencia,calp,fuengirola#comparison-app">Elokuu</a></td></tr>
+            <tr><th scope="row">Syys–lokakuu</th><td>Rantapäiviä ja kaupunkiretkiä. Lokakuulle kannattaa suunnitella vaihtoehto rantapäivälle.</td><td><a href="/?kuukausi=9&amp;kohteet=torrevieja,guardamar-del-segura,fuengirola#comparison-app">Syyskuu</a></td></tr>
+            <tr><th scope="row">Marras–joulukuu</th><td>Kaupunki- tai pidempi loma. Tarkista illan lämpötila ja talvikauden palvelut.</td><td><a href="/?kuukausi=11&amp;kohteet=alicante,malaga,torrevieja#comparison-app">Marraskuu</a></td></tr>
+          </tbody>
+        </table></div>`,
+    },
     sections: [
       {
         id: "kevaalla",
@@ -27,7 +43,7 @@ export const travelArticles = [
         html: `<p>Vertaa syys–lokakuuta, jos haluat yhdistää rantapäiviä ja retkiä. Lokakuun lomalle voi valita tukikohdan, jossa viihdyt pilvisenäkin päivänä. <a href="/kohteet/fuengirola/">Fuengirolasta</a> vaihtoehto rantapäivälle on junaretki Málagaan. Torreviejassa voit suunnitella lyhyen rantakävelyn tai pidemmän retken <a href="/kohteet/torrevieja/#majoitusalueet">La Matan suunnalle</a>.</p>
         <h3>Rantaloma syyskuussa</h3>
         <p>Torreviejan Playa del Cura sopii, jos haluat majoittua rannan ja keskustan lähelle. <a href="/kohteet/guardamar-del-segura/">Guardamarissa</a> voit yhdistää rantapäivän dyyni- ja mäntymetsäkävelyyn. Fuengirola on vaihtoehto, jos haluat yhdistää rannan ja Málagan-retken helposti samalla lomalla.</p>
-        <p><a href="/?kuukausi=9&amp;kohteet=torrevieja,guardamar-del-segura,fuengirola#comparison-app">Vertaa Torreviejaa, Guardamaria ja Fuengirolaa syyskuussa</a> ja katso etenkin meriveden lämpöä sekä eroa päivän ja yön lämpötilassa.</p>
+        <p>Katso <a href="#kuukausittain">taulukon syyskuun vertailusta</a> meriveden lämpöä sekä eroa päivän ja yön lämpötilassa.</p>
         <p>Pidä säästä riippuva ohjelma joustavana ja tarkista <a href="https://www.aemet.es/es/eltiempo/prediccion/avisos">AEMETin säävaroitukset</a>. Katso myös, ovatko käyttämäsi kausipalvelut ja paluuyhteydet auki juuri matkapäivinäsi.</p>`,
       },
       {
@@ -53,7 +69,16 @@ export const travelArticles = [
     pageTitle: "Alicanten lentokentältä Torreviejaan bussilla tai taksilla",
     description: "Näin pääset Alicanten lentokentältä Torreviejaan. Suoran bussin liput ja aikataulut, Torreviejan bussiasema, taksi ja paluumatkan suunnittelu.",
     topic: "Saapuminen",
-    lede: "Alicante–Elchen lentoasemalta (ALC) pääsee Torreviejaan suoralla bussilla. Aena arvioi matka-ajaksi noin 40 minuuttia. Jos suora vuoro ei sovi lentoosi tai jatkoyhteys majoitukseen on hankala, vertaile taksia ja ennakkoon varattavaa kyytiä.",
+    lede: "Alicante–Elchen lentoasemalta (ALC) pääsee Torreviejaan suoralla Avanzan bussilla. Aena arvioi matka-ajaksi noin 40 minuuttia. Tarkista vuoro omalle matkustuspäivällesi.",
+    quickGuide: {
+      id: "bussi-lyhyesti",
+      heading: "Lähtöpaikka, liput ja paluubussi",
+      html: `<div class="callout callout-compact"><ul>
+          <li><strong>Lähtö kentältä.</strong> Seuraa lentokentän bussialueen opasteita ja etsi bussi, jonka määränpää on Torrevieja. <a href="https://www.aena.es/es/map.html?ca=ALC">Avaa Aenan terminaalikartta</a>.</li>
+          <li><strong>Aikataulu ja liput.</strong> Valitse <a href="https://regular.autobusing.com/venta?empresa=costa-azul&amp;locale=es">Avanzan lippuhaussa</a> lähtöpaikaksi Alicante–Elchen lentoasema ja määränpääksi Torrevieja. Tarkista hinta ja viimeinen vuoro matkapäivällesi.</li>
+          <li><strong>Saapuminen ja paluu.</strong> Torreviejan bussiaseman jalankulkuovi on osoitteessa Calle del Mar 40. <a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Mar+40%2C+Torrevieja">Katso sisäänkäynti kartalta</a> ja <a href="#paluumatka">tarkista paluuvuoro</a> ennen matkaa.</li>
+        </ul></div>`,
+    },
     sections: [
       {
         id: "bussilla",
@@ -66,7 +91,7 @@ export const travelArticles = [
         id: "asemalta-majoitukseen",
         heading: "Torreviejan bussiasemalta majoitukseen",
         html: `<p>Kaupungin ilmoittama jalankulkijoiden sisäänkäynti on <strong>Calle del Mar 40</strong>. Bussien sisäänajo on Calle Antonio Machadon puolella. Merkitse karttaan jalankulkuovi ja majoituksen sisäänkäynti. <a href="https://torrevieja.es/es/otros-lugares-interes/estacion-autobuses-torrevieja">Kaupungin asematiedoissa</a> mainitaan myös taksitolppa.</p>
-        <p>Jos majoitut keskustassa tai Playa del Curan tuntumassa, tarkista kävelyreitti ensin. La Mataan mennessä katso <a href="https://turismo.torrevieja.es/es/planifica/como-desplazarse">paikallisbussin</a> lähtöpysäkki juuri La Matan suuntaan. <a href="https://torrevieja.es/es/noticias/2026-10-26-lineas-1-2-autobus-urbano-conectaran-directamente-centro-sin-transbordo">Torreviejan 26.10.2026 julkaisema reittitiedote</a> listaa linjalle 8 pysähdyksen aseman vieressä keskustaan päin, ja pysäkit La Matan suuntaan on lueteltu erikseen. Tarkista reitti matkapäivällesi tai harkitse taksia, jos kävely laukkujen kanssa on hankala. <a href="/kohteet/torrevieja/#majoitusalueet">Vertaa Torreviejan majoitusalueita</a>.</p>`,
+        <p>Jos majoitut keskustassa tai Playa del Curan tuntumassa, tarkista kävelyreitti ensin. <a href="https://hola-torrevieja.avanzagrupo.com/hc/es-es/articles/53579736916628-Zonas-urbanizaciones-y-puntos-de-inter%C3%A9s">Avanzan paikallisliikenneopas</a> listaa linjan 08 sekä bussiaseman että La Matan yhteydeksi. Tarkista pysäkki, kulkusuunta ja vuoro omalle matkapäivällesi. Jos odotus on pitkä tai laukkujen kanssa on hankala kävellä, tarkista taksin hinta. <a href="/kohteet/torrevieja/#majoitusalueet">Vertaa Torreviejan majoitusalueita</a>.</p>`,
       },
       {
         id: "taksi",

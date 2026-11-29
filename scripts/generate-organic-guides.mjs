@@ -264,7 +264,13 @@ function renderArticleDirectory() {
 `;
 }
 
-function renderTravelArticle({ slug, title, pageTitle, description, topic, lede, sections }) {
+function renderTravelSection({ id, heading, html }) {
+  return `<section id="${id}"><h2>${escapeHtml(heading)}</h2>
+          ${html}
+        </section>`;
+}
+
+function renderTravelArticle({ slug, title, pageTitle, description, topic, lede, quickGuide, sections }) {
   const route = `${articleDirectoryRoute}${slug}/`;
   const breadcrumb = [
     { name: "Etusivu", url: `${canonicalOrigin}/` },
@@ -272,16 +278,15 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     { name: title, url: `${canonicalOrigin}${route}` },
   ];
   const parentLink = `<a href="${articleDirectoryRoute}">Oppaat</a><span aria-hidden="true">/</span>`;
-  const articleHtml = sections.map(({ id, heading, html }) => `<section id="${id}"><h2>${escapeHtml(heading)}</h2>
-          ${html}
-        </section>`).join("\n        ");
-  const outline = sections.map(({ id, heading }) => `<li><a href="#${id}">${escapeHtml(heading)}</a></li>`).join("");
+  const articleHtml = sections.map(renderTravelSection).join("\n        ");
+  const outlineSections = quickGuide ? [quickGuide, ...sections] : sections;
+  const outline = outlineSections.map(({ id, heading }) => `<li><a href="#${id}">${escapeHtml(heading)}</a></li>`).join("");
   return `${renderHead({ title: `${pageTitle} | Espanjaopas`, description, route, breadcrumb })}
   <body>
     ${renderHeader("")}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs(title, parentLink)}
-      <header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p></header>
+      <header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p></header>${quickGuide ? `\n      <div class="article-quick-guide prose">${renderTravelSection(quickGuide)}</div>` : ""}
       <div class="article-layout">
         <article class="prose">
           ${articleHtml}
