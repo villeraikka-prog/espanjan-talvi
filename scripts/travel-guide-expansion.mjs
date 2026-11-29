@@ -1,0 +1,211 @@
+export function guideComparisonHref(month, destinationIds) {
+  return `/?kuukausi=${month}&amp;kohteet=${destinationIds.join(",")}#comparison-app`;
+}
+
+const costaBlancaMay = guideComparisonHref(5, ["alicante", "torrevieja", "benidorm", "guardamar-del-segura"]);
+const costaBlancaSeptember = guideComparisonHref(9, ["torrevieja", "alicante", "guardamar-del-segura", "benidorm"]);
+const coastalComparisonIds = ["alicante", "torrevieja", "malaga", "valencia"];
+
+export const costaBlancaArticles = [
+  {
+    slug: "costa-blanca",
+    title: "Costa Blancan matkaopas",
+    pageTitle: "Costa Blancan matkaopas – missä majoittua ja miten liikkua?",
+    description: "Valitse tukikohta Costa Blancalta. Vertaa Alicantea, Torreviejaa ja lähikohteita rantojen, päiväretkien ja autottoman liikkumisen kannalta.",
+    topic: "Costa Blanca",
+    lede: "Alicante sopii, jos haluat yhdistää kaupungin, rannan ja ratikkaretken. Torrevieja toimii, jos loma pyörii oman rannan ja kävelyreittien ympärillä. Valitse tukikohta sen mukaan, minne aiot kulkea useimmin.",
+    quickGuide: {
+      id: "mika-kohde",
+      heading: "Valitse tukikohta loman mukaan",
+      html: `<ul>
+          <li><a href="/artikkelit/alicante-ilman-autoa/">Alicante ilman autoa.</a> Keskustasta voit kävellä Postiguetin rannalle ja suunnata Lucerosilta päiväretkelle.</li>
+          <li><a href="/artikkelit/torrevieja-majoitusalueet/">Torreviejan majoitusalueet.</a> Valitse keskustan palvelut, Los Locosin rantakorttelit tai La Matan pitkä ranta.</li>
+          <li><a href="/kohteet/guardamar-del-segura/">Guardamar del Segura.</a> Harkitse, kun haluat rannalta myös dyyni- ja mäntymetsäreiteille. Tarkista bussin paluuvuoro, jos käyt siellä päiväretkellä.</li>
+          <li><a href="/kohteet/benidorm/">Benidorm.</a> Sopii, jos haluat rannalle ja monipuolisia palveluja samaan tukikohtaan. Tarkista majoituksen ja rannan välinen reitti kartalla.</li>
+        </ul>
+        <p><a href="${costaBlancaMay}">Vertaa neljää Costa Blancan kohdetta toukokuussa</a> · <a href="${costaBlancaSeptember}">Vertaa samoja kohteita syyskuussa</a></p>`,
+    },
+    sections: [
+      {
+        id: "lentoasemalta",
+        heading: "Lentoasemalta pohjoiseen tai etelään",
+        html: `<p>Alicante–Elchen lentoasemalta C6 vie Alicanten keskustaan. Jos olet menossa ratikan radan varrelle, pääset C6:lla Lucerosin vaihtopaikalle. Torreviejaan on oma suora bussi lentoasemalta. Tarkista oma linja ennen kuin nouset kyytiin. <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">Aenan lentokenttäbussit</a> · <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Bussi ja taksi Torreviejaan</a></p>
+        <p>Jos loma on lyhyt ja lento saapuu myöhään, tarkista ensin kentältä majapaikkaan pääsy sillä kellonajalla. Kun vaihto osuu keskelle kaupunkia ja laukkuja on paljon, majoituksen sijainti lähellä saapumispysäkkiä voi ratkaista valinnan.</p>`,
+      },
+      {
+        id: "paivaretket",
+        heading: "Päiväretket autottomasta tukikohdasta",
+        html: `<p><strong>Alicantesta</strong> kokeile ensin Playa de San Juania tai El Campelloa. Suunnittele lähtö Lucerosilta ja varmista, mikä vuoro pysähtyy lähimpänä kohdettasi. Benidorm on pidempi retki. Tarkista paluuyhteys ennen kuin varaat illallisen tai ostat tapahtumalipun. <a href="https://www.tramalacant.es/ca/consulta-horaris-i-planificador/">TRAMin reittihaku</a></p>
+        <p><strong>Torreviejasta</strong> La Mata on helppo ensimmäinen kokeilu, kun tarkistat lähimmän pysäkin ja paluusuunnan. Guardamarissa voit yhdistää dyynimetsän ja rannan, mutta sovi ohjelma vasta kun olet tarkistanut kuntien välisen bussin meno- ja paluuvuorot. <a href="https://hola-torrevieja.avanzagrupo.com/hc/es-es/articles/53579736916628-Zonas-urbanizaciones-y-puntos-de-inter%C3%A9s">Avanzan paikallisliikenneopas</a> · <a href="https://guardamarturismo.com/en/the-guardamar-del-segura-dunes-and-gola-trail/">Guardamarin dyynireitti</a></p>`,
+      },
+      {
+        id: "muut-kohteet",
+        heading: "Kun etsit toisenlaista rantaa tai tukikohtaa",
+        html: `<p><a href="/kohteet/orihuela-costa/">Orihuela Costalla</a> tarkista ensin, kuljetko samalta osoitteelta helposti rannalle ja iltaostoksille. Rannikon asuinalueilla nämä voivat olla eri suunnissa. Pidempää oleskelua varten vertaile asuntoa ja arjen reittejä yhdessä.</p>
+        <p>Pohjoisempana <a href="/kohteet/calp/">Calp</a> sopii rannan ja Peñón de Ifachin maisemista kiinnostuneelle. <a href="/kohteet/javea-xabia/">Jáveassa</a> vanhakaupunki, satama ja Arenal ovat eri tukikohtia. <a href="/kohteet/denia/">Déniassa</a> voit yhdistää sataman ja keskustan. Tarkista aina kävely tai jatkoyhteys majoitukselta rannalle, jota aiot käyttää.</p>`,
+      },
+      {
+        id: "matka-aika",
+        heading: "Kevään kaupunkiloma vai syksyn rantaloma?",
+        html: `<p><a href="/artikkelit/espanja-toukokuussa/">Toukokuussa</a> kannattaa aloittaa käveltävästä tukikohdasta ja pitää uinti valinnaisena. <a href="/artikkelit/espanja-syyskuussa/">Syyskuussa</a> vertaa meriveden lisäksi sadetta ja suunnittele pilviselle päivälle vaihtoehto. Jos valintasi on jo Alicante tai Torrevieja, <a href="/alicante-vai-torrevieja/">kaupunkien vertailu</a> auttaa arvioimaan majoitusalueiden ja yhteyksien eroa.</p>`,
+      },
+    ],
+  },
+  {
+    slug: "alicante-ilman-autoa",
+    destinationId: "alicante",
+    title: "Alicante ilman autoa",
+    pageTitle: "Alicante ilman autoa – majoitusalueet, TRAM ja päiväretki",
+    description: "Suunnittele Alicanten loma ilman vuokra-autoa. Valitse keskusta tai Playa de San Juan, löydä lentokenttäbussi ja kokeile kahden päivän ohjelmaa.",
+    topic: "Costa Blanca",
+    lede: "Valitse Lucerosin tai vanhankaupungin tuntuma, jos päivät kuluvat kaupungissa ja retkillä. Majoitu Playa de San Juanin lähelle, jos tärkein reittisi on majapaikasta rannalle.",
+    quickGuide: {
+      id: "majoitus",
+      heading: "Kolme toimivaa majoitusaluetta",
+      html: `<ul>
+          <li><strong>Luceros ja Mercado.</strong> Valitse, jos haluat kävellä keskustan palveluihin ja lähteä ratikalla retkelle. Merkitse karttaan C6:n lähin pysäkki ja Lucerosin ratikka-asema. Tarkista kumpaankin kävelyreitti omalta osoitteeltasi. <a href="https://alicanteturismo.com/en/maps-brochures-and-apps/">Alicanten matkailukartat</a></li>
+          <li><strong>Vanhakaupunki ja Postiguet.</strong> Valitse, jos haluat rannalle, satamaan ja illalliselle jalan. Santa Cruzin rinteessä tarkista portaat ja mäet, etenkin jos kuljet laukkujen tai lastenvaunujen kanssa. <a href="https://alicanteturismo.com/en/alicante-in-3-days/">Vanhakaupunki ja linnan ympäristö</a></li>
+          <li><strong>Playa de San Juan.</strong> Valitse, jos pitkä ranta on päivän pääasia. Avaa kartalle sekä haluamasi rantakohta että lähin ratikkapysäkki ja tarkista, mistä palaat keskustassa vietetyn illan jälkeen. <a href="https://alicanteturismo.com/en/playas/san-juan-beach/">San Juanin ranta ja kulkuyhteydet</a></li>
+        </ul>
+        <p><a href="${guideComparisonHref(5, ["alicante", "torrevieja", "valencia"])}">Vertaa Alicantea, Torreviejaa ja Valenciaa toukokuussa</a></p>`,
+    },
+    sections: [
+      {
+        id: "kenttakyyti",
+        heading: "Lentoasemalta keskustaan ja rannalle",
+        html: `<p><strong>Keskustaan.</strong> Ota lentoasemalta C6. Etsi majapaikkaa lähin pysäkki Aenan ilmoittamalta reitiltä. Plaza de los Luceros ja Alfonso X El Sabio palvelevat matkailijoita, jotka vaihtavat TRAMiin. Tarkista aikataulu myös kentälle paluuta varten. <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">C6 Aenan sivulla</a></p>
+        <p><strong>Playa de San Juaniin.</strong> Katso ensin koko reitti lentoasemalta lähtien. Voit vaihtaa keskustassa C6:sta TRAMiin. Vertaa matkaa taksiin, jos lento saapuu myöhään tai majapaikka on kaukana viimeisestä pysäkistä. Tarkista rannalla, onko paluureitin pysäkki sama kuin menomatkan lähin pysäkki. <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/train-tram.html">Aenan vaihto-ohje</a> · <a href="https://www.tramalacant.es/ca/consulta-mapes/">TRAMin linjakartat</a></p>`,
+      },
+      {
+        id: "kaksi-paivaa",
+        heading: "Kaksi päivää kävellen ja ratikalla",
+        html: `<ol class="numbered-list">
+          <li><strong>Keskusta ja ranta.</strong> Aloita Mercado Centralilta ja jatka Explanadan kautta satamaan ja Postiguetille. Jos haluat Santa Bárbaran linnaan samana päivänä, tarkista erikseen ylös kulkeva hissi tai valitse kävelyreitti, jonka nousu sopii seurueelle. <a href="https://alicanteturismo.com/en/santa-barbara-castle/">Linna ja rantareitti</a></li>
+          <li><strong>San Juan tai El Campello.</strong> Valitse yksi kohde niin, että rannalle jää aikaa ilman ylimääräistä vaihtoa. Selvitä paluuvuoro ennen rantapäivää ja päätä sen mukaan, syötkö rannan tuntumassa vai keskustassa. <a href="https://www.tramalacant.es/ca/consulta-horaris-i-planificador/">TRAMin reittihaku</a></li>
+        </ol>
+        <p>Jos sinulla on kolmas päivä, tee Benidormin-retki omana päivänään. Jos taas yövyt San Juanissa ja haluat kaupunkiin vain kerran, tee kauppahalli, Explanada ja vanhakaupunki samalla käynnillä. <a href="/kohteet/benidorm/">Benidormin kohdeprofiili</a></p>`,
+      },
+      {
+        id: "ennen-varausta",
+        heading: "Tarkista majapaikalta kaksi oikeaa matkaa",
+        html: `<p>Katso kartalta reitti lentoasemabussilta majoitukseen ja reitti majoituksesta rannalle tai asemalle, jota käyttäisit päivittäin. Tarkista tienylitykset, portaat ja paluuvuoro valitsemallesi päivälle. Keskustassa lyhyestäkin linnareitistä voi tulla työläs helteellä tai rattaiden kanssa.</p>
+        <p><a href="/kohteet/alicante/">Alicanten kohdeprofiili ja kuukausiluvut</a> · <a href="/artikkelit/costa-blanca/">Costa Blancan muut tukikohdat</a> · <a href="/artikkelit/torrevieja-majoitusalueet/">Torreviejan majoitusalueet ilman autoa</a></p>`,
+      },
+    ],
+  },
+  {
+    slug: "torrevieja-majoitusalueet",
+    destinationId: "torrevieja",
+    title: "Missä Torreviejassa kannattaa majoittua?",
+    pageTitle: "Missä majoittua Torreviejassa ilman autoa? Kolme majoitusaluetta",
+    description: "Vertaa Torreviejan keskustaa, Los Locosia ja La Mataa ilman autoa. Katso alueet kartalta ja suunnittele matka bussiasemalta majapaikkaan.",
+    topic: "Costa Blanca",
+    lede: "Ensimmäiselle autottomalle lomalle valitsisin keskustan tai Playa del Curan. Los Locos sopii rannan ympärille rakennettuun lomaan. La Mata on oma tukikohtansa, josta keskustakäynnit kannattaa suunnitella erikseen.",
+    quickGuide: {
+      id: "alueet",
+      heading: "Keskusta, Los Locos vai La Mata?",
+      html: `<div class="table-wrap"><table class="travel-month-table">
+        <caption>Kolme majoitusaluetta, kun matkat taittuvat jalan ja bussilla.</caption>
+        <thead><tr><th scope="col">Alue</th><th scope="col">Sopii, jos…</th><th scope="col">Tarkista</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://www.google.com/maps/search/?api=1&amp;query=Playa+del+Cura%2C+Torrevieja">Keskusta ja Playa del Cura</a></th><td>Haluat yhdistää rannan, rantapromenadin ja keskustassa asioinnin.</td><td>Reitti asemalta ja ilta-asiointi omalta osoitteelta.</td></tr>
+          <tr><th scope="row"><a href="https://www.google.com/maps/search/?api=1&amp;query=Playa+de+Los+Locos%2C+Torrevieja">Los Locos</a></th><td>Tärkein päivän kohde on Los Locosin ranta.</td><td>Kaupan sijainti sekä paluu keskustasta illalla.</td></tr>
+          <tr><th scope="row"><a href="https://www.google.com/maps/search/?api=1&amp;query=Playa+de+La+Mata%2C+Torrevieja">La Mata</a></th><td>Haluat kävellä pitkällä rannalla ja viettää useimmat päivät lähialueella.</td><td>Oma rantasisäänkäynti ja bussi keskustaan.</td></tr>
+        </tbody>
+      </table></div>
+      <p><a href="${guideComparisonHref(9, ["torrevieja", "alicante", "guardamar-del-segura"])}">Vertaa Torreviejaa, Alicantea ja Guardamaria syyskuussa</a></p>`,
+    },
+    sections: [
+      {
+        id: "asemalta",
+        heading: "Bussiasemalta majapaikkaan",
+        html: `<p>Lentoasemabussi tuo Torreviejan bussiasemalle. Kävelyreittisi alkaa aseman jalankulkuovelta osoitteesta <strong>Calle del Mar 40</strong>. Bussien sisäänajon osoite on eri kadulla. Jos yövyt keskustan tai Playa del Curan tuntumassa, tarkista ensin kävelyreitti. Los Locosiin mennessä vertaa kävelyä, paikallisbussia ja taksia laukkujen kanssa. <a href="https://torrevieja.es/es/otros-lugares-interes/estacion-autobuses-torrevieja">Kaupungin asematiedot</a> · <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Lentoasemayhteys ja liput</a></p>
+        <p>La Mataan mennessä etsi majapaikalle sopiva pysäkki ennen vuoron valintaa. Avanza listaa linjan 08 sekä bussiasemalle että La Mataan. Päiväsaikaan La Matassa kulkee muitakin linjoja. Varmista, että katsot oikeaa kulkusuuntaa ja matkustuspäivää. Jos lento saapuu myöhään, tarkista koko ketju lentokentältä majapaikkaan. <a href="https://hola-torrevieja.avanzagrupo.com/hc/es-es/articles/53579736916628-Zonas-urbanizaciones-y-puntos-de-inter%C3%A9s">Avanzan alue- ja linjaopas</a></p>`,
+      },
+      {
+        id: "lomapaivat",
+        heading: "Miltä lomapäivä näyttää eri alueilla?",
+        html: `<p><strong>Keskustassa</strong> voit yhdistää Playa del Curan ja Paseo Juan Aparicion samaan rantakävelyyn. Jos yövyt Los Locosissa, tee keskustakäynnistä oma kävelyretki ja pidä toinen päivä vapaana oman rannan lähellä.</p>
+        <p><strong>La Matassa</strong> valitse ensimmäisenä rannan sisäänkäynti ja kaikille seurueessa sopiva reitti majapaikasta sinne. Kaupungin rantalistassa La Matan pohjois- ja eteläosa ovat erillisiä. Tarkista kartalta majoituksen sijainti suhteessa siihen osuuteen, jota aiot käyttää. <a href="https://torrevieja.es/es/ciudad/lugares/playas">Torreviejan rantalista ja sijainnit</a></p>`,
+      },
+      {
+        id: "osoitetesti",
+        heading: "Vertaile kahta majoitusta osoitteen perusteella",
+        html: `<ol class="numbered-list">
+          <li>Merkitse oma ranta, lähikauppa ja yksi illallispaikka kartalle. Katso matka majapaikan ovelta.</li>
+          <li>Tee toinen reitti bussiasemalta majoitukseen. Jos tarvitset paikallisbussin, tarkista myös sunnuntai tai myöhäinen paluu.</li>
+          <li>Jos viikon ohjelmassa on muutakin kuin ranta, tarkista yksi oikea retki ja paluuvuoro. Käytä sitä majoitusten valintaan.</li>
+        </ol>
+        <p><a href="/kohteet/torrevieja/">Torreviejan kohdeprofiili</a> · <a href="/artikkelit/alicante-ilman-autoa/">Alicante ilman autoa</a> · <a href="/artikkelit/costa-blanca/">Costa Blancan matkaopas</a></p>`,
+      },
+    ],
+  },
+];
+
+export const seasonalTravelArticles = [
+  {
+    slug: "espanja-toukokuussa",
+    title: "Espanja toukokuussa",
+    pageTitle: "Espanja toukokuussa – sää, merivesi ja kohteen valinta",
+    description: "Vertaa toukokuun lämpötilaa, sadetta ja merivettä Alicantessa, Torreviejassa, Málagassa ja Valenciassa. Valitse kohde kävelyyn, kaupunkilomaan tai rannalle.",
+    topic: "Matka-aika",
+    lede: "Toukokuu sopii pitkille kävelyille ja kaupunkilomalle. Jos haluat uida meressä useana päivänä, vertaa meriveden lämpöä erikseen ja valitse kohde, jossa viihdyt myös rantapäivien välissä.",
+    quickGuide: {
+      id: "toukokuu-saataulukko",
+      heading: "Toukokuun sää neljässä rannikkokohteessa",
+      climateComparison: { month: 5, destinationIds: coastalComparisonIds },
+    },
+    sections: [
+      {
+        id: "kaupunkiloma",
+        heading: "Kaupunkiloma ilman autoa",
+        html: `<p><strong>Alicante</strong> toimii, kun haluat kävellä vanhastakaupungista rannalle ja tehdä yhden retken ratikalla. Majoitu keskustaan, jos aiot viettää useimmat illat siellä. <strong>Valenciassa</strong> voit yhdistää keskustapäivän ja Turian puiston kävelyyn tai pyöräilyyn. Aloita keskustasta, jos ranta on viikonlopun sivuretki. <a href="/artikkelit/alicante-ilman-autoa/">Alicanten autoton ohjelma</a> · <a href="https://blog.visitvalencia.com/en/the-turia-gardens-the-green-heart-of-valencia">Valencian matkailusivun Turia-opas</a></p>
+        <p><strong>Málagassa</strong> voit varata yhden päivän keskustaan ja toisen rannalle tai junaretkelle. Jos retkeilet Fuengirolaan, tarkista C1:n paluuvuoro ennen lähtöä. <a href="/kohteet/malaga/">Málagan majoitusalueet ja tekeminen</a> · <a href="https://www.renfe.com/es/es/cercanias/cercanias-malaga/mapas">Renfen ratakartta</a></p>`,
+      },
+      {
+        id: "ranta-ja-merivesi",
+        heading: "Kannattaako toukokuussa varata rantaloma?",
+        html: `<p>Kyllä, jos rannalla oleskelu riittää ja meressä uiminen on lisä. Taulukon kohteissa meriveden kuukausikeskiarvot ovat lähellä toisiaan. Valitsisin rannan ja majapaikan sen mukaan, mitä haluan tehdä rantakävelyn jälkeen. Jos uinti ratkaisee koko matkan, vertaa <a href="/artikkelit/espanja-syyskuussa/">syyskuun merivettä samoissa kohteissa</a> tai harkitse lämmitettyä allasta.</p>
+        <p><strong>Torrevieja</strong> sopii rauhallisiin rantapäiviin, jos majoitut oman rantasi tuntumaan. Valitse Playa del Cura, jos haluat kävellä helposti iltaisin keskustan suuntaan. <a href="/artikkelit/torrevieja-majoitusalueet/">Kolme majoitusaluetta kartalla</a></p>`,
+      },
+      {
+        id: "viikonloppu",
+        heading: "Kahden päivän suunnitelma toukokuulle",
+        html: `<p>Varaa ensimmäiselle päivälle kävelyreitti majoituksesta kaupungin halki. Säästä toinen päivä rannalle tai julkisilla tehtävään retkeen. Katso ennuste illaksi erikseen, jotta osaat varautua rantatuuleen ja viileämpään paluumatkaan. <a href="https://www.aemet.es/es/eltiempo/prediccion/municipios">AEMETin paikkakuntaennuste</a> · <a href="/artikkelit/costa-blanca/">Costa Blancan vaihtoehdot</a> · <a href="/artikkelit/milloin-espanjaan/">Valitse toinen kuukausi</a></p>`,
+      },
+    ],
+  },
+  {
+    slug: "espanja-syyskuussa",
+    title: "Espanja syyskuussa",
+    pageTitle: "Espanja syyskuussa – missä on lämmin meri ja mitä tehdä sateella?",
+    description: "Vertaa syyskuun säätä ja merivettä Alicantessa, Torreviejassa, Málagassa ja Valenciassa. Valitse ranta ja tee suunnitelma myös sadepäivälle.",
+    topic: "Matka-aika",
+    lede: "Syyskuu sopii rantalomaan, jos haluat lämpimämpää merivettä kuin toukokuussa. Kun vertailet kohteita, katso veden lisäksi sademäärää ja valitse majoitus, josta on helppo lähteä muuallekin kuin rannalle.",
+    quickGuide: {
+      id: "syyskuu-saataulukko",
+      heading: "Syyskuun sää neljässä rannikkokohteessa",
+      climateComparison: { month: 9, destinationIds: coastalComparisonIds },
+    },
+    sections: [
+      {
+        id: "uimaan",
+        heading: "Valitse ranta syyskuun uimareissulle",
+        html: `<p>Taulukossa Alicanten, Torreviejan ja Valencian edustan merivesi on keskimäärin lämpimämpää kuin Málagan edustalla. Jos uinti on tärkein valintaperuste, aloita Costa Blancalta. <strong>Alicantessa</strong> valitse Postiguet kaupungin ja rannan yhdistelmään tai San Juan rantapainotteiseen lomaan. <strong>Torreviejassa</strong> valitse Playa del Cura keskustan lähelle tai La Mata, jos haluat pitkiä rantakävelyjä. <a href="/artikkelit/alicante-ilman-autoa/">Alicanten rannat ja kulkuyhteydet</a> · <a href="/artikkelit/torrevieja-majoitusalueet/">Torreviejan majoitusalueet</a></p>
+        <p>Meriveden kuukausikeskiarvo auttaa valitsemaan kohteen. Katso uimapaikalla rantalippu ja tarkista oman rannan tuuli- ja aallokkoennuste. <a href="https://www.aemet.es/es/eltiempo/prediccion/playas">AEMETin rantaennusteet</a></p>`,
+      },
+      {
+        id: "sadepaiva",
+        heading: "Suunnittele myös sadepäivä",
+        html: `<p>Sademäärä on koko kuukauden kertymä. Jos rannalle osuu huono päivä, <strong>Alicantessa</strong> voit vaihtaa retken keskustakäyntiin. <strong>Málagassa</strong> harkitse museota tai Atarazanasin kauppahallia ja käytä selkeämpi päivä rantaan. <strong>Valenciassa</strong> majoitus keskustassa helpottaa vaihto-ohjelmaa, jos rantapäivä siirtyy. Tarkista kohteiden aukiolot ennakkoon. <a href="/kohteet/malaga/">Málagan ohjelmavinkit</a> · <a href="/kohteet/valencia/">Valencian majoitusalueet</a></p>
+        <p>Jos sääennuste muuttuu nopeasti, katso alueen voimassa olevat varoitukset ennen rantareittiä tai pitkää bussimatkaa. <a href="https://www.aemet.es/es/eltiempo/prediccion/avisos">AEMETin säävaroitukset</a></p>`,
+      },
+      {
+        id: "rantaloma-ilman-autoa",
+        heading: "Rantaloma ilman autoa",
+        html: `<p>Valitse viikoksi yksi tukikohta ja testaa kävellen kuljettava reitti majapaikasta rannalle. Torreviejassa valitse alue, jossa arki toimii myös ilman päivittäistä bussimatkaa. Jos haluat samalle viikolle rannan ja useita kaupunkiretkiä, vertaa Alicantea ja Málagaa, joissa voit rakentaa päivän myös raideliikenteen ympärille. <a href="/artikkelit/costa-blanca/">Costa Blancan matkaopas</a> · <a href="/artikkelit/costa-blanca-vai-aurinkorannikko/">Costa Blanca vai Aurinkorannikko?</a></p>
+        <p>Kevätlomaa suunnitteleva voi vertailla <a href="/artikkelit/espanja-toukokuussa/">toukokuun säätä samoissa neljässä kohteessa</a>. Nyrkkisääntönä kevät sopii pitkille kävelyille ja syyskuu uimapäivien ympärille rakennettuun lomaan.</p>`,
+      },
+    ],
+  },
+];

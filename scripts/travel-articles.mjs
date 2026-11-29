@@ -1,3 +1,5 @@
+import { costaBlancaArticles, seasonalTravelArticles } from "./travel-guide-expansion.mjs";
+
 export const articleDirectoryRoute = "/artikkelit/";
 
 export const travelArticles = [
@@ -59,7 +61,7 @@ export const travelArticles = [
         <li>Kun tiedät kohteen, tarkista kuukauden ilmastotiedot ja mittausasema. Katso esimerkiksi <a href="/kohteet/alicante/#vuodenajat">Alicanten</a>, <a href="/kohteet/malaga/#vuodenajat">Málagan</a> tai <a href="/kohteet/valencia/#vuodenajat">Valencian</a> vuodenaikaopas.</li>
         <li>Lähellä lähtöä katso oman paikkakuntasi <a href="https://www.aemet.es/es/eltiempo/prediccion/municipios">AEMET-ennuste</a> ja tarvittaessa <a href="https://www.aemet.es/es/eltiempo/prediccion/playas">rantaennuste</a>. Ilmastokeskiarvo auttaa valitsemaan kuukauden, ennuste auttaa valitsemaan päivän.</li></ol>
         <p>Voit kokeilla <a href="/?kuukausi=7#comparison-app">heinäkuun ilmastovertailua</a> ja vaihtaa sitten kuukauden samoille kohteille. Jos suunnittelet kevään kaupunkimatkaa, <a href="/espanja-ilman-autoa/#toukokuun-kaupunkiloma">katso toukokuun vaihtoehdot ilman autoa</a>.</p>
-        <p>Jos olet jo rajannut matkan Välimeren rannikolle, <a href="/artikkelit/costa-blanca-vai-aurinkorannikko/">vertaa Costa Blancaa ja Aurinkorannikkoa</a>. Katso myös, <a href="/espanja-ilman-autoa/">missä pärjäät ilman autoa</a>.</p>`,
+        <p>Vertaa <a href="/artikkelit/espanja-toukokuussa/">toukokuun</a> ja <a href="/artikkelit/espanja-syyskuussa/">syyskuun</a> säätä samoissa neljässä rannikkokohteessa. Jos olet rajannut matkan Välimeren rannikolle, <a href="/artikkelit/costa-blanca-vai-aurinkorannikko/">vertaa Costa Blancaa ja Aurinkorannikkoa</a>. Katso myös, <a href="/espanja-ilman-autoa/">missä pärjäät ilman autoa</a>.</p>`,
       },
     ],
   },
@@ -91,7 +93,7 @@ export const travelArticles = [
         id: "asemalta-majoitukseen",
         heading: "Torreviejan bussiasemalta majoitukseen",
         html: `<p>Kaupungin ilmoittama jalankulkijoiden sisäänkäynti on <strong>Calle del Mar 40</strong>. Bussien sisäänajo on Calle Antonio Machadon puolella. Merkitse karttaan jalankulkuovi ja majoituksen sisäänkäynti. <a href="https://torrevieja.es/es/otros-lugares-interes/estacion-autobuses-torrevieja">Kaupungin asematiedoissa</a> mainitaan myös taksitolppa.</p>
-        <p>Jos majoitut keskustassa tai Playa del Curan tuntumassa, tarkista kävelyreitti ensin. <a href="https://hola-torrevieja.avanzagrupo.com/hc/es-es/articles/53579736916628-Zonas-urbanizaciones-y-puntos-de-inter%C3%A9s">Avanzan paikallisliikenneopas</a> listaa linjan 08 sekä bussiaseman että La Matan yhteydeksi. Tarkista pysäkki, kulkusuunta ja vuoro omalle matkapäivällesi. Jos odotus on pitkä tai laukkujen kanssa on hankala kävellä, tarkista taksin hinta. <a href="/kohteet/torrevieja/#majoitusalueet">Vertaa Torreviejan majoitusalueita</a>.</p>`,
+        <p>Jos majoitut keskustassa tai Playa del Curan tuntumassa, tarkista kävelyreitti ensin. <a href="https://hola-torrevieja.avanzagrupo.com/hc/es-es/articles/53579736916628-Zonas-urbanizaciones-y-puntos-de-inter%C3%A9s">Avanzan paikallisliikenneopas</a> listaa linjan 08 sekä bussiaseman että La Matan yhteydeksi. Tarkista pysäkki, kulkusuunta ja vuoro omalle matkapäivällesi. Jos odotus on pitkä tai laukkujen kanssa on hankala kävellä, tarkista taksin hinta. <a href="/artikkelit/torrevieja-majoitusalueet/">Vertaa Torreviejan majoitusalueita ilman autoa</a>.</p>`,
       },
       {
         id: "taksi",
@@ -128,7 +130,7 @@ export const travelArticles = [
       {
         id: "liikenne",
         heading: "Ilman autoa reitit ratkaisevat",
-        html: `<p><strong>Costa Blanca.</strong> ALC-lentoasemalta kulkevat <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">C6 Alicanten keskustaan ja erillinen bussi Torreviejaan</a>. Alicantesta voit jatkaa <a href="https://www.tramalacant.es/">TRAMilla</a> kohti El Campelloa ja Benidormia. Torreviejan suunta kannattaa suunnitella bussiyhteyksien varaan. <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Katso lentoasemareitti Torreviejaan</a>.</p>
+        html: `<p><strong>Costa Blanca.</strong> ALC-lentoasemalta kulkevat <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">C6 Alicanten keskustaan ja erillinen bussi Torreviejaan</a>. Alicantesta voit jatkaa <a href="https://www.tramalacant.es/">TRAMilla</a> kohti El Campelloa ja Benidormia. Torreviejan suunta kannattaa suunnitella bussiyhteyksien varaan. <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Katso lentoasemareitti Torreviejaan</a> tai valitse tukikohta <a href="/artikkelit/costa-blanca/">Costa Blancan alueoppaasta</a>.</p>
         <p><strong>Aurinkorannikko.</strong> <a href="https://www.aena.es/en/malaga-costa-del-sol/getting-there/trains.html">AGP-lentoaseman C1</a> yhdistää Málagan ja Fuengirolan samaan junalinjaan. <a href="https://www.renfe.com/es/es/cercanias/cercanias-malaga/mapas">Tarkista Renfen kartalta</a>, onko oma tukikohta radan varrella. Junan ulkopuolelle jääviin kohteisiin tarvitset muun yhteyden.</p>
         <p>Vertaa ensin yhtä oikeaa, ovelta ovelle ulottuvaa matkaa kumpaankin vaihtoehtoon. Lisää siihen matkatavarat, saapumisaika ja viimeinen kävelyosuus. <a href="/espanja-ilman-autoa/">Autottoman matkan oppaassa</a> on lisää tukikohtia ja päiväretkiä.</p>`,
       },
@@ -146,4 +148,6 @@ export const travelArticles = [
       },
     ],
   },
+  ...seasonalTravelArticles,
+  ...costaBlancaArticles,
 ];

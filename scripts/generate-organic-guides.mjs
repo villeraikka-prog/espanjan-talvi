@@ -8,6 +8,10 @@ import { AIRPORTS, DESTINATION_AIRPORTS } from "../public/assets/elinkustannukse
 import { normalizeRentalPlaceName } from "../public/assets/rental-index.mjs";
 import { travelGuideSourcesCheckedOn } from "./destination-travel-guides.mjs";
 import { articleDirectoryRoute, travelArticles } from "./travel-articles.mjs";
+import { getClimateStations } from "./generate-destination-pages.mjs";
+import { costaBlancaArticles, guideComparisonHref } from "./travel-guide-expansion.mjs";
+import { DESTINATION_SEA_TEMPERATURES, DESTINATION_STATIONS, noaaOisstCellUrl } from "../public/assets/area-comparison.mjs";
+import { seaTemperatureForMonth } from "../public/assets/sea-temperature.mjs";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicRoot = path.join(projectRoot, "public");
@@ -220,7 +224,7 @@ function renderAlicanteTorreviejaGuide() {
         <section id="valitse"><h2>Valitse matkasi tärkeimmän päivän mukaan</h2>
           <div class="comparison-grid"><article class="comparison-column"><h3>Alicante</h3><p>Jos ihannepäiväsi alkaa kauppahallista ja jatkuu linnalle, museoon tai ratikalla rannalle, varaa kaupunkitukikohta. <a href="/kohteet/alicante/#tekemista">Katso Alicanten 2–3 päivän suunnitelma</a>.</p></article><article class="comparison-column"><h3>Torrevieja</h3><p>Jos palaat mieluiten samalle rannalle ja haluat välillä kävellä dyynien tai laguunien suunnalla, valitse majoitus Torreviejasta. <a href="/kohteet/torrevieja/#tekemista">Katso Torreviejan 2–3 päivän suunnitelma</a>.</p></article></div>
         </section>
-        <section id="osoitetesti"><p class="eyebrow">Ennen varausta</p><h2>Testaa asuntoehdokas tavallisena arkipäivänä</h2><ol class="numbered-list"><li>Merkitse karttaan asunto, lähikauppa, apteekki, pysäkki ja tärkein palvelu.</li><li>Tarkista kävelyreitin pituus ja mahdolliset mäet, portaat ja hankalat ylitykset.</li><li>Avaa virallinen reittihaku päivämäärälläsi ja tarkista meno, paluu sekä viikonloppu.</li><li>Selvitä lähipalvelujen aukiolo omalle matka-ajallesi.</li><li>Pidemmälle vuokrajaksolle pyydä tarkka osoite, sopimus ja kulut kirjallisesti.</li></ol><p>Käytä <a href="/#comparison-app">etusivun 24 kohteen vertailua</a>, jos haluat tarkastella tammikuun ilmastoa tai ottaa mukaan muita kohteita.</p><p><a href="/kohteet/alicante/">Alicanten lähteistetty kohdeprofiili</a> · <a href="/kohteet/torrevieja/">Torreviejan lähteistetty kohdeprofiili</a></p></section>
+        <section id="osoitetesti"><p class="eyebrow">Ennen varausta</p><h2>Testaa asuntoehdokas tavallisena arkipäivänä</h2><ol class="numbered-list"><li>Merkitse karttaan asunto, lähikauppa, apteekki, pysäkki ja tärkein palvelu.</li><li>Tarkista kävelyreitin pituus ja mahdolliset mäet, portaat ja hankalat ylitykset.</li><li>Avaa virallinen reittihaku päivämäärälläsi ja tarkista meno, paluu sekä viikonloppu.</li><li>Selvitä lähipalvelujen aukiolo omalle matka-ajallesi.</li><li>Pidemmälle vuokrajaksolle pyydä tarkka osoite, sopimus ja kulut kirjallisesti.</li></ol><p>Käytä <a href="/#comparison-app">etusivun 24 kohteen vertailua</a>, jos haluat tarkastella tammikuun ilmastoa tai ottaa mukaan muita kohteita.</p><p><a href="/artikkelit/alicante-ilman-autoa/">Alicante ilman autoa</a> · <a href="/artikkelit/torrevieja-majoitusalueet/">Torreviejan majoitusalueet</a> · <a href="/artikkelit/costa-blanca/">Costa Blancan muut kohteet</a></p><p><a href="/kohteet/alicante/">Alicanten lähteistetty kohdeprofiili</a> · <a href="/kohteet/torrevieja/">Torreviejan lähteistetty kohdeprofiili</a></p></section>
         <section class="source-list"><h2>Lähteet ja rajaukset</h2><ul><li><a href="https://alicanteturismo.com/en/public-transport/">Alicante City &amp; Beach: julkinen liikenne</a></li><li><a href="https://torrevieja.es/es/noticias/2026-10-26-lineas-1-2-autobus-urbano-conectaran-directamente-centro-sin-transbordo">Torreviejan kunta: linjamuutokset 2.11.2026</a></li><li><a href="https://turismo.torrevieja.es/es/planifica/como-desplazarse">Torreviejan virallinen liikkumisohje</a></li><li><a href="https://www.finavia.fi/fi/uutishuone/2026/reittilistaus-minne-finavian-lentoasemilta-voi-lentaa-talvikaudella-2026-2027">Finavia: talvikauden 2026–2027 reittilista</a></li></ul><p class="small-note">Finavian päivätty listaus koskee talvikautta 2026–2027. Tarkista lento ja paikallisvuorot omille päivillesi. Pitkän oleskelun budjettiin tarvitaan tarjous omalle vuokrajaksolle.</p></section>
       </article><aside class="article-rail"><p class="eyebrow">Tässä oppaassa</p><ol><li><a href="#pikaero">Pikaero</a></li><li><a href="#kaupunki">Kaupunkirakenne</a></li><li><a href="#liikenne">Ilman autoa</a></li><li><a href="#vuodenajat">Vuodenajat</a></li><li><a href="#talvikuukaudet">Pidempi talvi</a></li><li><a href="#valitse">Kenelle kumpi?</a></li><li><a href="#osoitetesti">Osoitetesti</a></li></ol><div class="rail-card"><span class="note-kicker">Seuraavaksi</span><p>Vertaa myös muita alueita ja paikkakuntia.</p><a href="/kohteet/">Avaa kohdehakemisto <span aria-hidden="true">↗</span></a></div></aside></div>
     </main>${renderFooter()}
@@ -233,7 +237,8 @@ function renderArticleDirectory() {
   const title = "Espanjan matkaoppaat | Espanjaopas";
   const description = "Espanjaoppaan matkaoppaat auttavat valitsemaan matka-ajan ja kohteen sekä suunnittelemaan siirtymät, päiväretket ja pidemmän oleskelun.";
   const breadcrumb = [{ name: "Etusivu", url: `${canonicalOrigin}/` }, { name: "Oppaat", url: `${canonicalOrigin}${route}` }];
-  const articleList = travelArticles.map(({ slug, title: name, description: summary }) => `<li><a href="${route}${slug}/">${escapeHtml(name)}</a><p>${escapeHtml(summary)}</p></li>`).join("\n          ");
+  const renderLinks = (articles) => articles.map(({ slug, title: name, description: summary }) => `<li><a href="${route}${slug}/">${escapeHtml(name)}</a><p>${escapeHtml(summary)}</p></li>`).join("\n            ");
+  const mainArticles = travelArticles.filter((article) => !costaBlancaArticles.includes(article));
   return `${renderHead({ title, description, route, breadcrumb, type: "website" })}
   <body>
     ${renderHeader(route)}
@@ -244,7 +249,13 @@ function renderArticleDirectory() {
         <section id="matkan-suunnittelu">
           <h2>Matka-aika, rannikkokohteet ja saapuminen</h2>
           <ul>
-            ${articleList}
+            ${renderLinks(mainArticles)}
+          </ul>
+        </section>
+        <section id="costa-blanca-oppaat">
+          <h2>Costa Blanca</h2>
+          <ul>
+            ${renderLinks(costaBlancaArticles)}
           </ul>
         </section>
         <section id="lisaa-oppaita">
@@ -264,13 +275,44 @@ function renderArticleDirectory() {
 `;
 }
 
+function renderSeasonalClimate({ month, destinationIds }, destinationsById, stations) {
+  const airTemperature = new Intl.NumberFormat("fi-FI", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const rows = destinationIds.map((id) => {
+    const destination = destinationsById.get(id);
+    const assignment = DESTINATION_STATIONS.get(id);
+    const station = stations.get(assignment?.stationId);
+    const [, dayHigh, nightLow, rain] = station?.monthly[month - 1]?.values ?? [];
+    const seaCell = DESTINATION_SEA_TEMPERATURES.get(id);
+    const seaTemperature = seaTemperatureForMonth(seaCell, month);
+    assert.ok(destination && [dayHigh, nightLow, rain, seaTemperature].every(Number.isFinite), `Incomplete guide climate data for ${id} in month ${month}`);
+    return { destination, station, dayHigh, nightLow, rain, seaTemperature, seaCell, stationRole: assignment.role };
+  });
+  const roles = { regional: "alueellinen vertailuasema", airport: "lentoasema", city: "kaupunkiasema" };
+  const tableRows = rows.map(({ destination, dayHigh, nightLow, rain, seaTemperature }) =>
+    `<tr><th scope="row"><a href="/kohteet/${destination.slug}/">${escapeHtml(destination.name)}</a></th><td>${airTemperature.format(dayHigh)} / ${airTemperature.format(nightLow)}</td><td>${rain}</td><td>${Math.round(seaTemperature)}</td></tr>`
+  ).join("\n            ");
+  const sources = rows.map(({ destination, station, stationRole, seaCell }) =>
+    `<li>${escapeHtml(destination.name)} · <a href="${escapeHtml(station.sourceUrl)}">AEMET: ${escapeHtml(station.name)}</a> (${roles[stationRole]}, ${escapeHtml(station.period)}) · <a href="${escapeHtml(noaaOisstCellUrl(seaCell.latitude, seaCell.longitude, month))}">NOAA/OISST</a></li>`
+  ).join("");
+  return `<div class="table-wrap"><table class="travel-month-table">
+          <caption>Pitkän ajan keskiarvot. Päivä ja yö tarkoittavat päivän ylimmän ja yön alimman lämpötilan keskiarvoa.</caption>
+          <thead><tr><th scope="col">Kohde</th><th scope="col">Päivä / yö (°C)</th><th scope="col">Sade (mm/kk)</th><th scope="col">Meri (°C)</th></tr></thead>
+          <tbody>
+            ${tableRows}
+          </tbody>
+        </table></div>
+        <p><a class="profile-link" href="${guideComparisonHref(month, destinationIds)}">Avaa neljän kohteen vertailu</a></p>
+        <p class="small-note">Sade tarkoittaa koko kuukauden kertymää. Meriveden lämpö on pyöristetty NOAA/OISSTin 1991–2020 keskiarvosta 0,25° meriruudulle, joten yksittäisen rannan lämpötila voi poiketa siitä.</p>
+        <details><summary>Mittausasemat ja aineiston lähteet</summary><ul>${sources}</ul></details>`;
+}
+
 function renderTravelSection({ id, heading, html }) {
   return `<section id="${id}"><h2>${escapeHtml(heading)}</h2>
           ${html}
         </section>`;
 }
 
-function renderTravelArticle({ slug, title, pageTitle, description, topic, lede, quickGuide, sections }) {
+function renderTravelArticle({ slug, title, pageTitle, description, topic, lede, quickGuide, sections }, destinationsById, stations) {
   const route = `${articleDirectoryRoute}${slug}/`;
   const breadcrumb = [
     { name: "Etusivu", url: `${canonicalOrigin}/` },
@@ -279,14 +321,17 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   ];
   const parentLink = `<a href="${articleDirectoryRoute}">Oppaat</a><span aria-hidden="true">/</span>`;
   const articleHtml = sections.map(renderTravelSection).join("\n        ");
-  const outlineSections = quickGuide ? [quickGuide, ...sections] : sections;
+  const firstSection = quickGuide?.climateComparison
+    ? { ...quickGuide, html: renderSeasonalClimate(quickGuide.climateComparison, destinationsById, stations) }
+    : quickGuide;
+  const outlineSections = firstSection ? [firstSection, ...sections] : sections;
   const outline = outlineSections.map(({ id, heading }) => `<li><a href="#${id}">${escapeHtml(heading)}</a></li>`).join("");
   return `${renderHead({ title: `${pageTitle} | Espanjaopas`, description, route, breadcrumb })}
   <body>
     ${renderHeader("")}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs(title, parentLink)}
-      <header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p></header>${quickGuide ? `\n      <div class="article-quick-guide prose">${renderTravelSection(quickGuide)}</div>` : ""}
+      <header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p></header>${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}
       <div class="article-layout">
         <article class="prose">
           ${articleHtml}
@@ -302,11 +347,13 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
 
 export function renderOrganicGuideOutputs() {
   const destinations = getDestinationCatalog();
+  const destinationsById = new Map(destinations.map((destination) => [destination.id, destination]));
+  const stations = getClimateStations();
   return new Map([
     [path.join(publicRoot, "espanja-ilman-autoa", "index.html"), renderCarFreeGuide(destinations)],
     [path.join(publicRoot, "alicante-vai-torrevieja", "index.html"), renderAlicanteTorreviejaGuide()],
     [path.join(publicRoot, articleDirectoryRoute, "index.html"), renderArticleDirectory()],
-    ...travelArticles.map((article) => [path.join(publicRoot, articleDirectoryRoute, article.slug, "index.html"), renderTravelArticle(article)]),
+    ...travelArticles.map((article) => [path.join(publicRoot, articleDirectoryRoute, article.slug, "index.html"), renderTravelArticle(article, destinationsById, stations)]),
   ]);
 }
 
