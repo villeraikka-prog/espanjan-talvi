@@ -3,6 +3,7 @@
   --map-transfer: #275545;
   --map-stay: #8d532f;
   --map-beach: #246677;
+  --map-outdoors: #55682d;
   --pin-size: 2.25rem;
   container-type: inline-size;
 }
@@ -11,6 +12,7 @@
 .coast-map-kind--transfer { --kind-color: var(--map-transfer); }
 .coast-map-kind--stay { --kind-color: var(--map-stay); }
 .coast-map-kind--beach { --kind-color: var(--map-beach); }
+.coast-map-kind--outdoors { --kind-color: var(--map-outdoors); }
 .coast-map-views { display: flex; flex-wrap: wrap; gap: .35rem; margin: 1rem 0; }
 .coast-map-views button {
   min-height: 44px;

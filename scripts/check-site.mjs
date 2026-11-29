@@ -143,9 +143,11 @@ assert.match(coastMapPage, /<script type="module" src="\/assets\/costa-blanca-ma
 assert.match(coastMapPage, /https:\/\/creativecommons\.org\/licenses\/by\/4\.0\//);
 assert.ok(articleDirectoryHtml.includes('href="/artikkelit/costa-blanca/#kartta"'));
 for (const [view, image, points] of [
-  ["yleiskuva", "overview", ["lentoasema", "luceros", "bussiasema"]],
+  ["yleiskuva", "overview", ["lentoasema", "luceros", "bussiasema", "guardamar", "benidorm"]],
   ["alicante", "alicante", ["luceros", "vanhakaupunki", "postiguet", "san-juan"]],
   ["torrevieja", "torrevieja", ["bussiasema", "keskusta", "playa-del-cura", "los-locos", "la-mata"]],
+  ["guardamar-del-segura", "guardamar", ["bussiasema", "keskusta", "reina-sofia", "playa-centre"]],
+  ["benidorm", "benidorm", ["bussiasema", "tram", "vanhakaupunki", "levante", "poniente"]],
 ]) {
   const panelId = `kartta-${view}`;
   const start = coastMapPage.indexOf(`<section id="${panelId}" class="coast-map-panel" data-map-panel`);

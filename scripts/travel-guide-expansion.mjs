@@ -18,8 +18,8 @@ export const costaBlancaArticles = [
       html: `<ul>
           <li><a href="/artikkelit/alicante-ilman-autoa/">Alicante ilman autoa.</a> Keskustasta voit kävellä Postiguetin rannalle ja suunnata Lucerosilta päiväretkelle.</li>
           <li><a href="/artikkelit/torrevieja-majoitusalueet/">Torreviejan majoitusalueet.</a> Valitse keskustan palvelut, Los Locosin rantakorttelit tai La Matan pitkä ranta.</li>
-          <li><a href="/kohteet/guardamar-del-segura/">Guardamar del Segura.</a> Harkitse, kun haluat rannalta myös dyyni- ja mäntymetsäreiteille. Tarkista bussin paluuvuoro, jos käyt siellä päiväretkellä.</li>
-          <li><a href="/kohteet/benidorm/">Benidorm.</a> Sopii, jos haluat rannalle ja monipuolisia palveluja samaan tukikohtaan. Tarkista majoituksen ja rannan välinen reitti kartalla.</li>
+          <li><a href="/kohteet/guardamar-del-segura/">Guardamar del Segura.</a> Harkitse, kun haluat rannalta myös dyyni- ja mäntymetsäreiteille. Tarkista bussin paluuvuoro, jos käyt siellä päiväretkellä. <a href="#kartta-guardamar-del-segura">Guardamarin kartta</a></li>
+          <li><a href="/kohteet/benidorm/">Benidorm.</a> Sopii, jos haluat rannalle ja monipuolisia palveluja samaan tukikohtaan. Tarkista majoituksen ja rannan välinen reitti. <a href="#kartta-benidorm">Benidormin kartta</a></li>
         </ul>
         <p><a class="profile-link" href="#kartta">Avaa autottoman matkailijan kartta</a></p>`,
     },
