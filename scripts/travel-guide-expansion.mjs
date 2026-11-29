@@ -2,8 +2,6 @@ export function guideComparisonHref(month, destinationIds) {
   return `/?kuukausi=${month}&amp;kohteet=${destinationIds.join(",")}#comparison-app`;
 }
 
-const costaBlancaMay = guideComparisonHref(5, ["alicante", "torrevieja", "benidorm", "guardamar-del-segura"]);
-const costaBlancaSeptember = guideComparisonHref(9, ["torrevieja", "alicante", "guardamar-del-segura", "benidorm"]);
 const coastalComparisonIds = ["alicante", "torrevieja", "malaga", "valencia"];
 
 export const costaBlancaArticles = [
@@ -23,13 +21,13 @@ export const costaBlancaArticles = [
           <li><a href="/kohteet/guardamar-del-segura/">Guardamar del Segura.</a> Harkitse, kun haluat rannalta myös dyyni- ja mäntymetsäreiteille. Tarkista bussin paluuvuoro, jos käyt siellä päiväretkellä.</li>
           <li><a href="/kohteet/benidorm/">Benidorm.</a> Sopii, jos haluat rannalle ja monipuolisia palveluja samaan tukikohtaan. Tarkista majoituksen ja rannan välinen reitti kartalla.</li>
         </ul>
-        <p><a href="${costaBlancaMay}">Vertaa neljää Costa Blancan kohdetta toukokuussa</a> · <a href="${costaBlancaSeptember}">Vertaa samoja kohteita syyskuussa</a></p>`,
+        <p><a class="profile-link" href="#kartta">Avaa autottoman matkailijan kartta</a></p>`,
     },
     sections: [
       {
         id: "lentoasemalta",
         heading: "Lentoasemalta pohjoiseen tai etelään",
-        html: `<p>Alicante–Elchen lentoasemalta C6 vie Alicanten keskustaan. Jos olet menossa ratikan radan varrelle, pääset C6:lla Lucerosin vaihtopaikalle. Torreviejaan on oma suora bussi lentoasemalta. Tarkista oma linja ennen kuin nouset kyytiin. <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">Aenan lentokenttäbussit</a> · <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Bussi ja taksi Torreviejaan</a></p>
+        html: `<p>Alicante–Elchen lentoasemalta C6 vie Alicanten keskustaan. Jos olet menossa ratikan radan varrelle, pääset C6:lla Lucerosin vaihtopaikalle. Torreviejaan on oma suora bussi lentoasemalta. Tarkista oma linja ennen kuin nouset kyytiin. <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">Aenan lentokenttäbussit</a> · <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Bussi ja taksi Torreviejaan</a> · <a href="#kartta-yleiskuva">Katso lentoasema ja vaihtopaikat kartalta</a></p>
         <p>Jos loma on lyhyt ja lento saapuu myöhään, tarkista ensin kentältä majapaikkaan pääsy sillä kellonajalla. Kun vaihto osuu keskelle kaupunkia ja laukkuja on paljon, majoituksen sijainti lähellä saapumispysäkkiä voi ratkaista valinnan.</p>`,
       },
       {
@@ -67,7 +65,7 @@ export const costaBlancaArticles = [
           <li><strong>Vanhakaupunki ja Postiguet.</strong> Valitse, jos haluat rannalle, satamaan ja illalliselle jalan. Santa Cruzin rinteessä tarkista portaat ja mäet, etenkin jos kuljet laukkujen tai lastenvaunujen kanssa. <a href="https://alicanteturismo.com/en/alicante-in-3-days/">Vanhakaupunki ja linnan ympäristö</a></li>
           <li><strong>Playa de San Juan.</strong> Valitse, jos pitkä ranta on päivän pääasia. Avaa kartalle sekä haluamasi rantakohta että lähin ratikkapysäkki ja tarkista, mistä palaat keskustassa vietetyn illan jälkeen. <a href="https://alicanteturismo.com/en/playas/san-juan-beach/">San Juanin ranta ja kulkuyhteydet</a></li>
         </ul>
-        <p><a href="${guideComparisonHref(5, ["alicante", "torrevieja", "valencia"])}">Vertaa Alicantea, Torreviejaa ja Valenciaa toukokuussa</a></p>`,
+        <p><a href="/artikkelit/costa-blanca/#kartta-alicante">Avaa Alicanten kartta</a> · <a href="${guideComparisonHref(5, ["alicante", "torrevieja", "valencia"])}">Vertaa Alicantea, Torreviejaa ja Valenciaa toukokuussa</a></p>`,
     },
     sections: [
       {
@@ -113,7 +111,7 @@ export const costaBlancaArticles = [
           <tr><th scope="row"><a href="https://www.google.com/maps/search/?api=1&amp;query=Playa+de+La+Mata%2C+Torrevieja">La Mata</a></th><td>Haluat kävellä pitkällä rannalla ja viettää useimmat päivät lähialueella.</td><td>Oma rantasisäänkäynti ja bussi keskustaan.</td></tr>
         </tbody>
       </table></div>
-      <p><a href="${guideComparisonHref(9, ["torrevieja", "alicante", "guardamar-del-segura"])}">Vertaa Torreviejaa, Alicantea ja Guardamaria syyskuussa</a></p>`,
+      <p><a href="/artikkelit/costa-blanca/#kartta-torrevieja">Avaa Torreviejan kartta</a> · <a href="${guideComparisonHref(9, ["torrevieja", "alicante", "guardamar-del-segura"])}">Vertaa Torreviejaa, Alicantea ja Guardamaria syyskuussa</a></p>`,
     },
     sections: [
       {

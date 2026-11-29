@@ -8,6 +8,7 @@ import { AIRPORTS, DESTINATION_AIRPORTS } from "../public/assets/elinkustannukse
 import { normalizeRentalPlaceName } from "../public/assets/rental-index.mjs";
 import { travelGuideSourcesCheckedOn } from "./destination-travel-guides.mjs";
 import { articleDirectoryRoute, travelArticles } from "./travel-articles.mjs";
+import { renderCostaBlancaMapSection } from "./costa-blanca-map.mjs";
 import { getClimateStations } from "./generate-destination-pages.mjs";
 import { costaBlancaArticles, guideComparisonHref } from "./travel-guide-expansion.mjs";
 import { DESTINATION_SEA_TEMPERATURES, DESTINATION_STATIONS, noaaOisstCellUrl } from "../public/assets/area-comparison.mjs";
@@ -85,7 +86,7 @@ function breadcrumbs(items) {
   });
 }
 
-function renderHead({ title, description, route, breadcrumb, type = "article" }) {
+function renderHead({ title, description, route, breadcrumb, type = "article", mapStyles = "" }) {
   const canonical = `${canonicalOrigin}${route}`;
   const jsonLd = breadcrumbs(breadcrumb);
   const token = readAnalyticsToken();
@@ -103,7 +104,7 @@ function renderHead({ title, description, route, breadcrumb, type = "article" })
     <meta property="og:title" content="${escapeHtml(title)}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:url" content="${canonical}">
-    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/assets/site.css">${mapStyles}
     <script type="application/ld+json">${jsonLd}</script>
     <script defer src="/assets/web-analytics.js"></script>
     <!-- Cloudflare Web Analytics -->
@@ -254,6 +255,7 @@ function renderArticleDirectory() {
         </section>
         <section id="costa-blanca-oppaat">
           <h2>Costa Blanca</h2>
+          <p><a href="/artikkelit/costa-blanca/#kartta">Avaa autottoman matkailijan kartta</a>.</p>
           <ul>
             ${renderLinks(costaBlancaArticles)}
           </ul>
@@ -320,13 +322,17 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     { name: title, url: `${canonicalOrigin}${route}` },
   ];
   const parentLink = `<a href="${articleDirectoryRoute}">Oppaat</a><span aria-hidden="true">/</span>`;
-  const articleHtml = sections.map(renderTravelSection).join("\n        ");
+  const hasMap = slug === "costa-blanca";
+  const articleSections = hasMap ? [renderCostaBlancaMapSection(), ...sections] : sections;
+  const articleHtml = articleSections.map(renderTravelSection).join("\n        ");
   const firstSection = quickGuide?.climateComparison
     ? { ...quickGuide, html: renderSeasonalClimate(quickGuide.climateComparison, destinationsById, stations) }
     : quickGuide;
-  const outlineSections = firstSection ? [firstSection, ...sections] : sections;
+  const outlineSections = firstSection ? [firstSection, ...articleSections] : articleSections;
   const outline = outlineSections.map(({ id, heading }) => `<li><a href="#${id}">${escapeHtml(heading)}</a></li>`).join("");
-  return `${renderHead({ title: `${pageTitle} | Espanjaopas`, description, route, breadcrumb })}
+  const mapStyles = hasMap ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "";
+  const mapScript = hasMap ? '\n    <script type="module" src="/assets/costa-blanca-map.mjs"></script>' : "";
+  return `${renderHead({ title: `${pageTitle} | Espanjaopas`, description, route, breadcrumb, mapStyles })}
   <body>
     ${renderHeader("")}
     <main id="sisalto" class="article-shell article-shell-wide">
@@ -339,7 +345,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
         <aside class="article-rail"><nav aria-label="Oppaan sisältö"><p class="eyebrow">Tässä oppaassa</p><ol>${outline}</ol></nav></aside>
       </div>
     </main>
-    ${renderFooter()}
+    ${renderFooter()}${mapScript}
   </body>
 </html>
 `;
