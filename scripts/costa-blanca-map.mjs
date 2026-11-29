@@ -9,6 +9,12 @@ const torreviejaBus = "https://hola-torrevieja.avanzagrupo.com/hc/es-es/articles
 const alicanteGuide = "/artikkelit/alicante-ilman-autoa/";
 const torreviejaGuide = "/artikkelit/torrevieja-majoitusalueet/";
 const airportGuide = "/artikkelit/alicanten-lentokentalta-torreviejaan/";
+const guardamarProfile = "/kohteet/guardamar-del-segura/";
+const benidormProfile = "/kohteet/benidorm/";
+const guardamarTransport = "https://guardamarturismo.com/en/how-to-get-to-guardamar-del-segura-tourism-in-guardamar/";
+const benidormStation = "https://www.benidorm.org/es/filmoffice/localizaciones/espacios-privados/estacion-de-autobuses";
+const benidormBeaches = "https://www.benidorm.org/es/ayuntamiento/concejalias/playas/carta-de-servicios-playas";
+const benidormVisitorMap = "https://contenidos.benidorm.org/sites/default/files/descargas/2025-09/Plano%20Ilustrado%20DIN-A3.pdf";
 
 const luceros = {
   id: "luceros",
@@ -27,28 +33,48 @@ const torreviejaBusStation = {
   links: [[airportGuide + "#asemalta-majoitukseen", "Bussiasemalta majapaikkaan"], [torreviejaStation, "Kaupungin asematiedot"]],
 };
 
+const guardamarStation = {
+  id: "bussiasema",
+  name: "Guardamarin bussiasema",
+  kind: "transfer",
+  coordinates: [-0.65607, 38.08791],
+  description: "Aenan mukaan CE-714-linja yhdistää lentoaseman Guardamariin. Varmista oman vuorosi saapumis- tai lähtöpysäkki ja paluuaikataulu.",
+  links: [[guardamarProfile, "Guardamarin kohdeopas"], [airportBuses, "Lentoasemabussit"], [guardamarTransport, "Guardamarin saapumisohje"]],
+};
+const benidormBusStation = {
+  id: "bussiasema",
+  name: "Benidormin bussiasema",
+  kind: "transfer",
+  coordinates: [-0.1249, 38.54946],
+  description: "Aenan mukaan lentoasemalta kulkee ALSAn suora bussi Benidormiin. Varmista lipusta jättöpysäkki ja katso jatkoyhteys hotellille. TRAM-asema on eri paikassa.",
+  links: [[benidormProfile, "Benidormin kohdeopas"], [airportBuses, "Lentoasemabussit"], [benidormStation, "Bussiaseman sijainti"]],
+};
+
 // Extents match the IGNBaseTodo WMS exports in EPSG:4326, with longitude first.
 const views = [
   {
-    id: "yleiskuva", image: "overview", title: "Lentoasema ja vaihtopaikat",
-    bounds: [-0.85, 37.945, -0.255, 38.395], dimensions: [1000, 960],
-    alt: "Rannikko Alicantesta Torreviejaan. Pohjoinen on ylhäällä.",
-    intro: "C6 vie lentoasemalta Alicanteen. Torreviejaan kulkee erillinen suora bussi.",
+    id: "yleiskuva", label: "Yleiskuva", image: "overview", title: "Lentoasema ja vaihtopaikat",
+    bounds: [-0.875, 37.945, -0.004, 38.602], dimensions: [1000, 960],
+    alt: "Costa Blancan rannikko Benidormista pohjoisessa Torreviejaan etelässä.",
+    intro: "Valitse kaupunkisi vaihto- tai saapumispaikka. Lentoasemalta löytyy bussiyhteys kaikkiin neljään kartan kaupunkiin.",
     places: [
       {
         id: "lentoasema",
         name: "Alicante–Elchen lentoasema (ALC)",
         kind: "airport",
         coordinates: [-0.5576, 38.2856],
-        description: "Valitse C6 Alicanten keskustaan tai Avanzan suora bussi Torreviejaan. Katso matkapäiväsi vuoro ennen kuin varaat jatkoyhteyden.",
+        offset: [-15, 9],
+        description: "Valitse C6 Alicanteen, Avanza Torreviejaan, Bus Sigüenza Guardamariin tai ALSA Benidormiin. Tarkista vuoro matkapäivällesi ennen kuin varaat jatkoyhteyden.",
         links: [[airportGuide, "Lentoasemalta Torreviejaan"], [airportBuses, "Aenan bussiyhteydet"]],
       },
-      luceros,
-      torreviejaBusStation,
+      { ...luceros, offset: [8, -12] },
+      { ...torreviejaBusStation, offset: [0, -6] },
+      { ...guardamarStation, id: "guardamar" },
+      { ...benidormBusStation, id: "benidorm" },
     ],
   },
   {
-    id: "alicante", image: "alicante", title: "Alicanten vaihtopaikka, majoitusalueet ja rannat",
+    id: "alicante", label: "Alicante", image: "alicante", title: "Alicanten vaihtopaikka, majoitusalueet ja rannat",
     bounds: [-0.507, 38.319, -0.377, 38.387], dimensions: [1200, 800],
     alt: "Alicanten keskusta vasemmalla ja San Juanin rantavyöhyke oikealla.",
     intro: "Keskustan tukikohta helpottaa vaihtoja. Pitkälle San Juanin rannalle voit suunnitella ratikkamatkan.",
@@ -84,7 +110,7 @@ const views = [
     ],
   },
   {
-    id: "torrevieja", image: "torrevieja", title: "Torreviejan vaihtopaikka, majoitusalueet ja rannat",
+    id: "torrevieja", label: "Torrevieja", image: "torrevieja", title: "Torreviejan vaihtopaikka, majoitusalueet ja rannat",
     bounds: [-0.732, 37.961, -0.601, 38.030], dimensions: [1200, 800],
     alt: "Torreviejan keskusta etelässä ja La Mata pohjoisessa Välimeren rannalla.",
     intro: "Valitse oma ranta ja tarkista reitti bussiasemalta majapaikkaan.",
@@ -130,6 +156,87 @@ const views = [
       },
     ],
   },
+  {
+    id: "guardamar-del-segura", label: "Guardamar", image: "guardamar", title: "Guardamarin bussiasema, keskusta ja ranta",
+    bounds: [-0.679, 38.074, -0.621, 38.105], dimensions: [1200, 800],
+    alt: "Guardamarin keskusta lännessä ja Playa Centre sekä rantapuistot itäpuolella.",
+    intro: "Vertaa bussiasemalta käveltävää keskustaa ja majoitusta Playa Centren tuntumassa. Keskustan ja rannan välissä voit kulkea puiston kautta.",
+    places: [
+      { ...guardamarStation, offset: [-28, 25] },
+      {
+        id: "keskusta",
+        name: "Guardamarin keskusta",
+        kind: "stay",
+        coordinates: [-0.65441, 38.09006],
+        offset: [-14, -30],
+        description: "Aloita majoitushaku Plaça de la Constitució -aukion ympäriltä, jos haluat asioida keskustassa jalan. Katso omalta osoitteelta kävely bussiasemalle sekä rannalle.",
+        links: [[guardamarProfile, "Guardamarin kohdeopas"], ["https://guardamarturismo.com/iglesia-de-san-jaime/", "Historiallinen keskusta"]],
+      },
+      {
+        id: "reina-sofia",
+        name: "Parque Reina Sofía",
+        kind: "outdoors",
+        coordinates: [-0.65114, 38.08838],
+        offset: [16, -31],
+        description: "Puisto keskustan ja rannikon välissä. Yhdistä se rantapäivän kävelyyn tai valitse määränpääksi puisto, jos haluat viettää hetken varjossa.",
+        links: [[guardamarProfile, "Guardamarin kohdeopas"], ["https://guardamarturismo.com/en/reina-sofia-park-in-guardamar/", "Reina Sofían puisto"]],
+      },
+      {
+        id: "playa-centre",
+        name: "Playa Centre",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-0.6472, 38.0837],
+        offset: [30, 14],
+        description: "Keskustan ranta rantapromenadin varrella. Jos yövyt lähellä rantaa, tarkista erikseen illan asiointireitti ja kävely bussiasemalle matkatavaroiden kanssa.",
+        links: [[guardamarProfile, "Guardamarin kohdeopas"], ["https://www.comunitatvalenciana.com/es/alacant-alicante/guardamar-del-segura/playas/playa-centre", "Playa Centren rantatiedot"]],
+      },
+    ],
+  },
+  {
+    id: "benidorm", label: "Benidorm", image: "benidorm", title: "Benidormin asemat, majoitusalueet ja rannat",
+    bounds: [-0.171, 38.516, -0.089, 38.560], dimensions: [1200, 800],
+    alt: "Benidormin asemat keskustan pohjoispuolella. Ponienten ranta on lännessä ja Levanten itäpuolella.",
+    intro: "Lentoasemabussi ja Alicanten TRAM ovat kaksi eri saapumistapaa. Tarkista ensin, kummalta asemalta olet jatkamassa majoitukseen.",
+    places: [
+      { ...benidormBusStation, offset: [15, 1] },
+      {
+        id: "tram",
+        name: "Benidormin TRAM-asema",
+        kind: "transfer",
+        coordinates: [-0.13492, 38.54815],
+        offset: [-16, 0],
+        description: "Alicantesta rannikkoa pitkin tuleva linja 1 kulkee Benidormiin. Hae asemaa nimellä Benidorm ja tarkista myös viimeinen osuus majapaikkaan.",
+        links: [[benidormProfile, "Benidormin kohdeopas"], [tramPlanner, "TRAMin reittihaku"]],
+      },
+      {
+        id: "vanhakaupunki",
+        name: "Vanhakaupunki",
+        kind: "stay",
+        coordinates: [-0.1311, 38.5345],
+        description: "Vanhakaupunki sijaitsee Levanten ja Ponienten välissä. Harkitse sitä, jos haluat kävellä molemmille rannoille ja käydä iltaisin keskustassa. Tarkista mäet ja portaat omalta osoitteeltasi.",
+        links: [[benidormProfile, "Benidormin kohdeopas"], [benidormVisitorMap, "Benidormin kaupungin matkailukartta"]],
+      },
+      {
+        id: "levante",
+        name: "Playa de Levante",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-0.1154, 38.5355],
+        description: "Rantavyöhyke vanhankaupungin itäpuolella. Valitse majoitus tämän rannan läheltä, jos haluat useimmiten juuri Levantelle. Tarkista kulku majoituksen ovelta, sillä korttelin sijainti vaikuttaa kävelyyn.",
+        links: [[benidormProfile, "Benidormin kohdeopas"], [benidormBeaches, "Benidormin viralliset rantatiedot"]],
+      },
+      {
+        id: "poniente",
+        name: "Playa de Poniente",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-0.1484, 38.5324],
+        description: "Pitkä rantavyöhyke vanhankaupungin länsipuolella. Jos olet varaamassa asuntoa kauempaa rannasta, tarkista kävelyreitti kauppaan ja rantapromenadille.",
+        links: [[benidormProfile, "Benidormin kohdeopas"], [benidormBeaches, "Benidormin viralliset rantatiedot"]],
+      },
+    ],
+  },
 ];
 
 const placeKinds = Object.freeze({
@@ -137,6 +244,7 @@ const placeKinds = Object.freeze({
   transfer: "Vaihtopaikka",
   stay: "Majoitusalue",
   beach: "Ranta",
+  outdoors: "Puisto",
 });
 
 function escapeHtml(text) {
@@ -188,15 +296,16 @@ export function renderCostaBlancaMapSection() {
   const legend = Object.entries(placeKinds).map(([kind, label]) =>
     `<li class="coast-map-kind--${kind}"><span class="coast-map-legend-key" aria-hidden="true"></span>${label}</li>`
   ).join("");
+  const viewButtons = views.map(({ id, label }, index) =>
+    `<button type="button" aria-pressed="${index === 0}" aria-controls="kartta-${id}">${escapeHtml(label)}</button>`
+  ).join("");
   return {
     id: "kartta",
     heading: "Costa Blanca ilman autoa kartalla",
     html: `<div class="coast-map" data-coast-map>
           <p>Valitse kartalta numero tai selaa kohdeluetteloa. Merkinnät auttavat hahmottamaan sijainnit. Ajantasaiset reitit ja vuorot löydät kohteiden linkeistä.</p>
           <div class="coast-map-views" role="group" aria-label="Valitse karttanäkymä" hidden>
-            <button type="button" aria-pressed="true" aria-controls="kartta-yleiskuva">Yleiskuva</button>
-            <button type="button" aria-pressed="false" aria-controls="kartta-alicante">Alicante</button>
-            <button type="button" aria-pressed="false" aria-controls="kartta-torrevieja">Torrevieja</button>
+            ${viewButtons}
           </div>
           <ul class="coast-map-legend" aria-label="Karttamerkkien selite">${legend}</ul>
           ${views.map(renderMapView).join("\n          ")}
