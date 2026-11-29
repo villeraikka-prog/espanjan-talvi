@@ -14,7 +14,7 @@ const benidormProfile = "/kohteet/benidorm/";
 const guardamarTransport = "https://guardamarturismo.com/en/how-to-get-to-guardamar-del-segura-tourism-in-guardamar/";
 const benidormStation = "https://www.benidorm.org/es/filmoffice/localizaciones/espacios-privados/estacion-de-autobuses";
 const benidormBeaches = "https://www.benidorm.org/es/ayuntamiento/concejalias/playas/carta-de-servicios-playas";
-const benidormVisitorMap = "https://contenidos.benidorm.org/sites/default/files/descargas/2025-09/Plano%20Ilustrado%20DIN-A3.pdf";
+const benidormVisitorMap = "https://contenidos.benidorm.org/sites/default/files/descargas/2025-05/Map%20of%20streets%20and%20hotels_0.pdf";
 
 const luceros = {
   id: "luceros",
