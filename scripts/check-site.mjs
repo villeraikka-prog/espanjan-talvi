@@ -179,14 +179,14 @@ assert.match(sunMapPage, /<link rel="stylesheet" href="\/assets\/costa-blanca-ma
 assert.match(sunMapPage, /<script type="module" src="\/assets\/costa-blanca-map\.mjs"><\/script>/);
 assert.match(sunMapPage, /https:\/\/creativecommons\.org\/licenses\/by\/4\.0\//);
 assert.ok(sunMapPage.includes('href="/?kohteet=malaga,fuengirola#comparison-app"'));
-assert.equal((sunMapPage.match(/data-map-panel\b/g) || []).length, 9);
-const linkedSunMapViews = ["marbella", "estepona", "nerja", "rincon-de-la-victoria"];
+assert.equal((sunMapPage.match(/data-map-panel\b/g) || []).length, 11);
+const linkedSunMapViews = ["marbella", "estepona", "nerja", "rincon-de-la-victoria", "torre-del-mar", "torrox-costa"];
 for (const view of linkedSunMapViews) {
   assert.ok(sunMapPage.includes(`href="#kartta-${view}"`), `Guide must link to the map view: ${view}`);
 }
 assert.ok(sunMapPage.includes('href="https://www.aena.es/en/malaga-costa-del-sol/getting-there/bus.html"'), "Western destinations need the airport bus link");
 for (const [view, image, points] of [
-  ["yleiskuva", "overview", ["lentoasema", "centro-alameda", "asema", "torremolinos", "benalmadena", "marbella", "estepona", "nerja", "rincon-de-la-victoria"]],
+  ["yleiskuva", "overview", ["lentoasema", "centro-alameda", "asema", "torremolinos", "benalmadena", "marbella", "estepona", "nerja", "rincon-de-la-victoria", "torre-del-mar", "torrox-costa"]],
   ["malaga", "malaga", ["maria-zambrano", "centro-alameda", "vanhakaupunki", "la-malagueta", "pedregalejo"]],
   ["fuengirola", "fuengirola", ["asema", "los-boliches-asema", "keskusta", "playa-fuengirola", "los-boliches-ranta"]],
   ["torremolinos", "torremolinos", ["asema", "los-alamos-asema", "la-colina", "montemar-alto", "el-pinillo", "el-bajondillo", "la-carihuela", "los-alamos-ranta"]],
@@ -195,6 +195,8 @@ for (const [view, image, points] of [
   ["estepona", "estepona", ["linja-autoasema", "juan-carlos-i", "puerta-del-mar", "casco-antiguo", "la-rada", "puerto-deportivo", "playa-del-cristo"]],
   ["nerja", "nerja", ["avenida-pescia", "el-chaparil", "balcon-de-europa", "la-torrecilla", "calahonda", "burriana"]],
   ["rincon-de-la-victoria", "rincon-de-la-victoria", ["iglesia-la-cala", "posada-del-mar", "ayuntamiento", "gran-sol", "la-cala-del-moral", "playa-rincon"]],
+  ["torre-del-mar", "torre-del-mar", ["linja-autoasema", "comisaria", "hospital-comarcal", "paseo-de-larios", "faro-poniente", "playa-torre-del-mar"]],
+  ["torrox-costa", "torrox-costa", ["empalme", "el-morche-pysakki", "faro", "ferrara", "playa-el-morche", "el-penoncillo"]],
 ]) {
   const panelId = `kartta-${view}`;
   const start = sunMapPage.indexOf(`<section id="${panelId}" class="coast-map-panel" data-map-panel`);
@@ -234,6 +236,14 @@ for (const [view, image, points] of [
     if (view === "rincon-de-la-victoria") {
       if (card.includes("coast-map-kind--transfer")) assert.ok(card.includes("horarios_lineas_tabla.php?linea=19"), `Bus stop must link to the M-160 timetable: ${id}`);
       else assert.ok(card.includes("turismoenrincon.es"), `Map card must link to the official guide: ${id}`);
+    }
+    if (view === "torre-del-mar") {
+      if (card.includes("coast-map-kind--transfer")) assert.ok(card.includes("siu.ctmam.ctan.es"), `Bus stop must link to the transit authority: ${id}`);
+      else assert.ok(card.includes("turismo.velezmalaga.es"), `Map card must link to the official guide: ${id}`);
+    }
+    if (view === "torrox-costa") {
+      if (card.includes("coast-map-kind--transfer")) assert.ok(card.includes("www.alsa.com/en/bus-schedules"), `Bus stop must link to the Alsa timetable: ${id}`);
+      else assert.ok(card.includes("www.spain.info"), `Map card must link to the official guide: ${id}`);
     }
   }
 }
