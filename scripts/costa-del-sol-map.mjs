@@ -3,6 +3,7 @@ import { renderCoastMapSection } from "./coast-map.mjs";
 const malagaProfile = "/kohteet/malaga/";
 const fuengirolaProfile = "/kohteet/fuengirola/";
 const airportTrains = "https://www.aena.es/en/malaga-costa-del-sol/getting-there/trains.html";
+const airportBuses = "https://www.aena.es/en/malaga-costa-del-sol/getting-there/bus.html";
 const cercanias = "https://www.renfe.com/es/es/cercanias/cercanias-malaga/mapas";
 const c1Timetable = "https://siu.ctmam.ctan.es/es/horarios_lineas_tabla.php?linea=160";
 
@@ -13,6 +14,13 @@ const torremolinosCarihuela = "https://turismotorremolinos.es/es/descubre/areas/
 const benalmadenaGuide = "https://www.thisisbenalmadena.travel/blog/post/que-ver-en-benalmdena-en-uno-dos-o-tres-das-rutas-para-descubrirla-a-tu-ritmo/";
 const benalmadenaBeaches = "https://en.thisisbenalmadena.travel/things-to-do/beaches/?page=1";
 const benalmadenaBus = "https://www.benalmadena.es/transporte-urbano/";
+const marbellaBuses = "https://turismo.marbella.es/descubre/movilidad/autobuses.html";
+const marbellaOldTown = "https://turismo.marbella.es/servicios/ruta-fotografica-de-marbella/casco-antiguo-de-marbella.html";
+const puertoBanus = "https://turismo.marbella.es/servicios/ruta-fotografica-de-marbella/muelle-de-honor-de-puerto-banus.html";
+const marbellaEsteponaBus = "https://malaga.avanzagrupo.com/es/itinerarios-y-horarios/lineas/079-l79-marbella-estepona";
+const esteponaBuses = "https://malaga.avanzagrupo.com/es/transporte-urbano-de-estepona";
+const esteponaOldTown = "https://turismo.estepona.es/lugares/ruta-rincones-con-encanto/";
+const esteponaPort = "https://turismo.estepona.es/lugares/puerto-deportivo/";
 
 const centroAlameda = {
   id: "centro-alameda",
@@ -51,26 +59,48 @@ const arroyoStation = {
   links: [[benalmadenaGuide, "Benalmádenan virallinen matkaopas"], [c1Timetable, "C1-junan aikataulu"], [benalmadenaBus, "Benalmádenan paikallisbussit"]],
 };
 
+const marbellaBusStation = {
+  id: "linja-autoasema",
+  name: "Marbellan linja-autoasema",
+  kind: "transfer",
+  category: "Linja-autoasema",
+  coordinates: [-4.89238, 36.51986],
+  description: "Avanzan lentoasemabussi saapuu Avenida del Trapichen asemalle vanhankaupungin pohjoispuolelle. Jos yövyt rannalla, tarkista asemalta jatkobussi tai kävelyreitti matkatavaroiden kanssa.",
+  links: [[airportBuses, "Aenan lentoasemabussit"], [marbellaBuses, "Marbellan bussit ja asemat"]],
+};
+const esteponaBusStation = {
+  id: "linja-autoasema",
+  name: "Esteponan linja-autoasema",
+  kind: "transfer",
+  category: "Linja-autoasema",
+  coordinates: [-5.12722, 36.43049],
+  description: "Avenida del Litoralin asema on Palacio de Congresosin vieressä keskustan itäpuolella. Jos yövyt vanhassakaupungissa tai sataman lähellä, tarkista jatko majapaikkaan ja paikallisbussin lähin pysäkki.",
+  links: [[airportBuses, "Aenan lentoasemabussit"], ["https://malaga.avanzagrupo.com/es/destinos/estepona", "Avanzan Esteponan asematiedot"], [esteponaBuses, "Esteponan paikallisbussit"]],
+};
+
 // Extents match the IGNBaseTodo WMS exports in EPSG:4326, with longitude first.
 const views = [
   {
-    id: "yleiskuva", label: "Yleiskuva", image: "overview", title: "Lentoasema ja C1-asemat",
-    bounds: [-4.704, 36.511, -4.367, 36.753], dimensions: [1000, 900],
-    alt: "Málaga koillisessa, lentoasema ja Torremolinos sekä Benalmádena välissä ja Fuengirola lounaassa.",
-    intro: "C1 yhdistää lentoaseman Málagan keskustaan, Torremolinosiin, Benalmádenaan ja Fuengirolaan. Lentoasemalta Torremolinosiin ja Benalmádenaan lähdet Fuengirolan suuntaan.",
+    id: "yleiskuva", label: "Yleiskuva", image: "overview", title: "Lentoasema, C1-asemat ja läntisen rannikon bussit",
+    bounds: [-5.19, 36.393, -4.37, 36.755], dimensions: [1200, 680],
+    alt: "Málaga ja lentoasema idässä, Torremolinos, Benalmádena ja Fuengirola niiden lounaispuolella sekä Marbella ja Estepona lännessä.",
+    intro: "C1 yhdistää lentoaseman Málagan keskustaan, Torremolinosiin, Benalmádenaan ja Fuengirolaan. Marbellaan ja Esteponaan voit jatkaa lentoasemalta Avanzan bussilla.",
     places: [
       {
         id: "lentoasema",
         name: "Málagan lentoasema (AGP)",
         kind: "airport",
         coordinates: [-4.49019, 36.67770],
-        description: "Seuraa terminaalista Cercanías-junan opasteita. Valitse C1-juna kohti Málaga Centro-Alamedaa tai Fuengirolaa sen mukaan, kummalla puolella lentoasemaa yövyt.",
-        links: [[airportTrains, "Aenan ohje junalle"], [c1Timetable, "C1-junan aikataulu"], [cercanias, "Renfen lähijunakartta"]],
+        offset: [-20, 7],
+        description: "C1 kulkee lentoasemalta Málagan keskustaan tai Fuengirolan suuntaan. Marbellaan ja Esteponaan lähtevien bussien pysäkit ja yhteydet löydät Aenan bussioppaasta.",
+        links: [[airportTrains, "Aenan ohje junalle"], [c1Timetable, "C1-junan aikataulu"], [cercanias, "Renfen lähijunakartta"], [airportBuses, "Aenan lentoasemabussit"]],
       },
-      centroAlameda,
-      fuengirolaStation,
-      { ...torremolinosStation, id: "torremolinos", offset: [16, -3], links: [["#kartta-torremolinos", "Torremolinosin lähikartta"], ...torremolinosStation.links] },
-      { ...arroyoStation, id: "benalmadena", offset: [-17, 12], links: [["#kartta-benalmadena", "Benalmádenan lähikartta"], ...arroyoStation.links] },
+      { ...centroAlameda, offset: [-1, 3] },
+      { ...fuengirolaStation, offset: [10, 17] },
+      { ...torremolinosStation, id: "torremolinos", offset: [9, 30], links: [["#kartta-torremolinos", "Torremolinosin lähikartta"], ...torremolinosStation.links] },
+      { ...arroyoStation, id: "benalmadena", offset: [-48, -2], links: [["#kartta-benalmadena", "Benalmádenan lähikartta"], ...arroyoStation.links] },
+      { ...marbellaBusStation, id: "marbella", offset: [0, -8], links: [["#kartta-marbella", "Marbellan lähikartta"], ...marbellaBusStation.links] },
+      { ...esteponaBusStation, id: "estepona", offset: [0, -6], links: [["#kartta-estepona", "Esteponan lähikartta"], ...esteponaBusStation.links] },
     ],
   },
   {
@@ -294,6 +324,138 @@ const views = [
         offset: [15, 19],
         description: "Torremuellen suunnan suojaisa ranta. Jos majoitut läntisellä rannikolla, tarkista reitti rannan sisäänkäynniltä omalle pysäkillesi.",
         links: [["https://www.thisisbenalmadena.travel/listing/playa-bonita/25351102/", "Playa Bonitan rantatiedot"], [benalmadenaBus, "Benalmádenan paikallisbussit"]],
+      },
+    ],
+  },
+  {
+    id: "marbella", label: "Marbella", image: "marbella", title: "Marbellan bussipysäkit, vanhakaupunki ja rannat",
+    bounds: [-4.977, 36.472, -4.866, 36.532], dimensions: [1200, 800],
+    alt: "Puerto Banús lännessä, Marbellan linja-autoasema pohjoisessa ja vanhakaupunki sekä La Venus ja La Fontanilla rannikolla.",
+    intro: "Vanhankaupungin ja Paseo Marítimon väli sopii, jos haluat kävellä sekä palveluihin että rannalle. Puerto Banús on oma tukikohtansa lännessä. Sieltä voit kulkea bussilla Marbellan keskustaan tai Esteponaan.",
+    places: [
+      { ...marbellaBusStation, offset: [-10, -4] },
+      {
+        id: "ricardo-soriano",
+        name: "Ricardo Soriano – Casco Antiguo",
+        kind: "transfer",
+        category: "Keskustan bussipysäkki",
+        coordinates: [-4.88690, 36.50955],
+        offset: [-37, 4],
+        description: "Avanzan L-79:n pysäkki vanhankaupungin laidalla Esteponan suuntaan. Paluumatkalle tarkista oikea pysäkki erikseen, sillä reitti kulkee keskustassa eri katuja eri suuntiin.",
+        links: [[marbellaEsteponaBus, "L-79:n reitti ja aikataulu"], [marbellaBuses, "Marbellan paikallisbussit"]],
+      },
+      {
+        id: "casco-antiguo",
+        name: "Casco Antiguo ja Plaza de los Naranjos",
+        kind: "stay",
+        coordinates: [-4.88427, 36.51036],
+        offset: [17, -18],
+        description: "Vanhakaupunki sopii tukikohdaksi, jos haluat ravintolat, keskustan kaupat ja La Venuksen rannan kävelymatkan päähän. Tarkista majoituksen sisäänkäynti, jos saavut kävelykadulle matkatavaroiden kanssa.",
+        links: [[marbellaOldTown, "Marbellan vanhankaupungin opas"]],
+      },
+      {
+        id: "la-venus",
+        name: "Playa de la Venus",
+        kind: "beach",
+        coordinates: [-4.88693, 36.50657],
+        offset: [24, 30],
+        description: "Keskustan ranta huvivenesataman itäpuolella. Valitse tämä ranta, jos yövyt vanhassakaupungissa ja haluat kävellä rannalle Parque de la Alamedan suunnalta.",
+        links: [["https://turismo.marbella.es/vive/mar/playas/la-venus.html", "La Venuksen rantatiedot"]],
+      },
+      {
+        id: "la-fontanilla",
+        name: "La Fontanilla ja Paseo Marítimo",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-4.89482, 36.50712],
+        offset: [-25, 34],
+        description: "Ranta keskustan länsilaidalla rantakadun varrella. Hae majoitusta tältä suunnalta, jos rantakävely on päivän tärkein meno. Vertaa myös reittiä asunnolta Avenida Ricardo Sorianon bussipysäkeille.",
+        links: [["https://turismo.marbella.es/vive/mar/playas/la-fontanilla.html", "La Fontanillan rantatiedot"], [marbellaBuses, "Marbellan paikallisbussit"]],
+      },
+      {
+        id: "puerto-banus-pysakki",
+        name: "Puerto Banúsin bussipysäkki",
+        kind: "transfer",
+        category: "Bussipysäkki",
+        coordinates: [-4.95705, 36.48904],
+        offset: [-10, -23],
+        description: "L-79 pysähtyy Puerto Banúsissa matkalla Marbellan ja Esteponan välillä. Jos suuntaat sataman kortteleihin, katso kävelyreitti oikean ajosuunnan pysäkiltä.",
+        links: [[marbellaEsteponaBus, "L-79:n reitti ja aikataulu"], [marbellaBuses, "Marbellan paikallisbussit"]],
+      },
+      {
+        id: "puerto-banus",
+        name: "Puerto Banúsin satamakorttelit",
+        kind: "stay",
+        coordinates: [-4.95360, 36.48470],
+        offset: [22, 7],
+        description: "Sataman ympäristö sopii, jos vietät iltaa ravintoloissa ja haluat kulkea lähirannoille tai ostoksille jalan. Jos käyt usein Marbellan vanhassakaupungissa, tarkista bussin paluuvuoro.",
+        links: [[puertoBanus, "Puerto Banúsin satamaopas"], [marbellaEsteponaBus, "Bussit Marbellaan ja Esteponaan"]],
+      },
+    ],
+  },
+  {
+    id: "estepona", label: "Estepona", image: "estepona", title: "Esteponan bussipysäkit, vanhakaupunki ja rannat",
+    bounds: [-5.177, 36.402, -5.109, 36.440], dimensions: [1200, 800],
+    alt: "Esteponan linja-autoasema idässä, vanhakaupunki ja La Rada keskellä sekä satama ja Playa del Cristo lännessä.",
+    intro: "Plaza de las Floresin ja La Radan väli sopii, kun haluat rannan ja keskustan palvelut lähelle. Sataman suunnalta pääset jalan Playa del Cristolle. Tarkista kummassakin tapauksessa jatkomatka linja-autoasemalta.",
+    places: [
+      { ...esteponaBusStation },
+      {
+        id: "juan-carlos-i",
+        name: "Avenida Juan Carlos I",
+        kind: "transfer",
+        category: "Keskustan bussipysäkki",
+        coordinates: [-5.15007, 36.42429],
+        offset: [-20, -15],
+        description: "Täältä lähtevät L-79 Marbellaan ja paikallisbussi E-2 sairaalan suuntaan. Katso tätä pysäkkiä erityisesti silloin, kun yövyt keskustassa ja teet päiväretken Marbellaan.",
+        links: [[marbellaEsteponaBus, "L-79:n reitti ja aikataulu"], [esteponaBuses, "Esteponan paikallisbussit"]],
+      },
+      {
+        id: "puerta-del-mar",
+        name: "Puerta del Marin bussipysäkki",
+        kind: "transfer",
+        category: "Bussipysäkki",
+        coordinates: [-5.15862, 36.41795],
+        offset: [-25, -23],
+        description: "Tarkista E-2:n Puerta del Marin pysäkki, jos yövyt sataman tuntumassa ja haluat bussilla keskustaan tai sairaalalle. Varmista aikataulusta myös paluusuunnan pysäkki.",
+        links: [["https://malaga.avanzagrupo.com/es/itinerarios-y-horarios/lineas/e2-e2-avenida-juan-carlos-i-hospital-bermuda-beach", "E-2:n pysäkit ja aikataulu"]],
+      },
+      {
+        id: "casco-antiguo",
+        name: "Vanhakaupunki ja Plaza de las Flores",
+        kind: "stay",
+        coordinates: [-5.14540, 36.42590],
+        offset: [14, -24],
+        description: "Aukion ympäristö sopii majoitukseen, jos haluat kävellä ravintoloihin, keskustan kaupoille ja La Radan rannalle. Vanhankaupungin kävelyreitti alkaa samalta aukiolta.",
+        links: [[esteponaOldTown, "Esteponan vanhankaupungin kävelyopas"]],
+      },
+      {
+        id: "la-rada",
+        name: "Playa de la Rada ja Avenida de España",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-5.14196, 36.42472],
+        offset: [24, 19],
+        description: "Keskustaa reunustava pitkä ranta sopii, jos haluat yhdistää rantapäivän asiointiin jalan. Valitse majoitus sen rantaosuuden mukaan, jolla aiot käydä useimmin.",
+        links: [["https://turismo.estepona.es/lugares/playa-de-la-rada/", "La Radan rantatiedot"]],
+      },
+      {
+        id: "puerto-deportivo",
+        name: "Puerto Deportivo",
+        kind: "stay",
+        coordinates: [-5.15964, 36.41511],
+        offset: [13, 26],
+        description: "Sataman ympäristössä ravintolat ja Playa del Cristo ovat lähellä. Keskustassa asiointia varten vertaa rantakatua pitkin kulkevaa kävelyreittiä ja bussia Puerta del Marin pysäkiltä.",
+        links: [[esteponaPort, "Esteponan satamaopas"], [esteponaBuses, "Esteponan paikallisbussit"]],
+      },
+      {
+        id: "playa-del-cristo",
+        name: "Playa del Cristo",
+        kind: "beach",
+        coordinates: [-5.16532, 36.41573],
+        offset: [-14, 7],
+        description: "Poukamaranta sataman länsipuolella. Jos aiot käydä täällä useimpina päivinä, vertaa sataman lähimajoituksia keskustan La Radan rannan vaihtoehtoihin.",
+        links: [["https://turismo.estepona.es/lugares/playa-del-cristo/", "Playa del Criston rantatiedot"]],
       },
     ],
   },
