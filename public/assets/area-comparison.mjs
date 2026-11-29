@@ -2,6 +2,7 @@ import { DESTINATION_RECORDS_BY_ID, DESTINATION_REGIONS } from "./destinations.m
 import { seaTemperatureForMonth } from "./sea-temperature.mjs";
 
 export const MAX_COMPARISON_ITEMS = 4;
+const DEFAULT_COMPARISON_IDS = ["torrevieja", "malaga", "aguilas"];
 const REGION_ID_BY_HEADING_ID = new Map(DESTINATION_REGIONS.map(({ headingId, id }) => [headingId, id]));
 
 function modernSrcset(srcset, format) {
@@ -53,6 +54,13 @@ export function sortDestinationOptions(destinations, region) {
 export function comparisonMonth(search, today = new Date()) {
   const value = new URLSearchParams(search).get("kuukausi");
   return /^(?:[1-9]|1[0-2])$/.test(value ?? "") ? Number(value) : today.getMonth() + 1;
+}
+
+export function comparisonDestinationIds(search, destinationsById) {
+  const value = new URLSearchParams(search).get("kohteet");
+  if (value === "") return [];
+  const ids = [...new Set(value?.split(",") ?? [])].filter((id) => destinationsById.has(id));
+  return ids.length ? ids.slice(0, MAX_COMPARISON_ITEMS) : DEFAULT_COMPARISON_IDS.filter((id) => destinationsById.has(id));
 }
 
 export function addComparisonItem(currentIds, id, maxItems = MAX_COMPARISON_ITEMS) {
@@ -380,8 +388,8 @@ function initializeComparison() {
   const practicalPanel = document.getElementById("practical-panel");
   const practicalCards = document.getElementById("practical-cards");
   const viewButtons = [...app.querySelectorAll("[data-view]")];
-  let selectedId = byId.has("torrevieja") ? "torrevieja" : destinations[0]?.id;
-  let comparisonIds = ["torrevieja", "malaga", "aguilas"].filter((id) => byId.has(id));
+  let comparisonIds = comparisonDestinationIds(location.search, byId);
+  let selectedId = comparisonIds[0] ?? (byId.has("torrevieja") ? "torrevieja" : destinations[0]?.id);
   let month = comparisonMonth(location.search);
   monthSelect.value = String(month);
   monthSelect.disabled = false;
@@ -552,6 +560,7 @@ function initializeComparison() {
       removeButton.setAttribute("aria-label", `Poista ${destination.name} vertailusta`);
       removeButton.addEventListener("click", () => {
         comparisonIds = removeComparisonItem(comparisonIds, destination.id);
+        saveComparisonUrl();
         setStatus(`${destination.name} poistettu vertailusta.`);
         renderComparison();
       });
@@ -661,11 +670,16 @@ function initializeComparison() {
     else setStatus("");
   }
 
-  monthSelect.addEventListener("change", () => {
-    month = Number(monthSelect.value);
+  function saveComparisonUrl() {
     const url = new URL(location.href);
     url.searchParams.set("kuukausi", String(month));
+    url.searchParams.set("kohteet", comparisonIds.join(","));
     history.replaceState(history.state, "", url);
+  }
+
+  monthSelect.addEventListener("change", () => {
+    month = Number(monthSelect.value);
+    saveComparisonUrl();
     const selected = byId.get(selectedId);
     if (selected) renderSelectedClimate(selected);
     renderComparisonRows(comparisonIds.map((id) => byId.get(id)).filter(Boolean));
@@ -679,6 +693,7 @@ function initializeComparison() {
   addButton.addEventListener("click", () => {
     const updated = addComparisonItem(comparisonIds, selectedId);
     comparisonIds = updated.ids;
+    if (updated.result === "added") saveComparisonUrl();
     const destination = byId.get(selectedId);
     const messages = {
       added: comparisonIds.length >= MAX_COMPARISON_ITEMS
