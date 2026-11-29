@@ -94,7 +94,7 @@ for (const [filePath, expectedHtml] of generatedDestinationOutputs) {
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated destination page is stale: ${path.relative(publicRoot, filePath)}`);
 }
 const generatedOrganicGuideOutputs = renderOrganicGuideOutputs();
-assert.equal(generatedOrganicGuideOutputs.size, 6, "Guide generator must produce five guides and their directory");
+assert.equal(generatedOrganicGuideOutputs.size, 11, "Guide generator must produce ten guides and their directory");
 for (const [filePath, expectedHtml] of generatedOrganicGuideOutputs) {
   assert.ok(existsSync(filePath), `Generated organic guide is missing: ${path.relative(publicRoot, filePath)}`);
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated organic guide is stale: ${path.relative(publicRoot, filePath)}`);
@@ -125,6 +125,11 @@ for (const [slug, heading] of [
   ["milloin-espanjaan", "Milloin Espanjaan?"],
   ["alicanten-lentokentalta-torreviejaan", "Alicanten lentokentältä Torreviejaan"],
   ["costa-blanca-vai-aurinkorannikko", "Costa Blanca vai Aurinkorannikko?"],
+  ["costa-blanca", "Costa Blancan matkaopas"],
+  ["alicante-ilman-autoa", "Alicante ilman autoa"],
+  ["torrevieja-majoitusalueet", "Missä Torreviejassa kannattaa majoittua?"],
+  ["espanja-toukokuussa", "Espanja toukokuussa"],
+  ["espanja-syyskuussa", "Espanja syyskuussa"],
 ]) {
   const route = `/artikkelit/${slug}/`;
   const articleHtml = readFileSync(path.join(publicRoot, "artikkelit", slug, "index.html"), "utf8");
@@ -162,7 +167,7 @@ for (const [filePath, html] of generatedDestinationOutputs) {
   for (const item of breadcrumbData.itemListElement) assert.ok(breadcrumbNav.includes(item.name), `Structured breadcrumb item is not visible: ${item.name}`);
   assert.doesNotMatch(jsonLd, /"@type"\s*:\s*"(?:Article|BlogPosting)"/);
 }
-assert.equal(pages.length, 39, "The indexable site should contain eight core pages, 24 profiles, five guides and two directories");
+assert.equal(pages.length, 44, "The indexable site should contain eight core pages, 24 profiles, ten guides and two directories");
 const expectedPrimaryNavigation = [
   ["/", "Vertaa"],
   ["/kohteet/", "Kohteet"],
@@ -944,6 +949,14 @@ for (const [guidePath, expectedPresets] of [
     [11, ["alicante", "malaga", "torrevieja"]],
   ]],
   ["espanja-ilman-autoa", [[5, ["alicante", "malaga", "valencia"]]]],
+  ["artikkelit/costa-blanca", [
+    [5, ["alicante", "torrevieja", "benidorm", "guardamar-del-segura"]],
+    [9, ["torrevieja", "alicante", "guardamar-del-segura", "benidorm"]],
+  ]],
+  ["artikkelit/alicante-ilman-autoa", [[5, ["alicante", "torrevieja", "valencia"]]]],
+  ["artikkelit/torrevieja-majoitusalueet", [[9, ["torrevieja", "alicante", "guardamar-del-segura"]]]],
+  ["artikkelit/espanja-toukokuussa", [[5, ["alicante", "torrevieja", "malaga", "valencia"]]]],
+  ["artikkelit/espanja-syyskuussa", [[9, ["alicante", "torrevieja", "malaga", "valencia"]]]],
 ]) {
   const guide = readFileSync(path.join(publicRoot, guidePath, "index.html"), "utf8");
   const links = [...guide.matchAll(/href="(\/\?[^"]*kohteet=[^"]*)"/g)];
@@ -992,6 +1005,22 @@ for (const [, block] of climateBlocks) {
     monthly,
     sourceUrl: (block.match(/<a href="(https:\/\/www\.aemet\.es\/[^\"]+)"/)?.[1] || "").replaceAll("&amp;", "&"),
   });
+}
+for (const [slug, month] of [["espanja-toukokuussa", 5], ["espanja-syyskuussa", 9]]) {
+  const html = readFileSync(path.join(publicRoot, "artikkelit", slug, "index.html"), "utf8");
+  const table = html.match(/<table class="travel-month-table">([\s\S]*?)<\/table>/)?.[1] || "";
+  const rows = [...table.matchAll(/<tr><th scope="row"><a href="\/kohteet\/([^/]+)\/">[^<]+<\/a><\/th><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)];
+  assert.deepEqual(rows.map(([, id]) => id), ["alicante", "torrevieja", "malaga", "valencia"], `Seasonal guide must compare the same four places: ${slug}`);
+  for (const [, id, temperatures, rain, sea] of rows) {
+    const [stationId] = expectedClimateAssignments.get(id);
+    const station = stationRows.get(stationId);
+    const [, dayHigh, nightLow, precipitation] = station.monthly[month - 1];
+    const sourceSea = seaTemperatureForMonth(DESTINATION_SEA_TEMPERATURES.get(id), month);
+    assert.deepEqual(temperatures.split(" / ").map((value) => Number(value.replace(",", "."))), [dayHigh, nightLow], `Seasonal air temperatures: ${slug}/${id}`);
+    assert.equal(Number(rain), precipitation, `Seasonal precipitation: ${slug}/${id}`);
+    assert.equal(Number(sea), Math.round(sourceSea), `Seasonal sea temperature: ${slug}/${id}`);
+    assert.ok(html.includes(station.sourceUrl.replaceAll("&", "&amp;")) && html.includes(station.period), `Seasonal guide must disclose its original source and period: ${slug}/${id}`);
+  }
 }
 for (const [destination, [stationId, role]] of expectedClimateAssignments) {
   const station = stationRows.get(stationId);
