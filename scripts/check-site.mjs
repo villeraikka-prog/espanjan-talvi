@@ -143,13 +143,18 @@ assert.match(coastMapPage, /<script type="module" src="\/assets\/costa-blanca-ma
 assert.match(coastMapPage, /https:\/\/creativecommons\.org\/licenses\/by\/4\.0\//);
 assert.ok(articleDirectoryHtml.includes('href="/artikkelit/costa-blanca/#kartta"'));
 for (const [view, image, points] of [
-  ["yleiskuva", "overview", ["lentoasema", "luceros", "bussiasema", "guardamar", "benidorm"]],
+  ["yleiskuva", "overview", ["lentoasema", "luceros", "bussiasema", "guardamar", "benidorm", "denia", "javea-xabia", "calp", "orihuela-costa"]],
   ["alicante", "alicante", ["luceros", "vanhakaupunki", "postiguet", "san-juan"]],
   ["torrevieja", "torrevieja", ["bussiasema", "keskusta", "playa-del-cura", "los-locos", "la-mata"]],
   ["guardamar-del-segura", "guardamar", ["bussiasema", "keskusta", "reina-sofia", "playa-centre"]],
   ["benidorm", "benidorm", ["bussiasema", "tram", "vanhakaupunki", "levante", "poniente"]],
+  ["denia", "denia", ["bussiasema", "tram", "keskusta", "punta-raset", "marineta-cassiana"]],
+  ["javea-xabia", "javea", ["bussiasema", "vanhakaupunki", "satama-la-grava", "arenal"]],
+  ["calp", "calp", ["tram", "bussiasema", "vanhakaupunki", "arenal-bol", "la-fossa"]],
+  ["orihuela-costa", "orihuela-costa", ["zenia-boulevard", "ayuntamiento", "playa-flamenca", "la-zenia", "cabo-roig"]],
 ]) {
   const panelId = `kartta-${view}`;
+  assert.ok(coastMapPage.includes(`aria-controls="${panelId}"`), `Map view must have a switcher button: ${view}`);
   const start = coastMapPage.indexOf(`<section id="${panelId}" class="coast-map-panel" data-map-panel`);
   assert.ok(start > 0, `Map panel must be present without JavaScript: ${view}`);
   const panel = coastMapPage.slice(start, coastMapPage.indexOf("</section>", start));
@@ -160,6 +165,10 @@ for (const [view, image, points] of [
     assert.ok(panel.includes(`<article id="${id}" class="coast-map-card`), `Map point needs a static detail card: ${id}`);
   }
   assert.equal((panel.match(/data-map-place\b/g) || []).length, points.length);
+  if (["denia", "javea-xabia", "calp", "orihuela-costa"].includes(view)) {
+    assert.ok(coastMapPage.includes(`href="#${panelId}"`), `Guide must link to the map view: ${view}`);
+    assert.ok(panel.includes(`href="/kohteet/${view}/"`), `Map must link to the destination guide: ${view}`);
+  }
 }
 const destinationDirectoryHtml = readFileSync(path.join(publicRoot, "kohteet", "index.html"), "utf8");
 const destinationDirectoryCards = [...destinationDirectoryHtml.matchAll(/<article class="destination-directory-card" data-destination-card\b[^>]*data-name="([^"]+)"[^>]*data-region="([^"]+)"/g)];
