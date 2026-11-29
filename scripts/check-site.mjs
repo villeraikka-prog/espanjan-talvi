@@ -27,6 +27,7 @@ import {
   addComparisonItem,
   applyDestinationRecord,
   calculateIndexedRent,
+  comparisonDestinationIds,
   comparisonMonth,
   comparisonRegionId,
   filterDestinations,
@@ -918,6 +919,30 @@ const november = new Date(2026, 10, 29);
 assert.equal(comparisonMonth("", november), 11);
 assert.equal(comparisonMonth("?kuukausi=7&utm_source=opas", november), 7);
 for (const invalidMonth of ["0", "13", "1e1", "heinäkuu"]) assert.equal(comparisonMonth("?kuukausi=" + invalidMonth, november), 11);
+const defaultComparison = ["torrevieja", "malaga", "aguilas"];
+assert.deepEqual(comparisonDestinationIds("?kuukausi=7", DESTINATION_STATIONS), defaultComparison, "Month-only links must keep the default comparison");
+assert.deepEqual(comparisonDestinationIds("?kohteet=", DESTINATION_STATIONS), [], "An explicitly empty comparison must stay empty");
+assert.deepEqual(comparisonDestinationIds("?kohteet=tuntematon", DESTINATION_STATIONS), defaultComparison, "An invalid comparison must load the default destinations");
+assert.deepEqual(
+  comparisonDestinationIds("?kohteet=valencia%2Cvalencia%2Ctuntematon%2Calicante%2Cmalaga%2Ctorrevieja%2Cfuengirola", DESTINATION_STATIONS),
+  ["valencia", "alicante", "malaga", "torrevieja"],
+  "Shared comparisons must keep the first four distinct, valid destinations in order",
+);
+for (const [guidePath, expectedMonth, expectedIds] of [
+  ["artikkelit/milloin-espanjaan", 9, ["torrevieja", "guardamar-del-segura", "fuengirola"]],
+  ["espanja-ilman-autoa", 5, ["alicante", "malaga", "valencia"]],
+]) {
+  const guide = readFileSync(path.join(publicRoot, guidePath, "index.html"), "utf8");
+  const links = [...guide.matchAll(/href="(\/\?[^"]*kohteet=[^"]*)"/g)];
+  assert.equal(links.length, 1, `Guide must have one comparison preset: ${guidePath}`);
+  const href = links[0][1];
+  assert.ok(href.includes("&amp;kohteet="), `Escape the guide link's query separator: ${guidePath}`);
+  const preset = new URL(href.replaceAll("&amp;", "&"), canonicalOrigin);
+  assert.equal(preset.pathname, "/");
+  assert.equal(preset.hash, "#comparison-app");
+  assert.equal(comparisonMonth(preset.search, november), expectedMonth, `Guide preset month: ${guidePath}`);
+  assert.deepEqual(comparisonDestinationIds(preset.search, DESTINATION_STATIONS), expectedIds, `Guide preset destinations: ${guidePath}`);
+}
 assert.doesNotMatch(comparisonUi, /Ei nimettyä asemaa|Ei aineistossa/, "Interactive climate summary must not contain missing-data placeholder copy");
 assert.ok(comparisonUi.includes("Päivän ylin keskimäärin") && comparisonUi.includes("Yön alin keskimäärin"), "Interactive climate summary must distinguish average daily maximum and minimum");
 assert.ok(comparisonUi.includes("NOAA/OISST-aineiston 1991–2020") && comparisonUi.includes("0,25° meriruudussa"), "Climate comparison must disclose the historical sea-surface source and grid resolution");

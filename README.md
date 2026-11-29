@@ -29,7 +29,7 @@ Oppaiden sisältöä ylläpidetään tiedostoissa `scripts/travel-articles.mjs` 
 
 ## Sivuarkkitehtuuri ja sisältö
 
-- `/` — etusivu ja interaktiivinen vertailutyökalu 24 kohteelle; matkakuukausi vaihtaa kaikkien valittujen kohteiden AEMET- ja NOAA/OISST-luvut. Oletuksena näkyy kuluva kuukausi. Valitun kuukauden voi jakaa osoitteella, esimerkiksi `/?kuukausi=7#comparison-app`. Pitkäaikaisen vuokrauksen ilmoitusindeksi säilyy samana eri kuukausina.
+- `/` — etusivu ja interaktiivinen vertailutyökalu 24 kohteelle; matkakuukausi vaihtaa kaikkien valittujen kohteiden AEMET- ja NOAA/OISST-luvut. Oletuksena näkyy kuluva kuukausi. Kuukauden ja enintään neljä kohdetta voi jakaa osoitteella, esimerkiksi `/?kuukausi=5&kohteet=alicante,malaga,valencia#comparison-app`. Pitkäaikaisen vuokrauksen ilmoitusindeksi säilyy samana eri kuukausina.
 - `/kohteet/` ja `/kohteet/{slug}/` — 24 kohteen alueittain ryhmitelty hakemisto ja yksilölliset profiilit.
 - `/vuokraus/` — asunnon talvikunto, kysymykset ennen maksua, vertailupohja sekä virallinen lakilähde.
 - `/budjetti/` — selaimessa toimiva henkilökohtainen laskuri 1–2 matkustajalle ja 1–6 kuukaudelle; käyttäjä syöttää kaikki kustannukset eikä laskuri sisällä hintaoletuksia.
