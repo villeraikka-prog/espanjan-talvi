@@ -9,6 +9,7 @@ import { normalizeRentalPlaceName } from "../public/assets/rental-index.mjs";
 import { travelGuideSourcesCheckedOn } from "./destination-travel-guides.mjs";
 import { articleDirectoryRoute, travelArticles } from "./travel-articles.mjs";
 import { renderCostaBlancaMapSection } from "./costa-blanca-map.mjs";
+import { renderCostaCalidaMapSection } from "./costa-calida-map.mjs";
 import { renderCostaDelSolMapSection } from "./costa-del-sol-map.mjs";
 import { getClimateStations } from "./generate-destination-pages.mjs";
 import { costaBlancaArticles, guideComparisonHref } from "./travel-guide-expansion.mjs";
@@ -317,6 +318,7 @@ function renderTravelSection({ id, heading, html }) {
 
 const travelMapRenderers = new Map([
   ["costa-blanca", renderCostaBlancaMapSection],
+  ["costa-calida-ilman-autoa", renderCostaCalidaMapSection],
   ["aurinkorannikko-ilman-autoa", renderCostaDelSolMapSection],
 ]);
 
