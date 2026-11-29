@@ -94,7 +94,7 @@ for (const [filePath, expectedHtml] of generatedDestinationOutputs) {
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated destination page is stale: ${path.relative(publicRoot, filePath)}`);
 }
 const generatedOrganicGuideOutputs = renderOrganicGuideOutputs();
-assert.equal(generatedOrganicGuideOutputs.size, 12, "Guide generator must produce eleven guides and their directory");
+assert.equal(generatedOrganicGuideOutputs.size, 13, "Guide generator must produce twelve guides and their directory");
 for (const [filePath, expectedHtml] of generatedOrganicGuideOutputs) {
   assert.ok(existsSync(filePath), `Generated organic guide is missing: ${path.relative(publicRoot, filePath)}`);
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated organic guide is stale: ${path.relative(publicRoot, filePath)}`);
@@ -127,6 +127,7 @@ for (const [slug, heading] of [
   ["costa-blanca-vai-aurinkorannikko", "Costa Blanca vai Aurinkorannikko?"],
   ["costa-blanca", "Costa Blancan matkaopas"],
   ["aurinkorannikko-ilman-autoa", "Aurinkorannikko ilman autoa"],
+  ["costa-calida-ilman-autoa", "Costa Cálida ilman autoa"],
   ["alicante-ilman-autoa", "Alicante ilman autoa"],
   ["torrevieja-majoitusalueet", "Missä Torreviejassa kannattaa majoittua?"],
   ["espanja-toukokuussa", "Espanja toukokuussa"],
@@ -265,6 +266,32 @@ for (const [view, image, points] of [
     }
   }
 }
+const calidaMapPage = readFileSync(path.join(publicRoot, "artikkelit", "costa-calida-ilman-autoa", "index.html"), "utf8");
+assert.match(calidaMapPage, /<link rel="stylesheet" href="\/assets\/costa-blanca-map\.css">/);
+assert.match(calidaMapPage, /<script type="module" src="\/assets\/costa-blanca-map\.mjs"><\/script>/);
+assert.match(calidaMapPage, /https:\/\/creativecommons\.org\/licenses\/by\/4\.0\//);
+assert.equal((calidaMapPage.match(/data-map-panel\b/g) || []).length, 3);
+assert.ok(calidaMapPage.includes('href="/?kohteet=cartagena,la-manga-del-mar-menor#comparison-app"'));
+for (const [view, image, points, guide] of [
+  ["yleiskuva", "overview", ["lentoasema", "linja-autoasema", "cabo-de-palos", "el-pedruchillo"]],
+  ["cartagena", "cartagena", ["linja-autoasema", "rautatieasema", "plaza-de-san-francisco", "satamakorttelit", "cala-cortina"], "/kohteet/cartagena/"],
+  ["la-manga-del-mar-menor", "la-manga", ["cabo-de-palos", "entremares", "plaza-bohemia", "playa-galua", "cala-del-pino", "el-pedruchillo", "puerto-tomas-maestre", "playa-mistral", "veneziola"], "/kohteet/la-manga-del-mar-menor/"],
+]) {
+  const panelId = `kartta-${view}`;
+  const start = calidaMapPage.indexOf(`<section id="${panelId}" class="coast-map-panel" data-map-panel`);
+  assert.ok(start !== -1 && calidaMapPage.includes(`aria-controls="${panelId}"`), `Missing Costa Cálida map view: ${view}`);
+  const panel = calidaMapPage.slice(start, calidaMapPage.indexOf("</section>", start));
+  assert.ok(panel.includes(`src="/assets/costa-calida-map-${image}.webp"`), `Missing map image: ${view}`);
+  assert.equal((panel.match(/data-map-place\b/g) || []).length, points.length, `Unexpected point count: ${view}`);
+  if (guide) assert.ok(panel.includes(`href="${guide}"`), `Map view must link to its destination guide: ${view}`);
+  for (const point of points) {
+    const id = `${panelId}-${point}`;
+    assert.ok(panel.includes(`href="#${id}"`) && panel.includes(`<article id="${id}"`), `Missing Costa Cálida marker or card: ${id}`);
+  }
+}
+for (const route of ["/servicio-aeropuerto-2/", "/linea/43", "/tiempos-de-espera/linea/44", "detalle_noticias.asp?id=88594"]) {
+  assert.ok(calidaMapPage.includes(route), `Costa Cálida map must link to the transport source: ${route}`);
+}
 const destinationDirectoryHtml = readFileSync(path.join(publicRoot, "kohteet", "index.html"), "utf8");
 const destinationDirectoryCards = [...destinationDirectoryHtml.matchAll(/<article class="destination-directory-card" data-destination-card\b[^>]*data-name="([^"]+)"[^>]*data-region="([^"]+)"/g)];
 assert.equal(destinationDirectoryCards.length, 24, "Destination directory must display all 24 places");
@@ -295,7 +322,7 @@ for (const [filePath, html] of generatedDestinationOutputs) {
   for (const item of breadcrumbData.itemListElement) assert.ok(breadcrumbNav.includes(item.name), `Structured breadcrumb item is not visible: ${item.name}`);
   assert.doesNotMatch(jsonLd, /"@type"\s*:\s*"(?:Article|BlogPosting)"/);
 }
-assert.equal(pages.length, 45, "The indexable site should contain eight core pages, 24 profiles, eleven guides and two directories");
+assert.equal(pages.length, 46, "The indexable site should contain eight core pages, 24 profiles, twelve guides and two directories");
 const expectedPrimaryNavigation = [
   ["/", "Vertaa"],
   ["/kohteet/", "Kohteet"],
