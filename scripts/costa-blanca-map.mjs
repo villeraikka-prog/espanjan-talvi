@@ -16,6 +16,17 @@ const benidormStation = "https://www.benidorm.org/es/filmoffice/localizaciones/e
 const benidormBeaches = "https://www.benidorm.org/es/ayuntamiento/concejalias/playas/carta-de-servicios-playas";
 const benidormVisitorMap = "https://contenidos.benidorm.org/sites/default/files/descargas/2025-05/Map%20of%20streets%20and%20hotels_0.pdf#page=2";
 
+
+const deniaProfile = "/kohteet/denia/";
+const javeaProfile = "/kohteet/javea-xabia/";
+const calpProfile = "/kohteet/calp/";
+const orihuelaCostaProfile = "/kohteet/orihuela-costa/";
+const deniaTransport = "https://denia.net/en/plan/how-to-get-there/";
+const deniaLocalBuses = "https://denia.net/en/empresa/denibus-group/";
+const deniaJaveaBus = "https://www.autocarescarrio.es/horarios";
+const calpTransport = "https://calp.es/es/como-llegar";
+const orihuelaCostaBuses = "https://costazul.net/lineas-urbanas-playas-orihuela/";
+
 const luceros = {
   id: "luceros",
   name: "Luceros",
@@ -50,27 +61,65 @@ const benidormBusStation = {
   links: [[benidormProfile, "Benidormin kohdeopas"], [airportBuses, "Lentoasemabussit"], [benidormStation, "Bussiaseman sijainti"]],
 };
 
+
+const deniaTram = {
+  id: "tram",
+  name: "Dénian TRAM-asema",
+  kind: "transfer",
+  coordinates: [0.11271, 38.83940],
+  description: "Linja 9 tuo Benidormin suunnasta keskustan asemalle. Alicantesta tullessa tarkista vaihto Benidormissa. Bussiasema on eri paikassa.",
+  links: [[deniaProfile, "Dénian kohdeopas"], [tramPlanner, "TRAMin reittihaku"], [deniaTransport, "Dénian saapumisohje"]],
+};
+const javeaStation = {
+  id: "bussiasema",
+  name: "Jávean bussiasema",
+  kind: "transfer",
+  coordinates: [0.16555, 38.78702],
+  description: "Carrión bussi Déniaan lähtee Xàbian bussiasemalta vanhankaupungin tuntumasta. Jos yövyt satamassa tai Arenalilla, tarkista jatkoyhteys tai kävelymatka erikseen.",
+  links: [[javeaProfile, "Jávean kohdeopas"], [deniaJaveaBus, "Carrión Dénia–Xàbia-bussi"]],
+};
+const calpTram = {
+  id: "tram",
+  name: "Calpin TRAM-asema",
+  kind: "transfer",
+  coordinates: [0.03291, 38.64993],
+  description: "Benidormin ja Dénian välinen linja 9 pysähtyy täällä. Asemalta on matkaa keskustaan ja rannoille. Katso kaupungin paikallisbussin reitti ja vuoro ennen saapumista.",
+  links: [[calpProfile, "Calpin kohdeopas"], [tramPlanner, "TRAMin reittihaku"], [calpTransport, "Calpin paikallisbussit"]],
+};
+const zeniaBoulevard = {
+  id: "zenia-boulevard",
+  name: "Zenia Boulevard",
+  kind: "transfer",
+  coordinates: [-0.73464, 37.92923],
+  description: "Ostoskeskuksen pysäkiltä on Costa Azulin bussiyhteyksiä Torreviejan sairaalalle ja Aguamarinaan. Pysäkki on eri paikassa kuin La Zenian ranta. Tarkista oikea vuoro ja kävely rannan puolelle.",
+  links: [[orihuelaCostaProfile, "Orihuela Costan kohdeopas"], [orihuelaCostaBuses, "Costa Azulin linjat ja pysäkit"], ["https://zeniaboulevard.es/en/how-to-get-there", "Ostoskeskuksen saapumisohje"]],
+};
+
 // Extents match the IGNBaseTodo WMS exports in EPSG:4326, with longitude first.
 const views = [
   {
     id: "yleiskuva", label: "Yleiskuva", image: "overview", title: "Lentoasema ja vaihtopaikat",
-    bounds: [-0.875, 37.945, -0.004, 38.602], dimensions: [1000, 960],
-    alt: "Costa Blancan rannikko Benidormista pohjoisessa Torreviejaan etelässä.",
-    intro: "Valitse kaupunkisi vaihto- tai saapumispaikka. Lentoasemalta löytyy bussiyhteys kaikkiin neljään kartan kaupunkiin.",
+    bounds: [-0.880, 37.840, 0.260, 38.940], dimensions: [960, 1180],
+    alt: "Costa Blancan rannikko Déniasta ja Jáveasta pohjoisessa Orihuela Costaan etelässä.",
+    intro: "Katso lentoasema ja kahdeksan kohteen saapumispaikat. Valitse kaupunkinäkymä, kun haluat nähdä pysäkit, majoitusalueet ja rannat tarkemmin.",
     places: [
       {
         id: "lentoasema",
         name: "Alicante–Elchen lentoasema (ALC)",
         kind: "airport",
         coordinates: [-0.5576, 38.2856],
-        offset: [-15, 9],
+        offset: [-20, 13],
         description: "Valitse C6 Alicanteen, Avanza Torreviejaan, Bus Sigüenza Guardamariin tai ALSA Benidormiin. Tarkista vuoro matkapäivällesi ennen kuin varaat jatkoyhteyden.",
         links: [[airportGuide, "Lentoasemalta Torreviejaan"], [airportBuses, "Aenan bussiyhteydet"]],
       },
-      { ...luceros, offset: [8, -12] },
-      { ...torreviejaBusStation, offset: [0, -6] },
-      { ...guardamarStation, id: "guardamar" },
-      { ...benidormBusStation, id: "benidorm" },
+      { ...luceros, offset: [14, -11] },
+      { ...torreviejaBusStation, offset: [12, -2] },
+      { ...guardamarStation, id: "guardamar", offset: [13, -7] },
+      { ...benidormBusStation, id: "benidorm", offset: [-27, 10] },
+      { ...deniaTram, id: "denia", offset: [-24, -3] },
+      { ...javeaStation, id: "javea-xabia", offset: [0, 19] },
+      { ...calpTram, id: "calp", offset: [-18, 0] },
+      { ...zeniaBoulevard, id: "orihuela-costa", offset: [-10, 5] },
     ],
   },
   {
@@ -234,6 +283,186 @@ const views = [
         coordinates: [-0.1484, 38.5324],
         description: "Pitkä rantavyöhyke vanhankaupungin länsipuolella. Jos olet varaamassa asuntoa kauempaa rannasta, tarkista kävelyreitti kauppaan ja rantapromenadille.",
         links: [[benidormProfile, "Benidormin kohdeopas"], [benidormBeaches, "Benidormin viralliset rantatiedot"]],
+      },
+    ],
+  },
+  {
+    id: "denia", label: "Dénia", image: "denia", title: "Dénian asemat, keskusta ja rannat",
+    bounds: [0.074, 38.823, 0.149, 38.862], dimensions: [1200, 800],
+    alt: "Dénian keskusta ja kaksi asemaa sisämaassa, Punta del Raset sataman pohjoispuolella ja Marineta Cassiana etelässä.",
+    intro: "Keskustan majoituksesta pääset jalan kauppahallille ja satamaan. Valitse rantasi erikseen. Les Marines jatkuu pitkälle pohjoiseen, ja etelässä voit majoittua Marineta Cassianan lähelle.",
+    places: [
+      {
+        id: "bussiasema",
+        name: "Dénian bussiasema",
+        kind: "transfer",
+        coordinates: [0.10118, 38.83710],
+        offset: [-22, 10],
+        description: "Kaukoliikenteen ja lähikuntien bussien asema on Carrer de Mestre José Monjo Ferrerillä. Jos olet jatkamassa Jáveaan, katso Carrión vuoro ja sen lähtöpaikka.",
+        links: [[deniaProfile, "Dénian kohdeopas"], [deniaTransport, "Dénian saapumisohje"], [deniaJaveaBus, "Carrión Dénia–Xàbia-bussi"]],
+      },
+      { ...deniaTram, offset: [20, 10] },
+      {
+        id: "keskusta",
+        name: "Kauppahalli ja Marqués de Campo",
+        kind: "stay",
+        coordinates: [0.10788, 38.84085],
+        offset: [-3, -27],
+        description: "Kauppahallin ja Marqués de Campon ympäristö sopii, kun haluat kävellä ostoksille, syömään ja sataman suuntaan. Vertaa majapaikan reittiä omalle saapumisasemallesi.",
+        links: [[deniaProfile, "Dénian kohdeopas"], ["https://denia.net/en/gastronomia/municipal-market/", "Kauppahalli ja aukiolo"]],
+      },
+      {
+        id: "punta-raset",
+        name: "Punta del Raset",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [0.10503, 38.84831],
+        offset: [5, -33],
+        description: "Hiekkaranta sataman pohjoispuolella. Jos majoitus on kauempana Les Marinesin rantavyöhykkeellä, tarkista lähin pysäkki ja paluuvuoro keskustasta.",
+        links: [[deniaProfile, "Dénian kohdeopas"], ["https://denia.net/en/playa/punta-raset/", "Punta del Rasetin rantatiedot"], [deniaLocalBuses, "Paikallisbussit rannoille"]],
+      },
+      {
+        id: "marineta-cassiana",
+        name: "Marineta Cassiana",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [0.12565, 38.83304],
+        offset: [20, 13],
+        description: "Hiekkaranta sataman eteläpuolella ennen Les Rotesin kalliorannikkoa. Jos haluat majoittua meren äärelle ja asioida keskustassa, tarkista reitti sataman ympäri omalta osoitteeltasi.",
+        links: [[deniaProfile, "Dénian kohdeopas"], ["https://www.comunitatvalenciana.com/es/alacant-alicante/denia/playas/la-marineta-cassiana", "Marineta Cassianan rantatiedot"], [deniaLocalBuses, "Paikallisbussit rannoille"]],
+      },
+    ],
+  },
+  {
+    id: "javea-xabia", label: "Jávea", image: "javea", title: "Jávean bussiasema ja kolme majoitusaluetta",
+    bounds: [0.133, 38.761, 0.217, 38.805], dimensions: [1200, 800],
+    alt: "Jávean vanhakaupunki ja bussiasema sisämaassa, La Grava sataman vieressä ja Arenal etelämpänä.",
+    intro: "Vanhakaupunki, satama ja Arenal ovat eri tukikohtia. Valitse alue sen mukaan, käveletkö useammin bussiasemalle, satamaan vai hiekkarannalle.",
+    places: [
+      { ...javeaStation, offset: [-16, 22] },
+      {
+        id: "vanhakaupunki",
+        name: "Xàbia Històrica",
+        kind: "stay",
+        coordinates: [0.16342, 38.78925],
+        offset: [-20, -26],
+        description: "Sant Bertomeun aukion ympäristö on hyvä lähtökohta vanhankaupungin majoitushakuun. Valitse katu niin, että kävely bussiasemalle sopii myös matkatavaroiden kanssa. Arenalille on oma siirtymänsä.",
+        links: [[javeaProfile, "Jávean kohdeopas"], ["https://www.comunitatvalenciana.com/va/alacant-alicante/xabia-javea/monuments/iglesia-parroquial-de-san-bartolome-apostol", "Sant Bertomeun aukio"]],
+      },
+      {
+        id: "satama-la-grava",
+        name: "Duanes de la Mar ja La Grava",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [0.18207, 38.79223],
+        offset: [15, -17],
+        description: "Satamakaupunginosasta voit kävellä La Gravan sorarannalle ja kalasataman tuntumaan. Jos haet hiekkarantaa päivittäiseen käyttöön, vertaa Arenalilta löytyviä majoituksia.",
+        links: [[javeaProfile, "Jávean kohdeopas"], ["https://www.comunitatvalenciana.com/es/alacant-alicante/xabia-javea/playas/la-grava", "La Gravan rantatiedot"]],
+      },
+      {
+        id: "arenal",
+        name: "Playa del Arenal",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [0.1910, 38.77396],
+        offset: [15, 7],
+        description: "Valitse Arenal, jos haluat hiekkarannan ja rantakadun lähelle. Selvitä matkapäiväsi yhteys bussiasemalta majoitukseen ennen varausta, etenkin jos saavut illalla.",
+        links: [[javeaProfile, "Jávean kohdeopas"], ["https://www.comunitatvalenciana.com/es/alacant-alicante/xabia-javea/playas/playa-del-arenal", "Arenalin rantatiedot"]],
+      },
+    ],
+  },
+  {
+    id: "calp", label: "Calp", image: "calp", title: "Calpin asemat, vanhakaupunki ja kaksi päärantaa",
+    bounds: [0.010, 38.625, 0.089, 38.666], dimensions: [1200, 800],
+    alt: "Calpin TRAM-asema lännessä. Keskusta ja Arenal–Bol ovat kartan keskellä, La Fossa ja Penyal d’Ifac idässä.",
+    intro: "TRAM-asema on keskustasta länteen. Selvitä jatkobussi osoitteellesi ja katso, haluatko yöpyä keskustan ja Arenal–Bolin vai La Fossan tuntumassa.",
+    places: [
+      { ...calpTram, offset: [-18, -10] },
+      {
+        id: "bussiasema",
+        name: "Calpin bussiasema",
+        kind: "transfer",
+        coordinates: [0.04453, 38.64681],
+        offset: [13, -24],
+        description: "Bussiasema on lähempänä vanhaakaupunkia kuin TRAM-asema. Tarkista bussilipusta saapumisasema ja katso, kannattaako laukkujen kanssa jatkaa jalan vai paikallisbussilla.",
+        links: [[calpProfile, "Calpin kohdeopas"], [calpTransport, "Calpin bussit ja yhteydet"]],
+      },
+      {
+        id: "vanhakaupunki",
+        name: "Vanhakaupunki ja Plaça del Mosquit",
+        kind: "stay",
+        coordinates: [0.04287, 38.64445],
+        offset: [-21, 19],
+        description: "Vanhankaupungin kortteleista voit hoitaa keskusta-asioita jalan. Tarkista kävely Arenal–Bolin rannalle myös paluusuuntaan, jos haluat välttää nousuja.",
+        links: [[calpProfile, "Calpin kohdeopas"], ["https://www.calpe.es/es/noticias/articulo/calp-refuerza-la-atencion-turistica-en-verano-con-dos-puntos-de-informacion-1", "Keskustan matkailuneuvonta"]],
+      },
+      {
+        id: "arenal-bol",
+        name: "Arenal–Bol",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [0.05301, 38.64278],
+        offset: [18, 18],
+        description: "Keskustan hiekkaranta. Arenal–Bolin länsiosa on hyvä lähtökohta majoitushaulle, jos haluat yhdistää kaupungissa asioinnin ja rantapäivät.",
+        links: [[calpProfile, "Calpin kohdeopas"], ["https://www.calpe.es/es/playas/playa-arenal-bol", "Arenal–Bolin rantatiedot"]],
+      },
+      {
+        id: "la-fossa",
+        name: "Playa de la Fossa",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [0.07380, 38.64580],
+        offset: [12, -4],
+        description: "Rantabulevardi on Penyal d’Ifacin pohjoispuolella. Tämä on oma tukikohtansa. Tarkista matka keskustaan ja paluu rannalta TRAM-asemalle matkapäivänäsi.",
+        links: [[calpProfile, "Calpin kohdeopas"], ["https://www.comunitatvalenciana.com/es/alacant-alicante/calp/playas/playa-de-la-fossa", "La Fossan rantatiedot"], [calpTransport, "Paikallisbussin reitit"]],
+      },
+    ],
+  },
+  {
+    id: "orihuela-costa", label: "Orihuela Costa", image: "orihuela-costa", title: "Orihuela Costan pysäkit, majoitusalueet ja rannat",
+    bounds: [-0.782, 37.900, -0.693, 37.947], dimensions: [1200, 800],
+    alt: "Orihuela Costan rannikko Playa Flamencasta pohjoisessa La Zenian kautta Cabo Roigiin etelässä.",
+    intro: "Valitse ensin ranta ja tarkista sitten majoituksen kävelyreitit kauppaan sekä oikealle pysäkille. Katso myös, missä N-332-tien voi ylittää jalan.",
+    places: [
+      { ...zeniaBoulevard, offset: [-24, -12] },
+      {
+        id: "ayuntamiento",
+        name: "Ayuntamiento Orihuela Costa",
+        kind: "transfer",
+        coordinates: [-0.72496, 37.93199],
+        offset: [-17, -31],
+        description: "Playa Flamencan kunnantalo on maamerkki rannikon busseille. Hae oikea pysäkki nimellä Ayuntamiento Orihuela Costa ja varmista paluusuunta liikennöitsijältä.",
+        links: [[orihuelaCostaProfile, "Orihuela Costan kohdeopas"], [orihuelaCostaBuses, "Costa Azulin linjat ja pysäkit"]],
+      },
+      {
+        id: "playa-flamenca",
+        name: "Playa Flamenca ja Cala Estaca",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-0.71919, 37.93044],
+        offset: [22, 0],
+        description: "Cala Estaca on Playa Flamencan ranta. Jos yövyt kauempana rannan tuntumasta, tarkista oman kadun kävelyreitti rantaan, ostoksille ja kuntatalon suunnan bussipysäkille.",
+        links: [[orihuelaCostaProfile, "Orihuela Costan kohdeopas"], ["https://www.comunitatvalenciana.com/es/alacant-alicante/orihuela/playas/cala-estaca", "Cala Estacan rantatiedot"]],
+      },
+      {
+        id: "la-zenia",
+        name: "La Zenia ja Cala Bosque",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-0.72127, 37.92192],
+        offset: [21, 8],
+        description: "Cala Bosque on La Zenian hiekkaranta. Tarkista, onko varaamasi majoitus rannan vai ostoskeskuksen puolella ja mistä pääset kävellen N-332-tien yli.",
+        links: [[orihuelaCostaProfile, "Orihuela Costan kohdeopas"], ["https://www.comunitatvalenciana.com/es/alacant-alicante/orihuela/playas/cala-bosque", "Cala Bosquen rantatiedot"]],
+      },
+      {
+        id: "cabo-roig",
+        name: "Cabo Roig ja La Caleta",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-0.72883, 37.91503],
+        offset: [14, 18],
+        description: "La Caleta sijaitsee Cabo Roigin niemen eteläpuolella. Jos yövyt niemen kärjen lähellä, selvitä kävely kauppaan ja bussille erikseen. Ranta voi olla lähempänä kuin arjen palvelut.",
+        links: [[orihuelaCostaProfile, "Orihuela Costan kohdeopas"], ["https://www.comunitatvalenciana.com/es/alacant-alicante/orihuela/playas/la-caleta-1", "La Caletan rantatiedot"]],
       },
     ],
   },
