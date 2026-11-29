@@ -185,23 +185,26 @@ export const travelArticles = [
   {
     slug: "costa-calida-ilman-autoa",
     title: "Costa Cálida ilman autoa",
-    pageTitle: "Costa Cálida ilman autoa – Cartagena ja La Manga kartalla",
-    description: "Katso Murcian lentoaseman bussiyhteys, Cartagenan ja La Mangan tärkeät pysäkit, käveltävät majoitusalueet ja rannat.",
+    pageTitle: "Costa Cálida ilman autoa – bussit ja rannat kartalla",
+    description: "Katso Murcian lentoaseman bussiyhteys, pysäkit, majoitusalueet ja rannat Cartagenassa, La Mangassa sekä Mar Menorin länsi- ja pohjoisrannalla.",
     topic: "Costa Cálida",
-    lede: "Cartagenassa voit yöpyä lähellä vanhaakaupunkia ja kävellä satamaan. La Mangassa kannattaa valita ensin ranta ja vasta sitten majoitus lähimmän pysäkin mukaan. Kartta näyttää, mistä vaihdat bussista toiseen ja miten pääset Murcian lentoasemalta Cartagenaan.",
+    lede: "Cartagenassa pääset vanhastakaupungista satamaan kävellen. La Mangassa, Los Alcázaresissa ja San Pedro del Pinatarissa majoitus kannattaa valita rannan ja bussipysäkin mukaan. Katso kartalta, miten pääset Murcian lentoasemalta Cartagenaan ja sieltä eri puolille rannikkoa.",
     sections: [
       {
         id: "lentoasemalta-perille",
-        heading: "Murcian lentoasemalta Cartagenaan ja La Mangaan",
+        heading: "Murcian lentoasemalta Cartagenaan ja rannikolle",
         html: `<p>Hae Interbusilta oman lentopäiväsi vuoro <strong>Murcian alueen lentoasemalta (RMU) Cartagenan linja-autoasemalle</strong>. Katso myös paluuvuoro ennen kuin varaat lennon. Jos bussi ei sovi lentoaikoihin, tarkista taksin saatavuus. <a href="https://www.interbusmurcia.es/servicio-aeropuerto-2/">Interbusin lentoasemavuorot</a> · <a href="https://www.aena.es/es/internacional-region-de-murcia/como-llegar/autobus.html">Aenan lentoasemabussit</a></p>
-        <p>La Mangaan jatkat Cartagenan linja-autoasemalta linjalla <strong>43</strong>. Tavallinen päätepysäkki on El Pedruchillo. Jos yövyt siitä pohjoiseen, tarkista <strong>44</strong> ja sovita vaihto Cabo de Palosissa tai El Pedruchillossa päivän vuoroihin. Kesällä osa 43:n vuoroista voi jatkaa pidemmälle. <a href="https://www.transportesurbanoscartagena.es/linea/43">Linjan 43 aikataulu</a> · <a href="https://www.transportesurbanoscartagena.es/tiempos-de-espera/linea/44">Linjan 44 pysäkit ja lähtöarviot</a></p>`,
+        <p>La Mangaan jatkat Cartagenan linja-autoasemalta linjalla <strong>43</strong>. Tavallinen päätepysäkki on El Pedruchillo. Jos yövyt siitä pohjoiseen, tarkista <strong>44</strong> ja sovita vaihto Cabo de Palosissa tai El Pedruchillossa päivän vuoroihin. Kesällä osa 43:n vuoroista voi jatkaa pidemmälle. <a href="https://www.transportesurbanoscartagena.es/linea/43">Linjan 43 aikataulu</a> · <a href="https://www.transportesurbanoscartagena.es/tiempos-de-espera/linea/44">Linjan 44 pysäkit ja lähtöarviot</a></p>
+        <p>Los Alcázaresiin, Los Narejosiin ja San Pedro del Pinatariin etsi Cartagenasta <strong>linja 47</strong>. San Pedrossa jää Lo Pagánin Feria-pysäkillä, jos yövyt rannan tuntumassa. Keskustaan voit jatkaa linja-autoasemalle. Tarkista meno- ja paluuvuorosi erikseen. <a href="https://www.alsa.es/documents/21643679/36127710/linea-47-san-pedro-cartagena-por-los-alcazares.pdf">Linjan 47 reittikaavio (PDF)</a> · <a href="https://movibus.carm.es/">Movibúsin reittihaku</a></p>`,
       },
       {
         id: "majoitus-ja-rannat",
         heading: "Kumpi sopii tukikohdaksi?",
         html: `<p><strong>Cartagena.</strong> Valitse Plaza de San Franciscon korttelit, jos haluat museoihin, ravintoloihin ja ostoksille kävellen. Calle Mayorin satamanpuoleinen pää sopii, jos aloitat päivän mieluiten rantapromenadilta. Cala Cortinaan pääsee satamasta kävelyreittiä pitkin. Kesän rantabussin tiedot julkaisee kaupunki. <a href="#kartta-cartagena">Avaa Cartagenan kartta</a> · <a href="/kohteet/cartagena/">Cartagenan kohdeopas</a></p>
         <p><strong>La Manga.</strong> Entremaresin suunnalla olet lähellä niemimaan eteläpäätä ja Cabo de Palosia. Plaza Bohemian kohdalta kannattaa vertailla, haluatko useammin Galúan Välimeren-rannalle vai Mar Menorin puolelle. Tomás Maestren sataman tuntumassa tarkista kävelyreitti rannalle ja linjan 44 viimeinen paluuvuoro. <a href="#kartta-la-manga-del-mar-menor">Avaa La Mangan kartta</a> · <a href="/kohteet/la-manga-del-mar-menor/">La Mangan kohdeopas</a></p>
-        <p>Tarkista ennen varausta kävelyreitti lähimpään ruokakauppaan ja paluusuunnan pysäkille. Katso myös, missä voit ylittää Gran Vían. Lisää kohteita löydät <a href="/espanja-ilman-autoa/">Espanja ilman autoa -oppaasta</a>.</p>`,
+        <p><strong>Los Alcázares.</strong> La Encarnaciónin ympäristö sopii, jos haluat viettää aikaa vanhassa keskustassa ja Manzanaresin rannalla. Los Narejosissa voit etsiä majoitusta Río Nalónin ja rantakadun välistä. Pohjoinen Avenida de Cartagena -pysäkki palvelee eri kortteleita kuin kaupungintalon pysäkki. <a href="#kartta-los-alcazares">Avaa Los Alcázaresin kartta</a> · <a href="/kohteet/los-alcazares/">Los Alcázaresin kohdeopas</a></p>
+        <p><strong>San Pedro del Pinatar.</strong> Plaza de la Constituciónin korttelit sopivat keskustassa asiointiin. Lo Pagánin sataman tuntumasta pääset kävellen Villananitosin ja La Puntican rannoille. Jos haluat myös Välimeren rannalle Torre Derribadaan, suunnittele matka sinne erikseen. <a href="#kartta-san-pedro-del-pinatar">Avaa San Pedro del Pinatarin kartta</a> · <a href="/kohteet/san-pedro-del-pinatar/">San Pedro del Pinatarin kohdeopas</a></p>
+        <p>Tarkista ennen varausta kävelyreitti lähimpään ruokakauppaan, rannalle ja paluusuunnan pysäkille. Lisää kohteita löydät <a href="/espanja-ilman-autoa/">Espanja ilman autoa -oppaasta</a>.</p>`,
       },
     ],
   },
