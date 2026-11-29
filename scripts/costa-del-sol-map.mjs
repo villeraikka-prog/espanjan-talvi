@@ -6,6 +6,14 @@ const airportTrains = "https://www.aena.es/en/malaga-costa-del-sol/getting-there
 const cercanias = "https://www.renfe.com/es/es/cercanias/cercanias-malaga/mapas";
 const c1Timetable = "https://siu.ctmam.ctan.es/es/horarios_lineas_tabla.php?linea=160";
 
+
+const torremolinosCenter = "https://turismotorremolinos.es/es/descubre/areas/zona-centro/";
+const torremolinosAlamos = "https://turismotorremolinos.es/es/descubre/areas/los-alamos-area/";
+const torremolinosCarihuela = "https://turismotorremolinos.es/es/descubre/areas/la-carihuela-area/";
+const benalmadenaGuide = "https://www.thisisbenalmadena.travel/blog/post/que-ver-en-benalmdena-en-uno-dos-o-tres-das-rutas-para-descubrirla-a-tu-ritmo/";
+const benalmadenaBeaches = "https://en.thisisbenalmadena.travel/things-to-do/beaches/?page=1";
+const benalmadenaBus = "https://www.benalmadena.es/transporte-urbano/";
+
 const centroAlameda = {
   id: "centro-alameda",
   name: "Málaga Centro-Alameda",
@@ -23,13 +31,33 @@ const fuengirolaStation = {
   links: [[fuengirolaProfile, "Fuengirolan kohdeopas"], [c1Timetable, "C1-junan aikataulu"]],
 };
 
+
+const torremolinosStation = {
+  id: "asema",
+  name: "Torremolinos, Plaza de la Nogalera",
+  kind: "transfer",
+  category: "Asema ja majoitusalue",
+  coordinates: [-4.49956, 36.62258],
+  description: "C1 pysähtyy keskustassa Plaza de la Nogaleran alla. Majoitu aseman tai Calle San Miguelin tuntumaan, jos käyt usein junalla ja haluat palvelut kävelymatkan päähän.",
+  links: [[torremolinosCenter, "Torremolinosin keskustan opas"], [c1Timetable, "C1-junan aikataulu"]],
+};
+const arroyoStation = {
+  id: "arroyo-de-la-miel",
+  name: "Benalmádena–Arroyo de la Miel",
+  kind: "transfer",
+  category: "Asema ja majoitusalue",
+  coordinates: [-4.53652, 36.59908],
+  description: "C1 pysähtyy Arroyo de la Mielin keskustassa. Aseman ympäristö sopii junaretkiin ja päivittäiseen asiointiin. Rannalta palatessa tarkista nousu tai paikallisbussi, esimerkiksi M-103:n reitti.",
+  links: [[benalmadenaGuide, "Benalmádenan virallinen matkaopas"], [c1Timetable, "C1-junan aikataulu"], [benalmadenaBus, "Benalmádenan paikallisbussit"]],
+};
+
 // Extents match the IGNBaseTodo WMS exports in EPSG:4326, with longitude first.
 const views = [
   {
-    id: "yleiskuva", label: "Yleiskuva", image: "overview", title: "Lentoasema ja C1-junan pääteasemat",
+    id: "yleiskuva", label: "Yleiskuva", image: "overview", title: "Lentoasema ja C1-asemat",
     bounds: [-4.704, 36.511, -4.367, 36.753], dimensions: [1000, 900],
-    alt: "Málaga koillisessa, sen lentoasema kaupunkien välissä ja Fuengirola lounaassa.",
-    intro: "Málagan lentoasema on samalla lähijunalinjalla kuin Málagan keskusta ja Fuengirola. Katso junan määränpää ennen junaan nousua.",
+    alt: "Málaga koillisessa, lentoasema ja Torremolinos sekä Benalmádena välissä ja Fuengirola lounaassa.",
+    intro: "C1 yhdistää lentoaseman Málagan keskustaan, Torremolinosiin, Benalmádenaan ja Fuengirolaan. Lentoasemalta Torremolinosiin ja Benalmádenaan lähdet Fuengirolan suuntaan.",
     places: [
       {
         id: "lentoasema",
@@ -41,6 +69,8 @@ const views = [
       },
       centroAlameda,
       fuengirolaStation,
+      { ...torremolinosStation, id: "torremolinos", offset: [16, -3], links: [["#kartta-torremolinos", "Torremolinosin lähikartta"], ...torremolinosStation.links] },
+      { ...arroyoStation, id: "benalmadena", offset: [-17, 12], links: [["#kartta-benalmadena", "Benalmádenan lähikartta"], ...arroyoStation.links] },
     ],
   },
   {
@@ -133,6 +163,137 @@ const views = [
         offset: [24, 6],
         description: "Pitkä rantavyöhyke keskustasta pohjoiseen. Valitse rannan osuus ensin ja tarkista vasta sitten kävely lähimmälle C1-asemalle sekä arjen ostoksille.",
         links: [[fuengirolaProfile, "Fuengirolan kohdeopas"], ["https://mapas.fuengirola.es/es/playas-de-fuengirola/resource/r/playa-los-boliches-las-gaviotas", "Los Bolichesin rantatiedot"]],
+      },
+    ],
+  },
+  {
+    id: "torremolinos", label: "Torremolinos", image: "torremolinos", title: "Torremolinosin C1-asemat ja ranta-alueet",
+    bounds: [-4.531, 36.600, -4.425, 36.657], dimensions: [1200, 800],
+    alt: "C1-asemat sisämaassa Los Álamosista El Pinilloon. Rannikolla ovat Los Álamosin ranta, El Bajondillo ja La Carihuela.",
+    intro: "Valitse keskusta, jos käyt usein junalla. El Bajondillo ja La Carihuela sopivat rantapainotteiseen lomaan. Keskustan ja rannan välisellä kävelyllä on korkeuseroa.",
+    places: [
+      { ...torremolinosStation, offset: [16, -24] },
+      {
+        id: "los-alamos-asema",
+        name: "Los Álamosin juna-asema",
+        kind: "transfer",
+        coordinates: [-4.48549, 36.64478],
+        offset: [20, -16],
+        description: "Katso tämä C1-pysäkki, jos yövyt Los Álamosin alueella. Tarkista kävelyreitti erikseen, sillä samanniminen ranta on rannikon puolella ja sen sisäänkäyntejä on useita.",
+        links: [[c1Timetable, "C1-junan aikataulu"], [torremolinosAlamos, "Los Álamosin alueopas"]],
+      },
+      {
+        id: "la-colina",
+        name: "La Colinan juna-asema",
+        kind: "transfer",
+        coordinates: [-4.49260, 36.64190],
+        offset: [-9, -14],
+        description: "La Colina palvelee keskustan pohjoispuolen asuinkortteleita. Jos majoituksesi on Los Álamosin ja Playamarin suunnalla, vertaa tätä asemaa Los Álamosin asemaan osoitteen perusteella.",
+        links: [[c1Timetable, "C1-junan aikataulu"], [torremolinosAlamos, "Los Álamosin alueopas"]],
+      },
+      {
+        id: "montemar-alto",
+        name: "Montemar Alton juna-asema",
+        kind: "transfer",
+        coordinates: [-4.50950, 36.61365],
+        offset: [-3, -37],
+        description: "C1-asema Parque de la Baterían tuntumassa. Jos majoitut Montemarin ja La Carihuelan välissä, tarkista nousu rannalta asemalle ennen kuin valitset tämän pysäkin.",
+        links: [[c1Timetable, "C1-junan aikataulu"], [torremolinosCarihuela, "La Carihuelan alueopas"]],
+      },
+      {
+        id: "el-pinillo",
+        name: "El Pinillon juna-asema",
+        kind: "transfer",
+        coordinates: [-4.51536, 36.60986],
+        offset: [-18, -10],
+        description: "Torremolinosin C1-pysäkki Benalmádenan puoleisissa asuinkortteleissa. Valitse se majoitusosoitteen perusteella ja tarkista kävely rannalle erikseen.",
+        links: [[c1Timetable, "C1-junan aikataulu"], ["https://turismotorremolinos.es/es/planifica/alojamiento/", "Torremolinosin majoitusopas"]],
+      },
+      {
+        id: "el-bajondillo",
+        name: "El Bajondillo",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-4.49587, 36.61981],
+        offset: [45, 1],
+        description: "Rantamajoituksen vaihtoehto keskustan alapuolella. Kaupungin oppaan mukaan rannalle pääsee keskustasta katuja ja portaita pitkin. Tarkista paluureitin nousu etenkin laukkujen kanssa.",
+        links: [["https://turismotorremolinos.es/es/descubre/areas/el-bajondillo-area/", "El Bajondillon alueopas"]],
+      },
+      {
+        id: "la-carihuela",
+        name: "La Carihuela",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-4.50436, 36.60728],
+        offset: [22, 3],
+        description: "Valitse majoitus rantakadun ja palveluiden tuntumasta, jos haluat tehdä päivän tavalliset matkat jalan. Junamatkaa varten tarkista reitti rannalta asemalle erikseen.",
+        links: [[torremolinosCarihuela, "La Carihuelan alueopas"], ["https://turismotorremolinos.es/es/descubre/lugares-de-interes/la-senda-litoral/", "Senda Litoralin rantareitti"]],
+      },
+      {
+        id: "los-alamos-ranta",
+        name: "Playa de Los Álamos",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-4.48221, 36.63787],
+        offset: [33, 8],
+        description: "Pitkä ranta keskustasta koilliseen. Jos valitset majoituksen täältä, katso sekä kävelyreitti rannalle että yhteys Los Álamosin tai La Colinan asemalle.",
+        links: [[torremolinosAlamos, "Los Álamosin alueopas"], ["https://turismotorremolinos.es/es/descubre/playas/playas-accesibles/", "Kaupungin rantojen esteettömyystiedot"]],
+      },
+    ],
+  },
+  {
+    id: "benalmadena", label: "Benalmádena", image: "benalmadena", title: "Benalmádenan C1-asemat ja rantatukikohdat",
+    bounds: [-4.589, 36.564, -4.491, 36.616], dimensions: [1200, 800],
+    alt: "Torremuelle lännessä, Arroyo de la Miel sisämaassa ja Puerto Marina Benalmádenan rannikon itäpäässä.",
+    intro: "Arroyo de la Miel sopii, kun haluat junan ja keskustan palvelut lähelle. Rantapäiviin sopivat Puerto Marinan sekä Santa Anan ja Bil Bilin korttelit. Tarkista rantamajoituksesta paluureitti asemalle.",
+    places: [
+      { ...arroyoStation, offset: [-15, -25] },
+      {
+        id: "torremuelle",
+        name: "Torremuellen juna-asema",
+        kind: "transfer",
+        coordinates: [-4.56708, 36.58230],
+        offset: [-15, -17],
+        description: "Benalmádenan läntinen C1-asema. Valitse se Torremuellen majoitukseen osoitteen perusteella. Suunnittele Puerto Marinaan oma yhteys ja katso paikallisbussin reitti.",
+        links: [[c1Timetable, "C1-junan aikataulu"], [benalmadenaBus, "Benalmádenan paikallisbussit"]],
+      },
+      {
+        id: "puerto-marina",
+        name: "Puerto Marina",
+        kind: "stay",
+        coordinates: [-4.51220, 36.59610],
+        offset: [24, 1],
+        description: "Satamatukikohta ravintoloiden ja rantakadun äärellä. Jos saavut C1-junalla, tarkista jatkoyhteys satamaan ja paluumatka asemalle ennen varausta.",
+        links: [["https://www.thisisbenalmadena.travel/descubre/puerto-deportivo/", "Puerto Marinan opas"], [benalmadenaBus, "Benalmádenan paikallisbussit"]],
+      },
+      {
+        id: "santa-ana",
+        name: "Playa de Santa Ana",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-4.52347, 36.59208],
+        offset: [17, 15],
+        description: "Hiekkaranta Puerto Marinan suunnan ja Bil Bilin välissä. Rantamajoitusta vertaillessa katso kävely rannalle ja ostoksille sekä pysäkki, jolta palaat asemalle.",
+        links: [[benalmadenaBeaches, "Benalmádenan rantaopas"]],
+      },
+      {
+        id: "bil-bil",
+        name: "Playa de Bil Bil",
+        kind: "beach",
+        category: "Ranta ja majoitusalue",
+        coordinates: [-4.52822, 36.58938],
+        offset: [-10, 27],
+        description: "Ranta Castillo El Bil Bilin vieressä. Täältä voit kulkea rantakatua kohti Santa Anaa. Vertaa rannalta ja Arroyo de la Mielistä löytyviä majapaikkoja sen mukaan, käytätkö useammin rantaa vai junaa.",
+        links: [["https://en.thisisbenalmadena.travel/explore/3-benalmadenas/benalmadena-costa/", "Benalmádena Costan alueopas"], [benalmadenaBeaches, "Benalmádenan rantaopas"]],
+      },
+      {
+        id: "playa-bonita",
+        name: "Playa Bonita",
+        kind: "beach",
+        coordinates: [-4.56188, 36.57906],
+        offset: [15, 19],
+        description: "Torremuellen suunnan suojaisa ranta. Jos majoitut läntisellä rannikolla, tarkista reitti rannan sisäänkäynniltä omalle pysäkillesi.",
+        links: [["https://www.thisisbenalmadena.travel/listing/playa-bonita/25351102/", "Playa Bonitan rantatiedot"], [benalmadenaBus, "Benalmádenan paikallisbussit"]],
       },
     ],
   },

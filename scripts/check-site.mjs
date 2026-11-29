@@ -179,11 +179,13 @@ assert.match(sunMapPage, /<link rel="stylesheet" href="\/assets\/costa-blanca-ma
 assert.match(sunMapPage, /<script type="module" src="\/assets\/costa-blanca-map\.mjs"><\/script>/);
 assert.match(sunMapPage, /https:\/\/creativecommons\.org\/licenses\/by\/4\.0\//);
 assert.ok(sunMapPage.includes('href="/?kohteet=malaga,fuengirola#comparison-app"'));
-assert.equal((sunMapPage.match(/data-map-panel\b/g) || []).length, 3);
+assert.equal((sunMapPage.match(/data-map-panel\b/g) || []).length, 5);
 for (const [view, image, points] of [
-  ["yleiskuva", "overview", ["lentoasema", "centro-alameda", "asema"]],
+  ["yleiskuva", "overview", ["lentoasema", "centro-alameda", "asema", "torremolinos", "benalmadena"]],
   ["malaga", "malaga", ["maria-zambrano", "centro-alameda", "vanhakaupunki", "la-malagueta", "pedregalejo"]],
   ["fuengirola", "fuengirola", ["asema", "los-boliches-asema", "keskusta", "playa-fuengirola", "los-boliches-ranta"]],
+  ["torremolinos", "torremolinos", ["asema", "los-alamos-asema", "la-colina", "montemar-alto", "el-pinillo", "el-bajondillo", "la-carihuela", "los-alamos-ranta"]],
+  ["benalmadena", "benalmadena", ["arroyo-de-la-miel", "torremuelle", "puerto-marina", "santa-ana", "bil-bil", "playa-bonita"]],
 ]) {
   const panelId = `kartta-${view}`;
   const start = sunMapPage.indexOf(`<section id="${panelId}" class="coast-map-panel" data-map-panel`);
@@ -197,9 +199,15 @@ for (const [view, image, points] of [
     assert.ok(panel.includes(`href="#${id}" class="coast-map-pin"`), `Missing map marker: ${id}`);
     const cardStart = panel.indexOf(`<article id="${id}" class="coast-map-card`);
     assert.ok(cardStart > 0, `Map marker needs a static detail card: ${id}`);
-    if (view !== "yleiskuva") {
-      const card = panel.slice(cardStart, panel.indexOf("</article>", cardStart));
+    const card = panel.slice(cardStart, panel.indexOf("</article>", cardStart));
+    if (view === "malaga" || view === "fuengirola") {
       assert.ok(card.includes(`href="/kohteet/${view}/"`), `Map card must link to the destination guide: ${id}`);
+    }
+    if (view === "torremolinos" || view === "benalmadena") {
+      const guideHost = view === "torremolinos" ? "turismotorremolinos.es" : "thisisbenalmadena.travel";
+      const isRailCard = card.includes("coast-map-kind--transfer");
+      if (isRailCard) assert.match(card, /horarios_lineas_tabla\.php\?linea=160/, `C1 station must link to the timetable: ${id}`);
+      else assert.ok(card.includes(guideHost), `Map card must link to the official guide: ${id}`);
     }
   }
 }
