@@ -1,3 +1,4 @@
+import { economyBookingsLink } from "./economybookings-link.mjs";
 import { renderInterhomeLink } from "./interhome-links.mjs";
 
 export function guideComparisonHref(month, destinationIds) {
@@ -30,7 +31,8 @@ export const costaBlancaArticles = [
         id: "lentoasemalta",
         heading: "Lentoasemalta pohjoiseen tai etelään",
         html: `<p>Alicante–Elchen lentoasemalta C6 vie Alicanten keskustaan. Jos olet menossa ratikan radan varrelle, pääset C6:lla Lucerosin vaihtopaikalle. Torreviejaan on oma suora bussi lentoasemalta. Tarkista oma linja ennen kuin nouset kyytiin. <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">Aenan lentokenttäbussit</a> · <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Bussi ja taksi Torreviejaan</a> · <a href="#kartta-yleiskuva">Katso lentoasema ja vaihtopaikat kartalta</a></p>
-        <p>Jos loma on lyhyt ja lento saapuu myöhään, tarkista ensin kentältä majapaikkaan pääsy sillä kellonajalla. Kun vaihto osuu keskelle kaupunkia ja laukkuja on paljon, majoituksen sijainti lähellä saapumispysäkkiä voi ratkaista valinnan.</p>`,
+        <p>Jos loma on lyhyt ja lento saapuu myöhään, tarkista ensin kentältä majapaikkaan pääsy sillä kellonajalla. Kun vaihto osuu keskelle kaupunkia ja laukkuja on paljon, majoituksen sijainti lähellä saapumispysäkkiä voi ratkaista valinnan.</p>
+        <p>Jos aiot käydä useammalla paikkakunnalla, voit vertailla vuokra-autoja Alicante–Elchen lentoasemalta (ALC). Tarkista myös, paljonko pysäköinti maksaa majoituksen lähellä. ${economyBookingsLink}.</p>`,
       },
       {
         id: "paivaretket",

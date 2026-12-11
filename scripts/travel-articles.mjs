@@ -1,4 +1,5 @@
 import { costaBlancaArticles, seasonalTravelArticles } from "./travel-guide-expansion.mjs";
+import { economyBookingsLink } from "./economybookings-link.mjs";
 import { renderInterhomeLink } from "./interhome-links.mjs";
 
 export const articleDirectoryRoute = "/artikkelit/";
@@ -100,7 +101,8 @@ export const travelArticles = [
         id: "taksi",
         heading: "Taksi ja ennakkoon varattu kyyti",
         html: `<p>Katso <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/taxi.html">Aenan ohje lentoaseman viralliselle taksipalvelulle</a>. Pyydä arvio koko kyydistä tarkkaan osoitteeseen ja kerro matkustajien sekä matkatavaroiden määrä. Jos tarvitset lastenistuimen tai esteettömän auton, varmista saatavuus ennen lähtöä.</p>
-        <p>Jos varaat kyydin etukäteen, tarkista vahvistuksesta kohtaamispaikka, lennon viivästymisehto ja kokonaishinta. Yksin matkustavalle suora bussi on luonteva ensimmäinen vaihtoehto, jos sen lähtö sopii lentoon. Useamman matkustajan kannattaa verrata bussilippujen ja mahdollisen jatkokyydin yhteishintaa koko seurueen taksimatkaan.</p>`,
+        <p>Jos varaat kyydin etukäteen, tarkista vahvistuksesta kohtaamispaikka, lennon viivästymisehto ja kokonaishinta. Yksin matkustavalle suora bussi on luonteva ensimmäinen vaihtoehto, jos sen lähtö sopii lentoon. Useamman matkustajan kannattaa verrata bussilippujen ja mahdollisen jatkokyydin yhteishintaa koko seurueen taksimatkaan.</p>
+        <p>Jos tarvitset autoa myös perillä, valitse noutopaikaksi Alicante–Elchen lentoasema (ALC). Tarkista vuokrahinnan lisäksi vakuuden määrä ja myöhäisen noudon ehdot. ${economyBookingsLink}.</p>`,
       },
       {
         id: "paluumatka",
