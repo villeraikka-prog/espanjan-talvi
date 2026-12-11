@@ -879,6 +879,13 @@ body:not(.comparison-body) .breadcrumbs { margin-top: 1.2rem; margin-bottom: 1.4
 .comparison-place__actions button[data-selected="true"] { background: #14515a; border-color: #14515a; color: #fff; }
 .comparison-place__actions button:disabled { color: #53665e; background: #edf0ea; cursor: not-allowed; }
 .comparison-expand { margin-top: .75rem; padding: .45rem .8rem; }
+.comparison-stays {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .05rem 1rem;
+  margin-block: .85rem 1rem; padding: .25rem clamp(.75rem, 2vw, 1.15rem);
+  border: 1px solid var(--sage-link-line); border-radius: 10px; background: var(--sage-link-bg);
+}
+.comparison-stays a { display: block; min-height: 44px; align-content: center; padding-block: .5rem; font-size: .96rem; font-weight: 700; line-height: 1.4; }
+.comparison-stays__label { color: var(--ink-soft); font-size: .8rem; }
 .selected-destination-panel { margin-block: 1rem 1.35rem; padding: .25rem .7rem; border: 1px solid var(--comparison-line); border-radius: 10px; background: #fffdf7; }
 .selected-destination-panel > summary { min-height: 44px; padding-block: .55rem; color: var(--green); font-weight: 700; cursor: pointer; }
 .selected-destination-panel .selected-destination { border: 0; }
