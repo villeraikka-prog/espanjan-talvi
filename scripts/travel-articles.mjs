@@ -115,7 +115,7 @@ export const travelArticles = [
     pageTitle: "Costa Blanca vai Aurinkorannikko? Vertaa lomakohteita",
     description: "Vertaa Costa Blancaa ja Aurinkorannikkoa rantaloman, autottoman matkan ja pidemmän oleskelun kannalta. Katso konkreettiset tukikohdat kummaltakin rannikolta.",
     topic: "Kohteen valinta",
-    lede: "Valitse Aurinkorannikolta Málagan ja Fuengirolan junakäytävä, jos haluat yhdistää rantatukikohdan, kaupunkiretket ja junan lentoasemalle. Costa Blancalla Alicante on hyvä lähtökohta kaupunkiin ja ratikkaretkille, Torrevieja taas suuntaa loman enemmän rantaan ja oman majoitusalueen arkeen.",
+    lede: "Aurinkorannikolla voit yöpyä rannan tuntumassa ja kulkea junalla Málagaan tai lentoasemalle. Costa Blancalla Alicante sopii kaupunkilomaan ja ratikkaretkille, Torrevieja rantapäiviin ja kävelyille.",
     sections: [
       {
         id: "tukikohta",
@@ -154,7 +154,7 @@ export const travelArticles = [
     pageTitle: "Aurinkorannikko ilman autoa – juna-asemat, bussit ja rannat kartalla",
     description: "Löydä asemat, bussipysäkit, rannat ja käveltävät majoitusalueet Manilvan rannikolta Nerjaan.",
     topic: "Aurinkorannikko",
-    lede: "Málagan lentoasemalta pääset C1-junalla Málagaan, Torremolinosiin, Benalmádenaan ja Fuengirolaan. Marbellaan, San Pedro Alcántaraan, Esteponaan ja Nerjaan voit etsiä lentoasemabussia. Esteponasta voit jatkaa M-240:llä Casares Costaan ja Manilvan rannikolle. La Cala de Mijasiin vaihdat bussiin Fuengirolassa. Rincón de la Victoriaan, Torre del Mariin ja Torrox Costaan kulkee bussi Málagasta. Valitse kartalta pysäkki ja tarkista reitti majapaikkaan ja rannalle.",
+    lede: "Málagan lentoasemalta pääset C1-junalla Fuengirolaan asti. Muille rannikon alueille kulkee busseja. Katso oppaasta, missä vaihdat ja miten pääset pysäkiltä majoitukselle.",
     sections: [
       {
         id: "lentoasemalta-perille",
@@ -188,7 +188,7 @@ export const travelArticles = [
     pageTitle: "Costa Cálida ilman autoa – bussit ja rannat kartalla",
     description: "Suunnittele Costa Cálidan matka ilman autoa. Katso lentoasemayhteydet, bussipysäkit, majoitusalueet ja rannat kuudessa rannikon kohteessa.",
     topic: "Costa Cálida",
-    lede: "Costa Cálidalla voit yhdistää kaupunkipäivät Cartagenassa, Mar Menorin rannat ja läntisen rannikon Puerto de Mazarrónissa ja Águilasissa. Katso, miten pääset Murcian lentoasemalta rannikolle ja mistä löydät majapaikan, josta pääset kävellen rannalle ja bussille.",
+    lede: "Katso, miten pääset Murcian lentoasemalta Cartagenaan ja Costa Cálidan rannoille. Kartoista näet, missä voit yöpyä kävelymatkan päässä rannasta ja bussipysäkistä.",
     sections: [
       {
         id: "lentoasemalta-perille",

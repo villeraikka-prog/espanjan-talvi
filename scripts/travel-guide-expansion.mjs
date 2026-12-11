@@ -11,7 +11,7 @@ export const costaBlancaArticles = [
     pageTitle: "Costa Blancan matkaopas – missä majoittua ja miten liikkua?",
     description: "Valitse tukikohta Costa Blancalta. Vertaa Alicantea, Torreviejaa ja lähikohteita rantojen, päiväretkien ja autottoman liikkumisen kannalta.",
     topic: "Costa Blanca",
-    lede: "Alicante sopii, jos haluat yhdistää kaupungin, rannan ja ratikkaretken. Torrevieja toimii, jos loma pyörii oman rannan ja kävelyreittien ympärillä. Valitse tukikohta sen mukaan, minne aiot kulkea useimmin.",
+    lede: "Yhdistä Alicantessa kaupunkiloma, ranta ja ratikkaretket. Valitse Torrevieja, jos haluat viettää päivät rannalla ja kävellä rantareiteillä.",
     quickGuide: {
       id: "mika-kohde",
       heading: "Valitse tukikohta loman mukaan",
@@ -57,7 +57,7 @@ export const costaBlancaArticles = [
     pageTitle: "Alicante ilman autoa – majoitusalueet, TRAM ja päiväretki",
     description: "Suunnittele Alicanten loma ilman vuokra-autoa. Valitse keskusta tai Playa de San Juan, löydä lentokenttäbussi ja kokeile kahden päivän ohjelmaa.",
     topic: "Costa Blanca",
-    lede: "Valitse Lucerosin tai vanhankaupungin tuntuma, jos päivät kuluvat kaupungissa ja retkillä. Majoitu Playa de San Juanin lähelle, jos tärkein reittisi on majapaikasta rannalle.",
+    lede: "Majoitu Lucerosin tai vanhankaupungin lähelle, jos aiot kulkea keskustassa ja tehdä päiväretkiä. Playa de San Juan sopii, jos haluat rannalle kävellen.",
     quickGuide: {
       id: "majoitus",
       heading: "Kolme toimivaa majoitusaluetta",
@@ -99,7 +99,7 @@ export const costaBlancaArticles = [
     pageTitle: "Missä majoittua Torreviejassa ilman autoa? Kolme majoitusaluetta",
     description: "Vertaa Torreviejan keskustaa, Los Locosia ja La Mataa ilman autoa. Katso alueet kartalta ja suunnittele matka bussiasemalta majapaikkaan.",
     topic: "Costa Blanca",
-    lede: "Ensimmäiselle autottomalle lomalle valitsisin keskustan tai Playa del Curan. Los Locos sopii rannan ympärille rakennettuun lomaan. La Mata on oma tukikohtansa, josta keskustakäynnit kannattaa suunnitella erikseen.",
+    lede: "Ensimmäiselle autottomalle lomalle sopivat keskusta ja Playa del Cura. Los Locos ja La Mata sopivat rantapäiviin. La Matasta kannattaa suunnitella matkat keskustaan etukäteen.",
     quickGuide: {
       id: "alueet",
       heading: "Keskusta, Los Locos vai La Mata?",

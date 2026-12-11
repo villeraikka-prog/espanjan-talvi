@@ -163,7 +163,7 @@ function renderCarFreeGuide(destinations, photo) {
     ${renderHeader(route)}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs("Espanja ilman autoa")}
-      <div class="editorial-hero guide-hero"><header class="page-heading"><p class="eyebrow">Liikkuminen 24 kohteessa</p><h1>Espanja ilman autoa: kohteet, yhteydet ja päiväretket</h1><p class="lede">Valitse viikon lomalla majoitus lähellä rantaa tai nähtävyyksiä. Pidemmällä oleskelulla mieti myös kauppamatkoja ja muita arjen reittejä. Tarkista jo ennen varausta, miten pääset lentoasemalta majoitukselle.</p><p class="page-date">Reittiesimerkit tarkistettu ${travelGuideSourcesCheckedOn}</p></header>${renderImage(photo, { className: "guide-photo", eager: true })}</div>
+      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Liikkuminen 24 kohteessa</p><h1>Espanja ilman autoa: kohteet, yhteydet ja päiväretket</h1><p class="lede">Vertaa, missä pärjäät kävellen ja minne pääset bussilla tai junalla. Tarkista jo ennen varausta, miten pääset lentoasemalta majoitukselle.</p><p class="page-date">Reittiesimerkit tarkistettu ${travelGuideSourcesCheckedOn}</p></header>${renderImage(photo, { eager: true })}</div>
       <div class="article-layout"><article class="prose">
         <section id="mista-aloittaa"><h2>Mikä kohde sopii matkalle ilman autoa?</h2>
           <p>Valitse Alicante, jos haluat yhdistää kaupunkiloman ja ratikkaretket. Málagasta on helppo suunnitella museo- ja junapäiviä. Fuengirola sopii rantatukikohdaksi, ja Valenciassa voit yhdistää keskustan, puiston ja rannan joukkoliikenteellä.</p>
@@ -206,7 +206,7 @@ function renderAlicanteTorreviejaGuide(photo) {
     ${renderHeader("")}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs("Alicante vai Torrevieja?")}
-      <div class="editorial-hero guide-hero"><header class="page-heading"><p class="eyebrow">Costa Blanca</p><h1>Alicante vai Torrevieja?</h1><p class="lede">Alicantessa voit yhdistää vanhankaupungin, museot ja ratikkaretket. Torrevieja sopii rannoista, rantakävelyistä ja laguuniretkistä kiinnostuneelle. Jos jäät pidemmäksi aikaa, tarkista myös, mitä palveluita ja yhteyksiä omassa kaupunginosassasi on.</p><p class="page-date">Matkailulähteet ja lentoasemayhteydet tarkistettu ${travelGuideSourcesCheckedOn}</p></header>${renderImage(photo, { className: "guide-photo", eager: true })}</div>
+      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Costa Blanca</p><h1>Alicante vai Torrevieja?</h1><p class="lede">Alicantessa voit yhdistää vanhankaupungin, museot ja ratikkaretket. Torreviejassa voit viettää päivän rannalla tai lähteä kävelylle suolalaguuneille.</p><p class="page-date">Matkailulähteet ja lentoasemayhteydet tarkistettu ${travelGuideSourcesCheckedOn}</p></header>${renderImage(photo, { eager: true })}</div>
       <div class="article-layout"><article class="prose">
         <section id="pikaero"><h2>Nopea vertailu loman suunnitteluun</h2><div class="table-wrap" role="region" tabindex="0" aria-label="Alicanten ja Torreviejan matkavertailu"><table><thead><tr><th scope="col">Mieti tätä</th><th scope="col">Alicante</th><th scope="col">Torrevieja</th></tr></thead><tbody>
           <tr><th scope="row">Ranta</th><td>Postiguet vanhankaupungin tuntumassa tai Playa de San Juan erillisessä rantavyöhykkeessä.</td><td>Playa del Cura keskustassa, Los Locos rantakadun varrella tai La Mata pitkille kävelyille.</td></tr>
@@ -245,26 +245,26 @@ function renderArticleDirectory(photo) {
   return `${renderHead({ title, description, route, breadcrumb, type: "website" })}
   <body>
     ${renderHeader(route)}
-    <main id="sisalto" class="article-shell article-shell-narrow">
+    <main id="sisalto" class="article-shell article-shell-wide guide-directory">
       ${renderBreadcrumbs("Oppaat")}
-      <div class="editorial-hero guide-hero"><header class="page-heading"><h1>Espanjan matkaoppaat</h1><p class="lede">Vertaa matkakuukausia ja rannikoita. Kun kohde on valittu, löydät täältä myös reitit lentoasemalta, päiväretket ja vinkit autottomaan lomaan.</p></header>${renderImage(photo, { className: "guide-photo", eager: true })}</div>
+      <div class="editorial-hero page-hero"><header class="page-heading"><h1>Espanjan matkaoppaat</h1><p class="lede">Vertaa matkakuukausia ja rannikoita. Katso myös reitit lentoasemalta sekä vinkit päiväretkille ja autottomaan lomaan.</p></header>${renderImage(photo, { eager: true })}</div>
       <div class="prose section-first">
         <section id="matkan-suunnittelu">
           <h2>Matka-aika, rannikkokohteet ja saapuminen</h2>
-          <ul>
+          <ul class="guide-directory-grid" role="list">
             ${renderLinks(mainArticles)}
           </ul>
         </section>
         <section id="costa-blanca-oppaat">
           <h2>Costa Blanca</h2>
           <p><a href="/artikkelit/costa-blanca/#kartta">Avaa autottoman matkailijan kartta</a>.</p>
-          <ul>
+          <ul class="guide-directory-grid" role="list">
             ${renderLinks(costaBlancaArticles)}
           </ul>
         </section>
         <section id="lisaa-oppaita">
           <h2>Autoton matka ja pidempi oleskelu</h2>
-          <ul>
+          <ul class="guide-directory-grid" role="list">
             <li><a href="/espanja-ilman-autoa/">Espanja ilman autoa</a><p>Vertaa 24 kohteen käveltävyyttä, joukkoliikennettä ja lentoasemayhteyksiä.</p></li>
             <li><a href="/alicante-vai-torrevieja/">Alicante vai Torrevieja?</a><p>Vertaa kaupunkeja majoitusalueen, rantojen, liikkumisen ja vuodenajan perusteella.</p></li>
             <li><a href="/talvehtiminen-espanjassa/">Talvehtiminen Espanjassa</a><p>Valmistele 1–6 kuukauden oleskelu asunnon hausta käytännön järjestelyihin.</p></li>
@@ -345,7 +345,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     ${renderHeader("")}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs(title, parentLink)}
-      <div class="editorial-hero guide-hero"><header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p></header>${renderImage(photo, { className: "guide-photo", eager: true })}</div>${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}
+      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p></header>${renderImage(photo, { eager: true })}</div>${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}
       <div class="article-layout">
         <article class="prose">
           ${articleHtml}

@@ -338,7 +338,7 @@ export const DESTINATION_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen Benidormissa – kaupunkielämä, ulkoilu ja talven tapahtumat | Espanjaopas",
       description: "Benidormin talviprofiili esittelee tiiviin rantakaupungin, Serra Geladan reitit ja käytännön kysymykset asunnon sijainnista.",
-      introduction: "Ranta ja tiivis keskusta kohtaavat; rinteet vaikuttavat kävelymatkoihin.",
+      introduction: "Benidormissa ranta ja keskusta ovat lähekkäin. Jos haluat liikkua jalan, tarkista majoituksesi reitti rannalle. Lyhyelläkin matkalla voi olla jyrkkä mäki.",
     },
     practicalSummary: "Benidormin rantavyöhykkeen korkea ja tiivis rakentaminen eroaa selvästi pienemmistä rannikkokaupungeista. Keskustan palvelut ovat monin paikoin lähellä, mutta asunnon sijainti mäessä tai lomavyöhykkeen laidalla voi muuttaa kävelyn vaivattomuutta. TRAM d’Alacant yhdistää Benidormin pohjoiseen Costa Blancaan ja Alicanteen; tarkista vaihtojen ja pysäkin sopivuus kotiovelta.",
     fitGuidance: {
@@ -520,7 +520,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen Orihuela Costassa – rannikkoalueet ja arjen etäisyydet | Espanjaopas",
       description: "Orihuela Costan talviprofiili auttaa hahmottamaan hajautuneen rannikkoalueen rantoja, urbanisaatioita ja liikkumista.",
-      introduction: "Orihuela Costa ei ole yksi tiivis rantakaupunki vaan laaja rannikkoalue, jonka arki rakentuu eri urbanisaatioiden ja palvelukeskusten ympärille. Asunnon tarkka sijainti vaikuttaa sekä rantaan että kauppaan, joukkoliikenteeseen ja autontarpeeseen.",
+      introduction: "Orihuela Costa on laaja rannikkoalue, jossa rannat, asuinalueet ja ostoskeskukset ovat erillään. Tarkista majoituksen osoitteesta, pääsetkö rannalle ja ruokakauppaan kävellen tai bussilla.",
     },
     fitGuidance: {
       maySuit: "Alue voi sopia, jos haet eteläisen Costa Blancan rannikkoasumista ja valitset asunnon tietyn rannan tai palvelukeskuksen läheltä.",
@@ -587,7 +587,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen Guardamar del Segurassa – dyynit, mäntymetsä ja rannat | Espanjaopas",
       description: "Guardamarin talviprofiilissa korostuvat dyynit, mäntymetsä, pitkät rannat ja pienen kaupungin arjen mittakaava.",
-      introduction: "Guardamarissa luonto ei jää kaupungin ulkopuolelle: dyynit ja mäntymetsä muodostavat rannan ja keskustan väliin oman retkeilymaisemansa. Kohde sopii rauhallisempaa rannikkoympäristöä etsivälle, kunhan palvelut ja bussiyhteydet tarkistetaan valitusta osoitteesta.",
+      introduction: "Guardamarin keskustan ja rannan välissä on dyynejä ja mäntymetsää. Jos etsit rauhallista paikkaa pitkille kävelyille, tarkista myös kauppojen ja bussipysäkkien sijainti.",
     },
     fitGuidance: {
       maySuit: "Guardamar voi sopia, jos ulkoilet mielelläsi ja arvostat rannan lisäksi metsäisiä kävelyreittejä sekä maltillisen kokoista keskustaa.",
@@ -654,7 +654,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen Déniassa – satama, vanhakaupunki ja arjen palvelut | Espanjaopas",
       description: "Dénian talviprofiili kokoaa sataman, linnan, ruokakulttuurin, rannat ja käytännön liikkumisen yhteen.",
-      introduction: "Dénia on satamakaupunki, jonka arki ei rajaudu yhteen rantavyöhykkeeseen: vanhakaupunki, satama, markkinat ja eri rannat muodostavat omat kohteensa. Talvehtijalle se tarjoaa palveluja ja nähtävää, mutta osoite vaikuttaa siihen, mitä voi hoitaa kävellen.",
+      introduction: "Déniassa voit viettää päivän vanhassakaupungissa, satamassa tai rannalla. Tarkista majoituksen sijainti sen mukaan, haluatko useammin uimaan vai kävellen keskustan palveluihin.",
     },
     fitGuidance: {
       maySuit: "Dénia voi sopia, jos haluat yhdistää satamakaupungin arjen, vanhan keskustan ja ruokakulttuurin rannikko- ja luontoretkiin.",
@@ -729,7 +729,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen Jáveassa eli Xàbiassa – kolme keskusta ja rannikon maisemat | Espanjaopas",
       description: "Xàbian talviprofiili auttaa hahmottamaan vanhankaupungin, sataman ja Arenal-rannan erilliset keskukset sekä niiden väliset matkat.",
-      introduction: "Jávea, valencian kielellä Xàbia, rakentuu usean erillisen keskuksen ympärille: vanhakaupunki, satama ja Arenal-ranta tarjoavat erilaisen ympäristön. Rannikon maisemat ja Montgón läheisyys ovat vahvuuksia, mutta palvelut ja matkat kannattaa tarkistaa alueittain.",
+      introduction: "Jávean eli Xàbian vanhakaupunki, satama ja Arenal-ranta ovat eri alueilla. Valitse majoitus sen mukaan, haluatko lähelle rantaa, keskustaa vai Montgón ulkoilumaastoja.",
     },
     fitGuidance: {
       maySuit: "Xàbia voi sopia, jos haluat valita erikseen historiallisen keskustan, sataman tai rantakeskuksen ja arvostat rannikon luontoa.",
@@ -796,7 +796,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen Calpissa eli Calpessa – Peñón de Ifach, rannat ja palvelut | Espanjaopas",
       description: "Calpin talviprofiili vertailee Peñón de Ifachin luontoa, kaupunkirantoja, vanhaakaupunkia ja liikkumisen käytännön ehtoja.",
-      introduction: "Calpin maisemaa hallitsee Peñón de Ifach, mutta talvehtijan arki rakentuu myös Arenal-Bolin ja La Fossan rantavyöhykkeiden sekä vanhan keskustan ympärille. Palvelut ovat rannikon tuntumassa, mutta mäet ja etäisyydet tekevät asunnon sijainnista tärkeän.",
+      introduction: "Peñón de Ifach näkyy kauas Calpin rannoilta. Arenal-Bol, La Fossa ja vanhakaupunki sopivat erilaisiin oleskeluihin. Tarkista asunnolta kauppaan ja rannalle kulkevan reitin mäet.",
     },
     fitGuidance: {
       maySuit: "Calp voi sopia, jos haluat selvästi tunnistettavan luontomaamerkin, kaupunkirantoja ja riittävästi ravintola- sekä arkipalveluja samassa kunnassa.",
@@ -871,7 +871,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen Cartagenassa – roomalainen historia ja kaupunkipalvelut | Espanjaopas",
       description: "Cartagenan talviprofiili kokoaa historiallisen keskustan, rannat, paikallisen ruokakulttuurin ja alueelliset yhteydet.",
-      introduction: "Cartagena on Costa Cálidan selvästi kaupunkimaisin vaihtoehto: sataman ja historiallisen keskustan ympärille rakentuu arkea, jonka rinnalla on laaja roomalainen nähtävyyskokonaisuus. Rannat eivät kuitenkaan muodosta yhtä yhtenäistä lomakeskusta, joten asunnon sijainti ja kulkuyhteydet kannattaa arvioida erikseen.",
+      introduction: "Cartagenan satama, historiallinen keskusta ja roomalaiset nähtävyydet sopivat kaupunkilomaan. Jos haluat käydä usein rannalla, tarkista yhteydet majoitukselta erikseen.",
     },
     fitGuidance: {
       maySuit: "Cartagena voi sopia, jos arvostat museoita, kaupunkipalveluja ja historiaa yhtä paljon kuin merta ja haluat liikkua osan arjesta jalan tai bussilla.",
@@ -938,7 +938,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen Los Alcázaresissa – Mar Menorin rantapromenadi ja rauhallinen arki | Espanjaopas",
       description: "Los Alcázaresin talviprofiili tarkastelee Mar Menorin rantaa, pitkää promenadia, luontokohteita ja arjen etäisyyksiä.",
-      introduction: "Los Alcázaresissa rantaviiva on osa jokapäiväistä ympäristöä: kunnan matkailusivusto kuvaa noin 5,5 kilometrin promenadin, joka kulkee seitsemän rannan vierellä. Rantakävely ja kylämäinen rytmi ovat vahvuuksia, mutta talvehtijan kannattaa varmistaa palvelujen aukiolo sekä yhteydet oman majoituksen sijainnista.",
+      introduction: "Los Alcázaresin noin 5,5 kilometrin rantakatu kulkee seitsemän rannan vierellä. Jos jäät talveksi, tarkista kauppojen aukioloajat ja kulkuyhteydet majoitukselta.",
     },
     fitGuidance: {
       maySuit: "Kohde voi sopia, jos haluat asua Mar Menorin rannalla ja arvostat tasaista, rantaan tukeutuvaa kävely-ympäristöä enemmän kuin suuren kaupungin kulttuuri- tai yöelämätarjontaa.",
@@ -1014,7 +1014,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen San Pedro del Pinatarissa – suolajärvet, rannat ja arjen yhteydet | Espanjaopas",
       description: "San Pedro del Pinatarin talviprofiili yhdistää suojellun kosteikkoluonnon, kaksi rantaympäristöä ja käytännön palvelut.",
-      introduction: "San Pedro del Pinatarin omaleimaisin piirre on kahden vesialueen väliin sijoittuva luonto: kunnan rannat ulottuvat sekä Mar Menorille että Välimerelle, ja Salinasin alue tuo arkeen suolatasankoja sekä kosteikkoreittejä. Talvehtijan kannattaa sovittaa majoitus omaan rytmiin: luonnon äärellä oleminen ja palvelujen äärelle pääsy eivät aina tarkoita samaa sijaintia.",
+      introduction: "San Pedro del Pinatarissa on rantoja Mar Menorin ja Välimeren puolella. Salinasin alueella voit kävellä suolatasankojen ja kosteikkojen lomassa. Tarkista majoitusta valitessa myös matka kauppoihin.",
     },
     fitGuidance: {
       maySuit: "San Pedro del Pinatar voi sopia, jos haluat yhdistää rannikon, kävelyretket suojellussa kosteikossa ja pikkukunnan palvelut ilman suuren kaupungin mittakaavaa.",
@@ -1089,7 +1089,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen La Manga del Mar Menorissa – kaksi rannikkoa ja pitkät etäisyydet | Espanjaopas",
       description: "La Mangan talviprofiili auttaa hahmottamaan kahden meren välisen rannikkokaistaleen sijainteja, palvelukeskittymiä ja liikkumista.",
-      introduction: "La Manga ei ole tiivis kaupunki vaan noin 21 kilometrin mittainen kapea rannikkokaistale Mar Menorin ja Välimeren välissä. Kaksi erilaista rantaympäristöä on sen vetovoima, mutta sama pitkä muoto tekee osoitteesta ratkaisevan: ravintolat, kaupat ja kulkuyhteydet voivat olla kaukana toisistaan.",
+      introduction: "La Manga ulottuu noin 21 kilometriä Mar Menorin ja Välimeren välissä. Rannalle pääsee kummallakin puolella, mutta kaupat, ravintolat ja pysäkit voivat olla kaukana toisistaan.",
     },
     fitGuidance: {
       maySuit: "La Manga voi sopia, jos haluat valita asunnon kahden rantaviivan ympäristöstä ja viihdyt ulkoilun, merellisten maisemien ja rajattujen palvelukeskittymien äärellä.",
@@ -1231,7 +1231,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen Águilasissa – kaupunkirannat, kulttuuriperintö ja yhteydet | Espanjaopas",
       description: "Águilasin talviprofiili kokoaa rannat, teollisen ja merellisen historian, paikallisen ruoan sekä liikenteen ajankohtaiset rajaukset.",
-      introduction: "Águilas yhdistää kunnallisen matkailusivuston mukaan lukuisia rantoja ja poukamia varsinaiseen rannikkokaupunkiin. Kaupungin profiilia erottavat myös San Juanin linna ja vanha Hornillon malmilaituri. Talvehtijalle olennainen käytännön huomio on tarkistaa liikenneyhteydet tuoreista lähteistä: Renfe on ilmoittanut C2-linjan junaliikenteen korvautuvan ratatöiden aikana maantieliikenteellä.",
+      introduction: "Águilasissa voit kiertää poukamia ja rantoja sekä käydä San Juanin linnassa ja vanhalla Hornillon malmilaiturilla. Tarkista Renfeltä ennen lähtöä, miten ratatyöt vaikuttavat C2-yhteyteen.",
     },
     fitGuidance: {
       maySuit: "Águilas voi sopia, jos haluat kaupungin palveluja ja paikallishistoriaa rantojen rinnalle sekä arvostat rauhallisempia rannikkoretkiä.",
@@ -1329,7 +1329,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen Roquetas de Marissa – pitkä rannikko ja erilliset palvelukeskukset | Espanjaopas",
       description: "Roquetas de Marin talviprofiili tarkastelee pitkää rannikkoa, kunnan eri keskuksia, paikallista ruokaa ja osoitekohtaisia yhteyksiä.",
-      introduction: "Roquetas de Mar on rannikkokunta, ei yksi yhtenäinen rantakeskus. Kunnan matkailusivusto luettelee pitkän rannikon ja useita ranta-alueita; palveluja ja ravintoloita löytyy eri keskuksista, kuten Roquetasista, Aguadulcesta ja rannan urbanisaatioista. Talvehtijan kannattaa siksi valita asunto sen mukaan, missä päivittäiset palvelut ja sopiva bussipysäkki todella sijaitsevat.",
+      introduction: "Roquetas de Marin pitkällä rannikolla on monta majoitusaluetta, kuten Roquetasin keskusta ja Aguadulce. Valitse asunto sen mukaan, mistä pääset kävellen kauppaan, ravintoloihin ja bussipysäkille.",
     },
     fitGuidance: {
       maySuit: "Roquetas de Mar voi sopia, jos haluat valita useista rannikkoympäristöistä ja arvostat arjen palveluja ilman suurkaupungin mittakaavaa.",
@@ -1376,7 +1376,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen Verassa – historiallinen keskusta ja erillinen Vera Playa | Espanjaopas",
       description: "Veran talviprofiili erottaa sisämaan kaupunkikeskuksen Vera Playan rannikkoalueesta ja kokoaa reitti-, ranta- ja palvelutiedot.",
-      introduction: "Vera on kunta, jossa historiallinen kaupunkikeskus ja rannikon asutusalueet ovat eri paikkoja. Kunnan matkailusivusto nimeää rannikolta muun muassa Las Marinasin, Pueblo Lagunan, Puerto Reyn ja El Playazon sekä kertoo säännöllisestä bussista Vera Pueblon ja Vera Playan välillä. Kunnan majoitushakemisto antaa keskustan ja rantojen etäisyydestä noin seitsemän kilometrin esimerkin, mutta yksittäisen asunnon matka riippuu sen tarkasta sijainnista. Talvehtijalle ero vaikuttaa päivittäisiin kävelymatkoihin ja liikkumiseen.",
+      introduction: "Veran vanha keskusta on sisämaassa, ja rannalla on useita majoitusalueita, kuten Puerto Rey ja El Playazo. Vera Pueblon ja Vera Playan välillä kulkee bussi. Katso, missä suhteessa oma majapaikkasi on rantaan ja palveluihin.",
     },
     fitGuidance: {
       maySuit: "Vera voi sopia, jos haluat valita historiallisen pikkukaupunkikeskuksen ja rannikon väliltä ja arvostat sitä, että molemmat ympäristöt kuuluvat samaan kuntaan.",
@@ -1448,7 +1448,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen Murciassa – sisämaan kaupunkielämää, kulttuuria ja ratikka | Espanjaopas",
       description: "Murcian talviprofiili esittelee sisämaan kaupunkiarjen, kulttuurikohteet sekä bussi- ja raitiovaunuyhteydet ilman rannikkokaupungin oletusta.",
-      introduction: "Murcia on sisämaan kaupunki, joten täällä talvehtiminen tarkoittaa kaupunkiarkea eikä asumista rannan äärellä. Historiallisen keskustan nähtävyydet, ravintolat ja kauppapalvelut täydentyvät kaupungin pohjoisosaan kulkevalla raitiovaunulla ja kaupunkibusseilla. Jos meri on tärkeä osa päivittäistä oleskelua, suunnittele rannikkoretket erikseen; kaupungin valinta kannattaa tehdä keskustan ja sen oman palveluverkoston perusteella.",
+      introduction: "Murcia sopii kaupunkilomaan sisämaassa. Historiallisessa keskustassa on nähtävyyksiä, ravintoloita ja kauppoja. Kaupungin pohjoisosiin pääsee raitiovaunulla, ja rannalle voi suunnitella erillisen retken.",
     },
     fitGuidance: {
       maySuit: "Murcia voi sopia, jos etsit ympärivuotista sisämaan kaupunkia, jossa historialliset nähtävyydet, ravintolat ja julkisen liikenteen arki ovat rantaelämää tärkeämpiä.",
@@ -1471,7 +1471,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen Cádizissa – historiallinen niemimaa, rannat ja kaupunkibussit | Espanjaopas",
       description: "Cádizin talviprofiili erottaa historiallisen kaupungin maakunnan retkikohteista ja tarkastelee rantoja, arkipalveluja sekä liikkumista.",
-      introduction: "Cádiz on Atlantin ympäröimä historiallinen niemimaakaupunki, jossa vanhakaupunki, rantareitit ja uudemmat kaupunginosat ovat saman kunnan sisällä mutta erilaisia asuinympäristöjä. Keskusmarkkina, historialliset nähtävyydet ja kaupungin tapahtumakalenteri tuovat sisältöä pidempäänkin oleskeluun. Maakunnan valkoiset kylät ja muut retkikohteet eivät ole osa kaupungin käveltävää arkea; valitse asunto sen mukaan, haluatko asua vanhassa keskustassa vai rantojen ja uudempien alueiden tuntumassa.",
+      introduction: "Cádizin vanhassakaupungissa voit kiertää nähtävyyksiä ja käydä kauppahallissa. Jos haluat aloittaa päivät rantakävelyllä, katso majoitusta myös uudempien rantakaupunginosien puolelta.",
     },
     fitGuidance: {
       maySuit: "Cádiz voi sopia, jos arvostat merellistä historiallista kaupunkia, käveltävää vanhaa keskustaa ja kaupunkirantoja ilman suurkaupungin mittakaavaa.",
