@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { destinationTravelGuides, travelGuideSourcesCheckedOn } from "./destination-travel-guides.mjs";
 import { costaBlancaArticles } from "./travel-guide-expansion.mjs";
+import { renderInterhomeLink } from "./interhome-links.mjs";
 import { DESTINATION_ASSESSMENT_METHOD, DESTINATION_CATEGORY_LABELS, DESTINATION_PROFILE_CONTENT_RECORDS, DESTINATION_PROFILE_CONTENT_RECORDS_BY_ID, DESTINATION_RECORDS, DESTINATION_RECORDS_BY_ID, DESTINATION_REGIONS } from "../public/assets/destinations.mjs";
 import { DESTINATION_SCORE_CATEGORY_IDS, DESTINATION_SCORE_RECORDS_BY_ID } from "../public/assets/destination-scores.mjs";
 import { DESTINATION_SEA_TEMPERATURES, DESTINATION_STATIONS, noaaOisstCellUrl } from "../public/assets/area-comparison.mjs";
@@ -499,7 +500,7 @@ function renderMonthComparison(record, stationCoverage) {
         </article>`;
 }
 
-function renderTravelGuide(record, guide) {
+function renderTravelGuide(record, guide, accommodation) {
   const areas = guide.areas.map(([name, text]) => `<article><h3>${escapeHtml(name)}</h3><p>${escapeHtml(text)}</p></article>`).join("");
   const days = guide.days.map(([name, text], index) => `<li><strong>${index === 2 ? "Lisäpäivä" : `Päivä ${index + 1}`} · ${escapeHtml(name)}</strong><p>${escapeHtml(text)}</p></li>`).join("");
   const seasons = guide.seasons.map((text) => `<li>${escapeHtml(text)}</li>`).join("");
@@ -509,7 +510,7 @@ function renderTravelGuide(record, guide) {
   return `<section class="destination-profile-section" aria-labelledby="majoitusalueet">
         <div class="section-heading"><h2 id="majoitusalueet">Missä kannattaa majoittua?</h2></div>
         <div class="destination-fit-grid">${areas}</div>
-        <p class="small-note">${renderTravelSources(guide.areaSources)}</p>
+        <p class="small-note">${renderTravelSources(guide.areaSources)}</p>${accommodation}
         <h3 id="saapuminen">Lentoasemalta perille</h3>
         <p>${escapeHtml(guide.arrival)} ${arrivalLink}<a href="/espanja-ilman-autoa/">Vertaa muita kohteita ja yhteyksiä ilman autoa</a>.</p>
         <p class="small-note">${renderTravelSources(guide.arrivalSources)}</p>
@@ -541,6 +542,11 @@ function renderProfile(record) {
   const sea = record.seaSurface;
   const rent = record.rentalIndex;
   const travelGuide = destinationTravelGuides.get(record.id);
+  const accommodationLink = renderInterhomeLink(record.id, `kohde-${record.id}`);
+  const accommodation = accommodationLink
+    ? `
+        <p>Jos etsit asuntoa lyhyelle lomalle, tarkista saatavuus omille päivillesi ja katso sijainti kartalta. ${accommodationLink}.</p>`
+    : "";
   const localGuide = costaBlancaArticles.find(({ destinationId }) => destinationId === record.id);
   const page = travelGuide ?? record.profilePage;
   const stationCoverage = travelGuide && climate.station.role === "airport"
@@ -566,11 +572,11 @@ function renderProfile(record) {
         <header class="page-heading destination-profile-heading"><p class="eyebrow">${escapeHtml(record.region.name)} · ${escapeHtml(record.placeType)}</p><h1>${escapeHtml(record.name)}</h1><p class="lede">${escapeHtml(page.introduction)}</p><a class="profile-link" href="#kuukausivertailu">Vertaa matkakuukausia</a></header>
         ${renderImage(record.image, { eager: true })}
       </div>
-      ${travelGuide ? renderTravelGuide(record, travelGuide) + "\n      " : ""}${renderAssessments(record)}
+      ${travelGuide ? renderTravelGuide(record, travelGuide, accommodation) + "\n      " : ""}${renderAssessments(record)}
       ${renderHighlights(record)}
       ${renderClaims(record) ? `<section class="destination-profile-section" aria-labelledby="${record.id}-daily-title"><div class="section-heading"><h2 id="${record.id}-daily-title">Liikkuminen ja arjen palvelut</h2><p>Tarkista yhteydet ja kävelymatkat majoituksen osoitteesta.</p></div><div class="destination-profile-claims">${renderClaims(record)}</div></section>` : ""}
 ${renderTorreviejaWinterStay(record)}
-      <section class="destination-profile-section destination-fit-guidance" aria-labelledby="${record.id}-fit-title"><div class="section-heading"><p class="eyebrow">Talvehtijan valinta</p><h2 id="${record.id}-fit-title">Kenelle kohde voi sopia?</h2></div><div class="destination-fit-grid"><article><h3>Kohteen vetovoima</h3><p>${escapeHtml(record.fitGuidance.maySuit)}</p></article><article><h3>Huomioi tämä</h3><p>${escapeHtml(record.fitGuidance.weigh)}</p></article></div></section>
+      <section class="destination-profile-section destination-fit-guidance" aria-labelledby="${record.id}-fit-title"><div class="section-heading"><p class="eyebrow">Talvehtijan valinta</p><h2 id="${record.id}-fit-title">Kenelle kohde voi sopia?</h2></div><div class="destination-fit-grid"><article><h3>Kohteen vetovoima</h3><p>${escapeHtml(record.fitGuidance.maySuit)}</p></article><article><h3>Huomioi tämä</h3><p>${escapeHtml(record.fitGuidance.weigh)}</p></article></div>${travelGuide ? "" : accommodation}</section>
       <section class="destination-profile-section destination-profile-context" aria-labelledby="${record.id}-context-title"><div class="section-heading"><p class="eyebrow">Taustatietoa</p><h2 id="${record.id}-context-title">Ilmasto ja vuokran vertailuluku</h2></div><div class="destination-background-grid">${renderMonthComparison(record, stationCoverage)}<article class="destination-background-card destination-profile-rent" aria-labelledby="${record.id}-rent-title"><p class="eyebrow">Idealistan vuokrailmoitusindeksi</p><h3 id="${record.id}-rent-title">Pitkäaikaisen vuokrauksen pyyntihinta</h3><p class="destination-profile-rent-value">${rent.value.toLocaleString("fi-FI", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} <span>${escapeHtml(rent.unit)}</span></p><p>Raporttialue: <strong>${escapeHtml(rent.reportArea)}</strong> · ${escapeHtml(rent.period)}. Luku kuvaa ilmoitusten pyyntihintaa, ei toteutunutta vuokraa eikä kalustetun talvikauden asunnon hintaa.</p><p><a href="${escapeHtml(rent.sourceUrl)}" rel="noopener">Avaa Idealistan ${escapeHtml(rent.reportArea)}-raportti</a></p></article></div></section>
       <section class="destination-profile-section destination-profile-sources" aria-labelledby="${record.id}-sources-title"><div class="section-heading"><p class="eyebrow">Lisätietoa</p><h2 id="${record.id}-sources-title">Lähteet ja rajaukset</h2><p>Avaa lähteet, jos haluat tarkistaa kohdetta ja vertailutietoja koskevat lisätiedot.</p></div><details><summary>Avaa ilmasto-, meri- ja vuokralähteet</summary><ul>${sourceLinks.map(({ label, url }) => `<li><a href="${escapeHtml(url)}" rel="noopener">${escapeHtml(label)}</a></li>`).join("")}</ul><p class="small-note">Käytännön kohdekuvaukset ja arviot on tarkistettu ${escapeHtml(latestCheckedDate)}. Tapahtumien, aukiolojen ja reittien ajantasaisuus on tarkistettava alkuperäislähteistä.</p></details></section>
       <nav class="destination-profile-related" aria-label="Aiheeseen liittyvät sivut"><h2>Jatka suunnittelua</h2><ul><li><a href="/?kohteet=${encodeURIComponent(record.id)}#comparison-app">Vertaa tätä kohdetta etusivun työkalussa</a></li><li><a href="/kohteet/">Takaisin 24 kohteen hakemistoon</a></li><li><a href="/espanja-ilman-autoa/">Käveltävyys ja joukkoliikenne 24 kohteessa</a></li>${localGuide ? `<li><a href="/artikkelit/${localGuide.slug}/">${escapeHtml(localGuide.title)}</a></li><li><a href="/alicante-vai-torrevieja/">Alicante vai Torrevieja?</a></li>` : ""}<li><a href="/vuokraus/">Talviasunnon vuokraamisen tarkistuslista</a></li><li><a href="/budjetti/">Laske oma budjetti</a></li><li><a href="/elinkustannukset/">Elinkustannusten vertailu</a></li><li><a href="/talvehtiminen-espanjassa/">Talvehtimisen yleisopas</a></li></ul></nav>
