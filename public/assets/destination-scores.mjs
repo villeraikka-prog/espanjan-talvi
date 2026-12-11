@@ -271,7 +271,7 @@ const sharedSources = {
   fuengirola: {
     "beaches-and-outdoors": ["https://www.somosfuengirola.es/que-hacer/playas/"],
     "culture-and-sights": ["https://www.somosfuengirola.es/que-hacer/", "https://www.somosfuengirola.es/descubre/historia/"],
-    events: ["https://turismo.fuengirola.es/wp-content/uploads/2026/01/AGENDA-CULTURAL-ENERO-2026-ESP.pdf", "https://turismo.fuengirola.es/wp-content/uploads/2026/02/ESP-AGENDA-CULTURAL-FEBRERO-2026.pdf", "https://turismo.fuengirola.es/wp-content/uploads/2026/03/AGENDA-CULTURAL-MARZO-2026-ESP.pdf"],
+    events: ["https://www.somosfuengirola.es/eventos/", "https://www.somosfuengirola.es/descubre/fiestas-y-tradiciones/"],
     "restaurants-and-shopping": ["https://www.somosfuengirola.es/que-hacer/de-compras/"],
     nightlife: ["https://www.somosfuengirola.es/que-hacer/"],
     walkability: ["https://www.somosfuengirola.es/planifica/como-moverse/"],
@@ -375,7 +375,7 @@ const sharedSources = {
     "public-transport": ["https://www.transportesurbanoscartagena.es/linea/43"],
   },
   "puerto-de-mazarron": {
-    "beaches-and-outdoors": ["https://www.visitamazarron.com/beaches/6", "https://visitamazarron.com/page/show/playas"],
+    "beaches-and-outdoors": ["https://www.visitamazarron.com/beaches/6", "https://www.turismoregiondemurcia.es/es/playas?accesible=si&buscar=si&localidad=mazarron&playas_pasar_el_dia=si&texto_libre="],
     "culture-and-sights": ["https://visitamazarron.com/museums/museo/1"],
     "restaurants-and-shopping": ["https://visitamazarron.com/beaches/6", "https://visitamazarron.com/page/index"],
     nightlife: ["https://visitamazarron.com/beaches/6", "https://visitamazarron.com/page/show/turismo-activo-diversion-en-la-playa"],
@@ -463,12 +463,12 @@ const sharedSources = {
     "public-transport": ["https://turismo.cadiz.es/es/autobuses"],
   },
   huelva: {
-    "beaches-and-outdoors": ["https://turismo.huelva.es/rutas-y-monumentos/ruta-naturaleza-original/", "https://turismo.huelva.es/rutas-y-monumentos/ruta-naturaleza-original/paraje-natural-marismas-del-odiel/"],
-    "culture-and-sights": ["https://turismo.huelva.es/rutas-y-monumentos/ruta-naturaleza-original/", "https://en.andalucia.org/places-to-visit/huelva/huelva/"],
-    events: ["https://turismo.huelva.es/eventos-es/", "https://turismo.huelva.es/cultura/festivales/"],
+    "beaches-and-outdoors": ["https://turismo.huelva.es/cicerone-categories/naturaleza/", "https://turismo.huelva.es/puntos-de-interes/paraje-natural-marismas-del-odiel/"],
+    "culture-and-sights": ["https://turismo.huelva.es/cicerone-categories/naturaleza/", "https://en.andalucia.org/places-to-visit/huelva/huelva/"],
+    events: ["https://www.huelva.es/portal/es/eventos", "https://turismo.huelva.es/cicerone-categories/eventos-singulares/"],
     "restaurants-and-shopping": ["https://turismo.huelva.es/"],
-    nightlife: ["https://turismo.huelva.es/eventos-es/"],
-    walkability: ["https://turismo.huelva.es/rutas-y-monumentos/ruta-naturaleza-original/", "https://turismo.huelva.es/informacion-practica/oficinas-turismo/"],
+    nightlife: ["https://www.huelva.es/portal/es/eventos"],
+    walkability: ["https://turismo.huelva.es/cicerone-categories/naturaleza/", "https://turismo.huelva.es/tourist-offices/"],
     "public-transport": ["https://www.emtusahuelva.com/lineas", "https://www.emtusahuelva.com/horarios"],
   },
 };

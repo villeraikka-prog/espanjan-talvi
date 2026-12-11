@@ -11,7 +11,7 @@ import { articleDirectoryRoute, travelArticles } from "./travel-articles.mjs";
 import { renderCostaBlancaMapSection } from "./costa-blanca-map.mjs";
 import { renderCostaCalidaMapSection } from "./costa-calida-map.mjs";
 import { renderCostaDelSolMapSection } from "./costa-del-sol-map.mjs";
-import { getClimateStations } from "./generate-destination-pages.mjs";
+import { getCatalog, getClimateStations, renderImage } from "./generate-destination-pages.mjs";
 import { costaBlancaArticles, guideComparisonHref } from "./travel-guide-expansion.mjs";
 import { DESTINATION_SEA_TEMPERATURES, DESTINATION_STATIONS, noaaOisstCellUrl } from "../public/assets/area-comparison.mjs";
 import { seaTemperatureForMonth } from "../public/assets/sea-temperature.mjs";
@@ -108,7 +108,7 @@ function renderHead({ title, description, route, breadcrumb, type = "article", m
     <meta property="og:url" content="${canonical}">
     <link rel="stylesheet" href="/assets/site.css">${mapStyles}
     <script type="application/ld+json">${jsonLd}</script>
-    <script defer src="/assets/web-analytics.js"></script>
+    <script defer src="/assets/site.js"></script>
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${token}"}'></script>
     <!-- End Cloudflare Web Analytics -->
@@ -117,7 +117,7 @@ function renderHead({ title, description, route, breadcrumb, type = "article", m
 
 function renderHeader(activeHref) {
   const links = [["/", "Vertaa"], ["/kohteet/", "Kohteet"], [articleDirectoryRoute, "Oppaat"], ["/vuokraus/", "Vuokraus"], ["/budjetti/", "Budjetti"], ["/elinkustannukset/", "Elinkustannukset"], ["/palvelut-ja-linkit/", "Palvelut ja linkit"]];
-  return `<a class="skip-link" href="#sisalto">Siirry sisältöön</a><header class="site-header"><a class="brand" href="/" aria-label="Espanjaopas – etusivu"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio">${links.map(([href, label]) => `<a href="${href}"${href === activeHref ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav></header>`;
+  return `<a class="skip-link" href="#sisalto">Siirry sisältöön</a><header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio">${links.map(([href, label]) => `<a href="${href}"${href === activeHref ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav></header>`;
 }
 
 function renderFooter() {
@@ -144,7 +144,7 @@ function renderAirportOptions(destination) {
   }).join("<br>");
 }
 
-function renderCarFreeGuide(destinations) {
+function renderCarFreeGuide(destinations, photo) {
   const route = "/espanja-ilman-autoa/";
   const title = "Espanja ilman autoa – 24 kohdetta, yhteydet ja retket | Espanjaopas";
   const description = "Suunnittele loma tai pidempi oleskelu ilman autoa. Vertaa 24 kohteen käveltävyyttä ja joukkoliikennettä sekä katso lentoasema- ja retkivinkit.";
@@ -163,7 +163,7 @@ function renderCarFreeGuide(destinations) {
     ${renderHeader(route)}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs("Espanja ilman autoa")}
-      <header class="page-heading"><p class="eyebrow">Liikkuminen · 24 kohdetta</p><h1>Espanja ilman autoa: kohteet, yhteydet ja päiväretket</h1><p class="lede">Viikon lomalla valitse ensin tukikohta lähellä rantaa tai nähtävyyksiä. Pidemmällä oleskelulla laske mukaan ruokakauppa ja muut arkimatkat. Kummallakin matkalla kannattaa selvittää reitti lentoasemalta majoituksen ovelle asti.</p><p class="page-date">Uudet reittiesimerkit tarkistettu ${travelGuideSourcesCheckedOn}</p></header>
+      <div class="editorial-hero guide-hero"><header class="page-heading"><p class="eyebrow">Liikkuminen 24 kohteessa</p><h1>Espanja ilman autoa: kohteet, yhteydet ja päiväretket</h1><p class="lede">Valitse viikon lomalla majoitus lähellä rantaa tai nähtävyyksiä. Pidemmällä oleskelulla mieti myös kauppamatkoja ja muita arjen reittejä. Tarkista jo ennen varausta, miten pääset lentoasemalta majoitukselle.</p><p class="page-date">Reittiesimerkit tarkistettu ${travelGuideSourcesCheckedOn}</p></header>${renderImage(photo, { className: "guide-photo", eager: true })}</div>
       <div class="article-layout"><article class="prose">
         <section id="mista-aloittaa"><h2>Mikä kohde sopii matkalle ilman autoa?</h2>
           <p>Valitse Alicante, jos haluat yhdistää kaupunkiloman ja ratikkaretket. Málagasta on helppo suunnitella museo- ja junapäiviä. Fuengirola sopii rantatukikohdaksi, ja Valenciassa voit yhdistää keskustan, puiston ja rannan joukkoliikenteellä.</p>
@@ -188,14 +188,14 @@ function renderCarFreeGuide(destinations) {
         <section id="kaudet"><h2>Mitä tarkistaa eri vuodenaikoina?</h2><p><strong>Keväällä</strong> tarkista pääsiäisen pyhävuorot ja kulkueiden aiheuttamat muutokset. <strong>Kesällä</strong> valitse retkelle aikainen lähtö ja katso, kulkeeko bussista erillinen kesävuoro. <strong>Syksyllä</strong> varmista, milloin kesäaikataulu päättyy. <strong>Talvella</strong> tarkista erityisesti iltojen ja viikonloppujen paluut sekä palvelujen aukiolo majoituksen lähellä. Käytä liikennöitsijän hakua juuri omalle matkapäivällesi.</p></section>
         <section id="osoitetesti"><p class="eyebrow">Ennen varausta</p><h2>Tee kuuden kohdan testi majoitusosoitteelle</h2><ol class="numbered-list"><li>Merkitse karttaan sisäänkäynti, lähin pysäkki ja matkasi tärkein kohde. Pidemmällä jaksolla lisää kauppa, apteekki ja muut arkipalvelut.</li><li>Tarkista kävelyreitti maaston, jalkakäytävien, ylitysten ja mahdollisten esteiden kannalta, ei vain linnuntie-etäisyys.</li><li>Etsi virallisesta reittihausta matka asuntoalueelta keskustaan, palveluun ja lähimmälle asemalle. Tarkista arkipäivä, viikonloppu ja matkustuskuukausi erikseen.</li><li>Varmista liikennöitsijältä vuorojen liikennöintipäivät, vaihtotarve, häiriöilmoitukset ja paluuvuoro. Vanha kartta ei todista nykyistä palvelua.</li><li>Varmista lähialueen palvelujen aukiolo matkasi ajankohtana, varsinkin jos majoitut sesongin ulkopuolella.</li><li>Laske taksi tai satunnainen autonvuokra varavaihtoehtona. Älä oleta, että paikallisliikenne kattaa päiväretket tai matkat matkatavaroiden kanssa.</li></ol><p>Jos tärkeä matka vaatii taksin joka kerta, vertaa myös lähempänä sijaitsevaa majoitusta. Talvehtijalle kannattaa tarkistaa tavallisen arkipäivän meno ja paluu ennen sopimusta.</p></section>
         <section id="jatka"><p class="eyebrow">Seuraava askel</p><h2>Rajaa vaihtoehdot ja tarkista oma suunnitelma</h2><p><a href="/#comparison-app">Vertaa kaikki 24 kohdetta etusivun työkalussa</a>, avaa <a href="/kohteet/">kohdehakemisto</a> ja lue oman kohteesi saapumis- ja majoitusohjeet. <a href="/alicante-vai-torrevieja/">Vertaa Alicantea ja Torreviejaa</a>, jos rajaat matkaa Costa Blancalle. Kuukausiksi jäävän kannattaa käydä läpi <a href="/vuokraus/">vuokrauksen tarkistuslista</a> ja lisää omat matkakulusi <a href="/budjetti/">budjettilaskuriin</a>.</p></section>
-        <section class="source-list"><h2>Lähteet ja rajaukset</h2><ul><li><a href="https://www.finavia.fi/fi/uutishuone/2026/reittilistaus-minne-finavian-lentoasemilta-voi-lentaa-talvikaudella-2026-2027">Finavia: talvikauden 2026–2027 reitit</a></li><li><a href="https://www.aena.es/fi/alicante-elche-miguel-hernandez/index.html">Aena: Alicante-Elche Miguel Hernández</a></li><li><a href="https://www.aena.es/en/malaga-costa-del-sol/index.html">Aena: Málaga-Costa del Sol</a></li><li><a href="/toimitusperiaatteet/">Kohteiden lähteet ja toimitusperiaatteet</a></li></ul><p class="small-note">Tähtiarviot ovat toimituksellisia yleisarvioita. Vuorot, vaihdot ja palvelut kannattaa tarkistaa omalle matkapäivälle ja majoitusosoitteelle.</p></section>
+        <section class="source-list"><h2>Lähteet ja rajaukset</h2><ul><li><a href="https://www.finavia.fi/fi/uutishuone/2026/reittilistaus-minne-finavian-lentoasemilta-voi-lentaa-talvikaudella-2026-2027">Finavia: talvikauden 2026–2027 reitit</a></li><li><a href="https://www.aena.es/en/alicante-elche-miguel-hernandez.html">Aena: Alicante-Elche Miguel Hernández</a></li><li><a href="https://www.aena.es/en/malaga-costa-del-sol.html">Aena: Málaga-Costa del Sol</a></li><li><a href="/toimitusperiaatteet/">Kohteiden lähteet ja toimitusperiaatteet</a></li></ul><p class="small-note">Tähtiarviot ovat toimituksellisia yleisarvioita. Vuorot, vaihdot ja palvelut kannattaa tarkistaa omalle matkapäivälle ja majoitusosoitteelle.</p></section>
       </article><aside class="article-rail"><p class="eyebrow">Tässä oppaassa</p><ol><li><a href="#mista-aloittaa">Kohteen valinta</a></li><li><a href="#miten-vertailu-toimii">Näin vertaat</a></li><li><a href="#vertailu">24 kohdetta</a></li><li><a href="#lento-suomesta">Saapuminen</a></li><li><a href="#paivaretket">Päiväretket</a></li><li><a href="#kaudet">Vuodenajat</a></li><li><a href="#osoitetesti">Osoitetesti</a></li><li><a href="#jatka">Jatka suunnittelua</a></li></ol><div class="rail-card"><span class="note-kicker">Vertailu</span><p>Vertaa ilmastoa ja vuokran ilmoitusindeksiä erikseen.</p><a href="/#comparison-app">Avaa etusivun työkalu <span aria-hidden="true">↗</span></a></div></aside></div>
     </main>${renderFooter()}
   </body>
 </html>`;
 }
 
-function renderAlicanteTorreviejaGuide() {
+function renderAlicanteTorreviejaGuide(photo) {
   const route = "/alicante-vai-torrevieja/";
   const title = "Alicante vai Torrevieja? Rannat, tekeminen ja liikkuminen | Espanjaopas";
   const description = "Valitse Alicante tai Torrevieja lomalle tai pidempään oleskeluun. Vertaa rantoja, majoitusalueita, tekemistä ja yhteyksiä eri vuodenaikoina.";
@@ -206,7 +206,7 @@ function renderAlicanteTorreviejaGuide() {
     ${renderHeader("")}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs("Alicante vai Torrevieja?")}
-      <header class="page-heading"><p class="eyebrow">Costa Blanca · päätösopas</p><h1>Alicante vai Torrevieja?</h1><p class="lede">Valitse Alicante, jos haluat yhdistää vanhankaupungin, museot ja ratikkaretket. Valitse Torrevieja, jos matkasi painottuu rantoihin, rantakävelyihin ja laguuniretkiin. Pidemmällä oleskelulla kaupunginosan palvelut ja yhteydet voivat painaa enemmän kuin kaupungin nimi.</p><p class="page-date">Matkailulähteet ja lentoasemayhteydet tarkistettu ${travelGuideSourcesCheckedOn}</p></header>
+      <div class="editorial-hero guide-hero"><header class="page-heading"><p class="eyebrow">Costa Blanca</p><h1>Alicante vai Torrevieja?</h1><p class="lede">Alicantessa voit yhdistää vanhankaupungin, museot ja ratikkaretket. Torrevieja sopii rannoista, rantakävelyistä ja laguuniretkistä kiinnostuneelle. Jos jäät pidemmäksi aikaa, tarkista myös, mitä palveluita ja yhteyksiä omassa kaupunginosassasi on.</p><p class="page-date">Matkailulähteet ja lentoasemayhteydet tarkistettu ${travelGuideSourcesCheckedOn}</p></header>${renderImage(photo, { className: "guide-photo", eager: true })}</div>
       <div class="article-layout"><article class="prose">
         <section id="pikaero"><h2>Nopea vertailu loman suunnitteluun</h2><div class="table-wrap" role="region" tabindex="0" aria-label="Alicanten ja Torreviejan matkavertailu"><table><thead><tr><th scope="col">Mieti tätä</th><th scope="col">Alicante</th><th scope="col">Torrevieja</th></tr></thead><tbody>
           <tr><th scope="row">Ranta</th><td>Postiguet vanhankaupungin tuntumassa tai Playa de San Juan erillisessä rantavyöhykkeessä.</td><td>Playa del Cura keskustassa, Los Locos rantakadun varrella tai La Mata pitkille kävelyille.</td></tr>
@@ -235,7 +235,7 @@ function renderAlicanteTorreviejaGuide() {
 </html>`;
 }
 
-function renderArticleDirectory() {
+function renderArticleDirectory(photo) {
   const route = articleDirectoryRoute;
   const title = "Espanjan matkaoppaat | Espanjaopas";
   const description = "Espanjaoppaan matkaoppaat auttavat valitsemaan matka-ajan ja kohteen sekä suunnittelemaan siirtymät, päiväretket ja pidemmän oleskelun.";
@@ -247,7 +247,7 @@ function renderArticleDirectory() {
     ${renderHeader(route)}
     <main id="sisalto" class="article-shell article-shell-narrow">
       ${renderBreadcrumbs("Oppaat")}
-      <header class="page-heading"><h1>Espanjan matkaoppaat</h1><p class="lede">Valitse sopiva vuodenaika ja rannikko. Kun tiedät, minne olet menossa, selvitä reitti lentoasemalta perille ja suunnittele liikkuminen kohteessa.</p></header>
+      <div class="editorial-hero guide-hero"><header class="page-heading"><h1>Espanjan matkaoppaat</h1><p class="lede">Vertaa matkakuukausia ja rannikoita. Kun kohde on valittu, löydät täältä myös reitit lentoasemalta, päiväretket ja vinkit autottomaan lomaan.</p></header>${renderImage(photo, { className: "guide-photo", eager: true })}</div>
       <div class="prose section-first">
         <section id="matkan-suunnittelu">
           <h2>Matka-aika, rannikkokohteet ja saapuminen</h2>
@@ -322,7 +322,7 @@ const travelMapRenderers = new Map([
   ["aurinkorannikko-ilman-autoa", renderCostaDelSolMapSection],
 ]);
 
-function renderTravelArticle({ slug, title, pageTitle, description, topic, lede, quickGuide, sections }, destinationsById, stations) {
+function renderTravelArticle({ slug, title, pageTitle, description, topic, lede, quickGuide, sections }, destinationsById, stations, photo) {
   const route = `${articleDirectoryRoute}${slug}/`;
   const breadcrumb = [
     { name: "Etusivu", url: `${canonicalOrigin}/` },
@@ -345,7 +345,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     ${renderHeader("")}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs(title, parentLink)}
-      <header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p></header>${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}
+      <div class="editorial-hero guide-hero"><header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p></header>${renderImage(photo, { className: "guide-photo", eager: true })}</div>${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}
       <div class="article-layout">
         <article class="prose">
           ${articleHtml}
@@ -363,11 +363,18 @@ export function renderOrganicGuideOutputs() {
   const destinations = getDestinationCatalog();
   const destinationsById = new Map(destinations.map((destination) => [destination.id, destination]));
   const stations = getClimateStations();
+  const photoById = new Map(getCatalog().flatMap(({ destinations: group }) => group.map(({ id, image }) => [id, image])));
+  const articleDestination = new Map([
+    ["milloin-espanjaan", "valencia"], ["alicanten-lentokentalta-torreviejaan", "torrevieja"],
+    ["costa-blanca-vai-aurinkorannikko", "fuengirola"], ["aurinkorannikko-ilman-autoa", "malaga"],
+    ["costa-calida-ilman-autoa", "cartagena"], ["costa-blanca", "calp"], ["alicante-ilman-autoa", "alicante"],
+    ["torrevieja-majoitusalueet", "torrevieja"], ["espanja-toukokuussa", "denia"], ["espanja-syyskuussa", "cadiz"],
+  ]);
   return new Map([
-    [path.join(publicRoot, "espanja-ilman-autoa", "index.html"), renderCarFreeGuide(destinations)],
-    [path.join(publicRoot, "alicante-vai-torrevieja", "index.html"), renderAlicanteTorreviejaGuide()],
-    [path.join(publicRoot, articleDirectoryRoute, "index.html"), renderArticleDirectory()],
-    ...travelArticles.map((article) => [path.join(publicRoot, articleDirectoryRoute, article.slug, "index.html"), renderTravelArticle(article, destinationsById, stations)]),
+    [path.join(publicRoot, "espanja-ilman-autoa", "index.html"), renderCarFreeGuide(destinations, photoById.get("valencia"))],
+    [path.join(publicRoot, "alicante-vai-torrevieja", "index.html"), renderAlicanteTorreviejaGuide(photoById.get("alicante"))],
+    [path.join(publicRoot, articleDirectoryRoute, "index.html"), renderArticleDirectory(photoById.get("javea-xabia"))],
+    ...travelArticles.map((article) => [path.join(publicRoot, articleDirectoryRoute, article.slug, "index.html"), renderTravelArticle(article, destinationsById, stations, photoById.get(articleDestination.get(article.slug) || "valencia"))]),
   ]);
 }
 

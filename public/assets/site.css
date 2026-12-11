@@ -72,9 +72,8 @@ p { max-width: 72ch; }
 .section-tinted { background: var(--paper-deep); }
 .section-heading { margin: 0 auto 2rem; }
 .section-heading > p:not(.eyebrow) { color: var(--ink-soft); }
-.decision-list { margin-top: 2.4rem; border-top: 1px solid var(--line); }
-.decision-item { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: 1.45rem 0; border-bottom: 1px solid var(--line); }
-.decision-number { padding-top: .2rem; color: var(--terracotta); font-family: Georgia, "Times New Roman", serif; font-size: 1.55rem; }
+.decision-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .85rem; margin-top: 1.3rem; }
+.decision-item { padding: 1rem; border: 1px solid var(--line); border-top: 3px solid var(--copper); border-radius: 6px; background: var(--white); }
 .decision-item h3 { margin-bottom: .35rem; }
 .decision-item p { margin-bottom: 0; color: var(--ink-soft); }
 .link-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); }
@@ -777,4 +776,45 @@ body:not(.comparison-body) .breadcrumbs { margin-top: 1.2rem; margin-bottom: 1.4
 
 @media (min-width: 1280px) {
   .destination-directory-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Editorial surfaces shared by the atlas, destination guides and planning tools. */
+:root { --atlantic: #134a51; --lagoon: #dcebe6; --sun: #f0bf75; --copper: #9e482d; }
+.site-header { border-bottom-color: #93aca1; }
+.site-menu-toggle { display: none; }
+.brand-mark { background: var(--atlantic); color: var(--white); }
+.eyebrow { color: var(--copper); letter-spacing: .045em; text-transform: none; font-size: .85rem; }
+.page-heading h1, .comparison-hero h1 { text-wrap: balance; }
+.prose a, .article-rail a, .breadcrumbs a { overflow-wrap: anywhere; }
+.article-rail { min-width: 0; }
+:is(main h2, main h3, main section)[id] { scroll-margin-block-start: 1.4rem; }
+.comparison-hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); min-height: 0; padding: 0; gap: 0; border-radius: 12px 12px 30px 12px; color: var(--white); background: var(--atlantic); }
+.comparison-hero__copy { width: 100%; padding: clamp(1.05rem, 3vw, 2.3rem); }
+.comparison-hero__copy .eyebrow { color: var(--sun); }
+.comparison-hero h1 { max-width: 20ch; color: var(--white); }
+.comparison-hero__lede { color: #e0efed; }
+.comparison-hero__image { position: relative; z-index: auto; width: auto; height: 100%; min-height: 205px; opacity: 1; inset: auto; }
+.comparison-hero__image::after { content: none; }
+.comparison-hero__image img { position: absolute; inset: 0; object-position: center; }
+.guide-hero { align-items: center; gap: clamp(1rem, 3vw, 2.6rem); margin-block: .4rem 1.15rem; padding: clamp(1rem, 2.5vw, 2.1rem); border-inline-start: 4px solid #236f63; border-radius: 10px 10px 26px 10px; background: var(--lagoon); }
+body:not(.comparison-body) .guide-hero .page-heading { padding-bottom: 0; border: 0; }
+.guide-photo { margin: 0; min-width: 0; }
+.guide-photo img, .destination-profile-photo img, .editorial-hero-photo img { border-radius: 8px 8px 24px 8px; }
+.guide-photo img { width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; background: var(--paper-deep); }
+.destination-profile-heading { border-inline-start: 3px solid #90ab9d; padding-inline-start: clamp(.8rem, 2vw, 1.5rem); }
+.destination-directory-card { border-radius: 9px; overflow: hidden; }
+.article-shell:not(:has(.guide-hero)) .page-heading { box-shadow: inset 0 -2px 0 #b5c8bd; }
+@media (max-width: 850px) {
+  .site-header[data-menu-ready] { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 0; gap: .35rem 1rem; padding-block: .65rem; }
+  .site-header[data-menu-ready] .site-menu-toggle { display: inline-flex; min-height: 44px; align-items: center; padding: .35rem .75rem; border: 1px solid #8da49a; border-radius: 5px; background: var(--white); color: var(--green); font-weight: 700; }
+  .site-header[data-menu-ready] .site-nav { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; padding-top: .5rem; border-top: 1px solid var(--line); }
+  .site-header[data-menu-ready]:not([data-menu-open]) .site-nav { display: none; }
+  .site-header[data-menu-ready] .site-nav a { grid-column: auto; min-height: 44px; padding: .2rem .15rem; font-size: .96rem; }
+}
+@media (max-width: 760px) {
+  .comparison-hero { grid-template-columns: minmax(0, 1fr); }
+  .comparison-hero__image { aspect-ratio: 2.55 / 1; min-height: 102px; }
+  .comparison-hero__copy { padding: .95rem 1.05rem; }
+  .guide-hero { gap: .7rem; }
+  .guide-photo img { aspect-ratio: 2.2 / 1; }
 }

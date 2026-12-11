@@ -24,19 +24,6 @@ function updatePictureSources(picture, srcset, sizes) {
   }
 }
 
-function activateDeferredComparisonPicture(picture) {
-  const image = picture.querySelector("img");
-  if (!image) return;
-  for (const source of picture.querySelectorAll("source[data-srcset]")) {
-    source.srcset = source.dataset.srcset;
-    delete source.dataset.srcset;
-  }
-  image.srcset = image.dataset.srcset;
-  image.src = image.dataset.src;
-  delete image.dataset.srcset;
-  delete image.dataset.src;
-}
-
 export function comparisonRegionId(headingId, fallback = headingId) {
   return REGION_ID_BY_HEADING_ID.get(headingId) || fallback;
 }
@@ -372,7 +359,6 @@ function initializeComparison() {
   const comparisonBody = document.getElementById("comparison-table-body");
   const comparisonEmpty = document.getElementById("comparison-empty");
   const comparisonWrap = document.getElementById("comparison-table-wrap");
-  let comparisonImageObserver = null;
   comparisonWrap.addEventListener("keydown", (event) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     const maxScroll = comparisonWrap.scrollWidth - comparisonWrap.clientWidth;
@@ -517,7 +503,6 @@ function initializeComparison() {
   }
 
   function renderComparison() {
-    comparisonImageObserver?.disconnect();
     const active = comparisonIds.map((id) => byId.get(id)).filter(Boolean);
     comparisonHead.replaceChildren();
     const headerRow = document.createElement("tr");
@@ -538,16 +523,10 @@ function initializeComparison() {
       image.height = destination.imageHeight;
       image.loading = "lazy";
       image.decoding = "async";
-      for (const format of ["avif", "webp"]) {
-        const source = document.createElement("source");
-        source.type = `image/${format}`;
-        source.dataset.srcset = modernSrcset(destination.srcset || "", format);
-        source.sizes = image.sizes;
-        picture.append(source);
-      }
-      image.dataset.src = destination.image;
-      image.dataset.srcset = destination.srcset || "";
       picture.append(image);
+      updatePictureSources(picture, destination.srcset, image.sizes);
+      if (destination.srcset) image.srcset = destination.srcset;
+      image.src = destination.image;
       card.append(picture);
       const label = document.createElement("span");
       label.className = "comparison-destination-head__label";
@@ -569,29 +548,6 @@ function initializeComparison() {
       headerRow.append(header);
     }
     comparisonHead.append(headerRow);
-    for (const picture of comparisonHead.querySelectorAll(".responsive-picture")) {
-      const image = picture.querySelector("img");
-      if (!image) continue;
-      const bounds = image.getBoundingClientRect();
-      if (bounds.top < window.innerHeight && bounds.bottom > 0) {
-        image.loading = "eager";
-        activateDeferredComparisonPicture(picture);
-      } else if ("IntersectionObserver" in window) {
-        if (!comparisonImageObserver) {
-          comparisonImageObserver = new IntersectionObserver((entries, observer) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              activateDeferredComparisonPicture(entry.target);
-              observer.unobserve(entry.target);
-            }
-          }, { rootMargin: "200px 0px" });
-        }
-        comparisonImageObserver.observe(picture);
-      } else {
-        activateDeferredComparisonPicture(picture);
-      }
-    }
-
     renderComparisonRows(active);
     comparisonEmpty.hidden = active.length > 0;
     comparisonWrap.hidden = active.length === 0;

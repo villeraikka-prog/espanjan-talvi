@@ -1164,7 +1164,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen Puerto de Mazarrónissa – satama, rantapromenadi ja kunnan palvelut | Espanjaopas",
       description: "Puerto de Mazarrónin talviprofiili erottaa sataman rannikkokohteen Mazarrónin kunnasta ja kokoaa rannat, historian ja liikkumisen.",
-      introduction: "Puerto de Mazarrón on Mazarrónin kunnan rannikkokohde, jossa satama ja rantapromenadi ovat keskeisiä paikallisia kiintopisteitä. Se on eri vertailutaso kuin kunnan laajempi Mazarrón: profiilin ranta- ja palvelukuvaukset koskevat sataman ympäristöä, kun taas aikataulut ja retket voivat kattaa laajemman alueen.",
+      introduction: "Puerto de Mazarrónissa rannat ja rantakatu ovat lähellä satamaa. Jos etsit majoitusta kävelymatkan päästä merestä, rajaa haku satamakylään. Mazarrónin kunta ulottuu rannikolta myös sisämaahan.",
     },
     fitGuidance: {
       maySuit: "Puerto de Mazarrón voi sopia, jos haluat asua sataman ja kaupunkirannan lähellä ja arvostat merellistä ympäristöä sekä yhteyttä Mazarrónin kunnan muihin osiin.",
@@ -1192,7 +1192,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
         title: "Mazarrónin lahden rannikko vaihtelee kaupunkirannasta poukamiin",
         text: "Kunnan matkailusivusto kokoaa lahden erilaisia rantoja ja poukamia. Osa listatuista paikoista on kaukana Puerto de Mazarrónin keskustasta, joten ne kannattaa nähdä erillisinä retkikohteina eikä yhtenä lähirantana.",
         period: "Kunnan laajempi rannikko; kohteet ja kulku tarkistettava",
-        source: "https://visitamazarron.com/page/show/playas",
+        source: "https://www.turismoregiondemurcia.es/es/playas?accesible=si&buscar=si&localidad=mazarron&playas_pasar_el_dia=si&texto_libre=",
         checkedOn: profileCheckedOn,
       },
     ],
@@ -1213,7 +1213,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
         statement: "Puerto de Mazarrónin kaupunkiranta kuvataan erikseen, kun taas Mazarrónin kunnan rantaluettelo kattaa laajemman rannikon. Näiden tasojen väliset etäisyydet on otettava huomioon majoitusta valittaessa.",
         geographicScope: "Kaupunkirannan lähitiedot koskevat Puerto de Mazarrónia; muu rantaluettelo kattaa Mazarrónin kunnan.",
         checkedOn: profileCheckedOn,
-        sources: ["https://www.visitamazarron.com/beaches/6", "https://visitamazarron.com/page/show/playas"],
+        sources: ["https://www.visitamazarron.com/beaches/6", "https://www.turismoregiondemurcia.es/es/playas?accesible=si&buscar=si&localidad=mazarron&playas_pasar_el_dia=si&texto_libre="],
       },
       {
         id: "roman-salting-factory",
@@ -1306,7 +1306,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen Almeríassa – Alcazaba, kaupunkirannat ja arjen yhteydet | Espanjaopas",
       description: "Almerían talviprofiili yhdistää Alcazaban ja vanhankaupungin, kaupunkirannat, keskustan palvelut sekä lentoaseman ja liikkumisen lähteet.",
-      introduction: "Almería on varsinainen rannikkokaupunki, jossa historiallinen keskusta, Paseo de Almería ja satama muodostavat kaupunkimaisen arjen rungon. Alcazaba kohoaa vanhan kaupungin ylle, ja keskustan tuntumassa on myös kaupunkirantaa. Lentoasema on kaupungin matkailusivuston mukaan lähellä, mutta yksittäisten yhteyksien sopivuus kannattaa tarkistaa matkustuspäivälle.",
+      introduction: "Almeríassa voit yhdistää kaupunkiloman ja rantapäivät. Alcazaban linnoitus kohoaa vanhankaupungin yllä, ja keskustan tuntumasta pääsee kaupungin rannoille. Tarkista matkustuspäiväsi yhteys lentoasemalta majoitukselle.",
     },
     fitGuidance: {
       maySuit: "Almería voi sopia, jos haluat talvehtia palveluja tarjoavassa kaupungissa ja yhdistää arkeen historiaa, ruokakulttuuria ja rannalla kävelyä.",
@@ -1352,7 +1352,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen Almerimarissa – satama, rannat ja El Ejidon palvelut | Espanjaopas",
       description: "Almerimarin talviprofiili erottaa rannikkopaikallisuuden El Ejidon kunnasta ja tarkastelee satamaa, rantoja, golfia sekä yhteyksiä.",
-      introduction: "Almerimar ei ole oma kunta vaan El Ejidon kunnan matkailupaikallisuus, joka rakentuu venesataman ympärille. Sataman lähistölle painottuvat monet ravintolat ja vapaa-ajan paikat, kun taas Punta Entinas-Sabinarin luontoalue ja golf tuovat ulkoiluun oman suunnan. El Ejidon kaupunkikeskus ja Almerimar ovat erillisiä asutuskeskuksia, joiden välillä kulkee paikallisbusseja.",
+      introduction: "Almerimarin ravintolat keskittyvät venesataman tuntumaan. Luontoretkelle voit suunnata Punta Entinas-Sabinariin, ja lähistöllä on myös golfkenttä. El Ejidon keskustaan pääsee paikallisbussilla.",
     },
     fitGuidance: {
       maySuit: "Almerimar voi sopia, jos haet meren äärellä sijaitsevaa, sataman ympärille rakentunutta asuinympäristöä ja suunnittelet arkea paikallisuuden omien palvelukeskittymien mukaan.",
@@ -1494,23 +1494,23 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Talvehtiminen Huelvassa – Odielin suisto, kaupunkiarki ja lähiluonto | Espanjaopas",
       description: "Huelvan talviprofiili erottaa suistokaupungin arjen lähialueiden rannoista ja kosteikoista sekä kokoaa bussiliikenteen käytännöt.",
-      introduction: "Huelva on Tinton ja Odielin jokien suistoalueella sijaitseva kaupunki, ei tavanomainen rantakaupunki. Paseo de la Ría, sataman historia ja Marismas del Odielin kosteikko tuovat luontoa kaupungin läheisyyteen, mutta ranta- ja luontokäynnit ovat eri asia kuin keskustassa asuminen. Talvehtijalle Huelva tarjoaa paikallista kaupunkiarkea ja bussiverkon; tarkista etukäteen, miten valitusta asunnosta pääsee päivittäisiin palveluihin ja suunnittelemillesi rannikkoretkille.",
+      introduction: "Huelva sijaitsee Tinto- ja Odieljokien suistossa. Paseo de la Ríalla voit kävellä veden äärellä, ja Marismas del Odielin kosteikko sopii luontoretkelle. Jos haluat keskustasta usein rannalle, tarkista ennen asunnon varaamista, miten sinne pääsee bussilla.",
     },
     fitGuidance: {
       maySuit: "Huelva voi sopia, jos etsit kaupunkielämää Odielin suiston äärellä, jokisuiston maisemia ja erillisiä luontoretkiä etkä tarvitse rantaa päivittäiseksi naapurustopalveluksi.",
       weigh: "Kaupungin oma arki ja läheisten rannikko- tai kosteikkokohteiden vierailu vaativat eri suunnitelmat. Varmista bussireitti ja palvelun ajankohta ennen majoituksen valintaa; kaupungin rantakaupunkimainen kuvaus olisi harhaanjohtava.",
     },
     seasonalHighlights: [
-      { categoryId: "beaches-and-outdoors", title: "Odielin suisto ja Paseo de la Ría ovat kaupungin lähiluontoa", text: "Huelvan matkailusivusto kuvaa Tinton ja Odielin yhtymäkohtaa sekä Paseo de la Rían yhteyttä kaupungin, meren ja sataman välillä. Marismas del Odiel tarjoaa erillisiä kosteikko- ja luontoreittejä; vierailu kannattaa suunnitella reittien ja kulkuyhteyksien mukaan.", period: "Jokisuisto ja lähiluonto; reitit ja kulkuyhteydet tarkistettava", source: "https://turismo.huelva.es/rutas-y-monumentos/ruta-naturaleza-original/", additionalSources: [{ label: "Marismas del Odielin luonnonalue", url: "https://turismo.huelva.es/rutas-y-monumentos/ruta-naturaleza-original/paraje-natural-marismas-del-odiel/" }], checkedOn: profileCheckedOn },
-      { categoryId: "culture-and-sights", title: "Kaupunkireitit kertovat satama- ja jokisuistokaupungin historiasta", text: "Huelvan matkailusivusto kokoaa luonto- ja kaupunkireittejä sekä nähtävyyksiä. Suosituimmat vierailupisteet ja kävelyreitit voi yhdistää keskustapäivään, mutta ajantasaiset vierailutiedot tarkistetaan kohteittain.", period: "Kaupungin matkailureitit; kohdekohtaiset tiedot tarkistettava", source: "https://turismo.huelva.es/rutas-y-monumentos/ruta-naturaleza-original/", additionalSources: [{ label: "Huelvan kaupungin nähtävyydet", url: "https://en.andalucia.org/places-to-visit/huelva/huelva/" }], checkedOn: profileCheckedOn },
-      { categoryId: "events", title: "Kulttuuriagenda sisältää myös talvikaudelle osuvia tapahtumia", text: "Kaupungin matkailusivusto julkaisee tapahtumia ja nostaa esiin esimerkiksi marraskuussa järjestettävän Iberoamerikkalaisen elokuvafestivaalin. Päivämäärät, liput ja ohjelma tarkistetaan vuosittain virallisista lähteistä.", period: "Vuotuinen festivaaliperinne ja vaihtuva agenda; tarkista vuosittain", source: "https://turismo.huelva.es/eventos-es/", additionalSources: [{ label: "Huelvan matkailusivusto: festivaalit", url: "https://turismo.huelva.es/cultura/festivales/" }], checkedOn: profileCheckedOn },
+      { categoryId: "beaches-and-outdoors", title: "Odielin suisto ja Paseo de la Ría ovat kaupungin lähiluontoa", text: "Huelvan matkailusivusto kuvaa Tinton ja Odielin yhtymäkohtaa sekä Paseo de la Rían yhteyttä kaupungin, meren ja sataman välillä. Marismas del Odiel tarjoaa erillisiä kosteikko- ja luontoreittejä; vierailu kannattaa suunnitella reittien ja kulkuyhteyksien mukaan.", period: "Jokisuisto ja lähiluonto; reitit ja kulkuyhteydet tarkistettava", source: "https://turismo.huelva.es/cicerone-categories/naturaleza/", additionalSources: [{ label: "Marismas del Odielin luonnonalue", url: "https://turismo.huelva.es/puntos-de-interes/paraje-natural-marismas-del-odiel/" }], checkedOn: profileCheckedOn },
+      { categoryId: "culture-and-sights", title: "Kaupunkireitit kertovat satama- ja jokisuistokaupungin historiasta", text: "Huelvan matkailusivusto kokoaa luonto- ja kaupunkireittejä sekä nähtävyyksiä. Suosituimmat vierailupisteet ja kävelyreitit voi yhdistää keskustapäivään, mutta ajantasaiset vierailutiedot tarkistetaan kohteittain.", period: "Kaupungin matkailureitit; kohdekohtaiset tiedot tarkistettava", source: "https://turismo.huelva.es/cicerone-categories/naturaleza/", additionalSources: [{ label: "Huelvan kaupungin nähtävyydet", url: "https://en.andalucia.org/places-to-visit/huelva/huelva/" }], checkedOn: profileCheckedOn },
+      { categoryId: "events", title: "Huelvassa järjestetään elokuvafestivaali marraskuussa", text: "Kaupungin matkailusivusto julkaisee tapahtumia ja nostaa esiin esimerkiksi marraskuussa järjestettävän Iberoamerikkalaisen elokuvafestivaalin. Päivämäärät, liput ja ohjelma tarkistetaan vuosittain virallisista lähteistä.", period: "Festivaali järjestetään vuosittain. Tarkista ohjelma ennen matkaa.", source: "https://www.huelva.es/portal/es/eventos", additionalSources: [{ label: "Huelvan festivaalit", url: "https://turismo.huelva.es/cicerone-categories/eventos-singulares/" }], checkedOn: profileCheckedOn },
       { categoryId: "restaurants-and-shopping", title: "Keskusta on kaupunkipalvelujen perusta, suisto tuo retkille oman suunnan", text: "Huelvan keskustan ravintolat ja ostospaikat palvelevat kaupunkipäivää; jokisuiston ja luonnonalueiden palvelut sijaitsevat erillisissä kohteissa. Tarkista arjen asiointipaikat majoituksen läheltä.", period: "Kaupunkikeskus ja erilliset retkikohteet", source: "https://turismo.huelva.es/", checkedOn: profileCheckedOn },
     ],
     claims: [
-      { id: "estuary-city-setting", categoryId: "beaches-and-outdoors", kind: "source-linked-description", statement: "Huelvan kaupungin matkailusivusto sijoittaa kaupungin Tinton ja Odielin yhtymäkohtaan sekä kuvaa Paseo de la Rían yhdistävän kaupungin, meren ja sataman. Tämä ei tee kaupungin keskustasta rantakohdetta.", geographicScope: "Huelvan kaupunki ja Odielin suiston reunama; lähirannat ja luonnonalueet ovat erillisiä käyntikohteita.", checkedOn: profileCheckedOn, sources: ["https://turismo.huelva.es/rutas-y-monumentos/ruta-naturaleza-original/"] },
+      { id: "estuary-city-setting", categoryId: "beaches-and-outdoors", kind: "source-linked-description", statement: "Huelvan kaupungin matkailusivusto sijoittaa kaupungin Tinton ja Odielin yhtymäkohtaan sekä kuvaa Paseo de la Rían yhdistävän kaupungin, meren ja sataman. Tämä ei tee kaupungin keskustasta rantakohdetta.", geographicScope: "Huelvan kaupunki ja Odielin suiston reunama; lähirannat ja luonnonalueet ovat erillisiä käyntikohteita.", checkedOn: profileCheckedOn, sources: ["https://turismo.huelva.es/cicerone-categories/naturaleza/"] },
       { id: "urban-bus-lines", categoryId: "public-transport", kind: "source-linked-description", statement: "EMTUSA julkaisee Huelvan kaupunkibussien linjat, pysäkit ja reaaliaikaiset saapumistiedot. Tarkista reitti ja palveluaika omalle osoitteelle; verkkosivun linja- ja pysäkkimäärät voivat muuttua.", geographicScope: "Huelvan kaupunkibussiverkko; ei koko maakunnan tai kaikkien ranta-alueiden yhteyskuvaus.", checkedOn: profileCheckedOn, sources: ["https://www.emtusahuelva.com/lineas"] },
-      { id: "odiel-wetlands", categoryId: "beaches-and-outdoors", kind: "source-linked-description", statement: "Huelvan matkailusivusto kuvaa Marismas del Odielin suojeltua kosteikkoaluetta kaupungin lähellä. Reittien, vierailijapalvelujen ja kulkuyhteyksien ajantasaisuus tulee tarkistaa ennen retkeä.", geographicScope: "Marismas del Odielin luonnonalue; ei Huelvan keskusta.", checkedOn: profileCheckedOn, sources: ["https://turismo.huelva.es/rutas-y-monumentos/ruta-naturaleza-original/paraje-natural-marismas-del-odiel/"] },
-      { id: "city-events-calendar", categoryId: "events", kind: "source-linked-description", statement: "Huelvan kaupungin matkailuagenda julkaisee tapahtumakohtaisia tietoja. Tarkista vuosittaisten festivaalien päivät ja ohjelma järjestäjältä.", geographicScope: "Huelvan kaupungin tapahtumalistaukset.", checkedOn: profileCheckedOn, sources: ["https://turismo.huelva.es/eventos-es/"] },
+      { id: "odiel-wetlands", categoryId: "beaches-and-outdoors", kind: "source-linked-description", statement: "Huelvan matkailusivusto kuvaa Marismas del Odielin suojeltua kosteikkoaluetta kaupungin lähellä. Reittien, vierailijapalvelujen ja kulkuyhteyksien ajantasaisuus tulee tarkistaa ennen retkeä.", geographicScope: "Marismas del Odielin luonnonalue; ei Huelvan keskusta.", checkedOn: profileCheckedOn, sources: ["https://turismo.huelva.es/puntos-de-interes/paraje-natural-marismas-del-odiel/"] },
+      { id: "city-events-calendar", categoryId: "events", kind: "source-linked-description", statement: "Huelvan kaupungin matkailuagenda julkaisee tapahtumakohtaisia tietoja. Tarkista vuosittaisten festivaalien päivät ja ohjelma järjestäjältä.", geographicScope: "Huelvan kaupungin tapahtumalistaukset.", checkedOn: profileCheckedOn, sources: ["https://www.huelva.es/portal/es/eventos"] },
     ],
   },
 ]);

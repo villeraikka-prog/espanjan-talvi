@@ -168,7 +168,7 @@ function getSourceBackedProfileRecord(destination) {
   };
 }
 
-function getCatalog() {
+export function getCatalog() {
   const home = readFileSync(path.join(publicRoot, "index.html"), "utf8");
   const groups = [...home.matchAll(/<section class="destination-region" aria-labelledby="([^"]+)">([\s\S]*?)<\/section>/g)].map(([, headingId, contents]) => {
     const heading = textFromHtml(contents.match(new RegExp(`<h2\\s+id="${headingId}"[^>]*>([\\s\\S]*?)<\\/h2>`))?.[1] || "");
@@ -264,7 +264,7 @@ function renderHead({ title, description, canonical, breadcrumb, monthComparison
     <meta property="og:url" content="${canonical}">
     <link rel="stylesheet" href="/assets/site.css">${monthAssets}
     <script type="application/ld+json">${ld}</script>
-    <script defer src="/assets/web-analytics.js"></script>
+    <script defer src="/assets/site.js"></script>
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${analyticsToken}"}'></script>
     <!-- End Cloudflare Web Analytics -->
@@ -274,7 +274,7 @@ function renderHead({ title, description, canonical, breadcrumb, monthComparison
 function renderHeader(activeHref = "") {
   const link = (href, label) => `<a href="${href}"${activeHref === href ? ' aria-current="page"' : ""}>${label}</a>`;
   return `<a class="skip-link" href="#sisalto">Siirry sisältöön</a>
-    <header class="site-header"><a class="brand" href="/" aria-label="Espanjaopas – etusivu"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio">${link("/", "Vertaa")}${link("/kohteet/", "Kohteet")}${link("/artikkelit/", "Oppaat")}${link("/vuokraus/", "Vuokraus")}${link("/budjetti/", "Budjetti")}${link("/elinkustannukset/", "Elinkustannukset")}${link("/palvelut-ja-linkit/", "Palvelut ja linkit")}</nav></header>`;
+    <header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio">${link("/", "Vertaa")}${link("/kohteet/", "Kohteet")}${link("/artikkelit/", "Oppaat")}${link("/vuokraus/", "Vuokraus")}${link("/budjetti/", "Budjetti")}${link("/elinkustannukset/", "Elinkustannukset")}${link("/palvelut-ja-linkit/", "Palvelut ja linkit")}</nav></header>`;
 }
 
 function renderFooter() {
@@ -285,7 +285,7 @@ function renderBreadcrumbs(items, currentName) {
   return `<nav class="breadcrumbs" aria-label="Murupolku">${items.map(({ name, href }) => `<a href="${href}">${escapeHtml(name)}</a><span aria-hidden="true">/</span>`).join("")}<span aria-current="page">${escapeHtml(currentName)}</span></nav>`;
 }
 
-function renderImage(image, { className = "", eager = false } = {}) {
+export function renderImage(image, { className = "", eager = false } = {}) {
   const credit = image.credit;
   const sizes = "(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 46vw, 620px";
   const licenseText = credit.license
@@ -306,7 +306,7 @@ function renderCatalogCard(destination) {
     : "";
   const modification = credit.modification ? ` ${escapeHtml(credit.modification)}` : "";
   const profileLink = destination.profileAvailable
-    ? `<a class="destination-directory-link" href="/kohteet/${escapeHtml(destination.slug)}/" aria-label="Lue ${escapeHtml(destination.name)}n kohdeprofiili">Tarkemmat tiedot <span aria-hidden="true">→</span></a>`
+    ? `<a class="destination-directory-link" href="/kohteet/${escapeHtml(destination.slug)}/" aria-label="Tarkemmat tiedot kohteesta ${escapeHtml(destination.name)}">Tarkemmat tiedot <span aria-hidden="true">→</span></a>`
     : `<p class="destination-profile-status">Profiilia ei ole vielä julkaistu.</p>`;
   return `<article class="destination-directory-card" data-destination-card data-name="${escapeHtml(destination.name)}" data-region="${escapeHtml(destination.regionId)}">
     <figure class="destination-directory-photo"><picture class="responsive-picture">${renderModernImageSources(destination.image.srcset, sizes)}<img src="${escapeHtml(destination.image.src)}" srcset="${escapeHtml(destination.image.srcset)}" sizes="${sizes}" alt="${escapeHtml(destination.image.alt)}" width="${destination.image.width}" height="${destination.image.height}" loading="lazy" decoding="async"></picture><figcaption><details><summary>Kuvan lähde ja lisenssi</summary><p>${escapeHtml(credit.display)} · <a href="${escapeHtml(credit.sourceUrl)}" rel="noopener">kuvan lähdesivu</a>.${licenseText}${modification}</p></details></figcaption></figure>

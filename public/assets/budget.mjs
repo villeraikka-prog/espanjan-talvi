@@ -60,6 +60,7 @@ if (typeof document !== "undefined") {
   const error = document.querySelector("#budget-error");
 
   if (form && result && error) {
+    const calculate = form.querySelector('button[type="submit"]');
     const money = new Intl.NumberFormat("fi-FI", { style: "currency", currency: "EUR", maximumFractionDigits: 2 });
     const readValue = (input) => input.value.trim() === "" ? 0 : Number(input.value);
     const write = (selector, amount) => {
@@ -83,11 +84,11 @@ if (typeof document !== "undefined") {
 
       try {
         const totals = calculateBudget({
-          months: Number(form.elements.months.value),
-          travellers: Number(form.elements.travellers.value),
+          months: Number(form.elements.namedItem("stay-months").value),
+          travellers: Number(form.elements.namedItem("travellers").value),
           monthly,
           oneOff,
-          contingencyPercent: readValue(form.elements.contingency),
+          contingencyPercent: readValue(form.elements.namedItem("contingency")),
         });
         write("#monthly-result", totals.monthlyTotal);
         write("#oneoff-result", totals.oneOffTotal);
@@ -96,8 +97,8 @@ if (typeof document !== "undefined") {
         write("#average-result", totals.averageMonthly);
         write("#per-traveller-result", totals.perTraveller);
         result.hidden = false;
-      } catch (cause) {
-        error.textContent = cause instanceof Error ? cause.message : "Tarkista syöttämäsi luvut.";
+      } catch {
+        error.textContent = "Tarkista syöttämäsi luvut.";
         error.hidden = false;
       }
     });
@@ -106,5 +107,6 @@ if (typeof document !== "undefined") {
       result.hidden = true;
       error.hidden = true;
     });
+    if (calculate) calculate.disabled = false;
   }
 }
