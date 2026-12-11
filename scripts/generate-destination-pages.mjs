@@ -256,7 +256,7 @@ function renderHead({ title, description, canonical, breadcrumb, monthComparison
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}">
     <link rel="canonical" href="${canonical}">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
     <meta property="og:site_name" content="Espanjaopas">
     <meta property="og:type" content="article">
     <meta property="og:title" content="${escapeHtml(title)}">
