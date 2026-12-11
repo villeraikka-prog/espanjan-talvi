@@ -359,6 +359,15 @@ function initializeComparison() {
   const comparisonBody = document.getElementById("comparison-table-body");
   const comparisonEmpty = document.getElementById("comparison-empty");
   const comparisonWrap = document.getElementById("comparison-table-wrap");
+  const discovery = document.querySelector(".comparison-discovery");
+  const cardList = document.getElementById("comparison-cards");
+  const cardToggle = document.getElementById("comparison-expand");
+  const summaryPanel = document.getElementById("selected-destination-panel");
+  const jumpLink = document.getElementById("comparison-jump");
+  const mobileControls = document.getElementById("comparison-mobile-controls");
+  const mobilePair = document.getElementById("comparison-mobile-pair");
+  const mobileToggle = document.getElementById("comparison-mobile-toggle");
+  const mobileHint = document.getElementById("comparison-mobile-hint");
   comparisonWrap.addEventListener("keydown", (event) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     const maxScroll = comparisonWrap.scrollWidth - comparisonWrap.clientWidth;
@@ -369,7 +378,6 @@ function initializeComparison() {
     event.preventDefault();
     comparisonWrap.scrollLeft = nextScroll;
   });
-  const selectedDestination = document.querySelector(".selected-destination");
   const comparisonResults = document.getElementById("comparison-results");
   const practicalPanel = document.getElementById("practical-panel");
   const practicalCards = document.getElementById("practical-cards");
@@ -377,6 +385,8 @@ function initializeComparison() {
   let comparisonIds = comparisonDestinationIds(location.search, byId);
   let selectedId = comparisonIds[0] ?? (byId.has("torrevieja") ? "torrevieja" : destinations[0]?.id);
   let month = comparisonMonth(location.search);
+  let showAllCards = false;
+  let showAllMobileColumns = false;
   monthSelect.value = String(month);
   monthSelect.disabled = false;
 
@@ -386,6 +396,16 @@ function initializeComparison() {
     option.textContent = label;
     select.append(option);
   };
+  const monthButtons = [...monthSelect.options].map((option) => {
+    const button = createCell("button", option.textContent);
+    button.type = "button";
+    button.addEventListener("click", () => {
+      monthSelect.value = option.value;
+      changeMonth();
+    });
+    return button;
+  });
+  document.querySelector(".comparison-month-buttons").append(...monthButtons);
   regionSelect.replaceChildren();
   appendOption(regionSelect, "all", "Kaikki alueet");
   for (const region of regions) appendOption(regionSelect, region.id, region.name);
@@ -420,6 +440,91 @@ function initializeComparison() {
   function seaSource(destination) {
     const { sea } = destination;
     return sea ? noaaOisstCellUrl(sea.latitude, sea.longitude, month) : "";
+  }
+
+  const climateMetrics = [
+    { key: "high", icon: "sun", label: "Päivän ylin keskimäärin", short: "Päivällä", value: (destination) => formatTemperature(climateValue(destination, "high")), source: (destination) => destination.climate?.sourceUrl },
+    { key: "low", icon: "moon", label: "Yön alin keskimäärin", short: "Yöllä", value: (destination) => formatTemperature(climateValue(destination, "low")), source: (destination) => destination.climate?.sourceUrl },
+    { key: "rain", icon: "rain", label: "Kuukauden sademäärä", short: "Sade", value: (destination) => formatRainfall(climateValue(destination, "rain")), source: (destination) => destination.climate?.sourceUrl },
+    { key: "sea", icon: "wave", label: "Meriveden pintalämpötila", short: "Merivesi", value: (destination) => formatSeaTemperature(seaTemperatureForMonth(destination.sea, month)), source: seaSource },
+  ];
+
+  function updateMonthDisplay() {
+    setText("comparison-card-month", monthName());
+    monthButtons.forEach((button, index) => button.setAttribute("aria-pressed", String(index === month - 1)));
+    for (const card of cardList.children) {
+      const destination = byId.get(card.dataset.destinationId);
+      for (const metric of climateMetrics) {
+        card.querySelector(`[data-metric="${metric.key}"]`).textContent = metric.value(destination);
+      }
+    }
+  }
+
+  function updateCardControls() {
+    jumpLink.firstChild.nodeValue = `Vertailu (${comparisonIds.length}) `;
+    for (const card of cardList.children) {
+      const button = card.querySelector("button");
+      const selected = comparisonIds.includes(card.dataset.destinationId);
+      const destination = byId.get(card.dataset.destinationId);
+      button.textContent = selected ? "Poista vertailusta" : "Lisää vertailuun";
+      button.setAttribute("aria-label", `${button.textContent}: ${destination.name}`);
+      button.dataset.selected = selected;
+      button.disabled = !selected && comparisonIds.length >= MAX_COMPARISON_ITEMS;
+    }
+  }
+
+  function renderDiscovery() {
+    const allRegions = regionSelect.value === "all";
+    const visible = allRegions && !showAllCards
+      ? DEFAULT_COMPARISON_IDS.map((id) => byId.get(id)).filter(Boolean)
+      : sortDestinationOptions(filteredItems(), regionSelect.value);
+    const title = allRegions ? (showAllCards ? "Kaikki kohteet" : "Esimerkkikohteet") : regionSelect.selectedOptions[0].textContent;
+    setText("comparison-discovery-title", title);
+    cardToggle.hidden = !allRegions;
+    cardToggle.setAttribute("aria-expanded", String(allRegions && showAllCards));
+    cardToggle.textContent = showAllCards ? "Näytä esimerkkikohteet" : `Näytä kaikki ${destinations.length} kohdetta`;
+    cardList.replaceChildren();
+    for (const destination of visible) {
+      const article = createCell("article", "", "comparison-place");
+      article.dataset.destinationId = destination.id;
+      const photo = createCell("div", "", "comparison-place__photo");
+      const picture = createCell("picture", "", "responsive-picture");
+      const image = document.createElement("img");
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.alt = destination.alt;
+      image.width = destination.imageWidth;
+      image.height = destination.imageHeight;
+      const sizes = "(max-width: 640px) calc(100vw - 1.4rem), (max-width: 1020px) 44vw, 29vw";
+      image.sizes = sizes;
+      picture.append(image);
+      updatePictureSources(picture, destination.srcset, sizes);
+      if (destination.srcset) image.srcset = destination.srcset;
+      image.src = destination.image;
+      photo.append(picture, createCell("span", destination.regionName, "comparison-place__region"));
+      const body = createCell("div", "", "comparison-place__body");
+      const metrics = createCell("dl", "", "comparison-place__metrics");
+      for (const metric of climateMetrics) {
+        const fact = document.createElement("div");
+        const value = createCell("dd", metric.value(destination));
+        value.dataset.metric = metric.key;
+        fact.append(createCell("dt", metric.short), value);
+        metrics.append(fact);
+      }
+      const actions = createCell("div", "", "comparison-place__actions");
+      const toggle = createCell("button", "", "comparison-place__toggle");
+      toggle.type = "button";
+      toggle.addEventListener("click", () => changeComparison(destination.id, comparisonIds.includes(destination.id)));
+      const profile = createCell("a", "Kohdeopas");
+      profile.href = destination.profileUrl;
+      profile.setAttribute("aria-label", `Kohdeopas: ${destination.name}`);
+      actions.append(toggle, profile);
+      body.append(createCell("h3", destination.name), metrics, createCell("p", destination.description), actions);
+      article.append(photo, body);
+      cardList.append(article);
+    }
+    updateMonthDisplay();
+    updateCardControls();
   }
 
   function stationNote(destination) {
@@ -479,6 +584,7 @@ function initializeComparison() {
     if (!destination) return;
     setText("selected-destination-region", destination.regionName);
     setText("selected-destination-name", destination.name);
+    setText("selected-destination-summary", `${destination.name}: tiedot ja ilmastolähteet`);
     setText("selected-destination-description", destination.description);
     setText("selected-destination-badge", `${destination.name} · ${destination.regionName}`);
     renderSelectedClimate(destination);
@@ -489,7 +595,6 @@ function initializeComparison() {
     selectedImage.alt = destination.alt;
     selectedImage.width = destination.imageWidth;
     selectedImage.height = destination.imageHeight;
-    selectedImage.loading = "eager";
     const profileLink = document.getElementById("selected-destination-link");
     profileLink.href = destination.profileUrl;
     renderPracticalCards();
@@ -512,6 +617,7 @@ function initializeComparison() {
     for (const destination of active) {
       const header = document.createElement("th");
       header.scope = "col";
+      header.dataset.destinationId = destination.id;
       const card = document.createElement("div");
       card.className = "comparison-destination-head";
       const picture = document.createElement("picture");
@@ -538,10 +644,9 @@ function initializeComparison() {
       removeButton.textContent = "×";
       removeButton.setAttribute("aria-label", `Poista ${destination.name} vertailusta`);
       removeButton.addEventListener("click", () => {
-        comparisonIds = removeComparisonItem(comparisonIds, destination.id);
-        saveComparisonUrl();
-        setStatus(`${destination.name} poistettu vertailusta.`);
-        renderComparison();
+        changeComparison(destination.id, true);
+        const nextControl = [...comparisonHead.querySelectorAll("button")].find((button) => button.getClientRects().length);
+        (nextControl || jumpLink).focus({ preventScroll: true });
       });
       card.append(removeButton);
       header.append(card);
@@ -552,20 +657,44 @@ function initializeComparison() {
     comparisonEmpty.hidden = active.length > 0;
     comparisonWrap.hidden = active.length === 0;
     addButton.disabled = !selectedId || active.length >= MAX_COMPARISON_ITEMS;
+    updateMobilePairs(active);
+    updateCardControls();
     renderPracticalCards();
+  }
+
+  function updateMobilePairs(active) {
+    const previous = mobilePair.value;
+    mobilePair.replaceChildren();
+    for (const [index, first] of active.entries()) {
+      for (const second of active.slice(index + 1)) appendOption(mobilePair, `${first.id},${second.id}`, `${first.name} ja ${second.name}`);
+    }
+    if ([...mobilePair.options].some((option) => option.value === previous)) mobilePair.value = previous;
+    mobileControls.hidden = active.length <= 2;
+    if (mobileControls.hidden) showAllMobileColumns = false;
+    updateMobileColumns();
+  }
+
+  function updateMobileColumns() {
+    const pair = mobilePair.value.split(",");
+    for (const cell of comparisonWrap.querySelectorAll("[data-destination-id]")) {
+      cell.classList.toggle("comparison-column-extra", pair.length === 2 && !pair.includes(cell.dataset.destinationId));
+    }
+    comparisonWrap.classList.toggle("comparison-table-wrap--all", showAllMobileColumns);
+    mobilePair.disabled = showAllMobileColumns;
+    mobileHint.hidden = !showAllMobileColumns;
+    mobileToggle.textContent = showAllMobileColumns ? "Näytä kaksi rinnakkain" : "Näytä kaikki kohteet";
+    comparisonWrap.scrollLeft = 0;
   }
 
   function renderComparisonRows(active) {
     setText("comparison-climate-month", `Ilmasto · ${monthName().toLocaleLowerCase("fi")}`);
     const rows = [
-      { type: "climate", icon: "sun", label: "Päivän ylin keskimäärin", value: (destination) => formatTemperature(climateValue(destination, "high")), source: (destination) => destination.climate?.sourceUrl },
-      { type: "climate", icon: "moon", label: "Yön alin keskimäärin", value: (destination) => formatTemperature(climateValue(destination, "low")), source: (destination) => destination.climate?.sourceUrl },
-      { type: "climate", icon: "rain", label: "Kuukauden sademäärä", value: (destination) => formatRainfall(climateValue(destination, "rain")), source: (destination) => destination.climate?.sourceUrl },
-      { type: "climate", icon: "wave", label: "Meriveden pintalämpötila", value: (destination) => formatSeaTemperature(seaTemperatureForMonth(destination.sea, month)), source: seaSource },
+      ...climateMetrics.map((metric) => ({ ...metric, type: "climate" })),
       { type: "rent", icon: "home", label: "Vuokraindeksi (€/m²/kk)", value: (destination) => destination.rent ? `${destination.rent.label} €/m²/kk` : "—", source: (destination) => destination.rent?.url },
       { type: "rent", icon: "home", label: "Laskennallinen kuukausivuokra, 40 m²", value: (destination) => destination.rent?.value === null || !destination.rent ? "—" : `${calculateIndexedRent(destination.rent.value, 40).toLocaleString("fi-FI")} €/kk` },
       { type: "rent", icon: "home", label: "Laskennallinen kuukausivuokra, 60 m²", value: (destination) => destination.rent?.value === null || !destination.rent ? "—" : `${calculateIndexedRent(destination.rent.value, 60).toLocaleString("fi-FI")} €/kk` },
     ];
+    const maxRainfall = Math.max(0, ...active.map((destination) => climateValue(destination, "rain") ?? 0));
     comparisonBody.replaceChildren();
     for (const row of rows) {
       const tr = document.createElement("tr");
@@ -576,6 +705,7 @@ function initializeComparison() {
       tr.append(heading);
       for (const destination of active) {
         const td = document.createElement("td");
+        td.dataset.destinationId = destination.id;
         const value = row.value(destination);
         const href = row.source?.(destination);
         if (href && value !== "—") {
@@ -585,6 +715,15 @@ function initializeComparison() {
           td.append(link);
         } else {
           td.textContent = value;
+        }
+        const rainfall = row.key === "rain" ? climateValue(destination, "rain") : null;
+        if (Number.isFinite(rainfall)) {
+          const track = createCell("span", "", "comparison-rain-track");
+          const bar = createCell("span", "", "comparison-rain-bar");
+          track.setAttribute("aria-hidden", "true");
+          bar.style.width = `${maxRainfall > 0 ? rainfall / maxRainfall * 100 : 0}%`;
+          track.append(bar);
+          td.append(track);
         }
         tr.append(td);
       }
@@ -620,7 +759,8 @@ function initializeComparison() {
     for (const button of viewButtons) button.setAttribute("aria-pressed", String(button.dataset.view === view));
     const practices = view === "practices";
     practicalPanel.hidden = !practices;
-    selectedDestination.hidden = practices;
+    summaryPanel.hidden = practices;
+    discovery.hidden = practices;
     comparisonResults.hidden = practices;
     if (practices) setStatus("Arjen kuvaukset perustuvat kohteiden lähteistettyihin profiileihin.");
     else setStatus("");
@@ -633,24 +773,38 @@ function initializeComparison() {
     history.replaceState(history.state, "", url);
   }
 
-  monthSelect.addEventListener("change", () => {
+  function changeMonth() {
     month = Number(monthSelect.value);
     saveComparisonUrl();
     const selected = byId.get(selectedId);
     if (selected) renderSelectedClimate(selected);
     renderComparisonRows(comparisonIds.map((id) => byId.get(id)).filter(Boolean));
+    updateMobileColumns();
+    updateMonthDisplay();
+  }
+  monthSelect.addEventListener("change", changeMonth);
+  regionSelect.addEventListener("change", () => {
+    updateDestinationOptions();
+    renderDiscovery();
   });
-  regionSelect.addEventListener("change", () => updateDestinationOptions());
   destinationSelect.addEventListener("change", () => {
     selectedId = destinationSelect.value;
     renderSelectedDestination();
     addButton.disabled = comparisonIds.length >= MAX_COMPARISON_ITEMS;
   });
-  addButton.addEventListener("click", () => {
-    const updated = addComparisonItem(comparisonIds, selectedId);
+  function changeComparison(id, remove = false) {
+    const destination = byId.get(id);
+    if (!destination) return;
+    if (remove) {
+      comparisonIds = removeComparisonItem(comparisonIds, id);
+      saveComparisonUrl();
+      setStatus(`${destination.name} poistettu vertailusta.`);
+      renderComparison();
+      return;
+    }
+    const updated = addComparisonItem(comparisonIds, id);
     comparisonIds = updated.ids;
     if (updated.result === "added") saveComparisonUrl();
-    const destination = byId.get(selectedId);
     const messages = {
       added: comparisonIds.length >= MAX_COMPARISON_ITEMS
         ? `${destination?.name || "Kohde"} lisätty. Vertailussa on enintään neljä kohdetta; poista yksi ennen seuraavaa lisäystä.`
@@ -660,7 +814,20 @@ function initializeComparison() {
     };
     setStatus(messages[updated.result]);
     renderComparison();
+  }
+  addButton.addEventListener("click", () => changeComparison(selectedId));
+  cardToggle.addEventListener("click", () => {
+    showAllCards = !showAllCards;
+    renderDiscovery();
+    if (showAllCards) cardList.querySelector("a")?.focus();
+    else cardToggle.scrollIntoView({ block: "nearest" });
   });
+  mobilePair.addEventListener("change", updateMobileColumns);
+  mobileToggle.addEventListener("click", () => {
+    showAllMobileColumns = !showAllMobileColumns;
+    updateMobileColumns();
+  });
+  jumpLink.addEventListener("click", () => setView("comparison"));
   for (const button of viewButtons) button.addEventListener("click", () => setView(button.dataset.view));
 
   document.addEventListener("click", (event) => {
@@ -674,6 +841,7 @@ function initializeComparison() {
   const hashTarget = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
   if (hashTarget && source.contains(hashTarget)) source.open = true;
   updateDestinationOptions(selectedId);
+  renderDiscovery();
   renderComparison();
   setView("comparison");
   source.open = Boolean(hashTarget && source.contains(hashTarget));
