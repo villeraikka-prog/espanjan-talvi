@@ -70,6 +70,7 @@ if (typeof document !== "undefined") {
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
+      result.hidden = true;
       error.hidden = true;
       if (!form.reportValidity()) return;
 

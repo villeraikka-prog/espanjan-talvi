@@ -830,15 +830,24 @@ function initializeComparison() {
   jumpLink.addEventListener("click", () => setView("comparison"));
   for (const button of viewButtons) button.addEventListener("click", () => setView(button.dataset.view));
 
+  function fragmentTarget(hash) {
+    if (!hash) return null;
+    const fragment = hash.slice(1);
+    try {
+      return document.getElementById(decodeURIComponent(fragment));
+    } catch {
+      return document.getElementById(fragment);
+    }
+  }
+
   document.addEventListener("click", (event) => {
     const anchor = event.target.closest('a[href^="#"]');
     if (!anchor) return;
-    const id = decodeURIComponent(anchor.hash.slice(1));
-    const target = document.getElementById(id);
+    const target = fragmentTarget(anchor.hash);
     if (target && source.contains(target)) source.open = true;
   });
 
-  const hashTarget = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  const hashTarget = fragmentTarget(location.hash);
   if (hashTarget && source.contains(hashTarget)) source.open = true;
   updateDestinationOptions(selectedId);
   renderDiscovery();
