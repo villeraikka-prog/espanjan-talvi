@@ -1,4 +1,5 @@
 import { costaBlancaArticles, seasonalTravelArticles } from "./travel-guide-expansion.mjs";
+import { renderInterhomeLink } from "./interhome-links.mjs";
 
 export const articleDirectoryRoute = "/artikkelit/";
 
@@ -125,7 +126,8 @@ export const travelArticles = [
         <h3>Rantaloma ja yksi kaupunkiretki</h3>
         <p><a href="/kohteet/fuengirola/">Fuengirolassa</a> sovita yhteen ranta ja C1-juna valitsemalla majoitus keskustan tai Los Bolichesin aseman tuntumasta. Costa Blancalla <a href="/kohteet/torrevieja/">Torreviejan</a> keskustan ja Playa del Curan ympäristö tarjoaa rantapäiviä kävellen, mutta Alicanten-retkeä varten kannattaa tarkistaa bussin paluuvuoro.</p>
         <h3>Rauhallinen viikko kävellen</h3>
-        <p>Costa Blancalla harkitse <a href="/kohteet/guardamar-del-segura/">Guardamaria</a>, jos haluat yhdistää dyynit, mäntymetsän ja rannan. Aurinkorannikolla vertaa Fuengirolan majoitusalueita kartalta ja valitse osoite, josta pääset omalle rantareitillesi ja asemalle myös jalkaisin.</p>`,
+        <p>Costa Blancalla harkitse <a href="/kohteet/guardamar-del-segura/">Guardamaria</a>, jos haluat yhdistää dyynit, mäntymetsän ja rannan. Aurinkorannikolla vertaa Fuengirolan majoitusalueita kartalta ja valitse osoite, josta pääset omalle rantareitillesi ja asemalle myös jalkaisin.</p>
+        <p>Vertaa loma-asuntoja samoille päiville ja katso osoitteet kartalta. ${renderInterhomeLink("costa-blanca", "rannikkovertailu-costa-blanca")} · ${renderInterhomeLink("costa-del-sol", "rannikkovertailu-aurinkorannikko")}.</p>`,
       },
       {
         id: "liikenne",
@@ -178,7 +180,8 @@ export const travelArticles = [
       {
         id: "seuraava-askel",
         heading: "Kun valitset tukikohtaa",
-        html: `<p>Merkitse ensin kartalle se ranta, jolle menisit useimpina päivinä. Vertaa sitten kahta oikeaa majoitusosoitetta sen mukaan, miten helposti pääset rannalle, kauppaan ja asemalle tai bussipysäkille. Jos harkitset myös Alicantea tai Torreviejaa, <a href="/artikkelit/costa-blanca-vai-aurinkorannikko/">vertaa Costa Blancaa ja Aurinkorannikkoa</a>. <a href="/espanja-ilman-autoa/">Espanja ilman autoa -opas</a> auttaa vertailemaan myös muita junalla tai bussilla saavutettavia tukikohtia.</p>`,
+        html: `<p>Merkitse ensin kartalle se ranta, jolle menisit useimpina päivinä. Vertaa sitten kahta oikeaa majoitusosoitetta sen mukaan, miten helposti pääset rannalle, kauppaan ja asemalle tai bussipysäkille. Jos harkitset myös Alicantea tai Torreviejaa, <a href="/artikkelit/costa-blanca-vai-aurinkorannikko/">vertaa Costa Blancaa ja Aurinkorannikkoa</a>. <a href="/espanja-ilman-autoa/">Espanja ilman autoa -opas</a> auttaa vertailemaan myös muita junalla tai bussilla saavutettavia tukikohtia.</p>
+        <p>Jos etsit asuntoa Fuengirolan suunnalta tai muualta läntiseltä rannikolta, vertaa oman matka-aikasi vaihtoehtoja ja tarkista viimeinen osuus asemalta ovelle. ${renderInterhomeLink("costa-del-sol", "aurinkorannikko-opas")}.</p>`,
       },
     ],
   },
