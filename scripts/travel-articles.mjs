@@ -1,6 +1,7 @@
 import { costaBlancaArticles, seasonalTravelArticles } from "./travel-guide-expansion.mjs";
 import { economyBookingsLink } from "./economybookings-link.mjs";
 import { renderInterhomeLink } from "./interhome-links.mjs";
+import { benalmadenaBeachLink } from "./takeads-links.mjs";
 
 export const articleDirectoryRoute = "/artikkelit/";
 
@@ -166,6 +167,7 @@ export const travelArticles = [
         html: `<p><strong>Málagaan.</strong> Jää María Zambranolla, jos jatkat kaukojunaan. Centro-Alameda on hyvä lähtöpiste Sohoa ja vanhaakaupunkia kohti. Jos yövyt Pedregalejossa, katso vielä paikallisbussi majapaikkaan. <a href="#kartta-malaga">Avaa Málagan kartta</a> · <a href="/kohteet/malaga/">Málagan kohdeopas</a></p>
         <p><strong>Torremolinosiin.</strong> Keskustan asema sopii Calle San Miguelin ympäristöön. El Bajondillon ja La Carihuelan rantamajoitukseen kannattaa tarkistaa paluureitin mäet ja portaat. <a href="#kartta-torremolinos">Avaa Torremolinosin kartta</a> · <a href="https://turismotorremolinos.es/es/planifica/alojamiento/">Torremolinosin majoitusopas</a></p>
         <p><strong>Benalmádenaan.</strong> Valitse Arroyo de la Miel, jos majapaikkasi on keskustassa. Läntiselle rannikolle tarkista Torremuelle. Puerto Marinaan ja Santa Anan ranta-alueelle kannattaa tarkistaa jatkomatka asemalta. <a href="#kartta-benalmadena">Avaa Benalmádenan kartta</a> · <a href="https://www.thisisbenalmadena.travel/">Benalmádenan virallinen matkaopas</a></p>
+        <p>Rantamajoituksesta kiinnostuneelle yksi esimerkki on Spirit Hotel Benalmádena Beach. Katso ennen varaamista, sopiiko nousu rantakadulta Arroyo de la Mielin asemalle seurueellesi. ${benalmadenaBeachLink}.</p>
         <p><strong>Fuengirolaan.</strong> Keskustaan ja sataman tuntumaan jatka pääteasemalle. Jos yövyt Los Bolichesissa, tarkista reitti tämän kaupunginosan omalta asemalta. <a href="#kartta-fuengirola">Avaa Fuengirolan kartta</a> · <a href="/kohteet/fuengirola/">Fuengirolan kohdeopas</a></p>
         <p><strong>Marbellaan.</strong> Lentoasemabussi vie vanhankaupungin pohjoispuolelle. Jos haluat asua lähellä sekä keskustan palveluja että rantaa, katso vanhankaupungin ja Paseo Marítimon välistä aluetta. Puerto Banúsin satamakortteleihin tarkista jatkobussi. <a href="#kartta-marbella">Avaa Marbellan kartta</a> · <a href="https://turismo.marbella.es/servicios/ruta-fotografica-de-marbella/casco-antiguo-de-marbella.html">Marbellan vanhankaupungin opas</a></p>
         <p><strong>Esteponaan.</strong> Lentoasemabussi saapuu Avenida del Litoralin asemalle keskustan itäpuolelle. Katso majoitusta vanhankaupungin ja La Radan välistä, jos haluat tehdä arjen matkat jalan, tai sataman suunnalta, jos Playa del Cristo on lähirantasi. <a href="#kartta-estepona">Avaa Esteponan kartta</a> · <a href="https://turismo.estepona.es/lugares/ruta-rincones-con-encanto/">Esteponan vanhankaupungin kävelyopas</a></p>

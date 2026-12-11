@@ -1,5 +1,6 @@
 import { economyBookingsLink } from "./economybookings-link.mjs";
 import { renderInterhomeLink } from "./interhome-links.mjs";
+import { costaBlancaHoliduLink, torreviejaHotelsLink } from "./takeads-links.mjs";
 
 export function guideComparisonHref(month, destinationIds) {
   return `/?kuukausi=${month}&amp;kohteet=${destinationIds.join(",")}#comparison-app`;
@@ -24,7 +25,8 @@ export const costaBlancaArticles = [
           <li><a href="/kohteet/guardamar-del-segura/">Guardamar del Segura.</a> Harkitse, kun haluat rannalta myös dyyni- ja mäntymetsäreiteille. Tarkista bussin paluuvuoro, jos käyt siellä päiväretkellä. <a href="#kartta-guardamar-del-segura">Guardamarin kartta</a></li>
           <li><a href="/kohteet/benidorm/">Benidorm.</a> Sopii, jos haluat rannalle ja monipuolisia palveluja samaan tukikohtaan. Tarkista majoituksen ja rannan välinen reitti. <a href="#kartta-benidorm">Benidormin kartta</a></li>
         </ul>
-        <p><a class="profile-link" href="#kartta">Avaa autottoman matkailijan kartta</a></p>`,
+        <p><a class="profile-link" href="#kartta">Avaa autottoman matkailijan kartta</a></p>
+        <p>Jos vertailet vielä kahta paikkakuntaa, hae loma-asuntoja samoille päiville. Varmista kartalta sekä matka rannalle että yhteys lähimmältä pysäkiltä. ${costaBlancaHoliduLink} · <a href="https://www.holidu.com/vacation-rentals/spain/costa-blanca">Avaa haku englanniksi</a>.</p>`,
     },
     sections: [
       {
@@ -141,6 +143,7 @@ export const costaBlancaArticles = [
           <li>Jos viikon ohjelmassa on muutakin kuin ranta, tarkista yksi oikea retki ja paluuvuoro. Käytä sitä majoitusten valintaan.</li>
         </ol>
         <p>Tarvitsetko osoitteita vertailuun? Rajaa haku omille päivillesi ja katso kartalta, mihin kaupunginosaan kukin kohde osuu. ${renderInterhomeLink("torrevieja", "torrevieja-opas")}.</p>
+        <p>Jos etsit hotellia, hae samoille päiville ja vertaa sijaintia omaan rantaasi tai bussipysäkkiisi. ${torreviejaHotelsLink}.</p>
         <p><a href="/kohteet/torrevieja/">Torreviejan kohdeprofiili</a> · <a href="/artikkelit/alicante-ilman-autoa/">Alicante ilman autoa</a> · <a href="/artikkelit/costa-blanca/">Costa Blancan matkaopas</a></p>`,
       },
     ],
