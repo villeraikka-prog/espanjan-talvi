@@ -73,7 +73,8 @@ export const costaBlancaArticles = [
           <li><strong>Vanhakaupunki ja Postiguet.</strong> Valitse, jos haluat rannalle, satamaan ja illalliselle jalan. Santa Cruzin rinteessä tarkista portaat ja mäet, etenkin jos kuljet laukkujen tai lastenvaunujen kanssa. <a href="https://alicanteturismo.com/en/alicante-in-3-days/">Vanhakaupunki ja linnan ympäristö</a></li>
           <li><strong>Playa de San Juan.</strong> Valitse, jos pitkä ranta on päivän pääasia. Avaa kartalle sekä haluamasi rantakohta että lähin ratikkapysäkki ja tarkista, mistä palaat keskustassa vietetyn illan jälkeen. <a href="https://alicanteturismo.com/en/playas/san-juan-beach/">San Juanin ranta ja kulkuyhteydet</a></li>
         </ul>
-        <p><a href="/artikkelit/costa-blanca/#kartta-alicante">Avaa Alicanten kartta</a> · <a href="${guideComparisonHref(5, ["alicante", "torrevieja", "valencia"])}">Vertaa Alicantea, Torreviejaa ja Valenciaa toukokuussa</a></p>`,
+        <p><a href="/artikkelit/costa-blanca/#kartta-alicante">Avaa Alicanten kartta</a> · <a href="${guideComparisonHref(5, ["alicante", "torrevieja", "valencia"])}">Vertaa Alicantea, Torreviejaa ja Valenciaa toukokuussa</a></p>
+        <p>Jos etsit asuntoa Alicantesta, tarkista kartalta kävelymatka C6-bussin pysäkille tai TRAM-asemalle ennen varaamista. ${renderInterhomeLink("alicante", "alicante-majoitus-ilman-autoa")}.</p>`,
     },
     sections: [
       {

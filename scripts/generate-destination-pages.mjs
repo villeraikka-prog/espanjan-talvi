@@ -4,7 +4,6 @@ import { fileURLToPath } from "node:url";
 import { destinationTravelGuides, travelGuideSourcesCheckedOn } from "./destination-travel-guides.mjs";
 import { costaBlancaArticles } from "./travel-guide-expansion.mjs";
 import { renderInterhomeLink } from "./interhome-links.mjs";
-import { malagaAlcazabaLink } from "./takeads-links.mjs";
 import { DESTINATION_ASSESSMENT_METHOD, DESTINATION_CATEGORY_LABELS, DESTINATION_PROFILE_CONTENT_RECORDS, DESTINATION_PROFILE_CONTENT_RECORDS_BY_ID, DESTINATION_RECORDS, DESTINATION_RECORDS_BY_ID, DESTINATION_REGIONS } from "../public/assets/destinations.mjs";
 import { DESTINATION_SCORE_CATEGORY_IDS, DESTINATION_SCORE_RECORDS_BY_ID } from "../public/assets/destination-scores.mjs";
 import { DESTINATION_SEA_TEMPERATURES, DESTINATION_STATIONS, noaaOisstCellUrl } from "../public/assets/area-comparison.mjs";
@@ -520,7 +519,7 @@ function renderTravelGuide(record, guide, accommodation) {
         <div class="section-heading"><h2 id="tekemista">Mitä tehdä 2–3 päivässä?</h2></div>
         <ul class="numbered-list">${days}</ul>
         <p class="small-note">${renderTravelSources(guide.daySources)}</p>${record.id === "malaga" ? `
-        <p>Jos haluat linnoitukseen opastuksen, vertaile kierrosten kieliä ja tarkista, sisältyykö pääsylippu hintaan. ${malagaAlcazabaLink}.</p>` : ""}
+        <p>Jos aiot käydä samalla myös Gibralfaron linnassa, katso yhteislipun ajantasainen hinta. <a href="https://alcazabaygibralfaro.malaga.eu/es/visitas/horarios-y-tarifas/index.html">Alcazaban ja Gibralfaron viralliset hinnat ja aukioloajat</a>.</p>` : ""}
       </section>
       <section class="destination-profile-section" aria-labelledby="vuodenajat">
         <div class="section-heading"><h2 id="vuodenajat">Milloin kannattaa matkustaa?</h2></div>
