@@ -213,6 +213,7 @@ export const seasonalTravelArticles = [
         id: "rantaloma-ilman-autoa",
         heading: "Rantaloma ilman autoa",
         html: `<p>Valitse viikoksi yksi tukikohta ja testaa kävellen kuljettava reitti majapaikasta rannalle. Torreviejassa valitse alue, jossa arki toimii myös ilman päivittäistä bussimatkaa. Jos haluat samalle viikolle rannan ja useita kaupunkiretkiä, vertaa Alicantea ja Málagaa, joissa voit rakentaa päivän myös raideliikenteen ympärille. <a href="/artikkelit/costa-blanca/">Costa Blancan matkaopas</a> · <a href="/artikkelit/costa-blanca-vai-aurinkorannikko/">Costa Blanca vai Aurinkorannikko?</a></p>
+        <p>Jos valitsit Torreviejan, hae asuntoja samoille syyskuun päiville ja vertaa kartalta matkaa rannalle sekä lähikauppaan. ${renderInterhomeLink("torrevieja", "syyskuu-torrevieja-majoitus")}.</p>
         <p>Kevätlomaa suunnitteleva voi vertailla <a href="/artikkelit/espanja-toukokuussa/">toukokuun säätä samoissa neljässä kohteessa</a>. Nyrkkisääntönä kevät sopii pitkille kävelyille ja syyskuu uimapäivien ympärille rakennettuun lomaan.</p>`,
       },
     ],
