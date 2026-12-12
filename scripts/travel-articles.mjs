@@ -149,6 +149,7 @@ export const travelArticles = [
         id: "budjetti",
         heading: "Laske koko matkan hinta ennen varausta",
         html: `<p>Vertaa samalle ajalle lennot, lentoasemasiirrot, asunto ja arjen liikkuminen. Edullisempi asunto voi tarkoittaa enemmän bussimatkoja tai takseja. Kuukaudeksi jäävän kannattaa käyttää <a href="/vuokraus/">vuokrauksen tarkistuslistaa</a> ja merkitä omat tarjoukset <a href="/budjetti/">budjettilaskuriin</a>.</p>
+        <p>Jos aiot tehdä useita retkiä paikkoihin, joihin bussi tai juna kulkee harvoin, vertaa vuokra-auton kokonaishintaa Alicanten ja Málagan lentoasemilta. Laske mukaan vakuutuksen omavastuu, polttoaine ja majoituksen pysäköinti. ${economyBookingsLink}.</p>
         <p>Jos vaihtoehdot ovat jo Alicanten maakunnassa, <a href="/alicante-vai-torrevieja/">Alicante vai Torrevieja?</a> auttaa vertailemaan kaupunkeja alueittain. Voit myös <a href="/#comparison-app">verrata 24 kohteen ilmasto- ja vuokratietoja</a>.</p>`,
       },
     ],
