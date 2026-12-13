@@ -25,3 +25,5 @@ if (header && navigation) {
     }
   });
 }
+
+if (document.querySelector("main") && document.querySelector('link[rel="canonical"]')) import("/assets/trip.mjs");
