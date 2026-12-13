@@ -10,8 +10,10 @@ if (comparison) {
   const query = new URLSearchParams(location.search);
   const requested = [query.get("kuukausi"), query.get("vertaa")];
   const selected = pickers.map(picker => picker.value);
-  if (requested.every(month => months.has(month)) && requested[0] !== requested[1]) {
-    selected.splice(0, 2, ...requested);
+  if (months.has(requested[0])) {
+    selected[0] = requested[0];
+    if (months.has(requested[1])) selected[1] = requested[1];
+    if (selected[1] === selected[0]) selected[1] = selected[0] === "9" ? "6" : "9";
   }
 
   function renderMonths() {

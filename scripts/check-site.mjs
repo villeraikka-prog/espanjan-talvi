@@ -1,3 +1,4 @@
+import { renderTripData } from "./generate-destination-pages.mjs";
 import { quote, validTransfer } from "../public/assets/offers.mjs";
 import { seaResults } from "../public/assets/sea-search.mjs";
 import assert from "node:assert/strict";
@@ -90,6 +91,7 @@ const pages = htmlFiles.filter((file) => {
   const relative = path.relative(publicRoot, file).replaceAll(path.sep, "/");
   return relative !== "404.html" && relative !== "aluevertailu/index.html";
 });
+assert.equal(readFileSync(path.join(publicRoot, "assets/trip-data.mjs"), "utf8").replaceAll("\r\n", "\n"), renderTripData());
 const generatedDestinationOutputs = renderDestinationOutputs();
 assert.equal(generatedDestinationOutputs.size, 25, "Destination generator must produce the directory and all 24 sourced destination profiles");
 for (const [filePath, expectedHtml] of generatedDestinationOutputs) {
@@ -930,7 +932,7 @@ assert.equal((halfSample.match(/destination-rating-star--/g) || []).length, 5, "
 assert.equal((halfSample.match(/destination-rating-star--half/g) || []).length, 1, "Half-star sample must show exactly one half star");
 assert.match(halfSample, /3,5 tähteä viidestä[\s\S]*3,5\/5/, "Half-star score must be localized and screen-reader readable");
 const nullSample = renderRatingCard({ categoryId: "events", score: null }, "Tapahtumat");
-assert.ok(nullSample.includes("Tapahtumista ei ole arviota. Tarkista ohjelma ennen matkaa."), "Null event rating must use the approved short reader-facing copy");
+assert.ok(nullSample.includes("Tapahtumia emme ole pisteyttäneet. Katso ohjelma omille matkapäivillesi."), "Null event rating must use the approved short reader-facing copy");
 assert.doesNotMatch(nullSample, /destination-rating-star|0\/5|Miksi ei arvioitu|perustelu/i, "Null rating must not render stars, zero or internal explanation");
 const sharedScopeSample = renderRatingCard({ categoryId: "walkability", score: 4, publicDescription: "Testikuvaus.", scope: DESTINATION_ASSESSMENT_METHOD.sharedScope, sources: ["https://example.com/source"], checkedOn: "2026-11-01" }, "Käveltävyys");
 assert.ok(!sharedScopeSample.includes(DESTINATION_ASSESSMENT_METHOD.sharedScope), "Shared scope must be omitted from the individual category card");
@@ -994,7 +996,7 @@ for (const record of DESTINATION_RECORDS) {
     assert.ok(ratingCard, `Each score category must have one corresponding card: ${record.id}/${assessment.categoryId}`);
     if (assessment.score === null) {
       assert.equal(assessment.categoryId, "events", `Only event ratings may be unassessed: ${record.id}`);
-      assert.ok(ratingSection.includes("Tapahtumista ei ole arviota. Tarkista ohjelma ennen matkaa."), `Unassessed event must have its neutral status text: ${record.id}`);
+      assert.ok(ratingSection.includes("Tapahtumia emme ole pisteyttäneet. Katso ohjelma omille matkapäivillesi."), `Unassessed event must have its neutral status text: ${record.id}`);
       assert.equal(ratingSection.includes("0/5"), false, `Unassessed event must not render as zero: ${record.id}`);
     } else {
       assert.ok(ratingSection.includes(assessment.publicDescription), `Published profile is missing the approved traveler-facing copy: ${record.id}/${assessment.categoryId}`);

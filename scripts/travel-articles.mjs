@@ -1,3 +1,4 @@
+import { trainGuide } from "./train-guide.mjs";
 import { almeriaArticle } from "./costa-almeria-map.mjs";
 import { costaBlancaArticles, seasonalTravelArticles } from "./travel-guide-expansion.mjs";
 import { economyBookingsLink } from "./economybookings-link.mjs";
@@ -158,9 +159,10 @@ export const travelArticles = [
   },
   {
     slug: "aurinkorannikko-ilman-autoa",
+    quickGuide: trainGuide,
     title: "Aurinkorannikko ilman autoa",
-    pageTitle: "Aurinkorannikko ilman autoa – juna-asemat, bussit ja rannat kartalla",
-    description: "Löydä asemat, bussipysäkit, rannat ja käveltävät majoitusalueet Manilvan rannikolta Nerjaan.",
+    pageTitle: "Aurinkorannikko ilman autoa – C1-junan pysäkit ja bussit",
+    description: "Katso Málaga–Fuengirola-junan kaikki 17 pysäkkiä järjestyksessä. Valitse oikea suunta lentoasemalla ja etsi rantasi lähin asema tai bussipysäkki kartalta.",
     topic: "Aurinkorannikko",
     lede: "Málagan lentoasemalta pääset C1-junalla Fuengirolaan asti. Muille rannikon alueille kulkee busseja. Katso oppaasta, missä vaihdat ja miten pääset pysäkiltä majoitukselle.",
     sections: [
