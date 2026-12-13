@@ -231,3 +231,17 @@ Kuvaajien nimet, kaikki 24 paikallista kuvatiedostoparia, lisenssit, attribuutio
 
 - [Aena: lentoasemien nimet ja IATA-koodit](https://www.aena.es/en/passengers/our-airports.html) sekä lentoasemakohtaiset reittitiedot: [Alicante-Elche Miguel Hernández (ALC)](https://www.aena.es/en/alicante-elche-miguel-hernandez/airlines-and-destinations/airport-destinations.html), [Málaga-Costa del Sol (AGP)](https://www.aena.es/en/malaga-costa-del-sol/airlines-and-destinations/airport-destinations.html), [Internacional Región de Murcia (RMU)](https://www.aena.es/es/internacional-region-de-murcia/aerolineas-y-destinos/destinos-del-aeropuerto.html), [Almería (LEI)](https://www.aena.es/es/almeria/aerolineas-y-destinos/destinos-del-aeropuerto-de-almeria.html), [Valencia (VLC)](https://www.aena.es/es/valencia/aerolineas-destinos/destinos-aeropuerto.html), [Jerez (XRY)](https://www.aena.es/en/jerez/airlines-and-destinations/.html) ja [Sevilla (SVQ)](https://www.aena.es/en/sevilla/airlines-and-destinations/airport-destinations.html). Reittitiedot perustuvat lentoyhtiöiden aikatauluihin ja voivat muuttua.
 - Päivämääräkohtainen [Google Flights -haku](https://www.google.com/travel/flights?hl=fi&curr=EUR) muodostetaan käyttäjän valitsemalle Helsinki (HEL)–lentoasemalle -menopaluumatkalle. Sivusto ei näytä lentohintaa eikä lupaa suoraa tai talvikaudella liikennöitävää yhteyttä. Lentoasemat näytetään vaihtoehtoina ilman vahvistamatonta ensisijaisuus- tai matka-aikajärjestystä.
+
+## Vertailut, talvi ja majoitusalueet 13.12.2026
+
+Kuusi vertailua ja kolme kuukausiopasta käyttävät kohdeoppaiden samoja AEMET-asemia, NOAA/OISST-meriruutuja ja syyskuun 2026 vuokraindeksejä. Talvivertailu kuvaa Manner-Espanjan 24 esimerkkikohdetta. Saman aseman havaintoja ei yhdistetä rannikon keskiarvoksi. Talvioppaan yksi ja kolme kuukautta kattavat laskelmat ovat kuvitteellisia esimerkkejä.
+
+Karttaotteet syntyvät neljän alueoppaan IGN-kartoista samalla rajauksella. Kunkin sijaintimerkin ja majoitusalueen linkki vie alueoppaan karttaan tai suoraan matkailupalveluun. Suositukset ovat toimituksellisia. Niihin ei sisälly lukijakertomuksia.
+
+Uusia lähteitä aluevalintoihin ja matka-ajankohtaan
+
+- [Almerían kaupungin rantaopas](https://www.turismodealmeria.org/wp-content/uploads/2025/10/sol-y-playa.pdf) ja [El Ejidon rantojen esittely](https://turismo.elejido.es/index.php/ver-y-hacer/playas/) kuvaavat El Zapilloa ja Almerimarin rantoja.
+- [Roquetas de Marin rannat](https://turismoroquetasdemar.es/c/playas/) auttavat paikantamaan Playa Serenan ja Aguadulcen.
+- [Comunitat Valencianan Los Náufragos](https://www.comunitatvalenciana.com/es/alacant-alicante/torrevieja/playas/playa-de-los-naufragos) ja [Torreviejan kaupungin 23.9.2026 tiedote](https://torrevieja.es/es/noticias/2026-09-23-ayuntamiento-inicia-corte-primer-tramo-obras-reurbanizacion-paseo-playa-locos) käsittelevät eteläistä uimarantaa ja Los Locosin rantakadun työvaihetta. Työmaan nykytilaa ei päätellä syyskuun tiedotteesta.
+- [Huelvan kaupungin opas](https://turismo.huelva.es/wp-content/uploads/2026/11/ca428b3a-3f7e-456d-8ef6-acd704b53142.pdf) ja [Murcian Paseo del Malecón](https://www.turismodemurcia.es/es/paseo-del-malecon) taustoittavat majoitusalueita.
+- [Visit Valèncian Fallas-opas](https://blog.visitvalencia.com/en/ten-must-sees-during-the-fallas-de-valencia) kuvaa maaliskuun juhlaa. Ohjelma vaihtelee vuosittain.

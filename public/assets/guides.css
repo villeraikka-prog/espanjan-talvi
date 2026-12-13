@@ -1,0 +1,95 @@
+/* Editorial comparisons, winter climate and neighbourhood links */
+body .decisions { max-width: 1160px; }
+body .decision-head { padding: clamp(1rem, 3vw, 2.2rem) 0; }
+body .decision-head h1 { font: 500 clamp(2.2rem,4.7vw,4.4rem)/1.04 Georgia,serif; color:#103e46; letter-spacing:-.04em; max-width:24ch; margin:.2em 0; }
+body .decision-head .lede { max-width:68ch; margin:.6em 0 .9em; font-size:clamp(1.05rem,1.65vw,1.28rem); }
+body :is(.guide-jumps,.season-next,.season-tools,.option-links,.pair-paths) { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; }
+body :is(.guide-jumps,.season-next,.pair-paths) a { color:#174f54; font-size:.96rem; font-weight:650; text-underline-offset:.2em; padding-block:.42rem; }
+body .guide-jumps { padding:.35rem 0; gap:.25rem .6rem; }
+body .guide-jumps a { background:#e3eee8; text-decoration:none; padding:.63rem .95rem; border-radius:.6rem; border:1px solid #c1d5cd; }
+body .guide-jumps a:hover { background:#ffdfaf; }
+body .season-next { margin:1.75rem 0; padding-block:1rem; border-block:1px solid #bed3cb; }
+body .pair-paths {margin:.3rem 0;}
+body :is(.split-places,.month-top,.decision-story,.month-ideas,.stay-areas) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,2.1vw,1.8rem); }
+body :is(.month-ideas,.stay-areas) { grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); }
+body .month-top { align-items:center; }
+body .place-option,body .coast-preview { display:flex; flex-direction:column; background:#fffefa; border:1px solid #cedbd3; border-radius:1rem; overflow:hidden; }
+body .decisions .destination-profile-photo { margin:0; width:100%; min-width:0; background:none; box-shadow:none; border:0; border-radius:0; }
+body .decisions .destination-profile-photo :is(picture,img) { display:block; width:100%; aspect-ratio:2.1; height:auto; min-height:0; object-fit:cover; border-radius:0; }
+body .month-top .destination-profile-photo :is(picture,img) { aspect-ratio:1.56; border-radius:.85rem; }
+body .decisions .destination-profile-photo figcaption { position:static; padding:.35rem 1rem; font-size:.82rem; color:#425d60; background:transparent; }
+body .place-text { padding:clamp(.9rem,2vw,1.6rem); padding-top:.7rem; flex:1; display:flex; flex-direction:column; }
+body .place-text h2,body .decisions h3 { font:500 clamp(1.4rem,2.2vw,1.8rem)/1.14 Georgia,serif; color:#133b41; margin:.15em 0; }
+body .place-option:nth-child(2) .eyebrow {color:#11605c;}
+body .option-links {margin-top:auto; justify-content:space-between; font-weight:600;}
+body .guide-block,body .decision-story { margin:clamp(2rem,4vw,3rem) 0; }
+body .decisions :is(.guide-block,.decision-story) h2, body .winter-guide h2 { font:500 clamp(1.75rem,3vw,2.4rem)/1.12 Georgia,serif; margin:0 0 .6em; color:#103c43; letter-spacing:-.02em; }
+body .guide-block>p { max-width:76ch; }
+body .decision-story { grid-template-columns:1.6fr 1fr; align-items:start; }
+body .decision-story aside,body .stay-advice { background:#faead7; padding:1.35rem; border-radius:.75rem; color:#503923; }
+body .season-panel { background:#fffefa; border-radius:1rem; border:1px solid #c0d0c8; padding:clamp(.75rem,1.9vw,1.5rem); margin-block:1rem; }
+body .season-panel [hidden] {display:none!important;}
+body .season-tools { align-items:end; }
+body .season-tools label { display:grid; font-weight:650; gap:.35rem; flex:1 1 11rem; max-width:18rem; min-width:0; }
+body .season-tools select { width:100%; min-width:0; min-height:46px; border:1px solid #7c9791; padding:.55rem; background:#fff; color:#0d3940; border-radius:.4rem; font-size:1rem; }
+body .season-status {margin:.95rem 0 .5rem; color:#164e51; font-weight:700; font-size:1rem;}
+body .season-data { width:100%; min-width:0; border-collapse:collapse; font-variant-numeric:tabular-nums; margin:0 0 .7rem; font-size:1rem; }
+body .season-data caption { text-align:left; color:#435f5d; font-size:.9rem; padding:.35rem 0 .65rem; }
+body .season-data :is(td,th) { min-width:0; text-align:right; padding:.85rem .55rem; background:transparent; white-space:nowrap; border:0; border-bottom:1px solid #d5e0dc; }
+body .season-data th:first-child { text-align:left; white-space:normal; }
+body .season-data thead th { background:#103d44; color:white; font-size:.93rem; }
+body .season-data tbody td:nth-child(2) {color:#983f20; font-weight:700;}
+body .season-data tbody td:nth-child(4) {color:#066667; font-weight:700;}
+body .season-data tbody tr:nth-child(even) { background:#f0f6f1; }
+body .season-data tbody tr:hover { background:#fcefdc; }
+body .season-note,body .guide-refs { font-size:.92rem; color:#415b5b; }
+body .season-tools a { font-weight:650; min-height:44px; display:inline-flex; align-items:center; }
+body .guide-refs, body .shoulder { border-top:1px solid #cedbd1; margin-top:1.2rem; padding-top:.3rem; overflow-wrap:anywhere; }
+body :is(.guide-refs,.shoulder) summary { cursor:pointer; padding:.62rem 0; font-weight:650; }
+body .coast-preview { text-decoration:none; padding-bottom:.95rem; }
+body .coast-preview span { display:block; position:relative; }
+body .coast-preview img { width:100%; height:auto; display:block; }
+body .coast-preview i { position:absolute; left:var(--x); top:var(--y); width:1.45rem; height:1.45rem; background:#a94220; border:.24rem solid white; box-shadow:0 0 0 2px #873518,0 2px 6px #0005; border-radius:50%; transform:translate(-50%,-50%); }
+body .coast-preview strong,body .coast-preview small { padding-inline:1rem; }
+body .coast-preview strong {margin-top:.75rem; text-decoration:underline; text-underline-offset:.18em;}
+body .coast-preview:hover {border-color:#aa532f;}
+body :is(.month-ideas,.stay-areas) article { background:#fffefa; border:1px solid #d1ded5; border-top:4px solid #a34a2c; padding:1rem 1.15rem; display:flex; flex-direction:column; border-radius:.45rem; }
+body :is(.month-ideas,.stay-areas) article:nth-child(2) { border-top-color:#176d6d; }
+body :is(.month-ideas,.stay-areas) article:nth-child(3) { border-top-color:#d29a48; }
+body :is(.month-ideas,.stay-areas) article a { margin-top:auto; font-size:.96rem; font-weight:650; }
+body .stay-areas h3 {margin:.2rem 0;}
+body .stay-areas p {margin:.5rem 0 1rem;}
+body .winter-guide {margin-block:2rem;}
+@media (max-width:780px){
+  body :is(.split-places,.month-top,.decision-story) { grid-template-columns:minmax(0,1fr); }
+  body .month-top .destination-profile-photo :is(picture,img){ aspect-ratio:2.2; }
+  body .season-tools label { max-width:100%; }
+  body .guide-jumps a { padding:.6rem .7rem; font-size:.9rem; }
+  body .season-tools .trip-action { width:100%; justify-content:center; }
+}
+@media (max-width:690px){
+  body .season-data,body .season-data :is(tbody,caption) { display:block; }
+  body .season-data thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  body .season-data tbody tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem .25rem; padding:.7rem .45rem; border-top:1px solid #bdcec8; }
+  body .season-data tbody tr :is(td,th) { padding:0; text-align:left; border:none; font-size:.94rem; white-space:normal; }
+  body .season-data tbody tr th { grid-column:1/-1; font-size:1.05rem; }
+  body .season-data td::before { content:attr(data-label); display:block; color:#47605e; font-size:.82rem; font-weight:500; }
+}
+@media print{
+  body .season-panel tr[hidden] { display:table-row!important; }
+  body .season-panel .season-tools,body .season-panel button {display:none!important;}
+  body .season-data tr,body .stay-areas article {break-inside:avoid;}
+}
+
+body .winter-guide>h3 {margin:1.55rem 0 .45rem; font-size:clamp(1.25rem,2vw,1.55rem);}
+body .winter-guide .season-next {margin-bottom:2.5rem;}
+body .guide-directory :is(#kohdevertailut,#talvikuukaudet) li {border-top:3px solid #337572; padding-top:.9rem;}
+body .guide-directory #kohdevertailut li:nth-child(odd) {border-top-color:#ab542e;}
+body .guide-directory #talvikuukaudet li {border-top-color:#d29a48;}
+body .guide-directory #kohdevertailut h2 {margin-top:1.4rem;}
+body .decisions .decision-head .guide-jumps {gap:.4rem;}
+@media(max-width:480px){
+  body .decisions .decision-head .guide-jumps a {padding-inline:.6rem; font-size:.86rem;}
+  body .season-tools label {flex-basis:100%;}
+  body .season-panel .season-status {font-size:.92rem;}
+}

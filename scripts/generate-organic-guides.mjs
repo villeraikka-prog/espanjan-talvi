@@ -1,3 +1,4 @@
+import { decisionPages, directoryChoices, winterContent } from "./decision-guides.mjs";
 import { plannerRoute, plannerContent } from "./planner-page.mjs";
 import { seaCalendar } from "./sea-calendar.mjs";
 import { renderCostaAlmeriaMapSection } from "./costa-almeria-map.mjs";
@@ -283,6 +284,7 @@ function renderArticleDirectory(photo) {
       ${renderBreadcrumbs("Oppaat")}
       <div class="editorial-hero page-hero"><header class="page-heading"><h1>Espanjan matkaoppaat</h1><p class="lede">Vertaa matkakuukausia ja rannikoita. Katso myös reitit lentoasemalta sekä vinkit päiväretkille ja autottomaan lomaan.</p></header>${renderImage(photo, { eager: true })}</div>
       <div class="prose section-first">
+        ${directoryChoices()}
         <section id="matkan-suunnittelu">
           <h2>Matka-aika, rannikkokohteet ja saapuminen</h2>
           <ul class="guide-directory-grid" role="list">
@@ -369,7 +371,20 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   ];
   const parentLink = `<a href="${articleDirectoryRoute}">Oppaat</a><span aria-hidden="true">/</span>`;
   const mapSection = travelMapRenderers.get(slug)?.();
-  const articleSections = mapSection ? [mapSection, ...sections] : sections;
+  const articleSections = mapSection ? [mapSection, ...sections] : [...sections];
+  const relevant = {
+    "milloin-espanjaan": [["espanja-tammikuussa","Tammikuu · missä on lämpimintä?"],["espanja-helmikuussa","Helmikuu · talviloma ilman autoa"],["espanja-maaliskuussa","Maaliskuu · kevään sää ja uiminen"]],
+    "aurinkorannikko-ilman-autoa": [["malaga-vai-alicante","Málaga vai Alicante?"],["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"]],
+    "costa-calida-ilman-autoa": [["los-alcazares-vai-san-pedro-del-pinatar","Los Alcázares vai San Pedro del Pinatar?"],["costa-blanca-vai-costa-calida","Costa Blanca vai Costa Cálida?"]],
+    "costa-de-almeria-ilman-autoa": [["almeria-vai-almerimar","Almería vai Almerimar?"],["roquetas-de-mar-vai-almerimar","Roquetas de Mar vai Almerimar?"]],
+    "costa-blanca": [["costa-blanca-vai-costa-calida","Costa Blanca vai Costa Cálida?"]],
+    "alicante-ilman-autoa": [["malaga-vai-alicante","Málaga vai Alicante?"]],
+    "torrevieja-majoitusalueet": [["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"]],
+    "costa-blanca-vai-aurinkorannikko": [["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"],["malaga-vai-alicante","Málaga vai Alicante?"]],
+    "espanja-toukokuussa":[["espanja-maaliskuussa","Maaliskuun sää ja merivesi"]],
+  }[slug];
+  if (relevant) articleSections.push({ id:"jatka-vertailuun", heading:slug==="milloin-espanjaan" ? "Alkuvuoden matkaoppaat" : "Vertaa vaihtoehtoja", html:`<ul>${relevant.map(([key,label])=>`<li><a href="/artikkelit/${key}/">${label}</a></li>`).join("")}</ul><p><a href="/talvehtiminen-espanjassa/#talvivertailu">Vertaa säätä ja vuokratasoa marraskuusta maaliskuuhun</a></p>` });
+
   if (slug === "costa-calida-ilman-autoa") {
     articleSections.push({ id: "veraan", heading: "Matka jatkuu Veran suuntaan", html: '<p>Katso <a href="/artikkelit/costa-de-almeria-ilman-autoa/#kartta-vera">Veran kartalta</a>, miten vaihdat Cartagenan suunnasta tulevasta kaukobussista Vera Playan paikallisbussiin.</p>' });
   }
@@ -417,7 +432,7 @@ function renderPlanner(photos) {
       ${renderBreadcrumbs(name, '<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>')}
       <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Manner-Espanja · 24 kohdetta</p>
         <h1>Minne Espanjaan?</h1><p class="lede">Aamukävely rannalla vai museokierros kaupungissa? Kerro, milloin lähdet ja mitä toivot lomaltasi. Saat enintään kolme ehdotusta perusteluineen.</p>
-        <div class="profile-actions"><a class="profile-link" href="#valitsin">Etsi lomakohde</a><a href="#oma-matka">Oma matka</a></div>
+        <div class="profile-actions"><a class="profile-link" href="#valitsin">Etsi lomakohde</a><a href="#oma-matka">Oma matka</a><a href="/artikkelit/#kohdevertailut">Lue kohdevertailut</a></div>
       </header>${renderImage(photo, { eager: true })}</div>
       ${plannerContent(photos, escapeHtml)}
     </main>
@@ -467,7 +482,12 @@ export function renderOrganicGuideOutputs() {
     ["costa-calida-ilman-autoa", "cartagena"], ["costa-blanca", "calp"], ["alicante-ilman-autoa", "alicante"],
     ["torrevieja-majoitusalueet", "torrevieja"], ["espanja-toukokuussa", "denia"], ["espanja-syyskuussa", "cadiz"],
   ]);
+  const winter = readFileSync(path.join(projectRoot,"scripts/winter-template.html"),"utf8")
+    .replaceAll("\r\n","\n").replace("{{token}}",readAnalyticsToken()).replace("{{winter}}",winterContent());
+  const decisions = decisionPages({photos:photoById, renderImage, renderHead, renderHeader, renderBreadcrumbs, renderFooter, canonicalOrigin, maps:travelMapRenderers});
   return new Map([
+    [path.join(publicRoot,"talvehtiminen-espanjassa","index.html"),winter],
+    ...decisions.map(([slug,html])=>[path.join(publicRoot,articleDirectoryRoute,slug,"index.html"),html]),
     [path.join(publicRoot, plannerRoute, "index.html"), renderPlanner(photoById)],
     [path.join(publicRoot, seaRoute, "index.html"), renderSeaGuide(destinations, stations, photoById)],
     [path.join(publicRoot, "espanja-ilman-autoa", "index.html"), renderCarFreeGuide(destinations, photoById.get("valencia"))],

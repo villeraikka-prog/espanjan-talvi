@@ -1,0 +1,288 @@
+// Each comparison answers a distinct travel decision. The climate renderer uses the same
+// station and rent series as the destination pages. A regional comparison shows examples.
+export const pairs = [
+  {
+    slug:"almeria-vai-almerimar", name:"Almería vai Almerimar?", title:"Almería vai Almerimar talvella? Kaupunki vai satama",
+    teaser:"Vanhankaupungin kujat vai venesataman rauha? Sama sääasema, erilainen arki.",
+    summary:"Almerían vanhakaupunki vai Almerimarin venesatama? Vertaa talvipäivää, bussimatkoja ja asuinalueita. Katso kartat ja valitse oma kuukautesi.",
+    topic:"Costa de Almería", month:1,
+    lead:"Valitse Almería, jos haluat tehdä retkiä bussilla ja lähteä illalla vanhaankaupunkiin. Almerimar sopii paremmin, jos hyvä päivä alkaa rantakävelyllä ja päättyy satamaan.",
+    sides:[
+      ["almeria","Kun ohjelma vaihtuu sään mukaan","Aloita Alcazaban rinteeltä ja laskeudu lounaalle vanhaankaupunkiin. Sateella voit vaihtaa linnoituksen museoon. El Zapillon rantakortteleista matka vanhaankaupunkiin pitenee.","keskusta","Vanha keskusta"],
+      ["almerimar","Kun haluat asua veden äärellä","Sataman toiselle puolelle on lyhyt matka linnuntietä. Kävelyreitti kiertää satama-altaiden ympäri. Etsi kartalta oma reittisi Playa Ponientelle ja lähimpään ruokakauppaan.","satama","Venesatama"],
+    ],
+    question:"Miten pääsen lentokentältä kotiovelle?",
+    story:"Almerían lentoasemalta pääset kaupunkiin linjalla 30. Almerimariin jatkat Almeríasta ensin El Ejidoon ja sieltä paikallisbussilla sataman suuntaan. Jos lento saapuu illalla, aloita suunnittelu viimeisestä El Ejidosta lähtevästä bussista.",
+    tip:"Jos piipahdat kaupungissa vain kerran kuussa, satama on hyvä tukikohta. Jos aiot käydä siellä joka toinen päivä, säästät Almeríassa monta vaihtoa.",
+    note:"Kohteilla on sama sääasema. Meriveden luvut ovat eri mittausruuduista. Asteen kymmenyksen ero kertoo vain vähän yksittäisestä uintipäivästä.",
+    route:["costa-de-almeria-ilman-autoa/#kartta-almerimar-el-ejido","Katso vaihto El Ejidossa"], related:"roquetas-de-mar-vai-almerimar",
+  },
+  {
+    slug:"los-alcazares-vai-san-pedro-del-pinatar",name:"Los Alcázares vai San Pedro del Pinatar?",title:"Los Alcázares vai San Pedro del Pinatar? Rannat ja arki",
+    teaser:"Yksi pitkä rantapromenadi vai retkiä suola-altaille ja avomerelle?",
+    summary:"Vertaa Los Alcázaresin rantapromenadia ja Lo Pagánin rantakortteleita. Miten pääset suola-altaille, bussiasemalle ja Välimeren puolelle?",
+    topic:"Mar Menor",month:3,
+    lead:"Los Alcázaresissa valinta on helppo, jos haluat kävellä joka aamu pitkin rantaa. San Pedro del Pinatarissa pääset vaihtamaan maisemaa laguunilta suola-altaille ja Välimerelle.",
+    sides:[
+      ["los-alcazares","Pitkä kävely omalta ovelta","Valitse La Encarnaciónin ympäristö, kun haluat lähteä vanhasta keskustasta Playa Manzanaresille. Pohjoisempana Los Narejosissa voit yhdistää rannan ja Río Nalónin ravintolat.","la-encarnacion","La Encarnación"],
+      ["san-pedro-del-pinatar","Laguuni, linnut ja avomeri","Lo Pagánissa kävelyn voi aloittaa Villananitosin rannalta laguunin puolelta. Varaa eri retki Las Salinasin luontokeskukselle ja Torre Derribadan rannalle Välimeren puolelle.","lo-pagan-satama","Lo Pagánin satama"],
+    ],
+    question:"Mitä pysäkkiä kannattaa etsiä?",
+    story:"Los Alcázaresissa kaupungintalon pysäkki palvelee keskustaa. Los Narejosin suunnalla etsi Avenida de Cartagena. San Pedron linja-autoasema on sisämaassa, ja rannalle tähtäävän kannattaa etsiä vuoroa Lo Pagániin.",
+    tip:"Jos haluat sekä iltakävelyn rannalla että helpon aamubussin Cartagenaan, katso ensin kummankin päivän lähtöpysäkki. Lyhyempi reitti rannalle voi merkitä pidempää kävelyä bussille.",
+    note:"Kummankin ilman lämpötila tulee Murcian asemalta sisämaasta. Meriveden lämpötila on Välimeren puolelta. Se ei kuvaa matalan Mar Menorin uintivettä.",
+    route:["costa-calida-ilman-autoa/#kartta-san-pedro-del-pinatar-las-salinas","Etsi luontokeskus ja rannat kartalta"],related:"costa-blanca-vai-costa-calida",
+  },
+  {
+    slug:"fuengirola-vai-torrevieja",name:"Fuengirola vai Torrevieja?",title:"Fuengirola vai Torrevieja talveksi? Vuokrat ja liikkuminen",
+    teaser:"Paljonko junan läheisyys merkitsee, kun etsit asuntoa koko talveksi?",
+    summary:"Kumpi sopii talvehtijalle ilman autoa? Vertaa vuokratasoa, talvisateita, lähijunaa ja lentokenttäbussia sekä katso sopivat rannat kartalta.",
+    topic:"Talvehtijan valinta",month:1,
+    lead:"Fuengirolassa voit kulkea junalla lentoasemalle ja Málagaan. Torrevieja sopii, jos vietät suurimman osan viikosta omalla rannalla ja etsit edullisempaa vuokratasoa.",
+    sides:[
+      ["fuengirola","Kun Málagaan tekee mieli usein","Los Bolichesissa voit etsiä asunnon aseman ja meren välistä. Pitkän päivän jälkeen junalta on mukava kävellä kotiin ilman bussinvaihtoa.","los-boliches-asema","Los Bolichesin asema"],
+      ["torrevieja","Kun ranta on olohuoneesi","Playa del Cura yhdistää keskustan ja uimarannan. La Mata sopii pidemmälle kävelylle, mutta keskustaan kulkevan bussin aikataulu alkaa merkitä enemmän.","playa-del-cura","Playa del Cura"],
+    ],
+    question:"Mitä halvempaan vuokraan sisältyy?",
+    story:"Torreviejan ilmoitusten neliöhinta on tässä aineistossa alempi. Pyydä silti molemmista asunnoista hinta samoille päiville. Lisää sähkö, lämmitys, loppusiivous ja matka lentoasemalta. Laske myös, montako taksimatkaa tarvitset myöhäisinä iltoina.",
+    tip:"Jos lähtölento on aikaisin, vertaa Fuengirolan ensimmäistä C1-junaa ja Torreviejan lentokenttäbussia. Lisää varasuunnitelman hinta vain siihen vaihtoehtoon, jossa yhteys ei sovi.",
+    note:"Fuengirolan sääasema on Málagan lentoasemalla, Torreviejan Alicante-Elchen lentoasemalla. Sademäärä kertoo kuukauden vesimäärän, ei sadepäivien lukumäärää.",
+    route:["alicanten-lentokentalta-torreviejaan/","Torreviejan lentokenttäbussi ja paluumatka"],related:"malaga-vai-alicante",
+  },
+  {
+    slug:"malaga-vai-alicante",name:"Málaga vai Alicante?",title:"Málaga vai Alicante? Kaupunkiloma ja rannat ilman autoa",
+    teaser:"Miten mahdutat rantakävelyn ja museot yhteen viikonloppuun?",
+    summary:"Málaga vai Alicante viikonlopuksi? Vertaa museopäivää, rannalle kävelyä, lentoasemayhteyksiä ja säätä. Katso kartalta, mihin majoittua.",
+    topic:"Kaupunkiloma",month:3,
+    lead:"Valitse Málaga, kun museot ja retket junalla ovat matkan pääasia. Alicantessa voit mahduttaa kauppahallin, linnan ja Postiguetin rannan samaan päivään.",
+    sides:[
+      ["malaga","Museokierros ja iltapäivä satamassa","Aloita vanhankaupungin museoista ja jatka sataman kautta La Malaguetalle. Jos haluat seuraavana aamuna junaan, etsi asuntoa myös Centro Alamedan läheltä.","centro-alameda","Centro Alameda"],
+      ["alicante","Linnalta suoraan rannalle","Käy ensin Santa Bárbaran linnassa. Rinteeltä näet, miten lähellä Postiguet on vanhaakaupunkia. Jos kaipaat pitkää rantapäivää, lähde ratikalla Playa de San Juanille.","postiguet","Postiguet"],
+    ],
+    question:"Kumpi on helpompi lyhyellä lomalla?",
+    story:"Málagan lentoasemalta C1 vie keskustan tuntumaan. Alicanten lentoasemalta C6-bussi kulkee kaupunkiin. Kahden yön matkalla kannattaa katsoa myös viimeinen kävelyosuus pysäkiltä hotelliin. Rannan nimi varauksessa ei vielä kerro, ehditkö kävellä aamupalalta museoon.",
+    tip:"Varaa sadepäiväksi Málagassa yksi museo ja Alicantessa kauppahalli sekä sisäkohde. Aurinkoisena päivänä voit vaihtaa järjestystä ja aloittaa rannalta.",
+    note:"Málagassa mittaukset tehdään lentoasemalla ja Alicantessa kaupungin asemalla. Lähekkäiset päivälämpötilat voivat peittää selvän eron kuukausisateessa.",
+    route:["alicante-ilman-autoa/","Näin liikut Alicantessa ilman autoa"],related:"fuengirola-vai-torrevieja",
+  },
+  {
+    slug:"roquetas-de-mar-vai-almerimar",name:"Roquetas de Mar vai Almerimar?",title:"Roquetas de Mar vai Almerimar? Rantaloma ilman autoa",
+    teaser:"Vertaa Playa Serenaa ja satamakortteleita sekä bussimatkaa Almeríaan.",
+    summary:"Playa Serena vai Almerimarin venesatama? Katso kartalta, missä bussista jäädään pois ja miten pääset Almeríaan ilman vuokra-autoa.",
+    topic:"Costa de Almería",month:9,
+    lead:"Roquetas de Marissa Playa Serena sopii lomaan, jolla rantaan mennään jo ennen aamukahvia. Almerimarissa päivä kiertyy helpommin sataman, ravintoloiden ja kävelylenkkien ympärille.",
+    sides:[
+      ["roquetas-de-mar","Rantakorttelit ja suora bussi","Jos majapaikan osoitteessa lukee Urbanización, vertaa sitä Plaza de Colónin aukioon. Playa Serena ja pohjoisempana sijaitseva Aguadulce ovat saman kunnan eri laidoilla.","serena","Playa Serena"],
+      ["almerimar","Satama ja kaksi rantaa","Playa Poniente jää sataman länsipuolelle ja Levante itään. Valitse puoli, jolta pääset omalle rannallesi kiertämättä ensin satama-altaita.","satama","Puerto de Almerimar"],
+    ],
+    question:"Miten päiväretki Almeríaan onnistuu?",
+    story:"Roquetasin Urbanizaciónista voit etsiä suoraa bussivuoroa Almeríaan. Almerimarista tavallinen reitti kulkee El Ejidon kautta. Katso ensin, milloin viimeinen paikallisbussi lähtee El Ejidosta. Valitse sitten Almeríasta vuoro, jolta ehdit vaihtaa siihen.",
+    tip:"Jos aiot käydä Almeríassa monta kertaa viikon aikana, etsi ensin yhteys Roquetasin ranta-alueelle. Jos viihdyt satamassa koko viikon, vaihdolla on merkitystä lähinnä tulo- ja lähtöpäivänä.",
+    note:"Molempien sääluvut ovat Almerían lentoasemalta. Luvut eivät erottele rantojen tuulisuutta tai sitä, kuinka aurinkoinen parveke on illalla.",
+    route:["costa-de-almeria-ilman-autoa/#kartta-roquetas-de-mar-colon","Katso Plaza de Colón kartalta"],related:"almeria-vai-almerimar",
+  },
+  {
+    slug:"costa-blanca-vai-costa-calida",name:"Costa Blanca vai Costa Cálida?",title:"Costa Blanca vai Costa Cálida? Talvi, rannat ja hinnat",
+    teaser:"Neljä esimerkkikohdetta kahdelta rannikolta. Missä pärjäät ilman autoa?",
+    summary:"Kummalle rannikolle talveksi? Vertaa Alicanten ja Torreviejan arkea Cartagenaan ja Los Alcázaresiin. Katso sää, vuokrataso ja liikenneyhteydet.",
+    topic:"Kaksi rannikkoa",month:2,
+    lead:"Costa Blancalla Alicante sopii junalla ja ratikalla liikkuvalle. Costa Cálidalla Cartagena tarjoaa kaupunkiloman satamassa ja Los Alcázares pitkän rantakävelyn Mar Menorilla.",
+    sides:[
+      ["alicante","Kaupunki ja rantaretkiä","Alicantessa voit jäädä lähelle Postiguetia ja tehdä ratikalla retken rannikkoa pitkin. Jos valitset Torreviejan, suunnittele matkat bussien mukaan. Alicanten ratikka ei vie sinne.","luceros","Alicante · Luceros","Costa Blanca"],
+      ["cartagena","Satama vai laguunin ranta?","Cartagenan keskustasta on lyhyt matka roomalaiseen teatteriin. Jos haluat lähteä aamu-uinnille suoraan ovelta, tutustu myös Los Alcázaresin rantakortteleihin.","satamakorttelit","Cartagena · satama","Costa Cálida"],
+    ],
+    extra:["torrevieja","los-alcazares"],
+    question:"Onko Costa Cálida edullisempi?",
+    story:"Tässä nelikossa Cartagenan ja Los Alcázaresin vuokrataso on kumpaakin Costa Blancan esimerkkiä alempi. Asunto rantakadulla voi silti maksaa enemmän kuin asunto toisella rannikolla sivukadun varrella. Vertaa asuntoja samalla etäisyydellä palveluista.",
+    tip:"Vertaa ensin kahta kaupunkia, Alicantea ja Cartagenaa. Jos kumpikin tuntuu liian vilkkaalta, vaihda pariksi Torrevieja ja Los Alcázares. Näin erotat paikkakunnan koon vaikutuksen rannikon valinnasta.",
+    note:"Taulukossa on kaksi esimerkkiä kummaltakin rannikolta. Arvot koskevat nimettyjä kohteita. Mar Menorin kohdalla meriveden luku kuvaa viereistä Välimerta.",
+    route:["costa-calida-ilman-autoa/","Bussit Cartagenasta rannalle"],related:"los-alcazares-vai-san-pedro-del-pinatar",
+  },
+];
+
+// Pin suffixes refer to the published transport maps. For places outside these four
+// regions the area links point to the city or regional tourism service instead.
+export const coasts = {
+  "costa-blanca": ["alicante","torrevieja","benidorm","orihuela-costa","guardamar-del-segura","denia","javea-xabia","calp"],
+  "costa-calida-ilman-autoa": ["cartagena","los-alcazares","san-pedro-del-pinatar","la-manga-del-mar-menor","puerto-de-mazarron","aguilas"],
+  "costa-de-almeria-ilman-autoa": ["almeria","almerimar","roquetas-de-mar","vera"],
+  "aurinkorannikko-ilman-autoa": ["malaga","fuengirola"],
+};
+export function coastFor(id) {
+  return Object.keys(coasts).find(slug => coasts[slug].includes(id));
+}
+export function localMap(id,pin) {
+  return `/artikkelit/${coastFor(id)}/#kartta-${id}${pin ? "-" + pin : ""}`;
+}
+const areas = {
+  almeria:[
+    ["Vanha keskusta","Aloita asunnon haku katedraalin ympäristöstä, jos haluat lähteä illalliselle kävellen. Alcazabaa kohti kadut nousevat. Jos saavut matkalaukkujen kanssa, selvitä pääseekö taksi ovelle.","keskusta"],
+    ["El Zapillo","Valitse rantakatu, jos aamu alkaa lenkillä meren äärellä. Vertaa paluumatkaa keskustasta illalla ja kysy, avautuuko makuuhuone kävelykadulle vai sisäpihalle.","https://www.turismodealmeria.org/wp-content/uploads/2025/10/sol-y-playa.pdf#page=5"],
+    ["Estación Intermodal","Aseman ympäristö säästää aamulla aikaa, jos liikut usein muualle rannikolle. Katso ennen varausta, mistä juuri sinun bussisi lähtee.","intermodal"],
+  ],
+  almerimar:[
+    ["Puerto de Almerimar","Valitse satamakortteli, kun haluat hakea leivän ja syödä illalla lähellä kotia. Satama-altaiden välinen kävely voi olla kartan suoraa viivaa pidempi.","satama"],
+    ["Playa Poniente","Sataman länsipuoli sopii pitkille rantakävelyille. Talvella on mukava päästä kauppaan myös sisäkatuja pitkin, jos rannalla tuulee.","https://turismo.elejido.es/index.php/playa-poniente/"],
+    ["Playa Levante","Itärannalla suuntaa ensin oman rantasisäänkäynnin luo. Jos käyt satamassa joka ilta, vertaa matkaa myös sieltä takaisin kotiovelle.","https://turismo.elejido.es/index.php/ver-y-hacer/playas/"],
+  ],
+  "roquetas-de-mar":[
+    ["Playa Serena","Pitkä ranta on hyvä syy yöpyä täällä. Kysy talveksi, mitkä lähikaupat ovat auki ja miten pääset bussipysäkille matkatavaroiden kanssa.","serena"],
+    ["Urbanización ja Plaza de Colón","Aukio auttaa löytämään kartalta ranta-alueen pohjoisosan. Jos lähdet usein Almeríaan, etsi myös vastakkaisen suunnan pysäkki.","colon"],
+    ["Aguadulce","Harkitse tätä osaa kunnasta, jos vietät aikaa Aguadulcen rannalla. Playa Serenan osoite vie sinut aivan toiseen päähän rannikkoa.","https://turismoroquetasdemar.es/c/playas/"],
+  ],
+  "los-alcazares":[
+    ["La Encarnación ja Manzanares","Vanhan keskustan puolelta pääset rantapromenadille. Jos jatkat bussilla Cartagenaan, merkitse myös kaupungintalon pysäkki kartalle.","la-encarnacion"],
+    ["Los Narejos","Valitse pohjoisemmat rantakorttelit, jos viihdyt Los Narejosin rannalla. Katso erikseen kävely Avenida de Cartagenan pysäkiltä.","playa-los-narejos"],
+    ["Río Nalón","Täältä voit etsiä asuntoa illallispaikkojen läheltä. Jos nukut kevyesti, kysy mille puolelle taloa makuuhuoneen ikkunat avautuvat.","rio-nalon"],
+  ],
+  "san-pedro-del-pinatar":[
+    ["Plaza de la Constitución","Keskusta sopii, jos käyt usein asioilla ja lähdet bussilla naapurikaupunkeihin. Päivittäiseen rantalenkkiin tarvitset täältä enemmän aikaa.","plaza-constitucion"],
+    ["Lo Pagán ja Villananitos","Aloita sataman läheltä, jos haluat kävellä rantaa pitkin aamuisin. Villananitos ja La Puntica ovat laguunin puolella.","lo-pagan-satama"],
+    ["Las Salinasin suunta","Linturetkille lähtijän kannattaa katsoa reitti luontokeskukselle. Avomeren Torre Derribada on eri puolella suola-altaita kuin Lo Pagán.","las-salinas"],
+  ],
+  cartagena:[
+    ["Plaza de San Francisco","Kun haluat syödä iltaisin vanhassakaupungissa, etsi asuntoa aukion ympäriltä. Selvitä myös, miten lähelle ovea pääset taksilla.","plaza-de-san-francisco"],
+    ["Satamakorttelit","Valitse sataman lähikadut, jos roomalainen teatteri ja rantapromenadi ovat matkan pääasia. Uimaan lähtö Cala Cortinaan vaatii oman reittinsä.","satamakorttelit"],
+    ["Asemien ympäristö","Varhainen lähtö tai useat bussiretket puoltavat majoitusta asemien tuntumassa. Vertaa iltakävelyä keskustasta kotiin ennen päätöstä.","linja-autoasema"],
+  ],
+  "la-manga-del-mar-menor":[
+    ["Entremares","Kannaksen alkupää helpottaa matkoja Cabo de Palosiin. Valitse ensin, kummalla rannalla haluat käydä ja miten ylität päätien.","entremares"],
+    ["Plaza Bohemia","Tältä suunnalta on helppo hahmottaa Galúan ranta ja Cala del Pino eri puolilla kannasta. Kysy, kummalle puolelle parveke avautuu.","plaza-bohemia"],
+    ["Tomás Maestren satama","Pohjoisempi tukikohta sopii sataman ja Playa Mistralin ystävälle. Laske mukaan bussimatka kannaksen halki, jos käyt usein mantereella.","puerto-tomas-maestre"],
+  ],
+  "puerto-de-mazarron":[
+    ["Satama ja Playa del Puerto","Kun haluat kaupat ja rantakävelyn lähelle toisiaan, aloita satamakortteleista. Katso ikkunoiden suunta, jos iltarauha ratkaisee.","satamakorttelit"],
+    ["Bahía ja La Isla","Läntinen ranta-alue sopii päiviin, joina et tarvitse keskustaa. Etsi asunnolta reitti sekä uimarannalle että ruokakauppaan.","bahia-la-isla"],
+    ["El Rihuete","Valitse El Rihueten puoli, jos kuljet usein rantaa pitkin satamaan. Vertaa myös matkaa oman bussisi pysäkille.","el-rihuete"],
+  ],
+  aguilas:[
+    ["Plaza de España","Keskusaukion ympäristö sopii, jos et halua valita yhtä rantaa koko lomaksi. Suunnista aamulla La Colonian tai Las Deliciasin puolelle.","plaza-de-espana"],
+    ["Levante ja Las Delicias","Etsi asuntoa rantakadun läheltä, jos viihdyt itäisissä poukamissa. El Hornillolle kulkiessa reitti kannattaa katsoa erikseen.","levante-las-delicias"],
+    ["La Colonia","Keskustan länsipuolella voit asua uimarannan lähellä ja kävellä keskustaan syömään. Vertaa myös Ponienten puolen asuntoja.","la-colonia"],
+  ],
+  vera:[
+    ["Vera Pueblo","Keskusta ja linja-autoasema sopivat tukikohdaksi, jos jatkat usein muihin kaupunkeihin. Meren ääreen tarvitset erillisen kyydin.","pueblo"],
+    ["Vera Playa","Aloita rannan puolelta, jos haluat uimaan ennen aamiaista. Etsi ilmoituksen kartasta lähin paikallisbussin pysäkki ja pyydä talvikauden vuorot.","playa"],
+  ],
+  benidorm:[
+    ["Vanhakaupunki","Kahden ison rannan välissä voit valita kävelysuunnan päivän mukaan. Jos vältät mäkiä, katso nousu rantakadulta kotiin.","vanhakaupunki"],
+    ["Levante","Rantapäiviä ja iltamenoja varten kannattaa vertailla myös yhtä korttelia sisempänä olevia asuntoja. Makuuhuoneen suunta voi ratkaista.","levante"],
+    ["Poniente","Aloita täältä, jos pitkä kävely rantaa pitkin on tärkeämpi kuin lyhyt matka Levanten iltapaikkoihin. Mittaa matka vanhaankaupunkiin.","poniente"],
+  ],
+  "orihuela-costa":[
+    ["La Zenia","Ostoskeskus ja uimaranta ovat eri puolilla isoa tietä. Etsi jalankulkijalle sopiva ylitys, vaikka molemmat näyttäisivät olevan lähellä.","la-zenia"],
+    ["Playa Flamenca","Vertaa kulkua rannalle ja Playa Flamencan palveluihin. Uima-altaan vieressä oleva portti ei välttämättä ole jalankulkijoiden uloskäynti.","playa-flamenca"],
+    ["Cabo Roig","Jos rantapolku on syy tulla tänne, etsi asunnon lähin pääsy polulle. Etsi myös paluureitti ravintoloilta illalla.","cabo-roig"],
+  ],
+  "guardamar-del-segura":[
+    ["Keskusta","Valitse keskustan kadut, jos haet ostokset kävellen ja lähdet bussilla muualle. Meren suuntaan voit kiertää Reina Sofían puiston kautta.","keskusta"],
+    ["Playa Centre","Rantakortteleista pääset nopeasti hiekalle. Jos viivyt talven, vertaa paluumatkaa keskustasta ostoskassien kanssa.","playa-centre"],
+  ],
+  denia:[
+    ["Keskusta","Valitse vanhan keskustan ja sataman väli, jos käyt syömässä ulkona ja teet päiväretkiä. Linja-autoasema ja ratikkapysäkki ovat eri paikoissa.","keskusta"],
+    ["Punta del Raset","Aloita sataman pohjoispuolelta, jos haluat hiekkarannan ja mahdollisuuden kävellä kaupunkiin. Las Marinasin osoitteissa etäisyys keskustaan vaihtelee.","punta-raset"],
+    ["Marineta Cassiana","Sataman eteläpuoli houkuttelee, jos suuntaat aamuisin kohti Les Rotesia. Mittaa iltakävely takaisin keskustasta.","marineta-cassiana"],
+  ],
+  "javea-xabia":[
+    ["Vanhakaupunki","Valitse historiallinen keskusta kauppahallin ja kujien vuoksi. Rannalle ja erityisesti takaisin ylämäkeen kannattaa suunnitella kyyti.","vanhakaupunki"],
+    ["Satama ja La Grava","Satamasta voi aloittaa aamun veden äärellä. La Grava on kivikkoinen, joten hiekkarantaa etsivälle Arenal on osuvampi.","satama-la-grava"],
+    ["Arenal","Hiekkarannan lähellä viihdyt, jos päivä kuluu rannalla ja rantakadulla. Katso talvella ruokakauppa ja vuorot vanhaankaupunkiin.","arenal"],
+  ],
+  calp:[
+    ["Vanhakaupunki","Kujat ja illallispaikat ovat lähellä. Ennen varausta selvitä, paljonko rannalta palatessa pitää nousta.","vanhakaupunki"],
+    ["Arenal-Bol","Hyvä lähtökohta, kun haluat sekä hiekkarannan että kävelymatkan keskustaan. Vertaa rantakadun ja sisempien katujen asuntoja.","arenal-bol"],
+    ["La Fossa","Valitse kallion toinen puoli, jos haluat aamuisin tälle rannalle. Päivittäinen käynti vanhassakaupungissa vie enemmän aikaa.","la-fossa"],
+  ],
+  murcia:[
+    ["Katedraalin ympäristö","Hyvä tukikohta, kun päivä alkaa keskustan aukioilta ja jatkuu tapaspaikoissa. Pyydä kuva makuuhuoneen näkymästä, jos kadun äänet mietityttävät.","https://www.turismodemurcia.es/es/que-ver-visitar"],
+    ["Seguran ranta ja Malecón","Jos aamulenkki on tärkeä, etsi kävelyreitti jokirantaan ja Paseo del Malecónille. Murciasta meren äärelle lähdetään erikseen.","https://www.turismodemurcia.es/es/paseo-del-malecon"],
+  ],
+  cadiz:[
+    ["La Viña ja La Caleta","Valitse vanhankaupungin länsipuoli, jos haluat yhdistää kauppahallin, kujat ja pienen La Caletan rannan samaan päivään.","https://turismo.cadiz.es/es/visitas-y-paseos-por-la-ciudad"],
+    ["Playa de la Victoria","Pitkälle rantakävelylle pääset suoraan uudempien kortteleiden tuntumasta. Vanhaankaupunkiin lähtiessä katso sopiva bussilinja.","https://turismo.cadiz.es/ver/playa"],
+  ],
+  huelva:[
+    ["Plaza de las Monjas","Aukion ja Calle Ricon ympäristö sopii, kun etsit keskustan kauppoja ja kahviloita. Vertaile kulkua asemalle, jos teet päiväretkiä.","https://turismo.huelva.es/wp-content/uploads/2026/11/ca428b3a-3f7e-456d-8ef6-acd704b53142.pdf#page=36"],
+    ["Paseo de la Rían suunta","Katso reitti asunnolta rantakävelylle Muelle del Tinton luo. Paseo seuraa jokisuistoa. Varaa uimarannalle oma retki.","https://en.andalucia.org/places-to-visit/huelva/huelva/"],
+  ],
+};
+
+const winters = {
+  alicante:"Jos talviaamusi alkaa kauppahallista, kokeile reittiä sinne Postiguetilta ja Playa de San Juanilta. Jälkimmäisessä ratikan tai bussin odotus voi muuttaa koko aamun aikataulun.",
+  fuengirola:"Jos asut useamman kuukauden, vertaa aseman ja meren väliä Torreblancan rinteeseen. Katso kotimatkan nousu myös silloin, kun palaat kaupasta painavien kassien kanssa.",
+  malaga:"Kumpaa tarvitset viikossa useammin, rantaa vai lähijunaa? Jos suunnittelet monta retkeä länteen, vertaa asunnolta kävelyä Centro Alamedaan ja María Zambranolle.",
+  torrevieja:"Jos harkitset eteläpuolen asuntoa, etsi myös Playa de los Náufragos. Vertaa reittiä keskustaan ja bussiasemalle samaan aikaan päivästä kuin tavallisesti liikut.",
+  valencia:"Kokeile kahta reittiä, aamulla rannalle ja illalla takaisin vanhastakaupungista. Jos käyt rannalla vain viikonloppuna, keskustan puolelta voi kertyä vähemmän matkoja.",
+};
+export function lodging(id, escape) {
+  if (!areas[id]) {
+    if (!winters[id]) throw new Error("Missing lodging advice for " + id);
+    return `<p class="stay-advice"><strong>Talveksi kaupunkiin?</strong> ${winters[id]}</p>`;
+  }
+  return `<section class="destination-profile-section" aria-labelledby="majoitusalueet">
+    <div class="section-heading"><h2 id="majoitusalueet">Missä kannattaa majoittua?</h2></div>
+    <div class="stay-areas">${areas[id].map(([title,copy,ref])=>{
+      const local = !ref.startsWith("https:");
+      const href = local ? localMap(id,ref) : ref;
+      return `<article><h3>${title}</h3><p>${copy}</p><a href="${escape(href)}" aria-label="${title} · ${local ? "näytä kartalla" : "alueen matkailutiedot"}">${local ? "Näytä kartalla →" : "Alueen matkailutiedot ↗"}</a></article>`;
+    }).join("")}</div></section>`;
+}
+
+export const months = [
+  {
+    slug:"espanja-tammikuussa", name:"Espanja tammikuussa", title:"Espanja tammikuussa – missä on lämpimintä?",
+    teaser:"Leudot yöt, vähäinen sade vai lämpimät päivät? Katso, missä ero tuntuu.",
+    summary:"Vertaa tammikuun päivä- ja yölämpöä, sadetta ja merivettä Alicantessa, Almeríassa, Málagassa ja Cádizissa. Löydä sopiva talvikohde.",
+    lead:"Alicantessa päivät ovat vertailun lämpimimmät ja Cádizissa yöt leudoimmat. Jos toivot pitkiä ulkoilupäiviä, vertaa myös sateita. Almeríassa sataa tammikuussa noin kolmannes Málagan sademäärästä.",
+    month:1, ids:["alicante","almeria","malaga","cadiz"],
+    question:"Missä Espanjassa on tammikuussa lämpimintä?",
+    answer:"Vertailun kahdeksalla sääasemalla Manner-Espanjassa päivän ylimmän lämpötilan keskiarvo on 16–17 °C. Alicantessa se on 17 °C ja Almeríassa 16,9 °C. Cádizissa yön alin on keskimäärin 9,4 °C, Alicantessa 6,3 °C. Kanariansaaret eivät ole mukana.",
+    plans:[
+      ["Kävelyloma Alicantessa","Käy aamulla kauppahallissa ja jätä Santa Bárbaran linnan nousu valoisaan aikaan. Jos viivyt yhden yön, Postiguetin ja vanhankaupungin väli säästää siirtymiä.","/artikkelit/alicante-ilman-autoa/","Alicante kävellen ja ratikalla"],
+      ["Kuukausi Almeríassa","Almerían asemalla tammikuun sademäärä on 24 mm ja Málagan asemalla 69 mm. Jos aiot kävellä joka päivä, valitse Almeríassa ensin vanhankaupungin kujien ja rantakadun väliltä.","/artikkelit/almeria-vai-almerimar/","Kaupunki vai venesatama?"],
+      ["Leudot illat Cádizissa","Aloita kauppahallista ja jatka La Viñan kujilta La Caletan rantaan. Jos Atlantilla tuulee, palaa sisäkatuja. Leuto yö ulkona ei kerro, miten hyvin asunto pysyy lämpimänä.","/kohteet/cadiz/#majoitusalueet","Cádizin kaksi majoitusaluetta"],
+    ],
+    swim:"Tammikuun merikeskiarvot ovat 24 kohteen edustalla 14,3–15,7 °C. Jos haaveilet pitkästä uintihetkestä joka päivä, kysy ennen varausta lämmitetyn altaan aukiolosta.",
+    nextText:"Helmikuussa ilma jo lämpenee monin paikoin, mutta esimerkiksi Alicanten edustalla meri on tammikuuta viileämpi.", next:2,
+  },
+  {
+    slug:"espanja-helmikuussa", name:"Espanja helmikuussa", title:"Espanja helmikuussa – sää ja talviloma ilman autoa",
+    teaser:"Vietä talvilomaviikko junan varrella tai tee kävelyretkiä kaupungissa.",
+    summary:"Minne Espanjaan helmikuussa? Vertaile talviloman säätä ja merivettä, valitse rannan ja kaupunkiloman väliltä ja suunnittele sadepäivä.",
+    lead:"Helmikuun talvilomalle sopii Fuengirola, jos haluat yhdistää rantakävelyt ja junaretket. Alicantessa voit vaihtaa rannalta vanhaankaupunkiin kesken päivän.",
+    month:2, ids:["fuengirola","alicante","cartagena","valencia"],
+    question:"Mihin helmikuun talvilomalla ilman autoa?",
+    answer:"Fuengirolan ja Alicanten sääasemilla päivän ylin on keskimäärin lähes sama, 17,7 ja 17,6 °C. Sateessa ero on selvempi. Málagan lentoasemalla sataa kuukaudessa keskimäärin 60 mm ja Alicantessa 22 mm. Koko kuukauden sademäärästä ei voi päätellä oman lomaviikon säätä.",
+    plans:[
+      ["Viikko junan varrella","Varaa majoitus läheltä Los Bolichesin asemaa. Jätä aurinkoisin päivä rantakävelylle ja matkusta pilvisenä aamuna Málagaan museoihin. Junalla pääset myös lentoasemalle.","/artikkelit/aurinkorannikko-ilman-autoa/#c1","Katso C1-junan asemat"],
+      ["Kaksi päivää Cartagenassa","Kävele satamasta roomalaisen teatterin museoon ja jatka seuraavana päivänä vanhankaupungin aukioille. Jos suunnittelet rantaretkeä, muista että Murcian sääasema on sisämaassa.","/kohteet/cartagena/#majoitusalueet","Satama vai vanhakaupunki?"],
+      ["Ranta vai kaupungin puistot?","Valenciassa voit käyttää yhden päivän Turian puistoon ja toisen vanhaankaupunkiin. Jos käyt rannalla vain kerran, harkitse majoitusta El Carmenissa merenrannan sijaan.","/kohteet/valencia/#majoitusalueet","Tutustu Valencian alueisiin"],
+    ],
+    swim:"Helmikuussa meriveden keskiarvot jäävät vertailumme kaikissa kohteissa alle 16 asteen. Valenciassa luku on 13,7 °C ja Fuengirolassa 15,2 °C. Varaa rannalle aikaa kävelyyn, vaikka uinti jäisi väliin.",
+    nextText:"Maaliskuussa Málagan lentoasemalla päivän ylin nousee keskimäärin lähes kaksi astetta. Meri lämpenee samaan aikaan vain vähän.", next:3,
+  },
+  {
+    slug:"espanja-maaliskuussa", name:"Espanja maaliskuussa", title:"Espanja maaliskuussa – kevään lämpö ja merivesi",
+    teaser:"Missä 20 asteen raja ylittyy ja miten viileää merivesi vielä on?",
+    summary:"Missä Espanjassa pääsee maaliskuussa 20 asteeseen? Katso kevätsää, meriveden lämpö ja vinkit Valenciaan, Málagaan ja kaakkoisrannikolle.",
+    lead:"Maaliskuu sopii kaupunkikävelyihin ja rannikkoretkiin. Jos tavoittelet 20 asteen päiviä, vilkaise Murcian ja Huelvan lukuja. Meri on vielä viileä kaikkialla tässä vertailussa.",
+    month:3, ids:["murcia","huelva","malaga","valencia"],
+    question:"Missä päivälämpö yltää maaliskuussa 20 asteeseen?",
+    answer:"Murcian sääasemalla päivän ylimmän lämpötilan keskiarvo on 20,9 °C ja Huelvassa 20,7 °C. Asemat sijaitsevat kauempana uimarannoista. Jos haluat yöpyä meren äärellä, Málagan ja Almerían lentoasemilla vastaava luku on 19,6 °C.",
+    plans:[
+      ["Valencia juhlan aikaan","Maaliskuun Fallas tuo kaduille juhlaväkeä ja kovia ääniä. Jos haluat seurata tapahtumia läheltä, tutki ensin ohjelma ja valitse asunto sen mukaan. Rauhaa kaipaavan kannattaa kysyä lähikadun tapahtumista etukäteen.","https://blog.visitvalencia.com/en/ten-must-sees-during-the-fallas-de-valencia","Visit Valèncian opas Fallas-juhlaan"],
+      ["Kävelypäivä Murciassa","Aloita katedraalilta ja jatka Seguran varteen. Jos lomasi toinen puolikas kuluu rannalla, vertaa yöpymistä Los Alcázaresissa ja Lo Pagánissa. Sisämaan lukema ei lupaa samaa lämpöä rannalle.","/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/","Valitse tukikohta Mar Menorilta"],
+      ["Kevätilta Almeríassa","Almerían lentoasemalla yön alin on maaliskuussa keskimäärin 10,6 °C ja sadetta kertyy 16 mm. Tee pitkä kävely päivällä ja etsi illallispaikka läheltä asuntoa.","/artikkelit/roquetas-de-mar-vai-almerimar/","Vertaa kahta rantalomakohdetta"],
+    ],
+    swim:"Vertailun merivesi on maaliskuussa keskimäärin 14,1–15,6 °C. Jos uinti ratkaisee ajankohdan, kokeile merivesihaussa omaa lämpörajaasi ja vertaa kevään lukuja syyskuuhun.",
+    nextText:"Jos matka joustaa kevään sisällä, katso seuraavaksi toukokuun merivesi ja illan lämpötilat.",next:5,
+  },
+];
+
+export const guides = [...pairs,...months];
+export const routeFor = guide => "/artikkelit/" + guide.slug + "/";
+export const pairIds = pair => [...pair.sides.map(s=>s[0]), ...(pair.extra ?? [])];
+export function relatedForPlace(id) {
+  const relevant = pairs.filter(p=>pairIds(p).includes(id));
+  return relevant.length ? `<p class="pair-paths">${relevant.map(g=>`<a href="${routeFor(g)}">${g.name}</a>`).join(" ")}</p>` : "";
+}

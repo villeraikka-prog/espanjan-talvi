@@ -104,18 +104,20 @@ export const costaBlancaArticles = [
     slug: "torrevieja-majoitusalueet",
     destinationId: "torrevieja",
     title: "Missä Torreviejassa kannattaa majoittua?",
-    pageTitle: "Missä majoittua Torreviejassa ilman autoa? Kolme majoitusaluetta",
-    description: "Vertaa Torreviejan keskustaa, Los Locosia ja La Mataa ilman autoa. Katso alueet kartalta ja suunnittele matka bussiasemalta majapaikkaan.",
+    pageTitle: "Missä majoittua Torreviejassa? Viisi aluetta ilman autoa",
+    description: "Keskusta, Playa del Cura, Los Locos, La Mata vai Los Náufragos? Vertaa viittä majoitusaluetta, rantareittejä ja matkaa Torreviejan bussiasemalta.",
     topic: "Costa Blanca",
     lede: "Ensimmäiselle autottomalle lomalle sopivat keskusta ja Playa del Cura. Los Locos ja La Mata sopivat rantapäiviin. La Matasta kannattaa suunnitella matkat keskustaan etukäteen.",
     quickGuide: {
       id: "alueet",
-      heading: "Keskusta, Los Locos vai La Mata?",
+      heading: "Viisi aluetta satamasta La Mataan",
       html: `<div class="table-wrap"><table class="travel-month-table">
-        <caption>Kolme majoitusaluetta, kun matkat taittuvat jalan ja bussilla.</caption>
+        <caption>Torreviejan majoitusalueet kävellen ja bussilla</caption>
         <thead><tr><th scope="col">Alue</th><th scope="col">Sopii, jos…</th><th scope="col">Tarkista</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><a href="https://www.google.com/maps/search/?api=1&amp;query=Playa+del+Cura%2C+Torrevieja">Keskusta ja Playa del Cura</a></th><td>Haluat yhdistää rannan, rantapromenadin ja keskustassa asioinnin.</td><td>Reitti asemalta ja ilta-asiointi omalta osoitteelta.</td></tr>
+          <tr><th scope="row"><a href="/artikkelit/costa-blanca/#kartta-torrevieja-keskusta">Keskusta ja satama</a></th><td>Käyt keskustassa syömässä ja lähdet bussilla retkille.</td><td>Matka uimarannalle sataman ohi.</td></tr>
+          <tr><th scope="row"><a href="/artikkelit/costa-blanca/#kartta-torrevieja-playa-del-cura">Playa del Cura</a></th><td>Haluat uimaan heti aamulla ja kävellen keskustaan illalla.</td><td>Reitti rantakadulta kotiin ja makuuhuoneen suunta.</td></tr>
+          <tr><th scope="row"><a href="https://www.google.com/maps/search/?api=1&amp;query=Playa+de+los+Naufragos+Torrevieja">Los Náufragos</a></th><td>Haluat asua sataman eteläpuolella lähellä hiekkarantaa.</td><td>Kävely keskustaan ja pysäkki asemalle päin.</td></tr>
           <tr><th scope="row"><a href="https://www.google.com/maps/search/?api=1&amp;query=Playa+de+Los+Locos%2C+Torrevieja">Los Locos</a></th><td>Tärkein päivän kohde on Los Locosin ranta.</td><td>Kaupan sijainti sekä paluu keskustasta illalla.</td></tr>
           <tr><th scope="row"><a href="https://www.google.com/maps/search/?api=1&amp;query=Playa+de+La+Mata%2C+Torrevieja">La Mata</a></th><td>Haluat kävellä pitkällä rannalla ja viettää useimmat päivät lähialueella.</td><td>Oma rantasisäänkäynti ja bussi keskustaan.</td></tr>
         </tbody>
@@ -128,6 +130,13 @@ export const costaBlancaArticles = [
         heading: "Bussiasemalta majapaikkaan",
         html: `<p>Lentoasemabussi tuo Torreviejan bussiasemalle. Kävelyreittisi alkaa aseman jalankulkuovelta osoitteesta <strong>Calle del Mar 40</strong>. Bussien sisäänajon osoite on eri kadulla. Jos yövyt keskustan tai Playa del Curan tuntumassa, tarkista ensin kävelyreitti. Los Locosiin mennessä vertaa kävelyä, paikallisbussia ja taksia laukkujen kanssa. <a href="https://torrevieja.es/es/otros-lugares-interes/estacion-autobuses-torrevieja">Kaupungin asematiedot</a> · <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Lentoasemayhteys ja liput</a></p>
         <p>La Mataan mennessä etsi majapaikalle sopiva pysäkki ennen vuoron valintaa. Avanza listaa linjan 08 sekä bussiasemalle että La Mataan. Päiväsaikaan La Matassa kulkee muitakin linjoja. Varmista, että katsot oikeaa kulkusuuntaa ja matkustuspäivää. Jos lento saapuu myöhään, tarkista koko ketju lentokentältä majapaikkaan. <a href="https://hola-torrevieja.avanzagrupo.com/hc/es-es/articles/53579736916628-Zonas-urbanizaciones-y-puntos-de-inter%C3%A9s">Avanzan alue- ja linjaopas</a></p>`,
+      },
+      {
+        id: "etelainen-ranta",
+        heading: "Sataman pohjois- vai eteläpuolelle?",
+        html: `<p>Keskusta sopii, jos lähdet usein bussiasemalta retkille. Playa del Curalla taas pääset uimaan heti aamulla ja voit kävellä rantaa pitkin takaisin keskustaan. Monen kuukauden oleskelussa parin korttelin erokin tuntuu, kun kuljet välin kahdesti päivässä.</p>
+        <p>Eteläpuolella vaihtoehtona on <a href="https://www.comunitatvalenciana.com/es/alacant-alicante/torrevieja/playas/playa-de-los-naufragos">Playa de los Náufragos</a>. Se on Torreviejan eteläisin uimaranta. Jos käyt usein keskustassa, mittaa kävelymatka sataman ympäri. Talvella kannattaa myös selvittää, onko lähin ruokakauppa avoinna koko oleskelun ajan.</p>
+        <p>Los Locosin rantakadun uudistus alkoi <a href="https://torrevieja.es/es/noticias/2026-09-23-ayuntamiento-inicia-corte-primer-tramo-obras-reurbanizacion-paseo-playa-locos">kaupungin syyskuun 2026 tiedotteen</a> mukaan vaiheittain. Kysy majoittajalta, vaikuttavatko työt kulkuun oman matkasi aikana.</p>`,
       },
       {
         id: "lomapaivat",
