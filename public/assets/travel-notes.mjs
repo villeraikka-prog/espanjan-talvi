@@ -106,24 +106,28 @@ export const travelNotes = {
     map: "/artikkelit/costa-calida-ilman-autoa/#kartta-aguilas",
   },
   "almeria": {
+    map: "/artikkelit/costa-de-almeria-ilman-autoa/#kartta-almeria",
     day: "Almeríassa voit kävellä vanhastakaupungista Alcazaban linnoitukselle. Jos liikut ilman autoa, etsi majoitusta keskustasta. Lentoasemalta kulkee bussi 30.",
     alternative: "almerimar",
     name: "Almerimar",
     why: "Almerimarissa voit asua venesataman ja Playa Ponienten vieressä. El Ejidon keskustaan pääset busseilla 11 ja 21.",
   },
   "roquetas-de-mar": {
+    map: "/artikkelit/costa-de-almeria-ilman-autoa/#kartta-roquetas-de-mar",
     day: "Roquetas de Marissa ranta jatkuu pitkälle, ja Aguadulce on erillään vanhasta keskustasta. Vertaa asuntoja kauppa- ja bussimatkojen perusteella.",
     alternative: "almerimar",
     name: "Almerimar",
     why: "Almerimarissa voit keskittää päivän kävelyt satamaan ja Playa Ponientelle.",
   },
   "almerimar": {
+    map: "/artikkelit/costa-de-almeria-ilman-autoa/#kartta-almerimar",
     day: "Almerimarissa voit kävellä venesatamasta suoraan Playa Ponienten rantakadulle. El Ejidon keskustaan pääset busseilla 11 ja 21. Katso myös paluuvuorot ennen varausta.",
     alternative: "almeria",
     name: "Almería",
     why: "Almerían keskustasta pääset kävellen kaupoille, museoihin ja vanhaankaupunkiin. Lentoasemaa palvelee bussi 30.",
   },
   "vera": {
+    map: "/artikkelit/costa-de-almeria-ilman-autoa/#kartta-vera",
     day: "Vera Pueblo on sisämaassa ja Vera Playa meren rannalla. Tarkista ennen varausta, kummalla alueella asunto on ja miten pääset niiden välillä.",
     alternative: "roquetas-de-mar",
     name: "Roquetas de Mar",

@@ -1,3 +1,5 @@
+import { transferKey, validTransfer } from "./offers.mjs";
+
 const MONTHLY_KEYS = new Set(["rent", "utilities", "internet", "food", "transport", "monthlyOther"]);
 const ONE_OFF_KEYS = new Set(["travel", "insurance", "other"]);
 
@@ -148,6 +150,48 @@ if (typeof document !== "undefined") {
         error.hidden = false;
       }
     });
+
+    const transfer = document.getElementById("vuokratarjous");
+    if (location.hash === "#vuokratarjous" && transfer) {
+      let offer;
+      try {
+        const raw = sessionStorage.getItem(transferKey);
+        sessionStorage.removeItem(transferKey);
+        offer = JSON.parse(raw);
+      } catch {
+        // Storage can be blocked even in the current tab.
+      }
+      const info = document.getElementById("transfer-info");
+      const accept = document.getElementById("transfer-accept");
+      const cancel = document.getElementById("transfer-cancel");
+      const close = () => {
+        transfer.hidden = true;
+        history.replaceState(history.state, "", location.pathname + location.search + "#budget-form");
+      };
+      cancel.addEventListener("click", () => {
+        close();
+        document.getElementById("stay-months").focus();
+      });
+      if (validTransfer(offer)) {
+        const { months, rent, utilities, internet, once } = offer;
+        info.textContent = `${months} kk · asuminen ${money.format((rent + utilities + internet) / 100)}/kk ja kertakulut ${money.format(once / 100)}. Vakuus ei sisälly summaan. Tarjous korvaa keston, vuokran, sähkön, veden ja lämmityksen, internetin ja puhelimen sekä muut kertakulut. Muut kentät säilyvät.`;
+        accept.addEventListener("click", () => {
+          form.elements.namedItem("stay-months").value = String(months);
+          for (const [id, value] of Object.entries({ rent, utilities, internet, "oneoff-other": once })) {
+            form.elements.namedItem(id).value = String(value / 100).replace(".", ",");
+          }
+          close();
+          invalidate();
+          form.requestSubmit();
+          if (!result.hidden) result.focus();
+        }, { once: true });
+      } else {
+        info.textContent = "Tarjousta ei löytynyt. Voit siirtää sen uudelleen vuokratarjousten vertailusta tai täyttää kulut käsin.";
+        accept.hidden = true;
+      }
+      transfer.hidden = false;
+      transfer.focus();
+    }
 
     form.addEventListener("reset", () => {
       notice.textContent = "";

@@ -1,3 +1,5 @@
+import { quote, validTransfer } from "../public/assets/offers.mjs";
+import { seaResults } from "../public/assets/sea-search.mjs";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
@@ -95,7 +97,7 @@ for (const [filePath, expectedHtml] of generatedDestinationOutputs) {
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated destination page is stale: ${path.relative(publicRoot, filePath)}`);
 }
 const generatedOrganicGuideOutputs = renderOrganicGuideOutputs();
-assert.equal(generatedOrganicGuideOutputs.size, 13, "Guide generator must produce twelve guides and their directory");
+assert.equal(generatedOrganicGuideOutputs.size, 15, "Guide generator must produce fourteen guides and their directory");
 for (const [filePath, expectedHtml] of generatedOrganicGuideOutputs) {
   assert.ok(existsSync(filePath), `Generated organic guide is missing: ${path.relative(publicRoot, filePath)}`);
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated organic guide is stale: ${path.relative(publicRoot, filePath)}`);
@@ -129,6 +131,7 @@ for (const [slug, heading] of [
   ["costa-blanca", "Costa Blancan matkaopas"],
   ["aurinkorannikko-ilman-autoa", "Aurinkorannikko ilman autoa"],
   ["costa-calida-ilman-autoa", "Costa Cálida ilman autoa"],
+  ["costa-de-almeria-ilman-autoa", "Costa de Almería ilman autoa"],
   ["alicante-ilman-autoa", "Alicante ilman autoa"],
   ["torrevieja-majoitusalueet", "Missä Torreviejassa kannattaa majoittua?"],
   ["espanja-toukokuussa", "Espanja toukokuussa"],
@@ -140,6 +143,34 @@ for (const [slug, heading] of [
   assert.ok(articleHtml.includes(`<h1>${heading}</h1>`), `New guide must use its editorial title: ${route}`);
   assert.ok(articleHtml.includes('<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>'), `Guide breadcrumbs must link to the directory: ${route}`);
 }
+const coastGuide = readFileSync(path.join(publicRoot, "artikkelit/costa-de-almeria-ilman-autoa/index.html"), "utf8");
+assert.equal((coastGuide.match(/data-map-panel/g) || []).length, 5);
+assert.equal((coastGuide.match(/data-map-place/g) || []).length, 13);
+assert.match(coastGuide, /creativecommons\.org\/licenses\/by\/4\.0/);
+for (const id of ["almeria", "roquetas-de-mar", "almerimar", "vera"]) {
+  const fragment = `#kartta-${id}`;
+  assert.ok(coastGuide.includes(`aria-controls="${fragment.slice(1)}"`));
+  const mapLink = `/artikkelit/costa-de-almeria-ilman-autoa/${fragment}`;
+  assert.ok(carFreeGuideHtml.includes(mapLink));
+  assert.ok(readFileSync(path.join(publicRoot, "kohteet", id, "index.html"), "utf8").includes(mapLink));
+}
+const seaGuide = readFileSync(path.join(publicRoot, "meriveden-lampotila-espanjassa/index.html"), "utf8");
+const { data: seaCatalog } = JSON.parse(seaGuide.match(/id="sea-data">([^<]+)</)[1]);
+assert.equal(seaCatalog.length, 24);
+assert.equal((seaGuide.match(/<td class="sea-tone-/g) || []).length, 288);
+for (const { id, year } of seaCatalog) {
+  assert.equal(year.length, 12);
+  for (const [i, [temperature]] of year.entries()) {
+    assert.equal(temperature, Math.round(seaTemperatureForMonth(DESTINATION_SEA_TEMPERATURES.get(id), i + 1) * 10) / 10);
+  }
+  assert.ok(readFileSync(path.join(publicRoot, "kohteet", id, "index.html"), "utf8").includes(`?kohde=${id}#haku`));
+}
+const filters = { month: 9, minimum: 0, high: 0 };
+assert.equal(seaResults(seaCatalog, filters).matches.length, 24);
+assert.equal(seaResults(seaCatalog, { ...filters, region: "costa-de-almeria" }).matches.length, 4);
+assert.equal(seaResults(seaCatalog, { ...filters, month: 1, minimum: 20 }).matches.length, 0);
+assert.deepEqual(seaResults(seaCatalog, { ...filters, place: "alicante", minimum: 22 }).matches.map(r => r.month), [7, 8, 9, 10]);
+
 const coastMapPage = readFileSync(path.join(publicRoot, "artikkelit", "costa-blanca", "index.html"), "utf8");
 assert.match(coastMapPage, /<link rel="stylesheet" href="\/assets\/costa-blanca-map\.css">/);
 assert.match(coastMapPage, /<script type="module" src="\/assets\/costa-blanca-map\.mjs"><\/script>/);
@@ -329,7 +360,7 @@ for (const [filePath, html] of generatedDestinationOutputs) {
   for (const item of breadcrumbData.itemListElement) assert.ok(breadcrumbNav.includes(item.name), `Structured breadcrumb item is not visible: ${item.name}`);
   assert.doesNotMatch(jsonLd, /"@type"\s*:\s*"(?:Article|BlogPosting)"/);
 }
-assert.equal(pages.length, 46, "The indexable site should contain eight core pages, 24 profiles, twelve guides and two directories");
+assert.equal(pages.length, 48, "The indexable site should contain eight core pages, 24 profiles, fourteen guides and two directories");
 const expectedPrimaryNavigation = [
   ["/", "Vertaa"],
   ["/kohteet/", "Kohteet"],
@@ -351,6 +382,7 @@ const activeNavigationByRoute = new Map([
   ["/kohteet/", ["/kohteet/"]],
   ["/espanja-ilman-autoa/", ["/artikkelit/"]],
   ["/alicante-vai-torrevieja/", ["/artikkelit/"]],
+  ["/meriveden-lampotila-espanjassa/", ["/artikkelit/"]],
   ["/kohteet/torrevieja/", ["/kohteet/"]],
   ["/kohteet/fuengirola/", ["/kohteet/"]],
   ["/kohteet/benidorm/", ["/kohteet/"]],
@@ -1062,6 +1094,25 @@ for (const region of new Set(destinationOptions.map(({ regionId }) => regionId))
   assert.deepEqual(sortDestinationOptions(regionalOptions, region).map(({ id }) => id), regionalOptions.map(({ id }) => id), `A regional selector must retain its existing order: ${region}`);
 }
 
+const sampleQuote = { rent: "850,50", utilities: "100", internet: "30", cleaning: "120", fees: "180", deposit: "850" };
+const rentalCosts = quote(sampleQuote, 6);
+assert.equal(rentalCosts.total, 618300);
+assert.equal(rentalCosts.upfront, 213050);
+const byRain = seaResults(seaCatalog, { ...filters, order: "rain" }).matches;
+assert.ok(byRain.every((r, i) => !i || byRain[i - 1].rain <= r.rain));
+for (const row of seaCatalog) assert.ok(existsSync(path.join(publicRoot, row.thumbnail)), row.thumbnail);
+assert.equal(rentalCosts.withDeposit, 703300);
+assert.equal(quote({ ...sampleQuote, deposit: "0" }, 6).total, rentalCosts.total);
+assert.ok(validTransfer(rentalCosts.transfer));
+assert.ok(!validTransfer({ ...rentalCosts.transfer, rent: -1 }));
+assert.ok(!("deposit" in rentalCosts.transfer));
+assert.equal(quote({}, 1), null);
+assert.deepEqual(quote({ ...sampleQuote, fees: "" }, 3).missing, ["fees"]);
+assert.equal(quote({ ...sampleQuote, fees: "0" }, 3).once, 12000);
+for (const rent of ["-1", "3,234", "1e2", "1000001", "abc"]) {
+  assert.deepEqual(quote({ ...sampleQuote, rent }, 1).invalid, ["rent"]);
+}
+assert.throws(() => quote(sampleQuote, 7), RangeError);
 const rentalPage = readFileSync(path.join(publicRoot, "vuokraus", "index.html"), "utf8");
 assert.ok(rentalPage.includes('id="rental-index-table"') && rentalPage.includes('id="rental-region-filter"'), "Rental page must contain its static destination index table and region filter");
 assert.ok(rentalPage.includes('src="/assets/rental-index.mjs"'), "Rental page must load its small local region-filter module");
@@ -1507,7 +1558,8 @@ for (const [, regionId, city, region, rateText, fortyText, sixtyText, source] of
 const rentalRegionCounts = new Map();
 for (const [, regionId] of rentalRows) rentalRegionCounts.set(regionId, (rentalRegionCounts.get(regionId) || 0) + 1);
 assert.deepEqual([...rentalRegionCounts.values()], [8, 2, 6, 4, 4], "Rental filter categories must cover the 24 places across the five comparison groups");
-const rentalFilterOptions = [...rentalPage.matchAll(/<option value="([^"]+)">([^<]+)<\/option>/g)].map(([, value, label]) => [value, label]);
+const rentalRegionSelect = rentalPage.match(/<select id="rental-region-filter"[^>]*>[\s\S]*?<\/select>/)[0];
+const rentalFilterOptions = [...rentalRegionSelect.matchAll(/<option value="([^"]+)">([^<]+)<\/option>/g)].map(([, value, label]) => [value, label]);
 assert.deepEqual(rentalFilterOptions, [
   ["all", "Kaikki alueet"], ["costa-blanca", "Costa Blanca"], ["costa-del-sol", "Costa del Sol"],
   ["costa-calida", "Costa Cálida"], ["costa-de-almeria", "Costa de Almería"], ["other-spain", "Muut kohteet Espanjassa"],
@@ -1614,4 +1666,4 @@ for (const id of ["budget-notice", "budget-coverage", "budget-example"]) {
   assert.ok(readFileSync(path.join(publicRoot, "budjetti", "index.html"), "utf8").includes(`id="${id}"`));
 }
 assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have one validated Cloudflare Web Analytics tag");
-console.log(`OK: ${pages.length} indexable pages and matching canonical sitemap URLs; ${analyticsTaggedPages} validated Cloudflare Web Analytics tags on indexable pages only; shared navigation on ${htmlFiles.length} HTML files; permanent legacy-route redirects; internal href/src/srcset targets; metadata and canonicals; labelled forms and responsive/accessibility basics; ${destinationCards.length} destination profiles (${destinationImages.size} with unique, identified photos); all destination profiles linked in ${destinationNavGroups.length} category groups; ${expectedCostaBlancaProfiles.length} Costa Blanca profiles and exact rent rows; ${rentalRows.length} static rental rows checked against homepage data and sources across ${rentalRegionCounts.size} regions; ${sharedRentRows.length} shared cost-page rent rows; ${Object.keys(MAPA_FOOD_REGION_DESTINATIONS).length} MAPA food regions / ${MAPA_FOOD_PRODUCTS.length} food indicators; ${DESTINATION_AIRPORTS.size} destination airport mappings; ${climateBlocks.length} climate tables × 12 months; ${DESTINATION_STATIONS.size} climate-station assignments and ${DESTINATION_SEA_TEMPERATURES.size} NOAA/OISST sea cells; ${rentRows.length} dated rental indices; budget arithmetic and invalid-input cases.`);
+console.log(`OK: ${pages.length} indexable pages and matching canonical sitemap URLs; ${analyticsTaggedPages} validated Cloudflare Web Analytics tags on indexable pages only; shared navigation on ${htmlFiles.length} HTML files; permanent legacy-route redirects; internal href/src/srcset targets; metadata and canonicals; labelled forms and responsive/accessibility basics; ${destinationCards.length} destination profiles (${destinationImages.size} with unique, identified photos); all destination profiles linked in ${destinationNavGroups.length} category groups; ${expectedCostaBlancaProfiles.length} Costa Blanca profiles and exact rent rows; ${rentalRows.length} static rental rows checked against homepage data and sources across ${rentalRegionCounts.size} regions; ${sharedRentRows.length} shared cost-page rent rows; ${Object.keys(MAPA_FOOD_REGION_DESTINATIONS).length} MAPA food regions / ${MAPA_FOOD_PRODUCTS.length} food indicators; ${DESTINATION_AIRPORTS.size} destination airport mappings; ${climateBlocks.length} climate tables × 12 months; ${DESTINATION_STATIONS.size} climate-station assignments and ${DESTINATION_SEA_TEMPERATURES.size} NOAA/OISST sea cells; ${rentRows.length} dated rental indices; 5 Almería maps, 288 sea temperatures, offer comparisons, budget arithmetic and invalid-input cases.`);

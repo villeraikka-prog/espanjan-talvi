@@ -1,3 +1,4 @@
+import { almeriaArticle } from "./costa-almeria-map.mjs";
 import { costaBlancaArticles, seasonalTravelArticles } from "./travel-guide-expansion.mjs";
 import { economyBookingsLink } from "./economybookings-link.mjs";
 import { renderInterhomeLink } from "./interhome-links.mjs";
@@ -6,6 +7,7 @@ import { benalmadenaBeachLink } from "./takeads-links.mjs";
 export const articleDirectoryRoute = "/artikkelit/";
 
 export const travelArticles = [
+  almeriaArticle,
   {
     slug: "milloin-espanjaan",
     title: "Milloin Espanjaan?",
@@ -34,7 +36,7 @@ export const travelArticles = [
         id: "kevaalla",
         heading: "Kevät · kaupunkeja ja kävelyretkiä",
         html: `<p>Huhti–toukokuu on hyvä lähtökohta kaupunkilomalle, jolla haluat olla jalkeilla pitkään. Yhdistä <a href="/kohteet/valencia/">Valenciassa</a> vanhakaupunki ja Turian puisto tai sovita <a href="/kohteet/malaga/">Málagan</a> kaupunkilomaan sekä museo- että rantapäivä. Tarkista pääsiäisen aukioloajat ja kulkueiden vaikutus reitteihin, jos matka osuu Semana Santaan.</p>
-        <p>Lämmin terassipäivä voi osua aikaan, jolloin merivesi tuntuu vielä viileältä. Jos tavoitteesi on uida päivittäin, tarkista veden lämpötila erikseen ja harkitse allasta varalle.</p>`,
+        <p>Lämmin terassipäivä voi osua aikaan, jolloin merivesi tuntuu vielä viileältä. Jos haluat uida päivittäin, katso <a href="/meriveden-lampotila-espanjassa/">meriveden lämpötilat kuukausittain</a>.</p>`,
       },
       {
         id: "kesalla",
