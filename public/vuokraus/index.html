@@ -3,16 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Talviasunnon vuokraaminen Espanjassa – tarkistuslista ja talvikunto</title>
-    <meta name="description" content="Tarkista Espanjan talviasunnon lämmitys, kosteus, internet, sopimus, vakuus ja kokonaiskulut ennen varausta tai maksua. Mukana käytännön tarkistuslista.">
+    <title>Talviasunto Espanjassa – vuokralaskuri ja tarkistuslista</title>
+    <meta name="description" content="Vertaa kolmen talviasunnon vuokraa ja lisäkuluja Espanjassa 1–6 kuukaudelta. Tarkista myös lämmitys, kosteus, vakuus ja maksuehdot ennen varausta.">
     <link rel="canonical" href="https://espanjaopas.fi/vuokraus/">
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
     <meta property="og:site_name" content="Espanjaopas">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Talviasunnon vuokraaminen Espanjassa – tarkistuslista">
+    <meta property="og:title" content="Talviasunto Espanjassa – vuokralaskuri ja tarkistuslista">
     <meta property="og:description" content="Varmista talvikunto, maksuehdot ja koko vuokrakustannus ennen varausta.">
     <meta property="og:url" content="https://espanjaopas.fi/vuokraus/">
     <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/assets/offers.css">
+    <script type="module" src="/assets/offers.mjs"></script>
     <script type="module" src="/assets/rental-index.mjs"></script>
     <script defer src="/assets/site.js"></script>
     <!-- Cloudflare Web Analytics -->
@@ -27,10 +29,37 @@
     <header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio"><a href="/">Vertaa</a><a href="/kohteet/">Kohteet</a><a href="/artikkelit/">Oppaat</a><a href="/vuokraus/" aria-current="page">Vuokraus</a><a href="/budjetti/">Laske budjetti</a><a href="/elinkustannukset/">Vertaa hintoja</a><a href="/palvelut-ja-linkit/">Palvelut ja linkit</a></nav></header>
     <main id="sisalto" class="article-shell article-shell-wide">
       <nav class="breadcrumbs" aria-label="Murupolku"><a href="/">Etusivu</a><span aria-hidden="true">/</span><span aria-current="page">Talviasunnon vuokraaminen</span></nav>
-      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Talviasunnon tarkistuslista</p><h1>Mitä tarkistaa ennen Espanjan talviasunnon varaamista?</h1><p class="lede">Tarkista kokonaishinta, lämmitys ja vakuuden palautusehdot. Vertailupohjaan voit koota tiedot useasta asunnosta.</p><p class="page-date">Vuokraindeksi ja käytännön lähteet tarkistettu 27.10.2026</p></header><figure class="destination-profile-photo">
+      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Talviasunnon tarkistuslista</p><h1>Mitä tarkistaa ennen Espanjan talviasunnon varaamista?</h1><p class="lede">Tarkista kokonaishinta, lämmitys ja vakuuden palautusehdot. Laske, mitä asuminen maksaa koko talvelta.</p><div class="profile-actions"><a class="profile-link" href="#vertailu">Vertaa tarjouksia</a><a href="#vuokrahinta">Vuokrataso 24 kohteessa</a><a href="#ennen-varausta">Tarkistuslista</a></div><p class="page-date">Vuokraindeksi ja käytännön lähteet tarkistettu 27.10.2026</p></header><figure class="destination-profile-photo">
       <picture class="responsive-picture"><source type="image/avif" srcset="/assets/alicante-harbor-v3-700.avif 700w, /assets/alicante-harbor-v3.avif 1400w" sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 46vw, 620px"><source type="image/webp" srcset="/assets/alicante-harbor-v3-700.webp 700w, /assets/alicante-harbor-v3.webp 1400w" sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 46vw, 620px"><img src="/assets/alicante-harbor-v3.jpg" srcset="/assets/alicante-harbor-v3-700.jpg 700w, /assets/alicante-harbor-v3.jpg 1400w" sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 46vw, 620px" alt="Alicantesta näkyvä satama ja rannikko Santa Bárbaran linnalta kuvattuna." width="1400" height="630" decoding="async" fetchpriority="high"></picture>
       <figcaption><details><summary>Kuvan lähde ja lisenssi</summary><p>Jumk18 / Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Alicante_Harbor_from_Santa_Barbara_Castle.jpg" rel="noopener">kuvan lähdesivu</a>. Lisenssitieto: CC BY-SA 4.0 (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">lisenssin ehdot</a>). Koonmuutos 1 400 × 630 ja 700 × 315 px JPEG; CSS-rajaus.</p></details></figcaption>
     </figure></div>
+
+      <section id="vertailu" class="offers" aria-labelledby="offer-title">
+        <p class="eyebrow">Vuokratarjousten vertailulaskuri</p>
+        <h2 id="offer-title">Mikä asunto tulee halvimmaksi?</h2>
+        <p>Vertaa enintään kolmea asuntoa samoille päiville. Syötä koko seurueen kulut euroina. Merkitse 0, jos kulu sisältyy vuokraan tai sitä ei ole. Jätä epäselvä summa auki.</p>
+        <form id="offer-form" autocomplete="off" hidden>
+          <div class="offer-tools">
+            <label for="offer-months">Oleskelun pituus<select id="offer-months"><option value="1">1 kuukausi</option><option value="2">2 kuukautta</option><option value="3" selected>3 kuukautta</option><option value="4">4 kuukautta</option><option value="5">5 kuukautta</option><option value="6">6 kuukautta</option></select></label>
+            <button type="button" id="offer-example">Kokeile esimerkkihintoja</button>
+            <button type="reset">Tyhjennä kaikki</button>
+            <button type="button" id="offer-print">Tulosta vertailu</button>
+          </div>
+          <div id="offer-inputs"></div>
+          <p id="offer-summary" role="status" tabindex="-1"></p>
+          <div id="offer-results"></div>
+          <p id="offer-warning" role="alert" hidden></p>
+          <p class="small-note">Koko jakson hinta on kuukausikulut kerrottuna kuukausien määrällä sekä kertamaksut. Palautettava vakuus näkyy erikseen.</p>
+          <p class="small-note"><strong>Alussa tarvittava summa</strong> sisältää arviossa ensimmäisen kuukauden kulut, kaikki kertamaksut ja vakuuden. Jos maksat koko jakson etukäteen, katso kohtaa ”Kulut ja vakuus”. Tarkista eräpäivät sopimuksesta.</p>
+          <p class="small-note">Voit siirtää valitsemasi asunnon kulut <a href="/budjetti/">budjettilaskuriin</a>. Vakuus jää pois. Luvut siirtyvät vain tässä selaimen välilehdessä.</p>
+        </form>
+        <noscript><p>Automaattinen laskenta vaatii JavaScriptin. Voit täyttää alla olevan taulukon käsin.</p></noscript>
+        <details><summary>Tyhjä vertailupohja ja sopimusehdot</summary>
+          <div class="table-wrap" role="region" aria-label="Vuokratarjouksen vertailtavat erät" tabindex="0"><table><caption>Tyhjä vertailupohja: täytä omista ilmoituksista ja kirjallisista ehdoista.</caption><thead><tr><th scope="col">Erä</th><th scope="col">Tarjous A</th><th scope="col">Tarjous B</th><th scope="col">Tarjous C</th></tr></thead><tbody><tr><th scope="row">Samat saapumis- ja lähtöpäivät</th><td>Kirjaa päivät</td><td>Kirjaa päivät</td><td>Kirjaa päivät</td></tr><tr><th scope="row">Vuokra koko jaksolta</th><td>€</td><td>€</td><td>€</td></tr><tr><th scope="row">Sähkö/lämmitys; kulutuskatto?</th><td>€ / avoin</td><td>€ / avoin</td><td>€ / avoin</td></tr><tr><th scope="row">Vesi ja internet</th><td>€ / avoin</td><td>€ / avoin</td><td>€ / avoin</td></tr><tr><th scope="row">Vakuus; palautusehto</th><td>€ / ehto</td><td>€ / ehto</td><td>€ / ehto</td></tr><tr><th scope="row">Varaus- ja muut kertamaksut</th><td>€ / ehto</td><td>€ / ehto</td><td>€ / ehto</td></tr><tr><th scope="row">Siivous ja muut pakolliset maksut</th><td>€</td><td>€</td><td>€</td></tr><tr><th scope="row">Peruutus- ja palautusehdot</th><td>Kirjaa ehto</td><td>Kirjaa ehto</td><td>Kirjaa ehto</td></tr><tr><th scope="row">Kokonaiskulu (epäselvät auki)</th><td>€ / avoin</td><td>€ / avoin</td><td>€ / avoin</td></tr></tbody></table></div>
+        </details>
+        <p>Esimerkiksi 50 € halvempi kuukausivuokra säästää kolmessa kuukaudessa 150 €. Jos vain tähän asuntoon lisätään 180 € välitysmaksu, se tuleekin 30 € kalliimmaksi.</p>
+        <a href="#kysy">Mitä kannattaa kysyä vuokranantajalta?</a>
+      </section>
 
       <section id="vuokrahinta" class="rental-index-section" aria-labelledby="rental-index-title">
         <p class="eyebrow">Vuokraindeksi · taustamittari</p><h2 id="rental-index-title">Vertaa 24 kohteen ilmoitusindeksejä</h2>
@@ -80,7 +109,7 @@
           <section id="ennen-varausta">
             <p class="eyebrow">Ennen varausta ja maksua</p><h2>Tarkista nämä kuusi asiaa ensin</h2>
             <ul class="checklist"><li><strong>Kohde ja päivät:</strong> pyydä tarkka osoite, tieto vuokrattavasta asunnosta sekä sopimuksen alku- ja loppupäivät kirjallisesti.</li><li><strong>Kokonaishinta:</strong> erittele koko jakson vuokra, sähkö ja lämmitys mahdollisine kulutusrajoineen, vesi, internet, siivous ja muut pakolliset maksut.</li><li><strong>Vakuus ja peruutus:</strong> varmista summa, maksupäivä, palautuksen ehdot ja aikataulu sekä se, mitä peruutuksesta tai matkan viivästymisestä seuraa. Pidä palautettava vakuus erillään lopullisesta kulusta.</li><li><strong>Talvikunto:</strong> kysy, miten jokaista huonetta lämmitetään, miten lämmin vesi toimii ja onko asunnossa ollut kosteutta tai vuotoja. Pyydä ajantasaiset kuvat lämmityksestä, ikkunoista ja epäilyttävistä kohdista.</li><li><strong>Ilmanvaihto ja internet:</strong> selvitä tuuletustavat ja mahdolliset home- tai kondensaatiojäljet. Jos yhteys on tärkeä, kysy kiinteä vai mobiiliyhteys ja pyydä tuore nopeustesti.</li><li><strong>Maksunsaaja ja saapuminen:</strong> varmista, kenen kanssa sopimus tehdään, kuka vastaanottaa maksun, miten avaimet luovutetaan ja kenelle ilmoitat viasta.</li></ul>
-            <p>Yksityiskohtaiset <a href="#kysy">kysymykset vuokranantajalle</a> ja <a href="#vertailu">kolmen tarjouksen vertailupohja</a> auttavat kirjaamaan vastaukset. Tarkista myös <a href="#asunnon-talvi">lämmitys, kosteus ja yhteys</a> erikseen asuntokohtaisesti.</p>
+            <p>Yksityiskohtaiset <a href="#kysy">kysymykset vuokranantajalle</a> ja <a href="#vertailu">vuokratarjousten vertailulaskuri</a> auttavat kirjaamaan vastaukset. Tarkista myös <a href="#asunnon-talvi">lämmitys, kosteus ja yhteys</a> erikseen asuntokohtaisesti.</p>
           </section>
 
           <section id="haun-rajaus"><p class="eyebrow">Ennen yhteydenottoa</p><h2>Valitse alue arjen tarpeiden mukaan</h2>
@@ -100,11 +129,6 @@
 
           <section id="kysy"><p class="eyebrow">Ennen maksua</p><h2>Pyydä erittely maksuista ja sopimusehdoista</h2><ol class="numbered-list"><li>Mikä on tarkka osoite, vuokrattava yksikkö ja koko sopimuskausi? Sisältyykö loppusiivous tai muita pakollisia maksuja?</li><li>Kuka on sopimuksen osapuoli ja kuka ottaa maksun vastaan? Jos asioit välittäjän kautta, millä valtuudella hän toimii?</li><li>Mikä on vuokra yhteensä koko sovitulta ajalta, ja mitkä kulut veloitetaan erikseen tai kulutusrajan mukaan?</li><li>Paljonko maksetaan varattaessa, milloin loppusumma ja vakuus erääntyvät, miten palautus tapahtuu ja missä määräajassa?</li><li>Mitä tapahtuu, jos peruutat, matkasi viivästyy tai asunto ei vastaa sovittua? Pyydä ehdot sopimukseen ennen maksua.</li><li>Mitä kalusteita ja välineitä asuntoon kuuluu? Pyydä ajantasainen videokierros tai muu varmennus ja kirjallinen luettelo.</li><li>Kuka luovuttaa avaimet, milloin hän on tavoitettavissa ja miten kiireelliset viat ilmoitetaan?</li></ol><p>Pyydä maksuaikataulu päivämäärineen. Jos ensimmäinen vuokraerä ja vakuus erääntyvät samalla viikolla, tiedät etukäteen, paljonko rahaa tarvitset silloin. Merkitse vakuuden palautusarvio omalle rivilleen.</p>
             <aside class="callout callout-alert"><h3>Jos jokin ei täsmää</h3><p>Älä tee kiireessä ennakkomaksua, jos et saa yksilöityä osoitetta, kirjallista ehtoa tai selvää tietoa maksun vastaanottajasta. Vertaile yhteystietoja ja asiakirjoja riippumattomasti, käytä turvallista maksutapaa ja säilytä viestit sekä kuitit. Tämä ei takaa, että tarjous on aito, mutta epäselvyyden selvittäminen ennen maksua on helpompaa kuin sen jälkeen.</p></aside>
-          </section>
-
-          <section id="vertailu"><p class="eyebrow">Asuntojen vertailupohja</p><h2>Vertaa kolme todellista tarjousta samoille päiville</h2><p>Tämä tyhjä taulukko on apu omien tarjousten rinnakkaiseen tarkistamiseen, ei hintalaskuri. Kopioi tai tulosta se ja täytä tiedot ilmoituksista sekä kirjallisista ehdoista. Älä merkitse puuttuvaa tietoa nollaksi: jätä summa avoimeksi, kunnes saat vastauksen.</p>
-            <div class="table-wrap" role="region" aria-label="Vuokratarjouksen vertailtavat erät" tabindex="0"><table><caption>Tyhjä vertailupohja: täytä omista ilmoituksista ja kirjallisista ehdoista.</caption><thead><tr><th scope="col">Erä</th><th scope="col">Tarjous A</th><th scope="col">Tarjous B</th><th scope="col">Tarjous C</th></tr></thead><tbody><tr><th scope="row">Samat saapumis- ja lähtöpäivät</th><td>Kirjaa päivät</td><td>Kirjaa päivät</td><td>Kirjaa päivät</td></tr><tr><th scope="row">Vuokra koko jaksolta</th><td>€</td><td>€</td><td>€</td></tr><tr><th scope="row">Sähkö/lämmitys; kulutuskatto?</th><td>€ / avoin</td><td>€ / avoin</td><td>€ / avoin</td></tr><tr><th scope="row">Vesi ja internet</th><td>€ / avoin</td><td>€ / avoin</td><td>€ / avoin</td></tr><tr><th scope="row">Vakuus; palautusehto</th><td>€ / ehto</td><td>€ / ehto</td><td>€ / ehto</td></tr><tr><th scope="row">Varaus- ja muut kertamaksut</th><td>€ / ehto</td><td>€ / ehto</td><td>€ / ehto</td></tr><tr><th scope="row">Siivous ja muut pakolliset maksut</th><td>€</td><td>€</td><td>€</td></tr><tr><th scope="row">Peruutus- ja palautusehdot</th><td>Kirjaa ehto</td><td>Kirjaa ehto</td><td>Kirjaa ehto</td></tr><tr><th scope="row">Kokonaiskulu (epäselvät auki)</th><td>€ / avoin</td><td>€ / avoin</td><td>€ / avoin</td></tr></tbody></table></div>
-            <p>Palautettava vakuus vaikuttaa siihen, paljonko rahaa pitää olla käytettävissä, vaikka se ei olisi lopullinen kuluerä. Pidä vakuus siksi erillään omassa kassavirtasuunnitelmassasi. Kun todellinen kulu on selvillä, lisää se <a href="/budjetti/">budjettilaskuriin</a>.</p>
           </section>
 
           <section id="laki" class="callout callout-compact"><p class="eyebrow">Vuokrasopimus · yleinen muistutus</p><h2>Tarkista nämä ennen vuokrasopimusta</h2><p>Oleskelun kesto on yksi tieto, mutta se ei yksin ratkaise, mitä vuokrasääntöjä sopimukseen sovelletaan. Merkitystä voi olla myös sillä, miksi asunto vuokrataan, mitä sopimuksessa lukee ja millainen oma tilanteesi on. Älä päättele oikeuksiasi pelkästä ilmoituksen sanasta “temporada”.</p><p>Pyydä sopimus ja kaikki maksuehdot luettavaksi ennen allekirjoitusta tai maksua. Tarkista päivät, kokonaissumma, kulut, vakuuden palautus, peruutus ja se, kenelle maksu menee. Voit lukea <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003">Espanjan kaupunkivuokralain (Ley 29/1994) konsolidoidun tekstin</a> ja <a href="https://www.boe.es/eli/es/rdl/2026/10/06/29/">Real Decreto-ley 29/2026:n virallisen julkaisun</a>. Konsolidoitu teksti on BOE:n mukaan tiedonhakuun; oikeudelliseen käyttöön tarkistetaan virallinen julkaisu.</p><p>Jos sopimuksen tarkoitus, sovellettavat säännöt tai oma oikeutesi jää epäselväksi, kysy ennen sitoutumista asiasta viranomaiselta tai Espanjan vuokraukseen perehtyneeltä pätevältä ammattilaiselta. Sivusto ei anna yksilöllistä lakineuvontaa eikä takaa tarjouksen aitoutta.</p></section>

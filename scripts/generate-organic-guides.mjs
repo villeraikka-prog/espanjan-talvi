@@ -1,3 +1,5 @@
+import { seaCalendar } from "./sea-calendar.mjs";
+import { renderCostaAlmeriaMapSection } from "./costa-almeria-map.mjs";
 import { travelNotes } from "../public/assets/travel-notes.mjs";
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -283,6 +285,7 @@ function renderArticleDirectory(photo) {
         <section id="matkan-suunnittelu">
           <h2>Matka-aika, rannikkokohteet ja saapuminen</h2>
           <ul class="guide-directory-grid" role="list">
+            <li><a href="/meriveden-lampotila-espanjassa/">Meriveden lämpötila Espanjassa</a><p>Valitse kuukausi ja veden vähimmäislämpö tai selaa yhden kohteen uintikautta.</p></li>
             ${renderLinks(mainArticles)}
           </ul>
         </section>
@@ -337,6 +340,7 @@ function renderSeasonalClimate({ month, destinationIds }, destinationsById, stat
           </tbody>
         </table></div>
         <p><a class="profile-link" href="${guideComparisonHref(month, destinationIds)}">Avaa neljän kohteen vertailu</a></p>
+        <p><a href="/meriveden-lampotila-espanjassa/?kuukausi=${month}#haku">Vertaa saman kuukauden meriveden lämpöä 24 kohteessa</a>.</p>
         <p class="small-note">Sade tarkoittaa koko kuukauden kertymää. Meriveden lämpö on pyöristetty NOAA/OISSTin 1991–2020 keskiarvosta 0,25° meriruudulle, joten yksittäisen rannan lämpötila voi poiketa siitä.</p>
         <details><summary>Mittausasemat ja aineiston lähteet</summary><ul>${sources}</ul></details>`;
 }
@@ -348,6 +352,7 @@ function renderTravelSection({ id, heading, html }) {
 }
 
 const travelMapRenderers = new Map([
+  ["costa-de-almeria-ilman-autoa", renderCostaAlmeriaMapSection],
   ["costa-blanca", renderCostaBlancaMapSection],
   ["costa-calida-ilman-autoa", renderCostaCalidaMapSection],
   ["aurinkorannikko-ilman-autoa", renderCostaDelSolMapSection],
@@ -363,6 +368,9 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   const parentLink = `<a href="${articleDirectoryRoute}">Oppaat</a><span aria-hidden="true">/</span>`;
   const mapSection = travelMapRenderers.get(slug)?.();
   const articleSections = mapSection ? [mapSection, ...sections] : sections;
+  if (slug === "costa-calida-ilman-autoa") {
+    articleSections.push({ id: "veraan", heading: "Matka jatkuu Veran suuntaan", html: '<p>Katso <a href="/artikkelit/costa-de-almeria-ilman-autoa/#kartta-vera">Veran kartalta</a>, miten vaihdat Cartagenan suunnasta tulevasta kaukobussista Vera Playan paikallisbussiin.</p>' });
+  }
   const articleHtml = articleSections.map(renderTravelSection).join("\n        ");
   const firstSection = quickGuide?.climateComparison
     ? { ...quickGuide, html: renderSeasonalClimate(quickGuide.climateComparison, destinationsById, stations) }
@@ -390,18 +398,48 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
 `;
 }
 
+const seaRoute = "/meriveden-lampotila-espanjassa/";
+
+function renderSeaGuide(destinations, stations, photoById) {
+  const photo = photoById.get("denia");
+  const name = "Meriveden lämpötila Espanjassa";
+  const title = "Meriveden lämpötila Espanjassa kuukausittain – 24 kohdetta";
+  const description = "Missä Espanjassa merivesi on lämmintä? Hae kohteita kuukauden ja lämpötilan mukaan tai vertaa 24 kohteen uintikautta vuosikalenterista.";
+  const breadcrumb = [
+    { name: "Etusivu", url: canonicalOrigin + "/" },
+    { name: "Oppaat", url: canonicalOrigin + articleDirectoryRoute },
+    { name, url: canonicalOrigin + seaRoute },
+  ];
+  const mapStyles = '\n    <link rel="stylesheet" href="/assets/sea-search.css">';
+  return `${renderHead({ photo, title, description, route: seaRoute, breadcrumb, mapStyles })}
+  <body>
+    ${renderHeader(articleDirectoryRoute)}
+    <main id="sisalto" class="article-shell article-shell-wide">
+      ${renderBreadcrumbs(name, '<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>')}
+      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Manner-Espanja · rannikko</p><h1>${name}</h1>
+        <p class="lede">Syyskuussa meri on Alicanten edustalla keskimäärin noin 25 °C ja Málagan edustalla 22 °C. Vertaa matkakuukausia pitkän ajan keskiarvoilla. Päivän uintisää voi poiketa niistä.</p>
+        <a class="choice-link" href="#kalenteri">Katso koko vuosi taulukosta →</a></header>${renderImage(photo, { eager: true })}</div>
+      ${seaCalendar(destinations, stations, escapeHtml, photoById)}
+    </main>
+    ${renderFooter()}
+  </body>
+</html>
+`;
+}
+
 export function renderOrganicGuideOutputs() {
   const destinations = getDestinationCatalog();
   const destinationsById = new Map(destinations.map((destination) => [destination.id, destination]));
   const stations = getClimateStations();
   const photoById = new Map(getCatalog().flatMap(({ destinations: group }) => group.map(({ id, image }) => [id, image])));
   const articleDestination = new Map([
-    ["milloin-espanjaan", "valencia"], ["alicanten-lentokentalta-torreviejaan", "torrevieja"],
+    ["costa-de-almeria-ilman-autoa", "almeria"], ["milloin-espanjaan", "valencia"], ["alicanten-lentokentalta-torreviejaan", "torrevieja"],
     ["costa-blanca-vai-aurinkorannikko", "fuengirola"], ["aurinkorannikko-ilman-autoa", "malaga"],
     ["costa-calida-ilman-autoa", "cartagena"], ["costa-blanca", "calp"], ["alicante-ilman-autoa", "alicante"],
     ["torrevieja-majoitusalueet", "torrevieja"], ["espanja-toukokuussa", "denia"], ["espanja-syyskuussa", "cadiz"],
   ]);
   return new Map([
+    [path.join(publicRoot, seaRoute, "index.html"), renderSeaGuide(destinations, stations, photoById)],
     [path.join(publicRoot, "espanja-ilman-autoa", "index.html"), renderCarFreeGuide(destinations, photoById.get("valencia"))],
     [path.join(publicRoot, "alicante-vai-torrevieja", "index.html"), renderAlicanteTorreviejaGuide(photoById.get("alicante"))],
     [path.join(publicRoot, articleDirectoryRoute, "index.html"), renderArticleDirectory(photoById.get("javea-xabia"))],

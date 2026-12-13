@@ -1,6 +1,6 @@
 # Espanjaopas
 
-Suomenkielinen staattinen opas Espanjan-matkoihin ja pidempään oleskeluun eri vuodenaikoina. Kohdevalikoimassa on 24 paikkaa Manner-Espanjassa, ja talvehtimisesta on oma käytännön opas. Ensisijainen tuotanto-osoite on [espanjaopas.fi](https://espanjaopas.fi/), ja hosting on Vercelissä; tämän repositorion GitHub-etärepo on [villeraikka-prog/espanjan-talvi](https://github.com/villeraikka-prog/espanjan-talvi). Search Consolen `espanjaopas.fi`-domain-propertyn omistajuus vahvistettiin DNS-TXT:llä 28.11.2026. Uusi sitemap on Success (35 löydettyä sivua), ja vanhan Netlify-propertyn osoitteenmuutos on käynnistetty. Cloudflare Web Analytics -tagi on koodissa paikallisen version kaikilla 46 indeksoitavalla HTML-sivulla. Raportissa näkyi espanjaopas.fi:n käyntejä ja sivukatseluja 28.11.2026. Cloudflaren asetuksia tai infrastruktuuritason lokitus- ja säilytyskäytäntöjä ei ole itsenäisesti varmennettu. Sivusto julkaistaan staattisena `public/`-hakemistosta. Vercelin build-komento tarkistaa generaattorien tuotokset ja sivuston ennen julkaisua. Kun budjettilaskurin JavaScript-moduuli toimii, se käsittelee syötteet selaimessa ja estää lomakkeen tavallisen lähetyksen. HTML-lomake ei määritä `method`-arvoa, joten jos JavaScript ei toimi, selaimen oletusarvoinen GET-lähetys voi liittää nimetyt kenttäarvot URL:iin. Paikallisessa projektissa ei ole omaa backendia, kirjautumista tai uutiskirjettä. Osa majoitusoppaista sisältää merkittyjä TradeTracker-mainoslinkkejä.
+Espanjaopas on suomenkielinen matkaopas, jossa on 24 Manner-Espanjan kohdetta ja 48 indeksoitavaa sivua. Tuotanto on Cloudflaren Workerissa `espanjaopas` osoitteessa [espanjaopas.fi](https://espanjaopas.fi/). Lähdekoodi on [GitHubissa](https://github.com/villeraikka-prog/espanjan-talvi).
 
 ## Rakenne
 
@@ -10,7 +10,7 @@ Suomenkielinen staattinen opas Espanjan-matkoihin ja pidempään oleskeluun eri 
 - `IMAGE-SOURCES.md` — kuvien lähdesivut, kuvaajat, käyttöehdot ja paikalliset tiedostot.
 - Tutkimuskansiossa olevia alkuperäisiä raportteja ei ole muokattu.
 
-Sivuston arkkitehtuuri on HTML/CSS/JavaScript ilman palvelinpuolen sovellusta tai riippuvuuksien asennusta. Vercelin julkaistava hakemisto on `public/`; versionhallittu `vercel.json` määrittää staattisen julkaisun ja tarkistuskomennon ilman riippuvuuksien asennusta. Kohdesivujen generaattori ylläpitää staattista hakemistoa ja profiileja, ja se ajetaan ennen näiden sivujen julkaisemista. Kun laskurin JavaScript toimii, laskenta tapahtuu käyttäjän selaimessa. Tämän repositorion lomakkeen tavallinen GET-varatapa voi JavaScriptin puuttuessa liittää syötteet URL:iin. Tässä projektikoodissa ei ole omaa backendia, CMS:ää, tietokantaa tai ulkoisia kuvapyyntöjä.
+Sivusto on staattinen HTML-, CSS- ja JavaScript-sivusto. Generoi sivut ennen julkaisua. Vertailut ja laskenta toimivat selaimessa. Vuokrakulut siirtyvät käyttäjän pyynnöstä budjettiin välilehtikohtaisen `sessionStorage`-muistin kautta. Summia ei lisätä URL-osoitteeseen.
 
 ## Paikallinen käyttö ja testit
 
@@ -31,7 +31,9 @@ Oppaiden sisältöä ylläpidetään tiedostoissa `scripts/travel-articles.mjs` 
 
 - `/` — etusivu ja interaktiivinen vertailutyökalu 24 kohteelle; matkakuukausi vaihtaa kaikkien valittujen kohteiden AEMET- ja NOAA/OISST-luvut. Oletuksena näkyy kuluva kuukausi. Kuukauden ja enintään neljä kohdetta voi jakaa osoitteella, esimerkiksi `/?kuukausi=5&kohteet=alicante,malaga,valencia#comparison-app`. Pitkäaikaisen vuokrauksen ilmoitusindeksi säilyy samana eri kuukausina.
 - `/kohteet/` ja `/kohteet/{slug}/` — 24 kohteen alueittain ryhmitelty hakemisto ja yksilölliset profiilit.
-- `/vuokraus/` — asunnon talvikunto, kysymykset ennen maksua, vertailupohja sekä virallinen lakilähde.
+- `/vuokraus/#vertailu` — enintään kolmen asunnon kulut, palautettava vakuus erikseen ja siirto budjettiin.
+- `/meriveden-lampotila-espanjassa/` — 24 kohteen vuosikalenteri NOAA/OISST-aineistosta ja haku meriveden sekä päivälämpötilan mukaan.
+- `/artikkelit/costa-de-almeria-ilman-autoa/` — viisi karttanäkymää ja 13 kohdemerkkiä. Karttapohjat IGN / Sistema Cartográfico Nacional, CC BY 4.0, WMS `IGNBaseTodo`, EPSG:4326. Rajaukset ovat tiedostossa `scripts/costa-almeria-map.mjs`.
 - `/budjetti/` — selaimessa toimiva henkilökohtainen laskuri 1–2 matkustajalle ja 1–6 kuukaudelle; kulukentät ovat aluksi tyhjiä. Käyttäjä voi halutessaan kokeilla kuvitteellista esimerkkiä tyhjässä laskurissa.
 - `/elinkustannukset/` — alueelliset ja kansalliset elinkustannusindikaattorit sekä vuokraindeksit; ei kokonaistulos-pistemäärää.
 - `/talvehtiminen-espanjassa/` — 1–6 kuukauden suunnittelupolku, aikajana, talvikodin tarkistus, liikkuminen sekä viranomaislinkit.
@@ -42,7 +44,7 @@ Oppaiden sisältöä ylläpidetään tiedostoissa `scripts/travel-articles.mjs` 
 - `/toimitusperiaatteet/` ja `/tietosuoja/` — sivuston rajat, lähteet ja tietosuojakuvaus.
 - `/aluevertailu/` — vanha reitti ohjataan uudelleen etusivulle.
 
-Paikallisen version kaikilla 46 indeksoitavalla URL-osoitteella on oma sivu ja itseensä osoittava canonical. `public/sitemap.xml` sisältää kaikki 46 kanonista sivua eikä listaa noindex- tai uudelleenohjattuja reittejä. `public/sitemap-google.xml` on vaihtoehtoinen, sisällöltään identtinen sitemap. Vanha `/aluevertailu/`-osoite ohjataan etusivulle Vercelin `vercel.json`-säännöillä ja Netlifyn `public/_redirects`-säännöillä. `robots.txt` osoittaa ensisijaiseen sitemap-tiedostoon. SEO-URL-osoitteiden ensisijainen origin on `https://espanjaopas.fi/`; originin vaihtuessa päivitä HTML:n canonical- ja `og:url`-arvot, molemmat sitemap-tiedostot, robots.txt sekä tarkistusskriptin origin yhdessä.
+Kaikilla 48 indeksoitavalla sivulla on oma canonical-osoite. `public/sitemap.xml` ja `public/sitemap-google.xml` sisältävät samat osoitteet. `robots.txt` viittaa ensisijaiseen sivukarttaan. Tuotannon osoite on `https://espanjaopas.fi/`.
 
 ## Lähteet ja päiväykset
 
@@ -52,7 +54,11 @@ Kaupunki- ja liikkumiskuvaukset linkittävät paikalliseen liikenneviranomaiseen
 
 Kuvat on kopioitu paikallisesti `public/assets/`-kansioon, pienennettyä JPEG-resoluutiota käyttäen, ja sivut valitsevat `srcset`-kautta 700 tai 1 400 pikselin version. Tekijät ja kuvasivut on hyvän tavan mukaisesti krediitoitu kuvateksteissä. Lisenssien tiedot ovat [IMAGE-SOURCES.md](IMAGE-SOURCES.md).
 
-## Vercel — tuotanto ja julkaisu
+## Tuotanto ja julkaisu Cloudflareen
+
+Julkaise tarkistetun `main`-version `public/` staattisina resursseina nykyiseen `espanjaopas`-Workeriin. Säilytä Workerissa käytetty `auto-trailing-slash`, `404-page` sekä `_redirects`-tiedoston ohjaukset `/aluevertailu / 301` ja `/aluevertailu/ / 301`. Tarkista julkaisun jälkeen pääosoite, molemmat sivukartat sekä laskurit ja kartat suoraan tuotannossa.
+
+## Aiempi julkaisuympäristö (historiatieto, marraskuu 2026)
 
 Ensisijainen osoite on <https://espanjaopas.fi/>. Vercel-projekti `espanjan-talvi` käyttää GitHub-repositoriota `villeraikka-prog/espanjan-talvi`, tuotantohaaraa `main` ja julkaistavaa hakemistoa `public`. Framework-asetus on Other. `vercel.json` määrittää build-komennon: molempien generaattorien `--check` ja `node scripts/check-site.mjs`. Valmiit HTML-tiedostot säilyvät versionhallinnassa. Riippuvuuksia ei asenneta. Tarkista todellinen Production-deploy, commit ja HTTPS ennen kuin ilmoitat julkaisun onnistuneeksi.
 
