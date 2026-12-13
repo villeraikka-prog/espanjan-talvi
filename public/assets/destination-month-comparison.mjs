@@ -1,3 +1,4 @@
+import { trip, changeMonth } from "./trip-state.mjs";
 const comparison = document.getElementById("kuukausivertailu");
 
 if (comparison) {
@@ -8,7 +9,7 @@ if (comparison) {
   const status = comparison.querySelector("[data-month-status]");
 
   const query = new URLSearchParams(location.search);
-  const requested = [query.get("kuukausi"), query.get("vertaa")];
+  const requested = [query.get("kuukausi") ?? String(trip.month), query.get("vertaa")];
   const selected = pickers.map(picker => picker.value);
   if (months.has(requested[0])) {
     selected[0] = requested[0];
@@ -36,11 +37,17 @@ if (comparison) {
       if (picker.value === selected[other]) selected[other] = selected[column];
       selected[column] = picker.value;
       renderMonths();
+      changeMonth(selected[0]);
       const url = new URL(location.href);
       url.searchParams.set("kuukausi", selected[0]);
       url.searchParams.set("vertaa", selected[1]);
       history.replaceState(history.state, "", url);
     });
+  });
+  document.addEventListener("travel:restore", () => {
+    if (!trip.month || selected[0] === String(trip.month)) return;
+    pickers[0].value = String(trip.month);
+    pickers[0].dispatchEvent(new Event("change"));
   });
   renderMonths();
 }

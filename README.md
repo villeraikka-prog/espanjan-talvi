@@ -1,6 +1,6 @@
 # Espanjaopas
 
-Espanjaopas on suomenkielinen matkaopas, jossa on 24 Manner-Espanjan kohdetta ja 48 indeksoitavaa sivua. Tuotanto on Cloudflaren Workerissa `espanjaopas` osoitteessa [espanjaopas.fi](https://espanjaopas.fi/). Lähdekoodi on [GitHubissa](https://github.com/villeraikka-prog/espanjan-talvi).
+Espanjaopas on suomenkielinen matkaopas, jossa on 24 Manner-Espanjan kohdetta ja 49 indeksoitavaa sivua. Tuotanto on Cloudflaren Workerissa `espanjaopas` osoitteessa [espanjaopas.fi](https://espanjaopas.fi/). Lähdekoodi on [GitHubissa](https://github.com/villeraikka-prog/espanjan-talvi).
 
 ## Rakenne
 
@@ -11,6 +11,8 @@ Espanjaopas on suomenkielinen matkaopas, jossa on 24 Manner-Espanjan kohdetta ja
 - Tutkimuskansiossa olevia alkuperäisiä raportteja ei ole muokattu.
 
 Sivusto on staattinen HTML-, CSS- ja JavaScript-sivusto. Generoi sivut ennen julkaisua. Vertailut ja laskenta toimivat selaimessa. Vuokrakulut siirtyvät käyttäjän pyynnöstä budjettiin välilehtikohtaisen `sessionStorage`-muistin kautta. Summia ei lisätä URL-osoitteeseen.
+
+Matkakuukausi, valitsimen toiveet, suosikit ja viimeisin vertailu säilyvät välilehdessä erillään budjetista. Käyttäjän valinnasta vain suosikit ja kuukausi tallennetaan laitteelle (`localStorage`). Osoitteen `kuukausi` ohittaa aiemman valinnan. Kun kuukautta ei ole valittu, työkalut käyttävät omia oletuksiaan.
 
 ## Paikallinen käyttö ja testit
 
@@ -29,10 +31,11 @@ Oppaiden sisältöä ylläpidetään tiedostoissa `scripts/travel-articles.mjs` 
 
 ## Sivuarkkitehtuuri ja sisältö
 
-- `/` — etusivu ja interaktiivinen vertailutyökalu 24 kohteelle; matkakuukausi vaihtaa kaikkien valittujen kohteiden AEMET- ja NOAA/OISST-luvut. Oletuksena näkyy kuluva kuukausi. Kuukauden ja enintään neljä kohdetta voi jakaa osoitteella, esimerkiksi `/?kuukausi=5&kohteet=alicante,malaga,valencia#comparison-app`. Pitkäaikaisen vuokrauksen ilmoitusindeksi säilyy samana eri kuukausina.
-- `/kohteet/` ja `/kohteet/{slug}/` — 24 kohteen alueittain ryhmitelty hakemisto ja yksilölliset profiilit.
+- `/` — etusivu ja interaktiivinen vertailutyökalu 24 kohteelle; matkakuukausi vaihtaa kaikkien valittujen kohteiden AEMET- ja NOAA/OISST-luvut. Oletuksena näkyy valittu tai kuluva kuukausi. Kuukauden ja enintään neljä kohdetta voi jakaa osoitteella, esimerkiksi `/?kuukausi=5&kohteet=alicante,malaga,valencia#comparison-app`. Pitkäaikaisen vuokrauksen ilmoitusindeksi säilyy samana eri kuukausina.
+- `/minne-espanjaan/` — kohdevalitsin ja Oma matka. Lämpörajat koskevat matkan jokaista kuukautta. Tämän jälkeen `public/assets/recommend.mjs` laskee sopivuuden ja järjestää kohteet. Painot selitetään sivulla. Päivitä tuloslaskenta, selitys ja testit yhdessä.
+- `/kohteet/` ja `/kohteet/{slug}/` — 24 kohteen alueittain ryhmitelty hakemisto ja yksilölliset profiilit. Vuosikaaviossa voi verrata kahta kohdetta. Kaavio ja valitsin lukevat saman `trip-data.mjs`-aineiston, joka syntyy kohdeoppaiden generoinnin yhteydessä.
 - `/vuokraus/#vertailu` — enintään kolmen asunnon kulut, palautettava vakuus erikseen ja siirto budjettiin.
-- `/meriveden-lampotila-espanjassa/` — 24 kohteen vuosikalenteri NOAA/OISST-aineistosta ja haku meriveden sekä päivälämpötilan mukaan.
+- `/meriveden-lampotila-espanjassa/` — 24 kohteen vuosikalenteri NOAA/OISST-aineistosta ja haku meriveden sekä päivälämpötilan mukaan. Tuloksista voi poimia 2–4 kohdetta vertailuun.
 - `/artikkelit/costa-de-almeria-ilman-autoa/` — viisi karttanäkymää ja 13 kohdemerkkiä. Karttapohjat IGN / Sistema Cartográfico Nacional, CC BY 4.0, WMS `IGNBaseTodo`, EPSG:4326. Rajaukset ovat tiedostossa `scripts/costa-almeria-map.mjs`.
 - `/budjetti/` — selaimessa toimiva henkilökohtainen laskuri 1–2 matkustajalle ja 1–6 kuukaudelle; kulukentät ovat aluksi tyhjiä. Käyttäjä voi halutessaan kokeilla kuvitteellista esimerkkiä tyhjässä laskurissa.
 - `/elinkustannukset/` — alueelliset ja kansalliset elinkustannusindikaattorit sekä vuokraindeksit; ei kokonaistulos-pistemäärää.
@@ -44,7 +47,7 @@ Oppaiden sisältöä ylläpidetään tiedostoissa `scripts/travel-articles.mjs` 
 - `/toimitusperiaatteet/` ja `/tietosuoja/` — sivuston rajat, lähteet ja tietosuojakuvaus.
 - `/aluevertailu/` — vanha reitti ohjataan uudelleen etusivulle.
 
-Kaikilla 48 indeksoitavalla sivulla on oma canonical-osoite. `public/sitemap.xml` ja `public/sitemap-google.xml` sisältävät samat osoitteet. `robots.txt` viittaa ensisijaiseen sivukarttaan. Tuotannon osoite on `https://espanjaopas.fi/`.
+Kaikilla 49 indeksoitavalla sivulla on oma canonical-osoite. `public/sitemap.xml` ja `public/sitemap-google.xml` sisältävät samat osoitteet. `robots.txt` viittaa ensisijaiseen sivukarttaan. Tuotannon osoite on `https://espanjaopas.fi/`.
 
 ## Lähteet ja päiväykset
 

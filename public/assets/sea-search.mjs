@@ -1,3 +1,4 @@
+import { trip, changeMonth } from "./trip-state.mjs";
 export function seaResults(data, { place, region, month, minimum, high, order = "sea" }) {
   const candidates = data.flatMap(({ id, name, regionId, year }) => {
     if (place ? place !== id : region && region !== regionId) return [];
@@ -20,7 +21,7 @@ function mount(root) {
   const params = new URLSearchParams(location.search);
   const month = Number(params.get("kuukausi"));
   const place = el("place");
-  el("month").value = Number.isInteger(month) && month >= 1 && month <= 12 ? month : 9;
+  el("month").value = Number.isInteger(month) && month >= 1 && month <= 12 ? month : trip.month ?? 9;
   place.value = data.find(d => d.id === params.get("kohde"))?.id ?? "";
   const degrees = value => value.toFixed(1).replace(".", ",") + " °C";
   const make = (tag, text) => {
@@ -140,6 +141,7 @@ function mount(root) {
   }
   root.addEventListener("change", event => {
     if (event.target.tagName !== "SELECT") return;
+    if (event.target === el("month")) changeMonth(el("month").value);
     if (event.target === place) selected.clear();
     render();
   });
@@ -147,9 +149,14 @@ function mount(root) {
     selected.clear();
     for (const select of root.querySelectorAll("select")) select.selectedIndex = 0;
     el("month").value = 9;
+    changeMonth(9);
     render();
   });
   render();
+  document.addEventListener("travel:restore", () => {
+    if (trip.month) el("month").value = String(trip.month);
+    render();
+  });
   root.hidden = false;
   if (location.hash === "#haku") root.scrollIntoView();
 }

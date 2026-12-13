@@ -1,3 +1,4 @@
+import { trip, rememberComparison } from "./trip-state.mjs";
 import { travelNotes } from "./travel-notes.mjs";
 import { DESTINATION_RECORDS_BY_ID, DESTINATION_REGIONS } from "./destinations.mjs";
 import { seaTemperatureForMonth } from "./sea-temperature.mjs";
@@ -385,7 +386,7 @@ function initializeComparison() {
   const viewButtons = [...app.querySelectorAll("[data-view]")];
   let comparisonIds = comparisonDestinationIds(location.search, byId);
   let selectedId = comparisonIds[0] ?? (byId.has("torrevieja") ? "torrevieja" : destinations[0]?.id);
-  let month = comparisonMonth(location.search);
+  let month = trip.month ?? comparisonMonth(location.search);
   let showAllCards = false;
   const params = new URLSearchParams(location.search);
   let showAllMobileColumns = params.get("kaikki") === "1";
@@ -682,6 +683,14 @@ function initializeComparison() {
     selectedImage.height = destination.imageHeight;
     const profileLink = document.getElementById("selected-destination-link");
     profileLink.href = destination.profileUrl;
+    let slot = document.getElementById("selected-save");
+    if (!slot) {
+      slot = document.createElement("div");
+      slot.id = "selected-save";
+      profileLink.after(slot);
+    }
+    slot.dataset.savePlace = destination.id;
+    document.dispatchEvent(new CustomEvent("travel:results"));
     renderPracticalCards();
   }
 
@@ -885,6 +894,7 @@ function initializeComparison() {
   }
 
   function saveComparisonUrl() {
+    rememberComparison(comparisonIds, month);
     const url = new URL(location.href);
     url.searchParams.set("kuukausi", String(month));
     url.searchParams.set("kohteet", comparisonIds.join(","));
@@ -1014,6 +1024,12 @@ function initializeComparison() {
   renderComparison();
   setView(location.hash === "#practical-panel" || (location.hash !== "#comparison-results" && params.get("nakyma") === "arki") ? "practices" : "comparison");
   source.open = Boolean(hashTarget && source.contains(hashTarget));
+  if (params.has("kohteet")) rememberComparison(comparisonIds, month);
+  document.addEventListener("travel:restore", () => {
+    if (!trip.month || month === trip.month) return;
+    monthSelect.value = String(trip.month);
+    changeMonth();
+  });
   app.hidden = false;
 }
 

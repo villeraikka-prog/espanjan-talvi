@@ -1,3 +1,4 @@
+import { plannerRoute, plannerContent } from "./planner-page.mjs";
 import { seaCalendar } from "./sea-calendar.mjs";
 import { renderCostaAlmeriaMapSection } from "./costa-almeria-map.mjs";
 import { travelNotes } from "../public/assets/travel-notes.mjs";
@@ -285,6 +286,7 @@ function renderArticleDirectory(photo) {
         <section id="matkan-suunnittelu">
           <h2>Matka-aika, rannikkokohteet ja saapuminen</h2>
           <ul class="guide-directory-grid" role="list">
+            <li><a href="/minne-espanjaan/">Minne Espanjaan?</a><p>Valitse matkakuukausi ja omat toiveesi. Katso, mitkä kohteet sopivat sinulle parhaiten.</p></li>
             <li><a href="/meriveden-lampotila-espanjassa/">Meriveden lämpötila Espanjassa</a><p>Valitse kuukausi ja veden vähimmäislämpö tai selaa yhden kohteen uintikautta.</p></li>
             ${renderLinks(mainArticles)}
           </ul>
@@ -398,6 +400,33 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
 `;
 }
 
+function renderPlanner(photos) {
+  const name = "Minne Espanjaan?";
+  const title = "Minne Espanjaan? Löydä sopiva lomakohde | Espanjaopas";
+  const description = "Valitse matkakuukausi, loman pituus, lämpötila ja kulkutapa. Vertaa 24 kohdetta, katso perustelut ja tallenna suosikit omaan matkasuunnitelmaan.";
+  const photo = photos.get("calp");
+  const breadcrumb = [
+    { name: "Etusivu", url: canonicalOrigin + "/" },
+    { name: "Oppaat", url: canonicalOrigin + articleDirectoryRoute },
+    { name, url: canonicalOrigin + plannerRoute },
+  ];
+  return `${renderHead({photo, title, description, route: plannerRoute, breadcrumb, type: "website"})}
+  <body>
+    ${renderHeader(articleDirectoryRoute)}
+    <main id="sisalto" class="article-shell article-shell-wide trip-page">
+      ${renderBreadcrumbs(name, '<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>')}
+      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Manner-Espanja · 24 kohdetta</p>
+        <h1>Minne Espanjaan?</h1><p class="lede">Aamukävely rannalla vai museokierros kaupungissa? Kerro, milloin lähdet ja mitä toivot lomaltasi. Saat enintään kolme ehdotusta perusteluineen.</p>
+        <div class="profile-actions"><a class="profile-link" href="#valitsin">Etsi lomakohde</a><a href="#oma-matka">Oma matka</a></div>
+      </header>${renderImage(photo, { eager: true })}</div>
+      ${plannerContent(photos, escapeHtml)}
+    </main>
+    ${renderFooter()}
+  </body>
+</html>
+`;
+}
+
 const seaRoute = "/meriveden-lampotila-espanjassa/";
 
 function renderSeaGuide(destinations, stations, photoById) {
@@ -431,7 +460,7 @@ export function renderOrganicGuideOutputs() {
   const destinations = getDestinationCatalog();
   const destinationsById = new Map(destinations.map((destination) => [destination.id, destination]));
   const stations = getClimateStations();
-  const photoById = new Map(getCatalog().flatMap(({ destinations: group }) => group.map(({ id, image }) => [id, image])));
+  const photoById = new Map(getCatalog().flatMap(({ destinations: group }) => group.map(({ id, image, name }) => [id, { ...image, name }])));
   const articleDestination = new Map([
     ["costa-de-almeria-ilman-autoa", "almeria"], ["milloin-espanjaan", "valencia"], ["alicanten-lentokentalta-torreviejaan", "torrevieja"],
     ["costa-blanca-vai-aurinkorannikko", "fuengirola"], ["aurinkorannikko-ilman-autoa", "malaga"],
@@ -439,6 +468,7 @@ export function renderOrganicGuideOutputs() {
     ["torrevieja-majoitusalueet", "torrevieja"], ["espanja-toukokuussa", "denia"], ["espanja-syyskuussa", "cadiz"],
   ]);
   return new Map([
+    [path.join(publicRoot, plannerRoute, "index.html"), renderPlanner(photoById)],
     [path.join(publicRoot, seaRoute, "index.html"), renderSeaGuide(destinations, stations, photoById)],
     [path.join(publicRoot, "espanja-ilman-autoa", "index.html"), renderCarFreeGuide(destinations, photoById.get("valencia"))],
     [path.join(publicRoot, "alicante-vai-torrevieja", "index.html"), renderAlicanteTorreviejaGuide(photoById.get("alicante"))],
