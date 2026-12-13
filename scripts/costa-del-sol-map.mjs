@@ -1042,7 +1042,7 @@ export function renderCostaDelSolMapSection() {
     heading: "Aurinkorannikko ilman autoa kartalla",
     comparisonHeading: "Vertaa kahta tukikohtaa",
     comparisonLinks: [
-      ["/?kohteet=malaga,fuengirola#comparison-app", "Vertaa Málagaa ja Fuengirolaa"],
+      ["/?kohteet=malaga,fuengirola#comparison-results", "Vertaa Málagaa ja Fuengirolaa"],
     ],
   });
 }

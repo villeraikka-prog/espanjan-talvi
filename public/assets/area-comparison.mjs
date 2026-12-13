@@ -1,3 +1,4 @@
+import { travelNotes } from "./travel-notes.mjs";
 import { DESTINATION_RECORDS_BY_ID, DESTINATION_REGIONS } from "./destinations.mjs";
 import { seaTemperatureForMonth } from "./sea-temperature.mjs";
 
@@ -386,7 +387,88 @@ function initializeComparison() {
   let selectedId = comparisonIds[0] ?? (byId.has("torrevieja") ? "torrevieja" : destinations[0]?.id);
   let month = comparisonMonth(location.search);
   let showAllCards = false;
-  let showAllMobileColumns = false;
+  const params = new URLSearchParams(location.search);
+  let showAllMobileColumns = params.get("kaikki") === "1";
+  let preferredPair = params.get("pari");
+  const clear = document.getElementById("comparison-clear");
+  const replace = document.getElementById("comparison-replace");
+  const oldDestination = document.getElementById("comparison-old");
+  const chips = document.getElementById("comparison-selected");
+
+  function updateJump() {
+    const practices = app.dataset.view === "practices";
+    jumpLink.href = practices ? "#practical-panel" : "#comparison-results";
+    jumpLink.firstChild.nodeValue = practices ? "Näytä arjen erot " : `Vertailu (${comparisonIds.length}) `;
+    const go = document.getElementById("comparison-go");
+    go.href = jumpLink.hash;
+    go.textContent = practices ? "Näytä arjen erot ↓" : "Katso tulokset ↓";
+    go.hidden = !comparisonIds.length;
+  }
+
+  function updateAddState() {
+    const full = comparisonIds.length === MAX_COMPARISON_ITEMS;
+    const selected = comparisonIds.includes(selectedId);
+    addButton.hidden = full && !selected;
+    addButton.disabled = !selectedId || selected || full;
+    const label = selected ? "Jo mukana" : "Lisää vertailuun";
+    addButton.setAttribute("aria-label", label);
+    addButton.querySelector(".add-label").textContent = selected ? "Jo mukana" : "Lisää";
+    addButton.querySelector(".add-suffix").hidden = selected;
+    replace.hidden = !addButton.hidden;
+  }
+
+  function preferPair(id) {
+    const other = mobilePair.value.split(",").find(item => item !== id && comparisonIds.includes(item))
+      || comparisonIds.find(item => item !== id);
+    preferredPair = comparisonIds.filter(item => item === id || item === other).join(",");
+    showAllMobileColumns = false;
+  }
+
+  function renderSelection(active) {
+    const count = active.length;
+    const isExample = comparisonIds.join() === DEFAULT_COMPARISON_IDS.join();
+    setText("comparison-count", `${isExample ? "Esimerkit" : "Valitut"} ${count} / ${MAX_COMPARISON_ITEMS}`);
+    clear.textContent = isExample ? "Aloita oma vertailu" : "Tyhjennä vertailu";
+    clear.hidden = !count;
+    oldDestination.replaceChildren();
+    chips.replaceChildren();
+    const stations = new Map();
+    for (const { id, name } of active) {
+      appendOption(oldDestination, id, name);
+      const button = createCell("button", `${name} ×`);
+      button.type = "button";
+      button.setAttribute("aria-label", `Poista ${name} vertailusta`);
+      button.addEventListener("click", () => {
+        changeComparison(id, true);
+        (chips.firstElementChild || destinationSelect).focus({ preventScroll: true });
+      });
+      chips.append(button);
+      const station = DESTINATION_STATIONS.get(id).stationId;
+      if (!stations.has(station)) stations.set(station, []);
+      stations.get(station).push(name);
+    }
+    const shared = [...stations.entries()].filter(([, names]) => names.length > 1);
+    const stationNote = document.getElementById("shared-station");
+    stationNote.hidden = !shared.length;
+    stationNote.textContent = shared.map(([stationId, names]) => {
+      const station = active.find(item => DESTINATION_STATIONS.get(item.id).stationId === stationId).climate;
+      const location = station?.name && station.period ? ` (${station.name}, ${station.period})` : "";
+      return `${new Intl.ListFormat("fi").format(names)} käyttävät samaa sääasemaa${location}. Lämpötila ja sademäärä kuvaavat aseman oloja. Rannalla sää voi olla erilainen.`;
+    }).join(" ");
+    const advice = document.getElementById("pair-advice");
+    advice.hidden = count !== 2;
+    advice.replaceChildren();
+    if (count === 2) {
+      for (const destination of active) {
+        const card = document.createElement("div");
+        const link = createCell("a", destination.name);
+        link.href = destination.profileUrl;
+        card.append(link, createCell("p", travelNotes[destination.id].day));
+        advice.append(card);
+      }
+    }
+    updateAddState();
+  }
   monthSelect.value = String(month);
   monthSelect.disabled = false;
 
@@ -417,11 +499,13 @@ function initializeComparison() {
   function updateDestinationOptions(preferredId = selectedId) {
     const available = filteredItems();
     destinationSelect.replaceChildren();
-    for (const destination of sortDestinationOptions(available, regionSelect.value)) appendOption(destinationSelect, destination.id, destination.name);
-    selectedId = available.some((destination) => destination.id === preferredId) ? preferredId : available[0]?.id;
+    const sorted = sortDestinationOptions(available, regionSelect.value);
+    for (const destination of sorted) appendOption(destinationSelect, destination.id, destination.name);
+    selectedId = sorted.find(item => item.id === preferredId && !comparisonIds.includes(item.id))?.id
+      ?? sorted.find(item => !comparisonIds.includes(item.id))?.id ?? sorted[0]?.id;
     if (selectedId) destinationSelect.value = selectedId;
     renderSelectedDestination();
-    addButton.disabled = !selectedId || comparisonIds.length >= MAX_COMPARISON_ITEMS;
+    updateAddState();
   }
 
   function setText(id, value) {
@@ -461,7 +545,7 @@ function initializeComparison() {
   }
 
   function updateCardControls() {
-    jumpLink.firstChild.nodeValue = `Vertailu (${comparisonIds.length}) `;
+    updateJump();
     for (const card of cardList.children) {
       const button = card.querySelector("button");
       const selected = comparisonIds.includes(card.dataset.destinationId);
@@ -476,13 +560,14 @@ function initializeComparison() {
   function renderDiscovery() {
     const allRegions = regionSelect.value === "all";
     const visible = allRegions && !showAllCards
-      ? DEFAULT_COMPARISON_IDS.map((id) => byId.get(id)).filter(Boolean)
+      ? (comparisonIds.length ? comparisonIds : DEFAULT_COMPARISON_IDS).map((id) => byId.get(id)).filter(Boolean)
       : sortDestinationOptions(filteredItems(), regionSelect.value);
-    const title = allRegions ? (showAllCards ? "Kaikki kohteet" : "Esimerkkikohteet") : regionSelect.selectedOptions[0].textContent;
+    const previewTitle = !comparisonIds.length || comparisonIds.join() === DEFAULT_COMPARISON_IDS.join() ? "Esimerkkikohteet" : "Valitut kohteet";
+    const title = allRegions ? (showAllCards ? "Kaikki kohteet" : previewTitle) : regionSelect.selectedOptions[0].textContent;
     setText("comparison-discovery-title", title);
     cardToggle.hidden = !allRegions;
     cardToggle.setAttribute("aria-expanded", String(allRegions && showAllCards));
-    cardToggle.textContent = showAllCards ? "Näytä esimerkkikohteet" : `Näytä kaikki ${destinations.length} kohdetta`;
+    cardToggle.textContent = showAllCards ? "Näytä vähemmän" : `Näytä kaikki ${destinations.length} kohdetta`;
     cardList.replaceChildren();
     for (const destination of visible) {
       const article = createCell("article", "", "comparison-place");
@@ -519,7 +604,7 @@ function initializeComparison() {
       profile.href = destination.profileUrl;
       profile.setAttribute("aria-label", `Kohdeopas: ${destination.name}`);
       actions.append(toggle, profile);
-      body.append(createCell("h3", destination.name), metrics, createCell("p", destination.description), actions);
+      body.append(createCell("h3", destination.name), metrics, createCell("p", travelNotes[destination.id].day), actions);
       article.append(photo, body);
       cardList.append(article);
     }
@@ -636,7 +721,9 @@ function initializeComparison() {
       card.append(picture);
       const label = document.createElement("span");
       label.className = "comparison-destination-head__label";
-      label.append(createCell("strong", destination.name), createCell("span", destination.regionName));
+      const profile = createCell("a", destination.name);
+      profile.href = destination.profileUrl;
+      label.append(profile, createCell("span", destination.regionName));
       card.append(label);
       const removeButton = document.createElement("button");
       removeButton.type = "button";
@@ -656,14 +743,24 @@ function initializeComparison() {
     renderComparisonRows(active);
     comparisonEmpty.hidden = active.length > 0;
     comparisonWrap.hidden = active.length === 0;
-    addButton.disabled = !selectedId || active.length >= MAX_COMPARISON_ITEMS;
+    const fromCard = cardList.contains(document.activeElement);
+    const previousIndex = fromCard ? [...cardList.querySelectorAll("button")].indexOf(document.activeElement) : -1;
+    if (!showAllCards && regionSelect.value === "all") {
+      renderDiscovery();
+      if (previousIndex >= 0) {
+        const buttons = cardList.querySelectorAll("button");
+        (buttons[previousIndex] || buttons[buttons.length - 1] || cardToggle).focus({ preventScroll: true });
+      }
+    }
+    renderSelection(active);
     updateMobilePairs(active);
     updateCardControls();
     renderPracticalCards();
   }
 
   function updateMobilePairs(active) {
-    const previous = mobilePair.value;
+    const previous = preferredPair || mobilePair.value;
+    preferredPair = "";
     mobilePair.replaceChildren();
     for (const [index, first] of active.entries()) {
       for (const second of active.slice(index + 1)) appendOption(mobilePair, `${first.id},${second.id}`, `${first.name} ja ${second.name}`);
@@ -702,10 +799,24 @@ function initializeComparison() {
       const heading = document.createElement("th");
       heading.scope = "row";
       heading.append(createIcon(row.icon), createCell("span", row.label));
+      if (row === rows[climateMetrics.length]) {
+        const divider = document.createElement("tr");
+        const label = createCell("th", "Pitkäaikainen vuokra · syyskuu 2026", "rent-period");
+        label.colSpan = active.length + 1;
+        divider.append(label);
+        comparisonBody.append(divider);
+      }
       tr.append(heading);
-      for (const destination of active) {
+      const shared = active.length === 2 && ["high", "low", "rain"].includes(row.key)
+        && DESTINATION_STATIONS.get(active[0].id).stationId === DESTINATION_STATIONS.get(active[1].id).stationId;
+      for (const destination of shared ? active.slice(0, 1) : active) {
         const td = document.createElement("td");
-        td.dataset.destinationId = destination.id;
+        if (shared) {
+          td.colSpan = 2;
+          td.className = "shared-value";
+        } else {
+          td.dataset.destinationId = destination.id;
+        }
         const value = row.value(destination);
         const href = row.source?.(destination);
         if (href && value !== "—") {
@@ -738,7 +849,8 @@ function initializeComparison() {
   function renderPracticalCards() {
     if (!practicalCards) return;
     practicalCards.replaceChildren();
-    const ids = comparisonIds.length ? comparisonIds : selectedId ? [selectedId] : [];
+    const ids = comparisonIds;
+    if (!ids.length) practicalCards.append(createCell("p", "Lisää ensin kohde valikosta."));
     for (const id of ids) {
       const destination = byId.get(id);
       if (!destination) continue;
@@ -749,7 +861,13 @@ function initializeComparison() {
       link.href = destination.profileUrl;
       link.textContent = destination.name;
       heading.append(link);
-      article.append(heading, createCell("p", destination.practical));
+      const note = travelNotes[id];
+      article.append(heading, createCell("p", note.day));
+      if (note.map) {
+        const map = createCell("a", "Katso pysäkit kartalla");
+        map.href = note.map;
+        article.append(map);
+      }
       practicalCards.append(article);
     }
   }
@@ -762,14 +880,23 @@ function initializeComparison() {
     summaryPanel.hidden = practices;
     discovery.hidden = practices;
     comparisonResults.hidden = practices;
-    if (practices) setStatus("Arjen kuvaukset perustuvat kohteiden lähteistettyihin profiileihin.");
-    else setStatus("");
+    updateJump();
+    setStatus("");
   }
 
   function saveComparisonUrl() {
     const url = new URL(location.href);
     url.searchParams.set("kuukausi", String(month));
     url.searchParams.set("kohteet", comparisonIds.join(","));
+    for (const [key, value] of [
+      ["nakyma", app.dataset.view === "practices" ? "arki" : ""],
+      ["pari", comparisonIds.length > 2 ? mobilePair.value : ""],
+      ["kaikki", showAllMobileColumns ? "1" : ""],
+    ]) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    if (["#comparison-results", "#practical-panel"].includes(url.hash)) url.hash = jumpLink.hash;
     history.replaceState(history.state, "", url);
   }
 
@@ -785,50 +912,84 @@ function initializeComparison() {
   monthSelect.addEventListener("change", changeMonth);
   regionSelect.addEventListener("change", () => {
     updateDestinationOptions();
+    setStatus("");
     renderDiscovery();
   });
   destinationSelect.addEventListener("change", () => {
     selectedId = destinationSelect.value;
     renderSelectedDestination();
-    addButton.disabled = comparisonIds.length >= MAX_COMPARISON_ITEMS;
+    updateAddState();
+    setStatus("");
   });
   function changeComparison(id, remove = false) {
     const destination = byId.get(id);
     if (!destination) return;
     if (remove) {
       comparisonIds = removeComparisonItem(comparisonIds, id);
-      saveComparisonUrl();
+
       setStatus(`${destination.name} poistettu vertailusta.`);
       renderComparison();
+      saveComparisonUrl();
       return;
     }
     const updated = addComparisonItem(comparisonIds, id);
     comparisonIds = updated.ids;
-    if (updated.result === "added") saveComparisonUrl();
+    if (updated.result === "added") {
+      preferPair(id);
+      if (comparisonIds.length < MAX_COMPARISON_ITEMS) updateDestinationOptions(travelNotes[id].alternative);
+    }
     const messages = {
       added: comparisonIds.length >= MAX_COMPARISON_ITEMS
-        ? `${destination?.name || "Kohde"} lisätty. Vertailussa on enintään neljä kohdetta; poista yksi ennen seuraavaa lisäystä.`
+        ? `${destination.name} lisätty. Valitse uusi kohde valikosta, jos haluat vaihtaa jonkin neljästä.`
         : `${destination?.name || "Kohde"} lisätty vertailuun.`,
       duplicate: `${destination?.name || "Kohde"} on jo vertailussa.`,
       limit: "Vertailussa voi olla enintään neljä kohdetta. Poista ensin yksi kohde.",
     };
     setStatus(messages[updated.result]);
     renderComparison();
+    saveComparisonUrl();
   }
-  addButton.addEventListener("click", () => changeComparison(selectedId));
+  addButton.addEventListener("click", () => {
+    changeComparison(selectedId);
+    destinationSelect.focus({ preventScroll: true });
+  });
   cardToggle.addEventListener("click", () => {
     showAllCards = !showAllCards;
     renderDiscovery();
     if (showAllCards) cardList.querySelector("a")?.focus();
     else cardToggle.scrollIntoView({ block: "nearest" });
   });
-  mobilePair.addEventListener("change", updateMobileColumns);
+  mobilePair.addEventListener("change", () => { updateMobileColumns(); saveComparisonUrl(); });
   mobileToggle.addEventListener("click", () => {
     showAllMobileColumns = !showAllMobileColumns;
     updateMobileColumns();
+    saveComparisonUrl();
   });
-  jumpLink.addEventListener("click", () => setView("comparison"));
-  for (const button of viewButtons) button.addEventListener("click", () => setView(button.dataset.view));
+  clear.addEventListener("click", () => {
+    comparisonIds = [];
+    regionSelect.value = "all";
+    showAllCards = false;
+    updateDestinationOptions();
+    renderComparison();
+    saveComparisonUrl();
+    setStatus("Valitse ensimmäinen kohde.");
+    destinationSelect.focus();
+  });
+  document.getElementById("comparison-switch").addEventListener("click", () => {
+    const index = comparisonIds.indexOf(oldDestination.value);
+    if (index < 0 || !selectedId || comparisonIds.includes(selectedId)) return;
+    const previous = byId.get(comparisonIds[index]);
+    comparisonIds[index] = selectedId;
+    preferPair(selectedId);
+    renderComparison();
+    saveComparisonUrl();
+    setStatus(`${previous.name} poistettu. ${byId.get(selectedId).name} lisätty vertailuun.`);
+    document.getElementById("comparison-go").focus();
+  });
+  for (const button of viewButtons) button.addEventListener("click", () => {
+    setView(button.dataset.view);
+    saveComparisonUrl();
+  });
 
   function fragmentTarget(hash) {
     if (!hash) return null;
@@ -850,9 +1011,8 @@ function initializeComparison() {
   const hashTarget = fragmentTarget(location.hash);
   if (hashTarget && source.contains(hashTarget)) source.open = true;
   updateDestinationOptions(selectedId);
-  renderDiscovery();
   renderComparison();
-  setView("comparison");
+  setView(location.hash === "#practical-panel" || (location.hash !== "#comparison-results" && params.get("nakyma") === "arki") ? "practices" : "comparison");
   source.open = Boolean(hashTarget && source.contains(hashTarget));
   app.hidden = false;
 }

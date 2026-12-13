@@ -1,6 +1,6 @@
 # Espanjaopas
 
-Suomenkielinen staattinen opas Espanjan-matkoihin ja pidempään oleskeluun eri vuodenaikoina. Kohdevalikoimassa on 24 paikkaa Manner-Espanjassa, ja talvehtimisesta on oma käytännön opas. Ensisijainen tuotanto-osoite on [espanjaopas.fi](https://espanjaopas.fi/), ja hosting on Vercelissä; tämän repositorion GitHub-etärepo on [villeraikka-prog/espanjan-talvi](https://github.com/villeraikka-prog/espanjan-talvi). Search Consolen `espanjaopas.fi`-domain-propertyn omistajuus vahvistettiin DNS-TXT:llä 28.11.2026. Uusi sitemap on Success (35 löydettyä sivua), ja vanhan Netlify-propertyn osoitteenmuutos on käynnistetty. Cloudflare Web Analytics -tagi on koodissa paikallisen version kaikilla 44 indeksoitavalla HTML-sivulla. Raportissa näkyi espanjaopas.fi:n käyntejä ja sivukatseluja 28.11.2026. Cloudflaren asetuksia tai infrastruktuuritason lokitus- ja säilytyskäytäntöjä ei ole itsenäisesti varmennettu. Sivusto julkaistaan staattisena `public/`-hakemistosta. Vercelin build-komento tarkistaa generaattorien tuotokset ja sivuston ennen julkaisua. Kun budjettilaskurin JavaScript-moduuli toimii, se käsittelee syötteet selaimessa ja estää lomakkeen tavallisen lähetyksen. HTML-lomake ei määritä `method`-arvoa, joten jos JavaScript ei toimi, selaimen oletusarvoinen GET-lähetys voi liittää nimetyt kenttäarvot URL:iin. Paikallisessa projektissa ei ole omaa backendia, kirjautumista tai uutiskirjettä. Osa majoitusoppaista sisältää merkittyjä TradeTracker-mainoslinkkejä.
+Suomenkielinen staattinen opas Espanjan-matkoihin ja pidempään oleskeluun eri vuodenaikoina. Kohdevalikoimassa on 24 paikkaa Manner-Espanjassa, ja talvehtimisesta on oma käytännön opas. Ensisijainen tuotanto-osoite on [espanjaopas.fi](https://espanjaopas.fi/), ja hosting on Vercelissä; tämän repositorion GitHub-etärepo on [villeraikka-prog/espanjan-talvi](https://github.com/villeraikka-prog/espanjan-talvi). Search Consolen `espanjaopas.fi`-domain-propertyn omistajuus vahvistettiin DNS-TXT:llä 28.11.2026. Uusi sitemap on Success (35 löydettyä sivua), ja vanhan Netlify-propertyn osoitteenmuutos on käynnistetty. Cloudflare Web Analytics -tagi on koodissa paikallisen version kaikilla 46 indeksoitavalla HTML-sivulla. Raportissa näkyi espanjaopas.fi:n käyntejä ja sivukatseluja 28.11.2026. Cloudflaren asetuksia tai infrastruktuuritason lokitus- ja säilytyskäytäntöjä ei ole itsenäisesti varmennettu. Sivusto julkaistaan staattisena `public/`-hakemistosta. Vercelin build-komento tarkistaa generaattorien tuotokset ja sivuston ennen julkaisua. Kun budjettilaskurin JavaScript-moduuli toimii, se käsittelee syötteet selaimessa ja estää lomakkeen tavallisen lähetyksen. HTML-lomake ei määritä `method`-arvoa, joten jos JavaScript ei toimi, selaimen oletusarvoinen GET-lähetys voi liittää nimetyt kenttäarvot URL:iin. Paikallisessa projektissa ei ole omaa backendia, kirjautumista tai uutiskirjettä. Osa majoitusoppaista sisältää merkittyjä TradeTracker-mainoslinkkejä.
 
 ## Rakenne
 
@@ -32,7 +32,7 @@ Oppaiden sisältöä ylläpidetään tiedostoissa `scripts/travel-articles.mjs` 
 - `/` — etusivu ja interaktiivinen vertailutyökalu 24 kohteelle; matkakuukausi vaihtaa kaikkien valittujen kohteiden AEMET- ja NOAA/OISST-luvut. Oletuksena näkyy kuluva kuukausi. Kuukauden ja enintään neljä kohdetta voi jakaa osoitteella, esimerkiksi `/?kuukausi=5&kohteet=alicante,malaga,valencia#comparison-app`. Pitkäaikaisen vuokrauksen ilmoitusindeksi säilyy samana eri kuukausina.
 - `/kohteet/` ja `/kohteet/{slug}/` — 24 kohteen alueittain ryhmitelty hakemisto ja yksilölliset profiilit.
 - `/vuokraus/` — asunnon talvikunto, kysymykset ennen maksua, vertailupohja sekä virallinen lakilähde.
-- `/budjetti/` — selaimessa toimiva henkilökohtainen laskuri 1–2 matkustajalle ja 1–6 kuukaudelle; käyttäjä syöttää kaikki kustannukset eikä laskuri sisällä hintaoletuksia.
+- `/budjetti/` — selaimessa toimiva henkilökohtainen laskuri 1–2 matkustajalle ja 1–6 kuukaudelle; kulukentät ovat aluksi tyhjiä. Käyttäjä voi halutessaan kokeilla kuvitteellista esimerkkiä tyhjässä laskurissa.
 - `/elinkustannukset/` — alueelliset ja kansalliset elinkustannusindikaattorit sekä vuokraindeksit; ei kokonaistulos-pistemäärää.
 - `/talvehtiminen-espanjassa/` — 1–6 kuukauden suunnittelupolku, aikajana, talvikodin tarkistus, liikkuminen sekä viranomaislinkit.
 - `/artikkelit/` — matkaoppaiden hakemisto. Hakemistossa on Costa Blancan alueopas sekä omat oppaat Alicantessa liikkumiseen ja Torreviejan majoitusalueisiin. Touko- ja syyskuun oppaiden ilmastotaulukot muodostuvat samoista AEMET- ja NOAA/OISST-aineistoista kuin etusivun vertailu.
@@ -42,7 +42,7 @@ Oppaiden sisältöä ylläpidetään tiedostoissa `scripts/travel-articles.mjs` 
 - `/toimitusperiaatteet/` ja `/tietosuoja/` — sivuston rajat, lähteet ja tietosuojakuvaus.
 - `/aluevertailu/` — vanha reitti ohjataan uudelleen etusivulle.
 
-Paikallisen version kaikilla 44 indeksoitavalla URL-osoitteella on oma sivu ja itseensä osoittava canonical. `public/sitemap.xml` sisältää kaikki 44 kanonista sivua eikä listaa noindex- tai uudelleenohjattuja reittejä. `public/sitemap-google.xml` on vaihtoehtoinen, sisällöltään identtinen sitemap. Vanha `/aluevertailu/`-osoite ohjataan etusivulle Vercelin `vercel.json`-säännöillä ja Netlifyn `public/_redirects`-säännöillä. `robots.txt` osoittaa ensisijaiseen sitemap-tiedostoon. SEO-URL-osoitteiden ensisijainen origin on `https://espanjaopas.fi/`; originin vaihtuessa päivitä HTML:n canonical- ja `og:url`-arvot, molemmat sitemap-tiedostot, robots.txt sekä tarkistusskriptin origin yhdessä.
+Paikallisen version kaikilla 46 indeksoitavalla URL-osoitteella on oma sivu ja itseensä osoittava canonical. `public/sitemap.xml` sisältää kaikki 46 kanonista sivua eikä listaa noindex- tai uudelleenohjattuja reittejä. `public/sitemap-google.xml` on vaihtoehtoinen, sisällöltään identtinen sitemap. Vanha `/aluevertailu/`-osoite ohjataan etusivulle Vercelin `vercel.json`-säännöillä ja Netlifyn `public/_redirects`-säännöillä. `robots.txt` osoittaa ensisijaiseen sitemap-tiedostoon. SEO-URL-osoitteiden ensisijainen origin on `https://espanjaopas.fi/`; originin vaihtuessa päivitä HTML:n canonical- ja `og:url`-arvot, molemmat sitemap-tiedostot, robots.txt sekä tarkistusskriptin origin yhdessä.
 
 ## Lähteet ja päiväykset
 
@@ -94,3 +94,15 @@ Vanhan URL-prefix-propertyn `https://espanjan-talvi.netlify.app/` omistajuus sä
 - Varmista kaikki vuokraraporttien syyskuu 2026 arvot uudestaan, jos julkaisu siirtyy tai raportointi päivittyy. Päivitä taulukko ja lähderekisteri yhdessä.
 - Ensisijainen canonical-origin on `https://espanjaopas.fi/`; pidä generaattorit, HTML, sitemapit, robots.txt ja tarkistin samassa originissa.
 - Harkitse omistajan tarkistusta kaupungin arjen kuvauksiin sekä kunkin lainatun kuvan käyttöön ennen kaupallista muutosta. Sivuston kuvat ovat peräisin useista lähteistä, kuten Unsplashista ja Wikimedia Commonsista. Kuvatiedostojen lähteet, tekijätiedot ja käyttöoikeudet on dokumentoitu `IMAGE-SOURCES.md`-tiedostossa; yksittäisten kuvien lisenssit ja attribuutiovaatimukset vaihtelevat lähteen mukaan.
+
+### Kohdevertailun ylläpito
+
+Kohteiden lyhyet arjen vinkit, vaihtoehtoiset kohteet ja pysäkkikarttojen ankkurit ovat tiedostossa `public/assets/travel-notes.mjs`. Muutosten jälkeen päivitä sekä kohteet että oppaat ja aja tarkistukset.
+
+```sh
+node scripts/generate-destination-pages.mjs
+node scripts/generate-organic-guides.mjs
+node scripts/check-site.mjs
+```
+
+Etusivun vertailulinkissä `kohteet` sisältää enintään neljä tunnistetta pilkuilla eroteltuina. `kuukausi` on luku 1–12. Käytä valmiissa vertailussa ankkuria `#comparison-results` ja kohteiden valinnassa `#comparison-app`. Kohdeoppaan kahden kuukauden vertailuun voi linkittää esimerkiksi osoitteella `/kohteet/torrevieja/?kuukausi=5&vertaa=9#kuukausivertailu`.

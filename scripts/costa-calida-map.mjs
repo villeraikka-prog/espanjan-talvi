@@ -529,9 +529,9 @@ export function renderCostaCalidaMapSection() {
     heading: "Costa Cálida ilman autoa kartalla",
     comparisonHeading: "Vertaa kaupunki- ja rantatukikohtaa",
     comparisonLinks: [
-      ["/?kohteet=cartagena,la-manga-del-mar-menor#comparison-app", "Vertaa Cartagenaa ja La Mangaa"],
-      ["/?kohteet=los-alcazares,san-pedro-del-pinatar#comparison-app", "Vertaa Los Alcázaresia ja San Pedro del Pinataria"],
-      ["/?kohteet=puerto-de-mazarron,aguilas#comparison-app", "Vertaa Puerto de Mazarrónia ja Águilasia"],
+      ["/?kohteet=cartagena,la-manga-del-mar-menor#comparison-results", "Vertaa Cartagenaa ja La Mangaa"],
+      ["/?kohteet=los-alcazares,san-pedro-del-pinatar#comparison-results", "Vertaa Los Alcázaresia ja San Pedro del Pinataria"],
+      ["/?kohteet=puerto-de-mazarron,aguilas#comparison-results", "Vertaa Puerto de Mazarrónia ja Águilasia"],
     ],
   });
 }

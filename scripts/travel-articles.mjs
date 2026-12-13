@@ -20,12 +20,12 @@ export const travelArticles = [
           <caption>Esimerkit Manner-Espanjasta. Valitse vertailulinkki, niin kuukausi ja kohteet avautuvat valmiiksi.</caption>
           <thead><tr><th scope="col">Ajankohta</th><th scope="col">Mihin se sopii?</th><th scope="col">Avaa vertailu</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Tammi–maaliskuu</th><td>Kaupunkipäiviä ja pitkiä kävelyjä. Tarkista yön lämpötila, jos vuokraat asunnon.</td><td><a href="/?kuukausi=2&amp;kohteet=alicante,malaga#comparison-app">Helmikuu</a></td></tr>
-            <tr><th scope="row">Huhti–toukokuu</th><td>Kaupunkiloma ilman autoa. Varaa aikaa kävelylle ja päiväretkille.</td><td><a href="/?kuukausi=5&amp;kohteet=alicante,malaga,valencia#comparison-app">Toukokuu</a></td></tr>
-            <tr><th scope="row">Kesäkuu</th><td>Rantaloma. Vertaa meriveden lämpöä, jos uinti on matkan pääasia.</td><td><a href="/?kuukausi=6&amp;kohteet=alicante,guardamar-del-segura,fuengirola#comparison-app">Kesäkuu</a></td></tr>
-            <tr><th scope="row">Heinä–elokuu</th><td>Rantaloma kuumimpaan aikaan. Tarkista majoituksen viilennys ja reitin varjoisuus.</td><td><a href="/?kuukausi=8&amp;kohteet=valencia,calp,fuengirola#comparison-app">Elokuu</a></td></tr>
-            <tr><th scope="row">Syys–lokakuu</th><td>Rantapäiviä ja kaupunkiretkiä. Lokakuulle kannattaa suunnitella vaihtoehto rantapäivälle.</td><td><a href="/?kuukausi=9&amp;kohteet=torrevieja,guardamar-del-segura,fuengirola#comparison-app">Syyskuu</a></td></tr>
-            <tr><th scope="row">Marras–joulukuu</th><td>Kaupunki- tai pidempi loma. Tarkista illan lämpötila ja talvikauden palvelut.</td><td><a href="/?kuukausi=11&amp;kohteet=alicante,malaga,torrevieja#comparison-app">Marraskuu</a></td></tr>
+            <tr><th scope="row">Tammi–maaliskuu</th><td>Kaupunkipäiviä ja pitkiä kävelyjä. Tarkista yön lämpötila, jos vuokraat asunnon.</td><td><a href="/?kuukausi=2&amp;kohteet=alicante,malaga#comparison-results">Helmikuu</a></td></tr>
+            <tr><th scope="row">Huhti–toukokuu</th><td>Kaupunkiloma ilman autoa. Varaa aikaa kävelylle ja päiväretkille.</td><td><a href="/?kuukausi=5&amp;kohteet=alicante,malaga,valencia#comparison-results">Toukokuu</a></td></tr>
+            <tr><th scope="row">Kesäkuu</th><td>Rantaloma. Vertaa meriveden lämpöä, jos uinti on matkan pääasia.</td><td><a href="/?kuukausi=6&amp;kohteet=alicante,guardamar-del-segura,fuengirola#comparison-results">Kesäkuu</a></td></tr>
+            <tr><th scope="row">Heinä–elokuu</th><td>Rantaloma kuumimpaan aikaan. Tarkista majoituksen viilennys ja reitin varjoisuus.</td><td><a href="/?kuukausi=8&amp;kohteet=valencia,calp,fuengirola#comparison-results">Elokuu</a></td></tr>
+            <tr><th scope="row">Syys–lokakuu</th><td>Rantapäiviä ja kaupunkiretkiä. Lokakuulle kannattaa suunnitella vaihtoehto rantapäivälle.</td><td><a href="/?kuukausi=9&amp;kohteet=torrevieja,guardamar-del-segura,fuengirola#comparison-results">Syyskuu</a></td></tr>
+            <tr><th scope="row">Marras–joulukuu</th><td>Kaupunki- tai pidempi loma. Tarkista illan lämpötila ja talvikauden palvelut.</td><td><a href="/?kuukausi=11&amp;kohteet=alicante,malaga,torrevieja#comparison-results">Marraskuu</a></td></tr>
           </tbody>
         </table></div>`,
     },
@@ -208,7 +208,7 @@ export const travelArticles = [
       },
       {
         id: "majoitus-ja-rannat",
-        heading: "Kumpi sopii tukikohdaksi?",
+        heading: "Missä Costa Cálidalla kannattaa yöpyä ilman autoa?",
         html: `<p><strong>Cartagena.</strong> Valitse Plaza de San Franciscon korttelit, jos haluat museoihin, ravintoloihin ja ostoksille kävellen. Calle Mayorin satamanpuoleinen pää sopii, jos aloitat päivän mieluiten rantapromenadilta. Cala Cortinaan pääsee satamasta kävelyreittiä pitkin. Kesän rantabussin tiedot julkaisee kaupunki. <a href="#kartta-cartagena">Avaa Cartagenan kartta</a> · <a href="/kohteet/cartagena/">Cartagenan kohdeopas</a></p>
         <p><strong>La Manga.</strong> Entremaresin suunnalla olet lähellä niemimaan eteläpäätä ja Cabo de Palosia. Plaza Bohemian kohdalta kannattaa vertailla, haluatko useammin Galúan Välimeren-rannalle vai Mar Menorin puolelle. Tomás Maestren sataman tuntumassa tarkista kävelyreitti rannalle ja linjan 44 viimeinen paluuvuoro. <a href="#kartta-la-manga-del-mar-menor">Avaa La Mangan kartta</a> · <a href="/kohteet/la-manga-del-mar-menor/">La Mangan kohdeopas</a></p>
         <p><strong>Los Alcázares.</strong> La Encarnaciónin ympäristö sopii, jos haluat viettää aikaa vanhassa keskustassa ja Manzanaresin rannalla. Los Narejosissa voit etsiä majoitusta Río Nalónin ja rantakadun välistä. Pohjoinen Avenida de Cartagena -pysäkki palvelee eri kortteleita kuin kaupungintalon pysäkki. <a href="#kartta-los-alcazares">Avaa Los Alcázaresin kartta</a> · <a href="/kohteet/los-alcazares/">Los Alcázaresin kohdeopas</a></p>
