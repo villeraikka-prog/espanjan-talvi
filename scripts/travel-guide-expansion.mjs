@@ -3,7 +3,7 @@ import { renderInterhomeLink } from "./interhome-links.mjs";
 import { costaBlancaHoliduLink, torreviejaHotelsLink } from "./takeads-links.mjs";
 
 export function guideComparisonHref(month, destinationIds) {
-  return `/?kuukausi=${month}&amp;kohteet=${destinationIds.join(",")}#comparison-app`;
+  return `/?kuukausi=${month}&amp;kohteet=${destinationIds.join(",")}#comparison-results`;
 }
 
 const coastalComparisonIds = ["alicante", "torrevieja", "malaga", "valencia"];
@@ -158,7 +158,7 @@ export const seasonalTravelArticles = [
     pageTitle: "Espanja toukokuussa – sää, merivesi ja kohteen valinta",
     description: "Vertaa toukokuun lämpötilaa, sadetta ja merivettä Alicantessa, Torreviejassa, Málagassa ja Valenciassa. Valitse kohde kävelyyn, kaupunkilomaan tai rannalle.",
     topic: "Matka-aika",
-    lede: "Toukokuu sopii pitkille kävelyille ja kaupunkilomalle. Jos haluat uida meressä useana päivänä, vertaa meriveden lämpöä erikseen ja valitse kohde, jossa viihdyt myös rantapäivien välissä.",
+    lede: "Torreviejassa päivän ylin lämpötila on toukokuussa keskimäärin 23,8 °C ja yön alin 13,9 °C. Merivesi on noin 18-asteista. Jos haluat uida joka päivä, vertaa toukokuuta syyskuuhun.",
     quickGuide: {
       id: "toukokuu-saataulukko",
       heading: "Toukokuun sää neljässä rannikkokohteessa",

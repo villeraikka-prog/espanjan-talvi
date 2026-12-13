@@ -336,8 +336,8 @@ export const DESTINATION_RECORDS = Object.freeze([
     comparisonFallbackSummary: "Harkitse, jos arvostat tiivistä palvelu- ja rantavyöhykettä ja pidät tiiviistä, korkeasta kaupunkimaisemasta.",
     comparisonFallbackPracticalSummary: "Benidormin rantavyöhykkeen korkea ja tiivis rakentaminen eroaa selvästi pienemmistä rannikkokaupungeista. Keskustan palvelut ovat monin paikoin lähellä, mutta asunnon sijainti mäessä tai lomavyöhykkeen laidalla voi muuttaa kävelyn vaivattomuutta. TRAM d’Alacant yhdistää Benidormin pohjoiseen Costa Blancaan ja Alicanteen; tarkista vaihtojen ja pysäkin sopivuus kotiovelta.",
     profilePage: {
-      title: "Talvehtiminen Benidormissa – kaupunkielämä, ulkoilu ja talven tapahtumat | Espanjaopas",
-      description: "Benidormin talviprofiili esittelee tiiviin rantakaupungin, Serra Geladan reitit ja käytännön kysymykset asunnon sijainnista.",
+      title: "Benidorm talvella – Levante, Poniente ja ulkoilu | Espanjaopas",
+      description: "Vertaa Levanten ja Ponienten rantoja. Jos aiot kävellä joka päivä keskustaan, katso myös paluumatkan nousut ja etäisyys pysäkille.",
       introduction: "Benidormissa ranta ja keskusta ovat lähekkäin. Jos haluat liikkua jalan, tarkista majoituksesi reitti rannalle. Lyhyelläkin matkalla voi olla jyrkkä mäki.",
     },
     practicalSummary: "Benidormin rantavyöhykkeen korkea ja tiivis rakentaminen eroaa selvästi pienemmistä rannikkokaupungeista. Keskustan palvelut ovat monin paikoin lähellä, mutta asunnon sijainti mäessä tai lomavyöhykkeen laidalla voi muuttaa kävelyn vaivattomuutta. TRAM d’Alacant yhdistää Benidormin pohjoiseen Costa Blancaan ja Alicanteen; tarkista vaihtojen ja pysäkin sopivuus kotiovelta.",
@@ -518,8 +518,8 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "orihuela-costa",
     profilePage: {
-      title: "Talvehtiminen Orihuela Costassa – rannikkoalueet ja arjen etäisyydet | Espanjaopas",
-      description: "Orihuela Costan talviprofiili auttaa hahmottamaan hajautuneen rannikkoalueen rantoja, urbanisaatioita ja liikkumista.",
+      title: "Orihuela Costa talvella – rannat ja etäisyydet | Espanjaopas",
+      description: "Orihuela Costan rannat ja asuinalueet ovat erillään. Tarkista kävelyreitti asunnolta kauppaan ja pysäkille ennen varausta.",
       introduction: "Orihuela Costa on laaja rannikkoalue, jossa rannat, asuinalueet ja ostoskeskukset ovat erillään. Tarkista majoituksen osoitteesta, pääsetkö rannalle ja ruokakauppaan kävellen tai bussilla.",
     },
     fitGuidance: {
@@ -585,8 +585,8 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "guardamar-del-segura",
     profilePage: {
-      title: "Talvehtiminen Guardamar del Segurassa – dyynit, mäntymetsä ja rannat | Espanjaopas",
-      description: "Guardamarin talviprofiilissa korostuvat dyynit, mäntymetsä, pitkät rannat ja pienen kaupungin arjen mittakaava.",
+      title: "Guardamar del Segura – rannat ja dyynit talvella | Espanjaopas",
+      description: "Guardamarissa dyynit ja mäntymetsä reunustavat rantaa. Jos käyt usein keskustassa, tarkista myös reitti metsän läpi ja takaisin.",
       introduction: "Guardamarin keskustan ja rannan välissä on dyynejä ja mäntymetsää. Jos etsit rauhallista paikkaa pitkille kävelyille, tarkista myös kauppojen ja bussipysäkkien sijainti.",
     },
     fitGuidance: {
@@ -652,8 +652,8 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "denia",
     profilePage: {
-      title: "Talvehtiminen Déniassa – satama, vanhakaupunki ja arjen palvelut | Espanjaopas",
-      description: "Dénian talviprofiili kokoaa sataman, linnan, ruokakulttuurin, rannat ja käytännön liikkumisen yhteen.",
+      title: "Dénia talvella – satama, linna ja rannat | Espanjaopas",
+      description: "Déniassa voit yhdistää sataman, vanhankaupungin ja linnan samaan kävelyyn. Jos yövyt kauempana rannalla, tarkista paluuyhteys keskustasta.",
       introduction: "Déniassa voit viettää päivän vanhassakaupungissa, satamassa tai rannalla. Tarkista majoituksen sijainti sen mukaan, haluatko useammin uimaan vai kävellen keskustan palveluihin.",
     },
     fitGuidance: {
@@ -727,8 +727,8 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "javea-xabia",
     profilePage: {
-      title: "Talvehtiminen Jáveassa eli Xàbiassa – kolme keskusta ja rannikon maisemat | Espanjaopas",
-      description: "Xàbian talviprofiili auttaa hahmottamaan vanhankaupungin, sataman ja Arenal-rannan erilliset keskukset sekä niiden väliset matkat.",
+      title: "Jávea eli Xàbia – talvi satamassa vai Arenalissa? | Espanjaopas",
+      description: "Jáveassa eli Xàbiassa vanhakaupunki, satama ja Arenalin ranta ovat eri puolilla kaupunkia. Valitse ensin, missä haluat viettää iltasi.",
       introduction: "Jávean eli Xàbian vanhakaupunki, satama ja Arenal-ranta ovat eri alueilla. Valitse majoitus sen mukaan, haluatko lähelle rantaa, keskustaa vai Montgón ulkoilumaastoja.",
     },
     fitGuidance: {
@@ -794,8 +794,8 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "calp",
     profilePage: {
-      title: "Talvehtiminen Calpissa eli Calpessa – Peñón de Ifach, rannat ja palvelut | Espanjaopas",
-      description: "Calpin talviprofiili vertailee Peñón de Ifachin luontoa, kaupunkirantoja, vanhaakaupunkia ja liikkumisen käytännön ehtoja.",
+      title: "Calp eli Calpe talvella – rannat ja Peñón de Ifach | Espanjaopas",
+      description: "Calpissa eli Calpessa kannattaa verrata matkaa rannalta vanhaankaupunkiin. Peñón de Ifachin juurelta löytyy satama ja kaksi erilaista rantaa.",
       introduction: "Peñón de Ifach näkyy kauas Calpin rannoilta. Arenal-Bol, La Fossa ja vanhakaupunki sopivat erilaisiin oleskeluihin. Tarkista asunnolta kauppaan ja rannalle kulkevan reitin mäet.",
     },
     fitGuidance: {
@@ -869,9 +869,9 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "cartagena",
     profilePage: {
-      title: "Talvehtiminen Cartagenassa – roomalainen historia ja kaupunkipalvelut | Espanjaopas",
-      description: "Cartagenan talviprofiili kokoaa historiallisen keskustan, rannat, paikallisen ruokakulttuurin ja alueelliset yhteydet.",
-      introduction: "Cartagenan satama, historiallinen keskusta ja roomalaiset nähtävyydet sopivat kaupunkilomaan. Jos haluat käydä usein rannalla, tarkista yhteydet majoitukselta erikseen.",
+      title: "Cartagena, Espanja – satama ja roomalainen teatteri | Espanjaopas",
+      description: "Yhdistä satama ja vanhakaupunki samaan kävelyyn. Katso asemat kartalta ja suunnittele paluu Mar Menorin rannalle.",
+      introduction: "Cartagenassa voit kävellä satamasta vanhaankaupunkiin ja roomalaiselle teatterille. Rannalle kannattaa suunnitella oma retki.",
     },
     fitGuidance: {
       maySuit: "Cartagena voi sopia, jos arvostat museoita, kaupunkipalveluja ja historiaa yhtä paljon kuin merta ja haluat liikkua osan arjesta jalan tai bussilla.",
@@ -936,9 +936,9 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "los-alcazares",
     profilePage: {
-      title: "Talvehtiminen Los Alcázaresissa – Mar Menorin rantapromenadi ja rauhallinen arki | Espanjaopas",
-      description: "Los Alcázaresin talviprofiili tarkastelee Mar Menorin rantaa, pitkää promenadia, luontokohteita ja arjen etäisyyksiä.",
-      introduction: "Los Alcázaresin noin 5,5 kilometrin rantakatu kulkee seitsemän rannan vierellä. Jos jäät talveksi, tarkista kauppojen aukioloajat ja kulkuyhteydet majoitukselta.",
+      title: "Los Alcázares – rannat ja majoitus Mar Menorilla | Espanjaopas",
+      description: "Vanha keskusta vai Los Narejos? Vertaa matkaa rannalle ja katso kartalta, miltä pysäkiltä pääset Cartagenaan.",
+      introduction: "Los Alcázaresissa vanhan keskustan vieressä on Manzanaresin ranta. Los Narejosissa vertaa matkaa Río Nalónilta rantakadulle ja omalle bussipysäkille.",
     },
     fitGuidance: {
       maySuit: "Kohde voi sopia, jos haluat asua Mar Menorin rannalla ja arvostat tasaista, rantaan tukeutuvaa kävely-ympäristöä enemmän kuin suuren kaupungin kulttuuri- tai yöelämätarjontaa.",
@@ -1012,9 +1012,9 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "san-pedro-del-pinatar",
     profilePage: {
-      title: "Talvehtiminen San Pedro del Pinatarissa – suolajärvet, rannat ja arjen yhteydet | Espanjaopas",
-      description: "San Pedro del Pinatarin talviprofiili yhdistää suojellun kosteikkoluonnon, kaksi rantaympäristöä ja käytännön palvelut.",
-      introduction: "San Pedro del Pinatarissa on rantoja Mar Menorin ja Välimeren puolella. Salinasin alueella voit kävellä suolatasankojen ja kosteikkojen lomassa. Tarkista majoitusta valitessa myös matka kauppoihin.",
+      title: "San Pedro del Pinatar – keskusta vai Lo Pagán? | Espanjaopas",
+      description: "Vertaa keskustan ja Lo Pagánin sijaintia. Katso kartalta rantareitit, suola-altaat ja Cartagenan bussin pysäkit.",
+      introduction: "San Pedro del Pinatarin keskusta sopii asiointiin. Jos kävelet mieluiten aamuisin rannalla, katso majoitusta Lo Pagánin sataman läheltä.",
     },
     fitGuidance: {
       maySuit: "San Pedro del Pinatar voi sopia, jos haluat yhdistää rannikon, kävelyretket suojellussa kosteikossa ja pikkukunnan palvelut ilman suuren kaupungin mittakaavaa.",
@@ -1087,13 +1087,13 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "la-manga-del-mar-menor",
     profilePage: {
-      title: "Talvehtiminen La Manga del Mar Menorissa – kaksi rannikkoa ja pitkät etäisyydet | Espanjaopas",
-      description: "La Mangan talviprofiili auttaa hahmottamaan kahden meren välisen rannikkokaistaleen sijainteja, palvelukeskittymiä ja liikkumista.",
-      introduction: "La Manga ulottuu noin 21 kilometriä Mar Menorin ja Välimeren välissä. Rannalle pääsee kummallakin puolella, mutta kaupat, ravintolat ja pysäkit voivat olla kaukana toisistaan.",
+      title: "La Manga del Mar Menor – rannat ja bussit | Espanjaopas",
+      description: "La Mangassa Mar Menor ja Välimeri ovat niemimaan eri puolilla. Katso majoitusta valitessa, kummalle rannalle pääset helpommin ja missä bussi pysähtyy.",
+      introduction: "La Mangassa Mar Menor ja Välimeri ovat niemimaan eri puolilla. Katso majoitusta valitessa, kummalle rannalle pääset helpommin ja missä bussi pysähtyy.",
     },
     fitGuidance: {
       maySuit: "La Manga voi sopia, jos haluat valita asunnon kahden rantaviivan ympäristöstä ja viihdyt ulkoilun, merellisten maisemien ja rajattujen palvelukeskittymien äärellä.",
-      weigh: "El Zoco, Plaza Bohemia ja Puerto Tomás Maestre ovat erillisiä palvelusolmuja, eikä matkailusivun lista vahvista yritysten talviaukioloa. Linja 43:n suorat Cartagena-vuorot on listattu arkipäiville tunnin välein, kun taas viikonlopun sivulla esitetään vain pueblos-reitin ajat; La Mangan sisäinen linja 44 kulkee Cabo de Palosista Veneziolaan. Majoitusosoitteen etäisyys näistä keskuksista ja pysäkeistä ratkaisee, ja auto helpottaa, jos arjen asiointi ulottuu niiden ulkopuolelle.",
+      weigh: "El Zoco, Plaza Bohemia ja Puerto Tomás Maestre ovat erillisiä keskuksia, eikä matkailusivun lista vahvista yritysten talviaukioloa. Linja 43:n suorat Cartagena-vuorot on listattu arkipäiville tunnin välein, kun taas viikonlopun sivulla esitetään vain pueblos-reitin ajat; La Mangan sisäinen linja 44 kulkee Cabo de Palosista Veneziolaan. Majoitusosoitteen etäisyys näistä keskuksista ja pysäkeistä ratkaisee, ja auto helpottaa, jos arjen asiointi ulottuu niiden ulkopuolelle.",
     },
     seasonalHighlights: [
       {
@@ -1152,7 +1152,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
         id: "service-clusters",
         categoryId: "restaurants-and-shopping",
         kind: "source-linked-description",
-        statement: "Alueellinen matkailusivusto nimeää El Zocon ja Plaza Bohemian ravintoloiden, baarien ja kauppojen keskittymiksi sekä Puerto Tomás Maestren erilliseksi kaupalliseksi ja vapaa-ajan solmuksi. Lähde ei vahvista yksittäisten yritysten talviaukioloa, joten tarkista kaupat, apteekit ja ravintolat valitun osoitteen läheltä ennen varausta.",
+        statement: "Alueellinen matkailusivusto nimeää El Zocon ja Plaza Bohemian ravintoloiden, baarien ja kauppojen keskittymiksi sekä Puerto Tomás Maestren kauppa- ja vapaa-ajan alueeksi. Lähde ei vahvista yksittäisten yritysten talviaukioloa, joten tarkista kaupat, apteekit ja ravintolat valitun osoitteen läheltä ennen varausta.",
         geographicScope: "Alueellisen matkailusivun nimeämät erilliset La Mangan palvelukeskittymät.",
         checkedOn: profileCheckedOn,
         sources: ["https://www.turismoregiondemurcia.es/es/la_manga/"],
@@ -1162,8 +1162,8 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "puerto-de-mazarron",
     profilePage: {
-      title: "Talvehtiminen Puerto de Mazarrónissa – satama, rantapromenadi ja kunnan palvelut | Espanjaopas",
-      description: "Puerto de Mazarrónin talviprofiili erottaa sataman rannikkokohteen Mazarrónin kunnasta ja kokoaa rannat, historian ja liikkumisen.",
+      title: "Puerto de Mazarrón – satama ja rannat talvella | Espanjaopas",
+      description: "Puerto de Mazarrónissa sataman ja kauppahallin väli sopii lomaan ilman autoa. Bahían rannalta kannattaa tarkistaa matka ruokakauppaan.",
       introduction: "Puerto de Mazarrónissa rannat ja rantakatu ovat lähellä satamaa. Jos etsit majoitusta kävelymatkan päästä merestä, rajaa haku satamakylään. Mazarrónin kunta ulottuu rannikolta myös sisämaahan.",
     },
     fitGuidance: {
@@ -1229,8 +1229,8 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "aguilas",
     profilePage: {
-      title: "Talvehtiminen Águilasissa – kaupunkirannat, kulttuuriperintö ja yhteydet | Espanjaopas",
-      description: "Águilasin talviprofiili kokoaa rannat, teollisen ja merellisen historian, paikallisen ruoan sekä liikenteen ajankohtaiset rajaukset.",
+      title: "Águilas talvella – rannat, keskusta ja yhteydet | Espanjaopas",
+      description: "Águilasissa La Colonia on lähellä keskustaa. Jos tulet bussilla, vertaa myös Las Deliciasin rannan ja linja-autoaseman välistä kävelyä.",
       introduction: "Águilasissa voit kiertää poukamia ja rantoja sekä käydä San Juanin linnassa ja vanhalla Hornillon malmilaiturilla. Tarkista Renfeltä ennen lähtöä, miten ratatyöt vaikuttavat C2-yhteyteen.",
     },
     fitGuidance: {
@@ -1304,9 +1304,9 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "almeria",
     profilePage: {
-      title: "Talvehtiminen Almeríassa – Alcazaba, kaupunkirannat ja arjen yhteydet | Espanjaopas",
-      description: "Almerían talviprofiili yhdistää Alcazaban ja vanhankaupungin, kaupunkirannat, keskustan palvelut sekä lentoaseman ja liikkumisen lähteet.",
-      introduction: "Almeríassa voit yhdistää kaupunkiloman ja rantapäivät. Alcazaban linnoitus kohoaa vanhankaupungin yllä, ja keskustan tuntumasta pääsee kaupungin rannoille. Tarkista matkustuspäiväsi yhteys lentoasemalta majoitukselle.",
+      title: "Almería talvella – sää ja liikkuminen | Espanjaopas",
+      description: "Almeríassa tammikuun päivän ylin lämpötila on keskimäärin noin 17 astetta. Vertaa keskustan ja Almerimarin sataman arkea.",
+      introduction: "Almeríassa voit kävellä vanhastakaupungista Alcazaban linnoitukselle. Lentoasemalla tammikuun päivän ylin lämpötila on keskimäärin 16,9 °C ja yön alin 8,3 °C. Iltaa varten kannattaa pakata lämmin takki.",
     },
     fitGuidance: {
       maySuit: "Almería voi sopia, jos haluat talvehtia palveluja tarjoavassa kaupungissa ja yhdistää arkeen historiaa, ruokakulttuuria ja rannalla kävelyä.",
@@ -1327,8 +1327,8 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "roquetas-de-mar",
     profilePage: {
-      title: "Talvehtiminen Roquetas de Marissa – pitkä rannikko ja erilliset palvelukeskukset | Espanjaopas",
-      description: "Roquetas de Marin talviprofiili tarkastelee pitkää rannikkoa, kunnan eri keskuksia, paikallista ruokaa ja osoitekohtaisia yhteyksiä.",
+      title: "Roquetas de Mar talvella – rannat ja Aguadulce | Espanjaopas",
+      description: "Roquetas de Marissa ranta jatkuu pitkälle, ja Aguadulce on erillään vanhasta keskustasta. Vertaa asuntoja kauppa- ja bussimatkojen perusteella.",
       introduction: "Roquetas de Marin pitkällä rannikolla on monta majoitusaluetta, kuten Roquetasin keskusta ja Aguadulce. Valitse asunto sen mukaan, mistä pääset kävellen kauppaan, ravintoloihin ja bussipysäkille.",
     },
     fitGuidance: {
@@ -1350,33 +1350,33 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "almerimar",
     profilePage: {
-      title: "Talvehtiminen Almerimarissa – satama, rannat ja El Ejidon palvelut | Espanjaopas",
-      description: "Almerimarin talviprofiili erottaa rannikkopaikallisuuden El Ejidon kunnasta ja tarkastelee satamaa, rantoja, golfia sekä yhteyksiä.",
-      introduction: "Almerimarin ravintolat keskittyvät venesataman tuntumaan. Luontoretkelle voit suunnata Punta Entinas-Sabinariin, ja lähistöllä on myös golfkenttä. El Ejidon keskustaan pääsee paikallisbussilla.",
+      title: "Almerimar talvella – satama, rannat ja bussit | Espanjaopas",
+      description: "Playa Poniente alkaa venesatamasta. Katso, missä kannattaa yöpyä ilman autoa ja miten pääset bussilla El Ejidon keskustaan.",
+      introduction: "Almerimarissa voit kävellä venesatamasta suoraan Playa Ponienten rantakadulle. El Ejidon keskustaan pääset busseilla 11 ja 21. Katso myös paluuvuorot ennen varausta.",
     },
     fitGuidance: {
-      maySuit: "Almerimar voi sopia, jos haet meren äärellä sijaitsevaa, sataman ympärille rakentunutta asuinympäristöä ja suunnittelet arkea paikallisuuden omien palvelukeskittymien mukaan.",
-      weigh: "Almerimarin sataman ympärillä on paikallisia ravintola- ja vapaa-ajan palveluja, mutta kunnan kaupallinen suunnitelma kuvaa tarjontaa matkailu- ja kausipainotteiseksi ja El Ejidon kaupunkikeskusta kaupalliseksi pääsolmuksi. SAS listaa vastaanoton Almerimarissa sekä terveyskeskuksia El Ejidossa. Auto helpottaa, jos asioit usein kunnan muissa keskuksissa; tarkista lähikauppa, vastaanoton palvelut ja reitti omasta osoitteesta.",
+      maySuit: "Valitse sataman lähistö, jos haluat kävellä sekä rannalle että illalliselle.",
+      weigh: "Asioitko usein El Ejidon keskustassa? Vertaa bussien paluuaikoja omiin menoihisi. Talvella osa sataman liikkeistä voi olla kiinni.",
     },
     seasonalHighlights: [
       { categoryId: "beaches-and-outdoors", title: "Playa Poniente alkaa venesataman vierestä", text: "El Ejidon matkailusivusto sijoittaa Playa Ponienten rantapromenadin alun Almerimarin venesataman viereen. Rannalla kuvataan palveluja ja liikuntamahdollisuuksia, mutta niiden käyttö ja aukiolo on tarkistettava ajankohdan mukaan.", period: "Sataman lähiranta; palvelujen kausittaisuus tarkistettava", source: "https://turismo.elejido.es/index.php/playa-poniente/", checkedOn: profileCheckedOn },
       { categoryId: "beaches-and-outdoors", title: "Punta Entinas-Sabinar tuo asutuksen rinnalle suojeltua luontoa", text: "El Ejidon kunta ohjeistaa, ettei autoilla saa ajaa luonnonalueelle ja että kulku tapahtuu sallituilla reiteillä. Alueen rannan ja luonnonsuojelualueen rajoja kannattaa tarkastella kartalta ennen retkeä.", period: "Luontoretki; kulkurajoitukset ja reitit tarkistettava", source: "https://turismo.elejido.es/index.php/informacion/preguntas-frecuentes/", additionalSources: [{ label: "El Ejido: nähtävää ja luontokohteet", url: "https://turismo.elejido.es/index.php/ver-y-hacer/que-ver/" }], checkedOn: profileCheckedOn },
-      { categoryId: "culture-and-sights", title: "Venesatama on paikallisuuden selkein maamerkki ja palvelusolmu", text: "Kunnan matkailusivu kuvaa satamaa Almerimarin keskeiseksi solmukohdaksi ja ilmoittaa siellä olevan 1 100 venepaikkaa. Sen ympärille sijoittuu suuri osa alueen ravintoloista, kaupoista ja vapaa-ajan paikoista.", period: "Sataman palvelut; yksittäisten yritysten aukiolo tarkistettava", source: "https://turismo.elejido.es/index.php/puerto-deportivo/", checkedOn: profileCheckedOn },
-      { categoryId: "beaches-and-outdoors", title: "Golf on paikallisuuden ulkoiluun liittyvä lisä", text: "El Ejidon matkailusivusto kertoo Almerimarin golfkentän olevan 27-reikäinen ja nimeää myös opetusta ja välinevuokrausta. Aukiolo, varaukset ja palvelujen saatavuus pitää varmistaa suoraan toimijalta.", period: "Golf; ajantasainen palvelu ja varaus tarkistettava", source: "https://turismo.elejido.es/index.php/disfruta-todo-el-ano-del-mejor-golf/", checkedOn: profileCheckedOn },
+      { categoryId: "culture-and-sights", title: "Kaupat ja ravintolat keskittyvät venesatamaan", text: "Satamassa on 1 100 venepaikkaa. Lähikortteleissa voit käydä ostoksilla ja syömässä.", period: "Sataman palvelut; yksittäisten yritysten aukiolo tarkistettava", source: "https://turismo.elejido.es/index.php/puerto-deportivo/", checkedOn: profileCheckedOn },
+      { categoryId: "beaches-and-outdoors", title: "Almerimarissa on 27-reikäinen golfkenttä", text: "Kentällä on myös opetusta ja välinevuokrausta. Kysy lähtöajoista ja välineistä suoraan kentältä.", period: "Golf; ajantasainen palvelu ja varaus tarkistettava", source: "https://turismo.elejido.es/index.php/disfruta-todo-el-ano-del-mejor-golf/", checkedOn: profileCheckedOn },
     ],
     claims: [
       { id: "municipality-and-bus-connection", categoryId: "public-transport", kind: "source-linked-description", statement: "Almerimar on El Ejidon kunnan asutuskeskus. Kunnan matkailutiedon mukaan paikallisbussin linjat 11 ja 21 kulkevat El Ejidon ja Almerimarin välillä; tarkista reitti ja aikataulu ennen matkaa.", geographicScope: "El Ejidon kunnan ilmoittamat El Ejido–Almerimar-yhteydet; ei tietyn asunnon pysäkkietäisyys.", checkedOn: profileCheckedOn, sources: ["https://turismo.elejido.es/index.php/informacion/info-practica/"] },
-      { id: "no-weekly-market", categoryId: "restaurants-and-shopping", kind: "source-linked-description", statement: "El Ejidon kunnan usein kysytyissä kysymyksissä todetaan, ettei Almerimarissa ole mercadilloa. Arjen ostospaikkojen sijainti ja aukiolo on siksi hyvä tarkistaa ennen pidempää oleskelua.", geographicScope: "Almerimarin paikallisuus; kunnan muissa keskuksissa on erillisiä markkinoita.", checkedOn: profileCheckedOn, sources: ["https://turismo.elejido.es/index.php/informacion/preguntas-frecuentes/"] },
-      { id: "municipality-scale", categoryId: "walkability", kind: "source-linked-description", statement: "Kunnan matkailusivusto erottaa Almerimarin matkailupaikallisuuden El Ejidon kaupungista ja Balerma-nimisestä keskuksesta. Almerimarin sisäinen satama- ja rantaympäristö ei siten tarkoita, että kunnan muut palvelut olisivat kävelyetäisyydellä.", geographicScope: "El Ejidon kunnan kolme eri matkailun kannalta keskeistä asutuskeskusta.", checkedOn: profileCheckedOn, sources: ["https://turismo.elejido.es/index.php/informacion/info-practica/"] },
-      { id: "daily-services-and-healthcare", categoryId: "health-and-daily-services", kind: "source-linked-description", statement: "El Ejidon virallinen kaupallinen suunnitelma kuvaa Almerimarin tarjontaa matkailuun, vapaa-aikaan ja kausikulutukseen painottuvaksi sekä El Ejidon kaupunkikeskusta kunnan kaupalliseksi pääsolmuksi. Andalusian terveyspalvelun hakemisto listaa vastaanoton Almerimarissa sekä terveyskeskukset El Ejidossa ja El Ejido Surissa. Tarkista yksittäisten kauppojen ja vastaanoton ajantasaiset palvelut ja aukiolo.", geographicScope: "Almerimar ja El Ejidon kunnan keskukset; lähteet eivät takaa palvelun aukioloa tai saavutettavuutta yksittäisestä majoitusosoitteesta.", checkedOn: profileCheckedOn, sources: ["https://elejido.es/comercio/wp-content/uploads/2025/10/DOC2.pdf", "https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/dponiente/centros-de-salud-de-distrito-poniente-de-almeria/"] },
+      { id: "no-weekly-market", categoryId: "restaurants-and-shopping", kind: "source-linked-description", statement: "El Ejidon kunnan usein kysytyissä kysymyksissä todetaan, ettei Almerimarissa ole mercadilloa. Arjen ostospaikkojen sijainti ja aukiolo on siksi hyvä tarkistaa ennen pidempää oleskelua.", geographicScope: "Almerimar; kunnan muissa keskuksissa on erillisiä markkinoita.", checkedOn: profileCheckedOn, sources: ["https://turismo.elejido.es/index.php/informacion/preguntas-frecuentes/"] },
+      { id: "municipality-scale", categoryId: "walkability", kind: "source-linked-description", statement: "Satamasta voit kävellä rannalle. El Ejidon keskustaan on pidempi matka, joten tarkista oman pysäkkisi sijainti.", geographicScope: "El Ejidon kunnan kolme eri matkailun kannalta keskeistä asutuskeskusta.", checkedOn: profileCheckedOn, sources: ["https://turismo.elejido.es/index.php/informacion/info-practica/"] },
+      { id: "daily-services-and-healthcare", categoryId: "health-and-daily-services", kind: "source-linked-description", statement: "Almerimarin palvelut painottuvat matkailuun. El Ejidon keskustassa on laajempi kauppavalikoima. Andalusian terveyspalvelun hakemistosta löydät Almerimarin vastaanoton ja El Ejidon terveyskeskukset.", geographicScope: "Almerimar ja El Ejidon kunnan keskukset; lähteet eivät takaa palvelun aukioloa tai saavutettavuutta yksittäisestä majoitusosoitteesta.", checkedOn: profileCheckedOn, sources: ["https://elejido.es/comercio/wp-content/uploads/2025/10/DOC2.pdf", "https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/dponiente/centros-de-salud-de-distrito-poniente-de-almeria/"] },
     ],
   },
   {
     id: "vera",
     profilePage: {
-      title: "Talvehtiminen Verassa – historiallinen keskusta ja erillinen Vera Playa | Espanjaopas",
-      description: "Veran talviprofiili erottaa sisämaan kaupunkikeskuksen Vera Playan rannikkoalueesta ja kokoaa reitti-, ranta- ja palvelutiedot.",
-      introduction: "Veran vanha keskusta on sisämaassa, ja rannalla on useita majoitusalueita, kuten Puerto Rey ja El Playazo. Vera Pueblon ja Vera Playan välillä kulkee bussi. Katso, missä suhteessa oma majapaikkasi on rantaan ja palveluihin.",
+      title: "Vera Playa vai Vera Pueblo? Ranta ja keskusta | Espanjaopas",
+      description: "Vera Pueblo on sisämaassa ja Vera Playa meren rannalla. Tarkista ennen varausta, kummalla alueella asunto on ja miten pääset niiden välillä.",
+      introduction: "Vera Pueblo on sisämaassa ja Vera Playa meren rannalla. Tarkista ennen varausta, kummalla alueella asunto on ja miten pääset niiden välillä.",
     },
     fitGuidance: {
       maySuit: "Vera voi sopia, jos haluat valita historiallisen pikkukaupunkikeskuksen ja rannikon väliltä ja arvostat sitä, että molemmat ympäristöt kuuluvat samaan kuntaan.",
@@ -1446,8 +1446,8 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "murcia",
     profilePage: {
-      title: "Talvehtiminen Murciassa – sisämaan kaupunkielämää, kulttuuria ja ratikka | Espanjaopas",
-      description: "Murcian talviprofiili esittelee sisämaan kaupunkiarjen, kulttuurikohteet sekä bussi- ja raitiovaunuyhteydet ilman rannikkokaupungin oletusta.",
+      title: "Murcia talvella – vanhakaupunki ja ratikka | Espanjaopas",
+      description: "Murcia on sisämaassa. Jos haluat liikkua kävellen, etsi asuntoa vanhastakaupungista. Kauemmas pääset bussilla tai ratikalla.",
       introduction: "Murcia sopii kaupunkilomaan sisämaassa. Historiallisessa keskustassa on nähtävyyksiä, ravintoloita ja kauppoja. Kaupungin pohjoisosiin pääsee raitiovaunulla, ja rannalle voi suunnitella erillisen retken.",
     },
     fitGuidance: {
@@ -1469,8 +1469,8 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "cadiz",
     profilePage: {
-      title: "Talvehtiminen Cádizissa – historiallinen niemimaa, rannat ja kaupunkibussit | Espanjaopas",
-      description: "Cádizin talviprofiili erottaa historiallisen kaupungin maakunnan retkikohteista ja tarkastelee rantoja, arkipalveluja sekä liikkumista.",
+      title: "Cádiz talvella – vanhakaupunki ja rannat | Espanjaopas",
+      description: "Cádizissa voit kävellä vanhankaupungin kujilta La Caletan rannalle. Jos yövyt niemimaan toisessa päässä, tarkista bussit keskustaan.",
       introduction: "Cádizin vanhassakaupungissa voit kiertää nähtävyyksiä ja käydä kauppahallissa. Jos haluat aloittaa päivät rantakävelyllä, katso majoitusta myös uudempien rantakaupunginosien puolelta.",
     },
     fitGuidance: {
@@ -1492,8 +1492,8 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
   {
     id: "huelva",
     profilePage: {
-      title: "Talvehtiminen Huelvassa – Odielin suisto, kaupunkiarki ja lähiluonto | Espanjaopas",
-      description: "Huelvan talviprofiili erottaa suistokaupungin arjen lähialueiden rannoista ja kosteikoista sekä kokoaa bussiliikenteen käytännöt.",
+      title: "Huelva talvella – keskusta ja Odielin suisto | Espanjaopas",
+      description: "Huelvan keskustasta voit suunnitella retken Odielin suistoon. Tarkista rannalle ja luontokohteisiin erikseen sekä meno että paluu.",
       introduction: "Huelva sijaitsee Tinto- ja Odieljokien suistossa. Paseo de la Ríalla voit kävellä veden äärellä, ja Marismas del Odielin kosteikko sopii luontoretkelle. Jos haluat keskustasta usein rannalle, tarkista ennen asunnon varaamista, miten sinne pääsee bussilla.",
     },
     fitGuidance: {

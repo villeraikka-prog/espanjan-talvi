@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { calculateBudget } from "../public/assets/budget.mjs";
+import { travelNotes } from "../public/assets/travel-notes.mjs";
 import {
   DESTINATION_ASSESSMENT_METHOD,
   DESTINATION_CATEGORY_IDS,
@@ -100,12 +101,12 @@ for (const [filePath, expectedHtml] of generatedOrganicGuideOutputs) {
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated organic guide is stale: ${path.relative(publicRoot, filePath)}`);
 }
 const carFreeGuideHtml = readFileSync(path.join(publicRoot, "espanja-ilman-autoa", "index.html"), "utf8");
-const carFreeTableRows = [...carFreeGuideHtml.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].flatMap(([, body]) => [...body.matchAll(/<tr>/g)]);
+const carFreeTableRows = [...carFreeGuideHtml.matchAll(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/g)].flatMap(([, body]) => [...body.matchAll(/<tr role="row" data-destination-card\b/g)]);
 assert.equal(carFreeTableRows.length, 24, "Car-free guide must include all 24 current destinations exactly once");
 for (const { id } of DESTINATION_SCORE_RECORDS) {
   assert.ok(carFreeGuideHtml.includes(`href=\"/kohteet/${id}/\"`), `Car-free guide must link to the ${id} profile`);
 }
-assert.match(carFreeGuideHtml, /arvioita ei yhdistetä yhdeksi autottomuuspisteeksi/);
+assert.match(carFreeGuideHtml, /Arvioimme erikseen, miten helposti pääset kävellen kauppaan ja miten hyvin julkinen liikenne palvelee/);
 assert.match(carFreeGuideHtml, /Finavian talvikauden 2026–2027 reittilistassa/);
 assert.match(carFreeGuideHtml, /kohteet varmistetuiksi 8\.10\.2026/);
 assert.match(carFreeGuideHtml, /Alicante-Elche Miguel Hernández/);
@@ -179,7 +180,7 @@ assert.ok(coastComparisonHtml.includes(`href="${sunMapUrl}#kartta"`), "The coast
 assert.match(sunMapPage, /<link rel="stylesheet" href="\/assets\/costa-blanca-map\.css">/);
 assert.match(sunMapPage, /<script type="module" src="\/assets\/costa-blanca-map\.mjs"><\/script>/);
 assert.match(sunMapPage, /https:\/\/creativecommons\.org\/licenses\/by\/4\.0\//);
-assert.ok(sunMapPage.includes('href="/?kohteet=malaga,fuengirola#comparison-app"'));
+assert.ok(sunMapPage.includes('href="/?kohteet=malaga,fuengirola#comparison-results"'));
 assert.equal((sunMapPage.match(/data-map-panel\b/g) || []).length, 15);
 const linkedSunMapViews = ["marbella", "estepona", "nerja", "rincon-de-la-victoria", "torre-del-mar", "torrox-costa", "la-cala-de-mijas", "san-pedro-alcantara", "casares-costa", "manilva"];
 for (const view of linkedSunMapViews) {
@@ -271,9 +272,9 @@ assert.match(calidaMapPage, /<link rel="stylesheet" href="\/assets\/costa-blanca
 assert.match(calidaMapPage, /<script type="module" src="\/assets\/costa-blanca-map\.mjs"><\/script>/);
 assert.match(calidaMapPage, /https:\/\/creativecommons\.org\/licenses\/by\/4\.0\//);
 assert.equal((calidaMapPage.match(/data-map-panel\b/g) || []).length, 7);
-assert.ok(calidaMapPage.includes('href="/?kohteet=cartagena,la-manga-del-mar-menor#comparison-app"'));
-assert.ok(calidaMapPage.includes('href="/?kohteet=los-alcazares,san-pedro-del-pinatar#comparison-app"'));
-assert.ok(calidaMapPage.includes('href="/?kohteet=puerto-de-mazarron,aguilas#comparison-app"'));
+assert.ok(calidaMapPage.includes('href="/?kohteet=cartagena,la-manga-del-mar-menor#comparison-results"'));
+assert.ok(calidaMapPage.includes('href="/?kohteet=los-alcazares,san-pedro-del-pinatar#comparison-results"'));
+assert.ok(calidaMapPage.includes('href="/?kohteet=puerto-de-mazarron,aguilas#comparison-results"'));
 for (const [view, image, points, guide] of [
   ["yleiskuva", "overview", ["lentoasema", "linja-autoasema", "cabo-de-palos", "el-pedruchillo", "los-alcazares", "san-pedro-del-pinatar", "puerto-de-mazarron", "aguilas"]],
   ["cartagena", "cartagena", ["linja-autoasema", "rautatieasema", "plaza-de-san-francisco", "satamakorttelit", "cala-cortina"], "/kohteet/cartagena/"],
@@ -334,8 +335,8 @@ const expectedPrimaryNavigation = [
   ["/kohteet/", "Kohteet"],
   ["/artikkelit/", "Oppaat"],
   ["/vuokraus/", "Vuokraus"],
-  ["/budjetti/", "Budjetti"],
-  ["/elinkustannukset/", "Elinkustannukset"],
+  ["/budjetti/", "Laske budjetti"],
+  ["/elinkustannukset/", "Vertaa hintoja"],
   ["/palvelut-ja-linkit/", "Palvelut ja linkit"],
 ];
 const activeNavigationByRoute = new Map([
@@ -348,8 +349,8 @@ const activeNavigationByRoute = new Map([
   ["/toimitusperiaatteet/", []],
   ["/palvelut-ja-linkit/", ["/palvelut-ja-linkit/"]],
   ["/kohteet/", ["/kohteet/"]],
-  ["/espanja-ilman-autoa/", []],
-  ["/alicante-vai-torrevieja/", []],
+  ["/espanja-ilman-autoa/", ["/artikkelit/"]],
+  ["/alicante-vai-torrevieja/", ["/artikkelit/"]],
   ["/kohteet/torrevieja/", ["/kohteet/"]],
   ["/kohteet/fuengirola/", ["/kohteet/"]],
   ["/kohteet/benidorm/", ["/kohteet/"]],
@@ -517,6 +518,22 @@ for (const filePath of pages) {
   const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"\s*>/i)?.[1];
   const openGraphUrl = html.match(/<meta\s+property="og:url"\s+content="([^"]+)"\s*>/i)?.[1];
 
+  const socialImage = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  assert.ok(socialImage?.startsWith(`${canonicalOrigin}/assets/`), `Missing local Open Graph image: ${route}`);
+  assert.ok(readFileSync(path.join(publicRoot, new URL(socialImage).pathname)).length > 0, `Missing social image: ${route}`);
+  if (route !== "/") {
+    const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+    const breadcrumbs = jsonLd.find(item => item["@type"] === "BreadcrumbList");
+    assert.ok(breadcrumbs?.itemListElement.length >= 2, `Missing breadcrumb trail: ${route}`);
+    assert.deepEqual(breadcrumbs.itemListElement.map(item => item.position), breadcrumbs.itemListElement.map((_, i) => i + 1));
+  }
+  for (const [, href] of html.matchAll(/href="(\/\?[^"]*kohteet=[^"]+)"/g)) {
+    const url = new URL(href.replaceAll("&amp;", "&"), canonicalOrigin);
+    if (url.searchParams.get("kohteet").includes(",")) {
+      assert.equal(url.hash, "#comparison-results", `Comparison should open its results: ${route} ${href}`);
+    }
+  }
+
   assert.ok(title, `Missing title: ${route}`);
   assert.ok(description, `Missing meta description: ${route}`);
   assert.ok(canonical, `Missing canonical: ${route}`);
@@ -623,7 +640,7 @@ for (const filePath of htmlFiles) {
     .map(([, href, label]) => [href, label]);
   assert.deepEqual(navLinks, expectedPrimaryNavigation, `Primary navigation links differ on ${route}`);
   const currentLinks = [...navHtml.matchAll(/<a href="([^"]+)" aria-current="page">/g)].map(([, href]) => href);
-  assert.deepEqual(currentLinks, activeNavigationByRoute.get(route) || [], `Unexpected active primary navigation item on ${route}`);
+  assert.deepEqual(currentLinks, route.startsWith("/artikkelit/") || route === "/talvehtiminen-espanjassa/" ? ["/artikkelit/"] : activeNavigationByRoute.get(route) || [], `Unexpected active primary navigation item on ${route}`);
   assert.ok(/<a class="brand" href="\/"/.test(html), `Brand must always link to the homepage: ${route}`);
   const footerNav = html.match(/<nav aria-label="Alatunniste">([\s\S]*?)<\/nav>/)?.[1] || "";
   assert.ok(/<a href="\/toimitusperiaatteet\/"(?: aria-current="page")?>Tietoa ja toimitusperiaatteet<\/a>/.test(footerNav), `About/editorial-principles page must remain accessible from the footer: ${route}`);
@@ -881,7 +898,7 @@ assert.equal((halfSample.match(/destination-rating-star--/g) || []).length, 5, "
 assert.equal((halfSample.match(/destination-rating-star--half/g) || []).length, 1, "Half-star sample must show exactly one half star");
 assert.match(halfSample, /3,5 tähteä viidestä[\s\S]*3,5\/5/, "Half-star score must be localized and screen-reader readable");
 const nullSample = renderRatingCard({ categoryId: "events", score: null }, "Tapahtumat");
-assert.ok(nullSample.includes("Tämän kohteen tapahtumatarjontaa ei ole arvioitu erikseen."), "Null event rating must use the approved short reader-facing copy");
+assert.ok(nullSample.includes("Tapahtumista ei ole arviota. Tarkista ohjelma ennen matkaa."), "Null event rating must use the approved short reader-facing copy");
 assert.doesNotMatch(nullSample, /destination-rating-star|0\/5|Miksi ei arvioitu|perustelu/i, "Null rating must not render stars, zero or internal explanation");
 const sharedScopeSample = renderRatingCard({ categoryId: "walkability", score: 4, publicDescription: "Testikuvaus.", scope: DESTINATION_ASSESSMENT_METHOD.sharedScope, sources: ["https://example.com/source"], checkedOn: "2026-11-01" }, "Käveltävyys");
 assert.ok(!sharedScopeSample.includes(DESTINATION_ASSESSMENT_METHOD.sharedScope), "Shared scope must be omitted from the individual category card");
@@ -945,7 +962,7 @@ for (const record of DESTINATION_RECORDS) {
     assert.ok(ratingCard, `Each score category must have one corresponding card: ${record.id}/${assessment.categoryId}`);
     if (assessment.score === null) {
       assert.equal(assessment.categoryId, "events", `Only event ratings may be unassessed: ${record.id}`);
-      assert.ok(ratingSection.includes("Tämän kohteen tapahtumatarjontaa ei ole arvioitu erikseen."), `Unassessed event must have its neutral status text: ${record.id}`);
+      assert.ok(ratingSection.includes("Tapahtumista ei ole arviota. Tarkista ohjelma ennen matkaa."), `Unassessed event must have its neutral status text: ${record.id}`);
       assert.equal(ratingSection.includes("0/5"), false, `Unassessed event must not render as zero: ${record.id}`);
     } else {
       assert.ok(ratingSection.includes(assessment.publicDescription), `Published profile is missing the approved traveler-facing copy: ${record.id}/${assessment.categoryId}`);
@@ -1127,7 +1144,7 @@ for (const [guidePath, expectedPresets] of [
     const preset = new URL(href.replaceAll("&amp;", "&"), canonicalOrigin);
     const [expectedMonth, expectedIds] = expectedPresets[index];
     assert.equal(preset.pathname, "/");
-    assert.equal(preset.hash, "#comparison-app");
+    assert.equal(preset.hash, "#comparison-results");
     assert.equal(comparisonMonth(preset.search, november), expectedMonth, `Guide preset month: ${guidePath}`);
     assert.deepEqual(comparisonDestinationIds(preset.search, DESTINATION_STATIONS), expectedIds, `Guide preset destinations: ${guidePath}`);
   }
@@ -1196,7 +1213,8 @@ for (const [destination, [stationId, role]] of expectedClimateAssignments) {
   assert.ok(comparisonCard.includes(`>AEMETin asema ${stationId}</a>`) && comparisonCard.includes(station.name) && comparisonCard.includes(station.period), `Profile comparator must identify its source station and period: ${destination}`);
   const pickers = [...comparisonCard.matchAll(/<select data-month-picker disabled>([\s\S]*?)<\/select>/g)].map(([, options]) => options);
   assert.equal(pickers.length, 2, `Profile comparator must have two selectors: ${destination}`);
-  assert.deepEqual(pickers.map((options) => Number(options.match(/<option value="(\d+)" selected>/)?.[1])), [6, 9], `Profile comparator must show June and September before JavaScript runs: ${destination}`);
+  const defaults = ["torrevieja", "malaga", "fuengirola", "valencia", "alicante"].includes(destination) ? [6, 9] : [1, 2];
+  assert.deepEqual(pickers.map((options) => Number(options.match(/<option value="(\d+)" selected>/)?.[1])), defaults, `Profile comparator must show relevant months before JavaScript runs: ${destination}`);
   for (const options of pickers) {
     assert.deepEqual([...options.matchAll(/<option value="(\d+)"/g)].map(([, value]) => Number(value)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   }
@@ -1213,7 +1231,7 @@ for (const [destination, [stationId, role]] of expectedClimateAssignments) {
   });
   const defaultRows = [...comparisonCard.matchAll(/<tr data-compared-metric="([^"]+)">([\s\S]*?)<\/tr>/g)];
   assert.deepEqual(defaultRows.map(([, field]) => field), ["high", "low", "rain", "sea"]);
-  assert.deepEqual(defaultRows.map(([, , cells]) => readValues(cells)), [1, 2, 3, 5].map((column) => [annualValues[5][column], annualValues[8][column]]), `Default comparison must show the correct June and September cells: ${destination}`);
+  assert.deepEqual(defaultRows.map(([, , cells]) => readValues(cells)), [1, 2, 3, 5].map((column) => defaults.map(month => annualValues[month - 1][column])), `Default comparison must show the correct initial months cells: ${destination}`);
 }
 assert.doesNotMatch(comparison, /destination-month-comparison\.(?:mjs|css)/, "The homepage must not load profile comparison assets");
 assert.doesNotMatch(destinationDirectoryHtml, /destination-month-comparison\.(?:mjs|css)/, "The destination directory must not load profile comparison assets");
@@ -1570,5 +1588,30 @@ for (const travellers of [0, 3, "two"]) assert.throws(() => calculateBudget({ mo
 for (const contingencyPercent of [-1, 51, Infinity]) assert.throws(() => calculateBudget({ months: 1, contingencyPercent }), RangeError, `Invalid contingency should fail: ${contingencyPercent}`);
 for (const value of [-0.01, Infinity, "not a number"]) assert.throws(() => calculateBudget({ months: 1, monthly: { rent: value } }), RangeError, `Invalid costs should fail: ${value}`);
 
+// Check the links where readers actually choose a destination.
+assert.equal(Object.keys(travelNotes).length, DESTINATION_STATIONS.size);
+for (const id of DESTINATION_STATIONS.keys()) {
+  const { alternative, map, day } = travelNotes[id];
+  assert.ok(day && alternative !== id && DESTINATION_STATIONS.has(alternative), `Invalid destination pairing: ${id}`);
+  const profile = readFileSync(path.join(publicRoot, "kohteet", id, "index.html"), "utf8");
+  assert.ok(profile.includes(`href="/kohteet/${alternative}/"`), `Missing contextual link: ${id}`);
+  assert.ok(profile.includes(`kohteet=${id},${alternative}#comparison-results`), `Missing comparison: ${id}`);
+  assert.ok(profile.includes('id="liikkuminen"'));
+  if (map) {
+    const { pathname, hash } = new URL(map, canonicalOrigin);
+    const guide = readFileSync(path.join(publicRoot, pathname, "index.html"), "utf8");
+    assert.ok(guide.includes(`id="${hash.slice(1)}"`), `Missing map anchor: ${map}`);
+    for (const html of [profile, carFreeGuideHtml]) assert.ok(html.includes(`href="${map}"`), `Missing link to ${map}`);
+  }
+  if (profile.includes("destination-rating-card--unassessed")) {
+    assert.match(profile, /destination-rating-card--unassessed">[^]*?<p class="destination-rating-unassessed">[^<]+<\/p><a href="https:\/\//);
+  }
+}
+for (const id of ["comparison-clear", "comparison-selected", "comparison-switch", "shared-station", "pair-advice"]) {
+  assert.ok(comparison.includes(`id="${id}"`), `Missing comparison control ${id}`);
+}
+for (const id of ["budget-notice", "budget-coverage", "budget-example"]) {
+  assert.ok(readFileSync(path.join(publicRoot, "budjetti", "index.html"), "utf8").includes(`id="${id}"`));
+}
 assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have one validated Cloudflare Web Analytics tag");
 console.log(`OK: ${pages.length} indexable pages and matching canonical sitemap URLs; ${analyticsTaggedPages} validated Cloudflare Web Analytics tags on indexable pages only; shared navigation on ${htmlFiles.length} HTML files; permanent legacy-route redirects; internal href/src/srcset targets; metadata and canonicals; labelled forms and responsive/accessibility basics; ${destinationCards.length} destination profiles (${destinationImages.size} with unique, identified photos); all destination profiles linked in ${destinationNavGroups.length} category groups; ${expectedCostaBlancaProfiles.length} Costa Blanca profiles and exact rent rows; ${rentalRows.length} static rental rows checked against homepage data and sources across ${rentalRegionCounts.size} regions; ${sharedRentRows.length} shared cost-page rent rows; ${Object.keys(MAPA_FOOD_REGION_DESTINATIONS).length} MAPA food regions / ${MAPA_FOOD_PRODUCTS.length} food indicators; ${DESTINATION_AIRPORTS.size} destination airport mappings; ${climateBlocks.length} climate tables × 12 months; ${DESTINATION_STATIONS.size} climate-station assignments and ${DESTINATION_SEA_TEMPERATURES.size} NOAA/OISST sea cells; ${rentRows.length} dated rental indices; budget arithmetic and invalid-input cases.`);

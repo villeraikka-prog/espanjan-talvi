@@ -23,10 +23,12 @@
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3417bf6e12fa4f4cb95039eddd2e5af8"}'></script>
     <!-- End Cloudflare Web Analytics -->
-  </head>
+    <meta property="og:image" content="https://espanjaopas.fi/assets/hero-coast.jpg">
+  <meta property="og:image:alt" content="Rantapromenadi palmujen keskellä, merenlahti ja rantaan sijoittuvia rakennuksia">
+</head>
   <body class="comparison-body">
     <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
-    <header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio"><a href="/" aria-current="page">Vertaa</a><a href="/kohteet/">Kohteet</a><a href="/artikkelit/">Oppaat</a><a href="/vuokraus/">Vuokraus</a><a href="/budjetti/">Budjetti</a><a href="/elinkustannukset/">Elinkustannukset</a><a href="/palvelut-ja-linkit/">Palvelut ja linkit</a></nav></header>
+    <header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio"><a href="/" aria-current="page">Vertaa</a><a href="/kohteet/">Kohteet</a><a href="/artikkelit/">Oppaat</a><a href="/vuokraus/">Vuokraus</a><a href="/budjetti/">Laske budjetti</a><a href="/elinkustannukset/">Vertaa hintoja</a><a href="/palvelut-ja-linkit/">Palvelut ja linkit</a></nav></header>
     <main id="sisalto" class="article-shell article-shell-wide">
       <section id="comparison-app" class="comparison-app" aria-label="Espanjan matkakohteiden vertailutyökalu">
         <section class="comparison-hero" aria-labelledby="comparison-title">
@@ -42,7 +44,7 @@
               <a class="comparison-jump" id="comparison-jump" href="#comparison-results">Katso vertailu <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <figure class="comparison-hero__image"><picture class="responsive-picture"><source type="image/avif" srcset="/assets/hero-coast-700.avif 700w, /assets/hero-coast.avif 1500w" sizes="(max-width: 760px) 100vw, 55vw"><source type="image/webp" srcset="/assets/hero-coast-700.webp 700w, /assets/hero-coast.webp 1500w" sizes="(max-width: 760px) 100vw, 55vw"><img src="/assets/hero-coast.jpg" srcset="/assets/hero-coast-700.jpg 700w, /assets/hero-coast.jpg 1500w" sizes="(max-width: 760px) 100vw, 55vw" alt="Rantapromenadi palmujen keskellä, merenlahti ja rantaan sijoittuvia rakennuksia" width="1500" height="895" fetchpriority="high" decoding="async"></picture></figure>
+          <figure class="comparison-hero__image"><picture class="responsive-picture"><source type="image/avif" srcset="/assets/hero-coast-700.avif 700w, /assets/hero-coast.avif 1500w" sizes="(max-width: 1500px) 100vw, 1500px"><source type="image/webp" srcset="/assets/hero-coast-700.webp 700w, /assets/hero-coast.webp 1500w" sizes="(max-width: 1500px) 100vw, 1500px"><img src="/assets/hero-coast.jpg" srcset="/assets/hero-coast-700.jpg 700w, /assets/hero-coast.jpg 1500w" sizes="(max-width: 1500px) 100vw, 1500px" alt="Rantapromenadi palmujen keskellä, merenlahti ja rantaan sijoittuvia rakennuksia" width="1500" height="895" fetchpriority="high" decoding="async"></picture></figure>
         </section>
 
         <section class="comparison-picker" aria-label="Valitse matkakuukausi ja kohde">
@@ -51,10 +53,21 @@
           <div class="comparison-picker__field"><label for="comparison-region">Alue</label><select id="comparison-region"><option value="" selected>Alueet latautuvat…</option></select></div>
           <div class="comparison-picker__direct">
             <div class="comparison-picker__field"><label for="comparison-destination">Kohde</label><select id="comparison-destination"><option value="" selected>Kohteet latautuvat…</option></select></div>
-            <button id="comparison-add" class="comparison-add" type="button" aria-label="Lisää vertailuun" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lisää<span>vertailuun</span></button>
+            <button id="comparison-add" class="comparison-add" type="button" aria-label="Lisää vertailuun" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="add-label">Lisää</span><span class="add-suffix">vertailuun</span></button>
           </div>
         </section>
-        <p id="comparison-status" class="comparison-status" role="status" aria-live="polite"></p>
+        <div class="comparison-selection">
+  <strong id="comparison-count"></strong>
+  <div id="comparison-selected" role="group" aria-label="Poista kohde vertailusta"></div>
+  <button type="button" class="reset-filter" id="comparison-clear">Aloita oma vertailu</button>
+  <div id="comparison-replace" hidden>
+    <label for="comparison-old">Vaihda pois</label>
+    <select id="comparison-old"></select>
+    <button id="comparison-switch" type="button">Vaihda kohde</button>
+  </div>
+  <a id="comparison-go" href="#comparison-results">Katso tulokset ↓</a>
+</div>
+<p id="comparison-status" class="comparison-status" role="status" aria-live="polite"></p>
 
         <section class="comparison-discovery" aria-labelledby="comparison-discovery-title">
           <div class="comparison-section-heading">
@@ -65,10 +78,7 @@
           <button type="button" class="comparison-expand" id="comparison-expand" aria-controls="comparison-cards" aria-expanded="false">Näytä kaikki 24 kohdetta</button>
         </section>
 
-        <aside class="comparison-stays" aria-label="Loma-asuntohaku">
-          <a href="https://tc.tradetracker.net/?c=9825&amp;m=12&amp;a=526550&amp;r=etusivu-espanja&amp;u=%2Fsearch%2F5460aeae487f8" rel="sponsored" aria-describedby="comparison-stays-disclosure">Katso Espanjan loma-asunnot Interhomessa <span aria-hidden="true">↗</span></a>
-          <span class="comparison-stays__label" id="comparison-stays-disclosure">Mainoslinkki</span>
-        </aside>
+
 
         <details class="selected-destination-panel" id="selected-destination-panel">
           <summary id="selected-destination-summary">Valitun kohteen tiedot ja ilmastolähteet</summary>
@@ -79,12 +89,14 @@
           </section>
         </details>
 
-        <section id="practical-panel" class="practical-panel" hidden aria-labelledby="practical-title"><div class="comparison-section-heading"><p class="eyebrow">Arjen käytännöt</p><h2 id="practical-title">Miltä tavallinen arki voisi näyttää?</h2><p>Kuvaukset perustuvat kunkin kohteen nykyiseen profiiliin. Tarkista palvelut ja reitit vielä valitsemasi asunnon osoitteesta ja oleskeluajankohdasta.</p></div><div id="practical-cards" class="practical-cards"></div><p class="practical-links"><a href="/vuokraus/">Tarkistuslista talviasunnon vuokraamiseen</a><a href="/talvehtiminen-espanjassa/">Talvehtimisen suunnittelupolku</a></p></section>
+        <section id="practical-panel" class="practical-panel" hidden aria-labelledby="practical-title"><div class="comparison-section-heading"><p class="eyebrow">Arjen käytännöt</p><h2 id="practical-title">Miten pääset rannalle ja kaupungille?</h2><p>Tarkista myös paluuvuoro oman majoituksesi pysäkille.</p></div><div id="practical-cards" class="practical-cards"></div><p class="practical-links"><a href="/vuokraus/">Tarkistuslista talviasunnon vuokraamiseen</a><a href="/talvehtiminen-espanjassa/">Talvehtimisen suunnittelupolku</a></p></section>
 
         <section id="comparison-results" class="comparison-results" aria-labelledby="comparison-heading">
           <div class="comparison-section-heading"><h2 id="comparison-heading">Kohteet vertailussa</h2><p>Vertaa enintään neljää kohdetta samalta kuukaudelta.</p></div>
           <div id="comparison-empty" class="comparison-empty" hidden><p>Vertailu on tyhjä. Lisää kohde kortista tai yllä olevasta valikosta.</p></div>
-          <div id="comparison-mobile-controls" class="comparison-mobile-controls" hidden>
+          <div id="pair-advice" hidden></div>
+<p id="shared-station" class="shared-station" hidden></p>
+<div id="comparison-mobile-controls" class="comparison-mobile-controls" hidden>
             <label id="comparison-mobile-choices" for="comparison-mobile-pair">Kaksi kohdetta rinnakkain <select id="comparison-mobile-pair"></select></label>
             <button type="button" id="comparison-mobile-toggle" aria-controls="comparison-table-wrap">Näytä kaikki kohteet</button>
             <p id="comparison-mobile-hint" hidden>Vieritä taulukkoa sivusuunnassa nähdäksesi kaikki kohteet.</p>
@@ -97,11 +109,15 @@
             </table>
           </div>
           <p class="comparison-table-note" id="comparison-evidence">Ilman lämpötila ja sademäärä ovat AEMETin historiallisia keskiarvoja. Meriveden lämpö on NOAA/OISST-aineiston 1991–2020 keskiarvo 0,25° meriruudussa. Syyskuun 2026 vuokrailmoitusindeksi on sama matkakuukaudesta riippumatta.</p>
-          <p class="comparison-table-note">Vuokra-arvio on laskennallinen pyyntihintaindeksin ja pinta-alan tulo, ei toteutunut vuokra tai talvikauden kalustetun asunnon hinta. NOAA:n 0,25° ruutu on alueellinen arvio eikä paikallinen rantamittaus; se ei erittele Mar Menorin laguunia. <a href="/vuokraus/">Vuokrahintojen tulkinta</a> · <a href="/artikkelit/milloin-espanjaan/">Apua matkakuukauden valintaan</a></p>
+          <p class="comparison-table-note">Kuukausivuokra on arvio, joka saadaan kertomalla neliöhinta asunnon pinta-alalla. Kalustetun talviasunnon hinta voi poiketa arviosta. Meriveden lämpö kuvaa merialuetta. Se ei erittele yksittäisiä rantoja tai Mar Menorin laguunia. <a href="/vuokraus/">Vuokrahintojen tulkinta</a> · <a href="/artikkelit/milloin-espanjaan/">Apua matkakuukauden valintaan</a></p>
         </section>
-      </section>
+        <aside class="comparison-stays" aria-label="Loma-asuntohaku">
+          <a href="https://tc.tradetracker.net/?c=9825&amp;m=12&amp;a=526550&amp;r=etusivu-espanja&amp;u=%2Fsearch%2F5460aeae487f8" rel="sponsored" aria-describedby="comparison-stays-disclosure">Katso Espanjan loma-asunnot Interhomessa <span aria-hidden="true">↗</span></a>
+          <span class="comparison-stays__label" id="comparison-stays-disclosure">Mainoslinkki</span>
+        </aside>
+</section>
 
-      <noscript><p class="comparison-no-script">Vertailutyökalu tarvitsee JavaScriptin. Katso <a href="#ilmastodata">kuukausittaiset ilmastotaulukot</a> tai selaa kohteita alta.</p></noscript>
+<noscript><p class="comparison-no-script">Vertailutyökalu tarvitsee JavaScriptin. Katso <a href="#ilmastodata">kuukausittaiset ilmastotaulukot</a> tai selaa kohteita alta.</p></noscript>
       <details id="comparison-source" class="comparison-source"><summary>Alkuperäiset kohdeprofiilit, ilmastotaulukot ja kaikki lähteet</summary><div class="comparison-source__content">
 
       <div class="destination-index">
@@ -450,12 +466,12 @@
           <article class="destination-card" id="almerimar">
             <figure class="destination-photo"><picture class="responsive-picture"><source type="image/avif" srcset="/assets/almerimar-700.avif 700w, /assets/almerimar.avif 1400w" sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 44vw, 30vw"><source type="image/webp" srcset="/assets/almerimar-700.webp 700w, /assets/almerimar.webp 1400w" sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 44vw, 30vw"><img src="/assets/almerimar.jpg" srcset="/assets/almerimar-700.jpg 700w, /assets/almerimar.jpg 1400w" sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 44vw, 30vw" alt="Galeón Andalucía -purjelaiva Almerimarin satamassa" width="1400" height="933" loading="lazy" decoding="async"></picture><figcaption>Galeón Andalucía Almerimarin satamassa · <a href="https://commons.wikimedia.org/wiki/File:PXL_20240126_gale%C3%B3n_Andaluc%C3%ADa_en_Almerimar_12.jpg">Ismael Olea / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; rajattu 3:2-korttia varten</figcaption></figure>
             <div class="destination-top">
-              <span class="card-index">Costa de Almería · El Ejidon kunnan rannikkopaikallisuus</span>
+<span class="card-index">Costa de Almería · El Ejidon rannikolla</span>
               <h3>Almerimar</h3>
-              <p class="destination-fit">Rannikkopaikallisuus omaksi vertailukohteekseen, jos haet El Ejidon kunnan alueelta nimenomaan meren äärellä sijaitsevaa asuinympäristöä.</p>
+<p class="destination-fit">Valitse venesataman lähistö, jos haluat kävellä rannalle ja illalliselle.</p>
               <ul class="destination-facts"><li>Almerimarilla on oma Idealista-alueindeksi</li><li><a href="#vuokrausdata">Pitkän vuokrailmoitusindeksi: 9,4 €/m²/kk</a></li><li><a href="#almerimar-details">Aluerajaus ja lähteet ↓</a></li></ul>
             </div>
-            <details class="destination-details"><summary id="almerimar-details">Aluerajaus ja lähteet</summary><div class="destination-columns"><div><h4>Paikallisuus</h4><p>Almerimar kuuluu El Ejidon kuntaan. Andalusian matkailusivusto kuvaa sitä El Ejidon matkailupaikallisuutena; tässä vertailussa käytetään sen omaa alueindeksiä eikä lisätä rinnalle El Ejidon kuntariviä. Matkailukuvaus ei takaa talvikauden palvelujen aukioloa. <a href="https://turismo.elejido.es/index.php/informacion/info-practica/">El Ejidon virallinen matkailusivu</a> · <a href="https://www.andalucia.org/actividades-y-atracciones/playas/costa-de-almeria/">Costa de Almería -aluekuvaus</a>.</p><h4>Vuokraluku</h4><p>Syyskuun 2026 Idealista-indeksi: 9,4 €/m²/kk. Se ei ole toteutunut vuokra eikä talvikauden kalustetun asunnon hinta. <a href="https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/andalucia/almeria-provincia/el-ejido/almerimar/">Idealistan Almerimar-raportti</a>.</p></div></div></details>
+            <details class="destination-details"><summary id="almerimar-details">Aluerajaus ja lähteet</summary><div class="destination-columns"><div><h4>Sijainti</h4><p>Almerimar kuuluu El Ejidon kuntaan. Vuokrahinnat koskevat Almerimaria. Tarkista sataman palvelujen talviaukioloajat etukäteen. <a href="https://turismo.elejido.es/index.php/informacion/info-practica/">El Ejidon virallinen matkailusivu</a> · <a href="https://www.andalucia.org/actividades-y-atracciones/playas/costa-de-almeria/">Costa de Almería -aluekuvaus</a>.</p><h4>Vuokraluku</h4><p>Syyskuun 2026 Idealista-indeksi: 9,4 €/m²/kk. Se ei ole toteutunut vuokra eikä talvikauden kalustetun asunnon hinta. <a href="https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/andalucia/almeria-provincia/el-ejido/almerimar/">Idealistan Almerimar-raportti</a>.</p></div></div></details>
           </article>
 
           <article class="destination-card" id="vera">
