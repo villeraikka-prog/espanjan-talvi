@@ -1,3 +1,4 @@
+import { pairs, months as monthGuides, pairIds, routeFor as guideRouteFor } from "./holiday-choices.mjs";
 import { trips } from "../public/assets/trip-data.mjs";
 import { rankDestinations } from "../public/assets/recommend.mjs";
 import { renderTripData } from "./generate-destination-pages.mjs";
@@ -101,7 +102,7 @@ for (const [filePath, expectedHtml] of generatedDestinationOutputs) {
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated destination page is stale: ${path.relative(publicRoot, filePath)}`);
 }
 const generatedOrganicGuideOutputs = renderOrganicGuideOutputs();
-assert.equal(generatedOrganicGuideOutputs.size, 16, "Guide generator must produce fifteen guides and their directory");
+assert.equal(generatedOrganicGuideOutputs.size, 26, "Guide generator must produce 25 guides and their directory");
 for (const [filePath, expectedHtml] of generatedOrganicGuideOutputs) {
   assert.ok(existsSync(filePath), `Generated organic guide is missing: ${path.relative(publicRoot, filePath)}`);
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated organic guide is stale: ${path.relative(publicRoot, filePath)}`);
@@ -364,7 +365,7 @@ for (const [filePath, html] of generatedDestinationOutputs) {
   for (const item of breadcrumbData.itemListElement) assert.ok(breadcrumbNav.includes(item.name), `Structured breadcrumb item is not visible: ${item.name}`);
   assert.doesNotMatch(jsonLd, /"@type"\s*:\s*"(?:Article|BlogPosting)"/);
 }
-assert.equal(pages.length, 49, "The indexable site should contain eight core pages, 24 profiles, fifteen guides and two directories");
+assert.equal(pages.length, 58, "The site must include the six comparisons and the three month guides");
 const expectedPrimaryNavigation = [
   ["/", "Vertaa"],
   ["/kohteet/", "Kohteet"],
@@ -1720,4 +1721,50 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
   assert.equal(stops.match(/class="c1-airport"/g)?.length, 1);
 }
 
-console.log(`OK: ${pages.length} indexable pages and matching canonical sitemap URLs; ${analyticsTaggedPages} validated Cloudflare Web Analytics tags on indexable pages only; shared navigation on ${htmlFiles.length} HTML files; permanent legacy-route redirects; internal href/src/srcset targets; metadata and canonicals; labelled forms and responsive/accessibility basics; ${destinationCards.length} destination profiles (${destinationImages.size} with unique, identified photos); all destination profiles linked in ${destinationNavGroups.length} category groups; ${expectedCostaBlancaProfiles.length} Costa Blanca profiles and exact rent rows; ${rentalRows.length} static rental rows checked against homepage data and sources across ${rentalRegionCounts.size} regions; ${sharedRentRows.length} shared cost-page rent rows; ${Object.keys(MAPA_FOOD_REGION_DESTINATIONS).length} MAPA food regions / ${MAPA_FOOD_PRODUCTS.length} food indicators; ${DESTINATION_AIRPORTS.size} destination airport mappings; ${climateBlocks.length} climate tables × 12 months; ${DESTINATION_STATIONS.size} climate-station assignments and ${DESTINATION_SEA_TEMPERATURES.size} NOAA/OISST sea cells; ${rentRows.length} dated rental indices; 24 trip profiles, multi-month rankings, climate thresholds, 17 C1 stops, 5 Almería maps, 288 sea temperatures, offer comparisons, budget arithmetic and invalid-input cases.`);
+// Published choices must use the same series as the planner, also before JS runs.
+{
+  const staticHtml = route => readFileSync(path.join(publicRoot, route.slice(1), "index.html"), "utf8");
+  const town = id => trips.find(t=>t.id===id);
+  function checkRows(html,ids,month) {
+    const rows = [...html.matchAll(/<tr data-town="([^"]+)"[^>]*>([\s\S]*?)<\/tr>/g)];
+    assert.deepEqual(rows.map(row=>row[1]),ids);
+    for (const [,id,cells] of rows) {
+      const d = town(id);
+      const values = [...cells.matchAll(/<td[^>]*>([\d,]+) (?:°C|mm|€)<\/td>/g)].map(m=>Number(m[1].replace(",",".")));
+      assert.deepEqual(values, [...d.year[month-1],d.rent], "Check published climate and rent for "+id);
+      assert.ok(cells.includes(`/kohteet/${id}/?kuukausi=${month}#majoitusalueet`));
+    }
+  }
+  assert.equal(pairs.length,6);
+  assert.deepEqual(monthGuides.map(g=>g.month),[1,2,3]);
+  for (const guide of [...pairs,...monthGuides]) {
+    const page = staticHtml(guideRouteFor(guide));
+    const places = guide.ids ?? pairIds(guide);
+    assert.ok(articleDirectoryHtml.includes(`href="${guideRouteFor(guide)}"`));
+    assert.ok(page.includes(`href="/?kuukausi=${guide.month}&amp;kohteet=${places.join(",")}#comparison-results"`));
+    assert.doesNotMatch(page,/undefined|\{\{|\bNaN\b/);
+    checkRows(page,places,guide.month);
+    if (!guide.sides) continue;
+    const maps = [...page.matchAll(/<a class="coast-preview" href="([^#]+)#([^"]+)"/g)];
+    assert.equal(maps.length,2);
+    for (const [,route,id] of maps) assert.ok(staticHtml(route).includes(`id="${id}"`),id);
+    for (const id of places) assert.ok(staticHtml("/kohteet/"+id+"/").includes(guideRouteFor(guide)));
+  }
+  for (const {id} of trips) {
+    const page = staticHtml("/kohteet/"+id+"/");
+    assert.equal(page.match(/id="majoitusalueet"/g)?.length,1,id);
+    assert.ok(page.includes('href="#majoitusalueet"'));
+  }
+  const byRent = trips.toSorted((a,b)=>a.rent-b.rent || a.name.localeCompare(b.name,"fi"));
+  checkRows(guidePage,byRent.map(t=>t.id),1);
+  assert.deepEqual(byRent.slice(0,2).map(d=>[d.id,d.rent]),[["aguilas",8.3],["roquetas-de-mar",9.2]],"Review winter rent copy when the data changes");
+  const season = [0,1,2].map(m=>{
+    const sea = trips.map(d=>d.year[m][2]);
+    return [Math.max(...trips.map(d=>d.year[m][0])),Math.min(...sea),Math.max(...sea)];
+  });
+  assert.deepEqual(season,[[17,14.3,15.7],[18.4,13.7,15.2],[20.9,14.1,15.6]],"Recheck seasonal descriptions after climate data changes");
+  assert.ok(guidePage.includes('id="talvivertailu"') && guidePage.includes('id="guide-order"'));
+  assert.equal((staticHtml("/artikkelit/torrevieja-majoitusalueet/").split('id="alueet"')[1].split("</tbody>")[0].match(/scope="row"/g)||[]).length,5);
+}
+
+console.log(`OK: ${pages.length} indexable pages and matching canonical sitemap URLs; ${analyticsTaggedPages} validated Cloudflare Web Analytics tags on indexable pages only; shared navigation on ${htmlFiles.length} HTML files; permanent legacy-route redirects; internal href/src/srcset targets; metadata and canonicals; labelled forms and responsive/accessibility basics; ${destinationCards.length} destination profiles (${destinationImages.size} with unique, identified photos); all destination profiles linked in ${destinationNavGroups.length} category groups; ${expectedCostaBlancaProfiles.length} Costa Blanca profiles and exact rent rows; ${rentalRows.length} static rental rows checked against homepage data and sources across ${rentalRegionCounts.size} regions; ${sharedRentRows.length} shared cost-page rent rows; ${Object.keys(MAPA_FOOD_REGION_DESTINATIONS).length} MAPA food regions / ${MAPA_FOOD_PRODUCTS.length} food indicators; ${DESTINATION_AIRPORTS.size} destination airport mappings; ${climateBlocks.length} climate tables × 12 months; ${DESTINATION_STATIONS.size} climate-station assignments and ${DESTINATION_SEA_TEMPERATURES.size} NOAA/OISST sea cells; ${rentRows.length} dated rental indices; 6 editorial comparisons, 12 linked map points, 3 monthly guides, 24 winter rows and lodging sections, 24 trip profiles, multi-month rankings, climate thresholds, 17 C1 stops, 5 Almería maps, 288 sea temperatures, offer comparisons, budget arithmetic and invalid-input cases.`);

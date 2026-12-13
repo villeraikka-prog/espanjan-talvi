@@ -1,0 +1,135 @@
+import { trips } from "../public/assets/trip-data.mjs";
+import { pairs, months, guides, pairIds, routeFor, coastFor, localMap } from "./holiday-choices.mjs";
+
+const names = "Tammikuu Helmikuu Maaliskuu Huhtikuu Toukokuu Kesäkuu Heinäkuu Elokuu Syyskuu Lokakuu Marraskuu Joulukuu".split(" ");
+const get = id => trips.find(d=>d.id===id);
+const fi = n => String(n).replace(".",",");
+const preset = (m,ids) => `/?kuukausi=${m}&amp;kohteet=${ids.join(",")}#comparison-results`;
+const temp = n => fi(n) + " °C";
+const link = (href,label) => `<a href="${href}">${label}</a>`;
+const toGuide = g => link(routeFor(g),g.name);
+const pick = (m,options) => `<label for="guide-month">Kuukausi<select id="guide-month">${options.map(n=>`<option value="${n}"${n===m?" selected":""}>${names[n-1]}</option>`).join("")}</select></label>`;
+const photoArea = (d,m) => `/kohteet/${d.id}/?kuukausi=${m}#majoitusalueet`;
+
+function mapPreview([id,,,pin,label], maps) {
+  // Reuse the precise IGN crop and marker from the published transport guide.
+  const source = maps.get(coastFor(id))().html;
+  const panel = source.split(`<section id="kartta-${id}"`)[1]?.split("</section>")[0];
+  const image = panel?.match(/<img [^>]+>/)?.[0];
+  const point = panel?.split(`href="#kartta-${id}-${pin}"`)[0].split('style="').at(-1).match(/^--x:[\d.]+%;--y:[\d.]+%/);
+  if (!image || !point || !panel.includes(`href="#kartta-${id}-${pin}"`)) throw new Error("Missing map pin " + pin);
+  return `<a class="coast-preview" href="${localMap(id,pin)}"><span>${image}<i style="${point[0]}" aria-hidden="true"></i></span>
+    <strong>${label} ↗</strong><small>${get(id).name} · Avaa kartta ja pysäkit</small></a>`;
+}
+const refs = destinations => `<details class="guide-refs"><summary>Sääasemat, merialueet ja vuokralähteet</summary>
+  <p>AEMETin päivän ylimmän ja yön alimman lämpötilan kuukausikeskiarvot sekä kuukauden sademäärä. Meriveden luvut ovat NOAA/OISSTin vuosien 1991–2020 keskiarvoja. Yksi mittausruutu kattaa 0,25 astetta. Rannalla vesi voi olla eri lämpöistä.</p>
+  <p>Vuokrataso on Idealistan syyskuun 2026 ilmoitusindeksi kuukaudessa neliömetriä kohti. Kalustetun talviasunnon tai loma-asunnon hinta voi poiketa siitä.</p>
+  <ul>${destinations.map(d=>`<li>${link(`/kohteet/${d.id}/#${d.id}-sources-title`,d.name)} · ${d.station} (${d.period}) · ${d.water} · ${d.rentArea}</li>`).join("")}</ul></details>`;
+
+function row(d,m) {
+  const [day,night,sea,rain] = d.year[m-1];
+  return `<tr data-town="${d.id}" role="row"><th scope="row" role="rowheader"><a data-stay href="${photoArea(d,m)}">${d.name}</a></th>${[temp(day),temp(night),temp(sea),rain+" mm",fi(d.rent)+" €"].map((item,i)=>`<td role="cell" data-label="${["Päivä","Yö","Meri","Sade","€/m²/kk"][i]}">${item}</td>`).join("")}</tr>`;
+}
+function climate(ids,month,mode,note) {
+  const destinations = ids.map(get);
+  const winter = mode==="winter";
+  const initial = winter ? destinations.toSorted((a,b)=>a.rent-b.rent || a.name.localeCompare(b.name,"fi")) : destinations;
+  const opt = winter ? [11,12,1,2,3] : names.map((_,i)=>i+1);
+  const caption = winter ? "Kohteet vuokratason mukaan" : "Sää ja vuokrataso";
+  return `<div class="season-panel" data-season="${mode}">
+    ${mode==="month"?"":`<div class="season-tools" hidden>${pick(month,opt)}
+      ${winter ? `<label for="guide-order">Järjestä<select id="guide-order"><option value="cost">Edullisin vuokrataso</option><option value="day">Lämpimin päivä</option><option value="night">Leudoin yö</option><option value="rain">Vähiten sadetta</option><option value="sea">Lämpimin meri</option></select></label>
+         <label for="guide-region">Alue<select id="guide-region"><option value="">Kaikki alueet</option>${[...new Set(trips.map(t=>t.region))].map(r=>`<option>${r}</option>`).join("")}</select></label>` : ""}
+      </div>`}
+    <p class="season-status" role="status">${names[month-1]} · ${caption} · ${ids.length} kohdetta</p>
+    <table class="season-data" role="table"><caption>Sää ja meri keskimäärin · Vuokrataso 9/2026</caption>
+    <thead role="rowgroup"><tr role="row"><th scope="col">Kohde</th><th scope="col">Päivä</th><th scope="col">Yö</th><th scope="col">Meri</th><th scope="col">Sade</th><th scope="col">€/m²/kk</th></tr></thead>
+    <tbody role="rowgroup">${initial.map(d=>row(d,month)).join("")}</tbody></table>
+    ${winter ? '<button hidden class="trip-action" id="guide-more" aria-expanded="false">Näytä kaikki kohteet</button>' : ""}
+    <p class="season-note">${note} Vuokraindeksi kuvaa pitkäaikaisia vuokrapyyntöjä. Se ei muutu kuukautta vaihtaessa.</p>
+    <div class="season-tools"><a class="trip-action trip-primary" data-compare href="${preset(month,initial.slice(0,4).map(d=>d.id))}">${winter?"Vertaa neljää ensimmäistä":"Avaa tarkempi vertailu"} →</a>
+      <a data-sea href="/meriveden-lampotila-espanjassa/?kuukausi=${month}#haku">Valitse uintikohteet</a></div>
+    ${refs(destinations)}
+    </div>`;
+}
+
+function pairContent(g,{photos,renderImage,maps}) {
+  const other = pairs.find(p=>p.slug===g.related);
+  const rail = g.sides.some(([id])=>["malaga","fuengirola"].includes(id));
+  return `<div class="split-places">${g.sides.map(([id,heading,body,,,region])=>{
+    const d = get(id);
+    return `<section class="place-option">${renderImage(photos.get(id),{eager:true})}
+      <div class="place-text"><p class="eyebrow">${region||d.name}</p><h2>${heading}</h2><p>${body}</p>
+      <div class="option-links" data-save-place="${id}">${link(`/kohteet/${id}/#majoitusalueet`,d.name+" · Majoitusalueet")}</div></div></section>`;
+  }).join("")}</div>
+  <section id="vertailu" class="guide-block"><h2>Vertaa säätä ja vuokratasoa</h2>
+  ${climate(pairIds(g),g.month,"pair",g.note)}</section>
+  <section class="decision-story" id="arki"><div><p class="eyebrow">Arki perillä</p><h2>${g.question}</h2><p>${g.story}</p>
+  <p>${link("/artikkelit/"+g.route[0],g.route[1])}${rail?' · <a href="/artikkelit/aurinkorannikko-ilman-autoa/#c1">C1-junan asemat</a>':""}</p></div>
+  <aside><h3>Ennen varausta</h3><p>${g.tip}</p><a href="/vuokraus/#vertailu">Vertaa kahta tarjousta →</a></aside></section>
+  <section id="kartat" class="guide-block"><h2>Katso sijainnit kartalta</h2>
+  <p>Avaa kartta valitsemalla paikka. Karttojen mittakaavat voivat poiketa toisistaan.</p>
+  <div class="split-places">${g.sides.map(side=>mapPreview(side,maps)).join("")}</div>
+  <p class="season-note">Karttapohjat <a href="https://www.ign.es/wms-inspire/ign-base?service=WMS&amp;request=GetCapabilities">IGN / Sistema Cartográfico Nacional</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Rajaus ja kohdemerkit Espanjaopas.</p></section>
+  <nav class="season-next" aria-label="Lisää vertailuja">${toGuide(other)}<a href="/artikkelit/#kohdevertailut">Kaikki kohdevertailut</a><a href="/talvehtiminen-espanjassa/#talvivertailu">Talven 24 kohdetta</a><a href="/minne-espanjaan/">Kokeile kohdevalitsinta →</a></nav>`;
+}
+
+function monthContent(g) {
+  const next = g.next === 5 ? link("/artikkelit/espanja-toukokuussa/","Espanja toukokuussa") : toGuide(months[g.next-1]);
+  return `<section class="guide-block" id="saa"><h2>${g.question}</h2><p>${g.answer}</p>
+    ${climate(g.ids,g.month,"month","Luvut kuvaavat pitkän ajan keskiarvoja. Oman matkan sää voi poiketa niistä.")}</section>
+    <section class="guide-block" id="matkavinkit"><h2>Kolme tapaa viettää loma</h2>
+    <div class="month-ideas">${g.plans.map(([title,copy,url,label])=>`<article><h3>${title}</h3><p>${copy}</p>${link(url,label)}</article>`).join("")}</div></section>
+    <section class="decision-story"><div><h2>Voiko meressä uida?</h2><p>${g.swim}</p>
+    ${link(`/meriveden-lampotila-espanjassa/?kuukausi=${g.month}#haku`,"Hae rantoja veden lämpötilan mukaan")}</div>
+    <aside><h3>Entä myöhemmin?</h3><p>${g.nextText}</p>${next}</aside></section>
+    <nav class="season-next" aria-label="Suunnittele matkaa">${months.filter(m=>m!==g && m.month!==g.next).map(toGuide).join("")}<a href="/artikkelit/milloin-espanjaan/">Kaikki kuukaudet</a>
+    ${link(`/talvehtiminen-espanjassa/?kuukausi=${g.month}#talvivertailu`,"Vertaa 24 talvikohdetta")} ${link(`/minne-espanjaan/?kuukausi=${g.month}`,"Valitse kohde omilla toiveilla →")}</nav>`;
+}
+
+export function decisionPages(env) {
+  const {photos,renderImage,renderHead,renderHeader,renderBreadcrumbs,renderFooter,canonicalOrigin} = env;
+  return guides.map(g=>{
+    const route = routeFor(g);
+    const photo = photos.get(g.ids?.[0] ?? g.sides[0][0]);
+    const breadcrumb = [["Etusivu","/"],["Oppaat","/artikkelit/"],[g.name,route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
+    const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.summary,route,breadcrumb});
+    const heading = `<header class="decision-head"><p class="eyebrow">${g.topic||"Matka-aika"} · Manner-Espanja</p><h1>${g.name}</h1>
+      <p class="lede">${g.lead}</p>${g.sides?'<nav class="guide-jumps" aria-label="Oppaan sisältö"><a href="#vertailu">Sää ja vuokrat ↓</a><a href="#arki">Arki perillä</a><a href="#kartat">Kartat</a></nav>':'<a class="choice-link" href="#saa">Katso lämpötilat ↓</a>'}</header>`;
+    return [g.slug,`${head}
+<body>
+  ${renderHeader("/artikkelit/")}
+  <main id="sisalto" class="article-shell article-shell-wide decisions">
+    ${renderBreadcrumbs(g.name,'<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>')}
+    ${g.sides ? heading+pairContent(g,env) : `<div class="month-top">${heading}${renderImage(photo,{eager:true})}</div>${monthContent(g)}`}
+  </main>
+  ${renderFooter()}${g.sides?'<script type="module" src="/assets/season.mjs"></script>':""}
+</body>
+</html>
+`.replace(/[ \t]+$/gm,"")];
+  });
+}
+
+export function directoryChoices() {
+  const section = (id,title,items) => `<section id="${id}"><h2>${title}</h2><ul class="guide-directory-grid" role="list">
+    ${items.map(g=>`<li>${toGuide(g)}<p>${g.teaser}</p></li>`).join("")}
+  </ul></section>`;
+  return `<nav class="guide-jumps" aria-label="Opasaiheet"><a href="#kohdevertailut">Kohdevertailut</a><a href="#talvikuukaudet">Talvi ja kevät</a><a href="#matkan-suunnittelu">Matka ja reitit</a><a href="#costa-blanca-oppaat">Costa Blanca</a><a href="#lisaa-oppaita">Pidempi matka</a></nav>
+  ${section("kohdevertailut","Kumpi kohde sopii sinulle?",pairs)}
+  ${section("talvikuukaudet","Alkuvuosi kuukausittain",months)}`;
+}
+
+export function winterContent() {
+  return `<section class="guide-block winter-guide" id="talvivertailu">
+    <p class="eyebrow">Marras–maaliskuu · 24 kohdetta</p>
+    <h2>Missä Espanjassa on lämpimintä talvella?</h2>
+    <p>Joulukuussa päivän ylin lämpötila on keskimäärin korkein Almerían lentoasemalla (17,9 °C). Tammikuussa kärjessä on Alicante (17 °C). Leudoimmat tammikuun yöt ovat Cádizissa, missä yön alin on keskimäärin 9,4 °C. Vertailu kattaa kahdeksan sääasemaa Manner-Espanjassa.</p>
+    <nav class="guide-jumps" aria-label="Kuukausioppaat">${months.map(toGuide).join("")}</nav>
+    <h3>Missä Espanjassa on edullisinta talvehtia?</h3>
+    <p>Vertailun alin vuokraindeksi on Águilasissa (8,3 €/m²/kk). Seuraavana on Roquetas de Mar (9,2 €/m²/kk). Pyydä talviasunnosta erillinen tarjous. Lämmitys, siivous ja päivittäiset matkat voivat muuttaa järjestystä.</p>
+    ${climate(trips.map(t=>t.id),1,"winter","Monella kohteella on sama sääasema. Murcian asema on sisämaassa. Mar Menorin luvut kuvaavat Välimeren puolta. Huelvan ja Murcian kohdalla meriluku on lähirannikolta.")}
+    <details class="shoulder"><summary>Marraskuu vai joulukuu?</summary><p>Alicantessa päivän ylin laskee marraskuun 20,5 asteesta joulukuun 17,7 asteeseen. Myös meri viilenee 18,9 asteesta 16,3 asteeseen. Málagan lentoasemalla kumpanakin kuukautena sataa keskimäärin 100 mm.</p>
+    <p>Jos pidät pitkistä ulkoilupäivistä, aloita talvi jo marraskuussa. Joulukuun majoitusta valitessa kannattaa kysyä erikseen olohuoneen ja makuuhuoneen lämmityksestä. <a href="/kohteet/alicante/?kuukausi=11&amp;vertaa=12#kuukausivertailu">Vertaa kuukausia Alicantessa</a>.</p></details>
+    <div class="season-next"><a href="/artikkelit/fuengirola-vai-torrevieja/">Fuengirola vai Torrevieja?</a><a href="/artikkelit/costa-blanca-vai-costa-calida/">Costa Blanca vai Costa Cálida?</a><a href="#budjetti">Kuukauden kulut</a></div>
+  </section>`;
+}
