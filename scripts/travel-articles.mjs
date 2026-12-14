@@ -112,7 +112,8 @@ export const travelArticles = [
         id: "paluumatka",
         heading: "Tarkista myös paluuvuoro",
         html: `<p>Hae Torrevieja–lentoasema omalle päivällesi. Laske mukaan matka majoituksesta asemalle ja lentoyhtiön suosittelema saapumisaika terminaaliin. Jos ensimmäinen vuoro ei ehdi aamulentoon, varaa muu kyyti jo ennen lähtöpäivää.</p>
-        <p>Kaupungin asematiedoissa kerrotaan, että paluusuunnan lippuja myydään ennakkoon Torreviejan asemalla. Käytä <a href="https://regular.autobusing.com/venta?empresa=costa-azul&amp;locale=es">liikennöitsijän hakua</a> vuorojen ja saatavuuden varmistamiseen. Jos haluat järjestää myös muut matkat ilman vuokra-autoa, katso <a href="/espanja-ilman-autoa/">autottoman Espanjan opas</a>.</p>`,
+        <p>Kaupungin asematiedoissa kerrotaan, että paluusuunnan lippuja myydään ennakkoon Torreviejan asemalla. Käytä <a href="https://regular.autobusing.com/venta?empresa=costa-azul&amp;locale=es">liikennöitsijän hakua</a> vuorojen ja saatavuuden varmistamiseen. Jos haluat järjestää myös muut matkat ilman vuokra-autoa, katso <a href="/espanja-ilman-autoa/">autottoman Espanjan opas</a>.</p>
+        <p>Jos lentosi viivästyi tai peruuntui, voit selvittää korvausmahdollisuutta erillisen palvelun kautta. <a href="https://addrevenue.io/t?a=984862&amp;c=3473446&amp;m=FI" rel="sponsored">Mainoslinkki · Peruutetut Lennot · Tarkista lentosi</a>.</p>`,
       },
     ],
   },
