@@ -87,7 +87,7 @@ export const costaBlancaArticles = [
         id: "kaksi-paivaa",
         heading: "Kaksi päivää kävellen ja ratikalla",
         html: `<ol class="numbered-list">
-          <li><strong>Keskusta ja ranta.</strong> Aloita Mercado Centralilta ja jatka Explanadan kautta satamaan ja Postiguetille. Jos haluat Santa Bárbaran linnaan samana päivänä, tarkista erikseen ylös kulkeva hissi tai valitse kävelyreitti, jonka nousu sopii seurueelle. <a href="https://alicanteturismo.com/en/santa-barbara-castle/">Linna ja rantareitti</a></li>
+          <li><strong>Keskusta ja ranta.</strong> Aloita Mercado Centralilta ja jatka Explanadan kautta satamaan ja Postiguetille. Jos haluat Santa Bárbaran linnaan samana päivänä, tarkista erikseen ylös kulkeva hissi tai valitse kävelyreitti, jonka nousu sopii seurueelle. <a href="https://alicanteturismo.com/en/santa-barbara-castle/">Linna ja rantareitti</a> · <a href="/kohteet/alicante/#alicante-paivassa">Alicante päivässä – kolme kävelyreittiä kartalla</a></li>
           <li><strong>San Juan tai El Campello.</strong> Valitse yksi kohde niin, että rannalle jää aikaa ilman ylimääräistä vaihtoa. Selvitä paluuvuoro ennen rantapäivää ja päätä sen mukaan, syötkö rannan tuntumassa vai keskustassa. <a href="https://www.tramalacant.es/ca/consulta-horaris-i-planificador/">TRAMin reittihaku</a></li>
         </ol>
         <p>Jos sinulla on kolmas päivä, tee Benidormin-retki omana päivänään. Jos taas yövyt San Juanissa ja haluat kaupunkiin vain kerran, tee kauppahalli, Explanada ja vanhakaupunki samalla käynnillä. <a href="/kohteet/benidorm/">Benidormin kohdeprofiili</a></p>`,

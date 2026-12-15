@@ -118,6 +118,19 @@ assert.match(carFreeGuideHtml, /Finavian talvikauden 2026–2027 reittilistassa/
 assert.match(carFreeGuideHtml, /kohteet varmistetuiksi 8\.10\.2026/);
 assert.match(carFreeGuideHtml, /Alicante-Elche Miguel Hernández/);
 assert.match(carFreeGuideHtml, /aria-label=\"24 kohteen käveltävyys-, joukkoliikenne- ja lentoasemavertailu\"/);
+const alicanteHtml = readFileSync(path.join(publicRoot, "kohteet/alicante/index.html"), "utf8");
+const walks = [...alicanteHtml.matchAll(/class="alc-map" href="([^"]+)"/g)];
+assert.equal(walks.length,3);
+for (const [i, [,href]] of walks.entries()) {
+  const url = new URL(href.replaceAll("&amp;","&"));
+  assert.equal(url.hostname,"www.google.com");
+  assert.equal(url.searchParams.get("travelmode"),"walking");
+  assert.equal(url.searchParams.get("waypoints").split("|").length,i===0?1:2);
+  assert.match(url.searchParams.get(i===2?"origin":"destination"),/Postiguet/);
+}
+for (const anchor of ["alicante-paivassa","santa-barbara","saapuminen","majoitusalueet","tekemista"]) {
+  assert.ok(alicanteHtml.includes(`id="${anchor}"`));
+}
 const alicanteTorreviejaGuideHtml = readFileSync(path.join(publicRoot, "alicante-vai-torrevieja", "index.html"), "utf8");
 assert.match(alicanteTorreviejaGuideHtml, /Linjojen 1, 2 ja 8 muutokset tulivat voimaan 2\.11\.2026/);
 assert.match(alicanteTorreviejaGuideHtml, /alicanteturismo\.com\/en\/public-transport/);

@@ -1,6 +1,7 @@
 import { laManga } from "./la-manga.mjs";
 import { marinaGuides } from "./marina-alta.mjs";
 import { guardamar } from "./guardamar.mjs";
+import { alicanteDay } from "./alicante-day.mjs";
 import { cartagenaDay } from "./cartagena-day.mjs";
 import { winterBaseGuide, winterBaseProfiles } from "./costa-almeria-map.mjs";
 import { lodging, marMenorStayProfiles, relatedForPlace } from "./holiday-choices.mjs";
@@ -527,7 +528,9 @@ function renderTravelGuide(record, guide, accommodation) {
   const areas = guide.areas.map(([name, text], index) => `<article id="majoitus-${index + 1}"><h3>${escapeHtml(name)}</h3><p>${escapeHtml(text)}</p></article>`).join("");
   const days = guide.days.map(([name, text], index) => `<li><strong>${index === 2 ? "Lisäpäivä" : `Päivä ${index + 1}`} · ${escapeHtml(name)}</strong><p>${escapeHtml(text)}</p></li>`).join("");
   const seasons = guide.seasons.map((text) => `<li>${escapeHtml(text)}</li>`).join("");
-  const arrivalLink = record.id === "torrevieja"
+  const arrivalLink = record.id === "alicante"
+    ? 'Jatkatko muualle? Tarkista ensin suora bussi <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Torreviejaan</a> tai <a href="/kohteet/benidorm/">Benidormiin</a>. '
+    : record.id === "torrevieja"
     ? '<a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Katso lentoasemabussin liput, pysäkit ja paluumatka</a>. '
     : "";
   return `<section class="destination-profile-section" aria-labelledby="majoitusalueet">
@@ -540,7 +543,8 @@ function renderTravelGuide(record, guide, accommodation) {
       </section>
       <section class="destination-profile-section" aria-labelledby="tekemista">
         <div class="section-heading"><h2 id="tekemista">Mitä tehdä 2–3 päivässä?</h2></div>
-        <ul class="numbered-list">${days}</ul>
+        <ul class="numbered-list">${days}</ul>${record.id === "alicante" ? `
+        <p><a href="#alicante-paivassa">Valitse ensimmäisen päivän kävelyreitti</a> · <a href="/artikkelit/alicante-ilman-autoa/#kaksi-paivaa">Suunnittele retket ilman autoa</a> · <a href="https://www.tramalacant.es/ca/consulta-horaris-i-planificador/">Hae TRAMin paluuvuoro</a></p>` : ""}
         <p class="small-note">${renderTravelSources(guide.daySources)}</p>${record.id === "malaga" ? `
         <p>Jos aiot käydä samalla myös Gibralfaron linnassa, katso yhteislipun ajantasainen hinta. <a href="https://alcazabaygibralfaro.malaga.eu/es/visitas/horarios-y-tarifas/index.html">Alcazaban ja Gibralfaron viralliset hinnat ja aukioloajat</a>.</p>` : ""}
       </section>
@@ -599,7 +603,7 @@ function renderProfile(record) {
         <p>Etsitkö loma-asuntoa? ${accommodationLink}.</p>`
     : "";
   const localGuide = costaBlancaArticles.find(({ destinationId }) => destinationId === record.id);
-  const dayGuide = { ...marinaGuides, "la-manga-del-mar-menor": laManga, cartagena: cartagenaDay, "guardamar-del-segura": guardamar }[record.id];
+  const dayGuide = { alicante: { ...travelGuide, ...alicanteDay }, ...marinaGuides, "la-manga-del-mar-menor": laManga, cartagena: cartagenaDay, "guardamar-del-segura": guardamar }[record.id];
   const page = dayGuide ?? travelGuide ?? record.profilePage;
   const winterBase = winterBaseProfiles[record.id];
   const stayProfile = marMenorStayProfiles[record.id];

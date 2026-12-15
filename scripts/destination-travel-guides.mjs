@@ -3,28 +3,28 @@ export const travelGuideSourcesCheckedOn = "28.11.2026";
 
 export const destinationTravelGuides = new Map(Object.entries({
   alicante: {
-    title: "Alicante – nähtävyydet, rannat ja majoitus | Espanjaopas",
-    description: "Valitse Alicanten keskusta tai Playa de San Juan. Katso mitä tehdä 2–3 päivässä, miten pääset kentältä ja milloin kannattaa matkustaa.",
-    introduction: "Alicantessa voi kävellä vanhastakaupungista Postiguetin rannalle samana aamuna. Jos loman pääasia on leveä hiekkaranta, harkitse Playa de San Juania ja varaa keskustakäynteihin aikaa.",
+    title: "Alicante – nähtävyydet, päiväreitit ja rannat | Espanjaopas",
+    description: "Mitä tehdä Alicantessa päivässä? Avaa kävelyreitti kartalla, löydä Santa Bárbaran linnan hissi ja vertaa keskustaa, Postiguetia ja Playa de San Juania.",
+    introduction: "Kahdessa tunnissa ehdit kävellä Explanadan palmujen alta vanhaankaupunkiin ja Postiguetin rannalle. Jos haluat nähdä sataman myös Santa Bárbaran linnasta, varaa vähintään puoli päivää.",
     areas: [
-      ["Keskusta ja vanhakaupunki", "Ensimmäiselle kaupunkilomalle valitsisin keskustan. Kauppahalli, Santa Cruzin kujat ja Explanadan rantakatu sopivat samaan kävelypäivään. Lucerosin seutu on käytännöllinen, jos aiot käyttää raitiotietä rannikkoretkillä."],
-      ["Postiguet ja sataman seutu", "Hyvä tukikohta, jos haluat käydä rannalla kesken kaupunkipäivän. Tarkista majoituksen ja rannan välinen reitti kartalta, jos osoite on Benacantilin rinteen puolella."],
-      ["Playa de San Juan", "Valitse tämä, jos haluat aloittaa päivän rannalta. San Juan on erillinen rantavyöhyke, joten katso pysäkki ja paluuyhteys keskustasta, jos aiot viettää siellä iltoja."],
+      ["Keskusta ja vanhakaupunki", "Jos haluat kävellä illalliselta kotiin vanhankaupungin kujia pitkin, etsi majoitusta raatihuoneen läheltä. Usealle päiväretkelle lähtevän kannattaa katsoa myös Lucerosin aukion ympäristöä. Sieltä lähtevät ratikat El Campelloon ja Benidormiin."],
+      ["Postiguet ja sataman seutu", "Täällä voit käydä aamu-uinnilla ennen kaupunkikierrosta. Katso kartalta, onko majoitus lähellä rantakatua vai ylempänä Benacantilin rinteellä. Lyhyt matka voi tarkoittaa monta porrasta."],
+      ["Playa de San Juan", "Valitse pitkä hiekkaranta, jos vietät useimmat päivät veden äärellä. Avenida de Nizan varrella on ravintoloita. Linjalla 5 pääset Plaza de La Coruñalta Postiguetille. Tarkista viimeinen paluuvuoro, jos aiot syödä illalla keskustassa."],
     ],
     areaSources: [
       ["Alicanten kävelykartta", "https://alicanteturismo.com/wp-content/uploads/2025/04/Rutas-a-pie-por-Alicante-2025.pdf"],
       ["Postiguet", "https://alicanteturismo.com/playas/playa-del-postiguet/"],
       ["Playa de San Juan", "https://alicanteturismo.com/playas/playa-de-san-juan/"],
     ],
-    arrival: "Alicante–Elchen lentoasemalta pääset keskustaan C6-bussilla. Jos jatkat Playa de San Juanille, tarkista vaihto TRAMiin ja lähin pysäkki majoituksen osoitteella. Myöhään saapuessa katso viimeinen jatkoyhteys ennen varausta.",
+    arrival: "Ota Alicante–Elchen lentoasemalta C6-bussi keskustaan. Jää pois Renfen asemalla, jos jatkat junalla. Playa de San Juanille pääset vaihtamalla Lucerosin aukiolla raitiovaunuun. Tarkista osoitteen perusteella, sopiiko linja 3 vai 4 paremmin.",
     arrivalSources: [
       ["Aenan kenttäbussit", "https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html"],
       ["TRAM d’Alacant", "https://www.tramalacant.es/"],
     ],
     days: [
-      ["Kauppahalli, Santa Cruz ja linna", "Aloita Mercado Centralista, jatka vanhankaupungin kautta Santa Bárbaran linnaan ja laskeudu Postiguetin tai Explanadan suuntaan. Jos jyrkkä nousu ei sovi, tarkista linnan hissi tai pikkubussi."],
-      ["Ranta tai museopäivä", "Varaa Playa de San Juanille oma puolikas päivä. Sateella tai kuumimpaan aikaan keskustan MACA tai arkeologinen museo MARQ toimii vaihtoehtona."],
-      ["El Campellon rannikko", "Kokeile TRAM-retkeä El Campelloon. Tarkista paluuvuoro ennen lähtöä, jos jäät syömään illalla."],
+      ["Alicanten nähtävyydet jalan", "Jos kauppahalli on auki, aloita aamu Mercado Centralista. Jatka Santa Cruzin kujille tai valitse loivempi reitti Explanadan kautta. Käy linnassa ennen kuin asetut rannalle."],
+      ["Ranta tai museopäivä", "Lähde Puerta del Marista linjalla 5 Playa de San Juanille ja jää lounaalle Avenida de Nizalle. Sadepäivänä voit tutustua nykytaiteeseen MACAssa tai arkeologiaan MARQissa."],
+      ["El Campellon rannikko", "Lähde Lucerosin asemalta linjalla 3 El Campelloon. Jos haluat mieluummin nähdä Benidormin, valitse linja 1. Varaa retkeen oma päivä ja katso paluuvuoro etukäteen."],
     ],
     daySources: [
       ["Alicanten linnareitti ja museot", "https://alicanteturismo.com/wp-content/uploads/2025/04/Rutas-a-pie-por-Alicante-2025.pdf"],
