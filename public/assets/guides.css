@@ -60,6 +60,14 @@ body :is(.month-ideas,.stay-areas) article a { margin-top:auto; font-size:.96rem
 body .stay-areas h3 {margin:.2rem 0;}
 body .stay-areas p {margin:.5rem 0 1rem;}
 body .winter-guide {margin-block:2rem;}
+body .winter-guide .mar-menor-choices>h3 { margin:.15rem 0 .65rem; color:#103c43; font-size:clamp(1.35rem,2.2vw,1.65rem); }
+body .winter-guide .mar-menor-choices>p:not(.eyebrow) { max-width:76ch; }
+body .winter-guide .mar-menor-choice-grid { margin:1rem 0; }
+body .winter-guide .mar-menor-choice-grid .comparison-column { padding:1.05rem 1.2rem; border-color:#cedbd3; background:#fffefa; }
+body .winter-guide .mar-menor-choice-grid h4 { margin:0 0 .45rem; color:#133b41; font:650 1.1rem/1.3 "Segoe UI",system-ui,sans-serif; }
+body .winter-guide .mar-menor-choice-grid p { margin:0; color:#4b5d54; }
+body .winter-guide .mar-menor-links { display:flex; flex-wrap:wrap; gap:.3rem 1.2rem; margin:.8rem 0 0; }
+body .winter-guide .mar-menor-links a { color:#174f54; font-weight:650; text-underline-offset:.2em; }
 @media (max-width:780px){
   body :is(.split-places,.month-top,.decision-story) { grid-template-columns:minmax(0,1fr); }
   body .month-top .destination-profile-photo :is(picture,img){ aspect-ratio:2.2; }

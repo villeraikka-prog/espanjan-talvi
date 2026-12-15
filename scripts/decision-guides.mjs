@@ -119,6 +119,26 @@ export function directoryChoices() {
   ${section("talvikuukaudet","Alkuvuosi kuukausittain",months)}`;
 }
 
+const marMenorOptions = [
+  ["cartagena", "Cartagena", "Sopii kaupunkipäiviin, satamaan ja nähtävyyksille. Cala Cortinaan kannattaa suunnitella erillinen rantaretki."],
+  ["los-alcazares", "Los Alcázares", "Sopii pitkille kävelyille Mar Menorin rantapromenadilla. Valitse keskusta tai Los Narejos sen mukaan, missä asioit päivittäin."],
+  ["san-pedro-del-pinatar", "San Pedro del Pinatar", "Sopii Lo Pagánin rannan ja Salinasin luontoreittien yhdistämiseen. Keskusta ja rantakorttelit ovat erillään, joten majapaikan sijainti ratkaisee."],
+  ["la-manga-del-mar-menor", "La Manga del Mar Menor", "Sopii, jos haluat valita Mar Menorin ja Välimeren rannoista. Pitkällä niemellä tarkka osoite vaikuttaa etäisyyksiin ja bussin käyttöön."],
+];
+
+function marMenorChoiceContent() {
+  return `<section class="guide-block mar-menor-choices" id="mar-menor" aria-labelledby="mar-menor-heading">
+    <p class="eyebrow">Costa Cálida · talviarki</p>
+    <h3 id="mar-menor-heading">Mikä Mar Menorin kohde sopii talveksi?</h3>
+    <p>Cartagena, Los Alcázares, San Pedro del Pinatar ja La Manga ovat lähellä toisiaan, mutta arki ja rantayhteydet eroavat. Valitse tukikohta sen mukaan, mihin haluat päästä kävellen ja kuinka usein aiot liikkua bussilla.</p>
+    <div class="comparison-grid mar-menor-choice-grid">
+      ${marMenorOptions.map(([id, name, copy]) => `<article class="comparison-column"><h4><a href="/kohteet/${id}/">${name}</a></h4><p>${copy}</p></article>`).join("")}
+    </div>
+    <p class="season-note">Kuvaukset tiivistävät kohdeprofiilien majoitusalueita, talviarkea ja liikkumista. Tarkista reitit ja vuorot liikennöitsijältä ennen matkaa.</p>
+    <p class="mar-menor-links"><a href="/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/">Los Alcázares vai San Pedro del Pinatar?</a><a href="/artikkelit/costa-blanca-vai-costa-calida/">Costa Blanca vai Costa Cálida?</a></p>
+  </section>`;
+}
+
 export function winterContent() {
   return `<section class="guide-block winter-guide" id="talvivertailu">
     <p class="eyebrow">Marras–maaliskuu · 24 kohdetta</p>
@@ -130,6 +150,7 @@ export function winterContent() {
     ${climate(trips.map(t=>t.id),1,"winter","Monella kohteella on sama sääasema. Murcian asema on sisämaassa. Mar Menorin luvut kuvaavat Välimeren puolta. Huelvan ja Murcian kohdalla meriluku on lähirannikolta.")}
     <details class="shoulder"><summary>Marraskuu vai joulukuu?</summary><p>Alicantessa päivän ylin laskee marraskuun 20,5 asteesta joulukuun 17,7 asteeseen. Myös meri viilenee 18,9 asteesta 16,3 asteeseen. Málagan lentoasemalla kumpanakin kuukautena sataa keskimäärin 100 mm.</p>
     <p>Jos pidät pitkistä ulkoilupäivistä, aloita talvi jo marraskuussa. Joulukuun majoitusta valitessa kannattaa kysyä erikseen olohuoneen ja makuuhuoneen lämmityksestä. <a href="/kohteet/alicante/?kuukausi=11&amp;vertaa=12#kuukausivertailu">Vertaa kuukausia Alicantessa</a>.</p></details>
+    ${marMenorChoiceContent()}
     <div class="season-next"><a href="/artikkelit/fuengirola-vai-torrevieja/">Fuengirola vai Torrevieja?</a><a href="/artikkelit/costa-blanca-vai-costa-calida/">Costa Blanca vai Costa Cálida?</a><a href="#budjetti">Kuukauden kulut</a></div>
   </section>`;
 }

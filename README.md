@@ -39,7 +39,7 @@ Oppaiden sisältöä ylläpidetään tiedostoissa `scripts/travel-articles.mjs` 
 - `/artikkelit/costa-de-almeria-ilman-autoa/` — viisi karttanäkymää ja 13 kohdemerkkiä. Karttapohjat IGN / Sistema Cartográfico Nacional, CC BY 4.0, WMS `IGNBaseTodo`, EPSG:4326. Rajaukset ovat tiedostossa `scripts/costa-almeria-map.mjs`.
 - `/budjetti/` — selaimessa toimiva henkilökohtainen laskuri 1–2 matkustajalle ja 1–6 kuukaudelle; kulukentät ovat aluksi tyhjiä. Käyttäjä voi halutessaan kokeilla kuvitteellista esimerkkiä tyhjässä laskurissa.
 - `/elinkustannukset/` — alueelliset ja kansalliset elinkustannusindikaattorit sekä vuokraindeksit; ei kokonaistulos-pistemäärää.
-- `/talvehtiminen-espanjassa/` — 1–6 kuukauden suunnittelupolku, aikajana, talvikodin tarkistus, liikkuminen sekä viranomaislinkit.
+- `/talvehtiminen-espanjassa/` — 1–6 kuukauden suunnittelupolku, 24 kohteen talvivertailu, Mar Menorin neljän kohteen arjen valinta, talvikodin tarkistus, liikkuminen sekä viranomaislinkit.
 - `/artikkelit/` — matkaoppaiden hakemisto. Hakemistossa on Costa Blancan alueopas sekä omat oppaat Alicantessa liikkumiseen ja Torreviejan majoitusalueisiin. Touko- ja syyskuun oppaiden ilmastotaulukot muodostuvat samoista AEMET- ja NOAA/OISST-aineistoista kuin etusivun vertailu.
 - `/espanja-ilman-autoa/` — 24 kohteen toimituksellinen käveltävyys-, joukkoliikenne- ja lentoasemalähteiden vertailu ilman yhdistettyä autottomuuspistettä.
 - `/alicante-vai-torrevieja/` — syventävä kahden Costa Blancan kaupungin päätösopas.
