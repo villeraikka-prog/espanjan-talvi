@@ -1,0 +1,49 @@
+.cost-page-heading .page-date a {display:inline-flex;align-items:center;min-height:44px;color:#ffefc9;text-underline-offset:.2em}
+#ruokakori,#suomi,#kulut {scroll-margin-top:6rem}
+.basket {padding:clamp(1rem,3vw,2rem);background:#fffdf9;border:1px solid #d5dacd;border-radius:1rem}
+.basket h3 {margin:0;font:500 clamp(1.45rem,3vw,2rem)/1.18 Georgia,serif;color:#153f42}
+.basket p {max-width:76ch;margin:.7rem 0}
+.basket fieldset {border:0;padding:0;min-width:0;margin:1.2rem 0}
+.basket legend {font-weight:750;color:#164b48;padding:0}
+.basket-buttons {display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem}
+.basket-buttons button {cursor:pointer;background:white;border:1px solid #71948e;color:#154845;border-radius:2rem;font:600 .94rem/1.3 system-ui;min-height:44px;padding:.55rem 1rem}
+.basket-buttons button[aria-pressed=true] {color:white;background:#154845}
+.basket-buttons button:hover {box-shadow:0 0 0 2px #629288}
+.basket-items,.basket-totals,.food-diff {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;align-items:end}
+.basket-items label {font-size:.94rem;font-weight:650;line-height:1.35;color:#234345;min-width:0}
+.basket-items input {display:block;margin-top:.4rem;border:1px solid #8da49e;border-radius:.45rem;padding:.65rem;background:white;color:#163f42;font:1rem/1.4 system-ui;width:100%;min-width:0;min-height:46px}
+.basket-items [aria-invalid=true] {border:2px solid #973717}
+#basket-error {color:#96341b;font-weight:650}
+#basket-error:empty {display:none}
+.basket-totals,.food-diff {align-items:stretch;gap:.45rem}
+.basket-totals div,.food-diff div {display:flex;flex-direction:column;justify-content:space-between;padding:1rem;border-radius:.6rem;background:#e5f1eb;color:#174e4b}
+.basket-totals div:first-child {background:#12474b;color:white}
+.basket-totals span,.food-diff dt {font-size:.95rem;font-weight:650;line-height:1.35}
+.basket-totals strong,.food-diff dd {font:600 clamp(1.25rem,2.4vw,1.8rem)/1.3 Georgia,serif;margin:.35rem 0 0}
+.food-diff {grid-template-columns:repeat(3,minmax(0,1fr))}
+.food-diff div:last-child {color:#83381e;background:#faeadd}
+.basket-prices,.basket-method {margin:1rem 0}
+.basket-prices summary,.basket-method summary {cursor:pointer;padding:.8rem 0;font-weight:700;color:#184846}
+@media(max-width:900px){
+ .basket-items,.basket-totals {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cost-page .cost-food-table {display:block;min-width:0}
+ .cost-food-table caption,.cost-food-table tbody,.cost-food-table tbody th {display:block;width:100%;min-width:0}
+ .cost-food-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .cost-food-table tbody tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px}
+ .cost-food-table tbody th {grid-column:1/-1;background:#e0ede6}
+ .cost-food-table .cost-food-definition {max-width:100%}
+ .cost-page .cost-food-table td {display:block;min-width:0;padding:.6rem}
+ .cost-food-table td::before {content:attr(data-region);font-size:.84rem;font-weight:650;color:#23504c}
+ .cost-food-table .cost-food-cell-index {font-size:.78rem;white-space:normal}
+ .cost-food-table .cost-food-cell-price {font-weight:650}
+}
+@media(max-width:600px){
+ .food-diff {grid-template-columns:1fr}
+ .basket-items {gap:.7rem}
+ .basket-totals div {padding:.7rem}
+ .basket-totals span,.basket-items label {font-size:.87rem}
+ .basket-buttons button {font-size:.84rem;padding:.45rem .6rem}
+}
+.basket h4 {margin:1rem 0 .55rem;font-size:1.04rem;color:#153f42}
+.basket-totals strong {overflow-wrap:anywhere}
+.cost-food-table .cost-food-cell-index {color:#82421f}

@@ -195,42 +195,58 @@ function externalLink(label, url) {
   return link;
 }
 
-function formatFoodPrice(value) {
-  return value.toLocaleString("fi-FI", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
-}
+export const sampleBasket = { eggs:6, milk:1, bread:0.5, meat:0.5, fish:0.25, "fresh-fruit":1, "fresh-vegetables":1, legumes:0.25 };
 
-function formatFoodIndex(value) {
-  return value.toLocaleString("fi-FI", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-}
-
-export function renderMapaFoodTable(tbody, caption) {
-  if (!tbody) return;
-  tbody.replaceChildren();
-  if (caption) caption.textContent = `MAPA-kotitalousostojen keskihinnat · ${MAPA_FOOD_PERIOD}`;
-
-  for (const product of MAPA_FOOD_PRODUCTS) {
-    const row = element("tr");
-    row.dataset.productId = product.id;
-    row.dataset.sourceRow = product.sourceRow;
-
-    const label = element("th", "", product.name);
-    label.scope = "row";
-    label.append(element("small", "", `${product.unit} · ${product.sourceRow}`));
-    label.append(element("span", "cost-food-definition", product.definition));
-    row.append(label);
-
-    for (const region of MAPA_FOOD_REGIONS) {
-      const metrics = calculateMapaFoodMetrics(product, region);
-      const cell = element("td");
-      cell.dataset.average = String(metrics.average);
-      cell.dataset.index = formatFoodIndex(metrics.index).replace(",", ".");
-      cell.append(element("span", "cost-food-cell-price", `${formatFoodPrice(metrics.average)} ${product.unit}`));
-      const indexClass = region === "España" ? "cost-food-cell-index cost-food-baseline" : "cost-food-cell-index";
-      cell.append(element("span", indexClass, `${formatFoodIndex(metrics.index)} · Espanja = 100`));
-      row.append(cell);
+export function basketTotals(amounts) {
+  return MAPA_FOOD_REGIONS.map(region => {
+    let total = 0;
+    for (const product of MAPA_FOOD_PRODUCTS) {
+      const quantity = amounts[product.id];
+      if (!Number.isFinite(quantity) || quantity < 0 || quantity > 999 ||
+          (product.id === "eggs" && !Number.isInteger(quantity))) throw new RangeError(product.id);
+      total += quantity * calculateMapaFoodMetrics(product,region).average;
     }
-    tbody.append(row);
+    return Math.round(total*100)/100;
+  });
+}
+
+export const euro = value => value.toLocaleString("fi-FI",{style:"currency",currency:"EUR"});
+
+function enableBasket(box) {
+  if (!box) return;
+  const inputs = [...box.querySelectorAll("input")];
+  const outputs = [...box.querySelectorAll("[data-sum]")];
+  const buttons = [...box.querySelectorAll("[data-size]")];
+  const error = box.querySelector("#basket-error");
+  function update() {
+    const amounts = {};
+    let issue = "";
+    for (const field of inputs) {
+      const id = field.dataset.item;
+      const raw = field.value.trim();
+      const value = Number(raw.replace(",","."));
+      const valid = !raw || (value <= 999 && (id === "eggs" ? /^\d+$/ : /^\d+(?:[.,]\d{1,3})?$/).test(raw));
+      field.setAttribute("aria-invalid",String(!valid));
+      if (!valid && !issue) issue = id === "eggs" ? "Anna munien määrä kokonaislukuna väliltä 0–999." : "Anna määrä väliltä 0–999 enintään kolmen desimaalin tarkkuudella.";
+      amounts[id] = value;
+    }
+    error.textContent = issue;
+    const totals = issue ? [] : basketTotals(amounts);
+    outputs.forEach((output,i)=>output.textContent = issue ? "—" : euro(totals[i]));
+    buttons.forEach(button=>button.setAttribute("aria-pressed",String(!issue && inputs.every(field=>
+      amounts[field.dataset.item] === sampleBasket[field.dataset.item]*Number(button.dataset.size)))));
   }
+  for (const button of buttons) button.addEventListener("click",()=>{
+    for (const field of inputs) {
+      const amount = sampleBasket[field.dataset.item]*Number(button.dataset.size);
+      field.value = amount ? String(amount).replace(".",",") : "";
+    }
+    update();
+  });
+  box.querySelector("fieldset").disabled = false;
+  box.addEventListener("input",update);
+  window.addEventListener("pageshow",update);
+  update();
 }
 
 function appendMetric(parent, label, value, detail) {
@@ -335,7 +351,7 @@ function renderAirportOptions(container, select, record) {
 }
 
 if (typeof document !== "undefined") {
-  renderMapaFoodTable(document.getElementById("cost-food-rows"), document.getElementById("cost-food-caption"));
+  enableBasket(document.getElementById("ruokakori"));
   const selector = document.getElementById("cost-destination");
   const airportSelect = document.getElementById("cost-airport");
   const rentOutput = document.getElementById("cost-housing-result");

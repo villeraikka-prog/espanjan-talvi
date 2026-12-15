@@ -60,7 +60,7 @@ import {
   FOOD_PRICE_LEVEL,
   HUELVA_ORDINARY_SINGLE_FARE,
   MAPA_FOOD_PERIOD,
-  MAPA_FOOD_PRODUCTS,
+  MAPA_FOOD_PRODUCTS, basketTotals, sampleBasket,
   MAPA_FOOD_REGIONS,
   MAPA_FOOD_REGION_DESTINATIONS,
   NATIONAL_RENT_BENCHMARK,
@@ -1551,17 +1551,22 @@ for (let productIndex = 0; productIndex < expectedMapaFoodProducts.length; produ
 }
 const foodTable = costPageHtml.match(/<table id="cost-food-table"[\s\S]*?<\/table>/i)?.[0];
 assert.ok(foodTable, "Cost page needs the MAPA regional food comparison table");
-assert.ok(foodTable.includes('<caption id="cost-food-caption"></caption>') && foodTable.includes('<tbody id="cost-food-rows">'), "Food table rows and caption must be rendered from the single JavaScript data source");
-assert.ok(!/data-product-id=/.test(foodTable), "Food prices must not be duplicated as manually maintained HTML rows");
-const foodRenderer = costModule.match(/export function renderMapaFoodTable\([\s\S]*?\n\}/)?.[0];
-assert.ok(foodRenderer && !foodRenderer.includes("cost-destination"), "MAPA table rendering must be independent of the selected destination");
-assert.ok(costModule.includes("renderMapaFoodTable") && costModule.includes("calculateMapaFoodMetrics"), "The cost module must render and calculate MAPA products from raw values");
+assert.equal((foodTable.match(/data-product-id=/g) ?? []).length,8);
+assert.equal((foodTable.match(/data-region=/g) ?? []).length,32);
+assert.deepEqual(basketTotals(sampleBasket),[16.23,16.04,15.92,15.57]);
+assert.throws(()=>basketTotals({...sampleBasket, eggs:0.5}),RangeError);
+for (const bad of [NaN,Infinity,-1,1000]) assert.throws(()=>basketTotals({...sampleBasket, milk:bad}),RangeError);
+const emptyBasket = Object.fromEntries(MAPA_FOOD_PRODUCTS.map(p=>[p.id,0]));
+assert.deepEqual(basketTotals(emptyBasket),[0,0,0,0]);
+assert.deepEqual(basketTotals({...emptyBasket,milk:1}),[0.97,0.99,1.02,0.96]);
+const {execFileSync: verifyFood} = await import("node:child_process");
+verifyFood(process.execPath,[path.join(publicRoot,"../scripts/generate-food.mjs"),"--check"]);
 assert.ok(!costModule.includes("syyskuu 2025 – elokuu 2026") && !costPageHtml.includes("syyskuu 2025 – elokuu 2026"), "The invalid rolling-period pilot must not be used in the new table");
 assert.ok(costPageHtml.indexOf('aria-labelledby="cost-food-title"') < costPageHtml.indexOf('class="cost-destination-picker"'), "The food table must precede the destination selector");
 assert.ok(costPageHtml.indexOf('class="cost-food-eurostat"') > costPageHtml.indexOf('aria-labelledby="cost-food-title"')
   && costPageHtml.indexOf('class="cost-food-eurostat"') < costPageHtml.indexOf('class="cost-destination-picker"'),
 "Eurostat's national comparison must remain separate after MAPA and before the destination picker");
-for (const phrase of ["MAPA:n kotitalouksien tosiasiallisista ostoista", "itsehallintoalue", "saman alueen tämän sivuston kohteet jakavat saman arvon", "tuotevalikoima", "laatu", "tuotemerkit", "pakkauskoot", "tarjoukset", "painotettua yleistä elintarvikeindeksiä", "henkilökohtaista ruokabudjettia"]) {
+for (const phrase of ["kotitalouksien ostoista", "itsehallintoalue", "saman alueen kaupungit saavat saman hinnan", "tuotevalikoima", "laatu", "tuotemerkit", "pakkauskoot", "tarjoukset", "painotettua yleistä elintarvikeindeksiä", "henkilökohtaista ruokabudjettia"]) {
   assert.ok(costPageHtml.toLocaleLowerCase("fi-FI").includes(phrase.toLocaleLowerCase("fi-FI")), `Cost page must explain MAPA limits: ${phrase}`);
 }
 for (const source of ["https://www.mapa.gob.es/es/alimentacion/temas/consumo-tendencias/panel-de-consumo-alimentario/series-anuales", "2025-datos-anuales-panel-consumo-hogares-base2021_corregido", "2025dic-datos-mensuales-panel-consumo-hogares-ccaa-base2021", "definiciones-y-clasificaciones-panel-hogares-rev-julio2025", "https://www.mapa.gob.es/es/alimentacion/temas/consumo-tendencias/panel-de-consumo-alimentario/metodologia/"]) {
