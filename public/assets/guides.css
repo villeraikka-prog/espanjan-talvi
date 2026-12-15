@@ -136,3 +136,34 @@ body .mar-menor-walks a {
   .ct-routes, .ct-plan { grid-template-columns:minmax(0,1fr); gap:1rem; }
   .ct-day { overflow-wrap:anywhere; }
 }
+
+/* Guardamar */
+.gd-guide { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.25rem,4vw,4rem); margin-block:2rem; }
+.gd-guide h2, .gd-trip h2 { margin:.25rem 0 .7rem; }
+.gd-guide p, .gd-trip p { margin:0 0 .8rem; line-height:1.55; }
+.gd-guide a, .gd-trip a { color:var(--green); font-weight:650; text-underline-offset:.18em; }
+.gd-guide a:hover, .gd-trip a:hover { color:var(--terracotta); }
+.gd-shore, .gd-trip ol { list-style:none; margin:0; padding:0; }
+.gd-shore li { padding-left:1.4rem; position:relative; border-left:3px solid var(--ochre); margin-left:.4rem; }
+.gd-shore li > a { display:inline-flex; gap:.4rem; align-items:center; min-height:44px; font-size:1.08rem; position:relative; }
+.gd-shore li > a::before { content:""; position:absolute; left:calc(-1.4rem - 8px); width:13px; height:13px; background:var(--terracotta); border-radius:50%; box-shadow:0 0 0 4px var(--paper); }
+.gd-shore li p { margin:0; padding-bottom:.8rem; }
+.gd-river { display:block; margin-left:calc(-1.4rem - 9px); padding:.18rem 1.95rem; font-size:.85rem; font-weight:650; color:#154958; background:linear-gradient(95deg,#d5e8e8,transparent); border-radius:.4rem; }
+.gd-guide details { margin:.6rem 0; border:1px solid var(--line); padding:0 1rem; border-radius:.8rem; background:var(--white); }
+.gd-guide details[open] { border-color:var(--sage-link-line); padding-bottom:1rem; background:var(--green-light); }
+.gd-guide summary { cursor:pointer; padding:.9rem 1.6rem .9rem 0; position:relative; list-style:none; font-weight:700; color:var(--green); font-size:1.08rem; }
+.gd-guide summary::-webkit-details-marker { display:none; }
+.gd-guide summary::after { content:"+"; position:absolute; right:0; top:.8rem; font-size:1.35rem; }
+.gd-guide details[open] summary::after { content:"−"; }
+.gd-guide summary span { display:block; font-size:.92rem; font-weight:500; color:var(--ink-soft); margin-top:.22rem; }
+.gd-guide summary b { white-space:nowrap; font-weight:600; }
+.gd-guide .gd-map { display:block; padding:.85rem; margin:1rem 0 .55rem; background:var(--green); color:var(--white); text-align:center; border-radius:.65rem; }
+.gd-guide .gd-map:hover { background:var(--ink); color:var(--white); }
+.gd-trip { padding:clamp(1rem,3vw,2rem); background:var(--paper-deep); border-radius:1rem; margin-bottom:1.5rem; }
+.gd-trip > p { max-width:80ch; }
+.gd-trip ol { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem; margin:1.4rem 0; }
+.gd-trip li { border-top:2px solid var(--ochre); padding-top:.7rem; line-height:1.55; }
+.gd-trip strong { display:block; color:var(--green); margin-bottom:.45rem; }
+@media(max-width:1050px) { .gd-trip ol { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:800px) { .gd-guide { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:600px) { .gd-trip ol { grid-template-columns:minmax(0,1fr); } }

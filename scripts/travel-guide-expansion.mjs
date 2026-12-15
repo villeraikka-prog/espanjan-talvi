@@ -22,7 +22,7 @@ export const costaBlancaArticles = [
       html: `<ul>
           <li><a href="/artikkelit/alicante-ilman-autoa/">Alicante ilman autoa.</a> Keskustasta voit kävellä Postiguetin rannalle ja suunnata Lucerosilta päiväretkelle.</li>
           <li><a href="/artikkelit/torrevieja-majoitusalueet/">Torreviejan majoitusalueet.</a> Valitse keskustan palvelut, Los Locosin rantakorttelit tai La Matan pitkä ranta.</li>
-          <li><a href="/kohteet/guardamar-del-segura/">Guardamar del Segura.</a> Harkitse, kun haluat rannalta myös dyyni- ja mäntymetsäreiteille. Tarkista bussin paluuvuoro, jos käyt siellä päiväretkellä. <a href="#kartta-guardamar-del-segura">Guardamarin kartta</a></li>
+          <li><a href="/kohteet/guardamar-del-segura/">Guardamar del Segura.</a> Valitse <a href="/kohteet/guardamar-del-segura/#dyynit">kävelyreitti dyyneille, satamaan tai luonnonrannalle</a>. <a href="#kartta-guardamar-del-segura">Guardamarin kartta</a></li>
           <li><a href="/kohteet/benidorm/">Benidorm.</a> Sopii, jos haluat rannalle ja monipuolisia palveluja samaan tukikohtaan. Tarkista majoituksen ja rannan välinen reitti. <a href="#kartta-benidorm">Benidormin kartta</a></li>
         </ul>
         <p><a class="profile-link" href="#kartta">Avaa autottoman matkailijan kartta</a></p>
@@ -40,7 +40,7 @@ export const costaBlancaArticles = [
         id: "paivaretket",
         heading: "Päiväretket autottomasta tukikohdasta",
         html: `<p><strong>Alicantesta</strong> kokeile ensin Playa de San Juania tai El Campelloa. Suunnittele lähtö Lucerosilta ja varmista, mikä vuoro pysähtyy lähimpänä kohdettasi. Benidorm on pidempi retki. Tarkista paluuyhteys ennen kuin varaat illallisen tai ostat tapahtumalipun. <a href="https://www.tramalacant.es/ca/consulta-horaris-i-planificador/">TRAMin reittihaku</a></p>
-        <p><strong>Torreviejasta</strong> La Mata on helppo ensimmäinen kokeilu, kun tarkistat lähimmän pysäkin ja paluusuunnan. Guardamarissa voit yhdistää dyynimetsän ja rannan, mutta sovi ohjelma vasta kun olet tarkistanut kuntien välisen bussin meno- ja paluuvuorot. <a href="https://hola-torrevieja.avanzagrupo.com/hc/es-es/articles/53579736916628-Zonas-urbanizaciones-y-puntos-de-inter%C3%A9s">Avanzan paikallisliikenneopas</a> · <a href="https://guardamarturismo.com/en/the-guardamar-del-segura-dunes-and-gola-trail/">Guardamarin dyynireitti</a></p>`,
+        <p><strong>Torreviejasta</strong> La Mata on helppo ensimmäinen kokeilu, kun tarkistat lähimmän pysäkin ja paluusuunnan. Katso myös <a href="/kohteet/guardamar-del-segura/#torreviejasta">päiväretki Torreviejasta Guardamariin</a>. <a href="https://hola-torrevieja.avanzagrupo.com/hc/es-es/articles/53579736916628-Zonas-urbanizaciones-y-puntos-de-inter%C3%A9s">Avanzan paikallisliikenneopas</a> · <a href="https://guardamarturismo.com/en/the-guardamar-del-segura-dunes-and-gola-trail/">Guardamarin dyynireitti</a></p>`,
       },
       {
         id: "muut-kohteet",
@@ -122,7 +122,7 @@ export const costaBlancaArticles = [
           <tr><th scope="row"><a href="https://www.google.com/maps/search/?api=1&amp;query=Playa+de+La+Mata%2C+Torrevieja">La Mata</a></th><td>Haluat kävellä pitkällä rannalla ja viettää useimmat päivät lähialueella.</td><td>Oma rantasisäänkäynti ja bussi keskustaan.</td></tr>
         </tbody>
       </table></div>
-      <p><a href="/artikkelit/costa-blanca/#kartta-torrevieja">Avaa Torreviejan kartta</a> · <a href="${guideComparisonHref(9, ["torrevieja", "alicante", "guardamar-del-segura"])}">Vertaa Torreviejaa, Alicantea ja Guardamaria syyskuussa</a></p>`,
+      <p><a href="/kohteet/guardamar-del-segura/#torreviejasta">Bussilla Guardamarin dyyneille ja rannalle</a> · <a href="/artikkelit/costa-blanca/#kartta-torrevieja">Avaa Torreviejan kartta</a> · <a href="${guideComparisonHref(9, ["torrevieja", "alicante", "guardamar-del-segura"])}">Vertaa Torreviejaa, Alicantea ja Guardamaria syyskuussa</a></p>`,
     },
     sections: [
       {

@@ -50,7 +50,7 @@ export const travelArticles = [
         heading: "Syksy · yhdistä ranta ja kaupunki",
         html: `<p>Vertaa syys–lokakuuta, jos haluat yhdistää rantapäiviä ja retkiä. Lokakuun lomalle voi valita tukikohdan, jossa viihdyt pilvisenäkin päivänä. <a href="/kohteet/fuengirola/">Fuengirolasta</a> vaihtoehto rantapäivälle on junaretki Málagaan. Torreviejassa voit suunnitella lyhyen rantakävelyn tai pidemmän retken <a href="/kohteet/torrevieja/#majoitusalueet">La Matan suunnalle</a>.</p>
         <h3>Rantaloma syyskuussa</h3>
-        <p>Torreviejan Playa del Cura sopii, jos haluat majoittua rannan ja keskustan lähelle. <a href="/kohteet/guardamar-del-segura/">Guardamarissa</a> voit yhdistää rantapäivän dyyni- ja mäntymetsäkävelyyn. Fuengirola on vaihtoehto, jos haluat yhdistää rannan ja Málagan-retken helposti samalla lomalla.</p>
+        <p>Torreviejan Playa del Cura sopii, jos haluat majoittua rannan ja keskustan lähelle. Jos haluat yhdistää rantapäivään kävelyn dyynimetsässä, <a href="/kohteet/guardamar-del-segura/#rannat">vertaa Guardamarin rantoja</a>. Fuengirola on vaihtoehto, jos haluat yhdistää rannan ja Málagan-retken helposti samalla lomalla.</p>
         <p>Katso <a href="#kuukausittain">taulukon syyskuun vertailusta</a> meriveden lämpöä sekä eroa päivän ja yön lämpötilassa.</p>
         <p>Pidä säästä riippuva ohjelma joustavana ja tarkista <a href="https://www.aemet.es/es/eltiempo/prediccion/avisos">AEMETin säävaroitukset</a>. Katso myös, ovatko käyttämäsi kausipalvelut ja paluuyhteydet auki juuri matkapäivinäsi.</p>`,
       },

@@ -1,3 +1,4 @@
+import { guardamar } from "./guardamar.mjs";
 import { cartagenaDay } from "./cartagena-day.mjs";
 import { winterBaseGuide, winterBaseProfiles } from "./costa-almeria-map.mjs";
 import { lodging, marMenorStayProfiles, relatedForPlace } from "./holiday-choices.mjs";
@@ -571,7 +572,7 @@ function renderChoice(record) {
       : "";
   return `<aside class="destination-choice" aria-label="Vertaa kohteita">
         <div><h2>${escapeHtml(record.name)} vai <a href="/kohteet/${note.alternative}/">${escapeHtml(note.name)}</a>?</h2>
-          <p>${escapeHtml(note.why)}</p>${links}${relatedForPlace(id)}</div>
+          <p>${id === "guardamar-del-segura" ? "Valitse Guardamar, jos haluat lähteä aamuisin dyynipoluille ja palata lounaalle rantakadulle. Torreviejan Playa del Curan lähellä asut keskellä kaupunkia, jos haluat kävellä rannalta illaksi satamaan." : escapeHtml(note.why)}</p>${links}${relatedForPlace(id)}</div>
         <a class="choice-link" href="/?${almeria ? "kuukausi=1&amp;" : ""}kohteet=${pair}#comparison-results">Vertaa ${almeria ? "tammikuun säätä" : "kohteita"} <span aria-hidden="true">→</span></a>
       </aside>`;
 }
@@ -596,7 +597,8 @@ function renderProfile(record) {
         <p>Etsitkö loma-asuntoa? ${accommodationLink}.</p>`
     : "";
   const localGuide = costaBlancaArticles.find(({ destinationId }) => destinationId === record.id);
-  const page = record.id === "cartagena" ? cartagenaDay : travelGuide ?? record.profilePage;
+  const dayGuide = { cartagena: cartagenaDay, "guardamar-del-segura": guardamar }[record.id];
+  const page = dayGuide ?? travelGuide ?? record.profilePage;
   const winterBase = winterBaseProfiles[record.id];
   const stayProfile = marMenorStayProfiles[record.id];
   const title = record.id === "almeria" ? "Almería talvella – missä asua ilman autoa? | Espanjaopas"
@@ -630,15 +632,15 @@ function renderProfile(record) {
       ${renderBreadcrumbs([{ name: "Etusivu", href: "/" }, { name: "Kohteet", href: "/kohteet/" }, { name: record.region.name, href: regionAnchor }], record.name)}
       <div class="destination-profile-hero page-hero">
         <header class="page-heading destination-profile-heading"><p class="eyebrow">${escapeHtml(record.region.name)} · ${escapeHtml(record.placeType)}</p><h1>${escapeHtml(heading)}${record.id === "cartagena" ? ", Espanja" : ""}</h1><p class="lede">${escapeHtml(winterBase ?? stayProfile?.introduction ?? page.introduction)}</p>${areaLinks}
-          <div data-save-place="${record.id}" class="profile-actions">${record.id === "cartagena" ? '<a class="profile-link" href="#cartagena-paivassa">Päiväretki · 3 tai 6 h</a>' : ""}<a class="profile-link" href="#${record.id}-context-title">Sää ja meri</a><a href="#liikkuminen">Liikkuminen</a><a href="#majoitusalueet">${stayProfile ? "Majoitus ja kävelyreitit" : "Majoitus"}</a>${map ? `<a href="${map}">Pysäkit kartalla</a>` : ""}<a href="#hyvat-ja-huonot-puolet">Hyvät ja huonot puolet</a></div>${winterBase ? `<a class="choice-link winter-base-link" href="${winterBaseGuide}">Vertaa alueita ilman autoa</a>` : ""}</header>
+          <div data-save-place="${record.id}" class="profile-actions">${dayGuide?.links ?? ""}${record.id === "cartagena" ? '<a class="profile-link" href="#cartagena-paivassa">Päiväretki · 3 tai 6 h</a>' : ""}<a class="profile-link" href="#${record.id}-context-title">Sää ja meri</a><a href="#liikkuminen">Liikkuminen</a><a href="#majoitusalueet">${stayProfile ? "Majoitus ja kävelyreitit" : "Majoitus"}</a>${map ? `<a href="${map}">Pysäkit kartalla</a>` : ""}<a href="#hyvat-ja-huonot-puolet">Hyvät ja huonot puolet</a></div>${winterBase ? `<a class="choice-link winter-base-link" href="${winterBaseGuide}">Vertaa alueita ilman autoa</a>` : ""}</header>
         ${renderImage(record.image, { eager: true })}
       </div>
-      ${record.id === "cartagena" ? cartagenaDay.html : ""}${renderChoice(record)}
+      ${dayGuide?.html ?? ""}${renderChoice(record)}
       ${travelGuide ? renderTravelGuide(record, travelGuide, accommodation) + "\n      " : lodging(record.id,escapeHtml) + "\n      "}${renderAssessments(record)}
       ${renderHighlights(record)}
       ${renderClaims(record) ? `<section id="liikkuminen" class="destination-profile-section" aria-labelledby="${record.id}-daily-title"><div class="section-heading"><h2 id="${record.id}-daily-title">Liikkuminen ja arjen palvelut</h2><p>Miten pääset asunnolta kauppaan, rannalle ja keskustaan?</p></div><div class="destination-profile-claims">${renderClaims(record)}</div></section>` : ""}
 ${["fuengirola", "malaga"].includes(record.id) ? '<p class="rail-next"><a class="choice-link" href="/artikkelit/aurinkorannikko-ilman-autoa/#c1">C1-junan asemat järjestyksessä ja vaihto lentoasemalla →</a></p>' : ""}
-      ${renderTorreviejaWinterStay(record)}
+      ${record.id === "torrevieja" ? '<p class="rail-next"><a class="choice-link" href="/kohteet/guardamar-del-segura/#torreviejasta">Päiväretki bussilla Guardamarin dyyneille ja rannalle →</a></p>' : ""}${renderTorreviejaWinterStay(record)}
       <section id="hyvat-ja-huonot-puolet" class="destination-profile-section destination-fit-guidance" aria-labelledby="${record.id}-fit-title"><div class="section-heading"><p class="eyebrow">Talvehtijan valinta</p><h2 id="${record.id}-fit-title">Sopiiko kohde sinulle?</h2></div><div class="destination-fit-grid"><article><h3>Mikä täällä toimii hyvin?</h3><p>${escapeHtml(record.fitGuidance.maySuit)}</p></article><article><h3>Mikä voi hankaloittaa lomaa?</h3><p>${escapeHtml(record.fitGuidance.weigh)}</p></article></div>${travelGuide ? "" : accommodation}</section>
       <section class="destination-profile-section destination-profile-context" aria-labelledby="${record.id}-context-title"><div class="section-heading"><p class="eyebrow">Taustatietoa</p><h2 id="${record.id}-context-title">Ilmasto ja vuokran vertailuluku</h2><p><a href="#kuukausivertailu">Vertaa kahta kuukautta taulukossa</a></p></div><section class="weather-view" data-weather="${record.id}" hidden aria-labelledby="year-title"><h3 id="year-title">Sää ja meri vuoden mittaan</h3></section>
         <div class="destination-background-grid">${renderMonthComparison(record, stationCoverage)}${record.id === "torrevieja" ? '\n        <p><a href="/artikkelit/espanja-toukokuussa/#torrevieja-toukokuussa">Torrevieja toukokuussa: sää, uiminen ja rannan valinta</a></p>' : ""}<article class="destination-background-card destination-profile-rent" aria-labelledby="${record.id}-rent-title"><p class="eyebrow">Idealistan vuokrailmoitusindeksi</p><h3 id="${record.id}-rent-title">Pitkäaikaisen vuokrauksen pyyntihinta</h3><p class="destination-profile-rent-value">${rent.value.toLocaleString("fi-FI", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} <span>${escapeHtml(rent.unit)}</span></p><p><strong>${escapeHtml(rent.reportArea)}</strong> · ${rentMonth(rent.period)}. Hinta perustuu pitkäaikaisten vuokra-asuntojen ilmoituksiin. Kalustetun talviasunnon vuokra voi poiketa siitä.</p><p><a href="${escapeHtml(rent.sourceUrl)}" rel="noopener">Avaa Idealistan ${escapeHtml(rent.reportArea)}-raportti</a></p></article></div></section>
