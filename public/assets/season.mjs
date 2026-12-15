@@ -40,7 +40,7 @@ if (panel && panel.dataset.season !== "month") {
       more.setAttribute("aria-expanded",String(expanded));
       compare.textContent = total > 4 ? "Vertaa neljää ensimmäistä →" : "Vertaa kohteita →";
     }
-    panel.querySelector("[data-sea]").href = `/meriveden-lampotila-espanjassa/?kuukausi=${m}#haku`;
+    panel.querySelector("[data-sea]").href = `/meriveden-lampotila-espanjassa/#haku-${m}`;
     const showing = winter && !expanded && total > limited ? `${limited}/${total}` : total;
     const label = winter ? order.selectedOptions[0].textContent : "Sää ja vuokrataso";
     panel.querySelector(".season-status").textContent = `${month.selectedOptions[0].textContent} · ${label} · ${showing} kohdetta`;

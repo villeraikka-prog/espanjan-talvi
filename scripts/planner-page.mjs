@@ -79,7 +79,7 @@ export function plannerContent(photos, escapeHtml) {
             <h3>Missä viettäisin talven?</h3>
             <p>Jos kävely rannalla kuuluu jokaiseen aamuun, vertaa <a href="/kohteet/almerimar/">Almerimarin satamaa</a> ja <a href="/kohteet/los-alcazares/">Los Alcázaresin rantapromenadia</a>. Jos kaipaat enemmän kaupunkielämää, tutustu <a href="/kohteet/almeria/">Almeríaan</a>. Talveksi kannattaa selvittää myös asunnon lämmitys ja ilta-auringon suunta.</p>
             <h3>Milloin kannattaa lähteä rantalomalle?</h3>
-            <p>Jos lämpimässä meressä uiminen ratkaisee, kokeile haussa syyskuuta ja vähintään 22-asteista vettä. Vertaa tulosta toukokuuhun. <a href="/meriveden-lampotila-espanjassa/">Merivesikalenterissa</a> voit selata kaikkia kuukausia rinnakkain.</p>
+            <p>Jos lähtöaika on vielä avoin, <a href="/artikkelit/milloin-espanjaan/">vertaa Espanjan matkakuukausia</a>. Jos lämpimässä meressä uiminen ratkaisee, kokeile haussa syyskuuta ja vähintään 22-asteista vettä. Vertaa tulosta toukokuuhun. <a href="/meriveden-lampotila-espanjassa/">Merivesikalenterissa</a> voit selata kaikkia kuukausia rinnakkain.</p>
           </section>
           <section id="pisteytys"><h2>Miten kohdevalitsin toimii?</h2>
             <p>Viikon ja kahden viikon matkoilla vertaamme lähtökuukauden keskiarvoja. Pidemmillä matkoilla jokaisen kuukauden on täytettävä kaikki säärajat. Näet päivälämpötilojen vaihteluvälin, viileimmän kuukauden meriveden lämpötilan ja sateisimman kuukauden sademäärän. Yksittäisen lomaviikon sää voi poiketa keskiarvoista.</p>

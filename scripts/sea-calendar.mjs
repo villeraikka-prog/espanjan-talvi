@@ -33,6 +33,7 @@ export function seaCalendar(destinations, stations, escapeHtml, photoById) {
   const rows = sorted.map(({ id, name, year }) => `<tr><th scope="row"><a href="/kohteet/${id}/#kuukausivertailu">${escapeHtml(name)}</a></th>${year.map(([sea]) =>
     `<td class="sea-tone-${[16, 18, 20, 22, 24].filter(min => sea >= min).length}">${fi(sea)}</td>`).join("")}</tr>`);
   return `<section class="sea-search" id="haku" aria-labelledby="sea-title" hidden>
+        ${[...months.map((_,i)=>i+1),...data.map(d=>d.id)].map(key=>`<span hidden id="haku-${key}"></span>`).join("")}
         <p class="eyebrow">Merivesihaku</p>
         <h2 id="sea-title">Missä ja milloin vesi on tarpeeksi lämmintä?</h2>
         <div class="sea-filters">

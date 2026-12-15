@@ -345,7 +345,7 @@ function renderSeasonalClimate({ month, destinationIds }, destinationsById, stat
           </tbody>
         </table></div>
         <p><a class="profile-link" href="${guideComparisonHref(month, destinationIds)}">Avaa neljän kohteen vertailu</a></p>
-        <p><a href="/meriveden-lampotila-espanjassa/?kuukausi=${month}#haku">Vertaa saman kuukauden meriveden lämpöä 24 kohteessa</a>.</p>
+        <p><a href="/meriveden-lampotila-espanjassa/#haku-${month}">Vertaa saman kuukauden meriveden lämpöä 24 kohteessa</a>.</p>
         <p class="small-note">Sade tarkoittaa koko kuukauden kertymää. Meriveden lämpö on pyöristetty NOAA/OISSTin 1991–2020 keskiarvosta 0,25° meriruudulle, joten yksittäisen rannan lämpötila voi poiketa siitä.</p>
         <details><summary>Mittausasemat ja aineiston lähteet</summary><ul>${sources}</ul></details>`;
 }

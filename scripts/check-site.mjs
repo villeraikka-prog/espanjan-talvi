@@ -194,7 +194,7 @@ for (const { id, year } of seaCatalog) {
   for (const [i, [temperature]] of year.entries()) {
     assert.equal(temperature, Math.round(seaTemperatureForMonth(DESTINATION_SEA_TEMPERATURES.get(id), i + 1) * 10) / 10);
   }
-  assert.ok(readFileSync(path.join(publicRoot, "kohteet", id, "index.html"), "utf8").includes(`?kohde=${id}#haku`));
+  assert.ok(readFileSync(path.join(publicRoot, "kohteet", id, "index.html"), "utf8").includes(`/meriveden-lampotila-espanjassa/#haku-${id}`));
 }
 const filters = { month: 9, minimum: 0, high: 0 };
 assert.equal(seaResults(seaCatalog, filters).matches.length, 24);
@@ -600,6 +600,8 @@ for (const filePath of pages) {
 
   assert.ok(title, `Missing title: ${route}`);
   assert.ok(description, `Missing meta description: ${route}`);
+  assert.equal((html.match(/<link[^>]*rel="canonical"/gi) ?? []).length,1,route);
+  assert.ok(!html.includes("/meriveden-lampotila-espanjassa/?"), "Use sea search fragment links: "+route);
   assert.ok(canonical, `Missing canonical: ${route}`);
   assert.ok(openGraphUrl, `Missing Open Graph URL: ${route}`);
   assert.ok(html.includes('<html lang="fi">'), `Missing Finnish language declaration: ${route}`);
@@ -718,11 +720,31 @@ const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) =>
 assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "Sitemap must not contain duplicate URLs");
 assert.equal(sitemapUrls.length, canonicalRoutes.size, "Sitemap must contain every indexable canonical page and no others");
 assert.deepEqual([...sitemapUrls].sort(), [...canonicalRoutes].sort(), "Sitemap URLs must exactly match the indexable pages' canonical URLs");
+const workerSettings = JSON.parse(readFileSync(path.join(publicRoot,"../wrangler.jsonc"),"utf8"));
+assert.equal(workerSettings.workers_dev,false);
+assert.deepEqual(workerSettings.assets.run_worker_first,["/meriveden-lampotila-espanjassa/"]);
+const { default: worker } = await import("./canonical-worker.mjs");
+const seaPath = canonicalOrigin + "/meriveden-lampotila-espanjassa/";
+for (const [query,expected] of [["kuukausi=1","#haku-1"],["kohde=aguilas","#haku-aguilas"],["kuukausi=12&kohde=calp&utm_source=opas","?utm_source=opas#haku-12-calp"]]) {
+  const res = await worker.fetch(new Request(seaPath+"?"+query),{});
+  assert.equal(res.status,301);
+  assert.equal(res.headers.get("location"),seaPath+expected);
+}
+for (const url of [seaPath,seaPath+"?kuukausi=13",canonicalOrigin+"/?kuukausi=1"]) {
+  assert.equal(await worker.fetch(new Request(url),{ASSETS:{fetch:req=>req.url}}),url);
+}
 const redirectsText = readFileSync(path.join(publicRoot, "_redirects"), "utf8");
 const redirectRules = new Map(redirectsText.split(/\r?\n/)
   .map((line) => line.trim().split(/\s+/))
   .filter(([source, destination, code]) => source && !source.startsWith("#") && destination && code)
   .map(([source, destination, code]) => [source, { destination, code }]));
+for (const url of sitemapUrls) {
+  const destination = new URL(url).pathname;
+  assert.ok(!redirectRules.has(destination),"Canonical must not redirect: "+destination);
+  for (const from of [destination.slice(0,-1),destination+"index.html"].filter(Boolean)) {
+    assert.deepEqual(redirectRules.get(from),{destination,code:"301"},from);
+  }
+}
 for (const legacyRoute of ["/aluevertailu", "/aluevertailu/"]) {
   assert.deepEqual(redirectRules.get(legacyRoute), { destination: "/", code: "301" }, `Cloudflare Worker must permanently redirect the legacy comparison path: ${legacyRoute}`);
 }

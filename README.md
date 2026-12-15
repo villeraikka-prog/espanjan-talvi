@@ -1,6 +1,6 @@
 # Espanjaopas
 
-Espanjaopas on suomenkielinen matkaopas, jossa on 24 Manner-Espanjan kohdetta ja 58 indeksoitavaa sivua. Tuotanto on Cloudflaren Workerissa `espanjaopas` osoitteessa [espanjaopas.fi](https://espanjaopas.fi/). Lähdekoodi on [GitHubissa](https://github.com/villeraikka-prog/espanjan-talvi).
+Espanjaopas on suomenkielinen matkaopas, jossa on 24 Manner-Espanjan kohdetta ja 59 indeksoitavaa sivua. Tuotanto on Cloudflaren Workerissa `espanjaopas` osoitteessa [espanjaopas.fi](https://espanjaopas.fi/). Lähdekoodi on [GitHubissa](https://github.com/villeraikka-prog/espanjan-talvi).
 
 ## Rakenne
 
@@ -47,11 +47,17 @@ Oppaiden sisältöä ylläpidetään tiedostoissa `scripts/travel-articles.mjs` 
 - `/toimitusperiaatteet/` ja `/tietosuoja/` — sivuston rajat, lähteet ja tietosuojakuvaus.
 - `/aluevertailu/` — vanha reitti ohjataan uudelleen etusivulle.
 
-Kaikilla 58 indeksoitavalla sivulla on oma canonical-osoite. `public/sitemap.xml` ja `public/sitemap-google.xml` sisältävät samat osoitteet. `robots.txt` viittaa ensisijaiseen sivukarttaan. Tuotannon osoite on `https://espanjaopas.fi/`.
+Kaikilla 59 indeksoitavalla sivulla on oma canonical-osoite. `public/sitemap.xml` ja `public/sitemap-google.xml` sisältävät samat osoitteet. `robots.txt` viittaa ensisijaiseen sivukarttaan. Tuotannon osoite on `https://espanjaopas.fi/`.
+
+## Cloudflare ja indeksointi
+
+Julkaise juuren asetuksilla `npx wrangler@4.173.1 deploy --config wrangler.jsonc`. Tuotantoverkkotunnus on kytketty Cloudflaressa. Asetukset estävät workers.dev-rinnakkaisjulkaisun. Merivesihaun vanhat parametrit ohjataan pysyvästi saman sivun ankkureihin. Muut sivut ja tiedostot palvellaan staattisina.
+
+Kun lisäät sivun, päivitä molemmat sivukartat sekä vinoviivattoman ja index.html-osoitteen 301-ohjaukset tiedostoon `public/_redirects`. Merkitse lastmod vain, kun tiedät viimeisen merkittävän muutoksen päivän. Aja `node scripts/check-site.mjs` ennen julkaisua.
 
 ## Vertailut, majoitusalueet ja talvikausi
 
-- `/artikkelit/#kohdevertailut` kokoaa kuusi toimitettua vertailua. Jokainen avaa kaksi valmista IGN-karttaa kohdemerkkeineen. Rannikoita verrataan neljän esimerkkikohteen avulla.
+- `/artikkelit/#kohdevertailut` kokoaa seitsemän toimitettua vertailua. Jokainen avaa kaksi valmista IGN-karttaa kohdemerkkeineen. Rannikoita verrataan neljän esimerkkikohteen avulla.
 - `/artikkelit/#talvikuukaudet` sisältää tammi-, helmi- ja maaliskuun oppaat. Marras- ja joulukuun eroista kerrotaan talvehtimisoppaassa. Talvivertailuun pääsee osoitteessa `/talvehtiminen-espanjassa/#talvivertailu`.
 - `scripts/holiday-choices.mjs` sisältää toimitukselliset vertailut, majoitusvinkit ja kuukausitekstit. Viiden alkuperäisen kohteen alueet ovat edelleen tiedostossa `scripts/destination-travel-guides.mjs`. Muokkaa talvioppaan runkoa tiedostossa `scripts/winter-template.html`.
 - `scripts/decision-guides.mjs` tuottaa oppaiden taulukot ja karttaotteet. `public/assets/season.mjs` hoitaa kuukausivalinnan sekä talven alue- ja järjestysvalinnat. Sivut toimivat myös ilman JavaScriptiä oletuskuukauden tiedoilla.

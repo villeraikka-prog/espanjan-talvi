@@ -19,10 +19,12 @@ function mount(root) {
   const { months, data } = JSON.parse(document.getElementById("sea-data").textContent);
   const el = key => root.querySelector("#sea-" + key);
   const params = new URLSearchParams(location.search);
-  const month = Number(params.get("kuukausi"));
+  const state = () => /^#haku-(?:(1[0-2]|[1-9])(?:-|$))?([a-z][a-z-]*)?$/.exec(location.hash);
+  const month = Number(state()?.[1] ?? params.get("kuukausi"));
+  if (state()?.[1]) changeMonth(month);
   const place = el("place");
   el("month").value = Number.isInteger(month) && month >= 1 && month <= 12 ? month : trip.month ?? 9;
-  place.value = data.find(d => d.id === params.get("kohde"))?.id ?? "";
+  place.value = data.find(d => d.id === (state()?.[2] ?? params.get("kohde")))?.id ?? "";
   const degrees = value => value.toFixed(1).replace(".", ",") + " °C";
   const make = (tag, text) => {
     const node = document.createElement(tag);
@@ -158,7 +160,19 @@ function mount(root) {
     render();
   });
   root.hidden = false;
-  if (location.hash === "#haku") root.scrollIntoView();
+  window.addEventListener("hashchange",()=>{
+    const match = state();
+    if (!match) return;
+    if (match[1]) {
+      el("month").value = match[1];
+      changeMonth(match[1]);
+    }
+    place.value = data.find(d=>d.id===match[2])?.id ?? "";
+    selected.clear();
+    render();
+    root.scrollIntoView();
+  });
+  if (location.hash === "#haku" || state()) root.scrollIntoView();
 }
 
 if (typeof document !== "undefined") mount(document.getElementById("haku"));

@@ -162,6 +162,6 @@ export const almeriaArticle = {
       <p class="small-note">Reittitiedot tarkistettu 13.12.2026. Kartan merkit näyttävät alueet ja vaihtopaikat likimääräisesti. Tarkista lähtölaituri paikan päällä.</p>` },
     { id: "majoitus", heading: "Mistä kannattaa vuokrata asunto ilman autoa?",
       html: `<p>Viikon rantalomalla rantaan vievä kävelytie voi ratkaista valinnan. Kuukauden oleskelulla kannattaa miettiä myös kauppamatkoja. Pääsetkö takaisin ruokakassien kanssa, jos bussi ei enää kulje?</p>
-      <p><a href="/vuokraus/#vertailu">Vertaa asuntojen kokonaiskuluja</a> ja katso <a href="/meriveden-lampotila-espanjassa/?kohde=almeria#haku">Almerían meriveden lämpö kuukausittain</a>. Jos jatkat Verasta pohjoiseen, tutustu myös <a href="/artikkelit/costa-calida-ilman-autoa/">Costa Cálidan bussireitteihin</a>.</p>` },
+      <p><a href="/vuokraus/#vertailu">Vertaa asuntojen kokonaiskuluja</a> ja katso <a href="/meriveden-lampotila-espanjassa/#haku-almeria">Almerían meriveden lämpö kuukausittain</a>. Jos jatkat Verasta pohjoiseen, tutustu myös <a href="/artikkelit/costa-calida-ilman-autoa/">Costa Cálidan bussireitteihin</a>.</p>` },
   ],
 };

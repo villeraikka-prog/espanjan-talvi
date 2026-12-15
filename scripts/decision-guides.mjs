@@ -49,7 +49,7 @@ function climate(ids,month,mode,note) {
     ${winter ? '<button hidden class="trip-action" id="guide-more" aria-expanded="false">Näytä kaikki kohteet</button>' : ""}
     <p class="season-note">${note} Vuokraindeksi kuvaa pitkäaikaisia vuokrapyyntöjä. Se ei muutu kuukautta vaihtaessa.</p>
     <div class="season-tools"><a class="trip-action trip-primary" data-compare href="${preset(month,initial.slice(0,4).map(d=>d.id))}">${winter?"Vertaa neljää ensimmäistä":"Avaa tarkempi vertailu"} →</a>
-      <a data-sea href="/meriveden-lampotila-espanjassa/?kuukausi=${month}#haku">Valitse uintikohteet</a></div>
+      <a data-sea href="/meriveden-lampotila-espanjassa/#haku-${month}">Valitse uintikohteet</a></div>
     ${refs(destinations)}
     </div>`;
 }
@@ -83,7 +83,7 @@ function monthContent(g) {
     <section class="guide-block" id="matkavinkit"><h2>Kolme tapaa viettää loma</h2>
     <div class="month-ideas">${g.plans.map(([title,copy,url,label])=>`<article><h3>${title}</h3><p>${copy}</p>${link(url,label)}</article>`).join("")}</div></section>
     <section class="decision-story" id="uinti"><div><h2>Voiko meressä uida?</h2><p>${g.swim}</p>
-    ${link(`/meriveden-lampotila-espanjassa/?kuukausi=${g.month}#haku`,"Vertaa 24 kohteen merivettä")}</div>
+    ${link(`/meriveden-lampotila-espanjassa/#haku-${g.month}`,"Vertaa 24 kohteen merivettä")}</div>
     <aside><h3>Entä jos loma siirtyy?</h3><p>${g.nextText}</p>${next}</aside></section>
     <nav class="season-next" aria-label="Suunnittele matkaa">${months.filter(m=>m!==g && m.month!==g.next).map(toGuide).join("")}<a href="/artikkelit/milloin-espanjaan/">Kaikki kuukaudet</a>
     ${link(`/talvehtiminen-espanjassa/?kuukausi=${g.month}#talvivertailu`,"Vertaa 24 talvikohdetta")}</nav>`;
