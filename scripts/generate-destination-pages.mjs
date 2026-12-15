@@ -1,3 +1,4 @@
+import { laManga } from "./la-manga.mjs";
 import { marinaGuides } from "./marina-alta.mjs";
 import { guardamar } from "./guardamar.mjs";
 import { cartagenaDay } from "./cartagena-day.mjs";
@@ -565,7 +566,7 @@ function renderChoice(record) {
   const note = travelNotes[id];
   const pair = [id, note.alternative].join(",");
   const almeria = id === "almeria" || id === "almerimar";
-  const coast = ["los-alcazares", "san-pedro-del-pinatar", "cartagena", "la-manga-del-mar-menor"].includes(id);
+  const coast = ["los-alcazares", "san-pedro-del-pinatar", "cartagena"].includes(id);
   const links = almeria
     ? `<p class="choice-info">Molempien sääluvut perustuvat Almerían lentoaseman mittauksiin. <a href="https://almeriaciudad.es/faq/cuales-son-las-lineas-o-servicios-del-autobus-urbano-de-almeria">Almerían kaupunkibussit</a> · <a href="https://turismo.elejido.es/index.php/informacion/info-practica/">El Ejidon bussit</a></p>`
     : coast
@@ -598,7 +599,7 @@ function renderProfile(record) {
         <p>Etsitkö loma-asuntoa? ${accommodationLink}.</p>`
     : "";
   const localGuide = costaBlancaArticles.find(({ destinationId }) => destinationId === record.id);
-  const dayGuide = { ...marinaGuides, cartagena: cartagenaDay, "guardamar-del-segura": guardamar }[record.id];
+  const dayGuide = { ...marinaGuides, "la-manga-del-mar-menor": laManga, cartagena: cartagenaDay, "guardamar-del-segura": guardamar }[record.id];
   const page = dayGuide ?? travelGuide ?? record.profilePage;
   const winterBase = winterBaseProfiles[record.id];
   const stayProfile = marMenorStayProfiles[record.id];
@@ -637,7 +638,7 @@ function renderProfile(record) {
         ${renderImage(record.image, { eager: true })}
       </div>
       ${dayGuide?.html ?? ""}${renderChoice(record)}
-      ${travelGuide ? renderTravelGuide(record, travelGuide, accommodation) + "\n      " : lodging(record.id,escapeHtml) + "\n      "}${renderAssessments(record)}
+      ${travelGuide ? renderTravelGuide(record, travelGuide, accommodation) + "\n      " : dayGuide?.includesLodging ? "" : lodging(record.id,escapeHtml) + "\n      "}${renderAssessments(record)}
       ${renderHighlights(record)}
       ${renderClaims(record) ? `<section id="liikkuminen" class="destination-profile-section" aria-labelledby="${record.id}-daily-title"><div class="section-heading"><h2 id="${record.id}-daily-title">Liikkuminen ja arjen palvelut</h2><p>Miten pääset asunnolta kauppaan, rannalle ja keskustaan?</p></div><div class="destination-profile-claims">${renderClaims(record)}</div></section>` : ""}
 ${["fuengirola", "malaga"].includes(record.id) ? '<p class="rail-next"><a class="choice-link" href="/artikkelit/aurinkorannikko-ilman-autoa/#c1">C1-junan asemat järjestyksessä ja vaihto lentoasemalla →</a></p>' : ""}

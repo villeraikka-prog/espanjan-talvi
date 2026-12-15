@@ -86,7 +86,7 @@ export const pairs = [
     ],
     question:"Mitä pysäkkiä kannattaa etsiä?",
     story:"Los Alcázaresissa kaupungintalon pysäkki palvelee keskustaa. Los Narejosin suunnalla etsi Avenida de Cartagena. San Pedron linja-autoasema on sisämaassa, ja rannalle tähtäävän kannattaa etsiä vuoroa Lo Pagániin.",
-    tip:"Jos haluat sekä iltakävelyn rannalla että helpon aamubussin Cartagenaan, katso ensin kummankin päivän lähtöpysäkki. Lyhyempi reitti rannalle voi merkitä pidempää kävelyä bussille.",
+    tip:'Jos haluat kävellä samana päivänä laguunilta Välimeren rantaan, <a href="/kohteet/la-manga-del-mar-menor/#mar-menor">vertaa myös La Mangan rantoja</a>. Jos suunnittelet retkeä Cartagenaan, tarkista myös kävelymatka majapaikasta linjan 47 pysäkille.',
     note:"Kummankin ilman lämpötila tulee Murcian asemalta sisämaasta. Meriveden lämpötila on Välimeren puolelta. Se ei kuvaa matalan Mar Menorin uintivettä.",
     route:["costa-calida-ilman-autoa/#kartta-san-pedro-del-pinatar-las-salinas","Etsi luontokeskus ja rannat kartalta"],related:"costa-blanca-vai-costa-calida",
   },
@@ -202,11 +202,6 @@ const areas = {
     ["Satamakorttelit","Valitse sataman lähikadut, jos roomalainen teatteri ja rantapromenadi ovat matkan pääasia. Uimaan lähtö Cala Cortinaan vaatii oman reittinsä.","satamakorttelit"],
     ["Asemien ympäristö","Varhainen lähtö tai useat bussiretket puoltavat majoitusta asemien tuntumassa. Vertaa iltakävelyä keskustasta kotiin ennen päätöstä.","linja-autoasema"],
   ],
-  "la-manga-del-mar-menor":[
-    ["Entremares","Kannaksen alkupää helpottaa matkoja Cabo de Palosiin. Valitse ensin, kummalla rannalla haluat käydä ja miten ylität päätien.","entremares"],
-    ["Plaza Bohemia","Tältä suunnalta on helppo hahmottaa Galúan ranta ja Cala del Pino eri puolilla kannasta. Kysy, kummalle puolelle parveke avautuu.","plaza-bohemia"],
-    ["Tomás Maestren satama","Pohjoisempi tukikohta sopii sataman ja Playa Mistralin ystävälle. Laske mukaan bussimatka kannaksen halki, jos käyt usein mantereella.","puerto-tomas-maestre"],
-  ],
   "puerto-de-mazarron":[
     ["Satama ja Playa del Puerto","Kun haluat kaupat ja rantakävelyn lähelle toisiaan, aloita satamakortteleista. Katso ikkunoiden suunta, jos iltarauha ratkaisee.","satamakorttelit"],
     ["Bahía ja La Isla","Läntinen ranta-alue sopii päiviin, joina et tarvitse keskustaa. Etsi asunnolta reitti sekä uimarannalle että ruokakauppaan.","bahia-la-isla"],
@@ -286,7 +281,7 @@ export function lodging(id, escape) {
       const route = marMenorWalks[ref];
       const walks = route ? `<ul class="mar-menor-walks" aria-label="Kävelyreitit"><li><span>Lähtöpaikka: ${escape(route.origin.split(",")[0])}</span></li>${route.stops.map(([label, place])=>`<li><a href="${escape(walk(route.origin, place))}">${escape(label)}</a></li>`).join("")}</ul>` : "";
       return `<article><h3>${title}</h3><p>${copy}</p>${walks}<a href="${escape(href)}" aria-label="${title} · ${local ? "näytä kartalla" : "alueen matkailutiedot"}">${local ? "Näytä kartalla →" : "Alueen matkailutiedot ↗"}</a></article>`;
-    }).join("")}</div>${marMenor ? `<p class="small-note">Reittien lähtöpisteet tarkistettu 15.12.2026. Katso liikennöitsijän vuorot ja kaupan aukiolo omalle matkapäivällesi.</p><p><a class="choice-link winter-base-link" href="${marMenorPairRoute}">Vertaa Los Alcázaresia ja San Pedro del Pinataria</a></p>` : ""}</section>`;
+    }).join("")}</div>${marMenor ? `<p class="small-note">Reittien lähtöpisteet tarkistettu 15.12.2026. Katso liikennöitsijän vuorot ja kaupan aukiolo omalle matkapäivällesi.</p><p><a class="choice-link winter-base-link" href="${marMenorPairRoute}">Vertaa Los Alcázaresia ja San Pedro del Pinataria</a></p><p><a href="/kohteet/la-manga-del-mar-menor/#mar-menor">La Manga – Mar Menorin ja Välimeren rannat kartalla</a></p>` : ""}</section>`;
 }
 
 export const months = [

@@ -522,6 +522,8 @@ const views = [
   },
 ];
 
+export const laMangaView = views.find(view => view.id === "la-manga-del-mar-menor");
+
 export function renderCostaCalidaMapSection() {
   return renderCoastMapSection({
     views,

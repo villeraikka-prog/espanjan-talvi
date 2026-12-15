@@ -194,3 +194,43 @@ body .mar-menor-walks a {
 @media(max-width:550px), (min-width:821px) and (max-width:1100px) {
   .mn-walk li { flex-direction:column; align-items:flex-start; gap:0; }
 }
+
+/* La Manga */
+.lm-coast, .lm-locations, .lm-water, .lm-base { margin:2rem 0; line-height:1.55; }
+:is(.lm-coast,.lm-locations,.lm-water,.lm-base) h2 { font-size:clamp(1.7rem,3vw,2.4rem); line-height:1.15; margin:.25rem 0 .85rem; }
+:is(.lm-coast,.lm-locations,.lm-water,.lm-base) p { max-width:76ch; margin:0 0 .85rem; }
+:is(.lm-coast,.lm-locations,.lm-water,.lm-base) h3 { margin:.4rem 0; }
+.lm-shores, .lm-locations, .lm-check { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; margin-block:1.25rem; }
+.lm-shores article, .lm-water { background:var(--green-light); border-radius:1rem; padding:clamp(1rem,2.2vw,1.65rem); }
+.lm-shores article { display:flex; flex-direction:column; border-top:4px solid var(--green); }
+.lm-shores article + article { background:#e2eef2; border-color:#245a70; }
+.lm-shores article + article .eyebrow { color:#245a70; }
+.lm-shores article a { margin-top:auto; font-weight:650; }
+.lm-locations { grid-template-columns:minmax(0,390px) minmax(0,1fr); gap:clamp(1rem,4vw,3rem); align-items:center; }
+.lm-locations figure { margin:0 auto; max-width:390px; }
+.lm-locations figcaption { font-size:.8rem; margin-top:.5rem; }
+.lm-map { position:relative; }
+.lm-map img { display:block; width:100%; height:auto; border-radius:1rem; }
+.lm-map > span { position:absolute; top:44%; font-size:clamp(.78rem,1.5vw,1rem); color:#144458; background:#fffefae8; padding:.2rem .4rem; border-radius:.4rem; font-weight:650; }
+.lm-map > span:first-of-type { left:3%; top:53%; }
+.lm-map > span:nth-of-type(2) { right:5%; }
+.lm-map a, .lm-locations h3 span { display:inline-grid; place-items:center; border-radius:50%; background:var(--green); color:white; width:2rem; height:2rem; font-size:1rem; font-weight:700; }
+.lm-map a { position:absolute; transform:translate(-50%,-50%); width:44px; height:44px; border:3px solid white; box-shadow:0 2px 6px #21372f55; text-decoration:none; }
+.lm-map a:hover, .lm-map a:focus-visible { background:var(--terracotta); color:white; }
+.lm-locations article { padding:.6rem 0; border-top:1px solid var(--line); }
+.lm-locations article:target { background:var(--green-light); outline:.45rem solid var(--green-light); }
+.lm-locations article strong { font-size:.93rem; color:var(--terracotta); }
+.lm-locations article p { margin:.3rem 0; }
+.lm-check { grid-template-columns:minmax(0,2fr) minmax(0,3fr); align-items:start; }
+.lm-check > div { background:var(--white); padding:1rem; border-radius:.75rem; }
+.lm-check select { display:block; margin:.45rem 0 1rem; width:100%; min-height:46px; font:inherit; border:1px solid var(--ink-soft); background:var(--white); border-radius:.45rem; color:var(--green); padding:.3rem; }
+.lm-check label { font-weight:650; }
+.lm-check ol { margin:0; padding-left:1.6rem; }
+.lm-check li { margin-bottom:.65rem; }
+.lm-check li::marker { color:var(--terracotta); font-weight:700; }
+.lm-check [data-lm-point] { overflow-wrap:anywhere; line-height:1.85; }
+@media(max-width:800px) {
+  .lm-shores, .lm-locations, .lm-check { grid-template-columns:minmax(0,1fr); gap:1rem; }
+  .lm-locations figure { max-width:330px; }
+  .lm-locations article { scroll-margin-top:1rem; }
+}

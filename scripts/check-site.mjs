@@ -1734,6 +1734,12 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
     }
   }
   assert.equal(pairs.length,7);
+  const mangaPage = staticHtml("/kohteet/la-manga-del-mar-menor/");
+  assert.equal(mangaPage.match(/data-lm-point/g)?.length, 4);
+  for (const [beach, municipality] of [["CALA DEL PINO",30016],["GALUA",30016],["MISTRAL",30035],["EL ESTACIO",30035]]) {
+    assert.ok(mangaPage.includes(`PLAYA ${beach}</strong><br><a class="lm-nayade"`) &&
+      mangaPage.split(`PLAYA ${beach}</strong>`)[1].split("</p>")[0].includes("codMunicipio="+municipality), beach);
+  }
   const marinaPage = staticHtml("/artikkelit/javea-vai-denia/");
   assert.ok(marinaPage.includes('id="mn-days"') && marinaPage.includes('src="/assets/beach-walks.mjs"'));
   for (const [km, total] of [["6.4","19,2"],["2.4","7,2"]]) {

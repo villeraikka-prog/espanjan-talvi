@@ -135,7 +135,7 @@ function marMenorChoiceContent() {
       ${marMenorOptions.map(([id, name, copy]) => `<article class="comparison-column"><h4><a href="/kohteet/${id}/">${name}</a></h4><p>${copy}</p></article>`).join("")}
     </div>
     <p class="season-note">Kuvaukset tiivistävät kohdeprofiilien majoitusalueita, talviarkea ja liikkumista. Tarkista reitit ja vuorot liikennöitsijältä ennen matkaa.</p>
-    <p class="mar-menor-links"><a href="/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/">Los Alcázares vai San Pedro del Pinatar?</a><a href="/artikkelit/costa-blanca-vai-costa-calida/">Costa Blanca vai Costa Cálida?</a></p>
+    <p class="mar-menor-links"><a href="/kohteet/la-manga-del-mar-menor/#uimavesi">Tarkista La Mangan uimavesi rannoittain</a><a href="/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/">Los Alcázares vai San Pedro del Pinatar?</a><a href="/artikkelit/costa-blanca-vai-costa-calida/">Costa Blanca vai Costa Cálida?</a></p>
   </section>`;
 }
 
