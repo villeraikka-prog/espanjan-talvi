@@ -1257,3 +1257,14 @@ body:not(.comparison-body) .page-hero .page-heading h1,
   #comparison-app .comparison-picker__direct { grid-template-columns: minmax(0,1fr); }
   #comparison-app .comparison-add .add-suffix { display: inline; }
 }
+
+/* The winter base cards follow the reading column and stack on narrow screens. */
+.winter-base-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  margin: 1rem 0;
+}
+.winter-base-link {
+  max-width: 100%;
+  min-height: 44px;
+  white-space: normal;
+}

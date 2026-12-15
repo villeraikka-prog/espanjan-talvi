@@ -95,13 +95,47 @@ export function renderCostaAlmeriaMapSection() {
   });
 }
 
+export const winterBaseGuide = "/artikkelit/costa-de-almeria-ilman-autoa/#talviasunto-ilman-autoa";
+export const winterBaseProfiles = {
+  almeria: "Valitse Almerían keskusta, jos haluat kauppahalliin ja vanhaankaupunkiin kävellen sekä suoran bussin lentokentälle. Jos haluat rannalle joka aamu, katso El Zapillon asuntoja tai vertaa Almerimarin satamaa ja Roquetasin Urbaa.",
+  almerimar: "Almerimarin satama sopii talveksi, jos haluat kävellä rantaa pitkin ja hoitaa ruokaostokset paikan päällä. Jos käyt usein Almerían keskustassa, tarkista myös sunnuntain yhteys El Ejidon kautta.",
+  "roquetas-de-mar": "Roquetas de Marissa Urba on hyvä lähtökohta, jos haluat yhdistää rantakävelyt, ruokakaupan ja bussin Almeríaan. Tarkista ilmoituksen osoite kartalta. Playa Serena ja Aguadulce ovat eri puolilla kuntaa.",
+};
+
+function walkingRoute(origin, destination) {
+  return `https://www.google.com/maps/dir/?api=1&amp;origin=${encodeURIComponent(origin)}&amp;destination=${encodeURIComponent(destination)}&amp;travelmode=walking`;
+}
+
+const sunday21 = local21[0] + "?franja=sabado-domingo-y-festivos&amp;salida=2";
+const winterBaseSection = {
+  id: "talviasunto-ilman-autoa",
+  heading: "Kolme paikkaa talviasunnolle ilman autoa",
+  html: `<p>Almerían keskustassa pääset palveluihin kävellen. Almerimarissa ja Roquetas de Marissa voit asua lähempänä rantaa, mutta lentokenttämatkalle pitää varata enemmän aikaa. Avaa kävelyreitit kartalta ja tarkista samat yhteydet asunnon omasta osoitteesta.</p>
+    <div class="destination-fit-grid winter-base-grid">
+      <article><h3><a href="/kohteet/almeria/">Almería · Rambla Obispo Orberá</a></h3>
+        <p><strong>Kauppa ja pysäkki.</strong> Kävele Ramblalta <a href="${walkingRoute("Rambla Obispo Orberá, Almería", "Mercado Central, Almería")}">Mercado Centraliin</a> tai <a href="${walkingRoute("Mercado Central, Almería", "Colegio La Salle, Almería")}">kauppahallilta La Sallen suuntaan</a>. Kenttäbussin lähtöpysäkki on Gregorio Marañón – La Salle.</p>
+        <p><strong>Lentokentälle sunnuntaina.</strong> Suora L30. Valitse <a href="${line30[0]}">Surbusin talviaikataulusta</a> sunnuntain tai pyhäpäivän vuoro.</p>
+      </article>
+      <article><h3><a href="/kohteet/almerimar/">Almerimar · Mercadonan ympäristö</a></h3>
+        <p><strong>Kauppa ja pysäkki.</strong> <a href="${walkingRoute("Puerto Deportivo de Almerimar", "Mercadona, Almerimar")}">Satamasta Mercadonaan</a> on kävelyreitti. Kaupan kohdalla Avenida Arquitecto Julián Lagunalla on linjan 21 pysäkki.</p>
+        <p><strong>Lentokentälle sunnuntaina.</strong> Varaa kaksi vaihtoa, ensin El Ejidossa ja sitten Almeríassa. Tarkista <a href="${sunday21}">linja 21 El Ejidoon</a>, <a href="${ejidoBack[0].replaceAll("&", "&amp;")}">seutubussi Almeríaan</a> ja <a href="${line30[0]}">L30 kentälle</a>. Varmista, että paikallisbussi jättää sinut lähelle seutubussin lähtöpysäkkiä.</p>
+      </article>
+      <article><h3><a href="/kohteet/roquetas-de-mar/">Roquetas de Mar · Urba</a></h3>
+        <p><strong>Kauppa ja pysäkki.</strong> <a href="${walkingRoute("Plaza de Colón, Roquetas de Mar", "Mercadona Urbanización, Roquetas de Mar")}">Plaza de Colónilta pääset kävellen Mercadonaan</a>. Almeríaan päin pysäkit ovat eri nimisiä. Hae paluusuunnasta esimerkiksi Urba – Hotel Sabinal.</p>
+        <p><strong>Lentokentälle sunnuntaina.</strong> Yksi vaihto Almeríassa. Tarkista <a href="${westBack[0].replaceAll("&", "&amp;")}">M-330:n sunnuntaivuorot</a> ja <a href="${line30[0]}">L30:n jatkoyhteys kentälle</a>.</p>
+      </article>
+    </div>
+    <p class="small-note">Reitit tarkistettu 15.12.2026. Aikataulut voivat muuttua pyhinä. Tarkista myös kaupan sunnuntaiaukiolo erikseen.</p>
+    <p><a class="choice-link winter-base-link" href="/?kohteet=almeria,almerimar,roquetas-de-mar#comparison-results">Vertaa kolmen kohteen säätä ja vuokratasoa</a></p>`,
+};
+
 export const almeriaArticle = {
   slug: "costa-de-almeria-ilman-autoa",
   title: "Costa de Almería ilman autoa",
-  pageTitle: "Costa de Almería ilman autoa – kartta ja bussit",
-  description: "Miten Almerían lentokentältä pääsee Roquetas de Mariin, Almerimariin tai Vera Playaan? Katso kartalta vaihtopaikat ja tarkista meno- ja paluubussit.",
+  pageTitle: "Costa de Almería ilman autoa – talviasunto ja bussit",
+  description: "Vertaa Almerían, Almerimarin ja Roquetas de Marin talviasuntojen sijainteja, kävelyä kauppaan ja sunnuntain lentokenttäbusseja. Katso pysäkit kartalta.",
   topic: "Andalusia · bussit ja majoitus",
-  lede: "Almería on helpoin tukikohta bussiretkille. Jos haluat suoraan rannalle, vertaa Roquetasin rantakaupunginosaa, Almerimarin satamaa ja Vera Playaa.",
+  lede: "Valitse Almerían keskusta, Almerimarin satama tai Roquetasin rantakaupunginosa sen mukaan, mitä haluat tehdä kävellen. Katso myös bussit lentokentältä ja reitti Vera Playaan.",
   quickGuide: {
     id: "reitit", heading: "Miten pääsen Almeríasta rannalle?",
     html: `<p>Aloita Estación Intermodalilta. Jos saavut lentäen, katso ensin <a href="#lentokentalta">vaihto lentoasemabussista</a>.</p>
@@ -112,6 +146,7 @@ export const almeriaArticle = {
       <tr><th scope="row"><a href="#kartta-vera">Vera Playa</a></th><td>BAM Veran asemalle</td><td>Vaihda rannikon paikallisbussiin.</td></tr></tbody></table></div>`,
   },
   sections: [
+    winterBaseSection,
     { id: "lentokentalta", heading: "Almerían lentokentältä keskustaan bussilla 30",
       html: `<p><a href="#kartta-almeria">Almerían keskustan kartasta</a> näet, missä asema sijaitsee. <a href="${surbus[0]}">Surbusin pysäkkiluettelossa</a> kentältä kaupunkiin tuleva suunta päättyy pysäkille Gregorio Marañón – La Salle. Estación Intermodal on merkitty kentälle päin kulkevaan suuntaan. Varaa siis aikaa kävelyyn tai vaihtoon La Sallelta asemalle.</p>
       <p>Jos lento saapuu myöhään, tarkista ensin päivän viimeinen jatkoyhteys. Jos et ehdi siihen, vertaa yötä Almeríassa ja taksimatkaa suoraan majapaikkaan.</p>` },

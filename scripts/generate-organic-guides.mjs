@@ -371,7 +371,9 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   ];
   const parentLink = `<a href="${articleDirectoryRoute}">Oppaat</a><span aria-hidden="true">/</span>`;
   const mapSection = travelMapRenderers.get(slug)?.();
-  const articleSections = mapSection ? [mapSection, ...sections] : [...sections];
+  const articleSections = slug === "costa-de-almeria-ilman-autoa"
+    ? [sections[0], mapSection, ...sections.slice(1)]
+    : mapSection ? [mapSection, ...sections] : [...sections];
   const relevant = {
     "milloin-espanjaan": [["espanja-tammikuussa","Tammikuu · missä on lämpimintä?"],["espanja-helmikuussa","Helmikuu · talviloma ilman autoa"],["espanja-maaliskuussa","Maaliskuu · kevään sää ja uiminen"]],
     "aurinkorannikko-ilman-autoa": [["malaga-vai-alicante","Málaga vai Alicante?"],["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"]],
@@ -401,7 +403,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     ${renderHeader(articleDirectoryRoute)}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs(title, parentLink)}
-      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "espanja-toukokuussa" ? '<a class="choice-link" href="/kohteet/torrevieja/?kuukausi=5&amp;vertaa=9#kuukausivertailu">Vertaa Torreviejan säätä syyskuuhun →</a>' : ""}</header>${renderImage(photo, { eager: true })}</div>${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}
+      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${slug === "espanja-toukokuussa" ? '<a class="choice-link" href="/kohteet/torrevieja/?kuukausi=5&amp;vertaa=9#kuukausivertailu">Vertaa Torreviejan säätä syyskuuhun →</a>' : ""}</header>${renderImage(photo, { eager: true })}</div>${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}
       <div class="article-layout">
         <article class="prose">
           ${articleHtml}
