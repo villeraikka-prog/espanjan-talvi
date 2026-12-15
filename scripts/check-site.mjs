@@ -698,11 +698,9 @@ const redirectRules = new Map(redirectsText.split(/\r?\n/)
   .filter(([source, destination, code]) => source && !source.startsWith("#") && destination && code)
   .map(([source, destination, code]) => [source, { destination, code }]));
 for (const legacyRoute of ["/aluevertailu", "/aluevertailu/"]) {
-  assert.deepEqual(redirectRules.get(legacyRoute), { destination: "/", code: "301!" }, `Legacy comparison URL must force a permanent redirect over the existing fallback file: ${legacyRoute}`);
-  assert.deepEqual(redirectRules.get(`https://espanjan-talvi.netlify.app${legacyRoute}`), { destination: `${canonicalOrigin}/`, code: "301!" }, `Legacy host comparison URL must redirect directly to the new homepage: ${legacyRoute}`);
+  assert.deepEqual(redirectRules.get(legacyRoute), { destination: "/", code: "301" }, `Cloudflare Worker must permanently redirect the legacy comparison path: ${legacyRoute}`);
 }
-assert.deepEqual(redirectRules.get("https://espanjan-talvi.netlify.app/*"), { destination: `${canonicalOrigin}/:splat`, code: "301!" }, "Old Netlify URLs must permanently redirect to the same paths on the new canonical origin");
-assert.ok(!redirectRules.has(`${canonicalOrigin}/*`), "The primary domain must not redirect back to a legacy host");
+assert.ok([...redirectRules.keys()].every((source) => source.startsWith("/")), "Cloudflare Worker redirect sources must be relative paths");
 const vercelConfig = JSON.parse(readFileSync(path.join(projectRoot, "vercel.json"), "utf8"));
 assert.equal(vercelConfig.outputDirectory, "public", "Vercel must publish only the static public directory");
 assert.equal(vercelConfig.framework, null, "The static site must not use an application framework build");
