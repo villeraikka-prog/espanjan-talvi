@@ -118,6 +118,19 @@ assert.match(carFreeGuideHtml, /Finavian talvikauden 2026–2027 reittilistassa/
 assert.match(carFreeGuideHtml, /kohteet varmistetuiksi 8\.10\.2026/);
 assert.match(carFreeGuideHtml, /Alicante-Elche Miguel Hernández/);
 assert.match(carFreeGuideHtml, /aria-label=\"24 kohteen käveltävyys-, joukkoliikenne- ja lentoasemavertailu\"/);
+for (const id of ["aguilas","puerto-de-mazarron"]) {
+  const page = readFileSync(path.join(publicRoot,"kohteet",id,"index.html"),"utf8");
+  const pins = [...page.matchAll(/href="#ranta-([a-z-]+)"/g)];
+  assert.equal(new Set(pins.map(m=>m[1])).size,3);
+  for (const [,key] of pins) assert.ok(page.includes(`#kartta-${id}-${key}"`));
+  const walks = [...page.matchAll(/class="west-route" href="([^"]+)"/g)];
+  assert.equal(walks.length,2);
+  for (const [,href] of walks) {
+    const url = new URL(href.replaceAll("&amp;","&"));
+    assert.equal(url.searchParams.get("travelmode"),"walking");
+    for (const key of ["origin","waypoints","destination"]) assert.match(url.searchParams.get(key),/^37[.]\d+,-1[.]\d+$/);
+  }
+}
 const alicanteHtml = readFileSync(path.join(publicRoot, "kohteet/alicante/index.html"), "utf8");
 const walks = [...alicanteHtml.matchAll(/class="alc-map" href="([^"]+)"/g)];
 assert.equal(walks.length,3);

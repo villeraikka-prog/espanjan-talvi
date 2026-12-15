@@ -522,6 +522,7 @@ const views = [
   },
 ];
 
+export const westViews = views.filter(view => ["aguilas","puerto-de-mazarron"].includes(view.id));
 export const laMangaView = views.find(view => view.id === "la-manga-del-mar-menor");
 
 export function renderCostaCalidaMapSection() {

@@ -1,3 +1,4 @@
+import { westernCalida } from "./western-calida.mjs";
 import { laManga } from "./la-manga.mjs";
 import { marinaGuides } from "./marina-alta.mjs";
 import { guardamar } from "./guardamar.mjs";
@@ -603,7 +604,7 @@ function renderProfile(record) {
         <p>Etsitkö loma-asuntoa? ${accommodationLink}.</p>`
     : "";
   const localGuide = costaBlancaArticles.find(({ destinationId }) => destinationId === record.id);
-  const dayGuide = { alicante: { ...travelGuide, ...alicanteDay }, ...marinaGuides, "la-manga-del-mar-menor": laManga, cartagena: cartagenaDay, "guardamar-del-segura": guardamar }[record.id];
+  const dayGuide = { ...westernCalida, alicante: { ...travelGuide, ...alicanteDay }, ...marinaGuides, "la-manga-del-mar-menor": laManga, cartagena: cartagenaDay, "guardamar-del-segura": guardamar }[record.id];
   const page = dayGuide ?? travelGuide ?? record.profilePage;
   const winterBase = winterBaseProfiles[record.id];
   const stayProfile = marMenorStayProfiles[record.id];

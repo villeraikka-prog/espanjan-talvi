@@ -95,14 +95,14 @@ export const travelNotes = {
     day: "Puerto de Mazarrónissa sataman ja kauppahallin väli sopii lomaan ilman autoa. Bahían rannalta kannattaa tarkistaa matka ruokakauppaan.",
     alternative: "aguilas",
     name: "Águilas",
-    why: "Águilasissa voit majoittua La Colonian rannan ja keskusaukion väliin.",
+    why: "Puerto de Mazarrón sopii, jos haluat yhdistää kauppahallin ja sataman samaan aamukävelyyn. Valitse Águilas, jos haluat vaihdella kahden lahden rantoja ja viettää illat keskusaukion ympärillä.",
     map: "/artikkelit/costa-calida-ilman-autoa/#kartta-puerto-de-mazarron",
   },
   "aguilas": {
     day: "Águilasissa La Colonia on lähellä keskustaa. Jos tulet bussilla, vertaa myös Las Deliciasin rannan ja linja-autoaseman välistä kävelyä.",
     alternative: "puerto-de-mazarron",
     name: "Puerto de Mazarrón",
-    why: "Puerto de Mazarrónissa satama, kauppahalli ja ranta ovat samalla kävelyalueella.",
+    why: "Águilasissa voit lähteä keskusaukiolta kahteen eri suuntaan. Puerto de Mazarrónissa taas kaksi keskustan rantaa seuraa toisiaan saman rantakadun varrella.",
     map: "/artikkelit/costa-calida-ilman-autoa/#kartta-aguilas",
   },
   "almeria": {

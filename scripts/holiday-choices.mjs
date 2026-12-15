@@ -203,14 +203,14 @@ const areas = {
     ["Asemien ympäristö","Varhainen lähtö tai useat bussiretket puoltavat majoitusta asemien tuntumassa. Vertaa iltakävelyä keskustasta kotiin ennen päätöstä.","linja-autoasema"],
   ],
   "puerto-de-mazarron":[
-    ["Satama ja Playa del Puerto","Kun haluat kaupat ja rantakävelyn lähelle toisiaan, aloita satamakortteleista. Katso ikkunoiden suunta, jos iltarauha ratkaisee.","satamakorttelit"],
-    ["Bahía ja La Isla","Läntinen ranta-alue sopii päiviin, joina et tarvitse keskustaa. Etsi asunnolta reitti sekä uimarannalle että ruokakauppaan.","bahia-la-isla"],
-    ["El Rihuete","Valitse El Rihueten puoli, jos kuljet usein rantaa pitkin satamaan. Vertaa myös matkaa oman bussisi pysäkille.","el-rihuete"],
+    ["Satama ja Playa del Puerto","Ilman autoa etsisin asuntoa kauppahallin (Plaza de Abastos) ja sataman väliltä. Silloin sekä Calle Sierra del Algarrobon linja-autoasema että keskustan ranta ovat kävelymatkan päässä.","satamakorttelit"],
+    ["Bahía ja La Isla","Jos viihdyt enimmäkseen rannalla, vertaa näiden kahden rannan välisiä kortteleita. Asemalta Bahían suuntaan on lähes kaksi kilometriä, joten tarkista myös matka lähikauppaan.","bahia-la-isla"],
+    ["El Rihuete","El Rihuetelta voit kävellä rantakatua pitkin satamaan syömään. Jos aiot käydä Cartagenassa, tarkista linjan 30 pysäkkiluettelosta, kulkeeko vuorosi Los Colegiosin kautta.","el-rihuete"],
   ],
   aguilas:[
-    ["Plaza de España","Keskusaukion ympäristö sopii, jos et halua valita yhtä rantaa koko lomaksi. Suunnista aamulla La Colonian tai Las Deliciasin puolelle.","plaza-de-espana"],
-    ["Levante ja Las Delicias","Etsi asuntoa rantakadun läheltä, jos viihdyt itäisissä poukamissa. El Hornillolle kulkiessa reitti kannattaa katsoa erikseen.","levante-las-delicias"],
-    ["La Colonia","Keskustan länsipuolella voit asua uimarannan lähellä ja kävellä keskustaan syömään. Vertaa myös Ponienten puolen asuntoja.","la-colonia"],
+    ["Plaza de España","Valitse keskusaukion ja Calle Conde de Arandan ympäristö, jos haluat kävellä aamulla kauppahalliin ja illalla syömään. La Colonia on rannoista lähimpänä.","plaza-de-espana"],
+    ["Levante ja Las Delicias","Jos teet monta bussiretkeä, katso ensin Paseo de la Estaciónin ja rannan väliset korttelit. Sieltä pääset asemalle käymättä vanhankaupungin kautta.","levante-las-delicias"],
+    ["La Colonia","Etsi asuntoa lahden itäpäästä, jos käyt usein keskusaukiolla. Mitä pidemmälle länteen Paseo de la Constituciónia seuraat, sitä pidempi on paluumatka keskustasta.","la-colonia"],
   ],
   vera:[
     ["Vera Pueblo","Keskusta ja linja-autoasema sopivat tukikohdaksi, jos jatkat usein muihin kaupunkeihin. Meren ääreen tarvitset erillisen kyydin.","pueblo"],
