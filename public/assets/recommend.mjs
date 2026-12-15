@@ -16,6 +16,10 @@ export function rankDestinations(data, prefs) {
     const months = Array.from({ length }, (_, i) => place.year[(start - 1 + i) % 12]);
     const minDay = Math.min(...months.map(m => m[0]));
     const minSea = Math.min(...months.map(m => m[2]));
+    const maxDay = Math.max(...months.map(m => m[0]));
+    const maxRain = Math.max(...months.map(m => m[3]));
+    const goodHeat = !prefs.heat || maxDay <= prefs.heat;
+    const goodRain = !prefs.rain || maxRain <= prefs.rain;
     const goodDay = minDay >= air;
     const goodSea = minSea >= water;
     const factors = [];
@@ -45,21 +49,24 @@ export function rankDestinations(data, prefs) {
     }
     const total = factors.reduce((sum, f) => sum + f.weight, 0);
     const points = Math.round(factors.reduce((sum, f) => sum + f.value * f.weight, 0) * 100 / total);
-    return { place, points, minDay, minSea, goodDay, goodSea, factors };
+    return { place, points, minDay, minSea, maxDay, maxRain, goodHeat, goodRain, goodDay, goodSea, factors };
   }
   const all = data.map(d => assess(d, month));
   const order = (a,b) => b.points - a.points || b.minDay - a.minDay || a.place.name.localeCompare(b.place.name, "fi");
-  const matches = all.filter(r => r.goodDay && r.goodSea).sort(order);
+  const eligible = r => r.goodDay && r.goodSea && r.goodHeat && r.goodRain;
+  const matches = all.filter(eligible).sort(order);
   const alternatives = [];
   if (!matches.length) {
     for (let distance = 1; distance < 12; distance++) {
       const start = (month - 1 + distance) % 12 + 1;
-      const best = data.map(d => assess(d, start)).filter(r => r.goodDay && r.goodSea).sort(order)[0];
-      if (best) { alternatives.push({ start, best }); break; }
+      const next = data.map(d => assess(d, start)).filter(eligible).sort(order);
+      if (next.length) { alternatives.push({ start, best:next[0], count:next.length }); break; }
     }
   }
   return {
     all, matches, alternatives,
+    failHeat: all.filter(r => !r.goodHeat).length,
+    failRain: all.filter(r => !r.goodRain).length,
     failAir: all.filter(r => !r.goodDay).length,
     failWater: all.filter(r => !r.goodSea).length,
   };

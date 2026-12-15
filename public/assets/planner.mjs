@@ -10,7 +10,8 @@ const length = el("trip-length");
 const planMonth = el("plan-month");
 const remember = el("remember-plan");
 const number = n => n.toLocaleString("fi-FI",{maximumFractionDigits:1});
-const options = ["style","car","cost","air","water"];
+const weatherFields = ["air","heat","water","rain"].map(key=>el("trip-"+key));
+const options = ["style","car","cost","air","water","heat","rain"];
 const wishes = [...form.querySelectorAll("input[type=checkbox]")];
 const monthNow = () => trip.month ?? new Date().getMonth()+1;
 const find = id => trips.find(d => d.id === id);
@@ -20,7 +21,37 @@ const action = (txt,fn) => {
   b.addEventListener("click",fn);
   return b;
 };
-const forecast = (r) => `Päivä ${number(r.minDay)} °C · Meri ${number(r.minSea)} °C`;
+function forecast(r) {
+  if (Number(length.value)>1) {
+    return `Päivisin ${number(r.minDay)}–${number(r.maxDay)} °C · Meri viileimmillään ${number(r.minSea)} °C · Sateisin kuukausi ${number(r.maxRain)} mm`;
+  }
+  return `Päivisin ${number(r.minDay)} °C · Meri ${number(r.minSea)} °C · Sadetta ${number(r.maxRain)} mm/kk`;
+}
+function setWeather(values) {
+  weatherFields.forEach((field,i)=>field.value=values[i]);
+}
+for (const button of form.querySelectorAll("[data-weather]")) {
+  button.addEventListener("click",()=>{
+    setWeather(button.dataset.weather.split(","));
+    form.dispatchEvent(new Event("change"));
+  });
+}
+function weatherStatus(prefs) {
+  const values = weatherFields.map(field=>field.value).join(",");
+  for (const button of form.querySelectorAll("[data-weather]")) {
+    button.setAttribute("aria-pressed",String(button.dataset.weather===values));
+  }
+  const problem = prefs.heat && prefs.air>prefs.heat ? "Päivälämpötilan ylärajan pitää olla vähintään yhtä suuri kuin alarajan." : "";
+  el("trip-heat").setCustomValidity(problem);
+  el("trip-heat").setAttribute("aria-invalid",String(!!problem));
+  const status = el("weather-count");
+  if (problem) {
+    status.textContent = problem;
+    return;
+  }
+  const {matches} = rankDestinations(trips,prefs);
+  status.textContent = dates(prefs.month)+" · "+matches.length+" / "+trips.length+" kohdetta";
+}
 const dates = m => Number(length.value) > 1
   ? months[m-1]+" – "+months[(m+Number(length.value)-2)%12].toLowerCase() : months[m-1];
 function setup() {
@@ -34,10 +65,16 @@ function setup() {
   }
   for(const w of wishes) w.checked = Array.isArray(trip.preferences.interests) && trip.preferences.interests.includes(w.value);
   remember.checked = trip.remember;
+  weatherStatus(criteria());
 }
-function read(submitted = false) {
+function criteria() {
   const p = Object.fromEntries(options.map(id=>[id,el("trip-"+id).value]));
   p.interests = wishes.filter(w=>w.checked).map(w=>w.value);
+  return {...p, air:+p.air, water:+p.water, heat:+p.heat, rain:+p.rain, cost:+p.cost, duration:length.value, month:+month.value};
+}
+function read(submitted = false) {
+  const p = criteria();
+  weatherStatus(p);
   p.submitted = submitted;
   trip.preferences = p;
   const url = new URL(location.href);
@@ -48,12 +85,13 @@ function read(submitted = false) {
   trip.duration = length.value;
   planMonth.value = month.value;
   changeMonth(month.value);
-  return {...p, air:+p.air, water:+p.water, cost:+p.cost, duration:length.value, month:+month.value};
+  return p;
 }
 function card(result, index, prefs) {
   const {place:d,points,factors} = result;
   const item = make("article", "", "trip-choice");
   const img = new Image(700,315);
+  if (index >= 3) img.loading="lazy";
   img.src = d.photo;
   img.alt = "";
   const inner = make("div", "", "trip-description");
@@ -65,7 +103,7 @@ function card(result, index, prefs) {
   const reasons = make("ul");
   const important = factors.filter(f=>f.label!=="Vuokrataso").sort((a,b)=>b.value*b.weight-a.value*a.weight)[0];
   const emphasis = important.label==="Vähäinen iltatarjonta" ? important.text : important.label+" "+important.text;
-  reasons.append(make("li",d.good),make("li",forecast(result)+(Number(prefs.duration)>1?" (jakson alimmat kuukausiarvot)":"")));
+  reasons.append(make("li",d.good),make("li",forecast(result)));
   reasons.append(make("li",emphasis+` · Vuokrataso ${number(d.rent)} €/m²/kk`));
   const more = make("details");
   more.append(make("summary","Pisteet ja lähteet"));
@@ -84,7 +122,7 @@ function card(result, index, prefs) {
 
 function showResults(jump) {
   const prefs = read(true);
-  const {all,matches,alternatives,failAir,failWater} = rankDestinations(trips,prefs);
+  const {matches,alternatives,failAir,failWater,failHeat,failRain} = rankDestinations(trips,prefs);
   const box = el("suositukset"), grid = el("trip-cards"), msg = el("trip-message"), buttons = el("trip-links");
   const best = matches.slice(0,3);
   box.hidden = false;
@@ -94,32 +132,45 @@ function showResults(jump) {
   buttons.replaceChildren();
   if (best.length) {
     const count = matches.length;
-    const lead = count === trips.length ? "Kaikki 24 kohdetta ovat mukana." :
-      count === 1 ? "Yksi kohde täyttää lämpörajat." : `${count} kohdetta 24:stä täyttää lämpörajat.`;
-    const reason = failAir === failWater ? "" : failAir > failWater
-      ? " Eniten vaihtoehtoja karsii päivälämpötila." : " Eniten vaihtoehtoja karsii meriveden lämpötila.";
-    msg.append(make("p", `${lead}${reason}${count > 3 ? " Näet kolme parasta osumaa." : ""} Pisteet kertovat, miten hyvin kohde vastaa toiveitasi.`));
+    msg.append(make("p",`${count} / ${trips.length} kohdetta. Pisteet kertovat, miten hyvin kohde vastaa muita lomatoiveitasi.`));
     best.forEach((result, i)=>grid.append(card(result,i,prefs)));
-    if (best.length>1) buttons.append(link("Vertaa näitä kohteita →",compareLink(best.map(r=>r.place.id),prefs.month),"trip-action trip-primary"));
+    if (count > 3) {
+      const expand = action(`Näytä kaikki ${count} kohdetta`,()=>{
+        const open = grid.children.length > 3;
+        if (open) {
+          while (grid.children.length>3) grid.lastElementChild.remove();
+        } else {
+          matches.slice(3).forEach((result,i)=>grid.append(card(result,i+3,prefs)));
+          document.dispatchEvent(new CustomEvent("travel:results"));
+        }
+        expand.textContent = open ? `Näytä kaikki ${count} kohdetta` : "Näytä vain kolme parasta";
+        expand.setAttribute("aria-expanded",String(!open));
+      });
+      expand.setAttribute("aria-expanded","false");
+      expand.setAttribute("aria-controls","trip-cards");
+      msg.append(expand);
+    }
+    if (best.length>1) msg.append(link(count>3?"Vertaa kolmea parasta →":"Vertaa kohteita →",compareLink(best.map(r=>r.place.id),prefs.month),"trip-action trip-primary"));
     buttons.append(link("Avaa Oma matka","#oma-matka","trip-action"));
   } else {
-    const exclusions = (title,n) => `${title} rajaa pois ${n === 1 ? "yhden kohteen" : n + " kohdetta"}.`;
-    msg.append(make("p", [
-      failAir && exclusions("Päivälämpötila",failAir),
-      failWater && exclusions("Meriveden lämpötila",failWater),
-      failAir + failWater > trips.length && "Osa kohteista jää pois molemmista syistä.",
-    ].filter(Boolean).join(" ")));
+    const limits = [
+      [failAir,"Päivisin alle "+prefs.air+" °C"],
+      [failHeat,"Päivisin yli "+prefs.heat+" °C"],
+      [failWater,"Merivesi alle "+prefs.water+" °C"],
+      [failRain,"Sadetta yli "+prefs.rain+" mm/kk"]
+    ].filter(([n])=>n);
+    const list = make("ul");
+    for (const [n,label] of limits) list.append(make("li",label+" · "+n+(n===1?" kohde":" kohdetta")));
+    msg.append(list);
+    if (limits.length>1) msg.append(make("p","Sama kohde voi jäädä pois useasta syystä."));
     const alt = alternatives[0];
     if (alt) {
-      msg.append(make("p",`Seuraava sopiva aloituskuukausi on ${months[alt.start-1].toLowerCase()}. Esimerkiksi ${alt.best.place.name} sopii silloin. ${forecast(alt.best)}.`));
-      buttons.append(action("Kokeile · "+months[alt.start-1],()=>{month.value=alt.start;showResults(true);}));
+      msg.append(make("p",`Seuraava sopiva lähtökuukausi on ${months[alt.start-1].toLowerCase()}. Paras osuma on ${alt.best.place.name}. ${forecast(alt.best)}.`));
+      buttons.append(action("Näytä osumat ("+alt.count+") · "+dates(alt.start),()=>{month.value=alt.start;showResults(true);}));
     } else {
-      msg.append(make("p","Mikään aloituskuukausi ei täytä näitä ehtoja koko jaksolle. Lyhennä matkaa tai alenna lämpörajoja."));
+      msg.append(make("p","Mikään lähtökuukausi ei sovi näillä säärajoilla. Kokeile väljempiä rajoja tai lyhyempää matkaa."));
     }
-    const nearest = all.slice().sort((a,b)=>deficit(a)-deficit(b)||b.points-a.points)[0];
-    function deficit(r) { return Math.max(0,prefs.air-r.minDay)+Math.max(0,prefs.water-r.minSea); }
-    msg.append(make("p",`Lähimpänä lämpörajojasi on ${nearest.place.name}. ${forecast(nearest)}.`));
-    buttons.append(action("Poista lämpörajat",()=>{el("trip-air").value=0;el("trip-water").value=0;showResults(true);}));
+    buttons.append(action("Poista säärajat",()=>{setWeather([0,0,0,0]);showResults(true);}));
   }
   buttons.append(link("Muuta toiveita","#valitsin"));
   document.dispatchEvent(new CustomEvent("travel:results"));

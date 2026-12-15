@@ -1704,6 +1704,18 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
       }
     });
   }
+  for (const id of ["trip-air","trip-heat","trip-water","trip-rain"]) assert.ok(planner.includes(`for="${id}"`));
+  for (const month of [1,5,8,12]) for (const duration of ["week","3"]) {
+    const allowed = start => trips.filter(t=>Array.from({length:Number(duration)||1},(_,i)=>t.year[(start-1+i)%12])
+      .every(([day,,sea,mm])=>day>=18 && day<=28 && sea>=16 && mm<=40));
+    const {matches,alternatives} = ranking({month,duration,air:18,heat:28,water:16,rain:40});
+    assert.deepEqual(matches.map(r=>r.place.id).sort(),allowed(month).map(t=>t.id).sort());
+    if (!matches.length) {
+      const next = Array.from({length:11},(_,i)=>(month+i)%12+1).find(m=>allowed(m).length);
+      assert.equal(alternatives[0]?.start,next);
+      if (next) assert.equal(alternatives[0].count,allowed(next).length);
+    }
+  }
   const winter = ranking({ month: 11, duration: "week", water: 22 });
   assert.equal(winter.matches.length, 0);
   assert.equal(winter.failWater, 24);

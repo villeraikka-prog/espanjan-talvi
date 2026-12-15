@@ -19,15 +19,30 @@ export function plannerContent(photos, escapeHtml) {
             ${field("trip-month","Lähtökuukausi",monthOptions)}
             ${field("trip-length","Matkan kesto",options([["week","Noin viikko"],["fortnight","Kaksi viikkoa"],[1,"1 kuukausi"],...[2,3,4,5,6].map(n=>[n,n+" kuukautta"])]))}
             ${field("trip-style","Loman pääasia",options([["mix","Sekä kaupunkia että rantaa"],["beach","Ranta ja ulkoilu"],["quiet","Rauhallinen rantaloma"],["city","Kaupunki ja nähtävyydet"],["food","Ruoka ja ostokset"],["evening","Iltaelämä"]]))}
-            ${field("trip-air","Päivällä vähintään", thresholds([15,18,20,22,24,26,28,30]))}
-            ${field("trip-water","Uinti meressä",options([[0,"Ei ratkaise valintaa"],...[16,18,20,22,24,26].map(t=>[t,"Vesi vähintään "+t+" °C"])]))}
             ${field("trip-car","Liikkuminen",options([["no","Ilman autoa"],["yes","Auto käytössä"]]))}
             ${field("trip-cost","Kuinka tärkeä edullinen vuokra on?",options([[0,"Ei vaikuta valintaani"],[2,"Melko tärkeä"],[4,"Erittäin tärkeä"]]))}
           </div>
+          <fieldset class="trip-weather">
+            <legend>Millaisesta säästä pidät?</legend>
+            <p class="small-note">Valitse valmis säätoive tai säädä rajoja itse. Voit myös jättää ne auki.</p>
+            <div class="trip-actions">
+              <button type="button" class="trip-action" data-weather="20,25,0,0">Päivisin 20–25 °C</button>
+              <button type="button" class="trip-action" data-weather="0,0,22,0">Uimavesi vähintään 22 °C</button>
+              <button type="button" class="trip-action" data-weather="0,0,0,20">Sadetta enintään 20 mm/kk</button>
+              <button type="button" class="trip-action" data-weather="0,0,0,0">Ei säärajoja</button>
+            </div>
+            <div class="trip-fields">
+              ${field("trip-air","Päivällä vähintään", thresholds([15,18,20,22,24,26,28,30]))}
+              ${field("trip-heat","Päivällä enintään",options([[0,"Ei ylärajaa"],...[18,20,22,24,25,26,28,30,32].map(t=>[t,t+" °C"])]))}
+              ${field("trip-water","Merivesi vähintään",thresholds([16,18,20,22,24,26]))}
+              ${field("trip-rain","Sadetta enintään",options([[0,"Ei ylärajaa"],...[10,20,30,40,50,60,80,100].map(t=>[t,t+" mm/kk"])]))}
+            </div>
+            <p id="weather-count" role="status"></p>
+            <p class="small-note">Vertailu perustuu pitkän ajan kuukausikeskiarvoihin. Päivälämpötila tarkoittaa päivän ylintä lämpötilaa. Sademäärä kertoo, paljonko kuukaudessa sataa, ei sadepäivien määrää.</p>
+          </fieldset>
           <fieldset class="trip-interests"><legend>Mitä muuta arvostat?</legend>
             ${[["beach","Rannat ja luonto"],["walk","Käveltävyys"],["city","Museot ja nähtävyydet"],["food","Ravintolat ja ostokset"],["evening","Iltaelämä"]].map(([id,name])=>`<label for="wish-${id}"><input type="checkbox" id="wish-${id}" value="${id}"> ${name}</label>`).join("")}
           </fieldset>
-          <p class="small-note">Lämpörajat koskevat jokaista valittua kuukautta. Viikon ja kahden viikon matkoilla käytämme lähtökuukauden keskiarvoja. Muut valinnat vaikuttavat järjestykseen.</p>
           <div class="trip-actions"><button type="submit" class="trip-action trip-primary">Näytä sopivimmat kohteet →</button><button type="reset" class="trip-action">Palauta oletukset</button><a href="#pisteytys">Miten pisteet lasketaan?</a></div>
         </form>
         <noscript><p>Haku ja suosikkien tallennus edellyttävät JavaScriptiä. Katso alta <a href="#matkatavat">suositukset eri matkoille</a> ja <a href="/meriveden-lampotila-espanjassa/#kalenteri">vuosikalenteri</a>.</p></noscript>
@@ -67,7 +82,8 @@ export function plannerContent(photos, escapeHtml) {
             <p>Jos lämpimässä meressä uiminen ratkaisee, kokeile haussa syyskuuta ja vähintään 22-asteista vettä. Vertaa tulosta toukokuuhun. <a href="/meriveden-lampotila-espanjassa/">Merivesikalenterissa</a> voit selata kaikkia kuukausia rinnakkain.</p>
           </section>
           <section id="pisteytys"><h2>Miten kohdevalitsin toimii?</h2>
-            <p>Päivän ylimmän lämpötilan ja meriveden kuukausikeskiarvojen pitää yltää valitsemiisi rajoihin. Viikon ja kahden viikon matkoilla käytämme lähtökuukauden tietoja. Pidemmillä matkoilla näet jakson viileimmät kuukausiarvot. Ilman ja veden viilein kuukausi voi olla eri. Sää ja vesi voivat yksittäisenä päivänä poiketa keskiarvoista.</p>
+            <p>Viikon ja kahden viikon matkoilla vertaamme lähtökuukauden keskiarvoja. Pidemmillä matkoilla jokaisen kuukauden on täytettävä kaikki säärajat. Näet päivälämpötilojen vaihteluvälin, viileimmän kuukauden meriveden lämpötilan ja sateisimman kuukauden sademäärän. Yksittäisen lomaviikon sää voi poiketa keskiarvoista.</p>
+            <p>Espanjan sää ${[1,2,3,5,9].map(n=>{const m=monthNames[n-1].toLowerCase();return `<a href="/artikkelit/espanja-${m}ssa/">${m}ssa</a>`;}).join(" · ")}.</p>
             <p>Käytämme kohdeoppaiden AEMET- ja NOAA/OISST-aineistoja. Murcian ja Huelvan luvut kuvaavat lähirannikkoa, Mar Menorin luvut Välimeren puolta. Jos haluat rannalle kävellen, katso myös majoituksen sijainti.</p>
             <p>Sopivuus on painotettu keskiarvo asteikolla 0–100. Jaamme kunkin <a href="/toimitusperiaatteet/">toimituksellisen arvion</a> viidellä, kerromme painolla ja jaamme summan painojen summalla. Lopuksi kerromme sadalla ja pyöristämme. Tasatuloksissa lämpimämpi päivälämpö ratkaisee, sen jälkeen aakkosjärjestys.</p>
             <ul><li>Loman pääasia saa painon 3. Yhdistelmälomassa ranta ja kulttuuri saavat kumpikin painon 1. Jokainen lisätoive kasvattaa sen painoa kahdella. Jos asetat merivedelle lämpörajan, rantojen paino kasvaa yhdellä.</li>
