@@ -1,3 +1,4 @@
+import { trips } from "./trip-data.mjs";
 import { transferKey, validTransfer } from "./offers.mjs";
 
 const MONTHLY_KEYS = new Set(["rent", "utilities", "internet", "food", "transport", "monthlyOther"]);
@@ -56,6 +57,19 @@ export function calculateBudget({ months, travellers = 1, monthly = {}, oneOff =
   };
 }
 
+export function planRent(totals, rent, deposit, limit) {
+  validCostMap({ rent, deposit, limit }, "plan");
+  const factor = 100 + totals.contingencyPercent;
+  const upfront = totals.monthlyTotal + totals.oneOffTotal + deposit;
+  const extra = totals.months * factor;
+  // Work in cents before dividing so a whole-cent ceiling stays affordable.
+  const available = Math.round(limit * 100) * totals.months * 100;
+  const other = Math.round((totals.baseTotal - rent * totals.months) * 100);
+  const ceiling = Math.floor((available - other * factor) / (totals.months * factor)) / 100;
+  const balance = (Math.round(limit * 100) * totals.months - Math.round(totals.total * 100)) / 100;
+  return { upfront, extra, ceiling, balance };
+}
+
 if (typeof document !== "undefined") {
   const form = document.querySelector("#budget-form");
   const result = document.querySelector("#budget-result");
@@ -73,42 +87,68 @@ if (typeof document !== "undefined") {
     const amounts = [...form.querySelectorAll("[data-cost-key]")];
     const notice = document.getElementById("budget-notice");
     const coverage = document.getElementById("budget-coverage");
-    const example = document.getElementById("budget-example");
+    const byId = id => document.getElementById(id);
+    const limit = byId("limit"), deposit = byId("deposit"), rent = byId("rent");
+    const selected = new URLSearchParams(location.search).get("kohde");
+    const place = trips.find(d=>d.id===selected);
+    if (place) {
+      const note = byId("budget-place");
+      note.hidden = false;
+      const back = document.createElement("a");
+      back.href = "/kohteet/"+place.id+"/";
+      back.textContent = place.name;
+      note.append(back, ` · Pitkäaikaisten vuokrien pyyntihinta alueella ${place.rentArea} oli ${money.format(place.rent)}/m² kuukaudessa (9/2026). Käytä kalustetun talviasunnon laskelmassa saamaasi tarjousta.`);
+      if (location.hash==="#budget-form") form.scrollIntoView();
+    }
+    const prompt = byId("replace-sample");
+    let pending;
+    function applySample(card) {
+      prompt.hidden = true;
+      byId("stay-months").value = card.dataset.months;
+      byId("travellers").value = card.dataset.people;
+      for (const row of card.querySelectorAll("[data-field]")) {
+        byId(row.dataset.field).value = row.textContent.replace(/[^0-9,]/g,"");
+      }
+      byId("contingency").value = "0";
+      invalidate();
+      form.requestSubmit();
+    }
+    for (const card of document.querySelectorAll(".budget-samples article")) {
+      const button = card.querySelector("button");
+      button.hidden = false;
+      button.addEventListener("click",()=>{
+        if (!amounts.some(hasAmount) && byId("contingency").value==="0") return applySample(card);
+        pending = card;
+        prompt.querySelector("p").textContent = card.querySelector("h3").textContent + " – korvataanko kulut, kesto, matkustajamäärä ja puskuri? Budjettiraja ja vakuus säilyvät.";
+        prompt.hidden = false;
+        prompt.querySelector("button").focus();
+      });
+    }
+    prompt.querySelector("button").onclick = ()=>applySample(pending);
+    prompt.querySelector("button:last-child").onclick = ()=>{
+      prompt.hidden = true;
+      pending.querySelector("button").focus();
+    };
     const hasAmount = input => input.value.trim() !== "";
     const validateAmount = input => {
       const valid = !hasAmount(input) || (/^[0-9]+(?:[.,][0-9]{1,2})?$/.test(input.value.trim()) && readValue(input) <= 10000000);
       input.setCustomValidity(valid ? "" : "Anna summa väliltä 0–10 000 000 € enintään kahden desimaalin tarkkuudella. Esimerkiksi 850,50.");
-    };
-    const updateExample = () => {
-      example.disabled = amounts.some(hasAmount) || Number(form.elements.namedItem("contingency").value) !== 0 || form.elements.namedItem("contingency").validity.badInput;
     };
     function invalidate(event) {
       if (event?.target) event.target.setCustomValidity?.("");
       if (!result.hidden) notice.textContent = "Luvut muuttuivat. Laske budjetti uudelleen.";
       result.hidden = true;
       error.hidden = true;
-      updateExample();
+      prompt.hidden = true;
     }
     form.addEventListener("input", invalidate);
     form.addEventListener("change", invalidate);
-    window.addEventListener("pageshow", updateExample);
-    updateExample();
-    example.addEventListener("click", () => {
-      updateExample();
-      if (example.disabled) return;
-      const values = { "stay-months": 3, travellers: 2, rent: 850, food: 300, travel: 400, contingency: 10 };
-      for (const [id, value] of Object.entries(values)) form.elements.namedItem(id).value = String(value);
-      invalidate();
-      form.requestSubmit();
-      result.focus();
-    });
-
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       result.hidden = true;
       error.hidden = true;
       notice.textContent = "";
-      amounts.forEach(validateAmount);
+      [...amounts,limit,deposit].forEach(validateAmount);
       if (!form.reportValidity()) return;
       const missing = amounts.filter(input => !hasAmount(input));
       if (missing.length === amounts.length) {
@@ -144,7 +184,22 @@ if (typeof document !== "undefined") {
         write("#total-result", totals.total);
         write("#average-result", totals.averageMonthly);
         write("#per-traveller-result", totals.perTraveller);
+        const plan = planRent(totals, monthly.rent, readValue(deposit), readValue(limit));
+        byId("rent-plan").hidden = !hasAmount(limit);
+        byId("rent-room").textContent = plan.ceiling < 0
+          ? "Muut kulut ylittävät budjetin jo ilman vuokraa."
+          : `Vuokraan jää enintään ${money.format(plan.ceiling)}/kk.`;
+        byId("rent-gap").textContent = !hasAmount(rent)
+          ? "Vuokra puuttuu. Alla olevat summat on laskettu ilman vuokraa."
+          : plan.balance < 0 ? `Ylität koko matkan budjetin ${money.format(-plan.balance)}.`
+          : `Koko matkan budjetista jää käyttämättä ${money.format(plan.balance)}.`;
+        byId("start-cash").textContent = money.format(plan.upfront) +
+          " sisältää ensimmäisen kuukauden menot, kaikki kertakulut ja vakuuden (" + money.format(readValue(deposit)) +
+          "). Puskuri ei sisälly summaan. Tarkista maksuaikataulu sopimuksesta.";
+        byId("rent-change").textContent = `Jos vuokra nousee 100 €/kk, koko matkan budjetti kasvaa puskurin kanssa ${money.format(plan.extra)}.`;
+        byId("budget-result").querySelector("h2").textContent = hasAmount(rent) ? "Budjettisi" : "Kulut ilman vuokraa";
         result.hidden = false;
+        result.focus();
       } catch {
         error.textContent = "Tarkista syöttämäsi luvut.";
         error.hidden = false;
@@ -174,10 +229,10 @@ if (typeof document !== "undefined") {
       });
       if (validTransfer(offer)) {
         const { months, rent, utilities, internet, once } = offer;
-        info.textContent = `${months} kk · asuminen ${money.format((rent + utilities + internet) / 100)}/kk ja kertakulut ${money.format(once / 100)}. Vakuus ei sisälly summaan. Tarjous korvaa keston, vuokran, sähkön, veden ja lämmityksen, internetin ja puhelimen sekä muut kertakulut. Muut kentät säilyvät.`;
+        info.textContent = `${months} kk · asuminen ${money.format((rent + utilities + internet) / 100)}/kk ja kertakulut ${money.format(once / 100)}. Vakuus ${money.format((offer.deposit ?? 0)/100)} siirtyy erikseen ja korvaa aiemman vakuuden. Tarjous korvaa keston, vuokran, sähkön, veden ja lämmityksen, internetin ja puhelimen sekä muut kertakulut. Muut kentät säilyvät.`;
         accept.addEventListener("click", () => {
           form.elements.namedItem("stay-months").value = String(months);
-          for (const [id, value] of Object.entries({ rent, utilities, internet, "oneoff-other": once })) {
+          for (const [id, value] of Object.entries({ rent, utilities, internet, deposit: offer.deposit ?? 0, "oneoff-other": once })) {
             form.elements.namedItem(id).value = String(value / 100).replace(".", ",");
           }
           close();
@@ -195,8 +250,8 @@ if (typeof document !== "undefined") {
 
     form.addEventListener("reset", () => {
       notice.textContent = "";
-      amounts.forEach(input => input.setCustomValidity(""));
-      setTimeout(updateExample, 0);
+      [...amounts,limit,deposit].forEach(input => input.setCustomValidity(""));
+      prompt.hidden = true;
       result.hidden = true;
       error.hidden = true;
     });

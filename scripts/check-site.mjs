@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { calculateBudget } from "../public/assets/budget.mjs";
+import { calculateBudget, planRent } from "../public/assets/budget.mjs";
 import { travelNotes } from "../public/assets/travel-notes.mjs";
 import {
   DESTINATION_ASSESSMENT_METHOD,
@@ -1109,7 +1109,20 @@ assert.equal(rentalCosts.withDeposit, 703300);
 assert.equal(quote({ ...sampleQuote, deposit: "0" }, 6).total, rentalCosts.total);
 assert.ok(validTransfer(rentalCosts.transfer));
 assert.ok(!validTransfer({ ...rentalCosts.transfer, rent: -1 }));
-assert.ok(!("deposit" in rentalCosts.transfer));
+assert.equal(rentalCosts.transfer.deposit,85000);
+assert.ok(!validTransfer({...rentalCosts.transfer,deposit:-1}));
+for (let months=1; months<=6; months++) {
+  for (const contingencyPercent of [0,10,50]) {
+    const totals = calculateBudget({months,monthly:{rent:850,other:630},oneOff:{travel:760},contingencyPercent});
+    const plan = planRent(totals,850,850,1800);
+    assert.equal(plan.upfront,3090);
+    assert.equal(plan.extra,months*(100+contingencyPercent));
+    const cost = rent => ((630+rent)*months+760)*(1+contingencyPercent/100);
+    assert.ok(cost(plan.ceiling)<=1800*months+1e-8);
+    assert.ok(cost(plan.ceiling+0.01)>1800*months);
+  }
+}
+assert.equal(planRent(calculateBudget({months:1,monthly:{food:201}}),0,0,200).ceiling,-1);
 assert.equal(quote({}, 1), null);
 assert.deepEqual(quote({ ...sampleQuote, fees: "" }, 3).missing, ["fees"]);
 assert.equal(quote({ ...sampleQuote, fees: "0" }, 3).once, 12000);
@@ -1666,7 +1679,22 @@ for (const id of DESTINATION_STATIONS.keys()) {
 for (const id of ["comparison-clear", "comparison-selected", "comparison-switch", "shared-station", "pair-advice"]) {
   assert.ok(comparison.includes(`id="${id}"`), `Missing comparison control ${id}`);
 }
-for (const id of ["budget-notice", "budget-coverage", "budget-example"]) {
+const sampleHtml = readFileSync(path.join(publicRoot,"budjetti/index.html"),"utf8");
+const samples = [...sampleHtml.matchAll(/<article data-months="(\d)" data-people="(\d)">([\s\S]*?)<\/article>/g)];
+assert.equal(samples.length,4);
+for (const [,months,travellers,body] of samples) {
+  const monthly = {}, oneOff = {};
+  for (const [,id,value] of body.matchAll(/data-field="([a-z-]+)">(\d+) €/g)) {
+    const group = ["travel","insurance","oneoff-other"].includes(id) ? oneOff : monthly;
+    group[id] = Number(value);
+  }
+  assert.equal(Object.keys(monthly).length,6);
+  assert.equal(Object.keys(oneOff).length,3);
+  const totals = calculateBudget({months,travellers,monthly,oneOff});
+  assert.equal(totals.total,Number(body.match(/<strong>([\d ]+) €/)[1].replaceAll(" ","")));
+  assert.equal(Math.round(totals.averageMonthly),Number(body.match(/<p>([\d ]+) €\/kk/)[1].replaceAll(" ","")));
+}
+for (const id of ["budget-notice", "budget-coverage", "budget-example","limit","deposit","rent-plan"]) {
   assert.ok(readFileSync(path.join(publicRoot, "budjetti", "index.html"), "utf8").includes(`id="${id}"`));
 }
 assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have one validated Cloudflare Web Analytics tag");

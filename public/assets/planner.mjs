@@ -115,7 +115,7 @@ function card(result, index, prefs) {
   inner.append(top,h3,reasons,caveat,more);
   const links = make("div","","trip-actions");
   links.dataset.savePlace = d.id;
-  links.append(link("Kohdeopas →",href));
+  links.append(link("Kohdeopas →",href),link("Laske budjetti","/budjetti/?kohde="+d.id+"#budget-form"));
   item.append(img,inner,links);
   return item;
 }

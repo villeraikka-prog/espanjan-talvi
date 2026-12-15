@@ -3,16 +3,17 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Mitä talvehtiminen Espanjassa maksaa? Laske oma budjetti</title>
-    <meta name="description" content="Laske 1–6 kuukauden Espanjan-talven kulut omilla vuokra-, arki-, matka- ja vakuutusluvuillasi. Yhdelle tai kahdelle matkustajalle, ilman valmiita hinta-arvioita.">
+    <title>Mitä talvi Espanjassa maksaa? Hinnat ja budjettilaskuri</title>
+    <meta name="description" content="Vertaa yhden ja kahden matkustajan esimerkkikuluja Espanjassa. Laske 1–6 kuukauden hinta, vuokraan jäävä summa ja alussa tarvittava raha vakuuksineen.">
     <link rel="canonical" href="https://espanjaopas.fi/budjetti/">
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
     <meta property="og:site_name" content="Espanjaopas">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Laske oma Espanjan-talven budjetti">
-    <meta property="og:description" content="Kokoa koko matkan kulut omilla luvuillasi — kaikki laskenta tapahtuu tässä selaimessa.">
+    <meta property="og:title" content="Mitä talvi Espanjassa maksaa? Hinnat ja budjettilaskuri">
+    <meta property="og:description" content="Vertaa neljää esimerkkibudjettia ja laske, paljonko voit käyttää vuokraan Espanjassa.">
     <meta property="og:url" content="https://espanjaopas.fi/budjetti/">
     <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/assets/budget.css">
     <script type="module" src="/assets/budget.mjs"></script>
     <script defer src="/assets/site.js"></script>
     <!-- Cloudflare Web Analytics -->
@@ -27,11 +28,109 @@
     <header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio"><a href="/">Vertaa</a><a href="/kohteet/">Kohteet</a><a href="/artikkelit/">Oppaat</a><a href="/vuokraus/">Vuokraus</a><a href="/budjetti/" aria-current="page">Laske budjetti</a><a href="/elinkustannukset/">Vertaa hintoja</a><a href="/palvelut-ja-linkit/">Palvelut ja linkit</a></nav></header>
     <main id="sisalto" class="article-shell article-shell-wide">
       <nav class="breadcrumbs" aria-label="Murupolku"><a href="/">Etusivu</a><span aria-hidden="true">/</span><span aria-current="page">Budjettilaskuri</span></nav>
-      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Budjettilaskuri</p><h1>Mitä talvehtiminen Espanjassa maksaa?</h1><p class="lede">Laske vuokra, arjen menot ja kertakulut. Näet hinnan koko jaksolle ja matkustajaa kohti.</p><p class="page-date">Syöttämäsi summat pysyvät selaimessasi.</p></header><figure class="destination-profile-photo">
+      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Budjettilaskuri</p><h1>Mitä talvi Espanjassa maksaa?</h1><p class="lede">Kun vuokra on 850 €/kk, kuukauden esimerkkimatka maksaa yhdelle 1 530 € ja kahdelle yhteensä 2 040 €. Katso, mistä summa koostuu ja paljonko sinulle jää vuokraan.</p><p class="page-date"><a href="#budget-form">Siirry suoraan laskuriin ↓</a></p></header><figure class="destination-profile-photo">
       <picture class="responsive-picture"><source type="image/avif" srcset="/assets/torrevieja-homes-v2-700.avif 700w, /assets/torrevieja-homes-v2.avif 1400w" sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 46vw, 620px"><source type="image/webp" srcset="/assets/torrevieja-homes-v2-700.webp 700w, /assets/torrevieja-homes-v2.webp 1400w" sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 46vw, 620px"><img src="/assets/torrevieja-homes-v2.jpg" srcset="/assets/torrevieja-homes-v2-700.jpg 700w, /assets/torrevieja-homes-v2.jpg 1400w" sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 46vw, 620px" alt="Torreviejan ranta, uimareita ja aurinkovarjoja" width="1400" height="1050" decoding="async" fetchpriority="high"></picture>
       <figcaption><details><summary>Kuvan lähde ja lisenssi</summary><p>Jrv73 / Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Strandentorrevieja.jpg" rel="noopener">kuvan lähdesivu</a>. Lisenssitieto: Lähdesivun public domain -dedikaatio (ei CC0). Koonmuutos 1 400/700 px; alkuperäinen kuvasuhde säilytetty, rajaus CSS:llä.</p></details></figcaption>
     </figure></div>
 
+      <section id="esimerkit" aria-labelledby="sample-title">
+        <p class="eyebrow">Matka ilman autoa</p>
+        <h2 id="sample-title">Kuukausi vai koko talvi Espanjassa?</h2>
+        <p>Esimerkeissä vuokra pysyy samana. Kun viivyt pidempään, lennot ja loppusiivous jakautuvat useammalle kuukaudelle. Kahden matkustajan hinnat sisältävät molempien kulut.</p>
+        <div class="budget-samples">
+          <article data-months="1" data-people="1">
+            <h3>Yksin · 1 kk</h3>
+            <strong>1 530 €</strong>
+            <p>1 530 €/kk yhteensä</p>
+            <details><summary>Katso erittely</summary>
+              <b>Kuukaudessa</b><dl>
+                <div><dt>Vuokra</dt><dd data-field="rent">850 €</dd></div>
+                <div><dt>Sähkö, vesi ja lämmitys</dt><dd data-field="utilities">90 €</dd></div>
+                <div><dt>Internet ja puhelin</dt><dd data-field="internet">20 €</dd></div>
+                <div><dt>Ruoka ja kodin ostokset</dt><dd data-field="food">180 €</dd></div>
+                <div><dt>Paikallisliikenne</dt><dd data-field="transport">40 €</dd></div>
+                <div><dt>Muut menot</dt><dd data-field="monthly-other">40 €</dd></div>
+              </dl>
+              <b>Koko matkalta</b><dl>
+                <div><dt>Matkat Suomesta ja takaisin</dt><dd data-field="travel">200 €</dd></div>
+                <div><dt>Vakuutus</dt><dd data-field="insurance">50 €</dd></div>
+                <div><dt>Loppusiivous</dt><dd data-field="oneoff-other">60 €</dd></div>
+              </dl>
+            </details>
+            <button type="button" class="button button-quiet" aria-label="Käytä esimerkkiä · Yksin · 1 kk" hidden>Käytä esimerkkiä</button>
+          </article>
+          <article data-months="1" data-people="2">
+            <h3>Kahdestaan · 1 kk</h3>
+            <strong>2 040 €</strong>
+            <p>2 040 €/kk yhteensä</p>
+            <details><summary>Katso erittely</summary>
+              <b>Kuukaudessa</b><dl>
+                <div><dt>Vuokra</dt><dd data-field="rent">850 €</dd></div>
+                <div><dt>Sähkö, vesi ja lämmitys</dt><dd data-field="utilities">90 €</dd></div>
+                <div><dt>Internet ja puhelin</dt><dd data-field="internet">20 €</dd></div>
+                <div><dt>Ruoka ja kodin ostokset</dt><dd data-field="food">360 €</dd></div>
+                <div><dt>Paikallisliikenne</dt><dd data-field="transport">80 €</dd></div>
+                <div><dt>Muut menot</dt><dd data-field="monthly-other">80 €</dd></div>
+              </dl>
+              <b>Koko matkalta</b><dl>
+                <div><dt>Matkat Suomesta ja takaisin</dt><dd data-field="travel">400 €</dd></div>
+                <div><dt>Vakuutus</dt><dd data-field="insurance">100 €</dd></div>
+                <div><dt>Loppusiivous</dt><dd data-field="oneoff-other">60 €</dd></div>
+              </dl>
+            </details>
+            <button type="button" class="button button-quiet" aria-label="Käytä esimerkkiä · Kahdestaan · 1 kk" hidden>Käytä esimerkkiä</button>
+          </article>
+          <article data-months="3" data-people="2">
+            <h3>Kahdestaan · 3 kk</h3>
+            <strong>5 200 €</strong>
+            <p>1 733 €/kk yhteensä</p>
+            <details><summary>Katso erittely</summary>
+              <b>Kuukaudessa</b><dl>
+                <div><dt>Vuokra</dt><dd data-field="rent">850 €</dd></div>
+                <div><dt>Sähkö, vesi ja lämmitys</dt><dd data-field="utilities">90 €</dd></div>
+                <div><dt>Internet ja puhelin</dt><dd data-field="internet">20 €</dd></div>
+                <div><dt>Ruoka ja kodin ostokset</dt><dd data-field="food">360 €</dd></div>
+                <div><dt>Paikallisliikenne</dt><dd data-field="transport">80 €</dd></div>
+                <div><dt>Muut menot</dt><dd data-field="monthly-other">80 €</dd></div>
+              </dl>
+              <b>Koko matkalta</b><dl>
+                <div><dt>Matkat Suomesta ja takaisin</dt><dd data-field="travel">400 €</dd></div>
+                <div><dt>Vakuutus</dt><dd data-field="insurance">300 €</dd></div>
+                <div><dt>Loppusiivous</dt><dd data-field="oneoff-other">60 €</dd></div>
+              </dl>
+            </details>
+            <button type="button" class="button button-quiet" aria-label="Käytä esimerkkiä · Kahdestaan · 3 kk" id="budget-example" hidden>Käytä esimerkkiä</button>
+          </article>
+          <article data-months="6" data-people="2">
+            <h3>Kahdestaan · 6 kk</h3>
+            <strong>9 940 €</strong>
+            <p>1 657 €/kk yhteensä</p>
+            <details><summary>Katso erittely</summary>
+              <b>Kuukaudessa</b><dl>
+                <div><dt>Vuokra</dt><dd data-field="rent">850 €</dd></div>
+                <div><dt>Sähkö, vesi ja lämmitys</dt><dd data-field="utilities">90 €</dd></div>
+                <div><dt>Internet ja puhelin</dt><dd data-field="internet">20 €</dd></div>
+                <div><dt>Ruoka ja kodin ostokset</dt><dd data-field="food">360 €</dd></div>
+                <div><dt>Paikallisliikenne</dt><dd data-field="transport">80 €</dd></div>
+                <div><dt>Muut menot</dt><dd data-field="monthly-other">80 €</dd></div>
+              </dl>
+              <b>Koko matkalta</b><dl>
+                <div><dt>Matkat Suomesta ja takaisin</dt><dd data-field="travel">400 €</dd></div>
+                <div><dt>Vakuutus</dt><dd data-field="insurance">600 €</dd></div>
+                <div><dt>Loppusiivous</dt><dd data-field="oneoff-other">60 €</dd></div>
+              </dl>
+            </details>
+            <button type="button" class="button button-quiet" aria-label="Käytä esimerkkiä · Kahdestaan · 6 kk" hidden>Käytä esimerkkiä</button>
+          </article>
+        </div>
+        <p class="small-note">Laskuesimerkit eivät sisällä palautettavaa vakuutta tai puskuria. Lyhyen jakson vuokra voi olla korkeampi. Tarkista hinta omille päivillesi.</p>
+        <details class="budget-example"><summary>Mihin hinnat perustuvat?</summary>
+          <p>Vuokran vertailukohtana on <a href="https://www.idealista.com/alquiler-viviendas/fuengirola-malaga/con-pisos,alquiler-temporal/?ordenado-por=precios-asc">Idealistan kausivuokrausilmoitus Fuengirolassa</a> (Calle Lanzarote, 850 €/kk, kalustettu asunto kuudeksi tai yhdeksäksi kuukaudeksi). Kyse on yhden asunnon pyyntihinnasta. Ilmoitukset vaihtuvat. Käytämme samaa summaa myös lyhyissä esimerkeissä vain vertailun vuoksi.</p>
+          <p><a href="https://www.mapa.gob.es/es/dam/jcr%3A7da7119e-864a-4ec1-a362-60f0e5bedbf7/Informe%20consumo%20alimentario%202025%20linea.bc1b2c7bf2b472b3d07edb47ee2fea2b.pdf#page=9">Espanjan maatalousministeriön vuoden 2025 kulutusraportin (PDF)</a> mukaan kotitaloudet käyttivät ruokaan ja juomiin keskimäärin 1 874,75 € henkeä kohti vuodessa eli noin 156 €/kk. Esimerkeissä varaamme ruokaan ja kodin päivittäistavaroihin yhteensä 180 €/henkilö kuukaudessa.</p>
+          <p>Muut summat ovat toimituksen laskuoletuksia. Esimerkiksi vakuutukseen varasimme 50 € kuukaudessa henkeä kohti ja lentoihin 200 € hengeltä meno–paluulta. Vaihda ne omiin hintoihisi. Lähteet tarkistettu 16.12.2026.</p>
+        </details>
+        <div id="replace-sample" hidden class="callout"><p></p><button type="button" class="button button-primary">Korvaa kulut</button> <button type="button" class="button button-quiet">Peruuta</button></div>
+      </section>
       <noscript><p class="callout">Ota JavaScript käyttöön selaimessa, jotta voit laskea budjetin.</p></noscript>
       <p>Valitsetko vielä asuntoa? <a href="/vuokraus/#vertailu">Vertaa vuokratarjouksia ja tuo valitsemasi kulut laskuriin.</a></p>
       <aside class="callout" id="vuokratarjous" tabindex="-1" hidden>
@@ -40,13 +139,13 @@
         <button type="button" class="button" id="transfer-accept">Käytä tarjousta</button>
         <button type="button" class="button button-quiet" id="transfer-cancel">Peruuta</button>
       </aside>
-      <details class="budget-example"><summary>Kokeile esimerkkibudjettia kahdelle</summary>
-        <p>Kolme kuukautta, 850 €/kk vuokraan ja 300 €/kk ruokaan, yhteiset matkat 400 € ja 10 % lisävaraa. Yhteensä 4 235 €. Summat ovat kuvitteellisia. Muut kulut puuttuvat.</p>
-        <button type="button" class="button button-quiet" id="budget-example" aria-describedby="example-help" disabled>Täytä tyhjä laskuri</button>
-        <p class="small-note" id="example-help">Jos olet jo syöttänyt lukuja, nollaa laskuri ensin. Esimerkki vaihtaa myös keston ja henkilömäärän.</p>
-      </details>
       <form id="budget-form" class="budget-form" novalidate>
         <div class="budget-intro">
+          <h2>Laske oma budjetti</h2>
+          <p class="small-note" id="budget-place" hidden></p>
+          <p class="small-note">Summat pysyvät selaimessasi. Voit jättää vuokran tyhjäksi ja antaa kuukausibudjetin, jos etsit vielä asuntoa.</p>
+          <label for="limit">Koko seurueen budjetti, €/kk (valinnainen)</label><input id="limit" type="text" inputmode="decimal">
+          <label for="deposit">Palautettava vakuus, € (valinnainen)</label><input id="deposit" type="text" inputmode="decimal">
           <label for="stay-months">Oleskelun pituus</label><div class="select-wrap"><select id="stay-months"><option value="1">1 kuukausi</option><option value="2">2 kuukautta</option><option selected value="3">3 kuukautta</option><option value="4">4 kuukautta</option><option value="5">5 kuukautta</option><option value="6">6 kuukautta</option></select></div>
           <label for="travellers">Matkustajien määrä</label><div class="select-wrap"><select id="travellers"><option value="1">1 matkustaja</option><option value="2">2 matkustajaa</option></select></div>
         <p class="small-note">Anna koko seurueen kulut. Laskuri kertoo kuukausikulut valitsemallasi kuukausimäärällä.</p>
@@ -74,7 +173,11 @@
         <div class="form-actions"><button class="button button-primary" type="submit" disabled>Laske budjetti</button><button class="button button-quiet" type="reset">Nollaa laskuri</button></div>
         <section tabindex="-1" id="budget-result" class="budget-result" role="status" aria-live="polite" aria-atomic="true" hidden>
         <p class="eyebrow">Koko seurueen kulut</p><h2>Budjettisi</h2><p id="budget-coverage"></p>
+          <div id="rent-plan" hidden><h3>Paljonko vuokraan jää?</h3><p id="rent-room"></p><p id="rent-gap"></p></div>
           <dl class="result-grid"><div><dt>Kuukausikulut yhteensä</dt><dd id="monthly-result">—</dd></div><div><dt>Kertakulut</dt><dd id="oneoff-result">—</dd></div><div><dt>Itse valitsemasi puskuri</dt><dd id="contingency-result">—</dd></div><div class="result-total"><dt>Koko jakso yhteensä</dt><dd id="total-result">—</dd></div><div><dt>Keskimäärin kuukaudessa</dt><dd id="average-result">—</dd></div><div><dt>Henkilöä kohti koko jaksolla</dt><dd id="per-traveller-result">—</dd></div></dl>
+          <h3>Paljonko rahaa tarvitsen alkuun?</h3>
+          <p id="start-cash"></p><p id="rent-change"></p>
+          <p><a href="#budget-form">Muokkaa lukuja</a> · <a href="/vuokraus/#vuokrahinta">Vertaa 24 kohteen vuokratasoa</a> · <a href="/minne-espanjaan/#valitsin">Etsi sopiva lomakohde</a></p>
         <p class="small-note">Summa sisältää syöttämäsi kulut ja valitsemasi lisävaran. Tarkista puuttuvat kulut ennen varausta.</p>
         </section>
 
@@ -82,16 +185,16 @@
 
       <section class="section section-narrow">
         <h2>Näin laskuri laskee kulut</h2>
-        <p>Jos vuokra on 850 €/kk ja ruokaan kuluu 300 €/kk, kolmessa kuukaudessa niihin menee 3 450 €. Kun matkat maksavat yhteensä 400 €, kuluja kertyy 3 850 €. Kymmenen prosentin lisävara nostaa summan 4 235 euroon.</p>
+        <p>Kun kaksi matkustajaa viipyy kolme kuukautta, esimerkin kuukausikulut ovat 1 480 € ja kertakulut 760 €. Yhteensä matka maksaa 5 200 €. Jos lisäät 10 % puskurin, varaa 5 720 €.</p><p>Vuokran ylärajaa varten jaamme kuukausibudjetin ensin puskurikertoimella (esimerkiksi 1,10). Vähennämme sitten muut kuukausimenot ja kuukaudelle jaetut kertakulut. Pyöristämme vuokran alaspäin senttiin.</p>
         <p>Kaava on <strong>kuukausikulut yhteensä × kuukaudet + kertakulut</strong>. Laskuri lisää tähän valitsemasi puskurin. Oletus on 0 %. Kuukausikeskiarvo jakaa myös kertakulut ja puskurin tasan koko ajalle.</p>
         <p>Vertaa <a href="/espanja-ilman-autoa/">kulkuyhteyksiä 24 kohteessa</a> ja <a href="/elinkustannukset/">ruoan hintaa eri alueilla</a> ennen kuin täytät puuttuvat arviot.</p>
 
         <h2>Varaa rahaa myös vakuuteen</h2>
-        <p>Jätä palautettava vakuus pois kuluista ja merkitse se erikseen muistiin. Tarvitset summan käyttöösi maksuhetkellä. Jos jokin osa jää sopimuksen mukaan vuokranantajalle, lisää vain se osuus kertakuluihin.</p>
+        <p>Merkitse palautettava vakuus omaan kenttäänsä. Se näkyy vain alussa tarvittavassa summassa. Tarvitset summan käyttöösi maksuhetkellä. Jos jokin osa jää sopimuksen mukaan vuokranantajalle, lisää vain se osuus kertakuluihin.</p>
 
         <div class="callout callout-ochre"><h2>Muista siivous ja varausmaksut</h2><p>Tarkista tarjouksesta, maksetaanko ne kerran vai joka kuukausi. Tyhjän kentän arvo on nolla. Laskuri kertoo erikseen, montako summaa puuttuu.</p></div>
 
-        <h2>Paljonko kuukausi Espanjassa maksaa?</h2><p><a href="/talvehtiminen-espanjassa/#budjetti">Katso esimerkkilaskelma yhden ja kolmen kuukauden matkasta</a>. Kokeile sitten laskurissa omia kulujasi.</p><p>Pyydä kirjallinen kokonaishinta ja kysy, kuuluvatko sähkö, lämmitys, vesi ja internet vuokraan. Pitkäaikaisen vuokrauksen €/m²-indeksi ei ole kalustetun talviasunnon kuukausihinta.</p><p><a href="/#vuokrausdata">Vertaa vuokrapyyntöjä</a> · <a href="/vuokraus/">Tarkista vuokraehdot</a> · <a href="/talvehtiminen-espanjassa/">Suunnittele talvi Espanjassa</a></p>
+        <h2>Paljonko kuukausi Espanjassa maksaa?</h2><p><a href="/talvehtiminen-espanjassa/">Katso talvehtimisoppaan muistilista</a> ja <a href="#esimerkit">vertaa esimerkkibudjetteja</a>.</p><p>Pyydä kirjallinen kokonaishinta ja kysy, kuuluvatko sähkö, lämmitys, vesi ja internet vuokraan. Pitkäaikaisen vuokrauksen €/m²-indeksi ei ole kalustetun talviasunnon kuukausihinta.</p><p><a href="/#vuokrausdata">Vertaa vuokrapyyntöjä</a> · <a href="/vuokraus/">Tarkista vuokraehdot</a> · <a href="/talvehtiminen-espanjassa/">Suunnittele talvi Espanjassa</a></p>
         <figure class="editorial-photo editorial-photo-inline"><picture class="responsive-picture"><source type="image/avif" srcset="/assets/budget-cafe-700.avif 700w, /assets/budget-cafe.avif 1400w" sizes="(max-width: 760px) calc(100vw - 2rem), 540px"><source type="image/webp" srcset="/assets/budget-cafe-700.webp 700w, /assets/budget-cafe.webp 1400w" sizes="(max-width: 760px) calc(100vw - 2rem), 540px"><img src="/assets/budget-cafe.jpg" srcset="/assets/budget-cafe-700.jpg 700w, /assets/budget-cafe.jpg 1400w" sizes="(max-width: 760px) calc(100vw - 2rem), 540px" alt="Valoisasti valaistun tapasbaarin terassi iltahämärässä, pöytiä ja ravintolan julkisivu" width="1400" height="1867" loading="lazy" decoding="async"></picture><figcaption class="editorial-image-credit"><details><summary>Kuvan lähde ja lisenssi</summary><p>Kuvaaja: Serhii Raskolei / Unsplash · <a href="https://unsplash.com/photos/a-brightly-lit-cafe-with-outdoor-seating-at-dusk-owFh4K745b0">Unsplash-kuvasivu</a>. Lisenssi: <a href="https://unsplash.com/license">Unsplash License</a>. Kuvan lähdesivu paikantaa tapasbaarin Cuencaan; kuva on yleinen tunnelmakuva, ei tämän sivun kohteeseen liittyvä väite.</p></details></figcaption></figure>
       </section>
     </main>

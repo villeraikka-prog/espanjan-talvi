@@ -22,11 +22,12 @@ export function quote(values, months) {
   const once = cleaning + fees;
   const total = monthly * months + once;
   return { monthly, once, total, deposit, average: Math.round(total / months), upfront: monthly + once + deposit, withDeposit: total + deposit,
-    transfer: { months, rent, utilities, internet, once } };
+    transfer: { months, rent, utilities, internet, once, deposit } };
 }
 
 export function validTransfer(t) {
   return t && Number.isInteger(t.months) && t.months >= 1 && t.months <= 6 &&
+    (t.deposit === undefined || (Number.isInteger(t.deposit) && t.deposit >= 0 && t.deposit <= 100000000)) &&
     ["rent", "utilities", "internet", "once"].every(k => Number.isInteger(t[k]) && t[k] >= 0 && t[k] <= (k === "once" ? 2 : 1) * 100000000);
 }
 
