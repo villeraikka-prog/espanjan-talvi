@@ -62,7 +62,7 @@ function pairContent(g,{photos,renderImage,maps}) {
       <div class="place-text"><p class="eyebrow">${region||d.name}</p><h2>${heading}</h2><p>${body}</p>
       <div class="option-links" data-save-place="${id}">${link(`/kohteet/${id}/#majoitusalueet`,d.name + (g.placeSectionId ? " · Majoitus ja kävelyreitit" : " · Majoitusalueet"))}</div></div></section>`;
   }).join("")}</div>
-  <section id="vertailu" class="guide-block"><h2>Vertaa säätä ja vuokratasoa</h2>
+  ${g.walkPlanner ?? ""}<section id="vertailu" class="guide-block"><h2>Vertaa säätä ja vuokratasoa</h2>
   ${climate(pairIds(g),g.month,"pair",g.note)}</section>
   <section class="decision-story" id="arki"><div><p class="eyebrow">Arki perillä</p><h2>${g.question}</h2><p>${g.story}</p>
   <p>${link("/artikkelit/"+g.route[0],g.route[1])}${rail?' · <a href="/artikkelit/aurinkorannikko-ilman-autoa/#c1">C1-junan asemat</a>':""}</p></div>
@@ -95,7 +95,7 @@ export function decisionPages(env) {
     const breadcrumb = [["Etusivu","/"],["Oppaat","/artikkelit/"],[g.name,route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
     const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.summary,route,breadcrumb});
     const heading = `<header class="decision-head"><p class="eyebrow">${g.topic||"Matka-aika"} · Manner-Espanja</p><h1>${g.name}</h1>
-      <p class="lede">${g.lead}</p>${g.sides?'<nav class="guide-jumps" aria-label="Oppaan sisältö"><a href="#vertailu">Sää ja vuokrat ↓</a><a href="#arki">Arki perillä</a><a href="#kartat">Kartat</a></nav>':'<a class="choice-link" href="#saa">Katso lämpötilat ↓</a>'}</header>`;
+      <p class="lede">${g.lead}</p>${g.sides?'<nav class="guide-jumps" aria-label="Oppaan sisältö">'+(g.walkPlanner?'<a href="#rantamatka">Rantamatkalaskuri</a>':'')+'<a href="#vertailu">Sää ja vuokrat ↓</a><a href="#arki">Arki perillä</a><a href="#kartat">Kartat</a></nav>':'<a class="choice-link" href="#saa">Katso lämpötilat ↓</a>'}</header>`;
     return [g.slug,`${head}
 <body>
   ${renderHeader("/artikkelit/")}

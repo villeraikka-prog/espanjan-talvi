@@ -1,3 +1,4 @@
+import { marinaGuides } from "./marina-alta.mjs";
 import { guardamar } from "./guardamar.mjs";
 import { cartagenaDay } from "./cartagena-day.mjs";
 import { winterBaseGuide, winterBaseProfiles } from "./costa-almeria-map.mjs";
@@ -597,7 +598,7 @@ function renderProfile(record) {
         <p>Etsitkö loma-asuntoa? ${accommodationLink}.</p>`
     : "";
   const localGuide = costaBlancaArticles.find(({ destinationId }) => destinationId === record.id);
-  const dayGuide = { cartagena: cartagenaDay, "guardamar-del-segura": guardamar }[record.id];
+  const dayGuide = { ...marinaGuides, cartagena: cartagenaDay, "guardamar-del-segura": guardamar }[record.id];
   const page = dayGuide ?? travelGuide ?? record.profilePage;
   const winterBase = winterBaseProfiles[record.id];
   const stayProfile = marMenorStayProfiles[record.id];

@@ -167,3 +167,30 @@ body .mar-menor-walks a {
 @media(max-width:1050px) { .gd-trip ol { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:800px) { .gd-guide { grid-template-columns:minmax(0,1fr); } }
 @media(max-width:600px) { .gd-trip ol { grid-template-columns:minmax(0,1fr); } }
+
+/* Marina Alta */
+.mn-walk, .decisions .mn-count { margin:2rem 0; border-radius:1rem; padding:clamp(1rem,3vw,2rem); background:var(--green-light); }
+.mn-walk { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1rem,4vw,3rem); }
+.mn-walk h2, .mn-day h2, .decisions .mn-count h2 { margin:.25rem 0 1rem; font-size:clamp(1.7rem,3vw,2.4rem); line-height:1.12; }
+.mn-walk p, .mn-day p, .decisions .mn-count p { line-height:1.6; margin:0 0 .85rem; max-width:76ch; }
+.mn-walk ul { list-style:none; padding:0; margin:.8rem 0; }
+.mn-walk h3, .mn-day h3, .decisions .mn-count h3 { margin:.25rem 0 .6rem; font-size:1.15rem; }
+.mn-walk li, .decisions .mn-line { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:center; justify-content:space-between; padding:.75rem 0; border-top:1px solid #afc4b8; }
+.mn-walk li a, .decisions .mn-line a { color:var(--green); font-weight:650; text-underline-offset:.2em; }
+.mn-walk li a:hover, .decisions .mn-line a:hover { color:var(--terracotta); }
+.mn-walk strong, .decisions .mn-line strong { color:var(--green); font-variant-numeric:tabular-nums; }
+.mn-day > div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; margin-bottom:.8rem; }
+.mn-day article { border-top:2px solid var(--ochre); padding-top:.7rem; }
+.decisions .mn-count label:not([hidden]) { display:flex; align-items:center; gap:.65rem; font-weight:650; margin:1rem 0; }
+.mn-count select { color:var(--green); background:var(--white); font:inherit; border:1px solid var(--ink-soft); border-radius:.5rem; padding:.4rem; min-width:5rem; min-height:44px; }
+.decisions .mn-line strong { font-size:1.3rem; }
+.decisions .mn-count .small-note { margin-top:.75rem; }
+@media(max-width:820px) {
+  .mn-walk, .mn-day > div { grid-template-columns:minmax(0,1fr); gap:.7rem; }
+  .mn-walk a, .mn-day a, .mn-count a { overflow-wrap:anywhere; }
+  .mn-walk li a { padding-block:.4rem; }
+}
+
+@media(max-width:550px), (min-width:821px) and (max-width:1100px) {
+  .mn-walk li { flex-direction:column; align-items:flex-start; gap:0; }
+}

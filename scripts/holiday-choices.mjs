@@ -53,7 +53,10 @@ const marMenorWalks = {
   },
 };
 
+import { marinaPair } from "./marina-alta.mjs";
+
 export const pairs = [
+  marinaPair,
   {
     slug:"almeria-vai-almerimar", name:"Almería vai Almerimar?", title:"Almería vai Almerimar talvella? Kaupunki vai satama",
     teaser:"Vanhankaupungin kujat vai venesataman rauha? Sama sääasema, erilainen arki.",
