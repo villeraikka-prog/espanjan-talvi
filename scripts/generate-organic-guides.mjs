@@ -338,7 +338,7 @@ function renderSeasonalClimate({ month, destinationIds }, destinationsById, stat
   ).join("");
   return `<div class="table-wrap"><table class="travel-month-table">
           <caption>Pitkän ajan keskiarvot. Päivä ja yö tarkoittavat päivän ylimmän ja yön alimman lämpötilan keskiarvoa.</caption>
-          <thead><tr><th scope="col">Kohde</th><th scope="col">Päivä / yö (°C)</th><th scope="col">Sade (mm/kk)</th><th scope="col">Meri (°C)</th></tr></thead>
+          <thead><tr><th scope="col">Kohde</th><th scope="col">Päivä / yö (°C)</th><th scope="col">Sade ${month === 5 ? "(mm)" : "(mm/kk)"}</th><th scope="col">Meri (°C)</th></tr></thead>
           <tbody>
             ${tableRows}
           </tbody>
@@ -362,7 +362,7 @@ const travelMapRenderers = new Map([
   ["aurinkorannikko-ilman-autoa", renderCostaDelSolMapSection],
 ]);
 
-function renderTravelArticle({ slug, title, pageTitle, description, topic, lede, quickGuide, sections }, destinationsById, stations, photo) {
+function renderTravelArticle({ slug, title, pageTitle, description, topic, lede, jumps, quickGuide, sections }, destinationsById, stations, photo) {
   const route = `${articleDirectoryRoute}${slug}/`;
   const breadcrumb = [
     { name: "Etusivu", url: `${canonicalOrigin}/` },
@@ -383,9 +383,9 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     "alicante-ilman-autoa": [["malaga-vai-alicante","Málaga vai Alicante?"]],
     "torrevieja-majoitusalueet": [["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"]],
     "costa-blanca-vai-aurinkorannikko": [["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"],["malaga-vai-alicante","Málaga vai Alicante?"]],
-    "espanja-toukokuussa":[["espanja-maaliskuussa","Maaliskuun sää ja merivesi"]],
+    "espanja-toukokuussa":[["milloin-espanjaan","Vertaa Espanjan matkakuukausia"],["espanja-syyskuussa","Espanjan sää ja merivesi syyskuussa"]],
   }[slug];
-  if (relevant) articleSections.push({ id:"jatka-vertailuun", heading:slug==="milloin-espanjaan" ? "Alkuvuoden matkaoppaat" : "Vertaa vaihtoehtoja", html:`<ul>${relevant.map(([key,label])=>`<li><a href="/artikkelit/${key}/">${label}</a></li>`).join("")}</ul><p><a href="/talvehtiminen-espanjassa/#talvivertailu">Vertaa säätä ja vuokratasoa marraskuusta maaliskuuhun</a></p>` });
+  if (relevant) articleSections.push({ id:"jatka-vertailuun", heading:slug==="milloin-espanjaan" ? "Alkuvuoden matkaoppaat" : "Vertaa vaihtoehtoja", html:`<ul>${relevant.map(([key,label])=>`<li><a href="/artikkelit/${key}/">${label}</a></li>`).join("")}</ul>${slug === "espanja-toukokuussa" ? "" : '<p><a href="/talvehtiminen-espanjassa/#talvivertailu">Vertaa säätä ja vuokratasoa marraskuusta maaliskuuhun</a></p>'}` });
 
   if (slug === "costa-calida-ilman-autoa") {
     articleSections.push({ id: "veraan", heading: "Matka jatkuu Veran suuntaan", html: '<p>Katso <a href="/artikkelit/costa-de-almeria-ilman-autoa/#kartta-vera">Veran kartalta</a>, miten vaihdat Cartagenan suunnasta tulevasta kaukobussista Vera Playan paikallisbussiin.</p>' });
@@ -396,6 +396,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     : quickGuide;
   const outlineSections = firstSection ? [firstSection, ...articleSections] : articleSections;
   const outline = outlineSections.map(({ id, heading }) => `<li><a href="#${id}">${escapeHtml(heading)}</a></li>`).join("");
+  const jumpLinks = jumps ? `<nav class="may-guide-jumps" aria-label="Oppaan pikavalinnat">${jumps.map(([id, label]) => `<a class="profile-link" href="#${escapeHtml(id)}">${escapeHtml(label)}</a>`).join("")}</nav>` : "";
   const mapStyles = mapSection ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "";
   const mapScript = mapSection ? '\n    <script type="module" src="/assets/costa-blanca-map.mjs"></script>' : "";
   return `${renderHead({ photo, title: `${pageTitle} | Espanjaopas`, description, route, breadcrumb, mapStyles })}
@@ -403,7 +404,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     ${renderHeader(articleDirectoryRoute)}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs(title, parentLink)}
-      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${slug === "espanja-toukokuussa" ? '<a class="choice-link" href="/kohteet/torrevieja/?kuukausi=5&amp;vertaa=9#kuukausivertailu">Vertaa Torreviejan säätä syyskuuhun →</a>' : ""}</header>${renderImage(photo, { eager: true })}</div>${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}
+      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${jumpLinks}</header>${renderImage(photo, { eager: true })}</div>${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}
       <div class="article-layout">
         <article class="prose">
           ${articleHtml}

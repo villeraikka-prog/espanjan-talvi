@@ -164,10 +164,14 @@ export const seasonalTravelArticles = [
   {
     slug: "espanja-toukokuussa",
     title: "Espanja toukokuussa",
-    pageTitle: "Espanja toukokuussa – sää, merivesi ja kohteen valinta",
-    description: "Vertaa toukokuun lämpötilaa, sadetta ja merivettä Alicantessa, Torreviejassa, Málagassa ja Valenciassa. Valitse kohde kävelyyn, kaupunkilomaan tai rannalle.",
+    pageTitle: "Espanja toukokuussa – sää, merivesi ja kohteet",
+    description: "Millainen sää Espanjassa on toukokuussa? Vertaa Torreviejaa, Alicantea, Málagaa ja Valenciaa. Katso päivän ja yön lämpötilat sekä merivesi.",
     topic: "Matka-aika",
-    lede: "Torreviejassa päivän ylin lämpötila on toukokuussa keskimäärin 23,8 °C ja yön alin 13,9 °C. Merivesi on noin 18-asteista. Jos haluat uida joka päivä, vertaa toukokuuta syyskuuhun.",
+    lede: "Toukokuussa päivän ylin lämpötila on näissä neljässä rannikkokohteessa keskimäärin 23–24 °C ja merivesi noin 18 °C. Päivällä tarkenee yleensä kaupunkikierroksella, mutta viileisiin iltoihin kannattaa varata takki.",
+    jumps: [
+      ["toukokuu-saataulukko", "Vertaa toukokuun säätä"],
+      ["torrevieja-toukokuussa", "Torrevieja toukokuussa"],
+    ],
     quickGuide: {
       id: "toukokuu-saataulukko",
       heading: "Toukokuun sää neljässä rannikkokohteessa",
@@ -175,21 +179,31 @@ export const seasonalTravelArticles = [
     },
     sections: [
       {
+        id: "torrevieja-toukokuussa",
+        heading: "Torrevieja toukokuussa: sää ja merivesi",
+        html: `<p>Torreviejan seudulla päivän ylin on keskimäärin <strong>23,8 °C</strong>, yön alin <strong>13,9 °C</strong> ja merivesi noin <strong>18 °C</strong>. Sadetta kertyy toukokuussa keskimäärin 28 mm. Ilmaluvut tulevat <a href="https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=8019">Alicante–Elchen lentoasemalta</a>, joten niitä kannattaa lukea alueen vertailulukuina. Katso oman rantapäiväsi olot <a href="https://www.aemet.es/es/eltiempo/prediccion/playas">AEMETin rantaennusteesta</a>.</p>
+        <p>Valitse <strong>Playa del Cura</strong>, jos haluat kävellä rannalta keskustaan illalliselle. <strong>La Mata</strong> sopii pitkään rantakävelyyn. Tuuliselle päivälle käy esimerkiksi <a href="https://turismo.torrevieja.es/es/poi/museo-del-mar-y-la-sal">meri- ja suolamuseo</a>. <a href="/artikkelit/torrevieja-majoitusalueet/">Vertaa Torreviejan majoitusalueita kartalla</a>.</p>
+        <p><a class="profile-link" href="/kohteet/torrevieja/?kuukausi=5&amp;vertaa=9#kuukausivertailu">Vertaa Torreviejan touko- ja syyskuuta</a></p>`,
+      },
+      {
         id: "kaupunkiloma",
-        heading: "Kaupunkiloma ilman autoa",
-        html: `<p><strong>Alicante</strong> toimii, kun haluat kävellä vanhastakaupungista rannalle ja tehdä yhden retken ratikalla. Majoitu keskustaan, jos aiot viettää useimmat illat siellä. <strong>Valenciassa</strong> voit yhdistää keskustapäivän ja Turian puiston kävelyyn tai pyöräilyyn. Aloita keskustasta, jos ranta on viikonlopun sivuretki. <a href="/artikkelit/alicante-ilman-autoa/">Alicanten autoton ohjelma</a> · <a href="https://blog.visitvalencia.com/en/the-turia-gardens-the-green-heart-of-valencia">Valencian matkailusivun Turia-opas</a></p>
-        <p><strong>Málagassa</strong> voit varata yhden päivän keskustaan ja toisen rannalle tai junaretkelle. Jos retkeilet Fuengirolaan, tarkista C1:n paluuvuoro ennen lähtöä. <a href="/kohteet/malaga/">Málagan majoitusalueet ja tekeminen</a> · <a href="https://www.renfe.com/es/es/cercanias/cercanias-malaga/mapas">Renfen ratakartta</a></p>`,
+        heading: "Minne Espanjaan toukokuussa?",
+        html: `<ul class="may-trip-choices">
+          <li><strong>Alicante, kun haluat kaupungin ja rannan samalle päivälle.</strong> Majoitu keskustaan, niin pääset vanhastakaupungista kävellen Postiguetille. <a href="/artikkelit/alicante-ilman-autoa/">Suunnittele Alicanten loma ilman autoa</a>.</li>
+          <li><strong>Málaga, kun haluat retkipäivän junalla.</strong> Pidä tukikohta keskustassa, jos haluat yhdistää museot ja retken Fuengirolaan. <a href="/artikkelit/aurinkorannikko-ilman-autoa/#c1">Katso C1-junan asemat</a>.</li>
+          <li><strong>Valencia, kun ranta on yksi osa lomaa.</strong> Varaa aikaa Turian puistoon ja pidä rantapäivä joustavana. <a href="/kohteet/valencia/#majoitusalueet">Vertaa Valencian majoitusalueita</a>.</li>
+        </ul>
+        <p>Jos punnitset Alicanten kaupunkilomaa ja Torreviejan rantapäiviä, <a href="/alicante-vai-torrevieja/">vertaa rantoja ja liikkumista samassa oppaassa</a>.</p>`,
       },
       {
         id: "ranta-ja-merivesi",
-        heading: "Kannattaako toukokuussa varata rantaloma?",
-        html: `<p>Kyllä, jos rannalla oleskelu riittää ja meressä uiminen on lisä. Taulukon kohteissa meriveden kuukausikeskiarvot ovat lähellä toisiaan. Valitsisin rannan ja majapaikan sen mukaan, mitä haluan tehdä rantakävelyn jälkeen. Jos uinti ratkaisee koko matkan, vertaa <a href="/artikkelit/espanja-syyskuussa/">syyskuun merivettä samoissa kohteissa</a> tai harkitse lämmitettyä allasta.</p>
-        <p><strong>Torrevieja</strong> sopii rauhallisiin rantapäiviin, jos majoitut oman rantasi tuntumaan. Valitse Playa del Cura, jos haluat kävellä helposti iltaisin keskustan suuntaan. <a href="/artikkelit/torrevieja-majoitusalueet/">Kolme majoitusaluetta kartalla</a></p>`,
+        heading: "Voiko Espanjassa uida toukokuussa?",
+        html: `<p>Voi, jos noin 18-asteinen vesi tuntuu sinusta sopivalta. Näiden neljän kohteen merivesi pyöristyy toukokuussa samaan lämpötilaan, joten valitse ensisijaisesti rannan sijainnin ja muun ohjelman perusteella. Jos haluat uida joka päivä, tarkista, onko majoituksen allas lämmitetty, tai <a href="/artikkelit/espanja-syyskuussa/#syyskuu-saataulukko">vertaa samoja kohteita syyskuussa</a>.</p>`,
       },
       {
         id: "viikonloppu",
-        heading: "Kahden päivän suunnitelma toukokuulle",
-        html: `<p>Varaa ensimmäiselle päivälle kävelyreitti majoituksesta kaupungin halki. Säästä toinen päivä rannalle tai julkisilla tehtävään retkeen. Katso ennuste illaksi erikseen, jotta osaat varautua rantatuuleen ja viileämpään paluumatkaan. <a href="https://www.aemet.es/es/eltiempo/prediccion/municipios">AEMETin paikkakuntaennuste</a> · <a href="/artikkelit/costa-blanca/">Costa Blancan vaihtoehdot</a> · <a href="/artikkelit/milloin-espanjaan/">Valitse toinen kuukausi</a></p>`,
+        heading: "Mitä pakata toukokuun matkalle?",
+        html: `<p>Pakkaa päiväksi kevyet vaatteet, iltaa varten ohut takki ja kaupunkipäivään kävelykengät. Ota uimapuku mukaan, jos viileä vesi sopii sinulle tai majoituksessa on lämmitetty allas. Tarkista ennen lähtöä <a href="https://www.aemet.es/es/eltiempo/prediccion/municipios">oman paikkakunnan päivä- ja iltaennuste</a> ja siirrä rantapäivä tarvittaessa vähemmän tuuliseen päivään.</p>`,
       },
     ],
   },

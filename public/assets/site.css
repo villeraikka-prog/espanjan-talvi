@@ -1268,3 +1268,26 @@ body:not(.comparison-body) .page-hero .page-heading h1,
   min-height: 44px;
   white-space: normal;
 }
+
+.may-guide-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1rem;
+}
+.may-guide-jumps a {
+  min-height: 44px;
+}
+.may-trip-choices li + li {
+  margin-top: .75rem;
+}
+#toukokuu-saataulukko .travel-month-table thead th:first-child { width: 31%; }
+#toukokuu-saataulukko .travel-month-table thead th:nth-child(2) { width: 29%; }
+#toukokuu-saataulukko .travel-month-table thead th:last-child { width: 18%; }
+@media (max-width: 480px) {
+  #toukokuu-saataulukko .travel-month-table :is(th, td) {
+    padding: .5rem .3rem;
+    font-size: .82rem;
+  }
+  #torrevieja-toukokuussa .profile-link { min-height: 44px; }
+}
