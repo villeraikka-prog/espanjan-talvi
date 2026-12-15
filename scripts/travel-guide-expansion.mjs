@@ -165,14 +165,16 @@ export const seasonalTravelArticles = [
     slug: "espanja-toukokuussa",
     title: "Espanja toukokuussa",
     pageTitle: "Espanja toukokuussa – sää, merivesi ja kohteet",
-    description: "Millainen sää Espanjassa on toukokuussa? Vertaa Torreviejaa, Alicantea, Málagaa ja Valenciaa. Katso päivän ja yön lämpötilat sekä merivesi.",
+    description: "Katso Torreviejan, Alicanten, Málagan ja Valencian toukokuun sää. Vertaa meriveden lämpöä huhti-, touko- ja kesäkuussa 24 kohteessa.",
     topic: "Matka-aika",
-    lede: "Toukokuussa päivän ylin lämpötila on näissä neljässä rannikkokohteessa keskimäärin 23–24 °C ja merivesi noin 18 °C. Päivällä tarkenee yleensä kaupunkikierroksella, mutta viileisiin iltoihin kannattaa varata takki.",
+    lede: "Toukokuussa päivän ylin lämpötila on Alicantessa, Torreviejassa, Málagassa ja Valenciassa keskimäärin 23–24 °C. Meri on vielä noin 18-asteinen. Sisämaassa Murcian sääasemalla päivän ylin on 26,6 °C, eniten vertailun kahdeksasta asemasta.",
     jumps: [
       ["toukokuu-saataulukko", "Vertaa toukokuun säätä"],
       ["torrevieja-toukokuussa", "Torrevieja toukokuussa"],
+      ["matka-aika", "Touko- vai kesäkuu?"],
     ],
     quickGuide: {
+      compareMonths: true,
       id: "toukokuu-saataulukko",
       heading: "Toukokuun sää neljässä rannikkokohteessa",
       climateComparison: { month: 5, destinationIds: coastalComparisonIds },
@@ -210,11 +212,13 @@ export const seasonalTravelArticles = [
   {
     slug: "espanja-syyskuussa",
     title: "Espanja syyskuussa",
-    pageTitle: "Espanja syyskuussa – missä on lämmin meri ja mitä tehdä sateella?",
-    description: "Vertaa syyskuun säätä ja merivettä Alicantessa, Torreviejassa, Málagassa ja Valenciassa. Valitse ranta ja tee suunnitelma myös sadepäivälle.",
+    pageTitle: "Espanja syyskuussa – sää, merivesi ja rannat",
+    description: "Missä meri on syyskuussa lämpimin? Vertaa 24 kohteen päivä- ja yölämpöä, merivettä ja sadetta. Katso, miten sää muuttuu lokakuussa.",
     topic: "Matka-aika",
-    lede: "Syyskuu sopii rantalomaan, jos haluat lämpimämpää merivettä kuin toukokuussa. Kun vertailet kohteita, katso veden lisäksi sademäärää ja valitse majoitus, josta on helppo lähteä muuallekin kuin rannalle.",
+    lede: "Alicantessa ja Málagassa päivän ylin on syyskuussa keskimäärin noin 28 °C. Uidessa eron huomaa helpommin. Alicanten edustalla meri on noin 25-asteinen ja Málagan edustalla noin 22-asteinen.",
+    jumps: [["syyskuu-saataulukko", "Sää ja merivesi"], ["matka-aika", "Syys- vai lokakuu?"], ["uimaan", "Rannan valinta"]],
     quickGuide: {
+      compareMonths: true,
       id: "syyskuu-saataulukko",
       heading: "Syyskuun sää neljässä rannikkokohteessa",
       climateComparison: { month: 9, destinationIds: coastalComparisonIds },
@@ -223,19 +227,19 @@ export const seasonalTravelArticles = [
       {
         id: "uimaan",
         heading: "Valitse ranta syyskuun uimareissulle",
-        html: `<p>Taulukossa Alicanten, Torreviejan ja Valencian edustan merivesi on keskimäärin lämpimämpää kuin Málagan edustalla. Jos uinti on tärkein valintaperuste, aloita Costa Blancalta. <strong>Alicantessa</strong> valitse Postiguet kaupungin ja rannan yhdistelmään tai San Juan rantapainotteiseen lomaan. <strong>Torreviejassa</strong> valitse Playa del Cura keskustan lähelle tai La Mata, jos haluat pitkiä rantakävelyjä. <a href="/artikkelit/alicante-ilman-autoa/">Alicanten rannat ja kulkuyhteydet</a> · <a href="/artikkelit/torrevieja-majoitusalueet/">Torreviejan majoitusalueet</a></p>
+        html: `<p>Vertailun lämpimimmät päivät ovat sisämaassa Murciassa, missä päivän ylin on keskimäärin 30,4 °C. Uimarin kannattaa katsoa Costa Blancalle. Alicanten edustalla meri on 24,8 °C ja Torreviejan edustalla 24,7 °C.</p><p> <a href="/meriveden-lampotila-espanjassa/?kuukausi=9#haku">Vertaa kaikkien 24 kohteen merivettä</a>. <strong>Alicantessa</strong> valitse Postiguet kaupungin ja rannan yhdistelmään tai San Juan rantapainotteiseen lomaan. <strong>Torreviejassa</strong> valitse Playa del Cura keskustan lähelle tai La Mata, jos haluat pitkiä rantakävelyjä. <a href="/artikkelit/alicante-ilman-autoa/">Alicanten rannat ja kulkuyhteydet</a> · <a href="/artikkelit/torrevieja-majoitusalueet/">Torreviejan majoitusalueet</a></p>
         <p>Meriveden kuukausikeskiarvo auttaa valitsemaan kohteen. Katso uimapaikalla rantalippu ja tarkista oman rannan tuuli- ja aallokkoennuste. <a href="https://www.aemet.es/es/eltiempo/prediccion/playas">AEMETin rantaennusteet</a></p>`,
       },
       {
         id: "sadepaiva",
         heading: "Suunnittele myös sadepäivä",
-        html: `<p>Sademäärä on koko kuukauden kertymä. Jos rannalle osuu huono päivä, <strong>Alicantessa</strong> voit vaihtaa retken keskustakäyntiin. <strong>Málagassa</strong> harkitse museota tai Atarazanasin kauppahallia ja käytä selkeämpi päivä rantaan. <strong>Valenciassa</strong> majoitus keskustassa helpottaa vaihto-ohjelmaa, jos rantapäivä siirtyy. Tarkista kohteiden aukiolot ennakkoon. <a href="/kohteet/malaga/">Málagan ohjelmavinkit</a> · <a href="/kohteet/valencia/">Valencian majoitusalueet</a></p>
+        html: `<p>Sateen määrä vaihtelee alueittain. Almerían lentoasemalla syyskuun keskiarvo on 14 mm ja Valenciassa 70 mm. Jos rannalle osuu huono päivä, <strong>Alicantessa</strong> voit vaihtaa retken keskustakäyntiin. <strong>Málagassa</strong> voit käydä museossa tai Atarazanasin kauppahallissa ja jättää rannan poutapäivään. <strong>Valenciassa</strong> majoitus keskustassa helpottaa vaihto-ohjelmaa, jos rantapäivä siirtyy. Tarkista kohteiden aukiolot ennakkoon. <a href="/kohteet/malaga/">Málagan ohjelmavinkit</a> · <a href="/kohteet/valencia/">Valencian majoitusalueet</a></p>
         <p>Jos sääennuste muuttuu nopeasti, katso alueen voimassa olevat varoitukset ennen rantareittiä tai pitkää bussimatkaa. <a href="https://www.aemet.es/es/eltiempo/prediccion/avisos">AEMETin säävaroitukset</a></p>`,
       },
       {
         id: "rantaloma-ilman-autoa",
         heading: "Rantaloma ilman autoa",
-        html: `<p>Valitse viikoksi yksi tukikohta ja testaa kävellen kuljettava reitti majapaikasta rannalle. Torreviejassa valitse alue, jossa arki toimii myös ilman päivittäistä bussimatkaa. Jos haluat samalle viikolle rannan ja useita kaupunkiretkiä, vertaa Alicantea ja Málagaa, joissa voit rakentaa päivän myös raideliikenteen ympärille. <a href="/artikkelit/costa-blanca/">Costa Blancan matkaopas</a> · <a href="/artikkelit/costa-blanca-vai-aurinkorannikko/">Costa Blanca vai Aurinkorannikko?</a></p>
+        html: `<p>Tarkista ennen varausta, mitä kautta majapaikasta pääsee kävellen rannalle. Torreviejassa valitse alue, jossa arki toimii myös ilman päivittäistä bussimatkaa. Jos haluat samalle viikolle rannan ja useita kaupunkiretkiä, vertaa Alicantea ja Málagaa, joissa voit rakentaa päivän myös raideliikenteen ympärille. <a href="/artikkelit/costa-blanca/">Costa Blancan matkaopas</a> · <a href="/artikkelit/costa-blanca-vai-aurinkorannikko/">Costa Blanca vai Aurinkorannikko?</a></p>
         <p>Jos valitsit Torreviejan, hae asuntoja samoille syyskuun päiville ja vertaa kartalta matkaa rannalle sekä lähikauppaan. ${renderInterhomeLink("torrevieja", "syyskuu-torrevieja-majoitus")}.</p>
         <p>Kevätlomaa suunnitteleva voi vertailla <a href="/artikkelit/espanja-toukokuussa/">toukokuun säätä samoissa neljässä kohteessa</a>. Nyrkkisääntönä kevät sopii pitkille kävelyille ja syyskuu uimapäivien ympärille rakennettuun lomaan.</p>`,
       },

@@ -1,3 +1,4 @@
+import { renderMonthWindow } from "./month-window.mjs";
 import { trips } from "../public/assets/trip-data.mjs";
 import { pairs, months, guides, pairIds, routeFor, coastFor, localMap } from "./holiday-choices.mjs";
 
@@ -78,13 +79,14 @@ function monthContent(g) {
   const next = g.next === 5 ? link("/artikkelit/espanja-toukokuussa/","Espanja toukokuussa") : toGuide(months[g.next-1]);
   return `<section class="guide-block" id="saa"><h2>${g.question}</h2><p>${g.answer}</p>
     ${climate(g.ids,g.month,"month","Luvut kuvaavat pitkän ajan keskiarvoja. Oman matkan sää voi poiketa niistä.")}</section>
+    ${renderMonthWindow(g.month)}
     <section class="guide-block" id="matkavinkit"><h2>Kolme tapaa viettää loma</h2>
     <div class="month-ideas">${g.plans.map(([title,copy,url,label])=>`<article><h3>${title}</h3><p>${copy}</p>${link(url,label)}</article>`).join("")}</div></section>
-    <section class="decision-story"><div><h2>Voiko meressä uida?</h2><p>${g.swim}</p>
-    ${link(`/meriveden-lampotila-espanjassa/?kuukausi=${g.month}#haku`,"Hae rantoja veden lämpötilan mukaan")}</div>
-    <aside><h3>Entä myöhemmin?</h3><p>${g.nextText}</p>${next}</aside></section>
+    <section class="decision-story" id="uinti"><div><h2>Voiko meressä uida?</h2><p>${g.swim}</p>
+    ${link(`/meriveden-lampotila-espanjassa/?kuukausi=${g.month}#haku`,"Vertaa 24 kohteen merivettä")}</div>
+    <aside><h3>Entä jos loma siirtyy?</h3><p>${g.nextText}</p>${next}</aside></section>
     <nav class="season-next" aria-label="Suunnittele matkaa">${months.filter(m=>m!==g && m.month!==g.next).map(toGuide).join("")}<a href="/artikkelit/milloin-espanjaan/">Kaikki kuukaudet</a>
-    ${link(`/talvehtiminen-espanjassa/?kuukausi=${g.month}#talvivertailu`,"Vertaa 24 talvikohdetta")} ${link(`/minne-espanjaan/?kuukausi=${g.month}`,"Valitse kohde omilla toiveilla →")}</nav>`;
+    ${link(`/talvehtiminen-espanjassa/?kuukausi=${g.month}#talvivertailu`,"Vertaa 24 talvikohdetta")}</nav>`;
 }
 
 export function decisionPages(env) {
@@ -95,7 +97,7 @@ export function decisionPages(env) {
     const breadcrumb = [["Etusivu","/"],["Oppaat","/artikkelit/"],[g.name,route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
     const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.summary,route,breadcrumb});
     const heading = `<header class="decision-head"><p class="eyebrow">${g.topic||"Matka-aika"} · Manner-Espanja</p><h1>${g.name}</h1>
-      <p class="lede">${g.lead}</p>${g.sides?'<nav class="guide-jumps" aria-label="Oppaan sisältö">'+(g.walkPlanner?'<a href="#rantamatka">Rantamatkalaskuri</a>':'')+'<a href="#vertailu">Sää ja vuokrat ↓</a><a href="#arki">Arki perillä</a><a href="#kartat">Kartat</a></nav>':'<a class="choice-link" href="#saa">Katso lämpötilat ↓</a>'}</header>`;
+      <p class="lede">${g.lead}</p>${g.sides?'<nav class="guide-jumps" aria-label="Oppaan sisältö">'+(g.walkPlanner?'<a href="#rantamatka">Rantamatkalaskuri</a>':'')+'<a href="#vertailu">Sää ja vuokrat ↓</a><a href="#arki">Arki perillä</a><a href="#kartat">Kartat</a></nav>':'<nav class="guide-jumps" aria-label="Oppaan sisältö"><a href="#saa">Sää ja merivesi</a><a href="#matka-aika">Vertaa kuukausia</a><a href="#uinti">Uiminen</a></nav>'}</header>`;
     return [g.slug,`${head}
 <body>
   ${renderHeader("/artikkelit/")}

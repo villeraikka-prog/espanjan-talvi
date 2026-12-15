@@ -1,3 +1,4 @@
+import { renderMonthWindow } from "./month-window.mjs";
 import { decisionPages, directoryChoices, winterContent } from "./decision-guides.mjs";
 import { plannerRoute, plannerContent } from "./planner-page.mjs";
 import { seaCalendar } from "./sea-calendar.mjs";
@@ -394,7 +395,9 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   const firstSection = quickGuide?.climateComparison
     ? { ...quickGuide, html: renderSeasonalClimate(quickGuide.climateComparison, destinationsById, stations) }
     : quickGuide;
+  const shift = quickGuide?.compareMonths ? renderMonthWindow(quickGuide.climateComparison.month) : "";
   const outlineSections = firstSection ? [firstSection, ...articleSections] : articleSections;
+  if (shift) outlineSections.splice(1,0,{id:"matka-aika",heading:"Vertaa kolmea kuukautta"});
   const outline = outlineSections.map(({ id, heading }) => `<li><a href="#${id}">${escapeHtml(heading)}</a></li>`).join("");
   const jumpLinks = jumps ? `<nav class="may-guide-jumps" aria-label="Oppaan pikavalinnat">${jumps.map(([id, label]) => `<a class="profile-link" href="#${escapeHtml(id)}">${escapeHtml(label)}</a>`).join("")}</nav>` : "";
   const mapStyles = mapSection ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "";
@@ -404,7 +407,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     ${renderHeader(articleDirectoryRoute)}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs(title, parentLink)}
-      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${jumpLinks}</header>${renderImage(photo, { eager: true })}</div>${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}
+      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${jumpLinks}</header>${renderImage(photo, { eager: true })}</div>${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}${shift}
       <div class="article-layout">
         <article class="prose">
           ${articleHtml}
