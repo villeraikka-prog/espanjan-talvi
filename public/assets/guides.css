@@ -116,3 +116,23 @@ body .mar-menor-walks a {
   align-items: center;
   min-height: 44px;
 }
+
+
+/* Cartagena */
+.ct-routes, .ct-plan { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+.ct-routes article, .ct-plan { border:1px solid var(--line); border-radius:1rem; padding:clamp(1rem, 2vw, 1.65rem); background:var(--white); }
+.ct-routes article { display:flex; flex-direction:column; }
+.ct-day h3 { margin:.4rem 0 .75rem; line-height:1.25; }
+.ct-day ol { margin: .5rem 0 auto; padding:0; list-style:none; }
+.ct-day li { position:relative; padding:0 0 1.2rem 1.4rem; line-height:1.55; color:var(--ink-soft); }
+.ct-day li:not(:last-child)::before { content:""; position:absolute; left:5px; top:.8rem; height:100%; border-left:2px solid var(--line); }
+.ct-day li::after { content:""; position:absolute; top:.42rem; left:0; width:12px; height:12px; border-radius:50%; background:var(--terracotta); box-shadow:0 0 0 3px var(--white); }
+.ct-day li strong { display:block; color:var(--green); margin-bottom:.2rem; }
+.ct-day .ct-walk { display:block; margin-top:.4rem; padding:.75rem; min-height:46px; border-radius:.6rem; color:var(--green); background:var(--green-light); font-weight:650; text-align:center; }
+.ct-day .ct-walk:hover { background:var(--sage-link-hover); }
+.ct-plan { background:var(--paper-deep); margin-top:1.25rem; }
+.ct-plan p { line-height:1.6; margin:.6rem 0; }
+@media (max-width: 760px) {
+  .ct-routes, .ct-plan { grid-template-columns:minmax(0,1fr); gap:1rem; }
+  .ct-day { overflow-wrap:anywhere; }
+}

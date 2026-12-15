@@ -1,3 +1,4 @@
+import { cartagenaDay } from "./cartagena-day.mjs";
 import { winterBaseGuide, winterBaseProfiles } from "./costa-almeria-map.mjs";
 import { lodging, marMenorStayProfiles, relatedForPlace } from "./holiday-choices.mjs";
 import { travelNotes } from "../public/assets/travel-notes.mjs";
@@ -595,7 +596,7 @@ function renderProfile(record) {
         <p>Etsitkö loma-asuntoa? ${accommodationLink}.</p>`
     : "";
   const localGuide = costaBlancaArticles.find(({ destinationId }) => destinationId === record.id);
-  const page = travelGuide ?? record.profilePage;
+  const page = record.id === "cartagena" ? cartagenaDay : travelGuide ?? record.profilePage;
   const winterBase = winterBaseProfiles[record.id];
   const stayProfile = marMenorStayProfiles[record.id];
   const title = record.id === "almeria" ? "Almería talvella – missä asua ilman autoa? | Espanjaopas"
@@ -629,10 +630,10 @@ function renderProfile(record) {
       ${renderBreadcrumbs([{ name: "Etusivu", href: "/" }, { name: "Kohteet", href: "/kohteet/" }, { name: record.region.name, href: regionAnchor }], record.name)}
       <div class="destination-profile-hero page-hero">
         <header class="page-heading destination-profile-heading"><p class="eyebrow">${escapeHtml(record.region.name)} · ${escapeHtml(record.placeType)}</p><h1>${escapeHtml(heading)}${record.id === "cartagena" ? ", Espanja" : ""}</h1><p class="lede">${escapeHtml(winterBase ?? stayProfile?.introduction ?? page.introduction)}</p>${areaLinks}
-          <div data-save-place="${record.id}" class="profile-actions"><a class="profile-link" href="#${record.id}-context-title">Sää ja meri</a><a href="#liikkuminen">Liikkuminen</a><a href="#majoitusalueet">${stayProfile ? "Majoitus ja kävelyreitit" : "Majoitus"}</a>${map ? `<a href="${map}">Pysäkit kartalla</a>` : ""}<a href="#hyvat-ja-huonot-puolet">Hyvät ja huonot puolet</a></div>${winterBase ? `<a class="choice-link winter-base-link" href="${winterBaseGuide}">Vertaa alueita ilman autoa</a>` : ""}</header>
+          <div data-save-place="${record.id}" class="profile-actions">${record.id === "cartagena" ? '<a class="profile-link" href="#cartagena-paivassa">Päiväretki · 3 tai 6 h</a>' : ""}<a class="profile-link" href="#${record.id}-context-title">Sää ja meri</a><a href="#liikkuminen">Liikkuminen</a><a href="#majoitusalueet">${stayProfile ? "Majoitus ja kävelyreitit" : "Majoitus"}</a>${map ? `<a href="${map}">Pysäkit kartalla</a>` : ""}<a href="#hyvat-ja-huonot-puolet">Hyvät ja huonot puolet</a></div>${winterBase ? `<a class="choice-link winter-base-link" href="${winterBaseGuide}">Vertaa alueita ilman autoa</a>` : ""}</header>
         ${renderImage(record.image, { eager: true })}
       </div>
-      ${renderChoice(record)}
+      ${record.id === "cartagena" ? cartagenaDay.html : ""}${renderChoice(record)}
       ${travelGuide ? renderTravelGuide(record, travelGuide, accommodation) + "\n      " : lodging(record.id,escapeHtml) + "\n      "}${renderAssessments(record)}
       ${renderHighlights(record)}
       ${renderClaims(record) ? `<section id="liikkuminen" class="destination-profile-section" aria-labelledby="${record.id}-daily-title"><div class="section-heading"><h2 id="${record.id}-daily-title">Liikkuminen ja arjen palvelut</h2><p>Miten pääset asunnolta kauppaan, rannalle ja keskustaan?</p></div><div class="destination-profile-claims">${renderClaims(record)}</div></section>` : ""}

@@ -313,7 +313,7 @@ export const months = [
     answer:"Fuengirolan ja Alicanten sääasemilla päivän ylin on keskimäärin lähes sama, 17,7 ja 17,6 °C. Sateessa ero on selvempi. Málagan lentoasemalla sataa kuukaudessa keskimäärin 60 mm ja Alicantessa 22 mm. Koko kuukauden sademäärästä ei voi päätellä oman lomaviikon säätä.",
     plans:[
       ["Viikko junan varrella","Varaa majoitus läheltä Los Bolichesin asemaa. Jätä aurinkoisin päivä rantakävelylle ja matkusta pilvisenä aamuna Málagaan museoihin. Junalla pääset myös lentoasemalle.","/artikkelit/aurinkorannikko-ilman-autoa/#c1","Katso C1-junan asemat"],
-      ["Kaksi päivää Cartagenassa","Kävele satamasta roomalaisen teatterin museoon ja jatka seuraavana päivänä vanhankaupungin aukioille. Jos suunnittelet rantaretkeä, muista että Murcian sääasema on sisämaassa.","/kohteet/cartagena/#majoitusalueet","Satama vai vanhakaupunki?"],
+      ["Päivä Cartagenassa","Helmikuussa roomalainen teatteri on yleensä maanantaisin kiinni. Jos haluat nähdä myös roomalaiset kylpylät, varaa retkelle kuusi tuntia.","/kohteet/cartagena/#cartagena-paivassa","Cartagenan nähtävyydet kävellen"],
       ["Ranta vai kaupungin puistot?","Valenciassa voit käyttää yhden päivän Turian puistoon ja toisen vanhaankaupunkiin. Jos käyt rannalla vain kerran, harkitse majoitusta El Carmenissa merenrannan sijaan.","/kohteet/valencia/#majoitusalueet","Tutustu Valencian alueisiin"],
     ],
     swim:"Helmikuussa meriveden keskiarvot jäävät vertailumme kaikissa kohteissa alle 16 asteen. Valenciassa luku on 13,7 °C ja Fuengirolassa 15,2 °C. Varaa rannalle aikaa kävelyyn, vaikka uinti jäisi väliin.",
