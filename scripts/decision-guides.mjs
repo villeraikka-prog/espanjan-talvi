@@ -56,11 +56,11 @@ function climate(ids,month,mode,note) {
 function pairContent(g,{photos,renderImage,maps}) {
   const other = pairs.find(p=>p.slug===g.related);
   const rail = g.sides.some(([id])=>["malaga","fuengirola"].includes(id));
-  return `<div class="split-places">${g.sides.map(([id,heading,body,,,region])=>{
+  return `<div class="split-places"${g.placeSectionId ? ` id="${g.placeSectionId}"` : ""}>${g.sides.map(([id,heading,body,,,region])=>{
     const d = get(id);
     return `<section class="place-option">${renderImage(photos.get(id),{eager:true})}
       <div class="place-text"><p class="eyebrow">${region||d.name}</p><h2>${heading}</h2><p>${body}</p>
-      <div class="option-links" data-save-place="${id}">${link(`/kohteet/${id}/#majoitusalueet`,d.name+" · Majoitusalueet")}</div></div></section>`;
+      <div class="option-links" data-save-place="${id}">${link(`/kohteet/${id}/#majoitusalueet`,d.name + (g.placeSectionId ? " · Majoitus ja kävelyreitit" : " · Majoitusalueet"))}</div></div></section>`;
   }).join("")}</div>
   <section id="vertailu" class="guide-block"><h2>Vertaa säätä ja vuokratasoa</h2>
   ${climate(pairIds(g),g.month,"pair",g.note)}</section>

@@ -101,3 +101,18 @@ body .decisions .decision-head .guide-jumps {gap:.4rem;}
   body .season-tools label {flex-basis:100%;}
   body .season-panel .season-status {font-size:.92rem;}
 }
+
+body .mar-menor-walks {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 .65rem;
+}
+body .mar-menor-walks li:first-child {
+  font-size: .88rem;
+  margin-bottom: .2rem;
+}
+body .mar-menor-walks a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}

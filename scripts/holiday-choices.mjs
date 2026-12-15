@@ -1,5 +1,58 @@
 // Each comparison answers a distinct travel decision. The climate renderer uses the same
 // station and rent series as the destination pages. A regional comparison shows examples.
+export const marMenorPairRoute = "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/#valitse-tukikohta";
+export const marMenorStayProfiles = {
+  "los-alcazares": {
+    title: "Los Alcázares – rannat, majoitus ja bussit",
+    description: "Missä Los Alcázaresissa kannattaa majoittua? Vertaa keskustaa ja Los Narejosia. Katso kävelyreitit rannalle, ruokakauppaan ja bussipysäkille.",
+    introduction: "Valitse Los Alcázaresin vanha keskusta, jos haluat Manzanaresin rannalle ja kaupungintalon bussipysäkille kävellen. Los Narejos sopii, jos vietät päiväsi pohjoisemmalla rannalla ja iltasi Río Nalónin ravintoloissa.",
+  },
+  "san-pedro-del-pinatar": {
+    title: "San Pedro del Pinatar – missä majoittua, keskusta vai Lo Pagán?",
+    description: "Valitse San Pedro del Pinatarin keskusta tai Lo Pagán. Katso kävelyreitit Villananitosin rannalle, ruokakauppaan ja pysäkille sekä reitti Las Salinasiin.",
+    introduction: "Valitse Lo Pagán, jos haluat kävellä aamulla Villananitosin rannalle. Keskusta sopii paremmin kauppa-asiointiin ja retkille, jotka alkavat linja-autoasemalta. Las Salinasiin ja Välimeren rannalle kannattaa suunnitella oma retki.",
+  },
+};
+
+function walk(origin, destination) {
+  return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=walking`;
+}
+
+const marMenorWalks = {
+  "la-encarnacion": {
+    origin: "Balneario La Encarnación, Los Alcázares",
+    stops: [
+      ["Ranta: Manzanares", "Playa de Manzanares, Los Alcázares"],
+      ["Ruokakauppa: Dialprix", "Dialprix Avenida Trece de Octubre, Los Alcázares"],
+      ["Bussi: Ayuntamiento", "Ayuntamiento, Los Alcázares"],
+    ],
+  },
+  "playa-los-narejos": {
+    origin: "Hotel 525, Avenida Río Nalón, Los Alcázares",
+    stops: [
+      ["Ranta: Los Narejos", "Playa de Los Narejos, Los Alcázares"],
+      ["Ruokakauppa: Lidl", "Avenida Cartagena 27, Los Alcázares"],
+      ["Bussi: Avenida de Cartagena", "37.76400,-0.84446"],
+    ],
+  },
+  "plaza-constitucion": {
+    origin: "Plaza de la Constitución, San Pedro del Pinatar",
+    stops: [
+      ["Ranta: Villananitos", "Playa de Villananitos, San Pedro del Pinatar"],
+      ["Ruokakauppa: Consum", "Consum Calle Alcalde José Tárraga, San Pedro del Pinatar"],
+      ["Bussi: linja-autoasema", "Estación de Autobuses, San Pedro del Pinatar"],
+    ],
+  },
+  "lo-pagan-satama": {
+    origin: "Explanada de Lo Pagán, San Pedro del Pinatar",
+    stops: [
+      ["Ranta: Villananitos", "Playa de Villananitos, San Pedro del Pinatar"],
+      ["Ruokakauppa: Romería del Carmen 139", "Avenida Romería de la Virgen del Carmen 139, San Pedro del Pinatar"],
+      ["Bussi: Lo Pagán – Feria", "37.81710,-0.78597"],
+    ],
+  },
+};
+
 export const pairs = [
   {
     slug:"almeria-vai-almerimar", name:"Almería vai Almerimar?", title:"Almería vai Almerimar talvella? Kaupunki vai satama",
@@ -18,14 +71,15 @@ export const pairs = [
     route:["costa-de-almeria-ilman-autoa/#kartta-almerimar-el-ejido","Katso vaihto El Ejidossa"], related:"roquetas-de-mar-vai-almerimar",
   },
   {
-    slug:"los-alcazares-vai-san-pedro-del-pinatar",name:"Los Alcázares vai San Pedro del Pinatar?",title:"Los Alcázares vai San Pedro del Pinatar? Rannat ja arki",
+    slug:"los-alcazares-vai-san-pedro-del-pinatar",name:"Los Alcázares vai San Pedro del Pinatar?",title:"Los Alcázares vai San Pedro del Pinatar? Rannat ja majoitus",
     teaser:"Yksi pitkä rantapromenadi vai retkiä suola-altaille ja avomerelle?",
-    summary:"Vertaa Los Alcázaresin rantapromenadia ja Lo Pagánin rantakortteleita. Miten pääset suola-altaille, bussiasemalle ja Välimeren puolelle?",
+    summary:"Valitse Los Alcázaresin rantapromenadi tai Lo Pagánin rantakorttelit. Vertaa majoitusalueita, kävelyä kauppaan ja busseja Mar Menorilla.",
     topic:"Mar Menor",month:3,
-    lead:"Los Alcázaresissa valinta on helppo, jos haluat kävellä joka aamu pitkin rantaa. San Pedro del Pinatarissa pääset vaihtamaan maisemaa laguunilta suola-altaille ja Välimerelle.",
+    lead:"Valitse Los Alcázares päivittäisiin rantakävelyihin. Valitse Lo Pagán San Pedro del Pinatarista, jos haluat laguunin rannan lähelle ja aiot tehdä erillisen retken Las Salinasin suola-altaille tai Välimerelle.",
+    placeSectionId:"valitse-tukikohta",
     sides:[
-      ["los-alcazares","Pitkä kävely omalta ovelta","Valitse La Encarnaciónin ympäristö, kun haluat lähteä vanhasta keskustasta Playa Manzanaresille. Pohjoisempana Los Narejosissa voit yhdistää rannan ja Río Nalónin ravintolat.","la-encarnacion","La Encarnación"],
-      ["san-pedro-del-pinatar","Laguuni, linnut ja avomeri","Lo Pagánissa kävelyn voi aloittaa Villananitosin rannalta laguunin puolelta. Varaa eri retki Las Salinasin luontokeskukselle ja Torre Derribadan rannalle Välimeren puolelle.","lo-pagan-satama","Lo Pagánin satama"],
+      ["los-alcazares","Los Alcázares: rantakävelyt joka päivä","La Encarnaciónin ympäristöstä pääset kävellen Manzanaresin rannalle ja vanhan keskustan palveluihin. Jos haluat viettää päiväsi Los Narejosin rannalla, etsi asuntoa Río Nalónin suunnalta.","la-encarnacion","La Encarnación"],
+      ["san-pedro-del-pinatar","San Pedro del Pinatar: rantaa ja luontoretkiä","Lo Pagánissa pääset Villananitosin rannalle kävellen. Las Salinasin luontokeskus ja Torre Derribadan ranta ovat erillisiä retkikohteita. Jos käyt usein ostoksilla keskustassa tai lähdet linja-autoasemalta, vertaa myös keskustan asuntoja.","lo-pagan-satama","Lo Pagánin satama"],
     ],
     question:"Mitä pysäkkiä kannattaa etsiä?",
     story:"Los Alcázaresissa kaupungintalon pysäkki palvelee keskustaa. Los Narejosin suunnalla etsi Avenida de Cartagena. San Pedron linja-autoasema on sisämaassa, ja rannalle tähtäävän kannattaa etsiä vuoroa Lo Pagániin.",
@@ -219,13 +273,17 @@ export function lodging(id, escape) {
     if (!winters[id]) throw new Error("Missing lodging advice for " + id);
     return `<p class="stay-advice"><strong>Talveksi kaupunkiin?</strong> ${winters[id]}</p>`;
   }
+  const marMenor = marMenorStayProfiles[id];
+  const heading = marMenor ? (id === "los-alcazares" ? "Majoitus Los Alcázaresissa: keskusta vai Los Narejos?" : "Majoitus San Pedro del Pinatarissa: keskusta vai Lo Pagán?") : "Missä kannattaa majoittua?";
   return `<section class="destination-profile-section" aria-labelledby="majoitusalueet">
-    <div class="section-heading"><h2 id="majoitusalueet">Missä kannattaa majoittua?</h2></div>
+    <div class="section-heading"><h2 id="majoitusalueet">${heading}</h2>${marMenor ? "<p>Kävelyreitit alkavat nimetyistä paikoista. Vertaa niihin oman asuntosi osoitetta.</p>" : ""}</div>
     <div class="stay-areas">${areas[id].map(([title,copy,ref])=>{
       const local = !ref.startsWith("https:");
       const href = local ? localMap(id,ref) : ref;
-      return `<article><h3>${title}</h3><p>${copy}</p><a href="${escape(href)}" aria-label="${title} · ${local ? "näytä kartalla" : "alueen matkailutiedot"}">${local ? "Näytä kartalla →" : "Alueen matkailutiedot ↗"}</a></article>`;
-    }).join("")}</div></section>`;
+      const route = marMenorWalks[ref];
+      const walks = route ? `<ul class="mar-menor-walks" aria-label="Kävelyreitit"><li><span>Lähtöpaikka: ${escape(route.origin.split(",")[0])}</span></li>${route.stops.map(([label, place])=>`<li><a href="${escape(walk(route.origin, place))}">${escape(label)}</a></li>`).join("")}</ul>` : "";
+      return `<article><h3>${title}</h3><p>${copy}</p>${walks}<a href="${escape(href)}" aria-label="${title} · ${local ? "näytä kartalla" : "alueen matkailutiedot"}">${local ? "Näytä kartalla →" : "Alueen matkailutiedot ↗"}</a></article>`;
+    }).join("")}</div>${marMenor ? `<p class="small-note">Reittien lähtöpisteet tarkistettu 15.12.2026. Katso liikennöitsijän vuorot ja kaupan aukiolo omalle matkapäivällesi.</p><p><a class="choice-link winter-base-link" href="${marMenorPairRoute}">Vertaa Los Alcázaresia ja San Pedro del Pinataria</a></p>` : ""}</section>`;
 }
 
 export const months = [
