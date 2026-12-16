@@ -539,7 +539,7 @@ function renderTravelGuide(record, guide, accommodation) {
   const arrivalLink = record.id === "alicante"
     ? 'Jatkatko muualle? Tarkista ensin suora bussi <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Torreviejaan</a> tai <a href="/kohteet/benidorm/">Benidormiin</a>. '
     : record.id === "torrevieja"
-    ? '<a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Katso lentoasemabussin liput, pysäkit ja paluumatka</a>. '
+    ? '<a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Katso lentoasemabussin pysäkki ja paluumatka</a> tai <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/#kuljetuslaskuri">laske bussin ja taksin hinta</a>. '
     : "";
   return `<section class="destination-profile-section" aria-labelledby="majoitusalueet">
         <div class="section-heading"><h2 id="majoitusalueet">Missä kannattaa majoittua?</h2></div>

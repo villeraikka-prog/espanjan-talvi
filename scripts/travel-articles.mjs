@@ -1,3 +1,4 @@
+import { transferGuide } from "./transfer-guide.mjs";
 import { trainGuide } from "./train-guide.mjs";
 import { almeriaArticle } from "./costa-almeria-map.mjs";
 import { costaBlancaArticles, seasonalTravelArticles } from "./travel-guide-expansion.mjs";
@@ -74,45 +75,50 @@ export const travelArticles = [
   {
     slug: "alicanten-lentokentalta-torreviejaan",
     title: "Alicanten lentokentältä Torreviejaan",
-    pageTitle: "Alicanten lentokentältä Torreviejaan bussilla tai taksilla",
-    description: "Näin pääset Alicanten lentokentältä Torreviejaan. Suoran bussin liput ja aikataulut, Torreviejan bussiasema, taksi ja paluumatkan suunnittelu.",
-    topic: "Saapuminen",
-    lede: "Alicante–Elchen lentoasemalta (ALC) pääsee Torreviejaan suoralla Avanzan bussilla. Aena arvioi matka-ajaksi noin 40 minuuttia. Tarkista vuoro omalle matkustuspäivällesi.",
-    quickGuide: {
-      id: "bussi-lyhyesti",
-      heading: "Lähtöpaikka, liput ja paluubussi",
-      html: `<div class="callout callout-compact"><ul>
-          <li><strong>Lähtö kentältä.</strong> Seuraa lentokentän bussialueen opasteita ja etsi bussi, jonka määränpää on Torrevieja. <a href="https://www.aena.es/es/map.html?ca=ALC">Avaa Aenan terminaalikartta</a>.</li>
-          <li><strong>Aikataulu ja liput.</strong> Valitse <a href="https://regular.autobusing.com/venta?empresa=costa-azul&amp;locale=es">Avanzan lippuhaussa</a> lähtöpaikaksi Alicante–Elchen lentoasema ja määränpääksi Torrevieja. Tarkista hinta ja viimeinen vuoro matkapäivällesi.</li>
-          <li><strong>Saapuminen ja paluu.</strong> Torreviejan bussiaseman jalankulkuovi on osoitteessa Calle del Mar 40. <a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Mar+40%2C+Torrevieja">Katso sisäänkäynti kartalta</a> ja <a href="#paluumatka">tarkista paluuvuoro</a> ennen matkaa. <a href="/artikkelit/costa-blanca/#kartta-torrevieja">Avaa vaihtopaikat ja majoitusalueet kartalla</a>.</li>
-        </ul></div>`,
-    },
+    pageTitle: "Alicanten lentokentältä Torreviejaan – bussi ja taksin hinta",
+    description: "Mistä Torreviejan bussi lähtee Alicanten lentoasemalla? Vertaa bussin, taksin ja ennakkokyydin hintaa seurueellesi. Katso myös paluu aamulennolle.",
+    topic: "Saapuminen · Alicante–Elche (ALC)",
+    lede: "Suora L40-bussi vie Alicanten lentokentältä Torreviejan keskustaan noin tunnissa. Bussilipun esimerkkihinta on 7 € hengeltä. Kentältä lähtevän taksin arvio on päivällä 72 € ja yöllä 79 € autolta.",
+    jumps: [["kuljetuslaskuri","Laske hinta"],["bussi-lyhyesti","Pysäkki"],["bussilla","Liput ja vuorot"],["taksi","Taksit"],["paluumatka","Paluubussi"]],
+    quickGuide: transferGuide,
     sections: [
       {
+        id: "bussi-lyhyesti",
+        heading: "Mistä Torreviejan bussi lähtee?",
+        html: `<p>Kun olet saanut matkalaukkusi, seuraa bussien opasteita terminaalin kerrokseen <strong>−2 (Sótano 2)</strong>. Kentän linja-autopysäkit siirtyivät sinne 3.12.2026. Jos vanhassa matkaohjeessa neuvotaan lähtökerrokseen, seuraa kentän uusia opasteita.</p>
+        <p>Katso näytöltä <strong>L40 · Torrevieja</strong> ja lähtölaituri. Bussin kyljessä voi lukea Costa Azul tai Avanza. C6 vie <a href="/kohteet/alicante/">Alicanten keskustaan</a>, joten sillä lähtisit väärään suuntaan.</p>
+        <p><a href="https://www.aena.es/es/map.html?ca=ALC">Aenan terminaalikartta</a> · <a href="https://torreviejago.com/es/guias/autobus-aeropuerto-alicante-torrevieja/">TorreviejaGon pysäkki- ja aikatauluohje</a></p>`,
+      },
+      {
         id: "bussilla",
-        heading: "Suora bussi lentoasemalta Torreviejaan",
-        html: `<ol class="numbered-list"><li>Valitse matkustuspäivä ja reitti lentoasemalta Torreviejaan <a href="https://regular.autobusing.com/venta?empresa=costa-azul&amp;locale=es">Avanzan lippuhaussa</a>. Tarkista vuoro ja lipun hinta samasta hausta. Nimen Costa Azul voi yhä nähdä reitin tiedoissa.</li>
-        <li>Jätä lennon arvioidun laskeutumisen ja bussin väliin aikaa matkatavaroille ja terminaalissa liikkumiselle. Jos saavut illalla, tarkista päivän viimeinen lähtö ennen lipun ostamista.</li>
-        <li>Etsi terminaalin bussialue ja varmista lähdöksi <strong>Torrevieja</strong>. C6 vie Alicanten kaupunkiin. <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">Aenan bussisivu</a> listaa kentän eri yhteydet erikseen.</li></ol>`,
+        heading: "L40-bussin hinta, liput ja matka-aika",
+        html: `<p>Hae <a href="https://regular.autobusing.com/venta?empresa=costa-azul&amp;locale=es">Costa Azulin lippukaupasta</a> lähtöpaikaksi <strong>Aeropuerto Alicante/Elche</strong> ja määränpääksi <strong>Torrevieja</strong>. Tarkista matkapäivä, lähtöaika ja lipun lopullinen hinta ennen maksua.</p>
+        <p>Joulukuussa 2026 kertalippu maksoi <a href="https://torreviejago.com/es/guias/autobus-aeropuerto-alicante-torrevieja/">TorreviejaGon mukaan 7 €</a>. Kahdelle se tekee 14 € ja neljälle 28 € ennen mahdollista jatkokyytiä. Voit vaihtaa <a href="#kuljetuslaskuri">laskuriin</a> oman lippusi hinnan.</p>
+        <p><a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">Aenan mukaan</a> suora bussi ajaa ilman välipysähdyksiä noin 40 minuutissa. Joulukuun aikatauluissa matkaan on merkitty 50–60 minuuttia. Varaa siis bussissa istumiseen tunti ja lisää odotus sekä matka bussiasemalta majapaikkaan.</p>
+        <h3>Entä jos lento saapuu myöhään?</h3>
+        <p>Esimerkiksi joulukuun puolivälissä viimeinen bussi lähti arkena klo 21.30 ja viikonloppuna klo 21. Jos kone laskeutuu klo 21.10, arkenakin jää vain 20 minuuttia koneesta poistumiseen, laukkujen noutoon ja pysäkille siirtymiseen. Silloin kannattaa sopia <a href="#taksi">nouto kentältä</a> etukäteen. Pyhinä vuorot voivat poiketa tavallisista.</p>`,
       },
       {
         id: "asemalta-majoitukseen",
         heading: "Torreviejan bussiasemalta majoitukseen",
-        html: `<p>Kaupungin ilmoittama jalankulkijoiden sisäänkäynti on <strong>Calle del Mar 40</strong>. Bussien sisäänajo on Calle Antonio Machadon puolella. Merkitse karttaan jalankulkuovi ja majoituksen sisäänkäynti. <a href="https://torrevieja.es/es/otros-lugares-interes/estacion-autobuses-torrevieja">Kaupungin asematiedoissa</a> mainitaan myös taksitolppa.</p>
-        <p>Jos majoitut keskustassa tai Playa del Curan tuntumassa, tarkista kävelyreitti ensin. <a href="https://hola-torrevieja.avanzagrupo.com/hc/es-es/articles/53579736916628-Zonas-urbanizaciones-y-puntos-de-inter%C3%A9s">Avanzan paikallisliikenneopas</a> listaa linjan 08 sekä bussiaseman että La Matan yhteydeksi. Tarkista pysäkki, kulkusuunta ja vuoro omalle matkapäivällesi. Jos odotus on pitkä tai laukkujen kanssa on hankala kävellä, tarkista taksin hinta. <a href="/artikkelit/torrevieja-majoitusalueet/">Vertaa Torreviejan majoitusalueita ilman autoa</a>.</p>`,
+        html: `<p>Kaupungin ilmoittama jalankulkijoiden sisäänkäynti on <strong>Calle del Mar 40</strong>. Bussien sisäänajo on Calle Antonio Machadon puolella. <a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Mar+40%2C+Torrevieja">Avaa sisäänkäynti kartalla</a> ja katso <a href="/artikkelit/costa-blanca/#kartta-torrevieja-bussiasema">aseman sijainti suhteessa rantoihin</a>. <a href="https://torrevieja.es/es/otros-lugares-interes/estacion-autobuses-torrevieja">Kaupungin asematiedoissa</a> mainitaan myös taksitolppa.</p>
+        <p>Jos majoitut keskustassa tai Playa del Curan tuntumassa, tarkista kävelyreitti ensin. Jos jatkat La Mataan, tarkista paikallisbussin 08 pysäkki, kulkusuunta ja viimeinen vuoro omalle matkapäivällesi. Jos odotus on pitkä tai laukkujen kanssa on hankala kävellä, tarkista taksin hinta. <a href="/artikkelit/torrevieja-majoitusalueet/">Vertaa Torreviejan majoitusalueita ilman autoa</a>.</p>`,
       },
       {
         id: "taksi",
-        heading: "Taksi ja ennakkoon varattu kyyti",
-        html: `<p>Katso <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/taxi.html">Aenan ohje lentoaseman viralliselle taksipalvelulle</a>. Pyydä arvio koko kyydistä tarkkaan osoitteeseen ja kerro matkustajien sekä matkatavaroiden määrä. Jos tarvitset lastenistuimen tai esteettömän auton, varmista saatavuus ennen lähtöä.</p>
-        <p>Jos varaat kyydin etukäteen, tarkista vahvistuksesta kohtaamispaikka, lennon viivästymisehto ja kokonaishinta. Yksin matkustavalle suora bussi on luonteva ensimmäinen vaihtoehto, jos sen lähtö sopii lentoon. Useamman matkustajan kannattaa verrata bussilippujen ja mahdollisen jatkokyydin yhteishintaa koko seurueen taksimatkaan.</p>
+        heading: "Paljonko taksi Alicanten lentokentältä Torreviejaan maksaa?",
+        html: `<p><strong>Kenttätaksi.</strong> <a href="https://servitaxielx.com/reservar-taxi/">Servitaxi Elxin hinnastossa</a> Torreviejaan on 45 km. Hinta-arvio on 72 € klo 7–21 ja 79 € klo 21–7. <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/taxi.html">Aenan viralliset kenttätaksit</a> ovat Radio Taxi Elche ja Servitaxi Elx. Varmista lopullinen hinta lisineen kuljettajalta. Viidelle tai kuudelle matkustajalle laskuri ohjaa pyytämään erillisen arvion.</p>
+        <p><strong>Ennakkoon varattu kyyti.</strong> <a href="https://radiotaxitorrevieja.com/tarifas/">Radio Taxi Torreviejan hinnat</a> keskustaan ja La Mataan ovat 60 € (1–4 matkustajaa) ja 75 € (5–6 matkustajaa). <a href="https://radiotaxitorrevieja.com/taxi-aeropuerto-torrevieja/">Yhtiö arvioi ajoajaksi noin 45 minuuttia</a>. Suora nouto säästää etenkin La Matassa yöpyvältä vaihdon Torreviejan keskustassa.</p>
+        <p>Ilmoita lennon numero, osoite, matkustajamäärä ja laukkujen määrä. Sovi tarvittaessa lastenistuimesta tai esteettömästä autosta. Pyydä kirjallisesti kokonaishinta, tapaamispaikka ja tieto siitä, kuinka pitkään kuljettaja odottaa myöhästynyttä lentoa.</p>
         <p>Jos tarvitset autoa myös perillä, valitse noutopaikaksi Alicante–Elchen lentoasema (ALC). Tarkista vuokrahinnan lisäksi vakuuden määrä ja myöhäisen noudon ehdot. ${economyBookingsLink}.</p>`,
       },
       {
         id: "paluumatka",
-        heading: "Tarkista myös paluuvuoro",
-        html: `<p>Hae Torrevieja–lentoasema omalle päivällesi. Laske mukaan matka majoituksesta asemalle ja lentoyhtiön suosittelema saapumisaika terminaaliin. Jos ensimmäinen vuoro ei ehdi aamulentoon, varaa muu kyyti jo ennen lähtöpäivää.</p>
-        <p>Kaupungin asematiedoissa kerrotaan, että paluusuunnan lippuja myydään ennakkoon Torreviejan asemalla. Käytä <a href="https://regular.autobusing.com/venta?empresa=costa-azul&amp;locale=es">liikennöitsijän hakua</a> vuorojen ja saatavuuden varmistamiseen. Jos haluat järjestää myös muut matkat ilman vuokra-autoa, katso <a href="/espanja-ilman-autoa/">autottoman Espanjan opas</a>.</p>
+        heading: "Paluubussi Torreviejasta Alicanten lentokentälle",
+        html: `<p>Valitse <a href="https://regular.autobusing.com/venta?empresa=costa-azul&amp;locale=es">lippuhaussa</a> lähtöpaikaksi Torrevieja ja määränpääksi lentoasema. Lipun voi ostaa ennakkoon myös Torreviejan bussiasemalta. <a href="#asemalta-majoitukseen">Katso aseman sisäänkäynti</a>.</p>
+        <p><strong>Ehditkö aamulennolle?</strong> Jos sinun pitää olla kentällä klo 7, joulukuun esimerkkiaikataulun ensimmäinen arkibussi klo 6.30 ei ehdi perille ajoissa. Viikonloppuna ensimmäinen lähtö oli vasta klo 7. Tarkista oman vuorosi saapumisaika ja vertaa sitä lentoyhtiön ohjeeseen. Varaa tarvittaessa suora kyyti jo edellisiltana.</p>
+        <p><strong>Tarvitsetko kyydin bussiasemalle?</strong> <a href="https://costazul.net/taxi-autobus-aeropuerto/">Costa Azulin Taxi-connect</a> on tarjolla vain kentälle päin, kun ostat bussilipun vähintään 48 tuntia etukäteen. Nouto keskustasta maksaa 10 € ja reuna-alueilta 16 €. Viikonloppuisin, pyhinä ja klo 22–6 hintoihin lisätään 10 %. Varmista noutoalue ja varausvahvistus ennen lähtöä.</p>
+        <p><a href="/kohteet/torrevieja/">Torreviejan kohdeopas</a> · <a href="/espanja-ilman-autoa/">Espanja ilman autoa</a> · <a href="/budjetti/?kohde=torrevieja#budget-form">Laske Torreviejan kuukausibudjetti</a></p>
         <p>Jos lentosi viivästyi tai peruuntui, voit selvittää korvausmahdollisuutta erillisen palvelun kautta. <a href="https://addrevenue.io/t?a=984862&amp;c=3473446&amp;m=FI" rel="sponsored">Mainoslinkki · Peruutetut Lennot · Tarkista lentosi</a>.</p>`,
       },
     ],

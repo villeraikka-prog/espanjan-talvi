@@ -1,0 +1,42 @@
+.article-quick-guide:has(#kuljetuslaskuri) {max-width:none}
+#kuljetuslaskuri {scroll-margin-top:5rem;overflow-wrap:anywhere}
+#kuljetuslaskuri :is(.fare-fields,.fare-prices) {display:grid;gap:.8rem}
+.fare-fields {grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr))}
+.fare-fields>div {display:flex;flex-direction:column;justify-content:end;gap:.35rem;min-width:0}
+.fare-fields label {font-size:.94rem;font-weight:700;color:#123e43}
+.fare-fields :is(input,select) {border:1px solid #61827f;color:#113e43;background:#fff;border-radius:.5rem;min-height:48px;width:100%;min-width:0;padding:.6rem;font:inherit;font-size:1rem}
+.fare-fields [aria-invalid=true] {border:2px solid #a03721}
+#kuljetuslaskuri :focus-visible {outline:3px solid #99401f;outline-offset:3px}
+#kuljetuslaskuri #fare-help,#kuljetuslaskuri .fare-sources {font-size:.92rem;line-height:1.55;margin:.7rem 0 0}
+#fare-reset {min-height:44px;background:transparent;color:#105755;padding:0;border:0;text-decoration:underline;text-underline-offset:.2rem;font:inherit;cursor:pointer}
+.fare-prices {grid-template-columns:repeat(3,minmax(0,1fr));margin-top:.7rem;font-variant-numeric:tabular-nums}
+.fare-prices>div {background:#fffdf8;border-radius:.65rem;border-top:4px solid #a45127;display:grid;gap:.3rem;color:#133e43;padding:1rem;align-content:start}
+.fare-prices>div:first-child {background:#e2f1e9;border-color:#1d6a64}
+.fare-prices>div:last-child {border-color:#37638a}
+.fare-prices span {font-weight:650}
+.fare-prices strong {font-size:clamp(1.3rem,2.5vw,1.9rem);line-height:1.2}
+.fare-prices small {font-size:.94rem}
+#kuljetuslaskuri #fare-verdict {background:#103f43;color:white;padding:.9rem 1rem;border-radius:.65rem;font-weight:650;margin:.75rem 0}
+#fare-error {font-weight:650;color:#922c19}
+@media(max-width:700px) {
+ .fare-fields {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fare-fields>div:last-child {grid-column:1/-1}
+ .fare-prices {grid-template-columns:1fr}
+ .fare-prices>div {grid-template-columns:1fr 1fr;padding:.8rem;align-items:center}
+ .fare-prices span {grid-row:1/3}
+ .fare-prices :is(strong,small) {text-align:right}
+}
+@media(max-width:460px){
+ .fare-fields>div:nth-child(n+3) {grid-column:1/-1}
+ .fare-prices strong {font-size:1.13rem}
+ .fare-prices span,.fare-prices small {font-size:.88rem}
+}
+#kuljetuslaskuri :is(h2,p) {max-width:none}
+@media(min-width:1000px){
+ .fare-fields {grid-template-columns:.8fr .95fr 1.15fr 1fr 1.1fr}
+}
+@media(min-width:701px) and (max-width:999px){
+ .fare-fields {grid-template-columns:repeat(6,minmax(0,1fr))}
+ .fare-fields>div {grid-column:span 2}
+ .fare-fields>div:nth-child(n+4) {grid-column:span 3}
+}

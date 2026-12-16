@@ -400,8 +400,9 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   if (shift) outlineSections.splice(1,0,{id:"matka-aika",heading:"Vertaa kolmea kuukautta"});
   const outline = outlineSections.map(({ id, heading }) => `<li><a href="#${id}">${escapeHtml(heading)}</a></li>`).join("");
   const jumpLinks = jumps ? `<nav class="may-guide-jumps" aria-label="Oppaan pikavalinnat">${jumps.map(([id, label]) => `<a class="profile-link" href="#${escapeHtml(id)}">${escapeHtml(label)}</a>`).join("")}</nav>` : "";
-  const mapStyles = mapSection ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "";
-  const mapScript = mapSection ? '\n    <script type="module" src="/assets/costa-blanca-map.mjs"></script>' : "";
+  const transfer = quickGuide?.id === "kuljetuslaskuri";
+  const mapStyles = transfer ? '<link rel="stylesheet" href="/assets/transfer.css">' : mapSection ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "";
+  const mapScript = transfer ? '<script type="module" src="/assets/transfer.mjs"></script>' : mapSection ? '\n    <script type="module" src="/assets/costa-blanca-map.mjs"></script>' : "";
   return `${renderHead({ photo, title: `${pageTitle} | Espanjaopas`, description, route, breadcrumb, mapStyles })}
   <body>
     ${renderHeader(articleDirectoryRoute)}

@@ -1,3 +1,4 @@
+import { compareTransfer } from "../public/assets/transfer.mjs";
 import { swimStart } from "../public/assets/month-window.mjs";
 import { pairs, months as monthGuides, pairIds, routeFor as guideRouteFor } from "./holiday-choices.mjs";
 import { trips } from "../public/assets/trip-data.mjs";
@@ -394,6 +395,17 @@ for (const [view, image, points, guide] of [
 for (const route of ["/servicio-aeropuerto-2/", "/linea/43", "/tiempos-de-espera/linea/44", "detalle_noticias.asp?id=88594", "linea-46-san-pedro-cabo-de-palos.pdf", "linea-47-san-pedro-cartagena-por-los-alcazares.pdf", "https://movibus.carm.es/", "/mur-055-los-narejos-los-alcazares/", "/tiempos-de-espera/linea/30", "busbam.com/horarios/almeria-cartagena-alicante/", "/mur-026-aguilas-lorca-mazarron-bolnuevo/", "aguilasmovilidad.com/horarios-y-rutas/"]) {
   assert.ok(calidaMapPage.includes(route), `Costa Cálida map must link to the transport source: ${route}`);
 }
+{
+  const ride = (opts = {}) => compareTransfer({ people: 2, ticket: "7", onward: "0", quote: "", night: false, ...opts });
+  assert.equal(ride().bus, 1400);
+  assert.equal(ride().taxi, 7200);
+  assert.equal(ride({ night: true }).taxi, 7900);
+  assert.equal(ride({ people: 5 }).taxi, null);
+  assert.equal(ride({ people: 6 }).pickup, 7500);
+  assert.equal(ride({ people: 4, ticket: "7,50", onward: "10.25", quote: "40,25" }).difference, 0);
+  for (const ticket of ["-1", "1e3", "1,222", "", "0"]) assert.ok(ride({ ticket }).invalid.includes("ticket"));
+}
+
 const destinationDirectoryHtml = readFileSync(path.join(publicRoot, "kohteet", "index.html"), "utf8");
 const destinationDirectoryCards = [...destinationDirectoryHtml.matchAll(/<article class="destination-directory-card" data-destination-card\b[^>]*data-name="([^"]+)"[^>]*data-region="([^"]+)"/g)];
 assert.equal(destinationDirectoryCards.length, 24, "Destination directory must display all 24 places");
