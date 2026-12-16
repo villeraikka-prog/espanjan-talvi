@@ -1,3 +1,4 @@
+import { leaders, warmYear } from "./warm-year.mjs";
 import { compareTransfer } from "../public/assets/transfer.mjs";
 import { swimStart } from "../public/assets/month-window.mjs";
 import { pairs, months as monthGuides, pairIds, routeFor as guideRouteFor } from "./holiday-choices.mjs";
@@ -404,6 +405,26 @@ for (const route of ["/servicio-aeropuerto-2/", "/linea/43", "/tiempos-de-espera
   assert.equal(ride({ people: 6 }).pickup, 7500);
   assert.equal(ride({ people: 4, ticket: "7,50", onward: "10.25", quote: "40,25" }).difference, 0);
   for (const ticket of ["-1", "1e3", "1,222", "", "0"]) assert.ok(ride({ ticket }).invalid.includes("ticket"));
+}
+
+{
+  const page = readFileSync(path.join(publicRoot, "artikkelit/milloin-espanjaan/index.html"), "utf8");
+  assert.ok(page.replaceAll("\r\n","\n").includes(warmYear.html.replaceAll("\r\n","\n")));
+  const uniqueStations = [...new Map(trips.map(t=>[t.station,t])).values()];
+  assert.equal(uniqueStations.length, 8);
+  for (let k=0; k<4; k++) {
+    const pool = k===2 ? trips.filter(t=>t.id!=="murcia") : uniqueStations;
+    for (let m=0; m<12; m++) {
+      const expected = pool.map(t=>t.year[m][k]).sort((a,b)=> k===3 ? a-b : b-a);
+      const rows = leaders(m,k);
+      assert.deepEqual(rows.map(row=>row.value), expected.filter((v,i)=>i<3 || v===expected[2]));
+      assert.equal(new Set(rows.map(row=>row.id)).size,rows.length);
+      for (const row of rows) {
+        assert.equal(trips.find(t=>t.id===row.id).year[m][k],row.value);
+        assert.ok(page.includes(`href="/kohteet/${row.id}/?kuukausi=${m+1}#kuukausivertailu"`));
+      }
+    }
+  }
 }
 
 const destinationDirectoryHtml = readFileSync(path.join(publicRoot, "kohteet", "index.html"), "utf8");

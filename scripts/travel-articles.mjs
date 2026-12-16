@@ -13,10 +13,11 @@ export const travelArticles = [
   {
     slug: "milloin-espanjaan",
     title: "Milloin Espanjaan?",
-    pageTitle: "Milloin Espanjaan? Valitse vuodenaika matkan mukaan",
-    description: "Milloin Espanjaan kannattaa matkustaa? Vertaa kevättä, kesää, syksyä ja talvea rantaloman, kaupunkiloman ja pidemmän oleskelun kannalta.",
+    pageTitle: "Milloin Espanjaan? Lämpimimmät kohteet kuukausittain",
+    description: "Missä Manner-Espanjassa on lämpimintä talvella ja milloin meri on lämmin? Vertaa päivien ja öiden lämpöä, merivettä ja sademäärää kuukausittain.",
     topic: "Matka-aika",
-    lede: "Huhti–toukokuu sopii kaupunkilomalle ja kävelyyn. Jos haluat uida meressä, vertaile kesäkuuta ja syyskuuta. Talviaurinkoa etsivän kannattaa katsoa myös Kanariansaaria.",
+    lede: "Tammikuussa vertailun lämpimimmät päivät ovat Alicantessa ja leudoimmat yöt Cádizissa. Jos haluat uida lämpimässä meressä, katso etenkin elo- ja syyskuuta.",
+    jumps: [["lampimimmat","Lämpimimmät kohteet"],["kuukausittain","Valitse matka-aika"],["talvella","Talviloma"]],
     quickGuide: {
       id: "kuukausittain",
       heading: "Valitse kuukausi matkan mukaan",

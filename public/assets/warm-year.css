@@ -1,0 +1,41 @@
+.article-quick-guide:has(#lampimimmat) {max-width:60rem}
+#lampimimmat {--pine:#103f43;scroll-margin-top:5rem}
+#lampimimmat :is(h2,p) {max-width:none}
+#lampimimmat .warm-picker {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0;padding:0;border:0;margin:1.2rem 0;gap:.45rem}
+.warm-picker legend {font-weight:700;margin-bottom:.6rem}
+.warm-picker input {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.warm-picker label {display:grid;place-items:center;min-height:48px;color:var(--pine);background:#fffaf0;border:1px solid #6b837d;border-radius:.6rem;text-align:center;padding:.5rem;font-weight:650;cursor:pointer;line-height:1.22}
+.warm-picker input:checked+label {background:var(--pine);color:white}
+.warm-picker input:focus-visible+label,#lampimimmat summary:focus-visible {outline:3px solid #a74821;outline-offset:2px}
+.warm-year {display:none;grid-column:1/-1}
+#warm-0:checked~.wy-0,#warm-1:checked~.wy-1,#warm-2:checked~.wy-2,#warm-3:checked~.wy-3 {display:block}
+#lampimimmat .warm-scale {font-size:.94rem;margin:.5rem 0 1rem}
+#lampimimmat details {border:0;border-bottom:1px solid #d6cec1;padding:0;margin:0;border-radius:0;background:#fffdf9}
+#lampimimmat summary {cursor:pointer;list-style:none;padding:.35rem .7rem;display:grid;align-items:center;gap:.5rem;grid-template-columns:24% 1fr 7rem 1rem;line-height:1.25;min-height:48px;color:var(--pine)}
+#lampimimmat summary::-webkit-details-marker {display:none}
+#lampimimmat summary::after {content:"+";font-size:1.3rem}
+#lampimimmat details[open]>summary::after {content:"−"}
+#lampimimmat summary:hover {background:#f6f5ea}
+.warm-year summary small {display:inline-block;font-size:.81rem}
+.warm-year summary b {border-radius:.4rem;padding:.45rem .25rem;text-align:center;color:#34211c;font-variant-numeric:tabular-nums}
+.heat-0 {background:#f9edcf}.heat-1 {background:#f6d29e}.heat-2 {background:#f4ae75}
+.warm-year .heat-3 {background:#b44925;color:white}.warm-year .heat-4 {background:#80331f;color:white}
+.wy-3 .heat-0 {background:#e8f3f5}.wy-3 .heat-1 {background:#c9e6e2}.wy-3 .heat-2 {background:#8acfc6}
+.wy-3 .heat-3 {background:#246968}.wy-3 .heat-4 {background:#103f43}
+.warm-rank {background:#eff5ef;padding:.4rem 1rem}
+.warm-rank>a {display:flex;gap:.5rem;justify-content:space-between;align-items:center;min-height:44px;border-bottom:1px solid #ccdbd6}
+.warm-rank b {white-space:nowrap}
+#lampimimmat .warm-rank p {margin:.75rem 0}
+.warm-tips {display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-block:1.4rem}
+#lampimimmat .warm-tips h3 {margin-top:0}
+#lampimimmat #lampotiedot {padding:.6rem 1rem;scroll-margin-top:6rem}
+#lampimimmat #lampotiedot summary {grid-template-columns:1fr 1rem;padding:0;font-weight:700}
+@media(max-width:680px){
+ #lampimimmat .warm-picker {grid-template-columns:1fr 1fr}
+ .warm-tips {grid-template-columns:1fr}
+ #lampimimmat .warm-year summary {grid-template-columns:minmax(0,1fr) 5rem 1rem;gap:.15rem .4rem;padding:.5rem}
+ .warm-year summary span {grid-column:1;grid-row:2;font-size:.91rem}
+ .warm-year summary b {grid-row:1/3;grid-column:2;font-size:.95rem}
+ .warm-year summary::after {grid-row:1/3;grid-column:3}
+ .warm-picker label {font-size:.94rem}
+}

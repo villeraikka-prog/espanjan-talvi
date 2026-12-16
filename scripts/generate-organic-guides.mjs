@@ -1,3 +1,4 @@
+import { warmYear } from "./warm-year.mjs";
 import { renderMonthWindow } from "./month-window.mjs";
 import { decisionPages, directoryChoices, winterContent } from "./decision-guides.mjs";
 import { plannerRoute, plannerContent } from "./planner-page.mjs";
@@ -388,27 +389,32 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   }[slug];
   if (relevant) articleSections.push({ id:"jatka-vertailuun", heading:slug==="milloin-espanjaan" ? "Alkuvuoden matkaoppaat" : "Vertaa vaihtoehtoja", html:`<ul>${relevant.map(([key,label])=>`<li><a href="/artikkelit/${key}/">${label}</a></li>`).join("")}</ul>${slug === "espanja-toukokuussa" ? "" : '<p><a href="/talvehtiminen-espanjassa/#talvivertailu">Vertaa säätä ja vuokratasoa marraskuusta maaliskuuhun</a></p>'}` });
 
+  if (["espanja-toukokuussa", "espanja-syyskuussa"].includes(slug)) {
+    articleSections.at(-1).html += '<p><a href="/artikkelit/milloin-espanjaan/#lampimimmat">Missä on lämpimintä? Vertaa päivää, yötä ja merivettä koko vuoden ajalta</a>.</p>';
+  }
   if (slug === "costa-calida-ilman-autoa") {
     articleSections.push({ id: "veraan", heading: "Matka jatkuu Veran suuntaan", html: '<p>Katso <a href="/artikkelit/costa-de-almeria-ilman-autoa/#kartta-vera">Veran kartalta</a>, miten vaihdat Cartagenan suunnasta tulevasta kaukobussista Vera Playan paikallisbussiin.</p>' });
   }
+  const annual = slug === "milloin-espanjaan";
   const articleHtml = articleSections.map(renderTravelSection).join("\n        ");
   const firstSection = quickGuide?.climateComparison
     ? { ...quickGuide, html: renderSeasonalClimate(quickGuide.climateComparison, destinationsById, stations) }
     : quickGuide;
   const shift = quickGuide?.compareMonths ? renderMonthWindow(quickGuide.climateComparison.month) : "";
   const outlineSections = firstSection ? [firstSection, ...articleSections] : articleSections;
+  if (annual) outlineSections.unshift(warmYear);
   if (shift) outlineSections.splice(1,0,{id:"matka-aika",heading:"Vertaa kolmea kuukautta"});
   const outline = outlineSections.map(({ id, heading }) => `<li><a href="#${id}">${escapeHtml(heading)}</a></li>`).join("");
   const jumpLinks = jumps ? `<nav class="may-guide-jumps" aria-label="Oppaan pikavalinnat">${jumps.map(([id, label]) => `<a class="profile-link" href="#${escapeHtml(id)}">${escapeHtml(label)}</a>`).join("")}</nav>` : "";
   const transfer = quickGuide?.id === "kuljetuslaskuri";
-  const mapStyles = transfer ? '<link rel="stylesheet" href="/assets/transfer.css">' : mapSection ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "";
+  const mapStyles = annual ? '<link rel="stylesheet" href="/assets/warm-year.css">' : transfer ? '<link rel="stylesheet" href="/assets/transfer.css">' : mapSection ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "";
   const mapScript = transfer ? '<script type="module" src="/assets/transfer.mjs"></script>' : mapSection ? '\n    <script type="module" src="/assets/costa-blanca-map.mjs"></script>' : "";
   return `${renderHead({ photo, title: `${pageTitle} | Espanjaopas`, description, route, breadcrumb, mapStyles })}
   <body>
     ${renderHeader(articleDirectoryRoute)}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs(title, parentLink)}
-      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${jumpLinks}</header>${renderImage(photo, { eager: true })}</div>${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}${shift}
+      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${jumpLinks}</header>${renderImage(photo, { eager: true })}</div>${annual ? `<div class="article-quick-guide prose">${renderTravelSection(warmYear)}</div>` : ""}${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}${shift}
       <div class="article-layout">
         <article class="prose">
           ${articleHtml}
