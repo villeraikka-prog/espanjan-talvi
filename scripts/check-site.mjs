@@ -150,6 +150,15 @@ for (const [city, anchor, walksExpected, pinsExpected] of [
   }
 }
 
+const roquetasHtml = readFileSync(path.join(publicRoot, "kohteet/roquetas-de-mar/index.html"), "utf8");
+const shoreNav = roquetasHtml.split('<nav class="roq-map"')[1].split("</nav>")[0];
+const shoreTargets = [...shoreNav.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
+assert.deepEqual(shoreTargets, ["aguadulce", "santa-ana", "urba", "playa-serena", "cerrillos"]);
+for (const target of [...shoreTargets, "m330", "majoitusalueet", "nahtavyydet"]) {
+  assert.equal(roquetasHtml.split(`id="${target}"`).length, 2, target);
+}
+assert.ok(roquetasHtml.includes("travelmode=walking") && roquetasHtml.includes("linea=19"));
+
 const alicanteHtml = readFileSync(path.join(publicRoot, "kohteet/alicante/index.html"), "utf8");
 const walks = [...alicanteHtml.matchAll(/class="alc-map" href="([^"]+)"/g)];
 assert.equal(walks.length,3);

@@ -182,11 +182,6 @@ const areas = {
     ["Playa Poniente","Sataman länsipuoli sopii pitkille rantakävelyille. Talvella on mukava päästä kauppaan myös sisäkatuja pitkin, jos rannalla tuulee.","https://turismo.elejido.es/index.php/playa-poniente/"],
     ["Playa Levante","Itärannalla suuntaa ensin oman rantasisäänkäynnin luo. Jos käyt satamassa joka ilta, vertaa matkaa myös sieltä takaisin kotiovelle.","https://turismo.elejido.es/index.php/ver-y-hacer/playas/"],
   ],
-  "roquetas-de-mar":[
-    ["Playa Serena","Pitkä ranta on hyvä syy yöpyä täällä. Kysy talveksi, mitkä lähikaupat ovat auki ja miten pääset bussipysäkille matkatavaroiden kanssa.","serena"],
-    ["Urbanización ja Plaza de Colón","Aukio auttaa löytämään kartalta ranta-alueen pohjoisosan. Jos lähdet usein Almeríaan, etsi myös vastakkaisen suunnan pysäkki.","colon"],
-    ["Aguadulce","Harkitse tätä osaa kunnasta, jos vietät aikaa Aguadulcen rannalla. Playa Serenan osoite vie sinut aivan toiseen päähän rannikkoa.","https://turismoroquetasdemar.es/c/playas/"],
-  ],
   "los-alcazares":[
     ["La Encarnación ja Manzanares","Vanhan keskustan puolelta pääset rantapromenadille. Jos jatkat bussilla Cartagenaan, merkitse myös kaupungintalon pysäkki kartalle.","la-encarnacion"],
     ["Los Narejos","Valitse pohjoisemmat rantakorttelit, jos viihdyt Los Narejosin rannalla. Katso erikseen kävely Avenida de Cartagenan pysäkiltä.","playa-los-narejos"],

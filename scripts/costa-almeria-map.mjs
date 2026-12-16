@@ -99,7 +99,7 @@ export const winterBaseGuide = "/artikkelit/costa-de-almeria-ilman-autoa/#talvia
 export const winterBaseProfiles = {
   almeria: "Valitse Almerían keskusta, jos haluat kauppahalliin ja vanhaankaupunkiin kävellen sekä suoran bussin lentokentälle. Jos haluat rannalle joka aamu, katso El Zapillon asuntoja tai vertaa Almerimarin satamaa ja Roquetasin Urbaa.",
   almerimar: "Almerimarin satama sopii talveksi, jos haluat kävellä rantaa pitkin ja hoitaa ruokaostokset paikan päällä. Jos käyt usein Almerían keskustassa, tarkista myös sunnuntain yhteys El Ejidon kautta.",
-  "roquetas-de-mar": "Roquetas de Marissa Urba on hyvä lähtökohta, jos haluat yhdistää rantakävelyt, ruokakaupan ja bussin Almeríaan. Tarkista ilmoituksen osoite kartalta. Playa Serena ja Aguadulce ovat eri puolilla kuntaa.",
+  "roquetas-de-mar": "Roquetas de Mar sopii lomalle, jolla kävelet aamulla rantaa pitkin ja vietät iltapäivän uimassa. Santa Anan linnan kupeessa on kalasatama, Playa Serenan takana taas alkavat suola-altaat. Majoituspaikka ratkaisee, kumpaan pääset helpommin kävellen.",
 };
 
 function walkingRoute(origin, destination) {
@@ -152,7 +152,7 @@ export const almeriaArticle = {
       <p>Jos lento saapuu myöhään, tarkista ensin päivän viimeinen jatkoyhteys. Jos et ehdi siihen, vertaa yötä Almeríassa ja taksimatkaa suoraan majapaikkaan.</p>` },
     { id: "paivaretket", heading: "Kaksi päiväretkeä ilman autoa",
       html: `<h3>Almeríasta Roquetasiin rantapäiväksi</h3>
-      <p>Matkusta aamulla M-330:llä Urbaan ja kävele rantaa pitkin kohti Playa Serenaa. Jos aiot palata samalta pysäkiltä, varaa aikaa kävelyyn myös takaisin. <a href="${westBack[0].replaceAll("&", "&amp;")}">Katso Urba–Almería-paluuvuorot</a> ennen lähtöä.</p>
+      <p>Matkusta aamulla M-330:llä Urbaan ja kävele rantaa pitkin kohti Playa Serenaa. Palaa Almeríaan Playa Serena – Paseo Golf -pysäkiltä. <a href="/kohteet/roquetas-de-mar/#m330">Vertaa meno- ja paluupysäkkejä</a> ja tarkista <a href="${westBack[0].replaceAll("&", "&amp;")}">Urba–Almería-paluuvuorot</a> ennen lähtöä.</p>
       <h3>Almerimarista Almerían vanhaankaupunkiin</h3>
       <p>Vaihda El Ejidossa Almeríaan menevään bussiin. Kävele asemalta katedraalille ja jatka vanhankaupungin kujia Alcazaban suuntaan. Jos vaihtoon jää palatessa vain muutama minuutti, lähde Almeríasta yhtä vuoroa aiemmin. <a href="/kohteet/almeria/">Katso Almerían nähtävyydet ja kävelyreitit</a>.</p>` },
     { id: "paluu", heading: "Riittääkö vaihtoaika sunnuntaina?",
