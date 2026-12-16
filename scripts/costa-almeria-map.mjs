@@ -98,7 +98,7 @@ export function renderCostaAlmeriaMapSection() {
 export const winterBaseGuide = "/artikkelit/costa-de-almeria-ilman-autoa/#talviasunto-ilman-autoa";
 export const winterBaseProfiles = {
   almeria: "Valitse Almerían keskusta, jos haluat kauppahalliin ja vanhaankaupunkiin kävellen sekä suoran bussin lentokentälle. Jos haluat rannalle joka aamu, katso El Zapillon asuntoja tai vertaa Almerimarin satamaa ja Roquetasin Urbaa.",
-  almerimar: "Almerimarin satama sopii talveksi, jos haluat kävellä rantaa pitkin ja hoitaa ruokaostokset paikan päällä. Jos käyt usein Almerían keskustassa, tarkista myös sunnuntain yhteys El Ejidon kautta.",
+  almerimar: "Almerimarissa venesatama jakaa rannikon kahtia. Lännessä Ponienten ranta jatkuu dyyneille, idässä Levanten rantakatu seuraa merta koko rannan pituudelta. Sataman lähellä voit vaihtaa rantaa vaikka joka päivä.",
   "roquetas-de-mar": "Roquetas de Mar sopii lomalle, jolla kävelet aamulla rantaa pitkin ja vietät iltapäivän uimassa. Santa Anan linnan kupeessa on kalasatama, Playa Serenan takana taas alkavat suola-altaat. Majoituspaikka ratkaisee, kumpaan pääset helpommin kävellen.",
 };
 
@@ -154,11 +154,11 @@ export const almeriaArticle = {
       html: `<h3>Almeríasta Roquetasiin rantapäiväksi</h3>
       <p>Matkusta aamulla M-330:llä Urbaan ja kävele rantaa pitkin kohti Playa Serenaa. Palaa Almeríaan Playa Serena – Paseo Golf -pysäkiltä. <a href="/kohteet/roquetas-de-mar/#m330">Vertaa meno- ja paluupysäkkejä</a> ja tarkista <a href="${westBack[0].replaceAll("&", "&amp;")}">Urba–Almería-paluuvuorot</a> ennen lähtöä.</p>
       <h3>Almerimarista Almerían vanhaankaupunkiin</h3>
-      <p>Vaihda El Ejidossa Almeríaan menevään bussiin. Kävele asemalta katedraalille ja jatka vanhankaupungin kujia Alcazaban suuntaan. Jos vaihtoon jää palatessa vain muutama minuutti, lähde Almeríasta yhtä vuoroa aiemmin. <a href="/kohteet/almeria/">Katso Almerían nähtävyydet ja kävelyreitit</a>.</p>` },
+      <p>Lähde <a href="/kohteet/almerimar/#satamakavely">Almerimarin satamasta</a> paikallisbussilla El Ejidoon ja vaihda siellä Almeríaan menevään bussiin. Kävele asemalta katedraalille ja jatka vanhankaupungin kujia Alcazaban suuntaan. Jos vaihtoon jää palatessa vain muutama minuutti, lähde Almeríasta yhtä vuoroa aiemmin. <a href="/kohteet/almeria/">Katso Almerían nähtävyydet ja kävelyreitit</a>.</p>` },
     { id: "paluu", heading: "Riittääkö vaihtoaika sunnuntaina?",
       html: `<p>Valitse ensin se bussi, jolla ehdit lennolle. Katso sen jälkeen, millä vuorolla pääset asunnolta vaihtopaikalle. Almerimarissa tarkistettavia välejä on kolme: satamasta El Ejidoon, sieltä Almeríaan ja asemalta kentälle.</p>
       <p>Seutubussien taulukoissa <strong>L–V</strong> tarkoittaa maanantaista perjantaihin, <strong>S–D–F</strong> lauantaita, sunnuntaita ja pyhäpäiviä. <strong>L–D</strong> tarkoittaa jokaista viikonpäivää. Tarkista myös päiväkohtaiset poikkeukset.</p>
-      <p>Verassa esimerkiksi <a href="https://autocaresbaraza.com/wp-content/uploads/2026/07/linea2.pdf">Barazan linjan 2 aikataulu (PDF)</a> on voimassa 14.9.–31.12.2026. Hae muille matkapäiville vuorot <a href="${baraza[0]}">liikennöitsijän sivuilta</a>.</p>
+      <p>Vertaa <a href="/kohteet/vera/#vera-playa">Vera Playan rantoja ja matka-aikoja keskustasta</a>. Verassa <a href="https://autocaresbaraza.com/wp-content/uploads/2026/07/linea2.pdf">Barazan linjan 2 aikataulu (PDF)</a> on voimassa 14.9.–31.12.2026. Hae muille matkapäiville vuorot <a href="${baraza[0]}">liikennöitsijän sivuilta</a>.</p>
       <p class="small-note">Reittitiedot tarkistettu 13.12.2026. Kartan merkit näyttävät alueet ja vaihtopaikat likimääräisesti. Tarkista lähtölaituri paikan päällä.</p>` },
     { id: "majoitus", heading: "Mistä kannattaa vuokrata asunto ilman autoa?",
       html: `<p>Viikon rantalomalla rantaan vievä kävelytie voi ratkaista valinnan. Kuukauden oleskelulla kannattaa miettiä myös kauppamatkoja. Pääsetkö takaisin ruokakassien kanssa, jos bussi ei enää kulje?</p>

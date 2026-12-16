@@ -406,3 +406,20 @@ body .mw-weather thead th:nth-child(3) { background:var(--green); color:white; }
   .day-trail li + li::before {top:-50%;left:calc(1rem - 1px);width:0;height:100%;border-top:none;border-left:2px solid #639992}
   .day-trail li.day-extra::before {border-left:2px dashed #467d77}
 }
+
+.vera-coast {margin:1rem 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.vera-coast div {background:#e8f3ee;border-top:4px solid #23645c;border-radius:.65rem;padding:1rem}
+.vera-coast div:nth-child(2) {background:#f8f2e7;border-color:#b86537}
+.vera-coast dt {font-size:1.15rem;font-weight:750;color:#103f40}
+.vera-coast dd {margin:.5rem 0 0;line-height:1.6}
+.vera-bus {max-width:38rem;border:1px solid #ccdad5;border-radius:.7rem;overflow:hidden}
+.vera-bus table {width:100%;min-width:0;border-collapse:collapse;line-height:1.4;margin:0}
+.vera-bus caption {background:#114a4b;color:#fff;text-align:left;font-weight:650;padding:.75rem 1rem}
+.vera-bus :is(th,td) {text-align:left;padding:.6rem 1rem;color:#124346;background:#fffefa;white-space:normal}
+.vera-bus tr :last-child {text-align:right;font-variant-numeric:tabular-nums}
+.vera-bus thead th,.vera-bus tbody tr:nth-child(even) > * {background:#e8f3ee}
+.vera-bus tbody th {font-weight:550}
+@media (max-width:800px) {
+  .vera-coast {grid-template-columns:1fr}
+  .vera-bus :is(th,td) {padding:.6rem;font-size:.92rem}
+}

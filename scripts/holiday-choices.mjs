@@ -178,9 +178,9 @@ const areas = {
     ["Estación Intermodal","Aseman ympäristö säästää aamulla aikaa, jos liikut usein muualle rannikolle. Katso ennen varausta, mistä juuri sinun bussisi lähtee.","intermodal"],
   ],
   almerimar:[
-    ["Puerto de Almerimar","Valitse satamakortteli, kun haluat hakea leivän ja syödä illalla lähellä kotia. Satama-altaiden välinen kävely voi olla kartan suoraa viivaa pidempi.","satama"],
-    ["Playa Poniente","Sataman länsipuoli sopii pitkille rantakävelyille. Talvella on mukava päästä kauppaan myös sisäkatuja pitkin, jos rannalla tuulee.","https://turismo.elejido.es/index.php/playa-poniente/"],
-    ["Playa Levante","Itärannalla suuntaa ensin oman rantasisäänkäynnin luo. Jos käyt satamassa joka ilta, vertaa matkaa myös sieltä takaisin kotiovelle.","https://turismo.elejido.es/index.php/ver-y-hacer/playas/"],
+    ["Puerto de Almerimar","Sataman ympäriltä löydät ravintoloita ja kauppoja. Katso lähikauppaan johtava kävelyreitti kartalta. Vastapäiseen kortteliin voi joutua kiertämään koko satama-altaan ympäri.","satama"],
+    ["Playa Poniente","Jos haluat sekä uimarannan että sataman ravintolat lähelle, etsi majoitusta rantakadun itäpäästä. Talvella kannattaa katsoa myös suojaisampi kävelyreitti sisäkatuja pitkin.","https://turismo.elejido.es/index.php/playa-poniente/"],
+    ["Playa Levante","Täällä voit lähteä aamulenkille suoraan rantakadulle. Jos käyt satamassa joka ilta, valitse rannan länsipää.","https://turismo.elejido.es/index.php/playa-levante/"],
   ],
   "los-alcazares":[
     ["La Encarnación ja Manzanares","Vanhan keskustan puolelta pääset rantapromenadille. Jos jatkat bussilla Cartagenaan, merkitse myös kaupungintalon pysäkki kartalle.","la-encarnacion"],
@@ -208,8 +208,8 @@ const areas = {
     ["La Colonia","Etsi asuntoa lahden itäpäästä, jos käyt usein keskusaukiolla. Mitä pidemmälle länteen Paseo de la Constituciónia seuraat, sitä pidempi on paluumatka keskustasta.","la-colonia"],
   ],
   vera:[
-    ["Vera Pueblo","Keskusta ja linja-autoasema sopivat tukikohdaksi, jos jatkat usein muihin kaupunkeihin. Meren ääreen tarvitset erillisen kyydin.","pueblo"],
-    ["Vera Playa","Aloita rannan puolelta, jos haluat uimaan ennen aamiaista. Etsi ilmoituksen kartasta lähin paikallisbussin pysäkki ja pyydä talvikauden vuorot.","playa"],
+    ["Vera Pueblo","Jos aiot tehdä bussiretkiä Almeríaan tai Cartagenaan, vertaa matkaa asunnolta linja-autoasemalle. Plaza Mayorin ympärillä asut keskellä vanhaakaupunkia.","pueblo"],
+    ["Vera Playa","Ilman autoa tärkeintä on, että asunnolta pääsee kävellen lähikauppaan, bussipysäkille ja rannalle. Tarkista myös, mistä pääset ulos loma-asuntoalueelta.","playa"],
   ],
   benidorm:[
     ["Vanhakaupunki","Kahden ison rannan välissä voit valita kävelysuunnan päivän mukaan. Jos vältät mäkiä, katso nousu rantakadulta kotiin.","vanhakaupunki"],

@@ -136,6 +136,8 @@ for (const [city, anchor, walksExpected, pinsExpected] of [
   ["torrevieja", "suolajarvi", 1, 2],
   ["murcia", "murcia-paivassa", 3, 0],
   ["cadiz", "cadiz-paivassa", 2, 0],
+  ["almerimar", "satamakavely", 2, 0],
+  ["vera", "vera-playa", 1, 0],
 ]) {
   const html = readFileSync(path.join(publicRoot, "kohteet", city, "index.html"), "utf8");
   assert.ok(html.includes(`href="#${anchor}"`));
