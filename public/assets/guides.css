@@ -460,3 +460,29 @@ body [data-month-window="4"] .mw-weather select {max-width:100%}
  .sol-plan a span,.sol-plan a small {font-size:.82rem;padding:.3rem}
  .sol-plan a {height:5rem}
 }
+
+/* San Pedro del Pinatar */
+.pinatar-layout {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:1.75rem;margin:1.6rem 0}
+.pinatar-plan {margin:0}
+.pinatar-map {position:relative;isolation:isolate;height:clamp(340px,43vw,455px);border-radius:1rem;overflow:hidden}
+.pinatar-map svg {position:absolute;width:100%;height:100%;z-index:-1}
+.pinatar-map a,.pinatar-layout nav b {display:grid;place-items:center;color:white;background:#123f43;font-weight:700;border-radius:50%;font-size:1rem}
+.pinatar-map a {position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:3px solid #fffdf6;text-decoration:none;box-shadow:0 2px 6px #163a3830}
+.pinatar-map a:is(:hover,:focus-visible),.pinatar-layout nav a:is(:hover,:focus-visible) b {background:#9d4023}
+.pinatar-map a:focus-visible {outline:3px solid #103f43}
+.pinatar-map span {position:absolute;font:italic 1rem Georgia,serif;color:#164c53}
+.pinatar-lagoon {bottom:15%;left:28%}
+.pinatar-sea {top:15%;right:4%}
+.pinatar-plan figcaption {font-size:.92rem;margin-top:.65rem;line-height:1.45}
+.pinatar-layout nav a {display:flex;align-items:center;gap:.8rem;min-height:50px;border-bottom:1px solid #c9d5d0;font-weight:650;color:#174943;text-decoration:none;padding:.35rem 0}
+.pinatar-layout nav a:hover {text-decoration:underline}
+.pinatar-layout nav b {width:1.9rem;height:1.9rem;flex:none}
+.pinatar-layout nav a:last-child {border-bottom:0;text-decoration:underline}
+.pinatar :is(h2,h3,article)[id] {scroll-margin-top:6rem}
+.pinatar :is(h3,article):target {outline:2px solid #a34a24;outline-offset:4px}
+.pinatar .pinatar-distance {font-weight:700;color:#103f43;font-variant-numeric:tabular-nums}
+@media(max-width:740px){
+ .pinatar-layout {grid-template-columns:minmax(0,1fr);gap:.6rem}
+ .pinatar-layout nav a {min-height:46px}
+ .pinatar-map {height:clamp(340px,97vw,440px)}
+}

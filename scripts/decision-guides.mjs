@@ -60,7 +60,7 @@ function pairContent(g,{photos,renderImage,maps}) {
   return `<div class="split-places"${g.placeSectionId ? ` id="${g.placeSectionId}"` : ""}>${g.sides.map(([id,heading,body,,,region])=>{
     const d = get(id);
     return `<section class="place-option">${renderImage(photos.get(id),{eager:true})}
-      <div class="place-text"><p class="eyebrow">${region||d.name}</p><h2>${heading}</h2><p>${body}</p>
+      <div class="place-text"><p class="eyebrow">${region||d.name}</p><h2>${heading}</h2><p>${body}</p>${id==="san-pedro-del-pinatar" ? '<p><a href="/kohteet/san-pedro-del-pinatar/#mutakylvyt">Katso reitti Lo Pagánin mutakylvyille</a></p>' : ""}
       <div class="option-links" data-save-place="${id}">${link(`/kohteet/${id}/#majoitusalueet`,d.name + (g.placeSectionId ? " · Majoitus ja kävelyreitit" : " · Majoitusalueet"))}</div></div></section>`;
   }).join("")}</div>
   ${g.walkPlanner ?? ""}<section id="vertailu" class="guide-block"><h2>Vertaa säätä ja vuokratasoa</h2>

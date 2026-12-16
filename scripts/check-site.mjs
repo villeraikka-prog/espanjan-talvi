@@ -427,6 +427,17 @@ for (const route of ["/servicio-aeropuerto-2/", "/linea/43", "/tiempos-de-espera
   }
 }
 
+{
+  const pinatarPage = readFileSync(path.join(publicRoot, "kohteet/san-pedro-del-pinatar/index.html"), "utf8");
+  const map = pinatarPage.split('class="pinatar-map">')[1].split('</div>')[0];
+  const pins = [...map.matchAll(/href="#([^"]+)"/g)];
+  assert.equal(pins.length, 7);
+  for (const [, target] of pins) assert.equal(pinatarPage.split(`id="${target}"`).length, 2);
+  for (const id of ["majoitusalueet", "liikkuminen", "nahtavyydet", "torreviejasta"]) {
+    assert.ok(pinatarPage.includes(`href="#${id}"`));
+  }
+}
+
 const destinationDirectoryHtml = readFileSync(path.join(publicRoot, "kohteet", "index.html"), "utf8");
 const destinationDirectoryCards = [...destinationDirectoryHtml.matchAll(/<article class="destination-directory-card" data-destination-card\b[^>]*data-name="([^"]+)"[^>]*data-region="([^"]+)"/g)];
 assert.equal(destinationDirectoryCards.length, 24, "Destination directory must display all 24 places");

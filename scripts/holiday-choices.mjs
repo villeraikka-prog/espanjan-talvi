@@ -8,9 +8,9 @@ export const marMenorStayProfiles = {
     introduction: "Valitse Los Alcázaresin vanha keskusta, jos haluat Manzanaresin rannalle ja kaupungintalon bussipysäkille kävellen. Los Narejos sopii, jos vietät päiväsi pohjoisemmalla rannalla ja iltasi Río Nalónin ravintoloissa.",
   },
   "san-pedro-del-pinatar": {
-    title: "San Pedro del Pinatar – missä majoittua, keskusta vai Lo Pagán?",
-    description: "Valitse San Pedro del Pinatarin keskusta tai Lo Pagán. Katso kävelyreitit Villananitosin rannalle, ruokakauppaan ja pysäkille sekä reitti Las Salinasiin.",
-    introduction: "Valitse Lo Pagán, jos haluat kävellä aamulla Villananitosin rannalle. Keskusta sopii paremmin kauppa-asiointiin ja retkille, jotka alkavat linja-autoasemalta. Las Salinasiin ja Välimeren rannalle kannattaa suunnitella oma retki.",
+    title: "San Pedro del Pinatar – mutakylvyt, rannat ja nähtävyydet",
+    description: "Löydä Lo Pagánin mutakylvyt, flamingot ja myllyt kartalta. Katso kävelyreitit, vertaa majoitusalueita ja suunnittele päiväretki Torreviejasta bussilla.",
+    introduction: "Lo Pagánin rantakatu vie satamasta mutakylvyille. Sieltä voit jatkaa kävellen kahden vanhan myllyn välistä reittiä Mar Menorin rannalla. Jos haluat nähdä flamingoja, suuntaa Las Salinasin suola-altaille. Keskusta on kätevin tukikohta bussiretkiin.",
   },
 };
 
