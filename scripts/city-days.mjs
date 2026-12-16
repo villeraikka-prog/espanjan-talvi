@@ -9,7 +9,88 @@ function walk(city, stops) {
 
 const pin = place => "https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIComponent(place + ", Torrevieja, España");
 
+function trail(stops, split = stops.length) {
+  return `<ol class="day-trail" aria-label="Kävelyreitin pysähdykset">${stops.map((stop, i) =>
+    `<li${i >= split ? ' class="day-extra"' : ""}><b aria-hidden="true">${i + 1}</b>${stop}</li>`
+  ).join("")}</ol>`;
+}
+
 export const cityDays = {
+  murcia: {
+    title: "Murcia – nähtävyydet ja kävelyreitti 3 tai 6 tunniksi | Espanjaopas",
+    description: "Mitä nähdä Murciassa päivässä? Kävele katedraalilta Real Casinolle ja tapaksille, jatka Seguran varteen ja katso bussit Cartagenasta ja La Mangasta.",
+    introduction: "Murcian vanhankaupungin ehtii kiertää aamupäivässä. Jos tulet rannikolta koko päiväksi, jatka lounaan jälkeen Segurajoen vartta pitkin Malecónin puutarhaan.",
+    links: '<a class="profile-link" href="#murcia-paivassa">Murcia päivässä</a><a href="#rannikolta">Bussilla rannikolta</a>',
+    html: `<section class="destination-profile-section city-days" id="murcia-paivassa">
+      <p class="eyebrow">Murcian nähtävyydet kävellen</p>
+      <h2>Mitä ehdit nähdä Murciassa 3 tai 6 tunnissa?</h2>
+      <p>Laske aika katedraalilta alkaen. Jos käyt sisällä sekä katedraalissa että Real Casinossa, valitse pidempi kierros.</p>
+      ${trail(["Katedraali", "Real Casino", "Plaza de las Flores", "Puente Viejo", "Malecón"], 3)}
+      <div class="city-pair">
+        <article><span>3 tuntia · pysähdykset 1–3</span><h3>Katedraalilta tapaksille</h3>
+          <p>Aloita Plaza del Cardenal Bellugalta. Aukion vastalaidalta näet kerralla koko katedraalin barokkijulkisivun. Jatka Calle Traperíaa pitkin Real Casinolle.</p>
+          <p>Jos valitset yhden sisäkohteen, käy katsomassa Real Casinon tanssisali. Kävele sen jälkeen Plaza de las Floresille lounaalle.</p>
+          <a href="${walk("Murcia", ["Plaza del Cardenal Belluga", "Real Casino de Murcia", "Plaza de las Flores"])}">Avaa 3 tunnin reitti Google Mapsissa ↗</a>
+        </article>
+        <article><span>6 tuntia · jatka pisteisiin 4 ja 5</span><h3>Seguran sillalle ja puistoon</h3>
+          <p>Kävele lounaan jälkeen Plaza de las Floresilta vanhalle kivisillalle. Kartoissa sillan nimenä voi olla Puente Viejo tai Puente de los Peligros.</p>
+          <p>Palaa sillalta vanhankaupungin puolelle ja seuraa jokea länteen kohti Jardín del Malecónia. Kävele puutarhan vieressä kulkevaa Paseo del Malecónia niin pitkälle kuin paluubussin aikataulu sallii.</p>
+          <a href="${walk("Murcia", ["Plaza de las Flores", "Puente de los Peligros", "Jardín del Malecón", "Paseo del Malecón"])}">Avaa lounaan jälkeinen kävely ↗</a>
+        </article>
+      </div>
+      <details><summary>Real Casinon liput ja aukioloajat</summary>
+        <p>Real Casino de Murcia on historiallinen seuratalo. Kuuden euron normaalilippuun sisältyy ääniopastus. Tavallinen vierailuaika on klo 10.30–19. Elokuussa aukioloajat muuttuvat.</p>
+        <p><a href="https://realcasinomurcia.com/visitas/">Tarkista vierailuajat ja hinnat</a> · <a href="https://turismodemurcia.es/es/ruta-de-la-catedral-a-alfonso-x">Murcian matkailutoimiston kävelyreitti</a></p>
+      </details>
+      <details><summary>Mitä tilata Plaza de las Floresilla?</summary>
+        <p>Kokeile aluksi <em>marineraa</em>. Rapean leipärenkaan päällä on majoneesipohjaista perunasalaattia ja suolattu sardellifilee. Jos haluat mukaasi jotain suolaista paluumatkalle, kysy leipomosta paikallista lihapiirakkaa nimeltä <em>pastel de carne</em>.</p>
+        <p><a href="https://www.turismodemurcia.es/es/ruta-gastronomica">Murcian ruokakierros ja paikalliset herkut</a></p>
+      </details>
+      <h3 id="rannikolta">Päiväretki Cartagenasta tai La Mangasta</h3>
+      <p>Avaa Interbusin <a href="https://www.interbusmurcia.es/mur-083-cartagena-murcia-la-manga-murcia/">MUR-083-aikataulut</a>. Cartagenasta lähtiessäsi katso taulukkoa Murcia – Cartagena. La Mangasta tai Cabo de Palosista valitse La Manga – Cabo de Palos – Murcia.</p>
+      <p>Varaa aikaa myös <a href="${walk("Murcia", ["Estación de Autobuses de Murcia", "Plaza de las Flores", "Plaza del Cardenal Belluga"])}">kävelyyn linja-autoasemalta katedraalille</a>. Jos paluuseen jää vähän aikaa, jätä jokikävely väliin ja palaa lounasaukiolta suoraan asemalle.</p>
+      <p><a href="/artikkelit/costa-calida-ilman-autoa/#kartta-cartagena-linja-autoasema">Cartagenan linja-autoasema kartalla</a> · <a href="/kohteet/la-manga-del-mar-menor/#mar-menor">La Mangan rannat</a> · <a href="/artikkelit/espanja-maaliskuussa/">Murcian sää maaliskuussa</a></p>
+      <p class="small-note">Lipun hinta ja reittitiedot tarkistettu 16.12.2026. Tarkista meno- ja paluuvuorot omalle matkapäivällesi.</p>
+    </section>`,
+  },
+  cadiz: {
+    title: "Cádiz – nähtävyydet, rannat ja päiväretki Sevillasta | Espanjaopas",
+    description: "Kävele Cádizin asemalta katedraalin ja kauppahallin kautta La Caletan rannalle. Vertaa rantoja ja katso junayhteys Sevillasta sekä pysäköintivinkit.",
+    introduction: "Cádizissa voit aloittaa päivän kauppahallin kalatiskeiltä ja päättää sen Atlantin rannalla. Päiväretkellä La Caleta sopii vanhankaupungin kierrokseen. Jos viihdyt rannalla aamusta iltaan, tutustu myös Playa de la Victoriaan.",
+    links: '<a class="profile-link" href="#cadiz-paivassa">Cádiz päivässä</a><a href="#rannat">Rantojen vertailu</a>',
+    html: `<section class="destination-profile-section city-days" id="cadiz-paivassa">
+      <p class="eyebrow">Cádizin nähtävyydet kävellen</p>
+      <h2>Asemalta vanhankaupungin läpi La Caletaan</h2>
+      <p>Jos haluat nähdä kaupungin Torre Taviran näköalatasanteelta, <a href="https://torretavira.com/reservas">varaa käyntiaika etukäteen</a>. Torni on lähellä kauppahallia, joten voit vaihtaa niiden järjestystä varauksen mukaan.</p>
+      ${trail(["Cádizin asema", "Katedraali", "Kauppahalli", "Torre Tavira", "La Caleta"])}
+      <p>Lähde asemalta kohti Plaza de San Juan de Diosia. Jatka aukiolta katedraalille ja kulje Plaza de las Floresin kautta <a href="https://turismo.cadiz.es/es/node/16985">Mercado Centralin kauppahalliin</a>. Jos haluat nähdä kalakauppiaat työssään, tarkista myyntipäivät ja tule aamulla.</p>
+      <p>Tornilta pääset La Viñan kujia pitkin La Caletaan. Varaa aikaa myös paluuseen, sillä asema on vanhankaupungin toisella laidalla.</p>
+      <p class="day-directions"><a href="${walk("Cádiz", ["Estación de tren de Cádiz", "Catedral de Cádiz", "Mercado Central de Abastos", "Torre Tavira", "Playa de la Caleta"])}">Avaa kävelyreitti Google Mapsissa ↗</a> <a href="${walk("Cádiz", ["Playa de la Caleta", "Plaza de San Juan de Dios", "Estación de tren de Cádiz"])}">Takaisin asemalle ↗</a></p>
+      <details><summary>Torre Tavira · 45 minuuttia ja 173 porrasta</summary>
+        <p>Tornin pimeässä huoneessa näet kaupungin kadut ja liikenteen heijastettuina valkoiselle pinnalle. Vierailu kestää noin 45 minuuttia, ja normaalilippu maksaa 8 €. Jos portaat tuntuvat raskailta, jätä torni väliin ja jatka kauppahallilta suoraan rannalle.</p>
+        <p><a href="https://torretavira.com/horarios-tarifas-y-localizacion">Tarkista hinnat ja viimeinen sisäänpääsy</a></p>
+      </details>
+      <h3 id="rannat">La Caleta vai Playa de la Victoria?</h3>
+      <div class="city-pair">
+        <article><span>Uimatauko kaupunkipäivään</span><h3>La Caleta</h3>
+          <p>Pieni ranta jää Santa Catalinan ja San Sebastiánin linnoitusten väliin. Täällä ehdit pulahtaa mereen ja palata La Viñan kortteleihin syömään. Pitkälle kävelylle kannattaa jatkaa rantakatua pitkin.</p>
+          <a href="https://turismo.cadiz.es/es/node/16370">La Caletan rantatiedot ↗</a>
+        </article>
+        <article><span>Koko päivä meren äärellä</span><h3>Playa de la Victoria</h3>
+          <p>Victoriassa on 2,8 kilometriä rantaa ja leveä rantapromenadi ravintoloineen. Jos tulet vain päiväksi, valitse Victoria pitkää rantakävelyä varten ja lyhennä vanhankaupungin kierrosta.</p>
+          <a href="/meriveden-lampotila-espanjassa/#haku-cadiz">Katso Cádizin meriveden lämpötila</a>
+        </article>
+      </div>
+      <details><summary>Päiväretki Sevillasta junalla</summary>
+        <p>Hae <a href="https://www.renfe.com/es/es/inspirate/rutas/sevilla-cadiz">Renfen junat Sevilla Santa Justasta Cádiziin</a>. Valitse määränpääksi Cádiz, kun haluat aloittaa kävelyn vanhankaupungin vierestä. Tarkista paluujuna ennen kuin varaat tornikäynnin.</p>
+      </details>
+      <details><summary>Autolla Cádiziin · missä pysäköidä?</summary>
+        <p>Jos seuraat yllä olevaa kävelyreittiä, <a href="https://www.saba.es/es/parking-cadiz/parking-saba-estacion-tren-cadiz">rautatieaseman pysäköintihalli</a> on heti lähtöpisteessä. Toinen vaihtoehto on <a href="https://www.interparking.es/es/aparcamientos/cadiz/canalejas/">Canalejas Avenida del Puertolla</a>. Sieltä voit kävellä suoraan Plaza de San Juan de Diosille.</p>
+        <p>Jos yövyt vanhassakaupungissa, pyydä majapaikalta ajo-ohje ja pysäköintihinta ennen matkaa. Tarkista myös <a href="https://institucional.cadiz.es/delegaci%C3%B3n-de-movilidad-7">kaupungin ajantasaiset liikennerajoitukset</a>.</p>
+      </details>
+      <p class="small-note">Tornin hinta ja reittitiedot tarkistettu 16.12.2026. <a href="https://turismo.cadiz.es/es/taxonomy/term/1454">Cádizin kaupungin rantatiedot</a> · <a href="/artikkelit/espanja-tammikuussa/">Cádizin sää tammikuussa</a></p>
+    </section>`,
+  },
   malaga: {
     links: '<a class="profile-link" href="#linnoitukset">Alcazaba ja Gibralfaro</a>',
     html: `<section class="destination-profile-section city-days" id="linnoitukset">

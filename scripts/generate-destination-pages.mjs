@@ -606,7 +606,7 @@ function renderProfile(record) {
         <p>Etsitkö loma-asuntoa? ${accommodationLink}.</p>`
     : "";
   const localGuide = costaBlancaArticles.find(({ destinationId }) => destinationId === record.id);
-  const dayGuide = { ...westernCalida, "roquetas-de-mar": roquetas, malaga: { ...travelGuide, ...cityDays.malaga }, torrevieja: { ...travelGuide, ...cityDays.torrevieja }, alicante: { ...travelGuide, ...alicanteDay }, ...marinaGuides, "la-manga-del-mar-menor": laManga, cartagena: cartagenaDay, "guardamar-del-segura": guardamar }[record.id];
+  const dayGuide = { ...westernCalida, murcia: cityDays.murcia, cadiz: cityDays.cadiz, "roquetas-de-mar": roquetas, malaga: { ...travelGuide, ...cityDays.malaga }, torrevieja: { ...travelGuide, ...cityDays.torrevieja }, alicante: { ...travelGuide, ...alicanteDay }, ...marinaGuides, "la-manga-del-mar-menor": laManga, cartagena: cartagenaDay, "guardamar-del-segura": guardamar }[record.id];
   const page = dayGuide ?? travelGuide ?? record.profilePage;
   const winterBase = winterBaseProfiles[record.id];
   const stayProfile = marMenorStayProfiles[record.id];

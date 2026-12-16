@@ -387,3 +387,22 @@ body .mw-weather thead th:nth-child(3) { background:var(--green); color:white; }
   .roq-map {aspect-ratio:auto;min-height:23rem}
   .roq-map a {font-size:.92rem}
 }
+
+.city-days [id] {scroll-margin-top:6rem}
+.city-days .day-trail {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;padding:1.15rem .5rem;margin:1.25rem 0;background:#edf5f1;border-radius:.9rem}
+.day-trail li {position:relative;display:flex;align-items:center;flex-direction:column;gap:.45rem;color:#134749;text-align:center;font-weight:650;font-size:.95rem;line-height:1.35;padding:0 .25rem}
+.day-trail b {display:grid;place-items:center;position:relative;z-index:1;width:2rem;height:2rem;background:#165956;color:white;border-radius:50%}
+.day-trail li + li::before {content:"";position:absolute;top:calc(1rem - 1px);right:50%;width:100%;border-top:2px solid #639992}
+#murcia-paivassa .day-trail b {background:#9e451e}
+#murcia-paivassa .day-trail .day-extra b {background:#165956}
+#murcia-paivassa .day-trail li:not(.day-extra)::before {border-color:#b8683f}
+.day-trail li.day-extra::before {border-top:2px dashed #467d77}
+.day-directions {display:flex;flex-wrap:wrap;gap:.6rem}
+.day-directions a {display:inline-flex;align-items:center;min-height:44px;background:#12474b;color:white;padding:.7rem 1rem;border-radius:.55rem;line-height:1.4;font-weight:650}
+.day-directions a:hover {background:#843c20;color:white}
+@media (max-width:680px) {
+  .city-days .day-trail {grid-template-columns:1fr;padding:.65rem 1rem}
+  .day-trail li {flex-direction:row;text-align:left;gap:.8rem;min-height:2.6rem;padding:0}
+  .day-trail li + li::before {top:-50%;left:calc(1rem - 1px);width:0;height:100%;border-top:none;border-left:2px solid #639992}
+  .day-trail li.day-extra::before {border-left:2px dashed #467d77}
+}

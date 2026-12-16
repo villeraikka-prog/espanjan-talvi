@@ -241,12 +241,12 @@ const areas = {
     ["La Fossa","Valitse kallion toinen puoli, jos haluat aamuisin tälle rannalle. Päivittäinen käynti vanhassakaupungissa vie enemmän aikaa.","la-fossa"],
   ],
   murcia:[
-    ["Katedraalin ympäristö","Hyvä tukikohta, kun päivä alkaa keskustan aukioilta ja jatkuu tapaspaikoissa. Pyydä kuva makuuhuoneen näkymästä, jos kadun äänet mietityttävät.","https://www.turismodemurcia.es/es/que-ver-visitar"],
-    ["Seguran ranta ja Malecón","Jos aamulenkki on tärkeä, etsi kävelyreitti jokirantaan ja Paseo del Malecónille. Murciasta meren äärelle lähdetään erikseen.","https://www.turismodemurcia.es/es/paseo-del-malecon"],
+    ["Katedraalin ympäristö","Katedraalin lähellä voit poiketa huoneeseen lepäämään ennen illallista Plaza de las Floresilla. Jos yöunet häiriintyvät helposti, pyydä huonetta sisäpihan puolelta.","https://www.turismodemurcia.es/es/que-ver-visitar"],
+    ["Segurajoen varsi ja Malecón","Jos haluat aamulenkille heti ovelta, etsi majoitusta Puente Viejon ja Malecónin puutarhan väliltä. Tarkista kartasta, kummalla puolella jokea majoitus on.","https://www.turismodemurcia.es/es/paseo-del-malecon"],
   ],
   cadiz:[
-    ["La Viña ja La Caleta","Valitse vanhankaupungin länsipuoli, jos haluat yhdistää kauppahallin, kujat ja pienen La Caletan rannan samaan päivään.","https://turismo.cadiz.es/es/visitas-y-paseos-por-la-ciudad"],
-    ["Playa de la Victoria","Pitkälle rantakävelylle pääset suoraan uudempien kortteleiden tuntumasta. Vanhaankaupunkiin lähtiessä katso sopiva bussilinja.","https://turismo.cadiz.es/ver/playa"],
+    ["La Viña ja La Caleta","La Viñassa pääset illalliselta kävellen majapaikkaan ja aamulla La Caletaan uimaan. Jos saavut junalla isojen laukkujen kanssa, katso etukäteen, kuinka pitkä matka asemalta on ovelle.","https://turismo.cadiz.es/es/visitas-y-paseos-por-la-ciudad"],
+    ["Playa de la Victoria","Valitse rantapromenadin lähikorttelit, jos aiot uida joka päivä. Vanhaankaupunkiin on täältä pidempi matka, joten tarkista paluubussit, jos syöt illalla La Viñassa.","https://turismo.cadiz.es/ver/playa"],
   ],
   huelva:[
     ["Plaza de las Monjas","Aukion ja Calle Ricon ympäristö sopii, kun etsit keskustan kauppoja ja kahviloita. Vertaile kulkua asemalle, jos teet päiväretkiä.","https://turismo.huelva.es/wp-content/uploads/2026/11/ca428b3a-3f7e-456d-8ef6-acd704b53142.pdf#page=36"],
@@ -291,7 +291,7 @@ export const months = [
     plans:[
       ["Kävelyloma Alicantessa","Käy aamulla kauppahallissa ja jätä Santa Bárbaran linnan nousu valoisaan aikaan. Jos viivyt yhden yön, Postiguetin ja vanhankaupungin väli säästää siirtymiä.","/artikkelit/alicante-ilman-autoa/","Alicante kävellen ja ratikalla"],
       ["Kuukausi Almeríassa","Almerían asemalla tammikuun sademäärä on 24 mm ja Málagan asemalla 69 mm. Jos aiot kävellä joka päivä, valitse Almeríassa ensin vanhankaupungin kujien ja rantakadun väliltä.","/artikkelit/almeria-vai-almerimar/","Kaupunki vai venesatama?"],
-      ["Leudot illat Cádizissa","Aloita kauppahallista ja jatka La Viñan kujilta La Caletan rantaan. Jos Atlantilla tuulee, palaa sisäkatuja. Leuto yö ulkona ei kerro, miten hyvin asunto pysyy lämpimänä.","/kohteet/cadiz/#majoitusalueet","Cádizin kaksi majoitusaluetta"],
+      ["Leudot illat Cádizissa","Aloita kauppahallista ja jatka La Viñan kujilta La Caletan rantaan. Jos Atlantilla tuulee, palaa sisäkatuja. Leuto yö ulkona ei kerro, miten hyvin asunto pysyy lämpimänä.","/kohteet/cadiz/#majoitusalueet","Cádizin kaksi majoitusaluetta","/kohteet/cadiz/#cadiz-paivassa","Kävely asemalta La Caletaan"],
     ],
     swim:"Tammikuussa merivesi on vertailun 24 kohteessa keskimäärin 14,3–15,7 °C. Jos haluat uida pitkään ja vesi tuntuu sinusta liian viileältä, varmista ennen varausta, että hotellin allas lämmitetään myös talvella.",
     nextText:"Jos helmikuu on ainoa toinen vaihtoehto, matkaa ei kannata siirtää uinnin takia. Alicanten edustalla meri on silloin vielä tammikuuta viileämpi.", next:2,
@@ -322,7 +322,7 @@ export const months = [
     answer:"Murcian sääasemalla päivän ylimmän lämpötilan keskiarvo on 20,9 °C ja Huelvassa 20,7 °C. Asemat sijaitsevat kauempana uimarannoista. Jos haluat yöpyä meren äärellä, Málagan ja Almerían lentoasemilla vastaava luku on 19,6 °C.",
     plans:[
       ["Valencia juhlan aikaan","Maaliskuun Fallas tuo kaduille juhlaväkeä ja kovia ääniä. Jos haluat seurata tapahtumia läheltä, tutki ensin ohjelma ja valitse asunto sen mukaan. Rauhaa kaipaavan kannattaa kysyä lähikadun tapahtumista etukäteen.","https://blog.visitvalencia.com/en/ten-must-sees-during-the-fallas-de-valencia","Visit Valèncian opas Fallas-juhlaan"],
-      ["Kävelypäivä Murciassa","Aloita katedraalilta ja jatka Seguran varteen. Jos lomasi toinen puolikas kuluu rannalla, vertaa yöpymistä Los Alcázaresissa ja Lo Pagánissa. Sisämaan lukema ei lupaa samaa lämpöä rannalle.","/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/","Valitse tukikohta Mar Menorilta"],
+      ["Kävelypäivä Murciassa","Aloita katedraalilta ja jatka Seguran varteen. Jos lomasi toinen puolikas kuluu rannalla, vertaa yöpymistä Los Alcázaresissa ja Lo Pagánissa. Sisämaan lukema ei lupaa samaa lämpöä rannalle.","/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/","Valitse tukikohta Mar Menorilta","/kohteet/murcia/#murcia-paivassa","Murcia 3 tai 6 tunnissa"],
       ["Kevätilta Almeríassa","Almerían lentoasemalla yön alin on maaliskuussa keskimäärin 10,6 °C ja sadetta kertyy 16 mm. Tee pitkä kävely päivällä ja etsi illallispaikka läheltä asuntoa.","/artikkelit/roquetas-de-mar-vai-almerimar/","Vertaa kahta rantalomakohdetta"],
     ],
     swim:"Vertailun merivesi on maaliskuussa keskimäärin 14,1–15,6 °C. Jos viihdyt vedessä vasta 20 asteessa, valitse lämmitetty allas tai siirrä uintilomaa myöhemmäksi.",

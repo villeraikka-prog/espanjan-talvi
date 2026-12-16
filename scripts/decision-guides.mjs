@@ -81,7 +81,7 @@ function monthContent(g) {
     ${climate(g.ids,g.month,"month","Luvut kuvaavat pitkän ajan keskiarvoja. Oman matkan sää voi poiketa niistä.")}</section>
     ${renderMonthWindow(g.month)}
     <section class="guide-block" id="matkavinkit"><h2>Kolme tapaa viettää loma</h2>
-    <div class="month-ideas">${g.plans.map(([title,copy,url,label])=>`<article><h3>${title}</h3><p>${copy}</p>${link(url,label)}</article>`).join("")}</div></section>
+    <div class="month-ideas">${g.plans.map(([title,copy,url,label,route,routeLabel])=>`<article><h3>${title}</h3><p>${copy}</p>${link(url,label)}${route ? `<p>${link(route,routeLabel)}</p>` : ""}</article>`).join("")}</div></section>
     <section class="decision-story" id="uinti"><div><h2>Voiko meressä uida?</h2><p>${g.swim}</p>
     ${link(`/meriveden-lampotila-espanjassa/#haku-${g.month}`,"Vertaa 24 kohteen merivettä")}</div>
     <aside><h3>Entä jos loma siirtyy?</h3><p>${g.nextText}</p>${next}</aside></section>
