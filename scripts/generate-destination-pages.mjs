@@ -1,3 +1,4 @@
+import { hotelChoice } from "./expedia-links.mjs";
 import { fuengirolaRide, picassoTickets } from "./travelpayouts-links.mjs";
 import { pinatar } from "./pinatar.mjs";
 import { railMap, fuengirolaTips, benidormGuide } from "./coastal-stays.mjs";
@@ -547,7 +548,7 @@ function renderTravelGuide(record, guide, accommodation) {
   return `<section class="destination-profile-section" aria-labelledby="majoitusalueet">
         <div class="section-heading"><h2 id="majoitusalueet">Missä kannattaa majoittua?</h2></div>
         ${record.id === "fuengirola" ? `<div class="sol-layout">${railMap}<div class="sol-areas">${areas}</div></div>` : `<div class="destination-fit-grid">${areas}</div>`}
-        <p class="small-note">${renderTravelSources(guide.areaSources)}</p>${record.id === "fuengirola" ? fuengirolaTips : lodging(record.id,escapeHtml)}${accommodation}
+        <p class="small-note">${renderTravelSources(guide.areaSources)}</p>${record.id === "fuengirola" ? fuengirolaTips : lodging(record.id,escapeHtml)}${accommodation || hotelChoice(record.id)}
         <h3 id="saapuminen">Lentoasemalta perille</h3>
         <p>${escapeHtml(guide.arrival)} ${arrivalLink}<a href="/espanja-ilman-autoa/">Vertaa muita kohteita ja yhteyksiä ilman autoa</a>.</p>
         <p class="small-note">${renderTravelSources(guide.arrivalSources)}</p>${record.id === "fuengirola" ? fuengirolaRide : ""}

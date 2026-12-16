@@ -1,3 +1,4 @@
+import { hotelChoice } from "./expedia-links.mjs";
 import { laMangaView } from "./costa-calida-map.mjs";
 
 const map = "/artikkelit/costa-calida-ilman-autoa/#kartta-la-manga-del-mar-menor";
@@ -48,7 +49,8 @@ export const laManga = {
     <div><h2 id="majoitusalueet">Missä päin La Mangaa kannattaa asua?</h2>
     <p>Katso majoitusilmoituksesta Gran Vían kilometriluku. Se kertoo, kuinka pitkällä kannaksella asunto sijaitsee. Kilometriluku kasvaa etelästä pohjoiseen. Valitse kartalta numero tai avaa pysäkkikartta alueen nimestä.</p>
     ${areas.map(([id,name,km,copy],i)=>`<article id="lm-${id}"><h3><span>${i+1}</span> <a href="${map}-${id}">${name} ↗</a></h3><strong>${km}</strong><p>${copy}</p></article>`).join("")}
-    <a href="${map}">Avaa suurempi kartta ja pysäkkitiedot →</a></div>
+    <a href="${map}">Avaa suurempi kartta ja pysäkkitiedot →</a>
+    ${hotelChoice("la-manga-del-mar-menor")}</div>
   </section>
   <section class="lm-water" id="uimavesi" aria-labelledby="lm-water-title">
     <p class="eyebrow">Rantakohtaiset näytteet</p><h2 id="lm-water-title">Miten tarkistan Mar Menorin uimaveden laadun?</h2>

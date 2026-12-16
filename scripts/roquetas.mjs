@@ -1,3 +1,4 @@
+import { hotelChoice } from "./expedia-links.mjs";
 const coast = [
   ["aguadulce", "Aguadulce", "Venesatama", 74],
   ["santa-ana", "Roquetasin satama", "Linna ja majakka", 77],
@@ -39,6 +40,7 @@ export const roquetas = {
           <p>Jos lähdet aamulla pitkälle rantakävelylle, valitse <a href="/artikkelit/costa-de-almeria-ilman-autoa/#kartta-roquetas-de-mar-serena">Playa Serena</a>. Ranta jatkuu Urbasta lounaaseen kohti luonnonsuojelualuetta. Talveksi kannattaa selvittää, mikä lähikauppa on auki myös lomakauden ulkopuolella.</p></article>
       </div>
     </div>
+    ${hotelChoice("roquetas-de-mar")}
     <h2 id="nahtavyydet">Mitä tehdä Roquetas de Marissa?</h2>
     <div class="city-pair">
       <article id="santa-ana"><span>2 · Satama ja ranta</span><h3>Santa Anan linna ja majakka</h3>

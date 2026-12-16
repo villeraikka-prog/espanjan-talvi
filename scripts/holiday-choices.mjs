@@ -1,3 +1,4 @@
+import { hotelChoice } from "./expedia-links.mjs";
 // Each comparison answers a distinct travel decision. The climate renderer uses the same
 // station and rent series as the destination pages. A regional comparison shows examples.
 export const marMenorPairRoute = "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/#valitse-tukikohta";
@@ -276,7 +277,7 @@ export function lodging(id, escape) {
       const route = marMenorWalks[ref];
       const walks = route ? `<ul class="mar-menor-walks" aria-label="Kävelyreitit"><li><span>Lähtöpaikka: ${escape(route.origin.split(",")[0])}</span></li>${route.stops.map(([label, place])=>`<li><a href="${escape(walk(route.origin, place))}">${escape(label)}</a></li>`).join("")}</ul>` : "";
       return `<article><h3>${title}</h3><p>${copy}</p>${walks}<a href="${escape(href)}" aria-label="${title} · ${local ? "näytä kartalla" : "alueen matkailutiedot"}">${local ? "Näytä kartalla →" : "Alueen matkailutiedot ↗"}</a></article>`;
-    }).join("")}</div>${marMenor ? `<p class="small-note">Reittien lähtöpisteet tarkistettu 15.12.2026. Katso liikennöitsijän vuorot ja kaupan aukiolo omalle matkapäivällesi.</p><p><a class="choice-link winter-base-link" href="${marMenorPairRoute}">Vertaa Los Alcázaresia ja San Pedro del Pinataria</a></p><p><a href="/kohteet/la-manga-del-mar-menor/#mar-menor">La Manga – Mar Menorin ja Välimeren rannat kartalla</a></p>` : ""}</section>`;
+    }).join("")}</div>${hotelChoice(id)}${marMenor ? `<p class="small-note">Reittien lähtöpisteet tarkistettu 15.12.2026. Katso liikennöitsijän vuorot ja kaupan aukiolo omalle matkapäivällesi.</p><p><a class="choice-link winter-base-link" href="${marMenorPairRoute}">Vertaa Los Alcázaresia ja San Pedro del Pinataria</a></p><p><a href="/kohteet/la-manga-del-mar-menor/#mar-menor">La Manga – Mar Menorin ja Välimeren rannat kartalla</a></p>` : ""}</section>`;
 }
 
 export const months = [

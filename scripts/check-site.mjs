@@ -1968,8 +1968,43 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
     for (const [,route,id] of maps) assert.ok(staticHtml(route).includes(`id="${id}"`),id);
     for (const id of places) assert.ok(staticHtml("/kohteet/"+id+"/").includes(guideRouteFor(guide)));
   }
+  const expediaRegions = new Map([
+    ["roquetas-de-mar", "5769"],
+    ["almeria", "2045"],
+    ["san-pedro-del-pinatar", "6049012"],
+    ["cartagena", "5122"],
+    ["murcia", "2320"],
+    ["los-alcazares", "6048972"],
+    ["vera", "6024012"],
+    ["aguilas", "6034697"],
+    ["almerimar", "6047523"],
+    ["huelva", "5132"],
+    ["la-manga-del-mar-menor", "6050506"],
+    ["puerto-de-mazarron", "6051714"],
+    ["cadiz", "5121"],
+    ["valencia", "3713"],
+  ]);
+  const hotelSids = new Set();
   for (const {id} of trips) {
     const page = staticHtml("/kohteet/"+id+"/");
+    const ads = [...page.matchAll(/<a href="([^"]+)" rel="sponsored"><span>Mainoslinkki · Expedia<\/span>/g)];
+    assert.equal(ads.length, Number(expediaRegions.has(id)), id);
+    if (ads.length) {
+      const url = new URL(ads[0][1].replaceAll("&amp;", "&"));
+      assert.equal(url.protocol, "https:");
+      assert.ok(["www.jdoqocy.com", "www.tkqlhce.com", "www.kqzyfj.com", "www.dpbolvw.net", "www.anrdoezrs.net"].includes(url.hostname), id);
+      assert.equal(url.pathname, "/click-101957555-16953863");
+      const sid = url.searchParams.get("sid");
+      assert.ok(sid && !hotelSids.has(sid), id);
+      hotelSids.add(sid);
+      const target = new URL(url.searchParams.get("url"));
+      assert.equal(target.origin + target.pathname, "https://www.expedia.fi/Hotel-Search");
+      assert.deepEqual([...target.searchParams.keys()], ["destination", "regionId"]);
+      assert.equal(target.searchParams.get("regionId"), expediaRegions.get(id), id);
+      assert.ok(target.searchParams.get("destination").endsWith(", Espanja"));
+      assert.ok(page.split('id="majoitusalueet"')[1].split("</section>")[0].includes(ads[0][0]), id);
+      assert.ok(!page.includes("tc.tradetracker.net"), id);
+    }
     assert.equal(page.match(/id="majoitusalueet"/g)?.length,1,id);
     assert.ok(page.includes('href="#majoitusalueet"'));
   }
