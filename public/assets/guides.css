@@ -337,3 +337,22 @@ body .mw-weather thead th:nth-child(3) { background:var(--green); color:white; }
  .west-map a {width:44px;height:44px}
 }
 @media(max-height:650px){.west-grid figure {position:static}}
+
+.city-days {scroll-margin-top:6rem;overflow-wrap:anywhere}
+.city-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.2rem 0}
+.city-pair article {display:flex;flex-direction:column;background:#f8f4eb;border-top:3px solid #bb6837;border-radius:.65rem;padding:clamp(1rem,2vw,1.5rem)}
+.city-pair article + article {background:#edf5f1;border-color:#24665e}
+.city-pair span {font-weight:750;color:#85421b;font-size:.88rem}
+.city-pair article + article span {color:#18554c}
+.city-pair article h3 {margin:.5rem 0;font-size:1.3rem;line-height:1.25;color:#103f40}
+.city-pair article p {margin:.25rem 0 .85rem}
+.city-pair article > a {display:flex;align-items:center;margin-top:auto;min-height:44px;font-weight:700;line-height:1.4}
+.city-days details {border:1px solid #cbdcd7;border-radius:.7rem;margin:.6rem 0}
+.city-days summary {cursor:pointer;color:#114a4b;font-weight:750;padding:1rem;border-radius:.65rem}
+.city-days summary:hover,.city-days details[open] summary {background:#e8f2ed}
+.city-days summary:focus-visible {outline:3px solid #b35423}
+.city-days details p {margin:1rem}
+@media (max-width:760px) {
+  .city-pair {grid-template-columns:1fr}
+  .city-days summary {padding:.9rem}
+}

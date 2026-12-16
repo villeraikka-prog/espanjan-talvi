@@ -131,6 +131,25 @@ for (const id of ["aguilas","puerto-de-mazarron"]) {
     for (const key of ["origin","waypoints","destination"]) assert.match(url.searchParams.get(key),/^37[.]\d+,-1[.]\d+$/);
   }
 }
+for (const [city, anchor, walksExpected, pinsExpected] of [
+  ["malaga", "linnoitukset", 2, 0],
+  ["torrevieja", "suolajarvi", 1, 2],
+]) {
+  const html = readFileSync(path.join(publicRoot, "kohteet", city, "index.html"), "utf8");
+  assert.ok(html.includes(`href="#${anchor}"`));
+  const section = html.split(`class="destination-profile-section city-days" id="${anchor}">`)[1]?.split("</section>")[0];
+  assert.ok(section, city);
+  const maps = [...section.matchAll(/href="(https:\/\/www\.google\.com\/maps\/[^"]+)"/g)]
+    .map(([, url]) => new URL(url.replaceAll("&amp;", "&")));
+  assert.equal(maps.filter(m => m.pathname === "/maps/search/" && m.searchParams.get("query")).length, pinsExpected);
+  const routes = maps.filter(m => m.pathname === "/maps/dir/");
+  assert.equal(routes.length, walksExpected);
+  for (const { searchParams } of routes) {
+    assert.equal(searchParams.get("travelmode"), "walking");
+    for (const key of ["origin", "waypoints", "destination"]) assert.ok(searchParams.get(key), key);
+  }
+}
+
 const alicanteHtml = readFileSync(path.join(publicRoot, "kohteet/alicante/index.html"), "utf8");
 const walks = [...alicanteHtml.matchAll(/class="alc-map" href="([^"]+)"/g)];
 assert.equal(walks.length,3);

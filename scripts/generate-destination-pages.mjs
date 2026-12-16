@@ -1,3 +1,4 @@
+import { cityDays } from "./city-days.mjs";
 import { westernCalida } from "./western-calida.mjs";
 import { laManga } from "./la-manga.mjs";
 import { marinaGuides } from "./marina-alta.mjs";
@@ -547,7 +548,7 @@ function renderTravelGuide(record, guide, accommodation) {
         <ul class="numbered-list">${days}</ul>${record.id === "alicante" ? `
         <p><a href="#alicante-paivassa">Valitse ensimmäisen päivän kävelyreitti</a> · <a href="/artikkelit/alicante-ilman-autoa/#kaksi-paivaa">Suunnittele retket ilman autoa</a> · <a href="https://www.tramalacant.es/ca/consulta-horaris-i-planificador/">Hae TRAMin paluuvuoro</a></p>` : ""}
         <p class="small-note">${renderTravelSources(guide.daySources)}</p>${record.id === "malaga" ? `
-        <p>Jos aiot käydä samalla myös Gibralfaron linnassa, katso yhteislipun ajantasainen hinta. <a href="https://alcazabaygibralfaro.malaga.eu/es/visitas/horarios-y-tarifas/index.html">Alcazaban ja Gibralfaron viralliset hinnat ja aukioloajat</a>.</p>` : ""}
+        <p><a href="#linnoitukset">Vertaa Alcazaban ja Gibralfaron lippuja ja kävelyreittejä</a>.</p>` : ""}
       </section>
       <section class="destination-profile-section" aria-labelledby="vuodenajat">
         <div class="section-heading"><h2 id="vuodenajat">Milloin kannattaa matkustaa?</h2></div>
@@ -604,7 +605,7 @@ function renderProfile(record) {
         <p>Etsitkö loma-asuntoa? ${accommodationLink}.</p>`
     : "";
   const localGuide = costaBlancaArticles.find(({ destinationId }) => destinationId === record.id);
-  const dayGuide = { ...westernCalida, alicante: { ...travelGuide, ...alicanteDay }, ...marinaGuides, "la-manga-del-mar-menor": laManga, cartagena: cartagenaDay, "guardamar-del-segura": guardamar }[record.id];
+  const dayGuide = { ...westernCalida, malaga: { ...travelGuide, ...cityDays.malaga }, torrevieja: { ...travelGuide, ...cityDays.torrevieja }, alicante: { ...travelGuide, ...alicanteDay }, ...marinaGuides, "la-manga-del-mar-menor": laManga, cartagena: cartagenaDay, "guardamar-del-segura": guardamar }[record.id];
   const page = dayGuide ?? travelGuide ?? record.profilePage;
   const winterBase = winterBaseProfiles[record.id];
   const stayProfile = marMenorStayProfiles[record.id];
