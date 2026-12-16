@@ -407,9 +407,23 @@ for (const [index, caption] of directoryImageCredits.entries()) {
     assert.match(caption, /Koonmuutos|pienennetty|Paikalliset/i, `Creative Commons directory credit needs a modification notice: ${index + 1}`);
   }
 }
-const directoryProfileLinks = [...destinationDirectoryHtml.matchAll(/href="(\/kohteet\/[a-z0-9-]+\/)"/g)].map(([, href]) => href);
+const directoryProfileLinks = [...destinationDirectoryHtml.split('class="destination-directory-groups"')[1].matchAll(/href="(\/kohteet\/[a-z0-9-]+\/)"/g)].map(([, href]) => href);
 const expectedPublishedProfileRoutes = ["alicante", "orihuela-costa", "guardamar-del-segura", "denia", "javea-xabia", "calp", "cartagena", "los-alcazares", "san-pedro-del-pinatar", "la-manga-del-mar-menor", "puerto-de-mazarron", "aguilas", "almeria", "roquetas-de-mar", "almerimar", "vera", "torrevieja", "fuengirola", "benidorm", "malaga", "valencia", "murcia", "cadiz", "huelva"].map((id) => `/kohteet/${id}/`);
 assert.deepEqual(directoryProfileLinks.sort(), [...expectedPublishedProfileRoutes].sort(), "Directory must link to all 24 published profiles");
+const atlasPins = [...destinationDirectoryHtml.matchAll(/<a class="atlas-pin" [^>]*href="([^"]+)"[^>]*>/g)].map(m=>m[1]);
+assert.deepEqual(atlasPins.filter(h=>h.startsWith("/")).sort(), [...expectedPublishedProfileRoutes].sort(), "Each destination needs one map pin");
+assert.equal(new Set(atlasPins.filter(h=>h.startsWith("#region-"))).size,4);
+assert.equal((destinationDirectoryHtml.match(/<circle cx=/g)||[]).length,44,"24 overview points and 20 regional points");
+const regionPanels = [...destinationDirectoryHtml.matchAll(/data-climate="([^"]+)">([\s\S]*?)<\/article>/g)];
+assert.equal(regionPanels.length,4);
+for(const [,id,html] of regionPanels) {
+  const town = trips.find(t=>t.id===id);
+  const rents = trips.filter(t=>t.region===town.region).map(t=>t.rent);
+  const value = n=>n.toFixed(1).replace(".",",");
+  assert.deepEqual([...html.matchAll(/<dd>([^<]+)<\/dd>/g)].map(m=>m[1]), [
+    value(town.year[0][0])+" °C",value(town.year[0][2])+" °C",value(Math.min(...rents))+"–"+value(Math.max(...rents))
+  ]);
+}
 assert.equal((destinationDirectoryHtml.match(/Profiilia ei ole vielä julkaistu\./g) || []).length, 0, "All 24 destination directory entries must link to a published profile");
 assert.doesNotMatch(destinationDirectoryHtml, /Avaa [^<]+-profiili/, "Directory profile links must use the reader-facing concise label");
 assert.ok(destinationDirectoryHtml.includes('id="destination-search"') && destinationDirectoryHtml.includes('id="destination-region-filter"'), "Destination directory must include a progressive search and region filter");

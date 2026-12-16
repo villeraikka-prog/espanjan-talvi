@@ -308,7 +308,7 @@ function renderArticleDirectory(photo) {
             <li><a href="/alicante-vai-torrevieja/">Alicante vai Torrevieja?</a><p>Vertaa kaupunkeja majoitusalueen, rantojen, liikkumisen ja vuodenajan perusteella.</p></li>
             <li><a href="/talvehtiminen-espanjassa/">Talvehtiminen Espanjassa</a><p>Valmistele 1–6 kuukauden oleskelu asunnon hausta käytännön järjestelyihin.</p></li>
           </ul>
-          <p><a href="/kohteet/">Katso kaikki 24 kohdetta</a> ja tutustu majoitusalueisiin, nähtävyyksiin ja paikallisiin yhteyksiin.</p>
+          <p><a href="/kohteet/">Katso kaikki 24 lomakohdetta kartalla</a> tai <a href="/kohteet/#rannikot">vertaa neljän rannikon säätä ja vuokria</a>.</p>
         </section>
       </div>
     </main>

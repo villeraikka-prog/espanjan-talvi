@@ -1,0 +1,55 @@
+.destination-directory-page :is(#kartta,#kohdelista,#rannikot,#lomatoiveet,[id^="region-"]) {scroll-margin-top:5rem}
+.destination-directory-page .destination-directory-heading {padding:1.15rem 1.4rem}
+.destination-directory-page h1 {max-width:none}
+.atlas {--tone:#183f48;margin:1.1rem 0;position:relative}
+.atlas-defs {position:absolute}
+.atlas-view:not([hidden]) {display:grid;grid-template-columns:minmax(0,1.52fr) minmax(19rem,1fr);align-items:center;gap:1rem 1.6rem;background:#fffdf7;border:1px solid #d6dfd7;border-radius:1rem;padding:1rem}
+.atlas-map {position:relative;aspect-ratio:5/4;isolation:isolate;border-radius:.85rem;background:linear-gradient(150deg,#d9f0e9,#98ced0);container-type:inline-size}
+.atlas-map svg {position:absolute;width:100%;height:100%;inset:0;border-radius:inherit}
+.atlas-sea {position:absolute;bottom:28%;right:3%;font:italic 3.2cqw Georgia,serif;color:#285d65;letter-spacing:.07em}
+[data-view]:not([data-view="all"]) .atlas-sea {display:none}
+.atlas-map .atlas-pin {position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);min-height:44px;min-width:44px;display:grid;place-items:center;text-decoration:none}
+.atlas-pin span,.atlas-menu b {background:var(--tone);color:white;display:grid;place-items:center;border-radius:50%;font-weight:750}
+.atlas-pin span {box-shadow:0 0 0 2px white,0 3px 8px #132f4440;width:clamp(2rem,7cqw,2.6rem);aspect-ratio:1;font-size:1rem}
+[data-view="all"] .atlas-pin span {width:auto;aspect-ratio:auto;white-space:nowrap;padding:.45em .55em;font-size:clamp(.65rem,2.75cqw,1rem);border-radius:.5em;line-height:1.3}
+.atlas-pin:hover span,.atlas-pin.is-hot span {box-shadow:0 0 0 3px white,0 0 0 6px #123e45}
+.atlas-menu h2,.atlas-bar h2 {margin:0;font-size:clamp(1.45rem,2.5vw,2rem)}
+.atlas-menu p {margin:.45rem 0 .75rem;line-height:1.45}
+.atlas-menu a {display:flex;align-items:center;gap:.65rem;min-height:46px;padding:.38rem .25rem;border-top:1px solid #d6dfd7;color:#173f43;text-decoration:none;font-weight:650}
+.atlas-menu a span {margin-left:auto}
+.atlas-menu a:hover,.atlas-menu a.is-hot {background:#e5f2ee;text-decoration:underline}
+.atlas-menu b {width:1.85rem;height:1.85rem;flex:none;font-size:.92rem}
+.atlas-bar {grid-column:1/-1;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.atlas-bar button,.atlas-compare select {font:inherit;background:white;color:#11474c;border:1px solid #628884;min-height:44px;border-radius:.6rem;padding:.45rem .8rem;cursor:pointer}
+.atlas .atlas-note {font-size:.84rem;margin:.5rem 0;color:#526566}
+.atlas-tips,.atlas-compare {padding:1rem 0}
+.atlas-tips>div,.atlas-regions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;align-items:start}
+.atlas-tips details,.atlas-regions article {background:#fffdf7;border:1px solid #ccdcd5;border-radius:.75rem}
+.atlas-tips summary {padding:1rem;cursor:pointer;color:#11474c;font-weight:700}
+.atlas-tips details p {margin:0 1rem 1rem}
+.atlas-regions {align-items:stretch}
+.atlas-regions article {padding:1.1rem;border-top:4px solid var(--tone);display:flex;flex-direction:column}
+.atlas-regions h3 {color:var(--tone);margin:0;font-size:1.4rem}
+.atlas-regions dl {margin:auto 0 0;display:flex;gap:.8rem 1.3rem;flex-wrap:wrap;background:#eef5f1;border-radius:.5rem;padding:.8rem}
+.atlas-regions dt {font-size:.86rem}
+.atlas-regions dd {margin:0;font-size:1.08rem;font-weight:700;color:#11474c}
+.atlas-compare label {font-weight:650}
+.atlas-compare select {margin-left:.5rem}
+#atlas-caption {font-size:.94rem}
+.atlas :focus-visible,.atlas-tips summary:focus-visible {outline:3px solid #af4a24;outline-offset:3px}
+@media(max-width:850px){
+ .atlas-view:not([hidden]) {grid-template-columns:1fr;padding:.65rem;gap:.75rem}
+ .atlas-map {width:100%;max-width:36rem;margin:auto}
+ .atlas-menu a {min-height:44px}
+ .atlas-bar {gap:.6rem}
+ .atlas-bar button {font-size:.9rem}
+ .atlas-bar h2 {font-size:1.22rem}
+}
+@media(max-width:680px){
+ .atlas-tips>div,.atlas-regions {grid-template-columns:1fr}
+ .destination-directory-page .destination-directory-heading {padding:1rem}
+ .atlas-view:not([hidden]) {padding:0;border:none;background:none}
+ .atlas-menu p {font-size:.94rem}
+ .atlas-regions article {padding:.9rem}
+ .atlas-compare select {margin:.4rem 0}
+}

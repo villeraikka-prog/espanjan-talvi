@@ -1,3 +1,4 @@
+import { atlas, coastChoices } from "./directory-atlas.mjs";
 import { roquetas } from "./roquetas.mjs";
 import { cityDays } from "./city-days.mjs";
 import { westernCalida } from "./western-calida.mjs";
@@ -278,7 +279,7 @@ function renderHead({ title, description, canonical, breadcrumb, image, monthCom
     <meta property="og:title" content="${escapeHtml(title)}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:url" content="${canonical}">
-    <link rel="stylesheet" href="/assets/site.css">${monthAssets}
+    <link rel="stylesheet" href="/assets/site.css">${monthAssets}${canonical === canonicalOrigin + "/kohteet/" ? '<link rel="stylesheet" href="/assets/directory-atlas.css">' : ""}
     <script type="application/ld+json">${ld}</script>
     <script defer src="/assets/site.js"></script>
     <!-- Cloudflare Web Analytics -->
@@ -337,13 +338,16 @@ function renderDirectory(groups) {
     { name: "Etusivu", url: `${canonicalOrigin}/` },
     { name: "Kohteet", url: canonical },
   ];
-  const description = "Vertaa 24 kohdetta Manner-Espanjassa. Katso, missä pääset kävellen rannalle, missä kannattaa yöpyä ja millaista sää on eri kuukausina.";
-  return `${renderHead({ title: "Espanjan matkakohteet – vertaa 24 kohdetta | Espanjaopas", description, canonical, breadcrumb, image: groups[0].destinations[0].image })}
+  const description = "Tutustu 24 lomakohteeseen Manner-Espanjan kartalla. Vertaa neljän rannikon säätä, merivettä, vuokria ja liikkumista sekä löydä omaan lomaasi sopiva kaupunki.";
+  return `${renderHead({ title: "Espanjan lomakohteet kartalla – 24 kohdetta | Espanjaopas", description, canonical, breadcrumb, image: groups[0].destinations[0].image })}
   <body>
     ${renderHeader("/kohteet/")}
     <main id="sisalto" class="article-shell article-shell-wide destination-directory-page">
       ${renderBreadcrumbs([{ name: "Etusivu", href: "/" }], "Kohteet")}
-      <header class="destination-directory-heading"><p class="eyebrow">24 kohdetta Manner-Espanjassa</p><h1>Espanjan matkakohteet</h1><p class="lede">Etsi kaupunkia, rantaa tai talvikotia. Kohdeoppaissa voit vertailla säätä, kulkuyhteyksiä ja majoitusalueita.</p><div class="directory-quick-links"><a href="/minne-espanjaan/">Etsi kohde omilla toiveilla</a><a href="/#comparison-app">Vertaa kohteita</a><a href="/espanja-ilman-autoa/">Espanja ilman autoa</a><a href="/alicante-vai-torrevieja/">Alicante vai Torrevieja?</a></div></header>
+      <header class="destination-directory-heading"><p class="eyebrow">24 kohdetta Manner-Espanjassa</p><h1>Espanjan lomakohteet kartalla</h1><p class="lede">Tutustu neljään rannikkoon ja 24 matkakohteeseen. Vertaa säätä, vuokria ja kulkuyhteyksiä tai hae kohdetta nimellä.</p><div class="directory-quick-links"><a href="#kohdelista">Hae kohdetta</a><a href="#lomatoiveet">Mihin lomalle?</a><a href="#rannikot">Vertaa rannikoita</a><a href="/#comparison-app">Vertaa kohteita</a></div></header>
+      ${atlas(groups)}
+      ${coastChoices(groups)}
+      <section id="kohdelista" aria-labelledby="list-title"><h2 id="list-title">Matkakohteet alueittain</h2>
       <div class="destination-directory-filters" id="destination-directory-controls" hidden>
         <label for="destination-search">Hae kohdetta<input id="destination-search" type="search" autocomplete="off" placeholder="Esim. Torrevieja"></label>
         <label for="destination-region-filter">Rajaa alueen mukaan<select id="destination-region-filter"><option value="all">Kaikki alueet</option>${groups.map((group) => `<option value="${escapeHtml(group.id)}">${escapeHtml(group.name)}</option>`).join("")}</select></label>
@@ -353,6 +357,7 @@ function renderDirectory(groups) {
 <a id="menor-map" href="/artikkelit/costa-calida-ilman-autoa/#kartta-los-alcazares" hidden>Mar Menorin pysäkit kartalla</a>
       </div>
       <div class="destination-directory-groups">${groups.map((group) => `<section class="destination-directory-region" id="region-${escapeHtml(group.id)}" data-destination-group="${escapeHtml(group.id)}" aria-labelledby="${escapeHtml(group.id)}-heading"><div class="section-heading"><p class="eyebrow">${escapeHtml(group.destinations.length)} kohdetta</p><h2 id="${escapeHtml(group.id)}-heading">${escapeHtml(group.name)}</h2></div><div class="destination-directory-grid">${group.destinations.map(renderCatalogCard).join("")}</div></section>`).join("")}</div>
+      </section>
     </main>
     ${renderFooter()}
     <script type="module" src="/assets/destination-directory.mjs"></script>
