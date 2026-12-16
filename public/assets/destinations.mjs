@@ -336,9 +336,9 @@ export const DESTINATION_RECORDS = Object.freeze([
     comparisonFallbackSummary: "Harkitse, jos arvostat tiivistä palvelu- ja rantavyöhykettä ja pidät tiiviistä, korkeasta kaupunkimaisemasta.",
     comparisonFallbackPracticalSummary: "Benidormin rantavyöhykkeen korkea ja tiivis rakentaminen eroaa selvästi pienemmistä rannikkokaupungeista. Keskustan palvelut ovat monin paikoin lähellä, mutta asunnon sijainti mäessä tai lomavyöhykkeen laidalla voi muuttaa kävelyn vaivattomuutta. TRAM d’Alacant yhdistää Benidormin pohjoiseen Costa Blancaan ja Alicanteen; tarkista vaihtojen ja pysäkin sopivuus kotiovelta.",
     profilePage: {
-      title: "Benidorm talvella – Levante, Poniente ja ulkoilu | Espanjaopas",
-      description: "Vertaa Levanten ja Ponienten rantoja. Jos aiot kävellä joka päivä keskustaan, katso myös paluumatkan nousut ja etäisyys pysäkille.",
-      introduction: "Benidormissa ranta ja keskusta ovat lähekkäin. Jos haluat liikkua jalan, tarkista majoituksesi reitti rannalle. Lyhyelläkin matkalla voi olla jyrkkä mäki.",
+      title: "Benidorm – nähtävyydet, Levante vai Poniente? | Espanjaopas",
+      description: "Kumpi Benidormin rannoista sopii sinulle? Vertaa majoitusalueita, kävele vanhankaupungin näköalapaikalle ja katso yhteydet Alicantesta.",
+      introduction: "Valitse Levante, jos haluat uimarannan ja iltamenot samalle kadulle, tai Poniente, jos arvostat rauhallisempia rantakävelyjä. Jos etsit pientä kalastajakylää, Benidormin tornitalojen keskellä tuskin viihdyt.",
     },
     practicalSummary: "Benidormin rantavyöhykkeen korkea ja tiivis rakentaminen eroaa selvästi pienemmistä rannikkokaupungeista. Keskustan palvelut ovat monin paikoin lähellä, mutta asunnon sijainti mäessä tai lomavyöhykkeen laidalla voi muuttaa kävelyn vaivattomuutta. TRAM d’Alacant yhdistää Benidormin pohjoiseen Costa Blancaan ja Alicanteen; tarkista vaihtojen ja pysäkin sopivuus kotiovelta.",
     fitGuidance: {

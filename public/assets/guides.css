@@ -431,3 +431,32 @@ body .april-dates {padding:clamp(1rem,3vw,2rem);background:#f8f2e7;border-left:4
 body [data-month-window="4"] {scroll-margin-top:5rem}
 body [data-month-window="4"] .mw-weather {min-width:0}
 body [data-month-window="4"] .mw-weather select {max-width:100%}
+
+/* Fuengirolan asemakaavio ja Benidormin kävelyreitti */
+.sol-layout,.coast-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin-block:1.25rem}
+.sol-plan {margin:0;align-self:start;background:#f6f1e6;border-radius:1rem;overflow:hidden}
+.sol-plan figcaption,.sol-plan p {padding:1rem;margin:0;color:#174943;font-size:.95rem}
+.sol-plan strong {display:block;font:600 1.28rem/1.2 Georgia,serif;margin-bottom:.5rem}
+.sol-plan nav {position:relative;background:#b5dedc;isolation:isolate}
+.sol-plan svg {position:absolute;width:100%;height:100%;z-index:-1}
+.sol-plan a {display:grid;grid-template-columns:minmax(0,var(--stop)) 0 minmax(0,1fr);align-items:center;height:6.25rem;text-decoration:none;color:#124844;font-weight:700}
+.sol-plan a:focus-visible {outline:3px solid #91411f;outline-offset:-4px}
+.sol-plan a span,.sol-plan a small {background:#fffdf6;padding:.35rem .5rem;border-radius:.45rem;justify-self:end;margin-right:.85rem;font-size:1rem;line-height:1.25}
+.sol-plan a small {justify-self:start;margin:0 .2rem 0 .85rem;font-size:.91rem;font-weight:500}
+.sol-plan a b {width:17px;height:17px;background:#fff;border:5px solid #155552;border-radius:50%;transform:translateX(-50%)}
+.sol-plan a:hover span,.sol-plan a:focus-visible span {background:#164942;color:white}
+.sol-areas article {padding:.85rem 0;border-top:1px solid #b6c7bb;scroll-margin-top:6rem}
+.sol-areas article:target {border-color:#a34a24;background:#f9eedc;padding-inline:.7rem}
+.sol-areas article h3,.coast-pair article h3 {margin-top:0}
+.sol-areas article p,.coast-pair p:last-child {margin-bottom:0}
+.coast-pair article {border-top:4px solid #20655f;background:#eef4ed;border-radius:.75rem;padding:1.2rem}
+.coast-pair article+article {background:#f7ecdb;border-color:#a5552e}
+.coast-route {list-style:decimal;padding-left:1.5rem}
+.coast-route li::marker {color:#924522;font-weight:700}
+.coast-route li {padding-left:.6rem}
+.coast-route p {margin-top:.25rem}
+@media(max-width:820px){.sol-layout,.coast-pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){
+ .sol-plan a span,.sol-plan a small {font-size:.82rem;padding:.3rem}
+ .sol-plan a {height:5rem}
+}

@@ -1,3 +1,4 @@
+import { railMap, fuengirolaTips, benidormGuide } from "./coastal-stays.mjs";
 import { atlas, coastChoices } from "./directory-atlas.mjs";
 import { roquetas } from "./roquetas.mjs";
 import { cityDays } from "./city-days.mjs";
@@ -537,21 +538,21 @@ function renderTravelGuide(record, guide, accommodation) {
   const days = guide.days.map(([name, text], index) => `<li><strong>${index === 2 ? "Lisäpäivä" : `Päivä ${index + 1}`} · ${escapeHtml(name)}</strong><p>${escapeHtml(text)}</p></li>`).join("");
   const seasons = guide.seasons.map((text) => `<li>${escapeHtml(text)}</li>`).join("");
   const arrivalLink = record.id === "alicante"
-    ? 'Jatkatko muualle? Tarkista ensin suora bussi <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Torreviejaan</a> tai <a href="/kohteet/benidorm/">Benidormiin</a>. '
+    ? 'Jatkatko muualle? Tarkista ensin suora bussi <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Torreviejaan</a> tai <a href="/kohteet/benidorm/#alicantesta">Benidormiin</a>. '
     : record.id === "torrevieja"
     ? '<a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Katso lentoasemabussin pysäkki ja paluumatka</a> tai <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/#kuljetuslaskuri">laske bussin ja taksin hinta</a>. '
     : "";
   return `<section class="destination-profile-section" aria-labelledby="majoitusalueet">
         <div class="section-heading"><h2 id="majoitusalueet">Missä kannattaa majoittua?</h2></div>
-        <div class="destination-fit-grid">${areas}</div>
-        <p class="small-note">${renderTravelSources(guide.areaSources)}</p>${lodging(record.id,escapeHtml)}${accommodation}
+        ${record.id === "fuengirola" ? `<div class="sol-layout">${railMap}<div class="sol-areas">${areas}</div></div>` : `<div class="destination-fit-grid">${areas}</div>`}
+        <p class="small-note">${renderTravelSources(guide.areaSources)}</p>${record.id === "fuengirola" ? fuengirolaTips : lodging(record.id,escapeHtml)}${accommodation}
         <h3 id="saapuminen">Lentoasemalta perille</h3>
         <p>${escapeHtml(guide.arrival)} ${arrivalLink}<a href="/espanja-ilman-autoa/">Vertaa muita kohteita ja yhteyksiä ilman autoa</a>.</p>
         <p class="small-note">${renderTravelSources(guide.arrivalSources)}</p>
       </section>
       <section class="destination-profile-section" aria-labelledby="tekemista">
-        <div class="section-heading"><h2 id="tekemista">Mitä tehdä 2–3 päivässä?</h2></div>
-        <ul class="numbered-list">${days}</ul>${record.id === "alicante" ? `
+        <div class="section-heading"><h2 id="tekemista">${record.id === "fuengirola" ? "Fuengirolan nähtävyydet ja päiväretket" : "Mitä tehdä 2–3 päivässä?"}</h2></div>
+        <ul class="numbered-list">${days}</ul>${record.id === "fuengirola" ? `<p><a href="https://siu.ctmam.ctan.es/es/movil/horarios_lineas_tabla.php?linea=10">M-122-bussin aikataulu Mijas Puebloon</a> · <a href="/kohteet/malaga/">Málagan nähtävyydet</a></p>` : ""}${record.id === "alicante" ? `
         <p><a href="#alicante-paivassa">Valitse ensimmäisen päivän kävelyreitti</a> · <a href="/artikkelit/alicante-ilman-autoa/#kaksi-paivaa">Suunnittele retket ilman autoa</a> · <a href="https://www.tramalacant.es/ca/consulta-horaris-i-planificador/">Hae TRAMin paluuvuoro</a></p>` : ""}
         <p class="small-note">${renderTravelSources(guide.daySources)}</p>${record.id === "malaga" ? `
         <p><a href="#linnoitukset">Vertaa Alcazaban ja Gibralfaron lippuja ja kävelyreittejä</a>.</p>` : ""}
@@ -611,7 +612,10 @@ function renderProfile(record) {
         <p>Etsitkö loma-asuntoa? ${accommodationLink}.</p>`
     : "";
   const localGuide = costaBlancaArticles.find(({ destinationId }) => destinationId === record.id);
-  const dayGuide = { ...westernCalida, ...cityDays, "roquetas-de-mar": roquetas, malaga: { ...travelGuide, ...cityDays.malaga }, torrevieja: { ...travelGuide, ...cityDays.torrevieja }, alicante: { ...travelGuide, ...alicanteDay }, ...marinaGuides, "la-manga-del-mar-menor": laManga, cartagena: cartagenaDay, "guardamar-del-segura": guardamar }[record.id];
+  const dayGuide = {
+    fuengirola: { ...travelGuide, links: '<a class="profile-link" href="#rantakartta">Rannat ja C1-asemat</a><a href="#tekemista">Nähtävyydet ja retket</a>', html: "" },
+    benidorm: { ...record.profilePage, links: '<a class="profile-link" href="#majoitusalueet">Levante vai Poniente?</a><a href="#benidorm-reitti">Nähtävyydet</a><a href="#alicantesta">Alicantesta perille</a>', includesLodging: true, html: lodging("benidorm", escapeHtml) + benidormGuide },
+    ...westernCalida, ...cityDays, "roquetas-de-mar": roquetas, malaga: { ...travelGuide, ...cityDays.malaga }, torrevieja: { ...travelGuide, ...cityDays.torrevieja }, alicante: { ...travelGuide, ...alicanteDay }, ...marinaGuides, "la-manga-del-mar-menor": laManga, cartagena: cartagenaDay, "guardamar-del-segura": guardamar }[record.id];
   const page = dayGuide ?? travelGuide ?? record.profilePage;
   const winterBase = winterBaseProfiles[record.id];
   const stayProfile = marMenorStayProfiles[record.id];
@@ -646,7 +650,7 @@ function renderProfile(record) {
       ${renderBreadcrumbs([{ name: "Etusivu", href: "/" }, { name: "Kohteet", href: "/kohteet/" }, { name: record.region.name, href: regionAnchor }], record.name)}
       <div class="destination-profile-hero page-hero">
         <header class="page-heading destination-profile-heading"><p class="eyebrow">${escapeHtml(record.region.name)} · ${escapeHtml(record.placeType)}</p><h1>${escapeHtml(heading)}${record.id === "cartagena" ? ", Espanja" : ""}</h1><p class="lede">${escapeHtml(winterBase ?? stayProfile?.introduction ?? page.introduction)}</p>${areaLinks}
-          <div data-save-place="${record.id}" class="profile-actions">${dayGuide?.links ?? ""}${record.id === "cartagena" ? '<a class="profile-link" href="#cartagena-paivassa">Päiväretki · 3 tai 6 h</a>' : ""}<a class="profile-link" href="#${record.id}-context-title">Sää ja meri</a><a href="#liikkuminen">Liikkuminen</a><a href="#majoitusalueet">${stayProfile ? "Majoitus ja kävelyreitit" : "Majoitus"}</a>${map ? `<a href="${map}">Pysäkit kartalla</a>` : ""}<a href="#hyvat-ja-huonot-puolet">Hyvät ja huonot puolet</a></div>${winterBase ? `<a class="choice-link winter-base-link" href="${winterBaseGuide}">Vertaa alueita ilman autoa</a>` : ""}</header>
+          <div data-save-place="${record.id}" class="profile-actions">${dayGuide?.links ?? ""}${record.id === "cartagena" ? '<a class="profile-link" href="#cartagena-paivassa">Päiväretki · 3 tai 6 h</a>' : ""}<a class="profile-link" href="#${record.id}-context-title">Sää ja meri</a><a href="#liikkuminen">Liikkuminen</a>${record.id === "benidorm" ? "" : `<a href="#majoitusalueet">${stayProfile ? "Majoitus ja kävelyreitit" : "Majoitus"}</a>`}${map ? `<a href="${map}">Pysäkit kartalla</a>` : ""}<a href="#hyvat-ja-huonot-puolet">Hyvät ja huonot puolet</a></div>${winterBase ? `<a class="choice-link winter-base-link" href="${winterBaseGuide}">Vertaa alueita ilman autoa</a>` : ""}</header>
         ${renderImage(record.image, { eager: true })}
       </div>
       ${dayGuide?.html ?? ""}${renderChoice(record)}

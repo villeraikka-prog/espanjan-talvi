@@ -1874,6 +1874,15 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
 // Published choices must use the same series as the planner, also before JS runs.
 {
   const staticHtml = route => readFileSync(path.join(publicRoot, route.slice(1), "index.html"), "utf8");
+  const solGuide = staticHtml("/kohteet/fuengirola/");
+  const stationLinks = [...solGuide.matchAll(/href="#majoitus-(\d)" style="--stop:/g)];
+  assert.deepEqual(stationLinks.map(match => match[1]), ["4", "3", "2", "1"]);
+  for (const [, number] of stationLinks) assert.ok(solGuide.includes(`id="majoitus-${number}"`));
+  const benidormGuide = staticHtml("/kohteet/benidorm/");
+  for (const section of ["majoitusalueet", "benidorm-reitti", "alicantesta"]) {
+    assert.equal(benidormGuide.split(`id="${section}"`).length, 2);
+    assert.ok(benidormGuide.includes(`href="#${section}"`));
+  }
   const town = id => trips.find(t=>t.id===id);
   function checkRows(html,ids,month) {
     const rows = [...html.matchAll(/<tr data-town="([^"]+)"[^>]*>([\s\S]*?)<\/tr>/g)];

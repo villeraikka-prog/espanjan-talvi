@@ -212,9 +212,9 @@ const areas = {
     ["Vera Playa","Ilman autoa tärkeintä on, että asunnolta pääsee kävellen lähikauppaan, bussipysäkille ja rannalle. Tarkista myös, mistä pääset ulos loma-asuntoalueelta.","playa"],
   ],
   benidorm:[
-    ["Vanhakaupunki","Kahden ison rannan välissä voit valita kävelysuunnan päivän mukaan. Jos vältät mäkiä, katso nousu rantakadulta kotiin.","vanhakaupunki"],
-    ["Levante","Rantapäiviä ja iltamenoja varten kannattaa vertailla myös yhtä korttelia sisempänä olevia asuntoja. Makuuhuoneen suunta voi ratkaista.","levante"],
-    ["Poniente","Aloita täältä, jos pitkä kävely rantaa pitkin on tärkeämpi kuin lyhyt matka Levanten iltapaikkoihin. Mittaa matka vanhaankaupunkiin.","poniente"],
+    ["Vanhakaupunki","Lyhyellä lomalla saat molemmat rannat, tapasbaarit ja sataman kävelymatkan päähän. Jos portaat hankaloittavat kulkua, etsi huone sataman puolelta ja tarkista reitti vastaanottoon.","vanhakaupunki"],
+    ["Levante","Länsipäästä pääset iltaisin nopeasti vanhaankaupunkiin. Idässä Rincón de Loix sopii myös Serra Geladan poluille lähtevälle. Jos nukut kevyesti, kysy, avautuuko makuuhuone baarikadulle vai sisäpihalle.","levante"],
+    ["Poniente","Sataman puoleisessa päässä voit käydä vanhassakaupungissa syömässä joka ilta. Kauempana lännessä on yleensä rauhallisempaa, mutta paluumatka pitenee. Tarkista myös nousu rantakadulta hotellille.","poniente"],
   ],
   "orihuela-costa":[
     ["La Zenia","Ostoskeskus ja uimaranta ovat eri puolilla isoa tietä. Etsi jalankulkijalle sopiva ylitys, vaikka molemmat näyttäisivät olevan lähellä.","la-zenia"],
@@ -269,7 +269,7 @@ export function lodging(id, escape) {
   const marMenor = marMenorStayProfiles[id];
   const heading = marMenor ? (id === "los-alcazares" ? "Majoitus Los Alcázaresissa: keskusta vai Los Narejos?" : "Majoitus San Pedro del Pinatarissa: keskusta vai Lo Pagán?") : "Missä kannattaa majoittua?";
   return `<section class="destination-profile-section" aria-labelledby="majoitusalueet">
-    <div class="section-heading"><h2 id="majoitusalueet">${heading}</h2>${marMenor ? "<p>Kävelyreitit alkavat nimetyistä paikoista. Vertaa niihin oman asuntosi osoitetta.</p>" : ""}</div>
+    <div class="section-heading"><h2 id="majoitusalueet">${id === "benidorm" ? "Missä majoittua Benidormissa – Levante vai Poniente?" : heading}</h2>${marMenor ? "<p>Kävelyreitit alkavat nimetyistä paikoista. Vertaa niihin oman asuntosi osoitetta.</p>" : ""}</div>
     <div class="stay-areas">${areas[id].map(([title,copy,ref])=>{
       const local = !ref.startsWith("https:");
       const href = local ? localMap(id,ref) : ref;
