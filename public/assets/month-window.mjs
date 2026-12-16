@@ -4,6 +4,13 @@ export const monthNames = "Tammi Helmi Maalis Huhti Touko Kesä Heinä Elo Syys 
 const fmt = new Intl.NumberFormat("fi-FI", { maximumFractionDigits: 1 });
 const number = value => fmt.format(value);
 
+export function swimStart(place, threshold) {
+  const index = place.year.findIndex((row, i) => i >= 3 && row[2] >= threshold);
+  if (index < 0) return "Kuukauden keskiarvo ei yllä tähän lämpötilaan loppuvuoden aikana.";
+  const when = monthNames[index].toLowerCase() + "kuussa";
+  return `Merivesi on keskimäärin vähintään ${threshold} °C ensimmäisen kerran ${when} (${number(place.year[index][2])} °C).`;
+}
+
 export function monthWindow(place, month) {
   const values = [-1, 0, 1].map(offset => place.year[(month + offset + 11) % 12]);
   const difference = Math.round((values[2][2] - values[1][2]) * 10) / 10;
@@ -23,6 +30,7 @@ export function monthWindow(place, month) {
 
 if (typeof document !== "undefined") {
   const box = document.querySelector("[data-month-window]");
+  const limit = box.querySelector("#mw-limit");
   const select = box.querySelector("select");
   function refresh() {
     const place = trips.find(d => d.id === select.value);
@@ -35,6 +43,11 @@ if (typeof document !== "undefined") {
     box.querySelector("[data-window-link]").href = data.href;
     box.querySelector("[data-window-link]").textContent = place.name + " · koko vuosi ja lähteet →";
     box.querySelector("[data-window-sea]").textContent = data.sea;
+    if (limit) box.querySelector("[data-swim-result]").textContent = swimStart(place, Number(limit.value));
+  }
+  if (limit) {
+    limit.addEventListener("change", refresh);
+    limit.parentElement.hidden = false;
   }
   select.addEventListener("change", refresh);
   window.addEventListener("pageshow", refresh);

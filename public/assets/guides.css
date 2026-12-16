@@ -423,3 +423,11 @@ body .mw-weather thead th:nth-child(3) { background:var(--green); color:white; }
   .vera-coast {grid-template-columns:1fr}
   .vera-bus :is(th,td) {padding:.6rem;font-size:.92rem}
 }
+
+.mw-swim {background:#f8f2e7;padding:1rem;border-radius:.7rem;margin:1rem 0}
+body .mw-swim [data-swim-result] {color:#164d49;font-weight:700;margin:.8rem 0 0}
+body .mw-swim .mw-hint {margin-bottom:0}
+body .april-dates {padding:clamp(1rem,3vw,2rem);background:#f8f2e7;border-left:4px solid #ad542b;border-radius:.7rem}
+body [data-month-window="4"] {scroll-margin-top:5rem}
+body [data-month-window="4"] .mw-weather {min-width:0}
+body [data-month-window="4"] .mw-weather select {max-width:100%}

@@ -376,7 +376,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     ? [sections[0], mapSection, ...sections.slice(1)]
     : mapSection ? [mapSection, ...sections] : [...sections];
   const relevant = {
-    "milloin-espanjaan": [["espanja-tammikuussa","Tammikuu · missä on lämpimintä?"],["espanja-helmikuussa","Helmikuu · talviloma ilman autoa"],["espanja-maaliskuussa","Maaliskuu · kevään sää ja uiminen"]],
+    "milloin-espanjaan": [["espanja-tammikuussa","Tammikuu · missä on lämpimintä?"],["espanja-helmikuussa","Helmikuu · talviloma ilman autoa"],["espanja-maaliskuussa","Maaliskuu · kevään sää ja uiminen"],["espanja-huhtikuussa","Huhtikuu · rantapäivä vai kaupunkiloma?"]],
     "aurinkorannikko-ilman-autoa": [["malaga-vai-alicante","Málaga vai Alicante?"],["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"]],
     "costa-calida-ilman-autoa": [["los-alcazares-vai-san-pedro-del-pinatar","Los Alcázares vai San Pedro del Pinatar?"],["costa-blanca-vai-costa-calida","Costa Blanca vai Costa Cálida?"]],
     "costa-de-almeria-ilman-autoa": [["almeria-vai-almerimar","Almería vai Almerimar?"],["roquetas-de-mar-vai-almerimar","Roquetas de Mar vai Almerimar?"]],
@@ -384,7 +384,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     "alicante-ilman-autoa": [["malaga-vai-alicante","Málaga vai Alicante?"]],
     "torrevieja-majoitusalueet": [["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"]],
     "costa-blanca-vai-aurinkorannikko": [["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"],["malaga-vai-alicante","Málaga vai Alicante?"]],
-    "espanja-toukokuussa":[["milloin-espanjaan","Vertaa Espanjan matkakuukausia"],["espanja-syyskuussa","Espanjan sää ja merivesi syyskuussa"]],
+    "espanja-toukokuussa":[["espanja-huhtikuussa","Huhtikuun sää ja uintikelit"],["milloin-espanjaan","Vertaa Espanjan matkakuukausia"],["espanja-syyskuussa","Espanjan sää ja merivesi syyskuussa"]],
   }[slug];
   if (relevant) articleSections.push({ id:"jatka-vertailuun", heading:slug==="milloin-espanjaan" ? "Alkuvuoden matkaoppaat" : "Vertaa vaihtoehtoja", html:`<ul>${relevant.map(([key,label])=>`<li><a href="/artikkelit/${key}/">${label}</a></li>`).join("")}</ul>${slug === "espanja-toukokuussa" ? "" : '<p><a href="/talvehtiminen-espanjassa/#talvivertailu">Vertaa säätä ja vuokratasoa marraskuusta maaliskuuhun</a></p>'}` });
 

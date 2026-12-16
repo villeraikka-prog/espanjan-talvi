@@ -82,11 +82,17 @@ function monthContent(g) {
     ${renderMonthWindow(g.month)}
     <section class="guide-block" id="matkavinkit"><h2>Kolme tapaa viettää loma</h2>
     <div class="month-ideas">${g.plans.map(([title,copy,url,label,route,routeLabel])=>`<article><h3>${title}</h3><p>${copy}</p>${link(url,label)}${route ? `<p>${link(route,routeLabel)}</p>` : ""}</article>`).join("")}</div></section>
-    <section class="decision-story" id="uinti"><div><h2>Voiko meressä uida?</h2><p>${g.swim}</p>
+${g.month===4 ? `    <section class="guide-block april-dates" id="paasiainen">
+      <p class="eyebrow">Sevilla keväällä 2027</p>
+      <h2>Osuuko pääsiäinen huhtikuulle?</h2>
+      <p>Vuonna 2027 pääsiäissunnuntai on jo 28. maaliskuuta. Jos haluat nähdä Sevillan pääsiäiskulkueet, ajoita matka <a href="https://visitasevilla.es/la-semana-santa-de-sevilla/">Semana Santan ajalle 21.–28.3.2027</a>.</p>
+      <p>Huhtikuun iso juhla Sevillassa on <a href="https://visitasevilla.es/fiestas-de-sevilla/">Feria de Abril 13.–18.4.2027</a>. Jos suunnittelet rauhallista kaupunkilomaa, vertaa majoituksen hintoja ja saatavuutta myös juhlaa edeltävälle tai seuraavalle viikolle.</p>
+    </section>
+` : ""}    <section class="decision-story" id="uinti"><div><h2>Voiko meressä uida?</h2><p>${g.swim}</p>
     ${link(`/meriveden-lampotila-espanjassa/#haku-${g.month}`,"Vertaa 24 kohteen merivettä")}</div>
     <aside><h3>Entä jos loma siirtyy?</h3><p>${g.nextText}</p>${next}</aside></section>
     <nav class="season-next" aria-label="Suunnittele matkaa">${months.filter(m=>m!==g && m.month!==g.next).map(toGuide).join("")}<a href="/artikkelit/milloin-espanjaan/">Kaikki kuukaudet</a>
-    ${link(`/talvehtiminen-espanjassa/?kuukausi=${g.month}#talvivertailu`,"Vertaa 24 talvikohdetta")}</nav>`;
+    ${g.month === 4 ? link("/artikkelit/espanja-syyskuussa/","Entä uintiloma syyskuussa?") : link(`/talvehtiminen-espanjassa/?kuukausi=${g.month}#talvivertailu`,"Vertaa 24 talvikohdetta")}</nav>`;
 }
 
 export function decisionPages(env) {
@@ -96,8 +102,11 @@ export function decisionPages(env) {
     const photo = photos.get(g.ids?.[0] ?? g.sides[0][0]);
     const breadcrumb = [["Etusivu","/"],["Oppaat","/artikkelit/"],[g.name,route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
     const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.summary,route,breadcrumb});
+    const monthJumps = g.month === 4
+      ? '<a href="#matka-aika">Milloin meri on tarpeeksi lämmin?</a><a href="#paasiainen">Pääsiäinen 2027</a>'
+      : '<a href="#matka-aika">Vertaa kuukausia</a><a href="#uinti">Uiminen</a>';
     const heading = `<header class="decision-head"><p class="eyebrow">${g.topic||"Matka-aika"} · Manner-Espanja</p><h1>${g.name}</h1>
-      <p class="lede">${g.lead}</p>${g.sides?'<nav class="guide-jumps" aria-label="Oppaan sisältö">'+(g.walkPlanner?'<a href="#rantamatka">Rantamatkalaskuri</a>':'')+'<a href="#vertailu">Sää ja vuokrat ↓</a><a href="#arki">Arki perillä</a><a href="#kartat">Kartat</a></nav>':'<nav class="guide-jumps" aria-label="Oppaan sisältö"><a href="#saa">Sää ja merivesi</a><a href="#matka-aika">Vertaa kuukausia</a><a href="#uinti">Uiminen</a></nav>'}</header>`;
+      <p class="lede">${g.lead}</p>${g.sides?'<nav class="guide-jumps" aria-label="Oppaan sisältö">'+(g.walkPlanner?'<a href="#rantamatka">Rantamatkalaskuri</a>':'')+'<a href="#vertailu">Sää ja vuokrat ↓</a><a href="#arki">Arki perillä</a><a href="#kartat">Kartat</a></nav>':'<nav class="guide-jumps" aria-label="Oppaan sisältö"><a href="#saa">Sää ja merivesi</a>'+monthJumps+'</nav>'}</header>`;
     return [g.slug,`${head}
 <body>
   ${renderHeader("/artikkelit/")}

@@ -326,7 +326,23 @@ export const months = [
       ["Kevätilta Almeríassa","Almerían lentoasemalla yön alin on maaliskuussa keskimäärin 10,6 °C ja sadetta kertyy 16 mm. Tee pitkä kävely päivällä ja etsi illallispaikka läheltä asuntoa.","/artikkelit/roquetas-de-mar-vai-almerimar/","Vertaa kahta rantalomakohdetta"],
     ],
     swim:"Vertailun merivesi on maaliskuussa keskimäärin 14,1–15,6 °C. Jos viihdyt vedessä vasta 20 asteessa, valitse lämmitetty allas tai siirrä uintilomaa myöhemmäksi.",
-    nextText:"Toukokuussa Málagan edustalla vesi on keskimäärin 17,6 °C. Jos toivot yli 20-asteista vettä, syyskuu sopii kevättä paremmin.",next:5,
+    nextText:"Huhtikuussa Málagan seudulla päivän ylin nousee keskimäärin 21,4 asteeseen. Meri lämpenee maaliskuusta alle asteen.",next:4,
+  },
+  {
+    slug:"espanja-huhtikuussa", name:"Espanja huhtikuussa", title:"Espanja huhtikuussa – sää, merivesi ja lämpimät kohteet",
+    teaser:"Rannalle vai kaupunkiin? Katso myös, milloin meri lämpenee sinulle sopivaksi.",
+    summary:"Missä Espanjassa on lämpimintä huhtikuussa? Vertaa neljän rannikkokohteen säätä ja katso, milloin merivesi lämpenee sinulle sopivaksi.",
+    lead:"Huhtikuussa Málagan ja Alicanten seudulla päivän ylin lämpötila on keskimäärin 21 °C, mutta merivesi on vasta noin 16-asteista. Aurinkoisena päivänä rannalla voi jo viihtyä pitkään. Jos haluat uida joka päivä, valitse lämmitetty allas tai siirrä matkaa kesään.",
+    month:4, ids:["malaga","alicante","torrevieja","almeria"],
+    question:"Missä Manner-Espanjassa on lämpimintä huhtikuussa?",
+    answer:"Oppaan kahdeksasta sääasemasta lämpimimmät päivät mitataan Murciassa, keskimäärin 23,3 °C. Asema on sisämaassa. Rannikolla Almería ja Málaga ovat päivisin yhtä lämpimiä, mutta Almerían lentoasemalla sataa kuukaudessa keskimäärin 17 mm ja Málagan lentoasemalla 44 mm.",
+    plans:[
+      ["Kaupunkiloma Murciassa","Huhtikuussa päivän ja yön lämpötilaero on Murciassa suuri. Yön alin on keskimäärin 9,7 °C. Kävele päivällä Segurajoen varrella ja ota iltaa varten takki mukaan.","/kohteet/murcia/#murcia-paivassa","Murcia kolmessa tai kuudessa tunnissa"],
+      ["Rantapäivä Alicantessa","Postiguetin rannalta pääset kävellen vanhaankaupunkiin. Jos merituuli viilentää iltapäivää, vaihda rantapyyhe kävelykenkiin ja jatka Santa Bárbaran linnalle.","/kohteet/alicante/#santa-barbara","Näin pääset linnalle"],
+      ["Junalla Aurinkorannikolla","Málagassa ja Fuengirolassa huhtikuun säälukemat perustuvat samaan lentoaseman sääasemaan. Valitse tukikohdaksi Málaga museoiden takia tai Fuengirola, jos haluat aloittaa aamun rantakävelyllä.","/artikkelit/aurinkorannikko-ilman-autoa/#c1","C1-junan asemat ja rantakohteet"],
+    ],
+    swim:"Huhtikuussa meriveden keskilämpötila on vertailun 24 kohteen edustalla 15,5–16,6 °C. Lämpimintä vesi on Cádizin edustalla. Matalan lahden tai yksittäisen uimarannan lämpötila voi poiketa merialueen keskiarvosta.",
+    nextText:"Jos 18-asteinen vesi riittää, toukokuu voi jo sopia Alicantessa. Siellä meriveden keskiarvo on silloin 18,4 °C. Málagassa se jää 17,6 asteeseen.",next:5,
   },
 ];
 
