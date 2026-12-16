@@ -1,3 +1,4 @@
+import { fuengirolaRide, picassoTickets } from "./travelpayouts-links.mjs";
 import { pinatar } from "./pinatar.mjs";
 import { railMap, fuengirolaTips, benidormGuide } from "./coastal-stays.mjs";
 import { atlas, coastChoices } from "./directory-atlas.mjs";
@@ -549,14 +550,15 @@ function renderTravelGuide(record, guide, accommodation) {
         <p class="small-note">${renderTravelSources(guide.areaSources)}</p>${record.id === "fuengirola" ? fuengirolaTips : lodging(record.id,escapeHtml)}${accommodation}
         <h3 id="saapuminen">Lentoasemalta perille</h3>
         <p>${escapeHtml(guide.arrival)} ${arrivalLink}<a href="/espanja-ilman-autoa/">Vertaa muita kohteita ja yhteyksiä ilman autoa</a>.</p>
-        <p class="small-note">${renderTravelSources(guide.arrivalSources)}</p>
+        <p class="small-note">${renderTravelSources(guide.arrivalSources)}</p>${record.id === "fuengirola" ? fuengirolaRide : ""}
       </section>
       <section class="destination-profile-section" aria-labelledby="tekemista">
         <div class="section-heading"><h2 id="tekemista">${record.id === "fuengirola" ? "Fuengirolan nähtävyydet ja päiväretket" : "Mitä tehdä 2–3 päivässä?"}</h2></div>
         <ul class="numbered-list">${days}</ul>${record.id === "fuengirola" ? `<p><a href="https://siu.ctmam.ctan.es/es/movil/horarios_lineas_tabla.php?linea=10">M-122-bussin aikataulu Mijas Puebloon</a> · <a href="/kohteet/malaga/">Málagan nähtävyydet</a></p>` : ""}${record.id === "alicante" ? `
         <p><a href="#alicante-paivassa">Valitse ensimmäisen päivän kävelyreitti</a> · <a href="/artikkelit/alicante-ilman-autoa/#kaksi-paivaa">Suunnittele retket ilman autoa</a> · <a href="https://www.tramalacant.es/ca/consulta-horaris-i-planificador/">Hae TRAMin paluuvuoro</a></p>` : ""}
         <p class="small-note">${renderTravelSources(guide.daySources)}</p>${record.id === "malaga" ? `
-        <p><a href="#linnoitukset">Vertaa Alcazaban ja Gibralfaron lippuja ja kävelyreittejä</a>.</p>` : ""}
+        <p><a href="#linnoitukset">Vertaa Alcazaban ja Gibralfaron lippuja ja kävelyreittejä</a>.</p>
+        ${picassoTickets}` : ""}
       </section>
       <section class="destination-profile-section" aria-labelledby="vuodenajat">
         <div class="section-heading"><h2 id="vuodenajat">Milloin kannattaa matkustaa?</h2></div>

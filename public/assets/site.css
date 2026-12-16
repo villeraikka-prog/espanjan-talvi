@@ -1291,3 +1291,34 @@ body:not(.comparison-body) .page-hero .page-heading h1,
   }
   #torrevieja-toukokuussa .profile-link { min-height: 44px; }
 }
+
+.booking-choice {
+  margin-block: 1rem;
+  padding: .9rem 1rem;
+  border-inline-start: 3px solid var(--ochre);
+  border-radius: 0 .65rem .65rem 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.booking-choice > p { margin: 0 0 .5rem; line-height: 1.55; }
+.booking-choice > a[rel="sponsored"] {
+  display: inline-block;
+  max-width: 100%;
+  min-height: 44px;
+  color: var(--green);
+  font-weight: 650;
+  line-height: 1.45;
+  text-decoration: none;
+  text-underline-offset: .2em;
+}
+.booking-choice > a span {
+  display: block;
+  font-size: .875rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+  margin-bottom: .15rem;
+}
+.booking-choice > a[rel="sponsored"]:is(:hover, :focus-visible) u {
+  text-decoration-thickness: 2px;
+}

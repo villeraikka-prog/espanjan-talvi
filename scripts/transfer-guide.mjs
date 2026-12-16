@@ -1,3 +1,4 @@
+import { torreviejaRide } from "./travelpayouts-links.mjs";
 import { compareTransfer, transferText } from "../public/assets/transfer.mjs";
 
 const example = transferText(compareTransfer({people:2, ticket:"7", onward:"0", quote:"", night:false}));
@@ -25,5 +26,6 @@ export const transferGuide = {
       <div class="fare-prices">${result("bus","Bussi ja jatkokyyti")}${result("taxi","Kenttätaksi")}${result("pickup",example.kind)}</div>
       <p id="fare-verdict">${example.verdict}</p>
     </div>
-    <p class="fare-sources">Hintaesimerkit tarkistettu 16.12.2026 · <a href="#bussilla">L40-bussilippu</a> · <a href="#taksi">Taksin ja ennakkokyydin hinnat</a>. Varmista hinta omalle osoitteellesi ennen varausta.</p>`,
+    <p class="fare-sources">Hintaesimerkit tarkistettu 16.12.2026 · <a href="#bussilla">L40-bussilippu</a> · <a href="#taksi">Taksin ja ennakkokyydin hinnat</a>. Varmista hinta omalle osoitteellesi ennen varausta.</p>
+    ${torreviejaRide}`,
 };
