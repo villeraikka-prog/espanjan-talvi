@@ -1,3 +1,4 @@
+import { areaWalks, routeHelp, waterGuide } from "./area-walks.mjs";
 import { hotelChoice } from "./expedia-links.mjs";
 // Each comparison answers a distinct travel decision. The climate renderer uses the same
 // station and rent series as the destination pages. A regional comparison shows examples.
@@ -174,7 +175,7 @@ export function localMap(id,pin) {
 }
 const areas = {
   almeria:[
-    ["Vanha keskusta","Aloita asunnon haku katedraalin ympäristöstä, jos haluat lähteä illalliselle kävellen. Alcazabaa kohti kadut nousevat. Jos saavut matkalaukkujen kanssa, selvitä pääseekö taksi ovelle.","keskusta"],
+    ["Vanha keskusta","Aloita asunnon haku katedraalin ympäristöstä, jos haluat lähteä illalliselle kävellen. Alcazabaa kohti kadut nousevat. Jos saavut matkalaukkujen kanssa, selvitä, pääseekö taksi ovelle.","keskusta"],
     ["El Zapillo","Valitse rantakatu, jos aamu alkaa lenkillä meren äärellä. Vertaa paluumatkaa keskustasta illalla ja kysy, avautuuko makuuhuone kävelykadulle vai sisäpihalle.","https://www.turismodealmeria.org/wp-content/uploads/2025/10/sol-y-playa.pdf#page=5"],
     ["Estación Intermodal","Aseman ympäristö säästää aamulla aikaa, jos liikut usein muualle rannikolle. Katso ennen varausta, mistä juuri sinun bussisi lähtee.","intermodal"],
   ],
@@ -185,13 +186,13 @@ const areas = {
   ],
   "los-alcazares":[
     ["La Encarnación ja Manzanares","Vanhan keskustan puolelta pääset rantapromenadille. Jos jatkat bussilla Cartagenaan, merkitse myös kaupungintalon pysäkki kartalle.","la-encarnacion"],
-    ["Los Narejos","Valitse pohjoisemmat rantakorttelit, jos viihdyt Los Narejosin rannalla. Katso erikseen kävely Avenida de Cartagenan pysäkiltä.","playa-los-narejos"],
-    ["Río Nalón","Täältä voit etsiä asuntoa illallispaikkojen läheltä. Jos nukut kevyesti, kysy mille puolelle taloa makuuhuoneen ikkunat avautuvat.","rio-nalon"],
+    ["Los Narejos","Valitse pohjoisemmat rantakorttelit, jos viihdyt Los Narejosin rannalla. Tarkista myös kävelymatka Avenida de Cartagenan pysäkiltä.","playa-los-narejos"],
+    ["Río Nalón","Täältä voit etsiä asuntoa illallispaikkojen läheltä. Jos nukut kevyesti, kysy, mille puolelle taloa makuuhuoneen ikkunat avautuvat.","rio-nalon"],
   ],
   "san-pedro-del-pinatar":[
     ["Plaza de la Constitución","Keskusta sopii, jos käyt usein asioilla ja lähdet bussilla naapurikaupunkeihin. Päivittäiseen rantalenkkiin tarvitset täältä enemmän aikaa.","plaza-constitucion"],
     ["Lo Pagán ja Villananitos","Aloita sataman läheltä, jos haluat kävellä rantaa pitkin aamuisin. Villananitos ja La Puntica ovat laguunin puolella.","lo-pagan-satama"],
-    ["Las Salinasin suunta","Linturetkille lähtijän kannattaa katsoa reitti luontokeskukselle. Avomeren Torre Derribada on eri puolella suola-altaita kuin Lo Pagán.","las-salinas"],
+    ["Las Salinasin suunta","Jos lähdet aamulla linturetkelle, tarkista ensin kävelyreitti luontokeskukselle. Avomeren Torre Derribada on eri puolella suola-altaita kuin Lo Pagán.","las-salinas"],
   ],
   cartagena:[
     ["Plaza de San Francisco","Kun haluat syödä iltaisin vanhassakaupungissa, etsi asuntoa aukion ympäriltä. Selvitä myös, miten lähelle ovea pääset taksilla.","plaza-de-san-francisco"],
@@ -270,14 +271,14 @@ export function lodging(id, escape) {
   const marMenor = marMenorStayProfiles[id];
   const heading = marMenor ? (id === "los-alcazares" ? "Majoitus Los Alcázaresissa: keskusta vai Los Narejos?" : "Majoitus San Pedro del Pinatarissa: keskusta vai Lo Pagán?") : "Missä kannattaa majoittua?";
   return `<section class="destination-profile-section" aria-labelledby="majoitusalueet">
-    <div class="section-heading"><h2 id="majoitusalueet">${id === "benidorm" ? "Missä majoittua Benidormissa – Levante vai Poniente?" : heading}</h2>${marMenor ? "<p>Kävelyreitit alkavat nimetyistä paikoista. Vertaa niihin oman asuntosi osoitetta.</p>" : ""}</div>
-    <div class="stay-areas">${areas[id].map(([title,copy,ref])=>{
+    <div class="section-heading"><h2 id="majoitusalueet">${id === "benidorm" ? "Missä majoittua Benidormissa – Levante vai Poniente?" : heading}</h2>${marMenor || ["almeria","almerimar","cartagena"].includes(id) ? routeHelp : ""}</div>
+    <div class="stay-areas"${marMenor || ["almeria","almerimar","cartagena"].includes(id) ? ` data-places="${id}"` : ""}>${areas[id].map(([title,copy,ref],index)=>{
       const local = !ref.startsWith("https:");
       const href = local ? localMap(id,ref) : ref;
       const route = marMenorWalks[ref];
       const walks = route ? `<ul class="mar-menor-walks" aria-label="Kävelyreitit"><li><span>Lähtöpaikka: ${escape(route.origin.split(",")[0])}</span></li>${route.stops.map(([label, place])=>`<li><a href="${escape(walk(route.origin, place))}">${escape(label)}</a></li>`).join("")}</ul>` : "";
-      return `<article><h3>${title}</h3><p>${copy}</p>${walks}<a href="${escape(href)}" aria-label="${title} · ${local ? "näytä kartalla" : "alueen matkailutiedot"}">${local ? "Näytä kartalla →" : "Alueen matkailutiedot ↗"}</a></article>`;
-    }).join("")}</div>${hotelChoice(id)}${marMenor ? `<p class="small-note">Reittien lähtöpisteet tarkistettu 15.12.2026. Katso liikennöitsijän vuorot ja kaupan aukiolo omalle matkapäivällesi.</p><p><a class="choice-link winter-base-link" href="${marMenorPairRoute}">Vertaa Los Alcázaresia ja San Pedro del Pinataria</a></p><p><a href="/kohteet/la-manga-del-mar-menor/#mar-menor">La Manga – Mar Menorin ja Välimeren rannat kartalla</a></p>` : ""}</section>`;
+      return `<article><h3>${title}</h3><p>${copy}</p>${walks || areaWalks(id,index)}<a href="${escape(href)}" aria-label="${title} · ${local ? "näytä kartalla" : "alueen matkailutiedot"}">${local ? "Näytä kartalla →" : "Alueen matkailutiedot ↗"}</a></article>`;
+    }).join("")}</div>${hotelChoice(id)}${marMenor ? `${waterGuide(id)}<p class="small-note">Reittien lähtöpisteet tarkistettu 15.12.2026. Katso liikennöitsijän vuorot ja kaupan aukiolo omalle matkapäivällesi.</p><p><a class="choice-link winter-base-link" href="${marMenorPairRoute}">Vertaa Los Alcázaresia ja San Pedro del Pinataria</a></p><p><a href="/kohteet/la-manga-del-mar-menor/#mar-menor">La Manga – Mar Menorin ja Välimeren rannat kartalla</a></p>` : ""}</section>`;
 }
 
 export const months = [

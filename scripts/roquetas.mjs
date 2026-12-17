@@ -1,3 +1,4 @@
+import { areaWalks, routeHelp } from "./area-walks.mjs";
 import { hotelChoice } from "./expedia-links.mjs";
 const coast = [
   ["aguadulce", "Aguadulce", "Venesatama", 74],
@@ -31,14 +32,15 @@ export const roquetas = {
     </div>
     <div class="roq-grid">
       <figure>${coastMap}<figcaption>Rannikko pohjoisesta etelään. Valitse kohde kartalta. Kartta ei ole mittakaavassa.</figcaption></figure>
-      <div class="roq-areas">
+      <div>${routeHelp}<div class="roq-areas" data-places="roquetas">
         <article id="aguadulce"><h3><b>1</b>Aguadulce</h3>
-          <p>Valitse Aguadulce, jos haluat yhdistää päivän rannalla ja illallisen venesatamassa. Tarkista hotellin sijainti suhteessa <a href="https://www.google.com/maps/search/?api=1&amp;query=Puerto+Deportivo+de+Aguadulce+Almeria">Aguadulcen satamaan</a>. Santa Anan linna on etelämpänä, toisen sataman vieressä.</p></article>
+          <p>Valitse Aguadulce, jos haluat yhdistää päivän rannalla ja illallisen venesatamassa. Tarkista hotellin sijainti suhteessa <a href="https://www.google.com/maps/search/?api=1&amp;query=Puerto+Deportivo+de+Aguadulce+Almeria">Aguadulcen satamaan</a>. Santa Anan linna on etelämpänä, toisen sataman vieressä.</p>${areaWalks("roquetas",0)}</article>
         <article id="urba"><h3><b>3</b>Urbanización eli Urba</h3>
-          <p>Hyvä tukikohta ensimmäiselle lomalle, jos haluat sekä rannalle että bussilla Almeríaan. Etsi asuntoa <a href="/artikkelit/costa-de-almeria-ilman-autoa/#kartta-roquetas-de-mar-colon">Plaza de Colónin ympäriltä</a>. Mittaa matka pysäkille hotellin pääovelta, sillä rantakadun puolella ei aina ole sisäänkäyntiä.</p></article>
+          <p>Hyvä tukikohta ensimmäiselle lomalle, jos haluat sekä rannalle että bussilla Almeríaan. Etsi asuntoa <a href="/artikkelit/costa-de-almeria-ilman-autoa/#kartta-roquetas-de-mar-colon">Plaza de Colónin ympäriltä</a>. Mittaa matka pysäkille hotellin pääovelta, sillä rantakadun puolella ei aina ole sisäänkäyntiä.</p>${areaWalks("roquetas",1)}</article>
         <article id="playa-serena"><h3><b>4</b>Playa Serena</h3>
-          <p>Jos lähdet aamulla pitkälle rantakävelylle, valitse <a href="/artikkelit/costa-de-almeria-ilman-autoa/#kartta-roquetas-de-mar-serena">Playa Serena</a>. Ranta jatkuu Urbasta lounaaseen kohti luonnonsuojelualuetta. Talveksi kannattaa selvittää, mikä lähikauppa on auki myös lomakauden ulkopuolella.</p></article>
+          <p>Jos lähdet aamulla pitkälle rantakävelylle, valitse <a href="/artikkelit/costa-de-almeria-ilman-autoa/#kartta-roquetas-de-mar-serena">Playa Serena</a>. Ranta jatkuu Urbasta lounaaseen kohti luonnonsuojelualuetta. Talveksi kannattaa selvittää, mikä lähikauppa on auki myös lomakauden ulkopuolella.</p>${areaWalks("roquetas",2)}</article>
       </div>
+    </div>
     </div>
     ${hotelChoice("roquetas-de-mar")}
     <h2 id="nahtavyydet">Mitä tehdä Roquetas de Marissa?</h2>

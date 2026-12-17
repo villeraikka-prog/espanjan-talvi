@@ -1,3 +1,4 @@
+import { areaWalks, routeHelp } from "./area-walks.mjs";
 import { hotelChoice } from "./expedia-links.mjs";
 import { laMangaView } from "./costa-calida-map.mjs";
 
@@ -48,7 +49,7 @@ export const laManga = {
     </div><figcaption>Kartta © <a href="https://www.ign.es/wms-inspire/ign-base?service=WMS&amp;request=GetCapabilities">IGN / Sistema Cartográfico Nacional</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Rajaus ja merkinnät Espanjaopas.</figcaption></figure>
     <div><h2 id="majoitusalueet">Missä päin La Mangaa kannattaa asua?</h2>
     <p>Katso majoitusilmoituksesta Gran Vían kilometriluku. Se kertoo, kuinka pitkällä kannaksella asunto sijaitsee. Kilometriluku kasvaa etelästä pohjoiseen. Valitse kartalta numero tai avaa pysäkkikartta alueen nimestä.</p>
-    ${areas.map(([id,name,km,copy],i)=>`<article id="lm-${id}"><h3><span>${i+1}</span> <a href="${map}-${id}">${name} ↗</a></h3><strong>${km}</strong><p>${copy}</p></article>`).join("")}
+    ${routeHelp}<div data-places="manga">${areas.map(([id,name,km,copy],i)=>`<article id="lm-${id}"><h3><span>${i+1}</span> <a href="${map}-${id}">${name} ↗</a></h3><strong>${km}</strong><p>${copy}</p>${areaWalks("manga",i)}</article>`).join("")}</div>
     <a href="${map}">Avaa suurempi kartta ja pysäkkitiedot →</a>
     ${hotelChoice("la-manga-del-mar-menor")}</div>
   </section>
@@ -62,7 +63,7 @@ export const laManga = {
       <li>Etsi rannan nimi. Tarkista näytteen päivämäärä (<i lang="es">Fecha de muestreo</i>) ja tuore arvio (<i lang="es">Valoración provisional</i>). Vuosiluokitus voi koskea edellistä kautta.</li>
       <li>Vanha näyte ei kerro tämän päivän tilanteesta. Noudata rannalla olevia varoituksia, lippuja ja uimavalvojien ohjeita.</li></ol>
     </div>
-    <p class="small-note">Rantojen nimet ja kunnat tarkistettu 15.12.2026. Jos MurciaSalud ei avaudu, valitse rannan kohdalta NÁYADE. Kunta on valmiina. Hae kunnan rannat painikkeella <i lang="es">Buscar</i>. Tämän sivun <a href="#kuukausivertailu">merilämpötilat</a> kuvaavat Välimerta. Laguunin veden lämpötila voi poiketa niistä.</p>
+    <p class="small-note">Rantojen nimet ja kunnat tarkistettu 15.12.2026. <a href="https://canalmarmenor.carm.es/laguna/calidad-de-las-aguas-de-bano/">Katso myös Murcian aluehallinnon uimavesitiedot</a>. Jos MurciaSalud ei avaudu, valitse rannan kohdalta NÁYADE. Kunta on valmiina. Hae kunnan rannat painikkeella <i lang="es">Buscar</i>. Tämän sivun <a href="#kuukausivertailu">merilämpötilat</a> kuvaavat Välimerta. Laguunin veden lämpötila voi poiketa niistä.</p>
     <script type="module" src="/assets/la-manga.mjs"></script>
   </section>
   <section class="lm-base" aria-labelledby="lm-bus"><h2 id="lm-bus">La Mangaan ilman autoa</h2>

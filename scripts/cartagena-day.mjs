@@ -20,9 +20,9 @@ export const cartagenaDay = {
   introduction: "Cartagenan satamasta kävelet muutamassa minuutissa roomalaisen teatterin museolle. Kolmessa tunnissa ehdit myös vanhankaupungin kahviloihin. Jos jäät lounaalle, jatka Molineten kukkulalle katsomaan kaupunkia kattojen yltä.",
   html: `<section class="destination-profile-section ct-day" id="cartagena-paivassa" aria-labelledby="ct-title">
     <div class="section-heading"><p class="eyebrow">Costa Cálida · kävellen</p><h2 id="ct-title">Cartagena päivässä</h2>
-      <p>Molemmat reitit alkavat satamasta ja päättyvät sinne. Ajat sisältävät kävelyt ja tauot. Jos tulet bussilla, varaa lisäksi noin 20 minuuttia suuntaansa aseman ja sataman välille.</p>
+      <p>Molemmat kierrokset alkavat satamasta. Jos yövyt <a href="#majoitusalueet">Plaza de San Franciscon lähellä</a>, voit aloittaa aukion kahviloista ja kävellä Calle Mayoria pitkin satamaan. Ajat sisältävät kävelyt ja tauot. Jos tulet bussilla, varaa lisäksi noin 20 minuuttia suuntaansa aseman ja sataman välille.</p>
     </div>
-    <div class="ct-routes">
+    <div class="ct-routes" data-places="day">
       <article id="cartagena-3h">
         <p class="eyebrow">3 tuntia · pääsylippu 7 €</p>
         <h3>Satama, roomalainen teatteri ja vanhakaupunki</h3>

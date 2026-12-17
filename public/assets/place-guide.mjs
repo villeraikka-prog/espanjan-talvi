@@ -1,0 +1,55 @@
+const labels = {
+  "los-alcazares": ["Keskusta", "Los Narejos", "Río Nalón"],
+  "san-pedro-del-pinatar": ["Keskusta", "Lo Pagán", "Las Salinas"],
+  almeria: ["Keskusta", "El Zapillo", "Asema"],
+  almerimar: ["Satama", "Poniente", "Levante"],
+  roquetas: ["Aguadulce", "Urba", "Playa Serena"],
+  manga: ["Entremares", "Plaza Bohemia", "Satama"],
+  cartagena: ["Vanhakaupunki", "Satama", "Asemat"],
+  day: ["3 tuntia", "6 tuntia"],
+};
+
+// Keep every route readable in print, with no script, and via existing map anchors.
+for (const group of document.querySelectorAll("[data-places]")) {
+  const key = group.dataset.places;
+  const panels = [...group.querySelectorAll(":scope > article")];
+  const controls = document.createElement("div");
+  controls.className = "area-switch";
+  controls.setAttribute("role", "group");
+  controls.setAttribute("aria-label", key === "day" ? "Valitse retken kesto" : "Valitse majoitusalue");
+  const buttons = panels.map((panel, i) => {
+    panel.id ||= "alue-" + (i + 1);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = labels[key][i];
+    button.setAttribute("aria-controls", panel.id);
+    button.addEventListener("click", () => {
+      show(i);
+      if (panels.some(p => "#" + p.id === location.hash)) {
+        history.replaceState(history.state, "", "#" + panel.id);
+      }
+    });
+    controls.append(button);
+    return button;
+  });
+  function show(index) {
+    panels.forEach((panel, i) => {
+      panel.hidden = i !== index;
+      buttons[i].setAttribute("aria-pressed", String(i === index));
+    });
+  }
+  function reveal() {
+    const index = panels.findIndex(panel => "#" + panel.id === location.hash);
+    if (index < 0) return;
+    show(index);
+    controls.scrollIntoView({block:"start",behavior:"instant"});
+  }
+  group.before(controls);
+  group.classList.add("area-view");
+  group.setAttribute("aria-live","polite");
+  show(key === "san-pedro-del-pinatar" || key === "manga" || key === "roquetas" ? 1 : 0);
+  reveal();
+  window.addEventListener("hashchange", reveal);
+  window.addEventListener("beforeprint", () => panels.forEach(panel => panel.hidden = false));
+  window.addEventListener("afterprint", () => show(buttons.findIndex(b => b.getAttribute("aria-pressed") === "true")));
+}

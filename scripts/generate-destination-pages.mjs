@@ -266,7 +266,9 @@ function renderHead({ title, description, canonical, breadcrumb, image, monthCom
   const monthAssets = monthComparison ? `
     <link rel="stylesheet" href="/assets/destination-month-comparison.css">
     <script type="module" src="/assets/destination-month-comparison.mjs"></script>
-    <script type="module" src="/assets/weather-view.mjs"></script>` : "";
+    <script type="module" src="/assets/weather-view.mjs"></script>
+    <script type="module" src="/assets/place-guide.mjs"></script>
+    <link rel="stylesheet" href="/assets/place-guide.css">` : "";
   return `<!doctype html>
 <html lang="fi">
   <head>
