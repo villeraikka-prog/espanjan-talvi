@@ -1841,6 +1841,26 @@ for (const id of DESTINATION_STATIONS.keys()) {
 for (const id of ["comparison-clear", "comparison-selected", "comparison-switch", "shared-station", "pair-advice"]) {
   assert.ok(comparison.includes(`id="${id}"`), `Missing comparison control ${id}`);
 }
+// A refundable deposit changes cash flow only. Common home costs cancel out.
+import { winterCost } from "../public/assets/winter-cost.mjs";
+const winterExample = {months:3,people:2,monthly:148000,once:76000,fixed:70000,saved:60000,deposit:85000,rate:10};
+const winterResult = winterCost(winterExample);
+assert.deepEqual([winterResult.trip,winterResult.home,winterResult.normal,winterResult.extra,winterResult.perPerson,
+  winterResult.budget,winterResult.upfront],[520000,210000,390000,340000,170000,782000,379000]);
+for (const months of [1,2,3,4,5,6]) {
+  const x = winterCost({...winterExample,months,people:1,deposit:0,fixed:0,rate:0});
+  const y = winterCost({...winterExample,months});
+  assert.equal(x.extra,y.extra);
+  assert.equal(y.total-y.normal,y.extra);
+  assert.equal(y.upfront-x.upfront,155000);
+  assert.equal(x.perPerson,x.extra);
+}
+assert.equal(winterCost({...winterExample,saved:200050}).extra,-80150);
+assert.equal(winterCost({...winterExample,monthly:0,once:0,saved:1}).perPerson,-2);
+assert.equal(winterCost({...winterExample,monthly:0,once:1,rate:50}).reserve,1);
+for (const fields of [{fixed:-1},{saved:NaN},{months:7},{rate:51},{people:0},{monthly:1.5}]) {
+  assert.throws(()=>winterCost({...winterExample,...fields}), RangeError);
+}
 const sampleHtml = readFileSync(path.join(publicRoot,"budjetti/index.html"),"utf8");
 const samples = [...sampleHtml.matchAll(/<article data-months="(\d)" data-people="(\d)">([\s\S]*?)<\/article>/g)];
 assert.equal(samples.length,4);

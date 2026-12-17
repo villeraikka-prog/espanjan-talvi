@@ -1,3 +1,4 @@
+import { mountWinter } from "./winter-cost.mjs";
 import { trips } from "./trip-data.mjs";
 import { transferKey, validTransfer } from "./offers.mjs";
 
@@ -101,15 +102,28 @@ if (typeof document !== "undefined") {
       if (location.hash==="#budget-form") form.scrollIntoView();
     }
     const prompt = byId("replace-sample");
+    const winter = mountWinter(form,amounts);
+    const demo = byId("winter-demo");
+    demo.hidden = false;
+    demo.onclick = () => {
+      if ([...amounts, ...winter.inputs,deposit,limit].some(hasAmount) && !confirm("Korvataanko laskurin tiedot kolmen kuukauden esimerkillä?")) return;
+      form.reset();
+      winter.clearAlt();
+      byId("home-fixed").value = "700";
+      byId("home-saved").value = "600";
+      applySample(byId("budget-example").closest("article"));
+    };
     let pending;
     function applySample(card) {
       prompt.hidden = true;
+      winter.trackOffers([]);
       byId("stay-months").value = card.dataset.months;
       byId("travellers").value = card.dataset.people;
       for (const row of card.querySelectorAll("[data-field]")) {
         byId(row.dataset.field).value = row.textContent.replace(/[^0-9,]/g,"");
       }
       byId("contingency").value = "0";
+      winter.sync();
       invalidate();
       form.requestSubmit();
     }
@@ -119,7 +133,7 @@ if (typeof document !== "undefined") {
       button.addEventListener("click",()=>{
         if (!amounts.some(hasAmount) && byId("contingency").value==="0") return applySample(card);
         pending = card;
-        prompt.querySelector("p").textContent = card.querySelector("h3").textContent + " – korvataanko kulut, kesto, matkustajamäärä ja puskuri? Budjettiraja ja vakuus säilyvät.";
+        prompt.querySelector("p").textContent = card.querySelector("h3").textContent + " – korvataanko kulut, kesto, matkustajamäärä ja puskuri? Budjettiraja, vakuus, Suomen menot ja B:n omat luvut säilyvät.";
         prompt.hidden = false;
         prompt.querySelector("button").focus();
       });
@@ -129,7 +143,7 @@ if (typeof document !== "undefined") {
       prompt.hidden = true;
       pending.querySelector("button").focus();
     };
-    const hasAmount = input => input.value.trim() !== "";
+    function hasAmount(input) { return input.value.trim() !== ""; }
     const validateAmount = input => {
       const valid = !hasAmount(input) || (/^[0-9]+(?:[.,][0-9]{1,2})?$/.test(input.value.trim()) && readValue(input) <= 10000000);
       input.setCustomValidity(valid ? "" : "Anna summa väliltä 0–10 000 000 € enintään kahden desimaalin tarkkuudella. Esimerkiksi 850,50.");
@@ -148,7 +162,7 @@ if (typeof document !== "undefined") {
       result.hidden = true;
       error.hidden = true;
       notice.textContent = "";
-      [...amounts,limit,deposit].forEach(validateAmount);
+      [...amounts,limit,deposit,...winter.inputs].forEach(validateAmount);
       if (!form.reportValidity()) return;
       const missing = amounts.filter(input => !hasAmount(input));
       if (missing.length === amounts.length) {
@@ -197,7 +211,8 @@ if (typeof document !== "undefined") {
           " sisältää ensimmäisen kuukauden menot, kaikki kertakulut ja vakuuden (" + money.format(readValue(deposit)) +
           "). Puskuri ei sisälly summaan. Tarkista maksuaikataulu sopimuksesta.";
         byId("rent-change").textContent = `Jos vuokra nousee 100 €/kk, koko matkan budjetti kasvaa puskurin kanssa ${money.format(plan.extra)}.`;
-        byId("budget-result").querySelector("h2").textContent = hasAmount(rent) ? "Budjettisi" : "Kulut ilman vuokraa";
+        byId("budget-result").querySelector("h2").textContent = hasAmount(rent) ? "Matkabudjetin erittely" : "Kulut ilman vuokraa";
+        winter.render();
         result.hidden = false;
         result.focus();
       } catch {
@@ -227,7 +242,26 @@ if (typeof document !== "undefined") {
         close();
         document.getElementById("stay-months").focus();
       });
-      if (validTransfer(offer)) {
+      if (Array.isArray(offer) && offer.length === 2 && offer.every(validTransfer) && offer[0].months === offer[1].months) {
+        info.textContent = offer.map((o,i) => `${i ? "B" : "A"} · asunto ${["A","B","C"].includes(o.letter) ? o.letter : i+1}, ${money.format((o.rent+o.utilities+o.internet)/100)}/kk, kertamaksut ${money.format(o.once/100)}, vakuus ${money.format((o.deposit ?? 0)/100)}.`).join(" ") +
+          ` Kesto ${offer[0].months} kk. Tarjoukset korvaavat asumiskulut, vakuudet ja muut kertakulut. Täytä yhteiset menot kerran.`;
+        accept.textContent = "Käytä molempia tarjouksia";
+        accept.onclick = () => {
+          winter.clearAlt();
+          winter.trackOffers(offer);
+          byId("winter-two").checked = true;
+          byId("stay-months").value = String(offer[0].months);
+          offer.forEach((o,i) => {
+            for (const [name,n] of Object.entries({rent:o.rent,utilities:o.utilities,internet:o.internet,deposit:o.deposit ?? 0,"oneoff-other":o.once})) {
+              byId((i ? "alt-" : "") + name).value = String(n/100).replace(".",",");
+            }
+          });
+          close();
+          winter.sync();
+          invalidate();
+          form.requestSubmit();
+        };
+      } else if (validTransfer(offer)) {
         const { months, rent, utilities, internet, once } = offer;
         info.textContent = `${months} kk · asuminen ${money.format((rent + utilities + internet) / 100)}/kk ja kertakulut ${money.format(once / 100)}. Vakuus ${money.format((offer.deposit ?? 0)/100)} siirtyy erikseen ja korvaa aiemman vakuuden. Tarjous korvaa keston, vuokran, sähkön, veden ja lämmityksen, internetin ja puhelimen sekä muut kertakulut. Muut kentät säilyvät.`;
         accept.addEventListener("click", () => {
@@ -250,7 +284,7 @@ if (typeof document !== "undefined") {
 
     form.addEventListener("reset", () => {
       notice.textContent = "";
-      [...amounts,limit,deposit].forEach(input => input.setCustomValidity(""));
+      [...amounts,limit,deposit,...winter.inputs].forEach(input => input.setCustomValidity(""));
       prompt.hidden = true;
       result.hidden = true;
       error.hidden = true;

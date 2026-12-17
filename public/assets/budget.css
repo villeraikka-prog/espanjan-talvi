@@ -34,3 +34,70 @@
 }
 .page-hero .page-date a {color:#fff3cb;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2em}
 #budget-place:not([hidden]) {padding:.75rem;background:#fffdf8;border-left:3px solid var(--ochre)}
+
+.winter-story {
+  margin:2rem auto; display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.2rem,4vw,3rem);
+  align-items:center; color:#0a3440;
+}
+.winter-story h2 { font-size:clamp(1.85rem,3vw,2.4rem); margin:0 0 .85rem }
+.winter-story a { display:block; padding:.7rem 0; font-weight:650 }
+.winter-story .button { white-space:normal; line-height:1.35; min-height:48px }
+.winter-receipt {
+  background:linear-gradient(120deg,#082d3b,#104c51); color:#fff; border-radius:1rem;
+  padding:clamp(1rem,3vw,2rem); font-variant-numeric:tabular-nums;
+}
+.winter-receipt h3 { font:500 1.55rem Georgia,serif; color:#ffd38b; margin:0 }
+.winter-receipt dl div { display:flex; gap:.75rem; align-items:baseline; justify-content:space-between; border-bottom:1px solid #ffffff36; padding:.55rem 0; line-height:1.35 }
+.winter-receipt dd { margin:0; white-space:nowrap; font-weight:650 }
+.winter-receipt dl div:last-child { padding-top:1rem; border:0; font-size:1.2rem; color:#ffd38b }
+.winter-receipt small { color:#e4f3ef }
+#budget-form :is(.winter-alt,#budget-notice,.winter-restore,#winter-feedback) { grid-column:1/-1 }
+#budget-form :is(fieldset,.budget-intro,.winter-alt,.budget-result) { border-radius:14px; min-width:0 }
+#budget-form .home-costs { grid-template-columns:repeat(2,minmax(0,1fr)); background:#edf5f1 }
+#budget-form .home-costs p { grid-column:1/-1 }
+#budget-form .field-help { font-size:.88rem; font-weight:400; line-height:1.45 }
+.winter-alt { padding:1.1rem; color:#fff; background:#0b3640; margin:.8rem 0 }
+.winter-alt > label { display:flex; align-items:center; gap:.75rem; font-size:1.07rem; font-weight:650; line-height:1.4; cursor:pointer; min-height:44px }
+.winter-alt input[type=checkbox] { margin:0; width:24px; height:24px; flex:none; accent-color:#ffce86 }
+#winter-fields p { color:#e4f3ef; margin:.65rem 0 1rem; max-width:76ch }
+.winter-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem }
+.winter-grid label { display:flex; flex-direction:column; justify-content:space-between; gap:.3rem; line-height:1.35 }
+.winter-grid :is(input,select) { width:100%; min-width:0; padding:.55rem; min-height:46px; background:white; color:#0b3640; border:1px solid #78918b; border-radius:.4rem }
+#winter-summary { padding-bottom:1.5rem; border-bottom:1px solid #a7c7bd; margin-bottom:2rem }
+#winter-summary h2 { font-size:clamp(1.85rem,4vw,2.55rem); margin-bottom:.75rem }
+#winter-summary p { max-width:74ch; line-height:1.5 }
+#winter-summary .winter-verdict { background:#0b3640; color:white; padding:1rem; border-radius:.7rem; max-width:none; font-weight:600 }
+.winter-ledger { background:#fffefa; border-radius:.7rem; padding:.45rem 1rem; margin-bottom:1rem; font-variant-numeric:tabular-nums }
+.winter-ledger > div { display:grid; grid-template-columns:1fr minmax(0,36%); gap:.45rem; line-height:1.35; align-items:center; padding:.72rem .3rem; border-bottom:1px solid #d5ded7 }
+.winter-ledger.two > div { grid-template-columns:1.4fr 1fr 1fr }
+.winter-ledger > div:last-child { border-bottom:0 }
+.winter-ledger strong { text-align:right; overflow-wrap:anywhere }
+.winter-ledger .winter-head { font-weight:700; color:#0a494c }
+.winter-ledger .winter-delta { background:#ffdfaa; font-weight:700; padding:.9rem .65rem; border-radius:.35rem; font-size:1.08rem; color:#102f36 }
+.winter-ledger small { color:#426260; font-weight:500; margin-right:.25rem }
+.winter-shift { margin:1.2rem 0; padding-block:1rem; border-block:1px solid #b2cdc4 }
+#winter-summary .winter-shift h3 { margin:.25rem 0 .75rem }
+#winter-summary .winter-shift p { margin:.6rem 0 0 }
+:is(#winter-summary,.winter-restore) button { display:inline-block; min-height:46px; padding:.55rem .85rem; margin:0 .4rem .5rem 0; border:1px solid #6c9893; border-radius:.55rem; color:#0b3640; background:#fffefa; cursor:pointer; font-weight:650 }
+:is(#winter-summary,.winter-restore) button:hover { background:#ffdfaa }
+#winter-summary button[aria-pressed=true] { color:white; background:#0b3640 }
+#winter-summary [role=status]:empty,#winter-feedback:empty { display:none }
+.winter-restore span { display:block; margin-bottom:.6rem }
+@media(max-width:760px) {
+  .winter-story,#budget-form .home-costs { grid-template-columns:minmax(0,1fr); gap:.85rem }
+  .winter-ledger { padding:.3rem .6rem }
+  .winter-ledger > div,.winter-ledger.two > div { grid-template-columns:1fr 1fr; font-size:.97rem }
+  .winter-ledger span { grid-column:1/-1 }
+  .winter-ledger strong { text-align:left }
+  .winter-ledger.two strong:last-child { text-align:right }
+  #winter-summary .winter-shift button { font-size:.93rem; padding:.4rem .48rem }
+}
+@media print {
+  body:has(#budget-result:not([hidden])) :is(.site-header,footer,main > :not(#budget-form),#budget-form > :not(#budget-result),#budget-result > :not(#winter-summary),#winter-summary button,#winter-summary > small,#winter-summary [role=status]) { display:none!important }
+  body:has(#budget-result:not([hidden])) :is(main,#budget-form,#budget-result,#winter-summary,.winter-ledger) { display:block; padding:0; margin:0; border:0; background:white; color:black; font-size:10pt; width:100% }
+  #winter-summary .winter-verdict { background:white; color:black; padding:0 }
+  .winter-ledger > div { padding:4pt; break-inside:avoid }
+  .winter-ledger.two > div { grid-template-columns:1.4fr 1fr 1fr }
+  .winter-ledger span { grid-column:auto }
+  .winter-shift { display:none }
+}

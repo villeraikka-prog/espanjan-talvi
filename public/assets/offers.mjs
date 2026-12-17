@@ -80,6 +80,9 @@ function mount(form) {
     const active = [];
     warning.hidden = true;
     results.replaceChildren();
+    const pairs = form.querySelector("#offer-pairs");
+    pairs.replaceChildren();
+    pairs.hidden = true;
     for (const [i, { inputs, status }] of groups.entries()) {
       const values = Object.fromEntries(fields.map((key, j) => [key, inputs[j].value]));
       const q = quote(values, months);
@@ -101,6 +104,27 @@ function mount(form) {
       : active.length === 1 ? `Asunto ${winners[0]} · ${months} kk yhteensä ${money(lowest)}. Täytä toinen tarjous nähdäksesi hintaeron.`
       : `${months} kk · ${winners.length > 1 ? "Sama alin hinta" : "Edullisin asunto"} ${winners.join(" ja ")} · ${money(lowest)}`;
     if (!complete) return;
+    if (active.length >= 2) {
+      pairs.hidden = false;
+      pairs.append(make("h3","Mitä talvi maksaisi näissä asunnoissa?"));
+      pairs.append(make("p","Valitse pari ja lisää budjettiin matkat, arjen kulut ja Suomessa jatkuvat menot."));
+      for (const [i,a] of active.entries()) {
+        for (const b of active.slice(i+1)) {
+          const button = make("button",`Vie ${a.letter} ja ${b.letter} budjettiin`);
+          button.type = "button";
+          button.onclick = () => {
+            try {
+              sessionStorage.setItem(transferKey, JSON.stringify([a,b].map(r=>({...r.transfer,letter:r.letter}))));
+              location.assign("/budjetti/#vuokratarjous");
+            } catch {
+              warning.hidden = false;
+              warning.textContent = "Siirto ei onnistu tässä selaimessa. Syötä summat budjettilaskuriin käsin.";
+            }
+          };
+          pairs.append(button);
+        }
+      }
+    }
     for (const row of active) {
       const card = document.createElement("article");
       const best = active.length > 1 && row.total === lowest;
