@@ -1,3 +1,4 @@
+import { seasons } from "../public/assets/weather-match.mjs";
 import { leaders, warmYear } from "./warm-year.mjs";
 import { compareTransfer } from "../public/assets/transfer.mjs";
 import { swimStart } from "../public/assets/month-window.mjs";
@@ -1916,7 +1917,7 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
   }
   for (const id of ["trip-air","trip-heat","trip-water","trip-rain"]) assert.ok(planner.includes(`for="${id}"`));
   for (const month of [1,5,8,12]) for (const duration of ["week","3"]) {
-    const allowed = start => trips.filter(t=>Array.from({length:Number(duration)||1},(_,i)=>t.year[(start-1+i)%12])
+    const allowed = start => trips.filter(t=>t.id!=="murcia" && Array.from({length:Number(duration)||1},(_,i)=>t.year[(start-1+i)%12])
       .every(([day,,sea,mm])=>day>=18 && day<=28 && sea>=16 && mm<=40));
     const {matches,alternatives} = ranking({month,duration,air:18,heat:28,water:16,rain:40});
     assert.deepEqual(matches.map(r=>r.place.id).sort(),allowed(month).map(t=>t.id).sort());
@@ -1926,6 +1927,25 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
       if (next) assert.equal(alternatives[0].count,allowed(next).length);
     }
   }
+  const wishes = {city:"kaikki",air:22,heat:28,water:0,rain:0};
+  assert.equal(seasons(trips,{...wishes,air:30}),null);
+  const fitting = p => seasons(trips,p).filter(m=>m.matches.length).map(m=>m.index+1);
+  assert.deepEqual(fitting({...wishes,city:"alicante"}),[5,6,10]);
+  assert.deepEqual(fitting({...wishes,city:"alicante",water:22}),[10]);
+  assert.deepEqual(fitting({...wishes,city:"murcia",water:16}),[]);
+  for (const p of [wishes,{...wishes,air:0,heat:0,water:22},{...wishes,water:18,rain:30}]) {
+    const months = seasons(trips,p);
+    assert.equal(months.length,12);
+    for (const {index,rows,matches} of months) {
+      assert.equal(rows.length,24);
+      const expected = trips.filter(t=>{
+        const [day,,water,rain] = t.year[index];
+        return day>=p.air && (!p.heat || day<=p.heat) && (!p.water || (t.id!=="murcia" && water>=p.water)) && (!p.rain || rain<=p.rain);
+      }).map(t=>t.id).sort();
+      assert.deepEqual(matches.map(r=>r.place.id).sort(),expected);
+      assert.deepEqual(ranking({...p,month:index+1,duration:"1"}).matches.map(r=>r.place.id).sort(),expected);
+    }
+  }
   const winter = ranking({ month: 11, duration: "week", water: 22 });
   assert.equal(winter.matches.length, 0);
   assert.equal(winter.failWater, 24);
@@ -1933,7 +1953,7 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
   assert.equal(winter.alternatives[0].start, trips[0].year.findIndex((_,m) => trips.some(t => t.year[m][2] >= 22)) + 1);
   assert.equal(ranking({ duration: "6", air: 30, water: 26 }).alternatives.length, 0);
   const sep = ranking({ month: 9, duration: "fortnight", air: 24, water: 22 });
-  assert.deepEqual(sep.matches.map(r=>r.place.id).sort(), trips.filter(t=>t.year[8][0]>=24 && t.year[8][2]>=22).map(t=>t.id).sort());
+  assert.deepEqual(sep.matches.map(r=>r.place.id).sort(), trips.filter(t=>t.id!=="murcia" && t.year[8][0]>=24 && t.year[8][2]>=22).map(t=>t.id).sort());
   const sample = [trips[0], { ...trips[0], name: "Halvempi", rent: trips[0].rent - 2 }];
   assert.equal(rankDestinations(sample, { ...criteria, cost: 4 }).matches[0].place.name, "Halvempi");
   const stops = sunMapPage.match(/<ol class="c1-stops">([\s\S]*?)<\/ol>/)?.[1];

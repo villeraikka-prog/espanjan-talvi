@@ -83,6 +83,7 @@ export function seaCalendar(destinations, stations, escapeHtml, photoById) {
           </section>
         </article>
         <aside class="article-rail"><nav aria-label="Suunnittele matkaa"><p class="eyebrow">Matkan suunnittelu</p><ul>
+          <li><a href="/artikkelit/milloin-espanjaan/?kohde=kaikki&amp;water=22&amp;air=0&amp;heat=0#saakalenteri">Milloin meri on vähintään 22-asteinen? Vertaa myös ilmaa ja sateita</a></li>
           <li><a href="/artikkelit/milloin-espanjaan/#lampimimmat">Missä päivät ja yöt ovat lämpimimmät?</a></li>
           <li><a href="/artikkelit/costa-blanca-vai-aurinkorannikko/">Costa Blanca vai Aurinkorannikko?</a></li>
           <li><a href="/artikkelit/costa-de-almeria-ilman-autoa/">Costa de Almería ilman autoa</a></li>

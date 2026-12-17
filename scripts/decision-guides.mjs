@@ -91,7 +91,7 @@ ${g.month===4 ? `    <section class="guide-block april-dates" id="paasiainen">
 ` : ""}    <section class="decision-story" id="uinti"><div><h2>Voiko meressä uida?</h2><p>${g.swim}</p>
     ${link(`/meriveden-lampotila-espanjassa/#haku-${g.month}`,"Vertaa 24 kohteen merivettä")}</div>
     <aside><h3>Entä jos loma siirtyy?</h3><p>${g.nextText}</p>${next}</aside></section>
-    <nav class="season-next" aria-label="Suunnittele matkaa">${months.filter(m=>m!==g && m.month!==g.next).map(toGuide).join("")}<a href="/artikkelit/milloin-espanjaan/#lampimimmat">Lämpimimmät kohteet kuukausittain</a>
+    <nav class="season-next" aria-label="Suunnittele matkaa">${months.filter(m=>m!==g && m.month!==g.next).map(toGuide).join("")}<a href="/artikkelit/milloin-espanjaan/?kohde=kaikki&amp;kk=${g.month}#saakalenteri">Vertaa koko vuotta omilla säätoiveilla</a><a href="/artikkelit/milloin-espanjaan/#lampimimmat">Lämpimimmät kohteet kuukausittain</a>
     ${g.month === 4 ? link("/artikkelit/espanja-syyskuussa/","Entä uintiloma syyskuussa?") : link(`/talvehtiminen-espanjassa/?kuukausi=${g.month}#talvivertailu`,"Vertaa 24 talvikohdetta")}</nav>`;
 }
 

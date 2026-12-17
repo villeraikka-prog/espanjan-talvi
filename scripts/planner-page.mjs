@@ -38,7 +38,7 @@ export function plannerContent(photos, escapeHtml) {
               ${field("trip-rain","Sadetta enintään",options([[0,"Ei ylärajaa"],...[10,20,30,40,50,60,80,100].map(t=>[t,t+" mm/kk"])]))}
             </div>
             <p id="weather-count" role="status"></p>
-            <p class="small-note">Vertailu perustuu pitkän ajan kuukausikeskiarvoihin. Päivälämpötila tarkoittaa päivän ylintä lämpötilaa. Sademäärä kertoo, paljonko kuukaudessa sataa, ei sadepäivien määrää.</p>
+            <p class="small-note">Vertailu perustuu pitkän ajan kuukausikeskiarvoihin. Päivälämpötila tarkoittaa päivän ylintä lämpötilaa. Sademäärä ei kerro sadepäivien määrää. Meriveden alaraja rajaa sisämaan Murcian pois.</p>
           </fieldset>
           <fieldset class="trip-interests"><legend>Mitä muuta arvostat?</legend>
             ${[["beach","Rannat ja luonto"],["walk","Käveltävyys"],["city","Museot ja nähtävyydet"],["food","Ravintolat ja ostokset"],["evening","Iltaelämä"]].map(([id,name])=>`<label for="wish-${id}"><input type="checkbox" id="wish-${id}" value="${id}"> ${name}</label>`).join("")}
@@ -79,7 +79,7 @@ export function plannerContent(photos, escapeHtml) {
             <h3>Missä viettäisin talven?</h3>
             <p>Jos kävely rannalla kuuluu jokaiseen aamuun, vertaa <a href="/kohteet/almerimar/">Almerimarin satamaa</a> ja <a href="/kohteet/los-alcazares/">Los Alcázaresin rantapromenadia</a>. Jos kaipaat enemmän kaupunkielämää, tutustu <a href="/kohteet/almeria/">Almeríaan</a>. Talveksi kannattaa selvittää myös asunnon lämmitys ja ilta-auringon suunta.</p>
             <h3>Milloin kannattaa lähteä rantalomalle?</h3>
-            <p>Jos lähtöaika on vielä avoin, <a href="/artikkelit/milloin-espanjaan/">vertaa Espanjan matkakuukausia</a>. Jos lämpimässä meressä uiminen ratkaisee, kokeile haussa syyskuuta ja vähintään 22-asteista vettä. Vertaa tulosta toukokuuhun. <a href="/meriveden-lampotila-espanjassa/">Merivesikalenterissa</a> voit selata kaikkia kuukausia rinnakkain.</p>
+            <p>Jos lähtöaika on vielä avoin, <a href="/artikkelit/milloin-espanjaan/?kohde=kaikki#saakalenteri">etsi säätoiveisiisi sopivat kuukaudet</a>. Jos lämpimässä meressä uiminen ratkaisee, kokeile haussa syyskuuta ja vähintään 22-asteista vettä. Vertaa tulosta toukokuuhun. <a href="/meriveden-lampotila-espanjassa/">Merivesikalenterissa</a> voit selata kaikkia kuukausia rinnakkain.</p>
           </section>
           <section id="pisteytys"><h2>Miten kohdevalitsin toimii?</h2>
             <p>Viikon ja kahden viikon matkoilla vertaamme lähtökuukauden keskiarvoja. Pidemmillä matkoilla jokaisen kuukauden on täytettävä kaikki säärajat. Näet päivälämpötilojen vaihteluvälin, viileimmän kuukauden meriveden lämpötilan ja sateisimman kuukauden sademäärän. Yksittäisen lomaviikon sää voi poiketa keskiarvoista.</p>

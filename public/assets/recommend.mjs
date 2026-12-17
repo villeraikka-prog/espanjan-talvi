@@ -21,7 +21,7 @@ export function rankDestinations(data, prefs) {
     const goodHeat = !prefs.heat || maxDay <= prefs.heat;
     const goodRain = !prefs.rain || maxRain <= prefs.rain;
     const goodDay = minDay >= air;
-    const goodSea = minSea >= water;
+    const goodSea = minSea >= water && (!water || place.id !== "murcia");
     const factors = [];
     function add(label, value, weight, text) {
       factors.push({ label, value, weight, text });

@@ -1,4 +1,4 @@
-.article-quick-guide:has(#lampimimmat) {max-width:60rem}
+.article-quick-guide:has(#lampimimmat) {max-width:none}
 #lampimimmat {--pine:#103f43;scroll-margin-top:5rem}
 #lampimimmat :is(h2,p) {max-width:none}
 #lampimimmat .warm-picker {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0;padding:0;border:0;margin:1.2rem 0;gap:.45rem}
@@ -39,3 +39,70 @@
  .warm-year summary::after {grid-row:1/3;grid-column:3}
  .warm-picker label {font-size:.94rem}
 }
+
+/* Annual weather calendar */
+#saakalenteri { scroll-margin-top:1.5rem; color:#103c42; margin-bottom:2.5rem; min-width:0 }
+#saakalenteri h2 { margin-top:0; text-wrap:balance }
+#saakalenteri p { max-width:76ch; line-height:1.5 }
+#saakalenteri :is(button,select) { font:600 1rem/1.3 "Segoe UI",system-ui,sans-serif; cursor:pointer; min-height:46px; border-radius:.6rem; padding:.55rem .72rem; color:#103c42; border:1px solid #76968f; background:#fffefa }
+#saakalenteri :is(button,select,a,input):focus-visible { outline:3px solid #b84815; outline-offset:3px; box-shadow:0 0 0 3px white }
+.year-controls { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); align-items:end; gap:.85rem 1.2rem; background:linear-gradient(120deg,#092d39,#104c51); padding:clamp(.85rem,2vw,1.55rem); border-radius:1rem; color:white }
+.year-controls label { display:grid; font-size:.94rem; font-weight:600; gap:.4rem; line-height:1.3; min-width:0 }
+#saakalenteri select { width:100%; min-width:0 }
+#saakalenteri select[aria-invalid=true] { outline:3px solid #ffb774 }
+#saakalenteri .year-presets { display:flex; flex-wrap:wrap; gap:.5rem }
+#saakalenteri .year-presets button { flex:auto; background:transparent; color:white; border-color:#93b6b6; font-size:.9rem; padding:.5rem }
+#saakalenteri .year-presets button:hover { background:#235962 }
+#saakalenteri .year-presets button[aria-pressed=true] { color:#082d3b; background:#ffd38b; border-color:#ffd38b }
+.year-fields { grid-column:1/-1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; align-items:end }
+.year-controls .year-car { display:flex; gap:.6rem; align-items:center; min-height:44px; cursor:pointer }
+.year-car input { margin:0; flex:none; width:21px; height:21px; accent-color:#ffcf80 }
+#saakalenteri #year-hint { font-size:.88rem; color:#d5ede9; margin:0; align-self:center }
+#saakalenteri #year-status { font:500 clamp(1.45rem,3vw,2rem)/1.22 Georgia,serif; margin:1.2rem 0 .45rem; text-wrap:pretty }
+#year-key,#year-source { font-size:.93rem; color:#395752 }
+#year-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.52rem; margin:.8rem 0 1.1rem }
+#saakalenteri #year-grid button { display:grid; justify-items:center; gap:.3rem; padding:.75rem .1rem; background:#fffdf8; border:1px solid #b6c8c0; font-size:.95rem; font-variant-numeric:tabular-nums }
+#saakalenteri #year-grid button[data-level="1"] { background:#d8eee5 }
+#saakalenteri #year-grid button[data-level="2"] { background:#a6d9cd }
+#saakalenteri #year-grid button[data-level="3"] { background:#176766; color:white }
+#saakalenteri #year-grid button[data-level="4"] { background:#0b414d; color:white }
+#saakalenteri #year-grid button[aria-pressed=true] { outline:3px solid #ac521c; outline-offset:1px }
+#saakalenteri #year-grid button:hover,#saakalenteri #year-grid button:focus-visible { text-decoration:underline; text-underline-offset:.2em; box-shadow:inset 0 0 0 3px #f4ba58 }
+#year-detail { border-left:4px solid #c68030; padding:clamp(.8rem,2vw,1.25rem); background:#fffefa; border-radius:0 .8rem .8rem 0 }
+#saakalenteri #year-detail h3 { margin:0 0 .75rem; font:500 1.55rem/1.2 Georgia,serif; color:#103f43 }
+#year-detail a,#year-share { display:inline-flex; min-height:44px; align-items:center; font-weight:650; line-height:1.4; margin-right:1rem }
+#year-detail > a { display:flex }
+#saakalenteri .year-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0; gap:.45rem; padding:.65rem; background:#e2efea; border-radius:.55rem; font-variant-numeric:tabular-nums }
+.year-stats dd { margin:0; font-weight:650; white-space:nowrap; color:#0a3942 }
+.year-stats dt { font-size:.88rem; color:#345657 }
+#saakalenteri #year-detail p { margin:.6rem 0 0 }
+.year-places > div { display:grid; grid-template-columns:1fr 2.4fr auto; align-items:center; padding:.6rem 0; gap:.75rem; border-top:1px solid #d5ded7 }
+.year-places a { margin:0; overflow-wrap:anywhere }
+.year-actions,.year-next { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-top:.8rem }
+#saakalenteri #year-source { margin:.75rem 0 }
+#saakalenteri :is(.year-places button,#year-share) { font-size:.93rem }
+#saakalenteri #year-detail button:hover,#saakalenteri #year-share:hover { background:#e2efea }
+@media(max-width:850px) {
+  .year-controls { grid-template-columns:1fr; gap:.6rem }
+  .year-fields { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem }
+  .year-places > div { grid-template-columns:1fr auto; gap:.4rem }
+  .year-places .year-stats { grid-column:1/-1; grid-row:2 }
+  #year-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+}
+@media(max-width:520px) {
+  .article-quick-guide:has(#saakalenteri) { padding:.75rem }
+  #year-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem }
+  #saakalenteri #year-grid button { font-size:.89rem; padding:.55rem .05rem }
+  #saakalenteri .year-presets { display:grid; grid-template-columns:1fr 1fr; gap:.4rem }
+  #saakalenteri .year-presets button { font-size:.86rem; padding:.4rem .24rem }
+  .year-controls label { font-size:.87rem }
+  #saakalenteri select { padding:.4rem .25rem }
+  #saakalenteri .year-stats { grid-template-columns:1fr 1fr; gap:.55rem; line-height:1.35 }
+  #saakalenteri .year-places button { max-width:7rem; font-size:.85rem; padding:.4rem }
+  #year-detail .year-places a { margin:0; font-size:.96rem }
+}
+@media(max-width:355px) {
+  #saakalenteri #year-grid button { font-size:.8rem }
+  .year-fields label { font-size:.81rem }
+}
+@media print { .year-controls,.year-actions,#year-detail button { display:none } }

@@ -156,7 +156,7 @@ function showResults(jump) {
     const limits = [
       [failAir,"Päivisin alle "+prefs.air+" °C"],
       [failHeat,"Päivisin yli "+prefs.heat+" °C"],
-      [failWater,"Merivesi alle "+prefs.water+" °C"],
+      [failWater,"Merivesi alle "+prefs.water+" °C tai sisämaakohde"],
       [failRain,"Sadetta yli "+prefs.rain+" mm/kk"]
     ].filter(([n])=>n);
     const list = make("ul");
@@ -269,6 +269,15 @@ document.addEventListener("travel:favorites",()=>plan(true));
 document.addEventListener("travel:state",e=>updateNotice(e.detail));
 function restore() {
   setup();
+  const calendar = new URLSearchParams(location.search);
+  if (weatherFields.every(f=>[...f.options].some(o=>o.value===calendar.get(f.id.slice(5))))) {
+    for (const field of weatherFields) field.value = calendar.get(field.id.slice(5));
+    if (calendar.get("auto")==="ei") el("trip-car").value="no";
+    length.value="1";
+    weatherStatus(criteria());
+    for (const name of ["air","heat","water","rain","auto"]) calendar.delete(name);
+    history.replaceState(history.state,"",location.pathname+"?"+calendar+location.hash);
+  }
   plan(true);
   updateNotice();
   if (trip.preferences.submitted === true) showResults(false);
