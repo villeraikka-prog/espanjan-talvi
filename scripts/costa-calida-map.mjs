@@ -142,7 +142,7 @@ const views = [
         coordinates: [-0.98417, 37.60203],
         offset: [-8, -16],
         description: "Hyvä lähtökohta, kun haluat kauppoihin, museoihin ja syömään kävellen. Jos suunnittelet päiväretkiä bussilla, katso kävelyreitti majapaikasta linja-autoasemalle.",
-        links: [[cartagenaGuide, "Cartagenan kohdeopas"], ["https://turismo.cartagena.es/alojamiento.asp?tipo=4", "Kaupungin majoitusopas"]],
+        links: [[cartagenaGuide + "#alue-1", "Yöpyminen Plaza de San Franciscon lähellä"], ["https://turismo.cartagena.es/alojamiento.asp?tipo=4", "Kaupungin majoitusopas"]],
       },
       {
         id: "satamakorttelit",
@@ -151,7 +151,7 @@ const views = [
         coordinates: [-0.98561, 37.59905],
         offset: [-8, 14],
         description: "Etsi majoitusta Calle Mayorin ja Plaza del Ayuntamienton ympäristöstä, jos haluat kävellä suoraan satamapromenadille. Täältä voit jatkaa rannikkoa pitkin kohti Cala Cortinaa.",
-        links: [[cartagenaGuide, "Cartagenan kohdeopas"], ["https://turismo.cartagena.es/senderos.asp", "Kaupungin kävelyreitit ja Sendero Azul"]],
+        links: [[cartagenaGuide + "#cartagena-paivassa", "Satamasta kävellen 3 tai 6 tunnissa"], ["https://turismo.cartagena.es/senderos.asp", "Kaupungin kävelyreitit ja Sendero Azul"]],
       },
       {
         id: "cala-cortina",
@@ -188,7 +188,7 @@ const views = [
         coordinates: [-0.72478, 37.66339],
         offset: [-11, -12],
         description: "Katso majoitusta Plaza Bohemian ja Gran Vían ympäristöstä, jos haluat lähelle Galúan rantaa ja bussille kävellen. Pysäkki löytyy sekä linjan 43 että 44 reitiltä.",
-        links: [[laMangaGuide, "La Mangan kohdeopas"], [line43, "Linjan 43 aikataulu"], [line44Stops, "Plaza Bohemian pysäkki linjalla 44"]],
+        links: [[laMangaGuide + "#lm-plaza-bohemia", "Kävelyreitit aukion molemmille rannoille"], [line43, "Linjan 43 aikataulu"], [line44Stops, "Plaza Bohemian pysäkki linjalla 44"]],
       },
       {
         id: "playa-galua",
@@ -218,7 +218,7 @@ const views = [
         coordinates: [-0.74221, 37.74552],
         offset: [20, -9],
         description: "Pohjoisempi tukikohta Mar Menorin puolella. Valitse osoite sataman tai Gran Vían bussipysäkin tuntumasta sen mukaan, liikutko useammin jalan vai bussilla. Tarkista palvelujen aukiolo omalle matkakuukaudelle.",
-        links: [["https://www.turismoregiondemurcia.es/es/puerto_deportivo/puerto-deportivo-tomas-maestre-1285/", "Tomás Maestren satamaopas"], [line44Stops, "Puerto Tomás Maestren pysäkki linjalla 44"], [laMangaGuide, "La Mangan kohdeopas"]],
+        links: [["https://www.turismoregiondemurcia.es/es/puerto_deportivo/puerto-deportivo-tomas-maestre-1285/", "Tomás Maestren satamaopas"], [line44Stops, "Puerto Tomás Maestren pysäkki linjalla 44"], [laMangaGuide + "#lm-puerto-tomas-maestre", "Satamasta Mistralin rannalle"]],
       },
       {
         id: "playa-mistral",
@@ -265,7 +265,7 @@ const views = [
         coordinates: [-0.84876, 37.73894],
         offset: [21, 15],
         description: "Katso majoitusta vanhan kylpylän ja Avenida Trece de Octubren väliltä, jos haluat kulkea keskustan palveluihin ja Manzanaresin rantaan jalan.",
-        links: [[alcazaresGuide, "Los Alcázaresin kohdeopas"], [alcazaresPromenade, "Kunnan kuvaus rantapromenadista"]],
+        links: [[alcazaresGuide + "#alue-1", "Keskustan kävelyreitit"], [alcazaresPromenade, "Kunnan kuvaus rantapromenadista"]],
       },
       {
         id: "rio-nalon",
@@ -274,7 +274,7 @@ const views = [
         coordinates: [-0.84434, 37.75451],
         offset: [-16, -5],
         description: "Río Nalónin ja Avenida de la Libertadin ympäristössä on ravintoloita ja kauppoja. Valitse osoite, josta pääset sekä näihin palveluihin että Los Narejosin rannalle. Varmista aukiolo omalle matkakuukaudelle.",
-        links: [[alcazaresGuide, "Los Alcázaresin kohdeopas"], ["https://comercio.losalcazares.es/", "Kunnan kauppa- ja ravintolahakemisto"]],
+        links: [[alcazaresGuide + "#alue-3", "Río Nalónilta rannalle ja kauppaan"], ["https://comercio.losalcazares.es/", "Kunnan kauppa- ja ravintolahakemisto"]],
       },
       {
         id: "playa-manzanares",
@@ -322,7 +322,7 @@ const views = [
         coordinates: [-0.79127, 37.83490],
         offset: [-18, 13],
         description: "Katso majoitusta aukion ja linja-autoaseman välistä, jos haluat kävellä keskustan palveluihin ja tehdä päiväretkiä bussilla. Tarkista Lo Pagánin bussivuorot erikseen, jos käyt usein rannalla.",
-        links: [[pinatarGuide, "San Pedro del Pinatarin kohdeopas"], [pinatarTransit, "Kunnan liikenneohjeet"]],
+        links: [[pinatarGuide + "#alue-1", "Keskustasta rannalle ja asemalle"], [pinatarTransit, "Kunnan liikenneohjeet"]],
       },
       {
         id: "lo-pagan-satama",
@@ -331,7 +331,7 @@ const views = [
         coordinates: [-0.78547, 37.81563],
         offset: [20, 4],
         description: "Explanada de Lo Pagánin tuntumasta voit kävellä satamaan sekä Villananitosin ja La Puntican rannoille. Katso majoitusta rantakadun ja Feria-pysäkin välistä, jos teet myös bussiretkiä.",
-        links: [[pinatarGuide, "San Pedro del Pinatarin kohdeopas"], ["https://www.sanpedrodelpinatar.es/concejalias/turismo/puertos/club-nautico-lo-pagan/", "Lo Pagánin sataman sijainti"]],
+        links: [[pinatarGuide + "#alue-2", "Lo Pagánin kävelyreitit"], ["https://www.sanpedrodelpinatar.es/concejalias/turismo/puertos/club-nautico-lo-pagan/", "Lo Pagánin sataman sijainti"]],
       },
       {
         id: "playa-villananitos",

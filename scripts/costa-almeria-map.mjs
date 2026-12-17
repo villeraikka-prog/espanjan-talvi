@@ -112,15 +112,15 @@ const winterBaseSection = {
   heading: "Kolme paikkaa talviasunnolle ilman autoa",
   html: `<p>Almerían keskustassa pääset palveluihin kävellen. Almerimarissa ja Roquetas de Marissa voit asua lähempänä rantaa, mutta lentokenttämatkalle pitää varata enemmän aikaa. Avaa kävelyreitit kartalta ja tarkista samat yhteydet asunnon omasta osoitteesta.</p>
     <div class="destination-fit-grid winter-base-grid">
-      <article><h3><a href="/kohteet/almeria/">Almería · Rambla Obispo Orberá</a></h3>
+      <article><h3><a href="/kohteet/almeria/#majoitusalueet">Almería · Rambla Obispo Orberá</a></h3>
         <p><strong>Kauppa ja pysäkki.</strong> Kävele Ramblalta <a href="${walkingRoute("Rambla Obispo Orberá, Almería", "Mercado Central, Almería")}">Mercado Centraliin</a> tai <a href="${walkingRoute("Mercado Central, Almería", "Colegio La Salle, Almería")}">kauppahallilta La Sallen suuntaan</a>. Kenttäbussin lähtöpysäkki on Gregorio Marañón – La Salle.</p>
         <p><strong>Lentokentälle sunnuntaina.</strong> Suora L30. Valitse <a href="${line30[0]}">Surbusin talviaikataulusta</a> sunnuntain tai pyhäpäivän vuoro.</p>
       </article>
-      <article><h3><a href="/kohteet/almerimar/">Almerimar · Mercadonan ympäristö</a></h3>
+      <article><h3><a href="/kohteet/almerimar/#alue-1">Almerimar · Mercadonan ympäristö</a></h3>
         <p><strong>Kauppa ja pysäkki.</strong> <a href="${walkingRoute("Puerto Deportivo de Almerimar", "Mercadona, Almerimar")}">Satamasta Mercadonaan</a> on kävelyreitti. Kaupan kohdalla Avenida Arquitecto Julián Lagunalla on linjan 21 pysäkki.</p>
         <p><strong>Lentokentälle sunnuntaina.</strong> Varaa kaksi vaihtoa, ensin El Ejidossa ja sitten Almeríassa. Tarkista <a href="${sunday21}">linja 21 El Ejidoon</a>, <a href="${ejidoBack[0].replaceAll("&", "&amp;")}">seutubussi Almeríaan</a> ja <a href="${line30[0]}">L30 kentälle</a>. Varmista, että paikallisbussi jättää sinut lähelle seutubussin lähtöpysäkkiä.</p>
       </article>
-      <article><h3><a href="/kohteet/roquetas-de-mar/">Roquetas de Mar · Urba</a></h3>
+      <article><h3><a href="/kohteet/roquetas-de-mar/#urba">Roquetas de Mar · Urba</a></h3>
         <p><strong>Kauppa ja pysäkki.</strong> <a href="${walkingRoute("Plaza de Colón, Roquetas de Mar", "Mercadona Urbanización, Roquetas de Mar")}">Plaza de Colónilta pääset kävellen Mercadonaan</a>. Almeríaan päin pysäkit ovat eri nimisiä. Hae paluusuunnasta esimerkiksi Urba – Hotel Sabinal.</p>
         <p><strong>Lentokentälle sunnuntaina.</strong> Yksi vaihto Almeríassa. Tarkista <a href="${westBack[0].replaceAll("&", "&amp;")}">M-330:n sunnuntaivuorot</a> ja <a href="${line30[0]}">L30:n jatkoyhteys kentälle</a>.</p>
       </article>

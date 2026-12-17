@@ -453,6 +453,24 @@ for (const [index, caption] of directoryImageCredits.entries()) {
 }
 const directoryProfileLinks = [...destinationDirectoryHtml.split('class="destination-directory-groups"')[1].matchAll(/href="(\/kohteet\/[a-z0-9-]+\/)"/g)].map(([, href]) => href);
 const expectedPublishedProfileRoutes = ["alicante", "orihuela-costa", "guardamar-del-segura", "denia", "javea-xabia", "calp", "cartagena", "los-alcazares", "san-pedro-del-pinatar", "la-manga-del-mar-menor", "puerto-de-mazarron", "aguilas", "almeria", "roquetas-de-mar", "almerimar", "vera", "torrevieja", "fuengirola", "benidorm", "malaga", "valencia", "murcia", "cadiz", "huelva"].map((id) => `/kohteet/${id}/`);
+// A destination must work as a static guide even before the selectors load.
+const interactiveStays = new Set(["los-alcazares", "san-pedro-del-pinatar", "la-manga-del-mar-menor", "cartagena", "almeria", "almerimar", "roquetas-de-mar"]);
+for (const route of expectedPublishedProfileRoutes) {
+  const page = readFileSync(path.join(publicRoot, route.slice(1), "index.html"), "utf8");
+  assert.equal(page.match(/data-reading="/g)?.length, 3, route);
+  assert.equal(page.match(/data-climate-month="/g)?.length, 12, route);
+  assert.equal(page.split('class="profile-actions">')[1].split("</div>")[0].match(/<a /g)?.length, 3, route);
+  assert.ok(page.includes('class="place-rail"') && page.includes('for="quick-month"'), route);
+  const city = route.split("/")[2];
+  if (!interactiveStays.has(city)) continue;
+  assert.ok(page.includes('data-places="'), route);
+  assert.equal(page.match(/class="mar-menor-walks"/g)?.length, 3, route);
+  for (const [, href] of page.matchAll(/href="(https:\/\/www.google.com\/maps\/dir\/[^"]+)"/g)) {
+    const params = new URL(href.replaceAll("&amp;", "&")).searchParams;
+    assert.ok(params.get("origin") && params.get("destination"), route);
+    assert.equal(params.get("travelmode"), "walking", route);
+  }
+}
 assert.deepEqual(directoryProfileLinks.sort(), [...expectedPublishedProfileRoutes].sort(), "Directory must link to all 24 published profiles");
 const atlasPins = [...destinationDirectoryHtml.matchAll(/<a class="atlas-pin" [^>]*href="([^"]+)"[^>]*>/g)].map(m=>m[1]);
 assert.deepEqual(atlasPins.filter(h=>h.startsWith("/")).sort(), [...expectedPublishedProfileRoutes].sort(), "Each destination needs one map pin");

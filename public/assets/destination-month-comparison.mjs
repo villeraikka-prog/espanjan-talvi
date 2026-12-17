@@ -17,6 +17,16 @@ if (comparison) {
     if (selected[1] === selected[0]) selected[1] = selected[0] === "9" ? "6" : "9";
   }
 
+  const quick = document.getElementById("quick-month");
+  if (quick) {
+    for (const option of pickers[0].options) quick.add(option.cloneNode(true));
+    quick.addEventListener("change", () => {
+      pickers[0].value = quick.value;
+      pickers[0].dispatchEvent(new Event("change", { bubbles:true }));
+    });
+    quick.closest(".month-strip").hidden = false;
+  }
+
   function renderMonths() {
     pickers.forEach((picker, column) => {
       picker.value = selected[column];
@@ -27,6 +37,13 @@ if (comparison) {
         row.cells[column + 1].textContent = cell.textContent;
       }
     });
+    if (quick) {
+      quick.value = selected[0];
+      const month = months.get(quick.value);
+      for (const item of document.querySelectorAll("[data-reading]")) {
+        item.textContent = month.querySelector(`[data-climate-metric="${item.dataset.reading}"]`).textContent;
+      }
+    }
     status.textContent = `Vertailussa ${[...headings].map(heading => heading.textContent.toLocaleLowerCase("fi")).join(" ja ")}.`;
   }
 

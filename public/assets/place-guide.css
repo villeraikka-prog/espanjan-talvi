@@ -34,3 +34,73 @@ body .shore-note p { max-width:75ch }
   .area-switch button { flex-basis:5.7rem }
 }
 @media print { .area-switch { display:none } }
+
+body .destination-profile-hero.page-hero {
+  background:linear-gradient(115deg,#082d3b,#104c51);
+  grid-template-columns:minmax(0, .97fr) minmax(0,1.03fr);
+  gap:clamp(1rem,3vw,2.4rem); padding:clamp(1rem,2.3vw,2rem);
+  margin-bottom:0; border-radius:20px 20px 0 0; border:0;
+}
+body .destination-profile-hero .destination-profile-photo img {
+  height:clamp(285px,25vw,375px); width:100%; object-fit:cover; border-radius:13px;
+}
+body .destination-profile-hero .profile-actions a {
+  display:flex; flex:1 1 auto; justify-content:center; text-align:center;
+  min-height:46px; line-height:1.25; padding:.55rem .65rem; font-weight:650;
+}
+body .destination-profile-hero .profile-actions a:first-child { background:#ffd38b; color:#082d3b }
+body .destination-profile-hero .profile-actions a:hover { background:white; color:#082d3b }
+.place-tools { display:flex; align-items:start; justify-content:space-between; gap:.45rem; margin-top:.75rem; flex-wrap:wrap }
+.place-tools details { flex:1 1 8rem; color:white; min-width:0 }
+.place-tools summary,.place-tools details a {
+  min-height:44px; padding:.55rem 0; color:white; cursor:pointer; font-size:.94rem;
+}
+.place-tools details a { display:block; border-top:1px solid #ffffff44 }
+.place-tools details a:hover,.place-tools summary:hover { color:#ffd38b }
+body .place-tools .favorite { min-height:44px; padding:.5rem .7rem }
+.month-strip {
+  background:#e2efea; border-radius:0 0 18px 18px; padding:1.1rem clamp(1rem,2.3vw,2rem);
+  display:grid; grid-template-columns:auto 1fr 1fr; gap:.5rem 1.65rem; align-items:center;
+}
+.month-strip label,.month-strip dt { font-size:.9rem; font-weight:600; color:#295453 }
+.month-strip select {
+  display:block; width:100%; min-height:44px; padding:.25rem .6rem; font:600 1rem system-ui;
+  color:#092d39; background:white; border:1px solid #77938f; border-radius:8px;
+}
+.month-strip dl { display:grid; grid-template-columns:repeat(3,1fr); margin:0; text-align:center }
+.month-strip dl div + div { border-left:1px solid #aecdc6 }
+.month-strip dd { margin:0; font:500 clamp(1.3rem,2vw,1.75rem)/1.5 Georgia,serif; color:#092d39 }
+.month-strip p { margin:0; line-height:1.45; font-size:.97rem }
+.month-strip a { font-weight:650 }
+.month-strip small { grid-column:1/-1; color:#33575c; line-height:1.45 }
+.place-rail {
+  display:flex; align-items:stretch; justify-content:center; position:sticky; top:0; z-index:8;
+  background:#faf8f2; border-bottom:1px solid #c1d5ce; margin-bottom:1.7rem;
+}
+.place-rail a {
+  display:flex; align-items:center; justify-content:center; min-height:49px; padding:.25rem 1.45rem;
+  font-weight:650; text-decoration:none; border-bottom:3px solid transparent;
+}
+.place-rail a[aria-current],.place-rail a:hover { border-color:#0e6466; color:#0a494c; background:#e2efea }
+html:has(.place-rail) { scroll-padding-top:4.2rem }
+body .destination-profile-page :is(#majoitusalueet, #liikkuminen, #yleiskuva, [id$="-context-title"], .area-switch) { scroll-margin-top:1rem }
+@media(max-width:850px) {
+  body .destination-profile-hero.page-hero { grid-template-columns:minmax(0,1fr); gap:.7rem; padding-bottom:.25rem }
+  body .destination-profile-hero .destination-profile-photo img { height:clamp(145px,44vw,315px) }
+  body .destination-profile-hero .profile-actions { gap:.35rem; margin-top:.75rem }
+  body .destination-profile-hero .profile-actions a { padding:.45rem .55rem; font-size:.92rem }
+  .place-tools { margin-top:.5rem }
+  .month-strip { grid-template-columns:1fr; gap:.65rem; padding-top:.85rem }
+  .month-strip label { display:flex; align-items:center; gap:.5rem; justify-content:space-between }
+  .month-strip select { width:55% }
+  .place-rail a { padding:.2rem .12rem; font-size:clamp(.8rem,3.55vw,1rem); flex:auto }
+  .place-rail { margin-inline:-.35rem; margin-bottom:1rem }
+}
+@media(max-width:370px) {
+  .place-tools details { flex-basis:7rem }
+  .place-tools summary,body .place-tools .favorite { font-size:.85rem }
+  .month-strip dt { font-size:.8rem }
+  .month-strip dd { font-size:1.17rem }
+}
+@media(max-height:450px), (max-width:305px) { .place-rail { position:static; flex-wrap:wrap } }
+@media print { .place-rail,.place-tools,.profile-actions { display:none!important } }

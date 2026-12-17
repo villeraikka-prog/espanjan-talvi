@@ -21,6 +21,22 @@ function walk(origin, destination) {
 }
 
 const marMenorWalks = {
+  "rio-nalon": {
+    origin: "Avenida Río Nalón, Los Alcázares",
+    stops: [
+      ["Ranta · Los Narejos", "Playa de Los Narejos, Los Alcázares"],
+      ["Ruokakauppa · Lidl", "Avenida Cartagena 27, Los Alcázares"],
+      ["Bussi · Avenida de Cartagena", "37.76400,-0.84446"],
+    ],
+  },
+  "las-salinas": {
+    origin: "Centro de Visitantes Las Salinas, San Pedro del Pinatar",
+    stops: [
+      ["Ranta · Torre Derribada", "Playa de la Torre Derribada, San Pedro del Pinatar"],
+      ["Keskusta · Plaza de la Constitución", "Plaza de la Constitución, San Pedro del Pinatar"],
+      ["Bussi · linja-autoasema", "Estación de Autobuses, San Pedro del Pinatar"],
+    ],
+  },
   "la-encarnacion": {
     origin: "Balneario La Encarnación, Los Alcázares",
     stops: [
@@ -186,8 +202,8 @@ const areas = {
   ],
   "los-alcazares":[
     ["La Encarnación ja Manzanares","Vanhan keskustan puolelta pääset rantapromenadille. Jos jatkat bussilla Cartagenaan, merkitse myös kaupungintalon pysäkki kartalle.","la-encarnacion"],
-    ["Los Narejos","Valitse pohjoisemmat rantakorttelit, jos viihdyt Los Narejosin rannalla. Tarkista myös kävelymatka Avenida de Cartagenan pysäkiltä.","playa-los-narejos"],
-    ["Río Nalón","Täältä voit etsiä asuntoa illallispaikkojen läheltä. Jos nukut kevyesti, kysy, mille puolelle taloa makuuhuoneen ikkunat avautuvat.","rio-nalon"],
+    ["Los Narejos","Valitse pohjoisemmat rantakorttelit, jos vietät päivän Los Narejosin rannalla. Tarkista myös kävelymatka Avenida de Cartagenan pysäkiltä.","playa-los-narejos"],
+    ["Río Nalón","Río Nalónin varrella ravintolat ovat lähellä, mutta illan äänet voivat kantautua asuntoon. Jos nukut kevyesti, kysy, mille puolelle taloa makuuhuoneen ikkunat avautuvat.","rio-nalon"],
   ],
   "san-pedro-del-pinatar":[
     ["Plaza de la Constitución","Keskusta sopii, jos käyt usein asioilla ja lähdet bussilla naapurikaupunkeihin. Päivittäiseen rantalenkkiin tarvitset täältä enemmän aikaa.","plaza-constitucion"],
@@ -277,8 +293,8 @@ export function lodging(id, escape) {
       const href = local ? localMap(id,ref) : ref;
       const route = marMenorWalks[ref];
       const walks = route ? `<ul class="mar-menor-walks" aria-label="Kävelyreitit"><li><span>Lähtöpaikka: ${escape(route.origin.split(",")[0])}</span></li>${route.stops.map(([label, place])=>`<li><a href="${escape(walk(route.origin, place))}">${escape(label)}</a></li>`).join("")}</ul>` : "";
-      return `<article><h3>${title}</h3><p>${copy}</p>${walks || areaWalks(id,index)}<a href="${escape(href)}" aria-label="${title} · ${local ? "näytä kartalla" : "alueen matkailutiedot"}">${local ? "Näytä kartalla →" : "Alueen matkailutiedot ↗"}</a></article>`;
-    }).join("")}</div>${hotelChoice(id)}${marMenor ? `${waterGuide(id)}<p class="small-note">Reittien lähtöpisteet tarkistettu 15.12.2026. Katso liikennöitsijän vuorot ja kaupan aukiolo omalle matkapäivällesi.</p><p><a class="choice-link winter-base-link" href="${marMenorPairRoute}">Vertaa Los Alcázaresia ja San Pedro del Pinataria</a></p><p><a href="/kohteet/la-manga-del-mar-menor/#mar-menor">La Manga – Mar Menorin ja Välimeren rannat kartalla</a></p>` : ""}</section>`;
+      return `<article id="alue-${index+1}"><h3>${title}</h3><p>${copy}</p>${walks || areaWalks(id,index)}<a href="${escape(href)}" aria-label="${title} · ${local ? "näytä kartalla" : "alueen matkailutiedot"}">${local ? "Näytä kartalla →" : "Alueen matkailutiedot ↗"}</a></article>`;
+    }).join("")}</div>${hotelChoice(id)}${marMenor ? `${waterGuide(id)}<p class="small-note">Tarkista vielä oman matkapäiväsi bussivuorot ja kaupan aukioloajat.</p><p><a class="choice-link winter-base-link" href="${marMenorPairRoute}">Vertaa Los Alcázaresia ja San Pedro del Pinataria</a></p><p><a href="/kohteet/la-manga-del-mar-menor/#mar-menor">La Manga – Mar Menorin ja Välimeren rannat kartalla</a></p>` : ""}</section>`;
 }
 
 export const months = [

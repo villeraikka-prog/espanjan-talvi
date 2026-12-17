@@ -53,3 +53,31 @@ for (const group of document.querySelectorAll("[data-places]")) {
   window.addEventListener("beforeprint", () => panels.forEach(panel => panel.hidden = false));
   window.addEventListener("afterprint", () => show(buttons.findIndex(b => b.getAttribute("aria-pressed") === "true")));
 }
+
+const rail = document.querySelector(".place-rail");
+const stops = [...rail.querySelectorAll('a[href^="#"]')].map(link => ({
+  link, section: document.getElementById(link.hash.slice(1)),
+})).filter(item => item.section);
+let frame;
+function highlight() {
+  frame = null;
+  let active = stops[0], top = -Infinity;
+  for (const item of stops) {
+    const y = item.section.getBoundingClientRect().top;
+    if (y < rail.offsetHeight + 110 && y > top) {
+      top = y;
+      active = item;
+    }
+  }
+  for (const item of stops) {
+    if (item === active) item.link.setAttribute("aria-current", "location");
+    else item.link.removeAttribute("aria-current");
+  }
+}
+function queue() {
+  frame ??= requestAnimationFrame(highlight);
+}
+window.addEventListener("scroll", queue, {passive:true});
+window.addEventListener("resize", queue);
+window.addEventListener("load", queue);
+queue();
