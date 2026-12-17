@@ -13,10 +13,10 @@ export const travelArticles = [
   {
     slug: "milloin-espanjaan",
     title: "Milloin Espanjaan?",
-    pageTitle: "Milloin Espanjaan? Sää kuukausittain ja parhaat matka-ajat",
+    pageTitle: "Milloin Espanjaan? Sää ja merivesi kuukausittain",
     description: "Vertaa 24 kohteen säätä kuukausittain Manner-Espanjassa. Valitse päivälämpö, meriveden lämpötila ja sademäärä ja löydä lomallesi sopivat kuukaudet.",
     topic: "Matka-aika",
-    lede: "Alicantessa touko- ja lokakuun päivät ovat lähes yhtä lämpimiä. Lokakuussa meri on kuitenkin 3,6 astetta lämpimämpi. Milloin sinä lähtisit?",
+    lede: "Alicantessa touko- ja lokakuun päivät ovat lähes yhtä lämpimiä. Lokakuussa meri on kuitenkin 3,6 astetta lämpimämpi. Vertaa oman lomakohteesi säätä koko vuoden ajalta.",
     jumps: [["saakalenteri","Etsi sopiva kuukausi"],["lampimimmat","Lämpimimmät kohteet"],["kuukausittain","Vuodenajat"]],
     quickGuide: {
       id: "kuukausittain",
@@ -38,7 +38,7 @@ export const travelArticles = [
       {
         id: "kevaalla",
         heading: "Kevät · kaupunkeja ja kävelyretkiä",
-        html: `<p>Huhti–toukokuu on hyvä lähtökohta kaupunkilomalle, jolla haluat olla jalkeilla pitkään. Yhdistä <a href="/kohteet/valencia/">Valenciassa</a> vanhakaupunki ja Turian puisto tai sovita <a href="/kohteet/malaga/">Málagan</a> kaupunkilomaan sekä museo- että rantapäivä. Tarkista pääsiäisen aukioloajat ja kulkueiden vaikutus reitteihin, jos matka osuu Semana Santaan.</p>
+        html: `<p>Huhti- ja toukokuussa kaupunkiin ehtii tutustua kävellen ennen kesän helteitä. Yhdistä <a href="/kohteet/valencia/">Valenciassa</a> vanhakaupunki ja Turian puisto tai sovita <a href="/kohteet/malaga/">Málagan</a> kaupunkilomaan sekä museo- että rantapäivä. Tarkista pääsiäisen aukioloajat ja kulkueiden vaikutus reitteihin, jos matka osuu Semana Santaan.</p>
         <p>Lämmin terassipäivä voi osua aikaan, jolloin merivesi tuntuu vielä viileältä. Jos haluat uida päivittäin, katso <a href="/meriveden-lampotila-espanjassa/">meriveden lämpötilat kuukausittain</a>.</p>`,
       },
       {
@@ -102,7 +102,7 @@ export const travelArticles = [
       {
         id: "asemalta-majoitukseen",
         heading: "Torreviejan bussiasemalta majoitukseen",
-        html: `<p>Kaupungin ilmoittama jalankulkijoiden sisäänkäynti on <strong>Calle del Mar 40</strong>. Bussien sisäänajo on Calle Antonio Machadon puolella. <a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Mar+40%2C+Torrevieja">Avaa sisäänkäynti kartalla</a> ja katso <a href="/artikkelit/costa-blanca/#kartta-torrevieja-bussiasema">aseman sijainti suhteessa rantoihin</a>. <a href="https://torrevieja.es/es/otros-lugares-interes/estacion-autobuses-torrevieja">Kaupungin asematiedoissa</a> mainitaan myös taksitolppa.</p>
+        html: `<p>Kaupungin ilmoittama jalankulkijoiden sisäänkäynti on <strong>Calle del Mar 40</strong>. Bussien sisäänajo on Calle Antonio Machadon puolella. <a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Mar+40%2C+Torrevieja">Avaa sisäänkäynti kartalla</a> ja katso <a href="/artikkelit/costa-blanca/#kartta-torrevieja-bussiasema">matka asemalta rannoille</a>. <a href="https://torrevieja.es/es/otros-lugares-interes/estacion-autobuses-torrevieja">Kaupungin asematiedoissa</a> mainitaan myös taksitolppa.</p>
         <p>Jos majoitut keskustassa tai Playa del Curan tuntumassa, tarkista kävelyreitti ensin. Jos jatkat La Mataan, tarkista paikallisbussin 08 pysäkki, kulkusuunta ja viimeinen vuoro omalle matkapäivällesi. Jos odotus on pitkä tai laukkujen kanssa on hankala kävellä, tarkista taksin hinta. <a href="/artikkelit/torrevieja-majoitusalueet/">Vertaa Torreviejan majoitusalueita ilman autoa</a>.</p>`,
       },
       {
@@ -172,7 +172,7 @@ export const travelArticles = [
     pageTitle: "Aurinkorannikko ilman autoa – C1-junan pysäkit ja bussit",
     description: "Katso Málaga–Fuengirola-junan kaikki 17 pysäkkiä järjestyksessä. Valitse oikea suunta lentoasemalla ja etsi rantasi lähin asema tai bussipysäkki kartalta.",
     topic: "Aurinkorannikko",
-    lede: "Málagan lentoasemalta pääset C1-junalla Fuengirolaan asti. Muille rannikon alueille kulkee busseja. Katso oppaasta, missä vaihdat ja miten pääset pysäkiltä majoitukselle.",
+    lede: "Málagan lentoasemalta pääset C1-junalla Fuengirolaan asti. Jos jatkat bussilla, tarkista ensin vaihtoasema ja kävelymatka pysäkiltä majapaikkaasi.",
     sections: [
       {
         id: "lentoasemalta-perille",
@@ -205,10 +205,10 @@ export const travelArticles = [
   {
     slug: "costa-calida-ilman-autoa",
     title: "Costa Cálida ilman autoa",
-    pageTitle: "Costa Cálida ilman autoa – bussit ja rannat kartalla",
+    pageTitle: "Costa Cálida ilman autoa – bussit ja rantakartat",
     description: "Suunnittele Costa Cálidan matka ilman autoa. Katso lentoasemayhteydet, bussipysäkit, majoitusalueet ja rannat kuudessa rannikon kohteessa.",
     topic: "Costa Cálida",
-    lede: "Katso, miten pääset Murcian lentoasemalta Cartagenaan ja Costa Cálidan rannoille. Kartoista näet, missä voit yöpyä kävelymatkan päässä rannasta ja bussipysäkistä.",
+    lede: "Cartagenasta pääset bussilla 43 La Mangaan ja bussilla 47 Los Alcázaresiin. Katso kartalta, miltä pysäkiltä pääset kävellen rannalle ja majapaikkaasi.",
     sections: [
       {
         id: "lentoasemalta-perille",

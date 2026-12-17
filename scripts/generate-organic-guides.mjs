@@ -1,3 +1,4 @@
+import { editorial } from "./editorial.mjs";
 import { weatherCalendar } from "./weather-calendar.mjs";
 import { warmYear } from "./warm-year.mjs";
 import { renderMonthWindow } from "./month-window.mjs";
@@ -510,7 +511,7 @@ export function renderOrganicGuideOutputs() {
     [path.join(publicRoot, "alicante-vai-torrevieja", "index.html"), renderAlicanteTorreviejaGuide(photoById.get("alicante"))],
     [path.join(publicRoot, articleDirectoryRoute, "index.html"), renderArticleDirectory(photoById.get("javea-xabia"))],
     ...travelArticles.map((article) => [path.join(publicRoot, articleDirectoryRoute, article.slug, "index.html"), renderTravelArticle(article, destinationsById, stations, photoById.get(articleDestination.get(article.slug) || "valencia"))]),
-  ]);
+  ].map(([file,html])=>[file,editorial(html)]));
 }
 
 function run() {

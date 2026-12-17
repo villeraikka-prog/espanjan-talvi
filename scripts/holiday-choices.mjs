@@ -96,7 +96,7 @@ export const pairs = [
     teaser:"Yksi pitkä rantapromenadi vai retkiä suola-altaille ja avomerelle?",
     summary:"Valitse Los Alcázaresin rantapromenadi tai Lo Pagánin rantakorttelit. Vertaa majoitusalueita, kävelyä kauppaan ja busseja Mar Menorilla.",
     topic:"Mar Menor",month:3,
-    lead:"Valitse Los Alcázares päivittäisiin rantakävelyihin. Valitse Lo Pagán San Pedro del Pinatarista, jos haluat laguunin rannan lähelle ja aiot tehdä erillisen retken Las Salinasin suola-altaille tai Välimerelle.",
+    lead:"Los Alcázaresissa voit kävellä rantaa pitkin vanhasta keskustasta Los Narejosiin. San Pedro del Pinatarin Lo Pagán sopii paremmin, jos haluat käydä myös mutakylvyillä ja Las Salinasin suola-altailla.",
     placeSectionId:"valitse-tukikohta",
     sides:[
       ["los-alcazares","Los Alcázares: rantakävelyt joka päivä","La Encarnaciónin ympäristöstä pääset kävellen Manzanaresin rannalle ja vanhan keskustan palveluihin. Jos haluat viettää päiväsi Los Narejosin rannalla, etsi asuntoa Río Nalónin suunnalta.","la-encarnacion","La Encarnación"],
@@ -145,7 +145,7 @@ export const pairs = [
     teaser:"Vertaa Playa Serenaa ja satamakortteleita sekä bussimatkaa Almeríaan.",
     summary:"Playa Serena vai Almerimarin venesatama? Katso kartalta, missä bussista jäädään pois ja miten pääset Almeríaan ilman vuokra-autoa.",
     topic:"Costa de Almería",month:9,
-    lead:"Roquetas de Marissa Playa Serena sopii lomaan, jolla rantaan mennään jo ennen aamukahvia. Almerimarissa päivä kiertyy helpommin sataman, ravintoloiden ja kävelylenkkien ympärille.",
+    lead:"Playa Serenassa voit lähteä Roquetas de Marin rannalta kävellen kohti luonnonsuojelualuetta. Almerimarissa venesataman ravintolat jäävät kahden uimarannan väliin.",
     sides:[
       ["roquetas-de-mar","Rantakorttelit ja suora bussi","Jos majapaikan osoitteessa lukee Urbanización, vertaa sitä Plaza de Colónin aukioon. Playa Serena ja pohjoisempana sijaitseva Aguadulce ovat saman kunnan eri laidoilla.","serena","Playa Serena"],
       ["almerimar","Satama ja kaksi rantaa","Playa Poniente jää sataman länsipuolelle ja Levante itään. Valitse puoli, jolta pääset omalle rannallesi kiertämättä ensin satama-altaita.","satama","Puerto de Almerimar"],
@@ -161,7 +161,7 @@ export const pairs = [
     teaser:"Neljä esimerkkikohdetta kahdelta rannikolta. Missä pärjäät ilman autoa?",
     summary:"Kummalle rannikolle talveksi? Vertaa Alicanten ja Torreviejan arkea Cartagenaan ja Los Alcázaresiin. Katso sää, vuokrataso ja liikenneyhteydet.",
     topic:"Kaksi rannikkoa",month:2,
-    lead:"Costa Blancalla Alicante sopii junalla ja ratikalla liikkuvalle. Costa Cálidalla Cartagena tarjoaa kaupunkiloman satamassa ja Los Alcázares pitkän rantakävelyn Mar Menorilla.",
+    lead:"Alicantesta pääset Costa Blancan rantakaupunkeihin ratikalla. Costa Cálidalla voit yhdistää Cartagenan vanhankaupungin ja Los Alcázaresin rantakadun bussilla.",
     sides:[
       ["alicante","Kaupunki ja rantaretkiä","Alicantessa voit jäädä lähelle Postiguetia ja tehdä ratikalla retken rannikkoa pitkin. Jos valitset Torreviejan, suunnittele matkat bussien mukaan. Alicanten ratikka ei vie sinne.","luceros","Alicante · Luceros","Costa Blanca"],
       ["cartagena","Satama vai laguunin ranta?","Cartagenan keskustasta on lyhyt matka roomalaiseen teatteriin. Jos haluat lähteä aamu-uinnille suoraan ovelta, tutustu myös Los Alcázaresin rantakortteleihin.","satamakorttelit","Cartagena · satama","Costa Cálida"],
@@ -312,16 +312,16 @@ export const months = [
       ["Leudot illat Cádizissa","Aloita kauppahallista ja jatka La Viñan kujilta La Caletan rantaan. Jos Atlantilla tuulee, palaa sisäkatuja. Leuto yö ulkona ei kerro, miten hyvin asunto pysyy lämpimänä.","/kohteet/cadiz/#majoitusalueet","Cádizin kaksi majoitusaluetta","/kohteet/cadiz/#cadiz-paivassa","Kävely asemalta La Caletaan"],
     ],
     swim:"Tammikuussa merivesi on vertailun 24 kohteessa keskimäärin 14,3–15,7 °C. Jos haluat uida pitkään ja vesi tuntuu sinusta liian viileältä, varmista ennen varausta, että hotellin allas lämmitetään myös talvella.",
-    nextText:"Jos helmikuu on ainoa toinen vaihtoehto, matkaa ei kannata siirtää uinnin takia. Alicanten edustalla meri on silloin vielä tammikuuta viileämpi.", next:2,
+    nextText:"Jos toivot lämpimämpää uintivettä, helmikuuhun odottaminen ei auta. Alicanten edustalla meri on helmikuussa hieman tammikuuta viileämpi.", next:2,
   },
   {
     slug:"espanja-helmikuussa", name:"Espanja helmikuussa", title:"Espanja helmikuussa – sää ja talviloma ilman autoa",
     teaser:"Vietä talvilomaviikko junan varrella tai tee kävelyretkiä kaupungissa.",
     summary:"Minne Espanjaan helmikuussa? Vertaile talviloman säätä ja merivettä, valitse rannan ja kaupunkiloman väliltä ja suunnittele sadepäivä.",
-    lead:"Helmikuussa lämpimimmät päivät mitataan vertailumme kahdeksasta asemasta Murciassa, sisämaassa. Päivän ylin on siellä keskimäärin 18,4 °C. Rannikolla Fuengirola sopii junaretkiin ja Alicante kävelylomalle.",
+    lead:"Helmikuussa vertailumme lämpimimmät päivät ovat Murciassa. Päivän ylin lämpötila on siellä keskimäärin 18,4 °C. Rannikolla Alicante sopii kävelylomaan ja Fuengirola junaretkiin.",
     month:2, ids:["fuengirola","alicante","cartagena","valencia"],
     question:"Mihin helmikuun talvilomalla ilman autoa?",
-    answer:"Fuengirolassa voit kulkea junalla, Alicanten keskustassa kävellen. Päivän ylimmät lämpötilat ovat lähes samat. Fuengirolan vertailuasemalla Málagan lentoasemalla sadetta kertyy helmikuussa keskimäärin 60 mm, Alicantessa 22 mm. Koko kuukauden sademäärästä ei voi päätellä oman lomaviikon säätä.",
+    answer:"Fuengirolassa voit kulkea junalla, Alicanten keskustassa kävellen. Päivän ylimmät lämpötilat ovat lähes samat. Helmikuussa Málagan lentoasemalla sataa keskimäärin 60 mm ja Alicantessa 22 mm. Käytämme lentoaseman tietoja myös Fuengirolan vertailussa. Koko kuukauden sademäärästä ei voi päätellä oman lomaviikon säätä.",
     plans:[
       ["Viikko junan varrella","Varaa majoitus läheltä Los Bolichesin asemaa. Jätä aurinkoisin päivä rantakävelylle ja matkusta pilvisenä aamuna Málagaan museoihin. Junalla pääset myös lentoasemalle.","/artikkelit/aurinkorannikko-ilman-autoa/#c1","Katso C1-junan asemat"],
       ["Päivä Cartagenassa","Helmikuussa roomalainen teatteri on yleensä maanantaisin kiinni. Jos haluat nähdä myös roomalaiset kylpylät, varaa retkelle kuusi tuntia.","/kohteet/cartagena/#cartagena-paivassa","Cartagenan nähtävyydet kävellen"],

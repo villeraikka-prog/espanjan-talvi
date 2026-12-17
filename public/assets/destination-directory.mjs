@@ -60,53 +60,56 @@ if (controls && search && status && cards.length) {
 
 
 const atlas = document.getElementById("kartta");
-const views = [...atlas.querySelectorAll("[data-view]")];
-function showMap(id) {
-  const active = views.find(v => v.dataset.view === id) || views[0];
-  for (const view of views) view.hidden = view !== active;
-  return active;
-}
-function chooseRegion(id) {
-  search.value = "";
-  regionFilter.value = id;
-  regionFilter.dispatchEvent(new Event("change"));
-  const view = views.find(v => !v.hidden);
-  if (id === "other-spain") {
-    regionFilter.focus({preventScroll:true});
-    document.getElementById("kohdelista").scrollIntoView();
-  } else {
-    view.querySelector("h2").focus({preventScroll:true});
-    atlas.scrollIntoView();
+// The car-free guide shares the directory search but has no atlas.
+if (atlas && regionFilter) {
+  const views = [...atlas.querySelectorAll("[data-view]")];
+  function showMap(id) {
+    const active = views.find(v => v.dataset.view === id) || views[0];
+    for (const view of views) view.hidden = view !== active;
+    return active;
   }
-}
-atlas.querySelectorAll("[data-coast]").forEach(link => link.addEventListener("click", event => {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  chooseRegion(link.dataset.coast);
-}));
-atlas.querySelectorAll("[data-overview]").forEach(button => button.addEventListener("click", () => {
-  const id = button.closest("[data-view]").dataset.view;
-  chooseRegion("all");
-  views[0].querySelector(`.atlas-menu [data-coast="${id}"]`).focus({preventScroll:true});
-}));
-for (const el of atlas.querySelectorAll("[data-town-link],[data-coast]")) {
-  const key = el.hasAttribute("data-coast") ? "data-coast" : "data-town-link";
-  const pair = el.closest("[data-view]").querySelectorAll(`[${key}="${el.getAttribute(key)}"]`);
-  for (const type of ["pointerenter","pointerleave","focus","blur"]) {
-    el.addEventListener(type, () => pair.forEach(a=>a.classList.toggle("is-hot",type==="pointerenter"||type==="focus")));
+  function chooseRegion(id) {
+    search.value = "";
+    regionFilter.value = id;
+    regionFilter.dispatchEvent(new Event("change"));
+    const view = views.find(v => !v.hidden);
+    if (id === "other-spain") {
+      regionFilter.focus({preventScroll:true});
+      document.getElementById("kohdelista").scrollIntoView();
+    } else {
+      view.querySelector("h2").focus({preventScroll:true});
+      atlas.scrollIntoView();
+    }
   }
-}
-regionFilter.addEventListener("change",()=>showMap(regionFilter.value));
-reset.addEventListener("click",()=>showMap("all"));
-const month = document.getElementById("atlas-month");
-function refreshClimate() {
-  for (const panel of document.querySelectorAll("[data-climate]")) {
-    const [day,,water] = trips.find(t=>t.id===panel.dataset.climate).year[month.selectedIndex];
-    const cells = panel.querySelectorAll("dd");
-    [day,water].forEach((value,i)=>cells[i].textContent=value.toFixed(1).replace(".",",")+" °C");
+  atlas.querySelectorAll("[data-coast]").forEach(link => link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    chooseRegion(link.dataset.coast);
+  }));
+  atlas.querySelectorAll("[data-overview]").forEach(button => button.addEventListener("click", () => {
+    const id = button.closest("[data-view]").dataset.view;
+    chooseRegion("all");
+    views[0].querySelector(`.atlas-menu [data-coast="${id}"]`).focus({preventScroll:true});
+  }));
+  for (const el of atlas.querySelectorAll("[data-town-link],[data-coast]")) {
+    const key = el.hasAttribute("data-coast") ? "data-coast" : "data-town-link";
+    const pair = el.closest("[data-view]").querySelectorAll(`[${key}="${el.getAttribute(key)}"]`);
+    for (const type of ["pointerenter","pointerleave","focus","blur"]) {
+      el.addEventListener(type, () => pair.forEach(a=>a.classList.toggle("is-hot",type==="pointerenter"||type==="focus")));
+    }
   }
-  document.getElementById("atlas-caption").textContent=month.selectedOptions[0].textContent+" · päivän ylimmän lämpötilan ja meriveden keskiarvot";
+  regionFilter.addEventListener("change",()=>showMap(regionFilter.value));
+  reset.addEventListener("click",()=>showMap("all"));
+  const month = document.getElementById("atlas-month");
+  function refreshClimate() {
+    for (const panel of document.querySelectorAll("[data-climate]")) {
+      const [day,,water] = trips.find(t=>t.id===panel.dataset.climate).year[month.selectedIndex];
+      const cells = panel.querySelectorAll("dd");
+      [day,water].forEach((value,i)=>cells[i].textContent=value.toFixed(1).replace(".",",")+" °C");
+    }
+    document.getElementById("atlas-caption").textContent=month.selectedOptions[0].textContent+" · päivän ylimmän lämpötilan ja meriveden keskiarvot";
+  }
+  month.addEventListener("change",refreshClimate);
+  month.parentElement.hidden=false;
+  window.addEventListener("pageshow",()=>{refreshClimate();showMap(regionFilter.value);});
 }
-month.addEventListener("change",refreshClimate);
-month.parentElement.hidden=false;
-window.addEventListener("pageshow",()=>{refreshClimate();showMap(regionFilter.value);});

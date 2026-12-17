@@ -826,6 +826,27 @@ const sitemap = readFileSync(path.join(publicRoot, "sitemap.xml"), "utf8");
 const alternateSitemap = readFileSync(path.join(publicRoot, "sitemap-google.xml"), "utf8");
 assert.match(sitemap, /^<\?xml\s+version="1\.0"\s+encoding="UTF-8"\?>\s*<urlset\b[\s\S]*<\/urlset>\s*$/i, "Primary sitemap must be a well-formed XML urlset document");
 assert.equal(alternateSitemap, sitemap, "Alternate Google sitemap must remain byte-for-byte identical to the primary sitemap");
+const editorialDates = new Map([...sitemap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(m=>[m[1],m[2]]));
+assert.equal(editorialDates.size,pages.length);
+for (const file of pages) {
+  const page = readFileSync(file,"utf8");
+  const url = canonicalOrigin + routeFor(file);
+  const date = editorialDates.get(url);
+  assert.match(date,/^\d{4}-\d{2}-\d{2}$/,url);
+  assert.equal(new Date(date).toISOString().slice(0,10),date);
+  const records = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+  const meta = records.filter(r=>r["@id"]===url+"#webpage");
+  assert.equal(meta.length,1,url);
+  assert.equal(meta[0].dateModified,date,url);
+  assert.equal(meta[0].url,url,url);
+  assert.equal(meta[0].inLanguage,"fi",url);
+  assert.ok(page.includes(`<time datetime="${date}">`),url);
+  assert.ok(!page.includes("</p></p>"),url);
+  if (!["/tietosuoja/","/toimitusperiaatteet/"].includes(routeFor(file))) {
+    const mail = page.match(/<aside class="editor-note"[\s\S]*?href="(mailto:[^"]+)"/)?.[1];
+    assert.ok(mail && new URL(mail.replaceAll("&amp;","&")).searchParams.get("body").includes(url),url);
+  }
+}
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "Sitemap must not contain duplicate URLs");
 assert.equal(sitemapUrls.length, canonicalRoutes.size, "Sitemap must contain every indexable canonical page and no others");
