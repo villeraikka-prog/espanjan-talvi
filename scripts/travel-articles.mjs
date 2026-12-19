@@ -1,3 +1,4 @@
+import { malagaAirportGuide } from "./malaga-airport-guide.mjs";
 import { transferGuide } from "./transfer-guide.mjs";
 import { trainGuide } from "./train-guide.mjs";
 import { almeriaArticle } from "./costa-almeria-map.mjs";
@@ -10,6 +11,7 @@ export const articleDirectoryRoute = "/artikkelit/";
 
 export const travelArticles = [
   almeriaArticle,
+  malagaAirportGuide,
   {
     slug: "milloin-espanjaan",
     title: "Milloin Espanjaan?",

@@ -380,7 +380,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     : mapSection ? [mapSection, ...sections] : [...sections];
   const relevant = {
     "milloin-espanjaan": [["espanja-tammikuussa","Tammikuu · missä on lämpimintä?"],["espanja-helmikuussa","Helmikuu · talviloma ilman autoa"],["espanja-maaliskuussa","Maaliskuu · kevään sää ja uiminen"],["espanja-huhtikuussa","Huhtikuu · rantapäivä vai kaupunkiloma?"]],
-    "aurinkorannikko-ilman-autoa": [["malaga-vai-alicante","Málaga vai Alicante?"],["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"]],
+    "aurinkorannikko-ilman-autoa": [["malagan-lentokentalta-fuengirolaan","Málagan lentokentältä Fuengirolaan"],["malaga-vai-alicante","Málaga vai Alicante?"],["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"]],
     "costa-calida-ilman-autoa": [["los-alcazares-vai-san-pedro-del-pinatar","Los Alcázares vai San Pedro del Pinatar?"],["costa-blanca-vai-costa-calida","Costa Blanca vai Costa Cálida?"]],
     "costa-de-almeria-ilman-autoa": [["almeria-vai-almerimar","Almería vai Almerimar?"],["roquetas-de-mar-vai-almerimar","Roquetas de Mar vai Almerimar?"]],
     "costa-blanca": [["costa-blanca-vai-costa-calida","Costa Blanca vai Costa Cálida?"]],
@@ -494,7 +494,7 @@ export function renderOrganicGuideOutputs() {
   const stations = getClimateStations();
   const photoById = new Map(getCatalog().flatMap(({ destinations: group }) => group.map(({ id, image, name }) => [id, { ...image, name }])));
   const articleDestination = new Map([
-    ["costa-de-almeria-ilman-autoa", "almeria"], ["milloin-espanjaan", "valencia"], ["alicanten-lentokentalta-torreviejaan", "torrevieja"],
+    ["costa-de-almeria-ilman-autoa", "almeria"], ["milloin-espanjaan", "valencia"], ["alicanten-lentokentalta-torreviejaan", "torrevieja"], ["malagan-lentokentalta-fuengirolaan", "fuengirola"],
     ["costa-blanca-vai-aurinkorannikko", "fuengirola"], ["aurinkorannikko-ilman-autoa", "malaga"],
     ["costa-calida-ilman-autoa", "cartagena"], ["costa-blanca", "calp"], ["alicante-ilman-autoa", "alicante"],
     ["torrevieja-majoitusalueet", "torrevieja"], ["espanja-toukokuussa", "denia"], ["espanja-syyskuussa", "cadiz"],

@@ -106,7 +106,7 @@ for (const [filePath, expectedHtml] of generatedDestinationOutputs) {
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated destination page is stale: ${path.relative(publicRoot, filePath)}`);
 }
 const generatedOrganicGuideOutputs = renderOrganicGuideOutputs();
-assert.equal(generatedOrganicGuideOutputs.size, 28, "Guide generator must produce 27 guides and their directory");
+assert.equal(generatedOrganicGuideOutputs.size, 29, "Guide generator must produce 28 guides and their directory");
 for (const [filePath, expectedHtml] of generatedOrganicGuideOutputs) {
   assert.ok(existsSync(filePath), `Generated organic guide is missing: ${path.relative(publicRoot, filePath)}`);
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated organic guide is stale: ${path.relative(publicRoot, filePath)}`);
@@ -194,6 +194,7 @@ for (const guideRoute of ["/espanja-ilman-autoa/", "/alicante-vai-torrevieja/", 
 for (const [slug, heading] of [
   ["milloin-espanjaan", "Milloin Espanjaan?"],
   ["alicanten-lentokentalta-torreviejaan", "Alicanten lentokentältä Torreviejaan"],
+  ["malagan-lentokentalta-fuengirolaan", "Málagan lentokentältä Fuengirolaan"],
   ["costa-blanca-vai-aurinkorannikko", "Costa Blanca vai Aurinkorannikko?"],
   ["costa-blanca", "Costa Blancan matkaopas"],
   ["aurinkorannikko-ilman-autoa", "Aurinkorannikko ilman autoa"],
@@ -501,7 +502,7 @@ for (const [filePath, html] of generatedDestinationOutputs) {
   for (const item of breadcrumbData.itemListElement) assert.ok(breadcrumbNav.includes(item.name), `Structured breadcrumb item is not visible: ${item.name}`);
   assert.doesNotMatch(jsonLd, /"@type"\s*:\s*"(?:Article|BlogPosting)"/);
 }
-assert.equal(pages.length, 60, "Check the published page count including April");
+assert.equal(pages.length, 61, "Check the published page count including the Málaga airport guide");
 const expectedPrimaryNavigation = [
   ["/", "Vertaa"],
   ["/kohteet/", "Kohteet"],
