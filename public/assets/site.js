@@ -28,18 +28,24 @@ if (header && navigation) {
 
 if (document.querySelector("main") && document.querySelector('link[rel="canonical"]')) import("/assets/trip.mjs");
 
-// Only count deliberate outbound actions. No URL parameters, form values or identifiers.
+// Only send a canonical path, a partner and a fixed placement key. Never send form selections.
 function countPartner(event) {
   if (!event.isTrusted || event.defaultPrevented || (event.type === "auxclick" && event.button !== 1)) return;
-  const link = event.target.closest?.('a[rel~="sponsored"]');
+  const link = event.target.closest?.('a[rel~="sponsored"], a[data-next]');
   if (!link || navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
   const names = /Interhome|Expedia|Tiqets|Kiwitaxi|Radical Storage|EconomyBookings|Campcation|Peruutetut Lennot|Auto Europe|BikesBooking|WeGoTrip|Kiwi\.com/;
-  const partner = link.textContent.match(names)?.[0];
+  const next = link.dataset.next;
+  const partner = next ? "internal" : link.textContent.match(names)?.[0];
   const page = document.querySelector('link[rel="canonical"]')?.href;
   if (!partner || !page) return;
+  const path = new URL(page).pathname;
+  const params = new URL(link.href).searchParams;
+  const slot = next || (path === "/budjetti/" ? "budjetti" :
+    params.get("sub_id") || params.get("sid") || params.get("r") || "link");
+  if (!/^[a-zA-Z0-9._-]{1,90}$/.test(slot)) return;
   fetch("/mittaus/linkki", {
     method:"POST", credentials:"omit", keepalive:true, referrerPolicy:"no-referrer",
-    body:new URL(page).pathname + "|" + partner
+    body:[path,partner,slot].join("|")
   }).catch(()=>{});
 }
 document.addEventListener("click", countPartner);

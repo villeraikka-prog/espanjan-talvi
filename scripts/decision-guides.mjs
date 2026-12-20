@@ -1,4 +1,5 @@
 import { renderInterhomeLink } from "./interhome-links.mjs";
+import { week } from "./week-plan.mjs";
 import { wishes } from "./month-wishes.mjs";
 import { renderMonthWindow } from "./month-window.mjs";
 import { trips } from "../public/assets/trip-data.mjs";
@@ -86,7 +87,7 @@ function monthContent(g) {
   const next = g.next === 5 ? link("/artikkelit/espanja-toukokuussa/","Espanja toukokuussa") : toGuide(months[g.next-1]);
   return `<section class="guide-block" id="saa"><h2>${g.question}</h2><p>${g.answer}</p>
     ${climate(g.ids,g.month,"month","Luvut kuvaavat pitkän ajan keskiarvoja. Oman matkan sää voi poiketa niistä.")}</section>
-    ${renderMonthWindow(g.month)}
+    ${week(g.month)}${renderMonthWindow(g.month)}
     <section class="guide-block" id="matkavinkit"><h2>Kolme tapaa viettää loma</h2>
     <div class="month-ideas">${g.plans.map(([title,copy,url,label,route,routeLabel])=>`<article><h3>${title}</h3><p>${copy}</p>${link(url,label)}${route ? `<p>${link(route,routeLabel)}</p>` : ""}</article>`).join("")}</div></section>
 ${g.month===4 ? `    <section class="guide-block april-dates" id="paasiainen">
@@ -113,7 +114,7 @@ export function decisionPages(env) {
       ? '<a href="#matka-aika">Milloin meri on tarpeeksi lämmin?</a><a href="#paasiainen">Pääsiäinen 2027</a>'
       : '<a href="#matka-aika">Vertaa kuukausia</a><a href="#uinti">Uiminen</a>';
     const heading = `<header class="decision-head"><p class="eyebrow">${g.topic||"Matka-aika"} · Manner-Espanja</p><h1>${g.name}</h1>
-      <p class="lede">${g.lead}</p>${g.sides?'<nav class="guide-jumps" aria-label="Oppaan sisältö">'+(g.walkPlanner?'<a href="#rantamatka">Rantamatkalaskuri</a>':'')+'<a href="#vertailu">Sää ja vuokrat ↓</a><a href="#arki">Arki perillä</a><a href="#kartat">Kartat</a></nav>':'<nav class="guide-jumps" aria-label="Oppaan sisältö"><a href="#saa">Sää ja merivesi</a>'+monthJumps+'</nav>'}</header>`;
+      <p class="lede">${g.lead}</p>${g.sides?'<nav class="guide-jumps" aria-label="Oppaan sisältö">'+(g.walkPlanner?'<a href="#rantamatka">Rantamatkalaskuri</a>':'')+'<a href="#vertailu">Sää ja vuokrat ↓</a><a href="#arki">Arki perillä</a><a href="#kartat">Kartat</a></nav>':'<nav class="guide-jumps" aria-label="Oppaan sisältö"><a href="#saa">Sää ja merivesi</a>'+monthJumps+(g.month <= 3 ? '<a href="#lomaviikko">Viikon ohjelma</a>' : '')+'</nav>'}</header>`;
     return [g.slug,`${head}
 <body>
   ${renderHeader("/artikkelit/")}

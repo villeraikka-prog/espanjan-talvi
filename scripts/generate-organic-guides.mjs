@@ -2,6 +2,7 @@ import { editorial } from "./editorial.mjs";
 import { weatherCalendar } from "./weather-calendar.mjs";
 import { warmYear } from "./warm-year.mjs";
 import { airportPanel, compareLink } from "./airport-panel.mjs";
+import { week } from "./week-plan.mjs";
 import { wishes } from "./month-wishes.mjs";
 import { renderMonthWindow } from "./month-window.mjs";
 import { decisionPages, directoryChoices, winterContent } from "./decision-guides.mjs";
@@ -424,7 +425,11 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   const compareId = {"alicanten-lentokentalta-torreviejaan":"torrevieja","malagan-lentokentalta-fuengirolaan":"fuengirola"}[slug];
   if (compareId) articleSections.push({id:"muut-kyydit",heading:"Entä jos vuokraat auton?",html:`<p>Jos auto on tarpeen myös perillä, ota vertailuun mukaan noudon ja pysäköinnin kulut. Voit laskea myös, milloin ehdit pysäkille laukkujen noudon jälkeen.</p>${compareLink(compareId)}`});
   const annual = slug === "milloin-espanjaan";
-  const articleHtml = articleSections.map(renderTravelSection).join("\n        ");
+  if (slug === "espanja-toukokuussa") {
+    jumps = [...jumps, ["lomaviikko","Viikon ohjelma"]];
+    articleSections.splice(articleSections.findIndex(s=>s.id==="kaupunkiloma"),0,{id:"lomaviikko",heading:"Viikko Torreviejassa toukokuussa"});
+  }
+  const articleHtml = articleSections.map(s=>s.id==="lomaviikko" ? week(5) : renderTravelSection(s)).join("\n        ");
   const firstSection = quickGuide?.climateComparison
     ? { ...quickGuide, html: renderSeasonalClimate(quickGuide.climateComparison, destinationsById, stations) }
     : quickGuide;

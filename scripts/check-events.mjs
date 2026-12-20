@@ -1,0 +1,43 @@
+import { DatabaseSync } from "node:sqlite";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import worker from "./canonical-worker.mjs";
+import { events } from "./click-pages.mjs";
+
+// Exercise the Worker's actual upserts without sending test clicks to production.
+const db = new DatabaseSync(":memory:");
+db.exec("CREATE TABLE clicks(day TEXT, page TEXT, partner TEXT, hits INTEGER, PRIMARY KEY(day,page,partner)) WITHOUT ROWID");
+db.exec(readFileSync(new URL("./link-events.sql",import.meta.url),"utf8"));
+const CLICKS = {
+  prepare: sql => ({ bind: (...args) => ({ run: () => db.prepare(sql).run(...args) }) }),
+  batch: statements => statements.map(statement=>statement.run())
+};
+const origin = "https://espanjaopas.fi";
+async function send(body,extra={}) {
+  const request = new Request(origin+"/mittaus/linkki",{method:"POST",body,headers:{
+    Origin:origin,"Sec-Fetch-Site":"same-origin","Content-Length":String(Buffer.byteLength(body)),...extra
+  }});
+  return (await worker.fetch(request,{CLICKS})).status;
+}
+for (const key of Object.keys(events)) {
+  assert.equal(await send(key),204,key);
+  assert.equal(await send(key),204,key);
+}
+const sample="/artikkelit/espanja-helmikuussa/|Kiwi.com|eo_week_2";
+assert.equal(await send(sample,{"Sec-GPC":"1"}),204);
+assert.equal(await send(sample,{DNT:"1"}),204);
+assert.equal(await send(sample.replace("week_2","week_3")),400);
+assert.equal(await send(sample+"|extra"),400);
+assert.equal(await send(sample.replace("Kiwi.com","Expedia")),400);
+const details=db.prepare("SELECT * FROM link_events").all();
+assert.equal(details.length,Object.keys(events).length);
+let total=0;
+for (const {page,partner,placement,category,section,hits} of details) {
+  assert.deepEqual(events[[page,partner,placement].join("|")],[category,section]);
+  assert.equal(hits,2);
+  if (partner!=="internal") total+=hits;
+}
+assert.equal(db.prepare("SELECT sum(hits) AS n FROM clicks").get().n,total);
+assert.equal(db.prepare("SELECT count(*) AS n FROM clicks WHERE partner='internal'").get().n,0);
+db.close();
+console.log(details.length+" placements checked including repeat clicks and privacy opt-outs");

@@ -118,7 +118,17 @@ Vanhan URL-prefix-propertyn `https://espanjan-talvi.netlify.app/` omistajuus sä
 
 ### Mainoslinkit ja seuranta
 
-Selaimen site.js lähettää omaan osoitteeseen /mittaus/linkki vain sivupolun ja kumppanin. Worker hyväksyy vain tunnetut parit ja kasvattaa D1-kannassa espanjaopas-linkit yhtä UTC-päivän laskuria. Katso tiedot Cloudflaren D1 Consolessa komennolla `SELECT day,page,partner,hits FROM clicks ORDER BY day DESC,hits DESC`. Luvut ovat avauksia. Estot, robotit ja keskeytyneet pyynnöt vaikuttavat tuloksiin. Vahvistetut varaukset tarkistetaan verkostojen raporteista.
+Sivusto lähettää osoitteeseen /mittaus/linkki vain sivun kanonisen polun, kumppanin ja ennalta määritetyn linkkitunnisteen. Laskurin valintoja ei välitetä. Worker hyväksyy vain tunnetut yhdistelmät ja ohittaa DNT- ja GPC-pyynnöt. Tietokannan espanjaopas-linkit taulu clicks sisältää kumppanien päiväkohtaiset kokonaisluvut myös vanhoista selaimeen tallentuneista versioista. Uusi link_events erittelee saman liikenteen linkeittäin ja sisältää lisäksi viikko-ohjelmien sisäiset siirtymät (partner = 'internal'). Älä laske taulujen lukuja yhteen. Aikavyöhyke on UTC. Kyse on avauksista, joihin estot, robotit ja keskeytyneet pyynnöt vaikuttavat. Vahvistetut varaukset tarkistetaan verkostojen raporteista.
+
+Uudessa ympäristössä luo erittelytaulu ennen julkaisua tiedostolla scripts/link-events.sql. Tuotannossa se on luotu 21.12.2026. Hae viimeiset 28 täyttä päivää D1 Consolessa seuraavasti.
+
+```sql
+SELECT page, partner, category, placement, section, SUM(hits) AS openings
+FROM link_events
+WHERE day >= date('now','-28 days') AND day < date('now')
+GROUP BY page, partner, category, placement, section
+ORDER BY openings DESC;
+```
 
 Linkkejä muutettaessa generoi sivut ja aja `node scripts/check-partners.mjs --write` sekä `node scripts/check-partners.mjs`. Viikoittainen GitHub Actions -tarkistus avaa suorat tuotesivut ilman seurantaa. Tarkista varoitukset selaimella ja puuttuvat kohdeosoitteet kumppaniverkostossa. Tee GSC-vertailu kokonaisilta 7 ja 28 päivän jaksoilta. Tarkista ensin, milloin Google näki uudet otsikot.
 

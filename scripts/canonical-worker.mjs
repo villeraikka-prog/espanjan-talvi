@@ -1,4 +1,4 @@
-import pages from "./click-pages.mjs";
+import pages, {events} from "./click-pages.mjs";
 
 async function record(request, env) {
   const end = status => new Response(null,{status,headers:{
@@ -10,12 +10,24 @@ async function record(request, env) {
   if (h.get("DNT")==="1" || h.get("Sec-GPC")==="1") return end(204);
   const size = Number(h.get("Content-Length"));
   if (!size || size > 160 || !h.get("Content-Type")?.startsWith("text/plain")) return end(400);
-  const fields = (await request.text()).split("|");
-  const [page,partner] = fields;
-  if (fields.length !== 2 || !Object.hasOwn(pages,page) || !pages[page].includes(partner)) return end(400);
-  await env.CLICKS.prepare(
+  const body = await request.text();
+  const fields = body.split("|");
+  const [page,partner,slot] = fields;
+  const legacy = fields.length === 2 && Object.hasOwn(pages,page) && pages[page].includes(partner);
+  const event = fields.length === 3 && Object.hasOwn(events,body) && events[body];
+  if (!legacy && !event) return end(400);
+  const total = () => env.CLICKS.prepare(
     "INSERT INTO clicks(day,page,partner,hits) VALUES(date('now'),?,?,1) ON CONFLICT(day,page,partner) DO UPDATE SET hits=hits+1"
-  ).bind(page,partner).run();
+  ).bind(page,partner);
+  if (legacy) {
+    await total().run();
+  } else {
+    const detail = env.CLICKS.prepare(
+      "INSERT INTO link_events(day,page,partner,placement,category,section,hits) VALUES(date('now'),?,?,?,?,?,1) ON CONFLICT(day,page,partner,placement,category,section) DO UPDATE SET hits=hits+1"
+    ).bind(page,partner,slot,...event);
+    if (partner === "internal") await detail.run();
+    else await env.CLICKS.batch([total(),detail]);
+  }
   return end(204);
 }
 

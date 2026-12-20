@@ -26,3 +26,31 @@
   .wish-content div {display:block;margin-bottom:8px}
   .wish-content span {display:block}
 }
+
+/* Weekly itineraries in the four seasonal guides */
+.week-plan {
+  margin:clamp(1.8rem,4vw,3rem) 0; padding:clamp(1rem,3vw,2rem);
+  background:var(--white); border:1px solid var(--sage-link-line);
+  border-radius:18px; border-top:4px solid var(--ochre); overflow-wrap:anywhere;
+}
+.week-plan :is(h2,h3,p) { margin:0 0 .65rem; max-width:74ch }
+.week-plan h2 { font-size:clamp(1.5rem,3vw,2.1rem); line-height:1.15; text-wrap:balance }
+.week-plan ol li h3, .week-plan .week-prices h3 { font-size:1.13rem; line-height:1.3 }
+.week-plan p,.week-tip { line-height:1.6 }
+.week-plan ol { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); padding:0; gap:1.2rem; margin:1.4rem 0 }
+.week-plan ol li { border-top:1px solid var(--sage-link-line); margin:0; padding:.75rem 0 0; min-width:0 }
+.week-plan li > span { display:block; font-size:.88rem; font-weight:700; color:var(--green); margin-bottom:.4rem }
+.week-plan li p { margin:0 }
+.week-plan li p a { text-decoration:underline; text-underline-offset:.18em }
+.week-tip { padding:.85rem 1rem; border-radius:10px; background:#fbf5e9 }
+.week-tip strong { display:block }
+.week-plan nav { display:flex; flex-wrap:wrap; gap:0 1.4rem; margin:.6rem 0 }
+.week-plan nav a { display:flex; align-items:center; min-height:46px; padding:.5rem 0; line-height:1.45 }
+.week-plan .week-prices { border:0; border-top:1px solid var(--sage-link-line); border-radius:0; padding:1.2rem 0 0; margin:.6rem 0 0 }
+.week-plan .week-prices a { min-height:48px }
+.week-plan a:focus-visible { outline:3px solid var(--green); outline-offset:3px }
+@media(max-width:40rem) {
+  .week-plan ol,.week-prices > div { grid-template-columns:1fr; gap:.9rem }
+  .week-plan nav { display:grid; grid-template-columns:minmax(0,1fr) }
+  .week-plan nav a + a { border-top:1px solid var(--sage-link-line) }
+}
