@@ -135,6 +135,9 @@ export default {
   "/talvehtiminen-espanjassa/": [
     "Campcation"
   ],
+  "/espanja-ilman-autoa/": [
+    "Kiwitaxi"
+  ],
   "/alicante-vai-torrevieja/": [
     "Interhome"
   ],
@@ -373,6 +376,11 @@ export const events = {
   "/kohteet/huelva/|Expedia|eo-huelva": ["hotelli","Paseo de la Rían suunta"],
   "/kohteet/huelva/|Auto Europe|eo_b_huelva_esp": ["auto","Retkipäivä Huelvan ulkopuolella"],
   "/talvehtiminen-espanjassa/|Campcation|link": ["leirintä","Talvehtiminen matkailuautolla"],
+  "/espanja-ilman-autoa/|Kiwitaxi|eo_door_torrevieja": ["kenttäkyyti","Kuljetusvertailu"],
+  "/espanja-ilman-autoa/|Kiwitaxi|eo_door_fuengirola": ["kenttäkyyti","Kuljetusvertailu"],
+  "/espanja-ilman-autoa/|Kiwitaxi|eo_door_benidorm": ["kenttäkyyti","Kuljetusvertailu"],
+  "/espanja-ilman-autoa/|Kiwitaxi|eo_door_marbella": ["kenttäkyyti","Kuljetusvertailu"],
+  "/espanja-ilman-autoa/|Kiwitaxi|eo_door_calp": ["kenttäkyyti","Kuljetusvertailu"],
   "/alicante-vai-torrevieja/|Interhome|kaupunkivertailu-alicante": ["loma-asunto","Missä kannattaa majoittua?"],
   "/alicante-vai-torrevieja/|Interhome|kaupunkivertailu-torrevieja": ["loma-asunto","Missä kannattaa majoittua?"],
   "/vuokraus/|Interhome|vuokraus-espanja": ["loma-asunto","Hae kalustettuja loma-asuntoja omille päivillesi"],

@@ -23,3 +23,38 @@ export function compare(people,ticket,onward,quotes,group=false) {
   if (!Number.isInteger(people)||people<1||people>12) throw new RangeError();
   return [ticket===null||onward===null ? null : ticket*(group?1:people)+onward,...quotes];
 }
+
+export function journeyPrices(people, out, back, trip, group) {
+  const leg = ([ticket, last, ...rides]) => compare(people,ticket,last,rides,group);
+  const outbound=leg(out);
+  const inbound=trip==="same" ? outbound : trip==="different" ? leg(back) : null;
+  const totals=outbound.map((n,i)=>!inbound ? n : n===null || inbound[i]===null ? null : n+inbound[i]);
+  return {outbound,inbound,totals};
+}
+
+const minutes=t=>Number(t.slice(0,2))*60+Number(t.slice(3));
+export function transferMargin(landing, delay, departure, nextDay) {
+  if (!ready(landing,delay) || !ready(departure,0)) return null;
+  return minutes(departure)+(nextDay?1440:0)-minutes(landing)-delay;
+}
+
+export function connection(landing, delay, departure, nextDay, travel, walk) {
+  const atStop=ready(landing,delay);
+  if (!atStop) return "Anna laskeutumisaika. Näet arvion siitä, milloin olet pysäkillä tai asemalla.";
+  const prefix="Olet pysäkillä arviolta klo "+atStop+". ";
+  if (!ready(departure,0)) return prefix+"Lisää vuoron lähtöaika, niin näet, paljonko vaihtoaikaa jää.";
+  const gap=transferMargin(landing,delay,departure,nextDay);
+  if (!nextDay && minutes(departure)<minutes(landing)) return prefix+"Vuoro lähtee ennen kuin lento laskeutuu. Jos lähtö on keskiyön jälkeen, valitse seuraava päivä.";
+  if (gap<=0) return prefix+(gap===0?"Vuoro lähtee samalla minuutilla.":"Vuoro lähtee "+(-gap)+" min ennen kuin ehdit pysäkille.")+
+    " Valitse myöhempi yhteys tai tarkista lähtöpäivä.";
+  let message=prefix+"Aikaa lähtöön jää "+(gap>=60?Math.floor(gap/60)+" h ":"")+gap%60+" min.";
+  if (gap<15) message+=" Vaihtoaika on tiukka. Tarkista varayhteys.";
+  if (travel || walk) {
+    if (!/^[1-9]\d{0,2}$/.test(travel)||!/^\d{1,3}$/.test(walk)) return message+" Anna molemmat kestot kokonaisina minuutteina. Käytä viimeiselle osuudelle tarvittaessa nollaa.";
+    const arrival=minutes(departure)+(nextDay?1440:0)+Number(travel)+Number(walk);
+    const days=Math.floor(arrival/1440);
+    message+=" Majoituksessa arviolta klo "+ready(departure,(Number(travel)+Number(walk))%1440).slice(0,5)+
+      (days===0?"":days===1?" seuraavana päivänä":" "+days+" päivän kuluttua")+".";
+  }
+  return message;
+}

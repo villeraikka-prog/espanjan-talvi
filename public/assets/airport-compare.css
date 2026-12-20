@@ -1,55 +1,57 @@
-import { routes } from "../public/assets/airport-routes.mjs";
-
-export const compareLink = id => `<a class="profile-link" href="/espanja-ilman-autoa/?reitti=${id}#kuljetusvertailu">Laske koko seurueen matkakulut →</a>`;
-export const routeLink = id => `<a href="/artikkelit/${routes[id][2]}/">${routes[id][1]} · ${routes[id][3]}</a>`;
-const amount = (id,label,value="") => `<label for="air-${id}">${label}<input type="text" inputmode="decimal" id="air-${id}" value="${value}" placeholder="Anna hinta" maxlength="9"></label>`;
-export const airportPanel = `<section id="kuljetusvertailu" aria-labelledby="air-title">
-  <p class="eyebrow">Alicante ja Málaga · 7 reittiä</p>
-  <h2 id="air-title">Lentokentältä majoitukseen</h2>
-  <p>Vertaa yhdensuuntaisen matkan hintaa ovelle asti. Lisää taksin, ennakkokyydin tai vuokra-auton tarjous, jos haluat verrata sitä bussiin tai junaan.</p>
-  <div id="air-form" hidden>
-    <div class="air-row">
-      <label for="air-port">Lentoasema<select id="air-port"><option value="ALC">Alicante (ALC)</option><option value="AGP">Málaga (AGP)</option></select></label>
-      <label for="air-place">Määränpää<select id="air-place"></select></label>
-      <label for="air-people">Matkustajia<select id="air-people">${Array.from({length:12},(_,i)=>`<option${i===1?" selected":""}>${i+1}</option>`).join("")}</select></label>
-    </div>
-    <div class="air-grid">
-      <div>
-        <label for="air-mode" id="air-mode-label" hidden>Yhteys keskustaan<select id="air-mode"><option value="rail">C1-juna</option><option value="bus">Express-bussi</option></select></label>
-        <div class="air-row">
-          ${amount("ticket","Lippu / henkilö (€)")}
-          ${amount("last","Jatkokyyti yhteensä (€)","0")}
-        </div>
-        <label for="air-group"><input type="checkbox" id="air-group"> Syötän kaikkien lippujen yhteishinnan</label>
-        <a class="air-skip" href="#air-summary">Katso hinnat ↓</a>
-        <p id="air-note"></p>
-        <a id="air-guide"></a>
-        <details id="air-quotes"><summary>Lisää muut kyydit ja vuokra-auto</summary>
-          <p>Syötä koko seurueen hinnat lisämaksuineen. Jos tarvitset kaksi autoa, laske molemmat mukaan. Vuokra-autolle merkitse tämän matkan osuus vuokrasta, polttoaineesta ja pysäköinnistä.</p>
-          <div class="air-row">${amount("taxi","Taksi (€)")}${amount("ride","Ennakkokyyti (€)")}${amount("car","Vuokra-auto (€)")}</div>
-        </details>
-        <details><summary>Milloin ehdin pysäkille?</summary>
-          <div class="air-row"><label for="air-time">Laskeutuminen paikallista aikaa<input type="time" id="air-time"></label>
-          <label for="air-delay">Laukkujen nouto ja kävely<select id="air-delay">${[15,30,45,60,90,120].map(t=>`<option value="${t}"${t===45?" selected":""}>${t} min</option>`).join("")}</select></label></div>
-          <label for="air-bags"><input id="air-bags" type="checkbox"> Mukana on isoja laukkuja</label>
-          <p role="status" id="air-ready"></p>
-          <a id="air-schedule" target="_blank" rel="noopener">Tarkista vuorot uudessa välilehdessä ↗</a>
-        </details>
-      </div>
-      <div class="air-total" tabindex="-1" id="air-summary">
-        <p class="eyebrow">Yksi suunta</p>
-        <h3 id="air-name"></h3>
-        <div role="status" aria-atomic="true" id="air-results"></div>
-        <button type="button" id="air-reset">Palauta alkuarvot</button>
-      </div>
-    </div>
-    <p class="small-note">Esitäytetyt hinnat ovat esimerkkejä. Tarkista lähde reittioppaasta. Reitin vaihto tyhjentää tarjoukset.</p>
-  </div>
-  <h3>Reittioppaat ja lippujen hinnat</h3>
-  <nav aria-label="Lentoasemien reittioppaat" class="air-links">${["ALC","AGP"].map(port=>`<div><strong>${port==="ALC"?"Alicanten":"Málagan"} lentoasemalta</strong>${Object.keys(routes).filter(id=>routes[id][0]===port).map(routeLink).join("")}</div>`).join("")}</nav>
-</section>
-<script type="module" src="/assets/airport-compare.mjs"></script>`;
-#air-summary{scroll-margin-top:6rem}
-#kuljetusvertailu input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#12565a}
-#kuljetusvertailu label:has(input[type=checkbox]){min-height:44px;padding:.5rem 0;cursor:pointer}
-@media(min-width:821px){#kuljetusvertailu .air-skip{display:none}}
+#kuljetusvertailu,#ehdinko {
+  --air-line:#ccd9d1; --air-ink:#133f38; --air-box:#f2f6ef;
+  min-width:0; overflow-wrap:anywhere; scroll-margin-top:6rem;
+}
+#kuljetusvertailu {
+  margin:clamp(2rem,4vw,4rem) auto; padding:clamp(1rem,3vw,2.4rem);
+  background:var(--white); border:1px solid var(--air-line); border-top:4px solid var(--ochre); border-radius:20px;
+}
+#kuljetusvertailu h2 { font-size:clamp(1.7rem,3vw,2.45rem); line-height:1.13; margin:.4rem 0 .8rem }
+#kuljetusvertailu h3 { margin:.6rem 0; font-size:1.3rem; line-height:1.3 }
+#kuljetusvertailu p,.air-timing p { line-height:1.55; margin:.6rem 0; max-width:76ch }
+.air-row,.air-links,.air-grid { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)) }
+.air-grid { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(1.1rem,3vw,2.5rem); margin:1.2rem 0 }
+.air-picks { padding:1rem; background:var(--air-box); border-radius:12px; margin-top:1.2rem }
+.air-links { grid-template-columns:1fr 1fr; margin-top:1rem }
+.air-links strong { display:block }
+#kuljetusvertailu a,.air-timing a { display:flex; align-items:center; min-height:44px; padding:.45rem 0; line-height:1.4; text-underline-offset:.2em }
+:is(#kuljetusvertailu,.air-timing) label { display:block; min-width:0; font-size:.96rem; font-weight:650; line-height:1.4 }
+:is(#kuljetusvertailu,.air-timing) :is(input:not([type=checkbox]),select) {
+  display:block; min-width:0; width:100%; max-width:100%; min-height:48px; margin-top:.4rem;
+  padding:.65rem; background:white; color:var(--ink); font:400 1rem/1.35 system-ui;
+  border:1px solid #81998a; border-radius:8px; box-sizing:border-box;
+}
+:is(#kuljetusvertailu,.air-timing) label.air-check { display:flex; min-height:46px; gap:.65rem; align-items:center; cursor:pointer; padding:.5rem 0; font-weight:500 }
+.air-check input { flex:none; margin:0; width:21px; height:21px; accent-color:var(--green) }
+#kuljetusvertailu [aria-invalid=true] { border-color:#a3341c!important; background:#fff3ec!important }
+:is(#kuljetusvertailu,.air-timing) details { margin:.8rem 0; border-top:1px solid var(--air-line); border-bottom:1px solid var(--air-line) }
+:is(#kuljetusvertailu,.air-timing) details + details { margin-top:-.8rem; border-top:0 }
+:is(#kuljetusvertailu,.air-timing) summary { cursor:pointer; padding:.9rem 0; color:var(--air-ink); font-weight:700; line-height:1.4 }
+:is(#kuljetusvertailu,.air-timing) details[open] { padding-bottom:.9rem }
+:is(#kuljetusvertailu,.air-timing) :focus-visible { outline:3px solid #b25825; outline-offset:3px }
+.air-help,#air-stop { color:var(--ink-soft); font-size:.93rem }
+.air-timing { padding:clamp(.85rem,2vw,1.4rem); border-radius:14px; background:var(--air-box); margin:1rem 0 }
+.air-timing .air-row { margin:.8rem 0; align-items:end }
+#air-ready { color:var(--air-ink); background:var(--white); padding:1rem; border-left:4px solid var(--ochre); font-weight:600 }
+#air-summary { scroll-margin-top:6rem; padding:clamp(1rem,2vw,1.6rem); background:#153f38; color:#fff; border-radius:16px }
+#air-summary :is(h3,p) { color:inherit }
+#air-summary p.eyebrow { color:#f1d599; margin-top:0 }
+#air-results > div { padding:.85rem 0; border-top:1px solid #ffffff50; line-height:1.4 }
+#air-results strong { display:block; font-size:1.32rem; font-variant-numeric:tabular-nums }
+#air-results span { display:block; color:#e3eee8; font-size:.94rem }
+#air-results p { padding-top:.7rem; border-top:1px solid #ffffff50 }
+#air-reset { background:none; color:white; border:1px solid #ffffff90; padding:.7rem 1rem; font:inherit; border-radius:9px; cursor:pointer; margin-top:.8rem; min-height:46px }
+#air-reset:hover { background:#ffffff20 }
+.air-offers > div { padding-top:.6rem }
+#kuljetusvertailu .air-offers a { display:block; background:var(--green-light); color:var(--green); padding:1rem; border-radius:12px; font-weight:700; text-decoration:none }
+.air-offers span { display:block; font-weight:500; font-size:.9rem; margin-bottom:.2rem }
+#kuljetusvertailu .air-offers a:hover { background:#d4e4d7; text-decoration:underline }
+#kuljetusvertailu [hidden],.air-clock[hidden] { display:none!important }
+@media(min-width:821px) { #kuljetusvertailu .air-skip { display:none } }
+@media(max-width:820px) { .air-grid { grid-template-columns:minmax(0,1fr) } }
+@media(max-width:580px) {
+  .air-row,.air-links { grid-template-columns:minmax(0,1fr); gap:.75rem }
+  .air-picks { padding:.8rem }
+  #kuljetusvertailu { border-radius:14px }
+}
+@media print { .air-offers,#air-reset,.air-skip { display:none!important } }

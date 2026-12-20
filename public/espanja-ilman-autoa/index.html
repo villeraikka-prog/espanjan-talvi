@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Espanja ilman autoa – 24 kohdetta, yhteydet ja retket | Espanjaopas</title>
-    <meta name="description" content="Suunnittele loma tai pidempi oleskelu ilman autoa. Vertaa 24 kohteen käveltävyyttä ja joukkoliikennettä sekä katso lentoasema- ja retkivinkit.">
+    <meta name="description" content="Vertaa 24 kohdetta ilman autoa. Laske lentokenttäkuljetuksen hinta Alicantesta tai Málagasta majoitukseen ja takaisin bussilla, junalla tai taksilla.">
     <link rel="canonical" href="https://espanjaopas.fi/espanja-ilman-autoa/">
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
     <meta property="og:site_name" content="Espanjaopas">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Espanja ilman autoa – 24 kohdetta, yhteydet ja retket | Espanjaopas">
-    <meta property="og:description" content="Suunnittele loma tai pidempi oleskelu ilman autoa. Vertaa 24 kohteen käveltävyyttä ja joukkoliikennettä sekä katso lentoasema- ja retkivinkit.">
+    <meta property="og:description" content="Vertaa 24 kohdetta ilman autoa. Laske lentokenttäkuljetuksen hinta Alicantesta tai Málagasta majoitukseen ja takaisin bussilla, junalla tai taksilla.">
     <meta property="og:url" content="https://espanjaopas.fi/espanja-ilman-autoa/">
 <meta property="og:image" content="https://espanjaopas.fi/assets/valencia-street.jpg">
 <meta property="og:image:alt" content="Valencian keskustan koristeellinen rakennus ja sitä reunustavat palmut">
@@ -20,7 +20,7 @@
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3417bf6e12fa4f4cb95039eddd2e5af8"}'></script>
     <!-- End Cloudflare Web Analytics -->
-<!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/espanja-ilman-autoa/#webpage","url":"https://espanjaopas.fi/espanja-ilman-autoa/","name":"Espanja ilman autoa – 24 kohdetta, yhteydet ja retket","inLanguage":"fi","dateModified":"2026-12-20","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
+<!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/espanja-ilman-autoa/#webpage","url":"https://espanjaopas.fi/espanja-ilman-autoa/","name":"Espanja ilman autoa – 24 kohdetta, yhteydet ja retket","inLanguage":"fi","dateModified":"2026-12-21","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
 </head>
 <body class="car-free">
     <a class="skip-link" href="#sisalto">Siirry sisältöön</a><header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio"><a href="/">Vertaa</a><a href="/kohteet/">Kohteet</a><a href="/artikkelit/" aria-current="page">Oppaat</a><a href="/vuokraus/">Vuokraus</a><a href="/budjetti/">Laske budjetti</a><a href="/elinkustannukset/">Vertaa hintoja</a><a href="/palvelut-ja-linkit/">Palvelut ja linkit</a></nav></header>
@@ -220,9 +220,9 @@
   <section id="kuljetusvertailu" aria-labelledby="air-title">
   <p class="eyebrow">Alicante ja Málaga · 7 reittiä</p>
   <h2 id="air-title">Lentokentältä majoitukseen</h2>
-  <p>Vertaa yhdensuuntaisen matkan hintaa ovelle asti. Lisää taksin, ennakkokyydin tai vuokra-auton tarjous, jos haluat verrata sitä bussiin tai junaan.</p>
+  <p>Vertaa bussin tai junan hintaa suoraan kyytiin. Laske mukaan myös matka pysäkiltä ovelle. Reitin vaihto tyhjentää hinnat ja vuoron tiedot.</p>
   <div id="air-form" hidden>
-    <div class="air-row">
+    <div class="air-row air-picks">
       <label for="air-port">Lentoasema<select id="air-port"><option value="ALC">Alicante (ALC)</option><option value="AGP">Málaga (AGP)</option></select></label>
       <label for="air-place">Määränpää<select id="air-place"></select></label>
       <label for="air-people">Matkustajia<select id="air-people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
@@ -230,41 +230,66 @@
     <div class="air-grid">
       <div>
         <label for="air-mode" id="air-mode-label" hidden>Yhteys keskustaan<select id="air-mode"><option value="rail">C1-juna</option><option value="bus">Express-bussi</option></select></label>
-        <div class="air-row">
-          <label for="air-ticket">Lippu / henkilö (€)<input type="text" inputmode="decimal" id="air-ticket" value="" placeholder="Anna hinta" maxlength="9"></label>
-          <label for="air-last">Jatkokyyti yhteensä (€)<input type="text" inputmode="decimal" id="air-last" value="0" placeholder="Anna hinta" maxlength="9"></label>
-        </div>
-        <label for="air-group"><input type="checkbox" id="air-group"> Syötän kaikkien lippujen yhteishinnan</label>
-        <a class="air-skip" href="#air-summary">Katso hinnat ↓</a>
         <p id="air-note"></p>
         <a id="air-guide"></a>
-        <details id="air-quotes"><summary>Lisää muut kyydit ja vuokra-auto</summary>
-          <p>Syötä koko seurueen hinnat lisämaksuineen. Jos tarvitset kaksi autoa, laske molemmat mukaan. Vuokra-autolle merkitse tämän matkan osuus vuokrasta, polttoaineesta ja pysäköinnistä.</p>
+        <div class="air-row"><label for="air-ticket">Lippu / henkilö (€)<input type="text" inputmode="decimal" id="air-ticket" value="" placeholder="Anna hinta" maxlength="9"></label><label for="air-last">Jatkokyyti yhteensä (€)<input type="text" inputmode="decimal" id="air-last" value="0" placeholder="Anna hinta" maxlength="9"></label></div>
+        <p class="air-help" id="air-stop"></p>
+        <label for="air-group" class="air-check"><input type="checkbox" id="air-group"> Syötän lippujen yhteishinnan koko seurueelle</label>
+        <a class="air-skip" href="#air-summary">Katso hinnat ↓</a>
+        <details id="air-quotes"><summary>Taksi, ennakkokyyti ja vuokra-auto</summary>
+          <p>Syötä menomatkan hinta koko seurueelle lisämaksuineen. Jos tarvitset kaksi autoa, laske molemmat mukaan. Jaa auton vuokra, polttoaine ja pysäköinti matkojen kesken.</p>
           <div class="air-row"><label for="air-taxi">Taksi (€)<input type="text" inputmode="decimal" id="air-taxi" value="" placeholder="Anna hinta" maxlength="9"></label><label for="air-ride">Ennakkokyyti (€)<input type="text" inputmode="decimal" id="air-ride" value="" placeholder="Anna hinta" maxlength="9"></label><label for="air-car">Vuokra-auto (€)<input type="text" inputmode="decimal" id="air-car" value="" placeholder="Anna hinta" maxlength="9"></label></div>
         </details>
-        <details><summary>Milloin ehdin pysäkille?</summary>
-          <div class="air-row"><label for="air-time">Laskeutuminen paikallista aikaa<input type="time" id="air-time"></label>
-          <label for="air-delay">Laukkujen nouto ja kävely<select id="air-delay"><option value="15">15 min</option><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">60 min</option><option value="90">90 min</option><option value="120">120 min</option></select></label></div>
-          <label for="air-bags"><input id="air-bags" type="checkbox"> Mukana on isoja laukkuja</label>
-          <p role="status" id="air-ready"></p>
-          <a id="air-schedule" target="_blank" rel="noopener">Tarkista vuorot uudessa välilehdessä ↗</a>
+        <details><summary>Laukut ja lasten turvaistuimet</summary>
+          <label for="air-bags" class="air-check"><input id="air-bags" type="checkbox"> Mukana on isoja laukkuja tai rattaita</label>
+          <label for="air-seat" class="air-check"><input id="air-seat" type="checkbox"> Tarvitsemme turvaistuimia</label>
+          <p>Merkitse lasten alennetut liput käyttämällä lippujen yhteishintaa. Lisää mahdolliset lisämaksut suoraan tarjouksiin.</p>
         </details>
+        <label for="air-trip">Meno vai meno-paluu?<select id="air-trip"><option value="one">Vain meno</option><option value="same">Meno ja paluu samalla hinnalla</option><option value="different">Paluulla eri hinnat</option></select></label>
+        <div id="air-return" hidden>
+          <h3>Takaisin lentoasemalle</h3>
+          <p>Syötä vain paluumatkan hinnat. Jos kävelet pysäkille, merkitse 0 €. Yhteishintaa käytettäessä molemmat lipputiedot koskevat koko seuruetta.</p>
+          <div class="air-row"><label for="air-back-ticket">Paluulippu / henkilö (€)<input type="text" inputmode="decimal" id="air-back-ticket" value="" placeholder="Anna hinta" maxlength="9"></label><label for="air-back-last">Kyyti pysäkille (€)<input type="text" inputmode="decimal" id="air-back-last" value="0" placeholder="Anna hinta" maxlength="9"></label></div>
+          <div class="air-row"><label for="air-back-taxi">Taksi paluu (€)<input type="text" inputmode="decimal" id="air-back-taxi" value="" placeholder="Anna hinta" maxlength="9"></label><label for="air-back-ride">Ennakkokyyti paluu (€)<input type="text" inputmode="decimal" id="air-back-ride" value="" placeholder="Anna hinta" maxlength="9"></label><label for="air-back-car">Vuokra-auto paluu (€)<input type="text" inputmode="decimal" id="air-back-car" value="" placeholder="Anna hinta" maxlength="9"></label></div>
+        </div>
+        <details><summary>Ehdinkö viimeiseen vuoroon?</summary><div class="air-timing">
+    <p>Katso lähtö oman matkapäiväsi aikataulusta. Käytä Espanjan paikallista aikaa. Laskuri ei seuraa vuoroja eikä lentojen viiveitä.</p>
+    <a id="air-schedule"  target="_blank" rel="noopener">Avaa liikennöitsijän aikataulu ↗</a>
+    <div class="air-clock" hidden>
+      <div class="air-row">
+        <label for="air-time">Laskeutuminen<input type="time" id="air-time"></label>
+        <label for="air-delay">Koneesta pysäkille<select id="air-delay"><option value="15">15 min</option><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">60 min</option><option value="90">90 min</option><option value="120">120 min</option></select></label>
+        <label for="air-depart">Vuoron lähtö<input type="time" id="air-depart"></label>
       </div>
-      <div class="air-total" tabindex="-1" id="air-summary">
-        <p class="eyebrow">Yksi suunta</p>
-        <h3 id="air-name"></h3>
-        <div role="status" aria-atomic="true" id="air-results"></div>
-        <button type="button" id="air-reset">Palauta alkuarvot</button>
+      <label for="air-next" class="air-check"><input type="checkbox" id="air-next"> Vuoro lähtee laskeutumista seuraavana päivänä</label>
+      <p class="air-help">Varaa aikaa myös laukuille, lipun ostoon ja siirtymiseen oikealle laiturille. 45 minuuttia on muokattava esimerkki.</p>
+      <details><summary>Milloin olen perillä?</summary>
+        <div class="air-row">
+          <label for="air-runtime">Matka vaihtoineen (min)<input id="air-runtime" inputmode="numeric" maxlength="3" placeholder="Aikataulusta"></label>
+          <label for="air-walk">Pysäkiltä ovelle (min)<input id="air-walk" inputmode="numeric" maxlength="3" placeholder="Myös odotus"></label>
+        </div>
+      </details>
+      <p role="status" aria-atomic="true" id="air-ready"></p>
+    </div>
+  </div></details>
+      </div>
+      <div>
+        <div class="air-total" tabindex="-1" id="air-summary">
+          <p class="eyebrow" id="air-direction"></p><h3 id="air-name">Kuljetusvertailu</h3>
+          <div role="status" aria-atomic="true" id="air-results"></div>
+          <button type="button" id="air-reset">Palauta alkuarvot</button>
+        </div>
+        <div class="air-offers"><div data-ride="torrevieja" hidden><p>Pyydä hinta majoituksen osoitteeseen. Tarkista, mitä hintaan sisältyy, ja lisää summa kohtaan ”Taksi, ennakkokyyti ja vuokra-auto”.</p><a href="https://tp.media/r?campaign_id=1&amp;marker=770258&amp;p=647&amp;sub_id=eo_door_torrevieja&amp;trs=617588&amp;u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Falicante-airport-torrevieja" target="_blank" referrerpolicy="no-referrer" rel="sponsored"><span>Mainoslinkki · Kiwitaxi</span>Tarkista kyyti Torreviejaan ↗</a></div><div data-ride="fuengirola" hidden><p>Pyydä hinta majoituksen osoitteeseen. Tarkista, mitä hintaan sisältyy, ja lisää summa kohtaan ”Taksi, ennakkokyyti ja vuokra-auto”.</p><a href="https://tp.media/r?campaign_id=1&amp;marker=770258&amp;p=647&amp;sub_id=eo_door_fuengirola&amp;trs=617588&amp;u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Ftaxi-from-malaga-airport-to-fuengirola" target="_blank" referrerpolicy="no-referrer" rel="sponsored"><span>Mainoslinkki · Kiwitaxi</span>Tarkista kyyti Fuengirolaan ↗</a></div><div data-ride="benidorm" hidden><p>Pyydä hinta majoituksen osoitteeseen. Tarkista, mitä hintaan sisältyy, ja lisää summa kohtaan ”Taksi, ennakkokyyti ja vuokra-auto”.</p><a href="https://tp.media/r?campaign_id=1&amp;marker=770258&amp;p=647&amp;sub_id=eo_door_benidorm&amp;trs=617588&amp;u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Ftaxi-from-alicante-airport-to-benidorm" target="_blank" referrerpolicy="no-referrer" rel="sponsored"><span>Mainoslinkki · Kiwitaxi</span>Tarkista kyyti Benidormiin ↗</a></div><div data-ride="marbella" hidden><p>Pyydä hinta majoituksen osoitteeseen. Tarkista, mitä hintaan sisältyy, ja lisää summa kohtaan ”Taksi, ennakkokyyti ja vuokra-auto”.</p><a href="https://tp.media/r?campaign_id=1&amp;marker=770258&amp;p=647&amp;sub_id=eo_door_marbella&amp;trs=617588&amp;u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Ftaxi-from-malaga-airport-to-marbella" target="_blank" referrerpolicy="no-referrer" rel="sponsored"><span>Mainoslinkki · Kiwitaxi</span>Tarkista kyyti Marbellaan ↗</a></div><div data-ride="calp" hidden><p>Pyydä hinta majoituksen osoitteeseen. Tarkista, mitä hintaan sisältyy, ja lisää summa kohtaan ”Taksi, ennakkokyyti ja vuokra-auto”.</p><a href="https://tp.media/r?campaign_id=1&amp;marker=770258&amp;p=647&amp;sub_id=eo_door_calp&amp;trs=617588&amp;u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Falicante-airport-calp" target="_blank" referrerpolicy="no-referrer" rel="sponsored"><span>Mainoslinkki · Kiwitaxi</span>Tarkista kyyti Calpiin ↗</a></div></div>
       </div>
     </div>
-    <p class="small-note">Esitäytetyt hinnat ovat esimerkkejä. Tarkista lähde reittioppaasta. Reitin vaihto tyhjentää tarjoukset.</p>
+    <p class="small-note">Esitäytetyt hinnat ovat esimerkkejä. Tarkista oman vuorosi hinta reittioppaasta tai liikennöitsijältä.</p>
   </div>
   <h3>Reittioppaat ja lippujen hinnat</h3>
   <nav aria-label="Lentoasemien reittioppaat" class="air-links"><div><strong>Alicanten lentoasemalta</strong><a href="/artikkelit/alicanten-lentokentalta-keskustaan/">Alicante, keskusta · C6-bussi</a><a href="/artikkelit/alicanten-lentokentalta-benidormiin/">Benidorm · Alsa</a><a href="/artikkelit/alicanten-lentokentalta-calpiin/">Calp (Calpe) · Alsa</a><a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Torrevieja · L40-bussi</a></div><div><strong>Málagan lentoasemalta</strong><a href="/artikkelit/malagan-lentokentalta-keskustaan/">Málaga, keskusta · C1-juna</a><a href="/artikkelit/malagan-lentokentalta-fuengirolaan/">Fuengirola · C1-juna</a><a href="/artikkelit/malagan-lentokentalta-marbellaan/">Marbella · Avanza</a></div></nav>
 </section>
 <script type="module" src="/assets/airport-compare.mjs"></script>
 </main><!-- editorial:start --><aside class="editor-note" aria-label="Sivun tiedot">
-      <span>Espanjaopas · Sisältö päivitetty <time datetime="2026-12-20">20.12.2026</time></span>
+      <span>Espanjaopas · Sisältö päivitetty <time datetime="2026-12-21">21.12.2026</time></span>
       <a href="/toimitusperiaatteet/#lahteet">Lähteet ja toimitusperiaatteet</a>
       <a href="mailto:nettisaitit@gmail.com?subject=Korjausehdotus%20%C2%B7%20Espanja%20ilman%20autoa%20%E2%80%93%2024%20kohdetta%2C%20yhteydet%20ja%20retket&amp;body=Sivu%20https%3A%2F%2Fespanjaopas.fi%2Fespanja-ilman-autoa%2F%0A%0AKorjattava%20kohta%20ja%20mahdollinen%20l%C3%A4hde%0A">Ilmoita virheestä</a>
     </aside><!-- editorial:end -->
