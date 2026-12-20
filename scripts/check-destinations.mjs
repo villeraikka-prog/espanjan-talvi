@@ -1,7 +1,7 @@
 // Check destination pages, never follow affiliate tracking links.
 import { execFileSync } from "node:child_process";
 const rows=JSON.parse(execFileSync(process.execPath,["scripts/check-partners.mjs","--json"],{encoding:"utf8"}));
-const hosts=new Set(["www.campcation.com","www.expedia.fi","www.interhome.fi","www.tiqets.com","kiwitaxi.com","radicalstorage.com"]);
+const hosts=new Set(["www.campcation.com","www.expedia.fi","www.interhome.fi","www.tiqets.com","kiwitaxi.com","radicalstorage.com","www.kiwi.com","www.autoeurope.eu","wegotrip.com","bikesbooking.com"]);
 const restricted=new Set();
 let errors=0;
 for(const dest of new Set(rows.map(r=>r.dest).filter(Boolean))){

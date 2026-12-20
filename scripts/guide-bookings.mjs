@@ -1,3 +1,4 @@
+import { addTripExtras } from "./trip-extras.mjs";
 import { staySearch } from "../public/assets/stay-search.mjs";
 import { hotelSearch } from "./expedia-links.mjs";
 import { links } from "./partner-urls.mjs";
@@ -85,5 +86,5 @@ export function insertOffers(html,path,block) {
     const card = `<aside class="trip-booking"><h2>${heading}</h2><p>${advice}</p><div>${ids.map(input=>partnerLink(input,slug)).join("")}</div></aside>`;
     html = html.replace(anchor,match=>block(card)+match);
   }
-  return html;
+  return addTripExtras(html,path,block);
 }

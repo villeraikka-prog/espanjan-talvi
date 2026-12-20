@@ -33,7 +33,7 @@ function countPartner(event) {
   if (!event.isTrusted || event.defaultPrevented || (event.type === "auxclick" && event.button !== 1)) return;
   const link = event.target.closest?.('a[rel~="sponsored"]');
   if (!link || navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
-  const names = /Interhome|Expedia|Tiqets|Kiwitaxi|Radical Storage|EconomyBookings|Campcation|Peruutetut Lennot/;
+  const names = /Interhome|Expedia|Tiqets|Kiwitaxi|Radical Storage|EconomyBookings|Campcation|Peruutetut Lennot|Auto Europe|BikesBooking|WeGoTrip|Kiwi\.com/;
   const partner = link.textContent.match(names)?.[0];
   const page = document.querySelector('link[rel="canonical"]')?.href;
   if (!partner || !page) return;

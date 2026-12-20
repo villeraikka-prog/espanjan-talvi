@@ -9,45 +9,55 @@ export default {
   ],
   "/kohteet/torrevieja/": [
     "Interhome",
+    "BikesBooking",
     "Kiwitaxi"
   ],
   "/kohteet/fuengirola/": [
     "Interhome",
     "Kiwitaxi",
-    "Tiqets"
+    "Tiqets",
+    "Kiwi.com"
   ],
   "/kohteet/benidorm/": [
     "Tiqets",
     "Kiwitaxi",
+    "Radical Storage",
     "Interhome"
   ],
   "/kohteet/alicante/": [
     "Interhome",
     "Radical Storage",
+    "BikesBooking",
     "Kiwitaxi"
   ],
   "/kohteet/orihuela-costa/": [
+    "Auto Europe",
     "Interhome"
   ],
   "/kohteet/guardamar-del-segura/": [
+    "Kiwi.com",
     "Kiwitaxi",
     "Interhome"
   ],
   "/kohteet/denia/": [
+    "Kiwi.com",
     "Kiwitaxi",
     "Interhome"
   ],
   "/kohteet/javea-xabia/": [
+    "Kiwi.com",
     "Kiwitaxi",
     "Interhome"
   ],
   "/kohteet/calp/": [
     "Kiwitaxi",
+    "BikesBooking",
     "Interhome"
   ],
   "/kohteet/cartagena/": [
     "Tiqets",
-    "Expedia"
+    "Expedia",
+    "Radical Storage"
   ],
   "/kohteet/los-alcazares/": [
     "Expedia",
@@ -62,44 +72,55 @@ export default {
     "Kiwitaxi"
   ],
   "/kohteet/puerto-de-mazarron/": [
-    "Expedia"
+    "Expedia",
+    "Kiwitaxi"
   ],
   "/kohteet/aguilas/": [
-    "Expedia"
+    "Expedia",
+    "Kiwitaxi"
   ],
   "/kohteet/almeria/": [
-    "Expedia"
+    "Expedia",
+    "Tiqets"
   ],
   "/kohteet/roquetas-de-mar/": [
-    "Expedia"
+    "Expedia",
+    "Kiwitaxi"
   ],
   "/kohteet/almerimar/": [
-    "Expedia"
+    "Expedia",
+    "Kiwitaxi"
   ],
   "/kohteet/vera/": [
-    "Expedia"
+    "Expedia",
+    "Kiwitaxi"
   ],
   "/kohteet/malaga/": [
     "Tiqets",
     "Interhome",
-    "Radical Storage"
+    "Radical Storage",
+    "BikesBooking"
   ],
   "/kohteet/valencia/": [
     "Tiqets",
     "Expedia",
-    "Radical Storage"
+    "Radical Storage",
+    "Kiwi.com"
   ],
   "/kohteet/murcia/": [
     "Tiqets",
     "Expedia",
+    "Radical Storage",
     "Kiwitaxi"
   ],
   "/kohteet/cadiz/": [
     "Tiqets",
-    "Expedia"
+    "Expedia",
+    "Radical Storage"
   ],
   "/kohteet/huelva/": [
-    "Expedia"
+    "Expedia",
+    "Auto Europe"
   ],
   "/talvehtiminen-espanjassa/": [
     "Campcation"
@@ -110,6 +131,9 @@ export default {
   "/vuokraus/": [
     "Interhome"
   ],
+  "/artikkelit/milloin-espanjaan/": [
+    "Kiwi.com"
+  ],
   "/artikkelit/alicanten-lentokentalta-torreviejaan/": [
     "Kiwitaxi",
     "EconomyBookings",
@@ -117,6 +141,7 @@ export default {
   ],
   "/artikkelit/costa-blanca-vai-aurinkorannikko/": [
     "Interhome",
+    "Kiwi.com",
     "EconomyBookings"
   ],
   "/artikkelit/aurinkorannikko-ilman-autoa/": [
@@ -126,71 +151,90 @@ export default {
   ],
   "/artikkelit/costa-calida-ilman-autoa/": [
     "Tiqets",
-    "Expedia"
+    "Expedia",
+    "Kiwitaxi"
   ],
   "/artikkelit/costa-blanca/": [
     "EconomyBookings",
-    "Interhome"
+    "Interhome",
+    "BikesBooking"
   ],
   "/artikkelit/alicante-ilman-autoa/": [
     "Interhome",
-    "Radical Storage"
+    "Radical Storage",
+    "Tiqets"
   ],
   "/artikkelit/torrevieja-majoitusalueet/": [
+    "Tiqets",
     "Interhome"
   ],
   "/artikkelit/espanja-toukokuussa/": [
     "Tiqets",
-    "Expedia"
+    "Expedia",
+    "BikesBooking"
   ],
   "/artikkelit/espanja-syyskuussa/": [
     "Tiqets",
     "Interhome"
   ],
   "/artikkelit/costa-de-almeria-ilman-autoa/": [
+    "Auto Europe",
     "Expedia"
   ],
   "/artikkelit/almeria-vai-almerimar/": [
+    "Kiwitaxi",
     "Expedia"
   ],
   "/artikkelit/javea-vai-denia/": [
+    "Auto Europe",
     "Interhome"
   ],
   "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/": [
+    "Kiwi.com",
+    "Kiwitaxi",
     "Expedia"
   ],
   "/artikkelit/fuengirola-vai-torrevieja/": [
+    "Tiqets",
     "Interhome"
   ],
   "/artikkelit/malaga-vai-alicante/": [
+    "Tiqets",
     "Kiwitaxi",
     "Interhome"
   ],
   "/artikkelit/roquetas-de-mar-vai-almerimar/": [
+    "Kiwitaxi",
     "Expedia"
   ],
   "/artikkelit/costa-blanca-vai-costa-calida/": [
+    "Tiqets",
     "Interhome",
     "Expedia"
   ],
   "/artikkelit/espanja-tammikuussa/": [
+    "WeGoTrip",
     "Tiqets",
     "Interhome"
   ],
   "/artikkelit/espanja-helmikuussa/": [
+    "WeGoTrip",
     "Tiqets",
     "Expedia"
   ],
   "/artikkelit/espanja-maaliskuussa/": [
     "Tiqets",
+    "BikesBooking",
     "Expedia"
   ],
   "/artikkelit/espanja-huhtikuussa/": [
     "Tiqets",
-    "Interhome"
+    "Interhome",
+    "WeGoTrip"
   ],
   "/artikkelit/malagan-lentokentalta-fuengirolaan/": [
     "Kiwitaxi",
+    "Kiwi.com",
     "Tiqets",
     "Interhome"
   ],
@@ -200,22 +244,27 @@ export default {
   ],
   "/artikkelit/alicanten-lentokentalta-keskustaan/": [
     "Kiwitaxi",
-    "Radical Storage"
+    "Radical Storage",
+    "BikesBooking"
   ],
   "/artikkelit/malagan-lentokentalta-keskustaan/": [
     "Kiwitaxi",
-    "Radical Storage"
+    "Radical Storage",
+    "Tiqets"
   ],
   "/artikkelit/alicanten-lentokentalta-benidormiin/": [
     "Kiwitaxi",
     "Tiqets",
-    "Interhome"
+    "Interhome",
+    "BikesBooking"
   ],
   "/artikkelit/malagan-lentokentalta-marbellaan/": [
+    "Auto Europe",
     "Kiwitaxi",
     "Interhome"
   ],
   "/artikkelit/alicanten-lentokentalta-calpiin/": [
+    "BikesBooking",
     "Kiwitaxi",
     "Interhome"
   ]
