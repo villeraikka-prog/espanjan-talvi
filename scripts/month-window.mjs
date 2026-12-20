@@ -7,6 +7,7 @@ const features = {
   3: ["malaga", "Maaliskuu vai huhtikuu?", 'Málagassa päivän ylin nousee maaliskuun 19,6 asteesta huhtikuun 21,4 asteeseen. Meri jää vielä noin 16 asteeseen. <a href="/kohteet/benidorm/?kuukausi=3&amp;vertaa=4#kuukausivertailu">Benidormin edustalla</a> vesi on maaliskuussa keskimäärin 14,5 °C. Uimalomaa varten vertaa myös <a href="/artikkelit/espanja-syyskuussa/">syyskuun rantoja</a>.'],
   4: ["alicante", "Huhtikuu vai toukokuu?", "Alicantessa kuukauden odotus tuo lähes kolme astetta lisää päivälämpöä. Meri lämpenee 2,5 astetta. Vertaa maaliskuuta, huhtikuuta ja toukokuuta omassa kohteessasi ja katso, milloin vesi on sinulle tarpeeksi lämmintä."],
   5: ["torrevieja", "Toukokuu vai kesäkuu?", "Torreviejassa toukokuu sopii pitkiin kävelyihin. Jos haluat uida yli 20-asteisessa vedessä, kesäkuu on parempi valinta. Meriveden keskiarvo nousee 18,3 asteesta 21,6 asteeseen."],
+  6: ["alicante", "Kesäkuu vai heinäkuu?", "Alicantessa meri lämpenee kuukaudessa keskimäärin runsaat kolme astetta. Jos haluat kävellä päivällä linnalle, kesäkuu on viileämpi. Pitkiin uintiretkiin heinäkuu tarjoaa lämpimämpää vettä."],
   9: ["alicante", "Syyskuu vai lokakuu?", "Alicantessa lokakuu sopii sinulle, jos haluat yhdistää kaupunkikävelyt ja uimisen. Päivän ylin laskee noin 25 asteeseen, mutta meri on vielä keskimäärin 22-asteista. Málagan edustalla vesi jää lokakuussa alle 20 asteen."],
 };
 export function renderMonthWindow(month) {

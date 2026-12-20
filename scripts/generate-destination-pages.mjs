@@ -1,5 +1,5 @@
 import { hotelChoice } from "./expedia-links.mjs";
-import { fuengirolaRide, picassoTickets } from "./travelpayouts-links.mjs";
+import { fuengirolaRide, picassoTickets, vlc_ocean, fue_bioparc, calp_kyyti } from "./travelpayouts-links.mjs";
 import { pinatar } from "./pinatar.mjs";
 import { railMap, fuengirolaTips, benidormGuide } from "./coastal-stays.mjs";
 import { atlas, coastChoices } from "./directory-atlas.mjs";
@@ -564,7 +564,7 @@ function renderTravelGuide(record, guide, accommodation) {
         <p><a href="#alicante-paivassa">Valitse ensimmäisen päivän kävelyreitti</a> · <a href="/artikkelit/alicante-ilman-autoa/#kaksi-paivaa">Suunnittele retket ilman autoa</a> · <a href="https://www.tramalacant.es/ca/consulta-horaris-i-planificador/">Hae TRAMin paluuvuoro</a></p>` : ""}
         <p class="small-note">${renderTravelSources(guide.daySources)}</p>${record.id === "malaga" ? `
         <p><a href="#linnoitukset">Vertaa Alcazaban ja Gibralfaron lippuja ja kävelyreittejä</a>.</p>
-        ${picassoTickets}` : ""}
+        ${picassoTickets}` : ""}${record.id === "valencia" ? vlc_ocean : record.id === "fuengirola" ? fue_bioparc : ""}
       </section>
       <section class="destination-profile-section" aria-labelledby="vuodenajat">
         <div class="section-heading"><h2 id="vuodenajat">Milloin kannattaa matkustaa?</h2></div>
@@ -668,7 +668,7 @@ function renderProfile(record) {
       ${dayGuide?.html ?? ""}${renderChoice(record)}
       ${travelGuide ? renderTravelGuide(record, travelGuide, accommodation) + "\n      " : dayGuide?.includesLodging ? "" : lodging(record.id,escapeHtml) + "\n      "}${renderAssessments(record)}
       ${renderHighlights(record)}
-      ${renderClaims(record) ? `<section id="liikkuminen" class="destination-profile-section" aria-labelledby="${record.id}-daily-title"><div class="section-heading"><h2 id="${record.id}-daily-title">Liikkuminen ja arjen palvelut</h2><p>Miten pääset majapaikasta kauppaan ja keskustaan?</p></div><div class="destination-profile-claims">${renderClaims(record)}</div></section>` : ""}
+      ${renderClaims(record) ? `<section id="liikkuminen" class="destination-profile-section" aria-labelledby="${record.id}-daily-title"><div class="section-heading"><h2 id="${record.id}-daily-title">Liikkuminen ja arjen palvelut</h2><p>Miten pääset majapaikasta kauppaan ja keskustaan?</p></div><div class="destination-profile-claims">${renderClaims(record)}</div>${record.id === "calp" ? `<h3>Alicanten lentoasemalta Calpiin</h3><p>Katso <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">Aenan bussiyhteydet</a> kohdasta Airport-Calpe. Tarkista myös paluuvuoro ennen kuin ostat meno–paluulipun.</p>${calp_kyyti}` : ""}</section>` : ""}
 ${record.id === "fuengirola" ? '<p class="rail-next"><a class="choice-link" href="/artikkelit/malagan-lentokentalta-fuengirolaan/">Málagan lentokentältä Fuengirolaan: junaliput ja paluu →</a></p>' : ""}${["fuengirola", "malaga"].includes(record.id) ? '<p class="rail-next"><a class="choice-link" href="/artikkelit/aurinkorannikko-ilman-autoa/#c1">C1-junan asemat järjestyksessä ja vaihto lentoasemalla →</a></p>' : ""}
       ${record.id === "torrevieja" ? '<p class="rail-next"><a class="choice-link" href="/kohteet/guardamar-del-segura/#torreviejasta">Päiväretki bussilla Guardamarin dyyneille ja rannalle →</a> <a class="choice-link" href="/kohteet/san-pedro-del-pinatar/#torreviejasta">Torreviejasta Lo Pagánin mutakylvyille bussilla →</a></p>' : ""}${renderTorreviejaWinterStay(record)}
       <section id="hyvat-ja-huonot-puolet" class="destination-profile-section destination-fit-guidance" aria-labelledby="${record.id}-fit-title"><div class="section-heading"><p class="eyebrow">Talvehtijan valinta</p><h2 id="${record.id}-fit-title">Sopiiko kohde sinulle?</h2></div><div class="destination-fit-grid"><article><h3>Mikä täällä toimii hyvin?</h3><p>${escapeHtml(record.fitGuidance.maySuit)}</p></article><article><h3>Mikä voi hankaloittaa lomaa?</h3><p>${escapeHtml(record.fitGuidance.weigh)}</p></article></div>${travelGuide ? "" : accommodation}</section>

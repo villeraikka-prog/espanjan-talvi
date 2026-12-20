@@ -1,0 +1,28 @@
+.trip-wishes {
+  display:grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap:clamp(20px,4vw,60px);
+  margin:clamp(22px,3vw,42px) 0;
+  padding:clamp(18px,3vw,38px);
+  background:linear-gradient(115deg,#eef4ed,#fbf8ee);
+  border:1px solid #d5e0d9;
+  border-radius:20px;
+  color:#183e43;
+}
+.trip-wishes h2 {margin:.3em 0; font-size:clamp(1.55rem,3vw,2.1rem); line-height:1.13}
+.trip-wishes p {margin:.5em 0; line-height:1.55}
+.trip-wishes details {border-bottom:1px solid #c5d5cd}
+.trip-wishes summary {display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:48px;font-weight:650;list-style:none}
+.trip-wishes summary::-webkit-details-marker {display:none}
+.trip-wishes summary::after {content:"+";font-size:1.4rem;font-weight:400}
+.trip-wishes details[open] summary::after {content:"−"}
+.trip-wishes summary:hover,.trip-wishes summary:focus-visible {color:#924223}
+.wish-content {padding:0 0 10px}
+.wish-content div {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 8px}
+.wish-content span {font-size:.92rem;font-variant-numeric:tabular-nums}
+.wish-content a {display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:#10565a;text-underline-offset:3px}
+@media(max-width:740px) {
+  .trip-wishes {grid-template-columns:1fr;gap:4px;padding:16px}
+  .wish-content div {display:block;margin-bottom:8px}
+  .wish-content span {display:block}
+}

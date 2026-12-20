@@ -1,6 +1,6 @@
 # Espanjaopas
 
-Espanjaopas on suomenkielinen matkaopas, jossa on 24 Manner-Espanjan kohdetta ja 60 indeksoitavaa sivua. Tuotanto on Cloudflaren Workerissa `espanjaopas` osoitteessa [espanjaopas.fi](https://espanjaopas.fi/). Lähdekoodi on [GitHubissa](https://github.com/villeraikka-prog/espanjan-talvi).
+Espanjaopas on suomenkielinen matkaopas, jossa on 24 Manner-Espanjan kohdetta ja 62 indeksoitavaa sivua. Tuotanto on Cloudflaren Workerissa `espanjaopas` osoitteessa [espanjaopas.fi](https://espanjaopas.fi/). Lähdekoodi on [GitHubissa](https://github.com/villeraikka-prog/espanjan-talvi).
 
 ## Toimitustiedot
 

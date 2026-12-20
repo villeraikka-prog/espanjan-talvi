@@ -315,7 +315,7 @@ export const months = [
     nextText:"Jos toivot lämpimämpää uintivettä, helmikuuhun odottaminen ei auta. Alicanten edustalla meri on helmikuussa hieman tammikuuta viileämpi.", next:2,
   },
   {
-    slug:"espanja-helmikuussa", name:"Espanja helmikuussa", title:"Espanja helmikuussa – sää ja talviloma ilman autoa",
+    slug:"espanja-helmikuussa", name:"Espanja helmikuussa", title:"Espanja helmikuussa – sää ja hiihtoloma lasten kanssa",
     teaser:"Vietä talvilomaviikko junan varrella tai tee kävelyretkiä kaupungissa.",
     summary:"Minne Espanjaan helmikuussa? Vertaile talviloman säätä ja merivettä, valitse rannan ja kaupunkiloman väliltä ja suunnittele sadepäivä.",
     lead:"Helmikuussa vertailumme lämpimimmät päivät ovat Murciassa. Päivän ylin lämpötila on siellä keskimäärin 18,4 °C. Rannikolla Alicante sopii kävelylomaan ja Fuengirola junaretkiin.",
@@ -331,7 +331,7 @@ export const months = [
     nextText:"Costa Blancalla merivesi lämpenee helmikuusta maaliskuuhun hitaasti. Jos kaipaat 20-asteista vettä, katso Alicanten lukuja kesäkuusta alkaen.", next:3,
   },
   {
-    slug:"espanja-maaliskuussa", name:"Espanja maaliskuussa", title:"Espanja maaliskuussa – sää, merivesi ja kevätloma",
+    slug:"espanja-maaliskuussa", name:"Espanja maaliskuussa", title:"Espanja maaliskuussa – missä on jo 20 astetta?",
     teaser:"Missä 20 asteen raja ylittyy ja miten viileää merivesi vielä on?",
     summary:"Missä Espanjassa pääsee maaliskuussa 20 asteeseen? Katso kevätsää, meriveden lämpö ja vinkit Valenciaan, Málagaan ja kaakkoisrannikolle.",
     lead:"Maaliskuussa päivän ylin lämpötila on Murciassa ja Huelvassa keskimäärin yli 20 °C. Aurinkorannikolla on lähes yhtä lämmintä, mutta merivesi on Fuengirolan edustalla vasta noin 15-asteista.",

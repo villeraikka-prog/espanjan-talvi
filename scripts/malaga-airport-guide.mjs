@@ -4,6 +4,7 @@ const fares = "https://www.renfe.com/es/en/cercanias/cercanias-malaga/tarifas/bi
 const airport = "https://www.aena.es/en/malaga-costa-del-sol/getting-there/trains.html";
 const taxi = "https://www.aena.es/en/malaga-costa-del-sol/getting-there/taxi.html";
 
+import { agp_c1_ilta } from "./travelpayouts-links.mjs";
 export const malagaAirportGuide = {
   slug: "malagan-lentokentalta-fuengirolaan",
   title: "Málagan lentokentältä Fuengirolaan",
@@ -51,7 +52,7 @@ export const malagaAirportGuide = {
       id: "myohaan",
       heading: "Entä jos saavut viimeisen junan jälkeen?",
       html: `<p>Vertaa viimeistä lähtöä aikaan, jolloin pääset terminaalista asemalle. Esimerkiksi jos junaan on laskeutumisen jälkeen vain 25 minuuttia ja ruumalaukut ovat vielä noutamatta, älä laske pelkän junan varaan.</p>
-      <p>Katso <a href="${taxi}">Aenan ohjeesta virallinen taksipysäkki</a> tai sovi ennakkokyyti. Kysy kokonaishinta majapaikan osoitteeseen ja kerro etukäteen, jos tarvitset lastenistuimen tai tavallista enemmän tilaa laukuille. Jos majoitus vaatii avainten noudon, tarkista myös, miten se toimii myöhään illalla.</p>`,
+      <p>Katso <a href="${taxi}">Aenan ohjeesta virallinen taksipysäkki</a> tai sovi ennakkokyyti. Kysy kokonaishinta majapaikan osoitteeseen ja kerro etukäteen, jos tarvitset lastenistuimen tai tavallista enemmän tilaa laukuille. Jos majoitus vaatii avainten noudon, tarkista myös, miten se toimii myöhään illalla.</p>${agp_c1_ilta}`,
     },
     {
       id: "paluu",

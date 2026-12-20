@@ -1,3 +1,4 @@
+import { alc_laukut } from "./travelpayouts-links.mjs";
 import { economyBookingsLink } from "./economybookings-link.mjs";
 import { renderInterhomeLink } from "./interhome-links.mjs";
 
@@ -80,7 +81,7 @@ export const costaBlancaArticles = [
         id: "kenttakyyti",
         heading: "Lentoasemalta keskustaan ja rannalle",
         html: `<p><strong>Keskustaan.</strong> Ota lentoasemalta C6. Etsi majapaikkaa lähin pysäkki Aenan ilmoittamalta reitiltä. Plaza de los Luceros ja Alfonso X El Sabio palvelevat matkailijoita, jotka vaihtavat TRAMiin. Tarkista aikataulu myös kentälle paluuta varten. <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">C6 Aenan sivulla</a></p>
-        <p><strong>Playa de San Juaniin.</strong> Katso ensin koko reitti lentoasemalta lähtien. Voit vaihtaa keskustassa C6:sta TRAMiin. Vertaa matkaa taksiin, jos lento saapuu myöhään tai majapaikka on kaukana viimeisestä pysäkistä. Tarkista rannalla, onko paluureitin pysäkki sama kuin menomatkan lähin pysäkki. <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/train-tram.html">Aenan vaihto-ohje</a> · <a href="https://www.tramalacant.es/ca/consulta-mapes/">TRAMin linjakartat</a></p>`,
+        <p><strong>Playa de San Juaniin.</strong> Katso ensin koko reitti lentoasemalta lähtien. Voit vaihtaa keskustassa C6:sta TRAMiin. Vertaa matkaa taksiin, jos lento saapuu myöhään tai majapaikka on kaukana viimeisestä pysäkistä. Tarkista rannalla, onko paluureitin pysäkki sama kuin menomatkan lähin pysäkki. <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/train-tram.html">Aenan vaihto-ohje</a> · <a href="https://www.tramalacant.es/ca/consulta-mapes/">TRAMin linjakartat</a></p><h3>Minne laukut ennen sisäänkirjautumista?</h3>${alc_laukut}`,
       },
       {
         id: "kaksi-paivaa",
@@ -162,7 +163,7 @@ export const seasonalTravelArticles = [
   {
     slug: "espanja-toukokuussa",
     title: "Espanja toukokuussa",
-    pageTitle: "Espanja toukokuussa – sää, merivesi ja kohteet",
+    pageTitle: "Espanja toukokuussa – sää ja uiminen Costa Blancalla",
     description: "Katso Torreviejan, Alicanten, Málagan ja Valencian toukokuun sää. Vertaa meriveden lämpöä huhti-, touko- ja kesäkuussa 24 kohteessa.",
     topic: "Matka-aika",
     lede: "Toukokuussa päivän ylin lämpötila on Alicantessa, Torreviejassa, Málagassa ja Valenciassa keskimäärin 23–24 °C. Meri on vielä noin 18-asteinen. Sisämaassa Murcian sääasemalla päivän ylin on 26,6 °C, eniten vertailun kahdeksasta asemasta.",
@@ -204,6 +205,39 @@ export const seasonalTravelArticles = [
         id: "viikonloppu",
         heading: "Mitä pakata toukokuun matkalle?",
         html: `<p>Pakkaa päiväksi kevyet vaatteet, iltaa varten ohut takki ja kaupunkipäivään kävelykengät. Ota uimapuku mukaan, jos viileä vesi sopii sinulle tai majoituksessa on lämmitetty allas. Tarkista ennen lähtöä <a href="https://www.aemet.es/es/eltiempo/prediccion/municipios">oman paikkakunnan päivä- ja iltaennuste</a> ja siirrä rantapäivä tarvittaessa vähemmän tuuliseen päivään.</p>`,
+      },
+    ],
+  },
+  {
+    slug: "espanja-kesakuussa",
+    title: "Espanja kesäkuussa",
+    pageTitle: "Espanja kesäkuussa – sää, merivesi ja parhaat rannat",
+    description: "Missä Espanjassa tarkenee uida kesäkuussa? Vertaa Alicanten, Torreviejan, Málagan ja Valencian säätä ja katso, miten juhannus näkyy Alicantessa.",
+    topic: "Alkukesä Manner-Espanjassa",
+    lede: "Kesäkuussa Alicantessa ja Málagassa on päivisin keskimäärin 28 astetta. Uimarin kannalta eroa on enemmän. Alicanten edustalla meri on noin 22-asteista, Málagan edustalla noin 20-asteista.",
+    jumps: [["kesakuu-saataulukko","Sää ja merivesi"],["rantapaiva","Rannan valinta"],["juhannus","Juhannus Alicantessa"]],
+    quickGuide: {
+      compareMonths: true,
+      id: "kesakuu-saataulukko",
+      heading: "Kesäkuun sää neljässä rannikkokohteessa",
+      climateComparison: { month: 6, destinationIds: coastalComparisonIds },
+    },
+    sections: [
+      {
+        id: "rantapaiva", heading: "Missä kesäkuussa tarkenee uida?",
+        html: `<p>Jos 21 astetta riittää sinulle, <a href="/kohteet/torrevieja/?kuukausi=6">Torrevieja</a> ja <a href="/kohteet/valencia/?kuukausi=6">Valencia</a> ylittävät rajan kesäkuun keskiarvoissa. Jos toivot vähintään 24-asteista vettä, harkitse samalla rannikolla heinäkuuta tai <a href="/artikkelit/espanja-syyskuussa/">syyskuuta</a>.</p>
+        <p>Heti koulujen päätyttyä vesi voi vielä tuntua viileältä. Kuukauden keskiarvo yhdistää alku- ja loppukuun. Katso ennen lähtöä <a href="https://www.aemet.es/es/eltiempo/prediccion/playas">AEMETin rantaennusteesta</a> myös aallokko ja tuuli.</p>
+        <h3>Postiguet vai San Juan?</h3><p>Jos haluat pulahtaa mereen kesken kaupunkipäivän, kävele Alicanten satamasta Postiguetille. Jos varaat rannalle koko päivän, lähde ratikalla San Juaniin. <a href="/artikkelit/alicante-ilman-autoa/#kaksi-paivaa">Katso kahden päivän reitti ilman autoa</a>.</p>`
+      },
+      {
+        id: "juhannus", heading: "Juhannus Alicantessa – juhlahumua vai yörauhaa?",
+        html: `<p>Alicanten <a href="https://alicanteturismo.com/fiestas/hogueras-de-san-juan/">Hogueras de San Juan</a> täyttää kaupungin 20.–24. kesäkuuta. Kaduilla näet suuria veistoksia, jotka poltetaan juhlan päätteeksi. Juhlapäivät ovat joka vuosi samat, vaikka Suomen juhannuksen ajankohta vaihtelee.</p>
+        <p>Jos haluat seurata juhlaa, etsi majoitus kävelymatkan päästä keskustasta. Jos lapset menevät aikaisin nukkumaan, kysy ennen varausta, onko ikkunan alla juhlateltta tai esiintymislava. Katso myös <a href="/kohteet/alicante/?kuukausi=6#majoitusalueet">Alicanten majoitusalueet</a>.</p>`
+      },
+      {
+        id: "helteet", heading: "Minne jos helle väsyttää?",
+        html: `<p><a href="/kohteet/cadiz/?kuukausi=6">Cádizissa</a> päivän ylin on keskimäärin 25,3 °C. Sisämaassa <a href="/kohteet/murcia/?kuukausi=6">Murciassa</a> vastaava luku on 31 °C. Jos haaveilet kävelylomasta, ero kannattaa ottaa huomioon jo kohdetta valitessa.</p>
+        <p>Málagassa käy Alcazabassa aamulla ja jätä museot iltapäivään. Tarkista <a href="/kohteet/malaga/#linnoitukset">linnoitusten reitit ja liput</a>. Jos voit matkustaa jo <a href="/artikkelit/espanja-toukokuussa/">toukokuussa</a>, päivät ovat keskimäärin lähes neljä astetta viileämpiä.</p>`
       },
     ],
   },

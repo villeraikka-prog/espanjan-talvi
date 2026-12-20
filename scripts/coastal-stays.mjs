@@ -1,3 +1,4 @@
+import { ben_kyyti } from "./travelpayouts-links.mjs";
 const stops = [
   ["Carvajal", "Playa de Carvajal", 4],
   ["Torreblanca", "Torreblancan ranta", 3],
@@ -45,4 +46,5 @@ export const benidormGuide = `<section class="destination-profile-section" aria-
     <article><h3>Lentoasemalta suoraan bussilla</h3><p>Hae Alsan vuoroa lähtöpaikasta Alicante Aeropuerto. Jos yövyt Levantella, vertaa pysäkkiä Avenida de Europa 8 ja <a href="/artikkelit/costa-blanca/#kartta-benidorm-bussiasema">Benidormin linja-autoasemaa</a>. Ne ovat eri paikkoja. Katso lipusta myös paluukyydin lähtöpysäkki.</p><a href="https://www.alsa.es/ruta/benidorm-aeropuerto-alicante-elche">Alsan lentoasemayhteys</a></article>
     <article><h3>Alicanten keskustasta ratikalla</h3><p>Ota Lucerosilta TRAMin linja 1. Jos aiot kävellä vanhaankaupunkiin, katso reitti <a href="/artikkelit/costa-blanca/#kartta-benidorm-tram">Benidormin asemalta</a>. Benidorm Intermodal on eri pysäkki linja-autoaseman luona. Kumpikaan ei ole rantakadulla.</p><a href="https://www.tramalacant.es/ca/consulta-horaris-i-planificador/">TRAMin reittihaku</a> · <a href="/kohteet/alicante/">Alicanten kohdeopas</a></article>
   </div>
+  ${ben_kyyti}
 </section>`;

@@ -1,6 +1,7 @@
 import { editorial } from "./editorial.mjs";
 import { weatherCalendar } from "./weather-calendar.mjs";
 import { warmYear } from "./warm-year.mjs";
+import { wishes } from "./month-wishes.mjs";
 import { renderMonthWindow } from "./month-window.mjs";
 import { decisionPages, directoryChoices, winterContent } from "./decision-guides.mjs";
 import { plannerRoute, plannerContent } from "./planner-page.mjs";
@@ -379,7 +380,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     ? [sections[0], mapSection, ...sections.slice(1)]
     : mapSection ? [mapSection, ...sections] : [...sections];
   const relevant = {
-    "milloin-espanjaan": [["espanja-tammikuussa","Tammikuu · missä on lämpimintä?"],["espanja-helmikuussa","Helmikuu · talviloma ilman autoa"],["espanja-maaliskuussa","Maaliskuu · kevään sää ja uiminen"],["espanja-huhtikuussa","Huhtikuu · rantapäivä vai kaupunkiloma?"]],
+    "milloin-espanjaan": [["espanja-tammikuussa","Tammikuu · missä on lämpimintä?"],["espanja-helmikuussa","Helmikuu · talviloma ilman autoa"],["espanja-maaliskuussa","Maaliskuu · kevään sää ja uiminen"],["espanja-huhtikuussa","Huhtikuu · rantapäivä vai kaupunkiloma?"],["espanja-toukokuussa","Toukokuu · Torreviejan rannat"],["espanja-kesakuussa","Kesäkuu · uiminen ja juhannus"],["espanja-syyskuussa","Syyskuu · lämmin meri"]],
     "aurinkorannikko-ilman-autoa": [["malagan-lentokentalta-fuengirolaan","Málagan lentokentältä Fuengirolaan"],["malaga-vai-alicante","Málaga vai Alicante?"],["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"]],
     "costa-calida-ilman-autoa": [["los-alcazares-vai-san-pedro-del-pinatar","Los Alcázares vai San Pedro del Pinatar?"],["costa-blanca-vai-costa-calida","Costa Blanca vai Costa Cálida?"]],
     "costa-de-almeria-ilman-autoa": [["almeria-vai-almerimar","Almería vai Almerimar?"],["roquetas-de-mar-vai-almerimar","Roquetas de Mar vai Almerimar?"]],
@@ -387,12 +388,14 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     "alicante-ilman-autoa": [["malaga-vai-alicante","Málaga vai Alicante?"]],
     "torrevieja-majoitusalueet": [["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"]],
     "costa-blanca-vai-aurinkorannikko": [["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"],["malaga-vai-alicante","Málaga vai Alicante?"]],
-    "espanja-toukokuussa":[["espanja-huhtikuussa","Huhtikuun sää ja uintikelit"],["milloin-espanjaan","Vertaa Espanjan matkakuukausia"],["espanja-syyskuussa","Espanjan sää ja merivesi syyskuussa"]],
+    "espanja-syyskuussa":[["espanja-kesakuussa","Kuinka lämmin meri on kesäkuussa?"]],
+    "espanja-kesakuussa":[["espanja-toukokuussa","Toukokuun sää"],["espanja-syyskuussa","Syyskuun uimavedet"]],
+    "espanja-toukokuussa":[["espanja-kesakuussa","Kesäkuun sää ja rannat"],["espanja-huhtikuussa","Huhtikuun sää ja uintikelit"],["milloin-espanjaan","Vertaa Espanjan matkakuukausia"],["espanja-syyskuussa","Espanjan sää ja merivesi syyskuussa"]],
   }[slug];
-  if (relevant) articleSections.push({ id:"jatka-vertailuun", heading:slug==="milloin-espanjaan" ? "Alkuvuoden matkaoppaat" : "Vertaa vaihtoehtoja", html:`<ul>${relevant.map(([key,label])=>`<li><a href="/artikkelit/${key}/">${label}</a></li>`).join("")}</ul>${slug === "espanja-toukokuussa" ? "" : '<p><a href="/talvehtiminen-espanjassa/#talvivertailu">Vertaa säätä ja vuokratasoa marraskuusta maaliskuuhun</a></p>'}` });
+  if (relevant) articleSections.push({ id:"jatka-vertailuun", heading:slug==="milloin-espanjaan" ? "Matkaoppaat kuukausittain" : "Vertaa vaihtoehtoja", html:`<ul>${relevant.map(([key,label])=>`<li><a href="/artikkelit/${key}/">${label}</a></li>`).join("")}</ul>${slug === "espanja-toukokuussa" ? "" : '<p><a href="/talvehtiminen-espanjassa/#talvivertailu">Vertaa säätä ja vuokratasoa marraskuusta maaliskuuhun</a></p>'}` });
 
-  if (["espanja-toukokuussa", "espanja-syyskuussa"].includes(slug)) {
-    articleSections.at(-1).html += `<p><a href="/artikkelit/milloin-espanjaan/?kohde=kaikki&amp;kk=${slug==="espanja-toukokuussa"?5:9}#saakalenteri">Etsi omiin säätoiveisiisi sopivat kuukaudet</a></p>`;
+  if (quickGuide?.compareMonths) {
+    articleSections.at(-1).html += `<p><a href="/artikkelit/milloin-espanjaan/?kohde=kaikki&amp;kk=${quickGuide.climateComparison.month}#saakalenteri">Etsi omiin säätoiveisiisi sopivat kuukaudet</a></p>`;
     articleSections.at(-1).html += '<p><a href="/artikkelit/milloin-espanjaan/#lampimimmat">Missä on lämpimintä? Vertaa päivää, yötä ja merivettä koko vuoden ajalta</a>.</p>';
   }
   if (slug === "costa-calida-ilman-autoa") {
@@ -410,14 +413,14 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   const outline = outlineSections.map(({ id, heading }) => `<li><a href="#${id}">${escapeHtml(heading)}</a></li>`).join("");
   const jumpLinks = jumps ? `<nav class="may-guide-jumps" aria-label="Oppaan pikavalinnat">${jumps.map(([id, label]) => `<a class="profile-link" href="#${escapeHtml(id)}">${escapeHtml(label)}</a>`).join("")}</nav>` : "";
   const transfer = quickGuide?.id === "kuljetuslaskuri";
-  const mapStyles = annual ? '<link rel="stylesheet" href="/assets/warm-year.css">' : transfer ? '<link rel="stylesheet" href="/assets/transfer.css">' : mapSection ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "";
+  const mapStyles = shift ? '<link rel="stylesheet" href="/assets/month-wishes.css">' : annual ? '<link rel="stylesheet" href="/assets/warm-year.css">' : transfer ? '<link rel="stylesheet" href="/assets/transfer.css">' : mapSection ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "";
   const mapScript = annual ? '<script type="module" src="/assets/weather-calendar.mjs"></script>' : transfer ? '<script type="module" src="/assets/transfer.mjs"></script>' : mapSection ? '\n    <script type="module" src="/assets/costa-blanca-map.mjs"></script>' : "";
   return `${renderHead({ photo, title: `${pageTitle} | Espanjaopas`, description, route, breadcrumb, mapStyles })}
   <body>
     ${renderHeader(articleDirectoryRoute)}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs(title, parentLink)}
-      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${jumpLinks}</header>${renderImage(photo, { eager: true })}</div>${annual ? `<div class="article-quick-guide prose">${renderTravelSection(weatherCalendar)}
+      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${jumpLinks}</header>${renderImage(photo, { eager: true })}</div>${shift ? wishes(quickGuide.climateComparison.month) : ""}${annual ? `<div class="article-quick-guide prose">${renderTravelSection(weatherCalendar)}
       ${renderTravelSection(warmYear)}</div>` : ""}${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}${shift}
       <div class="article-layout">
         <article class="prose">
@@ -497,7 +500,7 @@ export function renderOrganicGuideOutputs() {
     ["costa-de-almeria-ilman-autoa", "almeria"], ["milloin-espanjaan", "valencia"], ["alicanten-lentokentalta-torreviejaan", "torrevieja"], ["malagan-lentokentalta-fuengirolaan", "fuengirola"],
     ["costa-blanca-vai-aurinkorannikko", "fuengirola"], ["aurinkorannikko-ilman-autoa", "malaga"],
     ["costa-calida-ilman-autoa", "cartagena"], ["costa-blanca", "calp"], ["alicante-ilman-autoa", "alicante"],
-    ["torrevieja-majoitusalueet", "torrevieja"], ["espanja-toukokuussa", "denia"], ["espanja-syyskuussa", "cadiz"],
+    ["torrevieja-majoitusalueet", "torrevieja"], ["espanja-toukokuussa", "denia"], ["espanja-kesakuussa", "alicante"], ["espanja-syyskuussa", "cadiz"],
   ]);
   const winter = readFileSync(path.join(projectRoot,"scripts/winter-template.html"),"utf8")
     .replaceAll("\r\n","\n").replace("{{token}}",readAnalyticsToken()).replace("{{winter}}",winterContent());

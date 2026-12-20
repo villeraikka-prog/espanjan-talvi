@@ -56,6 +56,8 @@ function showMonth() {
   const month = selected+1;
   const title = all() ? matches.length + (matches.length===1 ? " kohde" : " kohdetta") : rows[0].place.name;
   detail.replaceChildren(node("h3",name+" · "+title));
+  const guide = ["tammi","helmi","maalis","huhti","touko","kesa",null,null,"syys"][selected];
+  if (guide) detail.append(link("Espanja " + name.toLowerCase() + "ssa →", `/artikkelit/espanja-${guide}kuussa/`));
   const source = el("source");
   source.replaceChildren();
   if (all()) {

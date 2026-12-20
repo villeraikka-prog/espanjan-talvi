@@ -1,3 +1,4 @@
+import { wishes } from "./month-wishes.mjs";
 import { renderMonthWindow } from "./month-window.mjs";
 import { trips } from "../public/assets/trip-data.mjs";
 import { pairs, months, guides, pairIds, routeFor, coastFor, localMap } from "./holiday-choices.mjs";
@@ -101,7 +102,7 @@ export function decisionPages(env) {
     const route = routeFor(g);
     const photo = photos.get(g.ids?.[0] ?? g.sides[0][0]);
     const breadcrumb = [["Etusivu","/"],["Oppaat","/artikkelit/"],[g.name,route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
-    const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.summary,route,breadcrumb});
+    const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.summary,route,breadcrumb,mapStyles:!g.sides ? '<link rel="stylesheet" href="/assets/month-wishes.css">' : ""});
     const monthJumps = g.month === 4
       ? '<a href="#matka-aika">Milloin meri on tarpeeksi lämmin?</a><a href="#paasiainen">Pääsiäinen 2027</a>'
       : '<a href="#matka-aika">Vertaa kuukausia</a><a href="#uinti">Uiminen</a>';
@@ -112,7 +113,7 @@ export function decisionPages(env) {
   ${renderHeader("/artikkelit/")}
   <main id="sisalto" class="article-shell article-shell-wide decisions">
     ${renderBreadcrumbs(g.name,'<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>')}
-    ${g.sides ? heading+pairContent(g,env) : `<div class="month-top">${heading}${renderImage(photo,{eager:true})}</div>${monthContent(g)}`}
+    ${g.sides ? heading+pairContent(g,env) : `<div class="month-top">${heading}${renderImage(photo,{eager:true})}</div>${wishes(g.month)}${monthContent(g)}`}
   </main>
   ${renderFooter()}${g.sides?'<script type="module" src="/assets/season.mjs"></script>':""}
 </body>

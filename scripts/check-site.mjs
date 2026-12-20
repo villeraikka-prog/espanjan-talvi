@@ -106,7 +106,7 @@ for (const [filePath, expectedHtml] of generatedDestinationOutputs) {
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated destination page is stale: ${path.relative(publicRoot, filePath)}`);
 }
 const generatedOrganicGuideOutputs = renderOrganicGuideOutputs();
-assert.equal(generatedOrganicGuideOutputs.size, 29, "Guide generator must produce 28 guides and their directory");
+assert.equal(generatedOrganicGuideOutputs.size, 30, "Guide generator must produce 29 guides and their directory");
 for (const [filePath, expectedHtml] of generatedOrganicGuideOutputs) {
   assert.ok(existsSync(filePath), `Generated organic guide is missing: ${path.relative(publicRoot, filePath)}`);
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated organic guide is stale: ${path.relative(publicRoot, filePath)}`);
@@ -203,6 +203,7 @@ for (const [slug, heading] of [
   ["alicante-ilman-autoa", "Alicante ilman autoa"],
   ["torrevieja-majoitusalueet", "Missä Torreviejassa kannattaa majoittua?"],
   ["espanja-toukokuussa", "Espanja toukokuussa"],
+  ["espanja-kesakuussa", "Espanja kesäkuussa"],
   ["espanja-syyskuussa", "Espanja syyskuussa"],
 ]) {
   const route = `/artikkelit/${slug}/`;
@@ -502,7 +503,24 @@ for (const [filePath, html] of generatedDestinationOutputs) {
   for (const item of breadcrumbData.itemListElement) assert.ok(breadcrumbNav.includes(item.name), `Structured breadcrumb item is not visible: ${item.name}`);
   assert.doesNotMatch(jsonLd, /"@type"\s*:\s*"(?:Article|BlogPosting)"/);
 }
-assert.equal(pages.length, 61, "Check the published page count including the Málaga airport guide");
+assert.equal(pages.length, 62, "Check the published page count including June");
+for (const [route, sub, campaign] of [
+  ["artikkelit/malagan-lentokentalta-fuengirolaan","agp_c1_ilta","1"],
+  ["artikkelit/alicante-ilman-autoa","alc_laukut","209"],
+  ["kohteet/valencia","vlc_ocean","89"],
+  ["kohteet/fuengirola","fue_bioparc","89"],
+  ["kohteet/benidorm","ben_kyyti","1"],
+  ["kohteet/calp","calp_kyyti","1"],
+]) {
+  const page = readFileSync(path.join(publicRoot, route, "index.html"), "utf8");
+  const offers = [...page.matchAll(/<a href="(https:\/\/tp\.media\/r[^"]+)" rel="sponsored"><span>Mainoslinkki · /g)]
+    .map(([,url]) => new URL(url.replaceAll("&amp;", "&")).searchParams)
+    .filter(params => params.get("sub_id") === sub);
+  assert.equal(offers.length, 1, route);
+  assert.equal(offers[0].get("trs"), "617588");
+  assert.equal(offers[0].get("campaign_id"), campaign);
+  assert.equal(new URL(offers[0].get("u")).protocol, "https:");
+}
 const expectedPrimaryNavigation = [
   ["/", "Vertaa"],
   ["/kohteet/", "Kohteet"],
@@ -1381,8 +1399,13 @@ for (const [guidePath, expectedPresets] of [
   ]],
   ["artikkelit/alicante-ilman-autoa", [[5, ["alicante", "torrevieja", "valencia"]]]],
   ["artikkelit/torrevieja-majoitusalueet", [[9, ["torrevieja", "alicante", "guardamar-del-segura"]]]],
-  ["artikkelit/espanja-toukokuussa", [[5, ["alicante", "torrevieja", "malaga", "valencia"]]]],
-  ["artikkelit/espanja-syyskuussa", [[9, ["alicante", "torrevieja", "malaga", "valencia"]]]],
+  ["artikkelit/espanja-tammikuussa", [[1,["alicante","cadiz"]],[1,["fuengirola","alicante"]],[1,["valencia","malaga"]],[1, ["alicante", "almeria", "malaga", "cadiz"]]]],
+  ["artikkelit/espanja-helmikuussa", [[2,["murcia","fuengirola"]],[2,["fuengirola","valencia"]],[2,["fuengirola","valencia"]],[2, ["fuengirola", "alicante", "cartagena", "valencia"]]]],
+  ["artikkelit/espanja-maaliskuussa", [[3,["murcia","malaga"]],[3,["alicante","malaga"]],[3,["valencia","alicante"]],[3, ["murcia", "huelva", "malaga", "valencia"]]]],
+  ["artikkelit/espanja-huhtikuussa", [[4,["almeria","cadiz"]],[4,["cadiz","alicante"]],[4,["malaga","fuengirola"]],[4, ["malaga", "alicante", "torrevieja", "almeria"]]]],
+  ["artikkelit/espanja-toukokuussa", [[5,["murcia","valencia"]],[5,["torrevieja","fuengirola"]],[5,["alicante","benidorm"]],[5,["alicante","torrevieja","malaga","valencia"]]]],
+  ["artikkelit/espanja-kesakuussa", [[6,["cadiz","murcia"]],[6,["alicante","malaga"]],[6,["torrevieja","valencia"]],[6,["alicante","torrevieja","malaga","valencia"]]]],
+  ["artikkelit/espanja-syyskuussa", [[9,["almeria","cadiz"]],[9,["alicante","fuengirola"]],[9,["valencia","torrevieja"]],[9,["alicante","torrevieja","malaga","valencia"]]]],
 ]) {
   const guide = readFileSync(path.join(publicRoot, guidePath, "index.html"), "utf8");
   const links = [...guide.matchAll(/href="(\/\?[^"]*kohteet=[^"]*)"/g)];
@@ -1432,7 +1455,7 @@ for (const [, block] of climateBlocks) {
     sourceUrl: (block.match(/<a href="(https:\/\/www\.aemet\.es\/[^\"]+)"/)?.[1] || "").replaceAll("&amp;", "&"),
   });
 }
-for (const [slug, month] of [["espanja-toukokuussa", 5], ["espanja-syyskuussa", 9]]) {
+for (const [slug, month] of [["espanja-toukokuussa", 5], ["espanja-kesakuussa", 6], ["espanja-syyskuussa", 9]]) {
   const html = readFileSync(path.join(publicRoot, "artikkelit", slug, "index.html"), "utf8");
   const table = html.match(/<table class="travel-month-table">([\s\S]*?)<\/table>/)?.[1] || "";
   const rows = [...table.matchAll(/<tr><th scope="row"><a href="\/kohteet\/([^/]+)\/">[^<]+<\/a><\/th><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)];
