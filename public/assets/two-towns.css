@@ -1,0 +1,28 @@
+#town-choice,#town-bill {margin:1rem 0 1.6rem}
+#town-choice fieldset {border:0;min-width:0;padding:0;margin:0}
+#town-choice legend,#town-bill h3,.town-deals h3 {font:600 1.3rem Georgia,serif;color:#143e3c;margin:.6rem 0;padding:0}
+.town-chips,.town-deals {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.town-chips label {display:flex;align-items:center;gap:.65rem;cursor:pointer;padding:.65rem .8rem;border:1px solid #aac1b6;border-radius:.7rem;background:white;min-height:48px;line-height:1.35}
+.town-chips input {width:1.2rem;height:1.2rem;accent-color:#144f43;flex:none;margin:0}
+.town-chips label:has(:checked) {background:#dceee4;border-color:#1d6251;color:#103e36}
+.town-verdict {background:#133e38;color:white;border-radius:.8rem;margin:1rem 0;padding:1rem 1.3rem}
+.town-verdict strong {font-size:1.12rem;color:#ffe4ad}
+.town-verdict ul {padding-left:1.2rem;margin:.5rem 0 0}
+.town-verdict li {color:white;margin:.4rem 0}
+.town-deals>div,#town-bill {background:#eff4ed;padding:clamp(.8rem,2vw,1.5rem);border-radius:1rem;border:1px solid #c9d9cf}
+.town-deals a {display:block;padding:.6rem 0;line-height:1.45;overflow-wrap:anywhere}
+.town-deals p {margin:.7rem 0 0;border-top:1px solid #c4d6ca}
+.town-deals a[rel] {background:white;border-radius:.6rem;padding:.75rem;margin:.4rem 0;font-size:.95rem}
+.town-prices {display:grid;grid-template-columns:1.4fr 1fr 1fr;align-items:center;gap:.65rem}
+.town-prices label {min-width:0}
+.town-prices label span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.town-prices input {box-sizing:border-box;font:inherit;font-size:1rem;padding:.65rem;width:100%;border:1px solid #768f83;border-radius:.5rem;background:white;color:#133e38;min-height:46px}
+.town-prices input[aria-invalid=true] {border:2px solid #a4350c}
+#town-choice button,#town-bill button {min-height:44px}
+@media(max-width:700px){
+ .town-chips,.town-deals {grid-template-columns:minmax(0,1fr)}
+ .town-prices {grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+ .town-prices>span {grid-column:1/-1}
+ .town-prices>strong {font-size:.93rem}
+ .town-prices>span:first-child {display:none}
+}

@@ -109,11 +109,11 @@ export const pairs = [
     route:["costa-calida-ilman-autoa/#kartta-san-pedro-del-pinatar-las-salinas","Etsi luontokeskus ja rannat kartalta"],related:"costa-blanca-vai-costa-calida",
   },
   {
-    slug:"fuengirola-vai-torrevieja",name:"Fuengirola vai Torrevieja?",title:"Fuengirola vai Torrevieja – kumpi on halvempi talvella?",
-    teaser:"Paljonko junan läheisyys merkitsee, kun etsit asuntoa koko talveksi?",
-    summary:"Fuengirola vai Torrevieja ilman autoa? Vertaa talviasuntojen kuluja, C1-junaa ja lentokenttäbussia. Katso kartalta Los Boliches ja Playa del Cura.",
-    topic:"Talvehtijan valinta",month:1,
-    lead:"Fuengirolassa voit kulkea junalla lentoasemalle ja Málagaan. Torrevieja sopii, jos vietät suurimman osan viikosta omalla rannalla ja etsit edullisempaa vuokratasoa.",
+    slug:"fuengirola-vai-torrevieja",name:"Fuengirola vai Torrevieja?",title:"Fuengirola vai Torrevieja? Hinnat, sää ja arki ilman autoa",
+    teaser:"Vertaa kahta majoitustarjousta ja katso, miten kenttämatkat muuttavat hintaa.",
+    summary:"Kumpi on halvempi, Torrevieja vai Fuengirola? Laske majoitus ja kenttäkyydit yhteen. Vertaa merivettä, talvisäätä ja liikkumista ilman autoa.",
+    topic:"Costa del Sol ja Costa Blanca",month:1,
+    lead:"Valitse Fuengirola, jos haluat tehdä junalla retkiä Málagaan. Torreviejassa vuokrataso on alempi ja Playa del Curan rannalle voi kävellä keskustasta. Tammikuussa päivälämpötiloissa on vain asteen kymmenyksen ero.",
     sides:[
       ["fuengirola","Kun Málagaan tekee mieli usein","Los Bolichesissa voit etsiä asunnon aseman ja meren välistä. Pitkän päivän jälkeen junalta on mukava kävellä kotiin ilman bussinvaihtoa.","los-boliches-asema","Los Bolichesin asema"],
       ["torrevieja","Kun ranta on olohuoneesi","Playa del Cura yhdistää keskustan ja uimarannan. La Mata sopii pidemmälle kävelylle, mutta keskustaan kulkevan bussin aikataulu alkaa merkitä enemmän.","playa-del-cura","Playa del Cura"],

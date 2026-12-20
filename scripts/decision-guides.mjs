@@ -1,4 +1,5 @@
-import { renderInterhomeLink } from "./interhome-links.mjs";
+import { chooser, costs, community } from "./two-towns.mjs";
+const twoTowns = g => g.slug === "fuengirola-vai-torrevieja";
 import { week } from "./week-plan.mjs";
 import { wishes } from "./month-wishes.mjs";
 import { renderMonthWindow } from "./month-window.mjs";
@@ -34,7 +35,7 @@ function row(d,m) {
   const [day,night,sea,rain] = d.year[m-1];
   return `<tr data-town="${d.id}" role="row"><th scope="row" role="rowheader"><a data-stay href="${photoArea(d,m)}">${d.name}</a></th>${[temp(day),temp(night),temp(sea),rain+" mm",fi(d.rent)+" €"].map((item,i)=>`<td role="cell" data-label="${["Päivä","Yö","Meri","Sade","€/m²/kk"][i]}">${item}</td>`).join("")}</tr>`;
 }
-function climate(ids,month,mode,note) {
+function climate(ids,month,mode,note,tool="") {
   const destinations = ids.map(get);
   const winter = mode==="winter";
   const initial = winter ? destinations.toSorted((a,b)=>a.rent-b.rent || a.name.localeCompare(b.name,"fi")) : destinations;
@@ -45,7 +46,7 @@ function climate(ids,month,mode,note) {
       ${winter ? `<label for="guide-order">Järjestä<select id="guide-order"><option value="cost">Edullisin vuokrataso</option><option value="day">Lämpimin päivä</option><option value="night">Leudoin yö</option><option value="rain">Vähiten sadetta</option><option value="sea">Lämpimin meri</option></select></label>
          <label for="guide-region">Alue<select id="guide-region"><option value="">Kaikki alueet</option>${[...new Set(trips.map(t=>t.region))].map(r=>`<option>${r}</option>`).join("")}</select></label>` : ""}
       </div>`}
-    <p class="season-status" role="status">${names[month-1]} · ${caption} · ${ids.length} kohdetta</p>
+    ${tool}<p class="season-status" role="status">${names[month-1]} · ${caption} · ${ids.length} kohdetta</p>
     <table class="season-data" role="table"><caption>Sää ja meri keskimäärin · Vuokrataso 9/2026</caption>
     <thead role="rowgroup"><tr role="row"><th scope="col">Kohde</th><th scope="col">Päivä</th><th scope="col">Yö</th><th scope="col">Meri</th><th scope="col">Sade</th><th scope="col">€/m²/kk</th></tr></thead>
     <tbody role="rowgroup">${initial.map(d=>row(d,month)).join("")}</tbody></table>
@@ -66,13 +67,12 @@ function pairContent(g,{photos,renderImage,maps}) {
       <div class="place-text"><p class="eyebrow">${region||d.name}</p><h2>${heading}</h2><p>${body}</p>${id==="san-pedro-del-pinatar" ? '<p><a href="/kohteet/san-pedro-del-pinatar/#mutakylvyt">Katso reitti Lo Pagánin mutakylvyille</a></p>' : ""}
       <div class="option-links" data-save-place="${id}">${link(`/kohteet/${id}/#majoitusalueet`,d.name + (g.placeSectionId ? " · Majoitus ja kävelyreitit" : " · Majoitusalueet"))}</div></div></section>`;
   }).join("")}</div>
-  ${g.walkPlanner ?? ""}<section id="vertailu" class="guide-block"><h2>Vertaa säätä ja vuokratasoa</h2>
-  ${climate(pairIds(g),g.month,"pair",g.note)}</section>
+  ${g.walkPlanner ?? ""}<section id="vertailu" class="guide-block"><h2>${twoTowns(g)?"Kumpi sopii sinun matkallesi?":"Vertaa säätä ja vuokratasoa"}</h2>
+  ${climate(pairIds(g),g.month,"pair",g.note,twoTowns(g)?chooser:"")}</section>${twoTowns(g)?costs:""}
   <section class="decision-story" id="arki"><div><p class="eyebrow">Arki perillä</p><h2>${g.question}</h2><p>${g.story}</p>${g.slug === "fuengirola-vai-torrevieja" ? `
   <h3>Kuinka paljon aseman läheisyydestä kannattaa maksaa?</h3>
   <p>Jos Los Bolichesin asunto maksaa 50 €/kk enemmän, ero on kolmessa kuukaudessa 150 €. Jos säästät saman verran lentokenttämatkoissa ja iltakyydeissä, valinnan voi tehdä kävelymatkan perusteella. Kyseessä on laskuesimerkki.</p>
-  <p>Hae loma-asunnot samoille päiville. Tarkista kartalta matka Los Bolichesin asemalle tai Playa del Curan rantaan.</p>
-  <ul><li>${renderInterhomeLink("fuengirola","talvipari-fuengirola")}</li><li>${renderInterhomeLink("torrevieja","talvipari-torrevieja")}</li></ul>
+  ${community}
   <p><a href="/budjetti/?kohde=fuengirola#budget-form">Laske Fuengirolan kulut</a> · <a href="/budjetti/?kohde=torrevieja#budget-form">Laske Torreviejan kulut</a></p>` : ""}
   <p>${link("/artikkelit/"+g.route[0],g.route[1])}${rail?' · <a href="/artikkelit/aurinkorannikko-ilman-autoa/#c1">C1-junan asemat</a>':""}</p></div>
   <aside><h3>Ennen varausta</h3><p>${g.tip}</p><a href="/vuokraus/#vertailu">Vertaa kahta tarjousta →</a></aside></section>
@@ -109,12 +109,12 @@ export function decisionPages(env) {
     const route = routeFor(g);
     const photo = photos.get(g.ids?.[0] ?? g.sides[0][0]);
     const breadcrumb = [["Etusivu","/"],["Oppaat","/artikkelit/"],[g.name,route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
-    const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.summary,route,breadcrumb,mapStyles:!g.sides ? '<link rel="stylesheet" href="/assets/month-wishes.css">' : ""});
+    const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.summary,route,breadcrumb,mapStyles:twoTowns(g)?'<link rel="stylesheet" href="/assets/two-towns.css">':!g.sides ? '<link rel="stylesheet" href="/assets/month-wishes.css">' : ""});
     const monthJumps = g.month === 4
       ? '<a href="#matka-aika">Milloin meri on tarpeeksi lämmin?</a><a href="#paasiainen">Pääsiäinen 2027</a>'
       : '<a href="#matka-aika">Vertaa kuukausia</a><a href="#uinti">Uiminen</a>';
     const heading = `<header class="decision-head"><p class="eyebrow">${g.topic||"Matka-aika"} · Manner-Espanja</p><h1>${g.name}</h1>
-      <p class="lede">${g.lead}</p>${g.sides?'<nav class="guide-jumps" aria-label="Oppaan sisältö">'+(g.walkPlanner?'<a href="#rantamatka">Rantamatkalaskuri</a>':'')+'<a href="#vertailu">Sää ja vuokrat ↓</a><a href="#arki">Arki perillä</a><a href="#kartat">Kartat</a></nav>':'<nav class="guide-jumps" aria-label="Oppaan sisältö"><a href="#saa">Sää ja merivesi</a>'+monthJumps+(g.month <= 3 ? '<a href="#lomaviikko">Viikon ohjelma</a>' : '')+'</nav>'}</header>`;
+      <p class="lede">${g.lead}</p>${g.sides?'<nav class="guide-jumps" aria-label="Oppaan sisältö">'+(g.walkPlanner?'<a href="#rantamatka">Rantamatkalaskuri</a>':'')+(twoTowns(g)?'<a href="#vertailu">Valitse toiveet ja kuukausi</a><a href="#kulut">Vertaa hintoja</a>':'<a href="#vertailu">Sää ja vuokrat ↓</a>')+'<a href="#arki">Arki perillä</a><a href="#kartat">Kartat</a></nav>':'<nav class="guide-jumps" aria-label="Oppaan sisältö"><a href="#saa">Sää ja merivesi</a>'+monthJumps+(g.month <= 3 ? '<a href="#lomaviikko">Viikon ohjelma</a>' : '')+'</nav>'}</header>`;
     return [g.slug,`${head}
 <body>
   ${renderHeader("/artikkelit/")}
@@ -122,7 +122,7 @@ export function decisionPages(env) {
     ${renderBreadcrumbs(g.name,'<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>')}
     ${g.sides ? heading+pairContent(g,env) : `<div class="month-top">${heading}${renderImage(photo,{eager:true})}</div>${wishes(g.month)}${monthContent(g)}`}
   </main>
-  ${renderFooter()}${g.sides?'<script type="module" src="/assets/season.mjs"></script>':""}
+  ${renderFooter()}${g.sides?'<script type="module" src="/assets/season.mjs"></script>':""}${twoTowns(g)?'<script type="module" src="/assets/two-towns.mjs"></script>':""}
 </body>
 </html>
 `.replace(/[ \t]+$/gm,"")];

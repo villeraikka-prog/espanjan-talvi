@@ -209,8 +209,10 @@ export default {
     "Expedia"
   ],
   "/artikkelit/fuengirola-vai-torrevieja/": [
-    "Tiqets",
-    "Interhome"
+    "Expedia",
+    "Interhome",
+    "Kiwitaxi",
+    "Tiqets"
   ],
   "/artikkelit/malaga-vai-alicante/": [
     "Tiqets",
@@ -436,10 +438,14 @@ export const events = {
   "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/|Kiwitaxi|eo_c_losalcazaresvais_cor": ["kenttäkyyti","Alicanten vai Murcian kentältä?"],
   "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/|Expedia|e-los-alcazares-vai-san-p-los-alcazares": ["hotelli","Rantakävely hotellilta"],
   "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/|Expedia|e-los-alcazares-vai-san-p-san-pedro-del-pinatar": ["hotelli","Rantakävely hotellilta"],
+  "/artikkelit/fuengirola-vai-torrevieja/|Expedia|eo-pair-fuengirola": ["hotelli","Fuengirola"],
+  "/artikkelit/fuengirola-vai-torrevieja/|Interhome|talvipari-fuengirola": ["loma-asunto","Fuengirola"],
+  "/artikkelit/fuengirola-vai-torrevieja/|Kiwitaxi|eo_pair_fuengirola": ["kenttäkyyti","Fuengirola"],
+  "/artikkelit/fuengirola-vai-torrevieja/|Expedia|eo-pair-torrevieja": ["hotelli","Torrevieja"],
+  "/artikkelit/fuengirola-vai-torrevieja/|Interhome|talvipari-torrevieja": ["loma-asunto","Torrevieja"],
+  "/artikkelit/fuengirola-vai-torrevieja/|Kiwitaxi|eo_pair_torrevieja": ["kenttäkyyti","Torrevieja"],
   "/artikkelit/fuengirola-vai-torrevieja/|Tiqets|eo_a_fuengirolav_eo_fue": ["nähtävyys","Kumpi sopii lasten retkipäivään?"],
   "/artikkelit/fuengirola-vai-torrevieja/|Tiqets|eo_a_fuengirolav_aqua": ["nähtävyys","Kumpi sopii lasten retkipäivään?"],
-  "/artikkelit/fuengirola-vai-torrevieja/|Interhome|talvipari-fuengirola": ["loma-asunto","Kuinka paljon aseman läheisyydestä kannattaa maksaa?"],
-  "/artikkelit/fuengirola-vai-torrevieja/|Interhome|talvipari-torrevieja": ["loma-asunto","Kuinka paljon aseman läheisyydestä kannattaa maksaa?"],
   "/artikkelit/malaga-vai-alicante/|Tiqets|eo_a_malagavaial_fort": ["nähtävyys","Kumman kaupungin linnoitus kiinnostaa?"],
   "/artikkelit/malaga-vai-alicante/|Tiqets|eo_a_malagavaial_castle": ["nähtävyys","Kumman kaupungin linnoitus kiinnostaa?"],
   "/artikkelit/malaga-vai-alicante/|Kiwitaxi|eo_agp": ["kenttäkyyti","Málaga myöhäisellä lennolla"],
