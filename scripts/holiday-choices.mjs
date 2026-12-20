@@ -111,7 +111,7 @@ export const pairs = [
   {
     slug:"fuengirola-vai-torrevieja",name:"Fuengirola vai Torrevieja?",title:"Fuengirola vai Torrevieja talveksi? Vuokrat ja liikkuminen",
     teaser:"Paljonko junan läheisyys merkitsee, kun etsit asuntoa koko talveksi?",
-    summary:"Kumpi sopii talvehtijalle ilman autoa? Vertaa vuokratasoa, talvisateita, lähijunaa ja lentokenttäbussia sekä katso sopivat rannat kartalta.",
+    summary:"Fuengirola vai Torrevieja ilman autoa? Vertaa talviasuntojen kuluja, C1-junaa ja lentokenttäbussia. Katso kartalta Los Boliches ja Playa del Cura.",
     topic:"Talvehtijan valinta",month:1,
     lead:"Fuengirolassa voit kulkea junalla lentoasemalle ja Málagaan. Torrevieja sopii, jos vietät suurimman osan viikosta omalla rannalla ja etsit edullisempaa vuokratasoa.",
     sides:[

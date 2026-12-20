@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Mitä talvi Espanjassa maksaa? Hinnat ja budjettilaskuri</title>
-    <meta name="description" content="Mitä talvehtiminen Espanjassa maksaa yksin tai kahdestaan? Vertaa kahta asuntoa, laske 1–6 kuukauden kulut ja vertaa hintaa Suomessa asumiseen.">
+    <meta name="description" content="Laske talvehtimisen hinta Espanjassa 1–6 kuukaudeksi. Selvitä, paljonko vuokraan jää, kokeile asunnon tarjoushintaa ja vertaa kuluja Suomessa asumiseen.">
     <link rel="canonical" href="https://espanjaopas.fi/budjetti/">
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
     <meta property="og:site_name" content="Espanjaopas">
@@ -22,7 +22,7 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Etusivu", "item": "https://espanjaopas.fi/"}, {"@type": "ListItem", "position": 2, "name": "Budjettilaskuri", "item": "https://espanjaopas.fi/budjetti/"}]}</script>
   <meta property="og:image" content="https://espanjaopas.fi/assets/torrevieja-homes-v2.jpg">
   <meta property="og:image:alt" content="Torreviejan ranta, uimareita ja aurinkovarjoja">
-<!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/budjetti/#webpage","url":"https://espanjaopas.fi/budjetti/","name":"Mitä talvi Espanjassa maksaa? Hinnat ja budjettilaskuri","inLanguage":"fi","dateModified":"2026-12-17","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
+<!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/budjetti/#webpage","url":"https://espanjaopas.fi/budjetti/","name":"Mitä talvi Espanjassa maksaa? Hinnat ja budjettilaskuri","inLanguage":"fi","dateModified":"2026-12-20","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
 </head>
   <body>
     <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
@@ -209,10 +209,31 @@
           <dl class="result-grid"><div><dt>Kuukausikulut yhteensä</dt><dd id="monthly-result">—</dd></div><div><dt>Kertakulut</dt><dd id="oneoff-result">—</dd></div><div><dt>Itse valitsemasi puskuri</dt><dd id="contingency-result">—</dd></div><div class="result-total"><dt>Koko jakso yhteensä</dt><dd id="total-result">—</dd></div><div><dt>Keskimäärin kuukaudessa</dt><dd id="average-result">—</dd></div><div><dt>Henkilöä kohti koko jaksolla</dt><dd id="per-traveller-result">—</dd></div></dl>
           <h3>Paljonko rahaa tarvitsen alkuun?</h3>
           <p id="start-cash"></p><p id="rent-change"></p>
-          <p><a href="#budget-form">Muokkaa lukuja</a> · <a href="/vuokraus/#vuokrahinta">Vertaa 24 kohteen vuokratasoa</a> · <a href="/minne-espanjaan/#valitsin">Etsi sopiva lomakohde</a></p>
+          <p><a href="#majoitushaku">Etsi asunto ja kokeile vuokraa</a> · <a href="#budget-form">Muokkaa lukuja</a> · <a href="/vuokraus/#vuokrahinta">Vertaa 24 kohteen vuokratasoa</a> · <a href="/minne-espanjaan/#valitsin">Etsi sopiva lomakohde</a></p>
         <p class="small-note">Summa sisältää syöttämäsi kulut ja valitsemasi lisävaran. Tarkista puuttuvat kulut ennen varausta.</p>
         </section>
 
+      </form>
+
+      <form id="majoitushaku" class="stay-search" hidden autocomplete="off" aria-labelledby="stay-title">
+        <div>
+          <p class="eyebrow">Majoitus omille päiville</p>
+          <h2 id="stay-title">Mistä etsit asuntoa?</h2>
+          <label for="stay-city">Kohde</label>
+          <select id="stay-city"><option value="">Valitse kaupunki</option></select>
+          <p id="stay-links"></p>
+          <p class="small-note" id="stay-note"></p>
+          <a href="/vuokraus/#sopiva-asunto" target="_blank" rel="noopener">Loma-asunto vai kuukausivuokra? ↗</a>
+        </div>
+        <div>
+          <p class="eyebrow" id="stay-term"></p>
+          <h2>Kokeile tarjouksen hintaa</h2>
+          <label for="stay-price">Uusi vuokra, €/kk</label>
+          <input id="stay-price" type="text" inputmode="decimal" required aria-describedby="stay-help">
+          <p class="small-note" id="stay-help">Syötä pelkkä kuukausivuokra. Muut kulut säilyvät ennallaan. Jos sähkö sisältyy vuokraan, poista se laskurista.</p>
+          <p id="stay-difference" role="status"></p>
+          <button type="submit" class="button button-primary">Päivitä vuokra ja laske uudelleen</button>
+        </div>
       </form>
 
       <section class="section section-narrow">
@@ -234,7 +255,7 @@
       </section>
     </main>
 <!-- editorial:start --><aside class="editor-note" aria-label="Sivun tiedot">
-      <span>Espanjaopas · Sisältö päivitetty <time datetime="2026-12-17">17.12.2026</time></span>
+      <span>Espanjaopas · Sisältö päivitetty <time datetime="2026-12-20">20.12.2026</time></span>
       <a href="/toimitusperiaatteet/#hinnat">Mihin hinnat perustuvat?</a>
       <a href="mailto:nettisaitit@gmail.com?subject=Korjausehdotus%20%C2%B7%20Mit%C3%A4%20talvi%20Espanjassa%20maksaa%3F%20Hinnat%20ja%20budjettilaskuri&amp;body=Sivu%20https%3A%2F%2Fespanjaopas.fi%2Fbudjetti%2F%0A%0AKorjattava%20kohta%20ja%20mahdollinen%20l%C3%A4hde%0A">Ilmoita virheestä</a>
     </aside><!-- editorial:end -->

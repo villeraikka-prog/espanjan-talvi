@@ -4,6 +4,7 @@ import { leaders, warmYear } from "./warm-year.mjs";
 import { compareTransfer } from "../public/assets/transfer.mjs";
 import { swimStart } from "../public/assets/month-window.mjs";
 import { pairs, months as monthGuides, pairIds, routeFor as guideRouteFor } from "./holiday-choices.mjs";
+import { staySearch } from "../public/assets/stay-search.mjs";
 import { trips } from "../public/assets/trip-data.mjs";
 import { rankDestinations } from "../public/assets/recommend.mjs";
 import { renderTripData } from "./generate-destination-pages.mjs";
@@ -75,6 +76,24 @@ import {
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicRoot = path.join(projectRoot, "public");
+{
+  const destinations = new Set();
+  for (const {id} of trips) {
+    const page = readFileSync(path.join(publicRoot, "kohteet", id, "index.html"), "utf8");
+    assert.ok(page.includes('id="majoitusalueet"'), id);
+    const search = staySearch(id, "budjetti-" + id);
+    if (!search) continue;
+    const url = new URL(search.href);
+    assert.equal(url.origin, "https://tc.tradetracker.net");
+    assert.equal(url.searchParams.get("r"), "budjetti-" + id);
+    const target = url.searchParams.get("u");
+    assert.match(target, /^\/search\/[a-f0-9]+$/);
+    assert.ok(page.includes(encodeURIComponent(target)), id);
+    destinations.add(target);
+  }
+  assert.equal(destinations.size, 10);
+  assert.equal(staySearch("unknown", "test"), null);
+}
 const canonicalOrigin = "https://espanjaopas.fi";
 const htmlFiles = [];
 
