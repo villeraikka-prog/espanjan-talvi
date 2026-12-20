@@ -2,7 +2,10 @@
 export default {
   "/budjetti/": [
     "Interhome",
-    "Expedia"
+    "Expedia",
+    "Kiwi.com",
+    "EconomyBookings",
+    "Tiqets"
   ],
   "/": [
     "Interhome"
@@ -292,6 +295,8 @@ export default {
 export const events = {
   "/budjetti/|Interhome|budjetti": ["loma-asunto","majoitushaku"],
   "/budjetti/|Expedia|budjetti": ["hotelli","majoitushaku"],
+  "/budjetti/|Interhome|lomamajoitus": ["loma-asunto","Lomamatkan majoitus"],
+  "/budjetti/|Expedia|lomamajoitus": ["hotelli","Lomamatkan majoitus"],
   "/|Interhome|etusivu-espanja": ["loma-asunto","Kohteet vertailussa"],
   "/kohteet/torrevieja/|Expedia|eo-torrevieja": ["hotelli","Hotelli vai loma-asunto?"],
   "/kohteet/torrevieja/|Interhome|kohde-torrevieja": ["loma-asunto","Hotelli vai loma-asunto?"],
@@ -386,6 +391,11 @@ export const events = {
   "/alicante-vai-torrevieja/|Interhome|kaupunkivertailu-alicante": ["loma-asunto","Missä kannattaa majoittua?"],
   "/alicante-vai-torrevieja/|Interhome|kaupunkivertailu-torrevieja": ["loma-asunto","Missä kannattaa majoittua?"],
   "/vuokraus/|Interhome|vuokraus-espanja": ["loma-asunto","Hae kalustettuja loma-asuntoja omille päivillesi"],
+  "/budjetti/|Kiwi.com|eo_loma_0": ["lento","Koko seurueen kulut euroina"],
+  "/budjetti/|Kiwi.com|eo_loma_1": ["lento","Koko seurueen kulut euroina"],
+  "/budjetti/|EconomyBookings|link": ["auto","Koko seurueen kulut euroina"],
+  "/budjetti/|Tiqets|eo_loma_2": ["nähtävyys","Koko seurueen kulut euroina"],
+  "/budjetti/|Tiqets|eo_loma_3": ["nähtävyys","Koko seurueen kulut euroina"],
   "/artikkelit/milloin-espanjaan/|Kiwi.com|eo_c_milloinespanjaan_flights": ["lento","Joustavatko matkapäivät?"],
   "/artikkelit/alicanten-lentokentalta-torreviejaan/|Kiwitaxi|alc_torrevieja_kyyti": ["kenttäkyyti","Bussi vai taksi? Laske matkan hinta"],
   "/artikkelit/alicanten-lentokentalta-torreviejaan/|EconomyBookings|link": ["auto","Paljonko taksi Alicanten lentokentältä Torreviejaan maksaa?"],

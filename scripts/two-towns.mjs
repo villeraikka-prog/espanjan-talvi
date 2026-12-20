@@ -40,6 +40,7 @@ export const costs = `<section class="guide-block" id="kulut">
       ${ad(rides[id],"Kiwitaxi",i?"Alicanten kenttä – Torrevieja":"Málagan kenttä – Fuengirola")}
     </div>`;
   }).join("")}</div>
+  <p><a href="/budjetti/#lomabudjetti">Laske koko loman hinta lentoineen ja ruokineen →</a></p>
   <div id="town-bill" hidden>
     <h3>Majoitus ja liikkuminen yhteensä</h3>
     <p>Kirjoita euroina koko seurueen kulut koko matkalta. Laske myös paluumatka kentälle. Merkitse 0, jos kulu sisältyy hintaan. Tyhjä kenttä jää pois summasta.</p>

@@ -17,6 +17,7 @@ function register(page,partner,slot,section,category=categories[partner]) {
   events[key]=[category,section];
 }
 for (const name of pages["/budjetti/"]) register("/budjetti/",name,"budjetti","majoitushaku");
+for (const name of pages["/budjetti/"]) register("/budjetti/",name,"lomamajoitus","Lomamatkan majoitus");
 const rows = [];
 const subs = new Set();
 const cj = new Set();

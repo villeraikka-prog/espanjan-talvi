@@ -1953,6 +1953,18 @@ for (const fields of [{fixed:-1},{saved:NaN},{months:7},{rate:51},{people:0},{mo
   assert.throws(()=>winterCost({...winterExample,...fields}), RangeError);
 }
 const sampleHtml = readFileSync(path.join(publicRoot,"budjetti/index.html"),"utf8");
+import {holiday,examples} from "../public/assets/holiday.mjs";
+for (const [plan,children,total,person,left] of [[examples.pair,0,150000,75000,42000],[examples.family,2,240000,60000,76000]]) {
+  const values=Object.fromEntries(Object.entries(plan).map(([id,value])=>[id,value*100]));
+  for (const id of Object.keys(plan)) assert.ok(sampleHtml.includes('id="loma-'+id+'"'));
+  const week=holiday(7,2,children,values);
+  assert.deepEqual([week.total,week.person,week.left],[total,person,left]);
+  assert.equal(holiday(14,2,children,values).total,total+week.food);
+  for (const days of [0,91,1.5]) assert.throws(()=>holiday(days,2,children,values),RangeError);
+  assert.throws(()=>holiday(7,0,children,values),RangeError);
+  assert.throws(()=>holiday(7,2,children,{...values,paid:-1}),RangeError);
+}
+
 const samples = [...sampleHtml.matchAll(/<article data-months="(\d)" data-people="(\d)">([\s\S]*?)<\/article>/g)];
 assert.equal(samples.length,4);
 for (const [,months,travellers,body] of samples) {

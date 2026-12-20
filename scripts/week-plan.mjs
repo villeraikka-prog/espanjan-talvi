@@ -72,6 +72,6 @@ export function week(month) {
     <nav aria-label="Suunnittele lomaviikko">${next("kentta","/artikkelit/"+p.route[0]+"/",p.route[1])}${next("alue","/kohteet/"+p.city+"/?kuukausi="+month+"#majoitusalueet",p.area)}${next("retki",...p.outing)}</nav>
     <div class="trip-booking week-prices"><h3>Vertaa viikon hintaa</h3>
     <p>Hae lennot ja majoitus samoille päiville. Laske mukaan myös matkatavaramaksut ja kenttämatkat molempiin suuntiin.</p>
-    <div>${ad(flights[month],"Kiwi.com","Lennot Helsingistä "+p.airport)}${ad(hotel.href,"Expedia",hotel.label)}</div></div>
+    <div>${ad(flights[month],"Kiwi.com","Lennot Helsingistä "+p.airport)}${ad(hotel.href,"Expedia",hotel.label)}</div><p><a href="/budjetti/?kohde=${p.city}#lomabudjetti">Laske viikon lomabudjetti →</a></p></div>
   </section>`;
 }

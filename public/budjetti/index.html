@@ -3,17 +3,19 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Paljonko talvi Espanjassa maksaa? Laske oma budjettisi</title>
-    <meta name="description" content="Laske talvehtimisen hinta Espanjassa 1–6 kuukaudeksi. Selvitä, paljonko vuokraan jää, kokeile asunnon tarjoushintaa ja vertaa kuluja Suomessa asumiseen.">
+    <title>Mitä loma tai talvi Espanjassa maksaa? Budjettilaskuri</title>
+    <meta name="description" content="Laske Espanjan matkan hinta koko perheelle ja henkilöä kohti. Katso viikon lomabudjetti tai vertaa 1–6 kuukauden talvehtimista Suomessa asumiseen.">
     <link rel="canonical" href="https://espanjaopas.fi/budjetti/">
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
     <meta property="og:site_name" content="Espanjaopas">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Paljonko talvi Espanjassa maksaa? Laske oma budjettisi">
-    <meta property="og:description" content="Vertaa kahta talviasuntoa, laske kotimaan menot mukaan ja katso, paljonko tarvitset rahaa lähtöön.">
+    <meta property="og:title" content="Mitä loma tai talvi Espanjassa maksaa? Budjettilaskuri">
+    <meta property="og:description" content="Laske Espanjan matkan hinta koko perheelle ja henkilöä kohti. Katso viikon lomabudjetti tai vertaa 1–6 kuukauden talvehtimista Suomessa asumiseen.">
     <meta property="og:url" content="https://espanjaopas.fi/budjetti/">
     <link rel="stylesheet" href="/assets/site.css">
     <link rel="stylesheet" href="/assets/budget.css">
+    <link rel="stylesheet" href="/assets/holiday.css">
+    <script type="module" src="/assets/holiday.mjs"></script>
     <script type="module" src="/assets/budget.mjs"></script>
     <script defer src="/assets/site.js"></script>
     <!-- Cloudflare Web Analytics -->
@@ -22,17 +24,77 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Etusivu", "item": "https://espanjaopas.fi/"}, {"@type": "ListItem", "position": 2, "name": "Budjettilaskuri", "item": "https://espanjaopas.fi/budjetti/"}]}</script>
   <meta property="og:image" content="https://espanjaopas.fi/assets/torrevieja-homes-v2.jpg">
   <meta property="og:image:alt" content="Torreviejan ranta, uimareita ja aurinkovarjoja">
-<!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/budjetti/#webpage","url":"https://espanjaopas.fi/budjetti/","name":"Paljonko talvi Espanjassa maksaa? Laske oma budjettisi","inLanguage":"fi","dateModified":"2026-12-20","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
+<!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/budjetti/#webpage","url":"https://espanjaopas.fi/budjetti/","name":"Mitä loma tai talvi Espanjassa maksaa? Budjettilaskuri","inLanguage":"fi","dateModified":"2026-12-21","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
 </head>
   <body>
     <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
     <header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio"><a href="/">Vertaa</a><a href="/kohteet/">Kohteet</a><a href="/artikkelit/">Oppaat</a><a href="/vuokraus/">Vuokraus</a><a href="/budjetti/" aria-current="page">Laske budjetti</a><a href="/elinkustannukset/">Vertaa hintoja</a><a href="/palvelut-ja-linkit/">Palvelut ja linkit</a></nav></header>
     <main id="sisalto" class="article-shell article-shell-wide">
       <nav class="breadcrumbs" aria-label="Murupolku"><a href="/">Etusivu</a><span aria-hidden="true">/</span><span aria-current="page">Budjettilaskuri</span></nav>
-      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Budjettilaskuri</p><h1>Mitä talvi Espanjassa maksaa?</h1><p class="lede">Kun vuokra on 850 €/kk, kuukauden esimerkkimatka maksaa yhdelle 1 530 € ja kahdelle yhteensä 2 040 €. Paljonko enemmän se on kuin kotona? Vertaa kahta vaihtoehtoa omilla luvuillasi.</p><p class="page-date"><a href="#budget-form">Laske oma budjetti ↓</a> · <a href="#talven-hinta">Vertaa Suomeen ↓</a></p></header><figure class="destination-profile-photo">
+      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Budjettilaskuri</p><h1>Mitä loma tai talvi Espanjassa maksaa?</h1><p class="lede">Laske, paljonko rahaa tarvitset viikoksi Espanjaan. Jos lähdet koko talveksi, vertaa matkan kuluja siihen, mitä maksaisit samaan aikaan kotona.</p><nav class="loma-nav" aria-label="Valitse laskuri"><a href="#lomabudjetti">Lomamatka ↓</a><a href="#budget-form">Talvehtiminen ↓</a></nav><a href="#talven-hinta">Vertaa talven kuluja Suomeen ↓</a></header><figure class="destination-profile-photo">
       <picture class="responsive-picture"><source type="image/avif" srcset="/assets/torrevieja-homes-v2-700.avif 700w, /assets/torrevieja-homes-v2.avif 1400w" sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 46vw, 620px"><source type="image/webp" srcset="/assets/torrevieja-homes-v2-700.webp 700w, /assets/torrevieja-homes-v2.webp 1400w" sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 46vw, 620px"><img src="/assets/torrevieja-homes-v2.jpg" srcset="/assets/torrevieja-homes-v2-700.jpg 700w, /assets/torrevieja-homes-v2.jpg 1400w" sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 46vw, 620px" alt="Torreviejan ranta, uimareita ja aurinkovarjoja" width="1400" height="1050" decoding="async" fetchpriority="high"></picture>
       <figcaption><details><summary>Kuvan lähde ja lisenssi</summary><p>Jrv73 / Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Strandentorrevieja.jpg" rel="noopener">kuvan lähdesivu</a>. Lisenssitieto: Lähdesivun public domain -dedikaatio (ei CC0). Koonmuutos 1 400/700 px; alkuperäinen kuvasuhde säilytetty, rajaus CSS:llä.</p></details></figcaption>
     </figure></div>
+
+      <section id="lomabudjetti" aria-labelledby="loma-title">
+        <p class="eyebrow">Lomamatka · 1–90 päivää</p>
+        <h2 id="loma-title">Mitä viikon loma Espanjassa maksaa?</h2>
+        <p>Kahden aikuisen esimerkkiviikko maksaa 1 500 € eli 750 € henkeä kohti. Kun lennot ja hotelli on maksettu, viikon muihin menoihin jää varattavaksi 420 €. Kahden aikuisen ja kahden lapsen esimerkkimatka maksaa 2 400 €. Lentojen ja majoituksen jälkeen maksettavaa on vielä 760 €.</p>
+        <details><summary>Mistä esimerkkihinnat koostuvat?</summary>
+          <p>Kahden hengen matkaan on laskettu lennot laukkuineen 450 €, hotelli 630 €, kenttämatkat 60 €, ruokaan 45 € päivässä ja pääsylippuihin 45 €.</p>
+          <p>Nelihenkiselle perheelle on laskettu lennot laukkuineen 800 €, loma-asunto 840 €, kenttämatkat 100 €, ruokaan 80 € päivässä ja pääsylippuihin 100 €. Hinta on keskimäärin 600 € henkilöltä.</p>
+          <p>Luvut ovat laskuesimerkkejä. Tarkista hinnat omille päivillesi. Kumpikaan seurue ei vuokraa autoa.</p>
+        </details>
+        <div id="loma-examples" hidden><button type="button" data-holiday="pair">Kokeile kahden hengen matkaa</button><button type="button" data-holiday="family">Kokeile perhelomaa</button></div>
+        <noscript>Ota JavaScript käyttöön, jos haluat laskea oman lomabudjetin.</noscript>
+        <div id="loma-app" hidden>
+          <div class="loma-entry">
+            <h3>Keitä lähtee mukaan?</h3><a class="loma-skip" href="#lomatulos"><span id="loma-quick">Yhteensä</span> <strong>Tulos ↓</strong></a>
+            <div class="loma-row">
+              <label for="loma-days">Kesto<select id="loma-days"><option value="3">3 päivää</option><option value="7" selected>7 päivää</option><option value="10">10 päivää</option><option value="14">14 päivää</option><option value="own">Oma kesto</option></select></label>
+              <label for="loma-custom" hidden>Päiviä (1–90)<input id="loma-custom" inputmode="numeric"></label>
+              <label for="loma-adults">Aikuisia<select id="loma-adults"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label>
+              <label for="loma-children">Lapsia<select id="loma-children"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label>
+            </div>
+            <p id="loma-sample" hidden>Muokkaat esimerkkilukuja. Tarkista myös etukäteen maksettu summa.</p>
+            <h3>Koko seurueen kulut euroina</h3>
+            <p>Kirjoita hinnat koko matkalta. Jos ostit pakettimatkan, merkitse koko paketin hinta majoitukseen ja 0 niihin kohtiin, jotka kuuluvat pakettiin.</p>
+            <div class="loma-row"><label for="loma-flight">Lennot laukkuineen meno–paluu<input id="loma-flight" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><label for="loma-stay">Hotelli tai loma-asunto lisämaksuineen<input id="loma-stay" inputmode="decimal" placeholder="0,00" autocomplete="off"></label></div>
+            <details open><summary>Hae lentoja ja majoitusta</summary>
+              <p>Haut avautuvat uuteen välilehteen. Valitse samat päivät ja matkustajat. Lisää loppuhinta laskuriin itse.</p>
+              <div class="loma-links"><a href="https://tp.media/r?campaign_id=111&amp;marker=770258&amp;p=4136&amp;sub_id=eo_loma_0&amp;trs=617588&amp;u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Fmalaga-spain%2F" rel="sponsored" target="_blank" referrerpolicy="no-referrer">Mainoslinkki · Kiwi.com · Helsinki–Málaga ↗</a> <a href="https://tp.media/r?campaign_id=111&amp;marker=770258&amp;p=4136&amp;sub_id=eo_loma_1&amp;trs=617588&amp;u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Falicante-spain%2F" rel="sponsored" target="_blank" referrerpolicy="no-referrer">Mainoslinkki · Kiwi.com · Helsinki–Alicante ↗</a></div>
+              <label for="loma-city">Majoituskohde<select id="loma-city"><option value="">Valitse kohde</option></select></label>
+              <div id="loma-offers" class="loma-links"></div>
+            </details>
+            <div class="loma-row"><label for="loma-transfer">Kenttämatkat meno–paluu<input id="loma-transfer" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><label for="loma-visit">Nähtävyydet ja retket<input id="loma-visit" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><label for="loma-car">Vuokra-auto kuluineen<input id="loma-car" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><label for="loma-other">Muut kulut ja vakuutukset<input id="loma-other" inputmode="decimal" placeholder="0,00" autocomplete="off"></label></div>
+            <details><summary>Vertaa kyytejä, autonvuokrausta ja pääsylippuja</summary>
+              <p>Jos haet auton kentältä, jätä erillinen kenttäkyyti pois. Lisää auton hintaan vakuutukset, polttoaine ja pysäköinti.</p>
+              <div class="loma-links"><a href="/espanja-ilman-autoa/#kuljetusvertailu" target="_blank" rel="noopener">Laske kenttämatkat meno–paluu ↗</a> <a href="https://c.trackmytarget.com/?a=y28i35&amp;i=t39092" rel="sponsored" target="_blank" referrerpolicy="no-referrer">Mainoslinkki · EconomyBookings · Vertaile vuokra-autoja</a> <a href="https://tp.media/r?campaign_id=89&amp;marker=770258&amp;p=2074&amp;sub_id=eo_loma_2&amp;trs=617588&amp;u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fbioparc-fuengirola-tickets-l146001%2F" rel="sponsored" target="_blank" referrerpolicy="no-referrer">Mainoslinkki · Tiqets · Bioparc Fuengirola ↗</a> <a href="https://tp.media/r?campaign_id=89&amp;marker=770258&amp;p=2074&amp;sub_id=eo_loma_3&amp;trs=617588&amp;u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Ftorrevieja-attractions-c65854%2Ftickets-for-aquopolis-torrevieja-skip-the-ticket-line-p977807%2F" rel="sponsored" target="_blank" referrerpolicy="no-referrer">Mainoslinkki · Tiqets · Aquopolis Torrevieja ↗</a></div>
+              <p>Tarkista vesipuiston aukiolo matkapäivänä.</p>
+            </details>
+            <h3>Ruoka päivässä</h3>
+            <p>Arvioi koko seurueen päiväkulut. Vähennä hotelliin sisältyvät ateriat. Kun muutat matkan kestoa, vain ruokakulut muuttuvat automaattisesti.</p>
+            <div class="loma-row"><label for="loma-shop">Ruokakauppa €/pv<input id="loma-shop" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><label for="loma-meal">Ravintolat €/pv<input id="loma-meal" inputmode="decimal" placeholder="0,00" autocomplete="off"></label></div>
+            <p><a href="/elinkustannukset/" target="_blank" rel="noopener">Vertaa ruokakorin hintoja ↗</a></p>
+            <h3>Paljonko rahaa tarvitaan vielä?</h3>
+            <p>Kirjoita tähän se osa yllä olevista kuluista, jonka olet jo maksanut. Se vähennetään vain jäljellä olevasta summasta.</p>
+            <label for="loma-paid">Jo maksettu yhteensä<input id="loma-paid" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
+          </div>
+          <div class="loma-result" id="lomatulos">
+            <div role="status" aria-atomic="true">
+              <div id="loma-numbers">
+                <strong id="loma-summary"></strong>
+                <p>Loma yhteensä <b id="loma-total"></b></p>
+                <dl><div><dt>Henkilöä kohti</dt><dd id="loma-person"></dd></div><div><dt>Ruoan osuus</dt><dd id="loma-food"></dd></div><div><dt>Vielä maksettavaa</dt><dd id="loma-left"></dd></div></dl>
+              </div>
+              <p id="loma-notice"></p>
+            </div>
+            <small>Henkilöhinta on kaikkien matkustajien keskiarvo. Laskelmaa ei tallenneta.</small>
+            <button type="button" data-holiday="reset">Tyhjennä luvut</button>
+          </div>
+        </div>
+        <p>Suunnitteletko pidempää oleskelua? <a href="#budget-form">Laske talvehtimisen kulut kuukausittain ↓</a></p>
+      </section>
 
       <section class="winter-story" id="talven-hinta" aria-labelledby="winter-title">
         <div><h2 id="winter-title">Talven todellinen hinta</h2>
@@ -157,7 +219,7 @@
       </aside>
       <form autocomplete="off" id="budget-form" class="budget-form" novalidate>
         <div class="budget-intro">
-          <h2>Laske oma budjetti</h2>
+          <h2>Laske talvehtimisen hinta</h2>
           <div class="winter-restore" hidden><span>Selain muistaa yhden laskelman.</span> <button type="button" id="winter-load">Avaa tallennettu</button> <button type="button" id="winter-delete">Poista tallennus</button></div>
           <p id="winter-feedback" role="status"></p>
           <p class="small-note" id="budget-place" hidden></p>
@@ -256,9 +318,9 @@
       </section>
     </main>
 <!-- editorial:start --><aside class="editor-note" aria-label="Sivun tiedot">
-      <span>Espanjaopas · Sisältö päivitetty <time datetime="2026-12-20">20.12.2026</time></span>
+      <span>Espanjaopas · Sisältö päivitetty <time datetime="2026-12-21">21.12.2026</time></span>
       <a href="/toimitusperiaatteet/#hinnat">Mihin hinnat perustuvat?</a>
-      <a href="mailto:nettisaitit@gmail.com?subject=Korjausehdotus%20%C2%B7%20Paljonko%20talvi%20Espanjassa%20maksaa%3F%20Laske%20oma%20budjettisi&amp;body=Sivu%20https%3A%2F%2Fespanjaopas.fi%2Fbudjetti%2F%0A%0AKorjattava%20kohta%20ja%20mahdollinen%20l%C3%A4hde%0A">Ilmoita virheestä</a>
+      <a href="mailto:nettisaitit@gmail.com?subject=Korjausehdotus%20%C2%B7%20Mit%C3%A4%20loma%20tai%20talvi%20Espanjassa%20maksaa%3F%20Budjettilaskuri&amp;body=Sivu%20https%3A%2F%2Fespanjaopas.fi%2Fbudjetti%2F%0A%0AKorjattava%20kohta%20ja%20mahdollinen%20l%C3%A4hde%0A">Ilmoita virheestä</a>
     </aside><!-- editorial:end -->
 <footer class="site-footer"><a class="footer-brand" href="/">Espanjaopas</a><p>Suomenkielinen opas Espanjan-matkoihin ja pidempään oleskeluun.</p><nav aria-label="Alatunniste"><a href="/toimitusperiaatteet/">Tietoa ja toimitusperiaatteet</a><a href="/tietosuoja/">Tietosuoja</a></nav></footer>
   </body>
