@@ -210,7 +210,7 @@
           <dl class="result-grid"><div><dt>Kuukausikulut yhteensä</dt><dd id="monthly-result">—</dd></div><div><dt>Kertakulut</dt><dd id="oneoff-result">—</dd></div><div><dt>Itse valitsemasi puskuri</dt><dd id="contingency-result">—</dd></div><div class="result-total"><dt>Koko jakso yhteensä</dt><dd id="total-result">—</dd></div><div><dt>Keskimäärin kuukaudessa</dt><dd id="average-result">—</dd></div><div><dt>Henkilöä kohti koko jaksolla</dt><dd id="per-traveller-result">—</dd></div></dl>
           <h3>Paljonko rahaa tarvitsen alkuun?</h3>
           <p id="start-cash"></p><p id="rent-change"></p>
-          <p><a href="#majoitushaku">Etsi asunto ja kokeile vuokraa</a> · <a href="#budget-form">Muokkaa lukuja</a> · <a href="/vuokraus/#vuokrahinta">Vertaa 24 kohteen vuokratasoa</a> · <a href="/minne-espanjaan/#valitsin">Etsi sopiva lomakohde</a></p>
+          <p><a href="#majoitushaku">Vertaa majoitusta ja kokeile vuokraa</a> · <a href="#budget-form">Muokkaa lukuja</a> · <a href="/vuokraus/#vuokrahinta">Vertaa 24 kohteen vuokratasoa</a> · <a href="/minne-espanjaan/#valitsin">Etsi sopiva lomakohde</a></p>
         <p class="small-note">Summa sisältää syöttämäsi kulut ja valitsemasi lisävaran. Tarkista puuttuvat kulut ennen varausta.</p>
         </section>
 
@@ -219,7 +219,7 @@
       <form id="majoitushaku" class="stay-search" hidden autocomplete="off" aria-labelledby="stay-title">
         <div>
           <p class="eyebrow">Majoitus omille päiville</p>
-          <h2 id="stay-title">Mistä etsit asuntoa?</h2>
+          <h2 id="stay-title">Mistä etsit majoitusta?</h2>
           <label for="stay-city">Kohde</label>
           <select id="stay-city"><option value="">Valitse kaupunki</option></select>
           <p id="stay-links"></p>
@@ -228,10 +228,10 @@
         </div>
         <div>
           <p class="eyebrow" id="stay-term"></p>
-          <h2>Kokeile tarjouksen hintaa</h2>
+          <h2>Kokeile kuukausivuokraa</h2>
           <label for="stay-price">Uusi vuokra, €/kk</label>
           <input id="stay-price" type="text" inputmode="decimal" required aria-describedby="stay-help">
-          <p class="small-note" id="stay-help">Syötä pelkkä kuukausivuokra. Muut kulut säilyvät ennallaan. Jos sähkö sisältyy vuokraan, poista se laskurista.</p>
+          <p class="small-note" id="stay-help">Syötä yhden kuukauden vuokra. Jätä hotellin yökohtainen hinta pois. Muut kulut säilyvät ennallaan. Jos sähkö sisältyy vuokraan, poista se laskurista.</p>
           <p id="stay-difference" role="status"></p>
           <button type="submit" class="button button-primary">Päivitä vuokra ja laske uudelleen</button>
         </div>

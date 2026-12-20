@@ -100,6 +100,25 @@ const hotels = new Map([
   ]
 ]);
 
+// Expedia destination IDs stay strings, including neighbourhood IDs beyond Number.MAX_SAFE_INTEGER.
+const paired = new Map([
+  ["alicante", ["356", "Alicante", "Alicanten"]],
+  ["benidorm", ["181363", "Benidorm", "Benidormin"]],
+  ["calp", ["6034540", "Calpe", "Calpen"]],
+  ["denia", ["6023993", "Dénia", "Dénian"]],
+  ["fuengirola", ["5775", "Fuengirola", "Fuengirolan"]],
+  ["guardamar-del-segura", ["6048974", "Guardamar del Segura", "Guardamar del Seguran"]],
+  ["javea-xabia", ["55335", "Jávea", "Jávean"]],
+  ["malaga", ["312", "Málaga", "Málagan"]],
+  ["orihuela-costa", ["553248635976929118", "Orihuela Costa", "Orihuela Costan"]],
+  ["torrevieja", ["182408", "Torrevieja", "Torreviejan"]],
+]);
+for (const [id,[region,city,name]] of paired) {
+  const target = "https://www.expedia.fi/Hotel-Search?destination="+encodeURIComponent(city+", Espanja")+"&regionId="+region;
+  const href = "https://www.jdoqocy.com/click-101957555-16953863?sid=eo-"+id+"&url="+encodeURIComponent(target);
+  hotels.set(id,[href,"Vertaa "+name+" hotelleja"]);
+}
+
 export function hotelSearch(id, reference) {
   const hotel = hotels.get(id);
   if (!hotel) return null;

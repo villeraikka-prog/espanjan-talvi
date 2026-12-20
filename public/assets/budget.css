@@ -116,7 +116,8 @@
 }
 .stay-search .eyebrow { margin:0 }
 .stay-search .button { white-space:normal; height:auto; min-height:48px; text-align:center }
-#stay-links a { display:block; padding:.7rem 0; line-height:1.5 }
+#stay-links a + a { margin-top:.6rem }
+#stay-links a { overflow-wrap:anywhere; min-height:44px; display:block; padding:.7rem 0; line-height:1.5 }
 #stay-links a[rel~=sponsored] { background:var(--green-light); padding:.8rem; border-radius:8px }
 #stay-difference:not(:empty) { padding-left:.85rem; border-left:3px solid var(--ochre); font-weight:700 }
 @media(max-width:740px) {

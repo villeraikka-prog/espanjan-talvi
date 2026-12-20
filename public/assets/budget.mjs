@@ -111,7 +111,7 @@ if (typeof document !== "undefined") {
       const links = byId("stay-links");
       links.replaceChildren();
       const stay = area && staySearch(area.id, "budjetti-" + area.id);
-      const ad = area && (stay || hotelSearch(area.id,"eo-bud-"+area.id));
+      const hotel = area && hotelSearch(area.id,"eo-bud-"+area.id);
       function link(href, label, commercial = false) {
         const a = document.createElement("a");
         a.href = href;
@@ -121,11 +121,12 @@ if (typeof document !== "undefined") {
         links.append(a);
       }
       if (area) link("/kohteet/" + area.id + "/#majoitusalueet", area.name + " – vertaile alueita");
-      if (ad) link(ad.href, "Mainoslinkki · " + (stay ? "Interhome" : "Expedia") + " · " + ad.label, true);
-      byId("stay-note").textContent = ad && !stay
+      if (hotel) link(hotel.href, "Mainoslinkki · Expedia · " + hotel.label, true);
+      if (stay) link(stay.href, "Mainoslinkki · Interhome · " + stay.label, true);
+      byId("stay-note").textContent = hotel && stay
+        ? "Haut avautuvat uusiin välilehtiin. Valitse samat päivät ja sama määrä matkustajia. Vertaa koko jakson hintaa, myös loppusiivousta ja muita pakollisia maksuja."
+        : hotel
         ? "Hotellihaku avautuu uuteen välilehteen. Vertaa ensimmäisiä öitä tai lyhyttä lomaa. Pyydä koko talvesta erillinen kuukausitarjous ennen laskemista."
-        : stay
-        ? "Haku avautuu uuteen välilehteen. Valitse päivät ja tarkista sijainti kartalta. Tarjolla voi olla myös lähialueen loma-asuntoja. Tarkista saatavuus koko ajalle."
         : "Pyydä kalustetusta asunnosta kirjallinen hinta koko ajalle. Tarkista erikseen lämmitys, loppusiivous ja vakuus.";
     }
     for (const d of [...trips].sort((a,b) => a.name.localeCompare(b.name, "fi"))) {

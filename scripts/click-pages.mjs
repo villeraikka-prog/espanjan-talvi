@@ -8,11 +8,13 @@ export default {
     "Interhome"
   ],
   "/kohteet/torrevieja/": [
+    "Expedia",
     "Interhome",
     "BikesBooking",
     "Kiwitaxi"
   ],
   "/kohteet/fuengirola/": [
+    "Expedia",
     "Interhome",
     "Kiwitaxi",
     "Tiqets",
@@ -20,39 +22,46 @@ export default {
   ],
   "/kohteet/benidorm/": [
     "Tiqets",
+    "Expedia",
+    "Interhome",
     "Kiwitaxi",
-    "Radical Storage",
-    "Interhome"
+    "Radical Storage"
   ],
   "/kohteet/alicante/": [
+    "Expedia",
     "Interhome",
     "Radical Storage",
     "BikesBooking",
     "Kiwitaxi"
   ],
   "/kohteet/orihuela-costa/": [
-    "Auto Europe",
-    "Interhome"
+    "Expedia",
+    "Interhome",
+    "Auto Europe"
   ],
   "/kohteet/guardamar-del-segura/": [
+    "Expedia",
+    "Interhome",
     "Kiwi.com",
-    "Kiwitaxi",
-    "Interhome"
+    "Kiwitaxi"
   ],
   "/kohteet/denia/": [
+    "Expedia",
+    "Interhome",
     "Kiwi.com",
-    "Kiwitaxi",
-    "Interhome"
+    "Kiwitaxi"
   ],
   "/kohteet/javea-xabia/": [
+    "Expedia",
+    "Interhome",
     "Kiwi.com",
-    "Kiwitaxi",
-    "Interhome"
+    "Kiwitaxi"
   ],
   "/kohteet/calp/": [
+    "Expedia",
+    "Interhome",
     "Kiwitaxi",
-    "BikesBooking",
-    "Interhome"
+    "BikesBooking"
   ],
   "/kohteet/cartagena/": [
     "Tiqets",
@@ -97,6 +106,7 @@ export default {
   ],
   "/kohteet/malaga/": [
     "Tiqets",
+    "Expedia",
     "Interhome",
     "Radical Storage",
     "BikesBooking"

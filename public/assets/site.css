@@ -1387,6 +1387,11 @@ body .editor-contact p { color:white }
 .trip-booking u { font-weight:700; text-underline-offset:.2em }
 @media print { .trip-booking { display:none } }
 
+.trip-booking.stay-pair { margin:1.5rem 0; border-top:3px solid var(--ochre) }
+.stay-pair h3:first-child { margin:0 0 .6rem; font-size:1.3rem; line-height:1.25 }
+.stay-pair a[rel="sponsored"] { min-height:48px; min-width:0; overflow-wrap:anywhere }
+.stay-pair a:focus-visible { outline:3px solid var(--green); outline-offset:3px }
+@media (max-width:38rem) { .stay-pair > div { grid-template-columns:1fr; gap:.65rem } }
 .trip-booking.trip-extra { width:100%; max-width:76ch; border-inline-start:4px solid var(--ochre) }
 .trip-extra a[rel="sponsored"] { min-height:48px; min-width:0; overflow-wrap:anywhere }
 .trip-extra a[rel="sponsored"]:focus-visible { outline:3px solid var(--green); outline-offset:3px }

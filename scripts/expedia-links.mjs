@@ -1,8 +1,26 @@
 import { hotelSearch } from "../public/assets/hotel-search.mjs";
 export { hotelSearch };
+import { staySearch } from "../public/assets/stay-search.mjs";
 import { offer } from "./booking-choice.mjs";
 
-// Expedia Finland FI_HP · CJ Click URLs for EspanjaOpas, verified 2026-12-16.
+// Expedia Finland FI_HP · CJ for EspanjaOpas. Pair with the existing apartment search where available.
+const locationTips = new Map([
+  ["alicante", "Jos palaat myöhään C6-bussilla, katso kävelyreitti pysäkiltä ovelle. Santa Cruzin kujilla lyhyeenkin matkaan voi osua portaita."],
+  ["benidorm", "Vertaa Levanten ja Ponienten hintoja samalla ateriapaketilla. Jos aiot syödä vanhassakaupungissa, laske mukaan myös kävelymatka illalliselta takaisin."],
+  ["calp", "Valitse ensin Arenal-Bol tai La Fossa. Tarkista sitten kartalta, pääsetkö rannalle suoraan vai kiertääkö reitti sataman kautta."],
+  ["denia", "Jos lähdet aamulla lautalle, tarkista matka oikeaan terminaaliin. Les Marinesin rantamajoituksesta voi olla pitkä kävely satamaan."],
+  ["fuengirola", "Jos palaat illalla junalla, katso reitti lähimmältä asemalta. Torreblancassa kannattaa tarkistaa myös ylämäki, jos kuljet matkalaukun kanssa."],
+  ["guardamar-del-segura", "Mittaa matka rannalle kulkureittiä pitkin. Dyynien takana sijaitsevasta majoituksesta lyhin tie rantaan voi kiertää puiston kautta."],
+  ["javea-xabia", "Jos haluat uida aamuisin Arenalilla, tarkista majoituksen sijainti kartalta. Myös sataman ja vanhankaupungin osoitteissa voi lukea Xàbia."],
+  ["malaga", "Jos jatkat aamulla junalla, vertaa María Zambranon lähistön hotelleja keskustan asuntoihin. Tarkista myös, voiko avaimet palauttaa ennen lähtöä."],
+  ["orihuela-costa", "Katso, kummalla puolella N-332-tietä majoitus sijaitsee. Jos kuljet jalan La Zenian rannalle, etsi kartalta myös tien ylityspaikka."],
+  ["torrevieja", "Jos saavut lentoasemabussilla, vertaa kävelymatkaa asemalta Playa del Curan ja keskustan majoituksiin. Tarkista myöhäisen sisäänkirjautumisen hinta."],
+]);
+
+function stayLink(search, brand) {
+  return `<a href="${search.href.replaceAll("&","&amp;")}" rel="sponsored"><span>Mainoslinkki · ${brand}</span><u>${search.label}</u></a>`;
+}
+
 // Each URL keeps its own SID and Expedia regionId. Dates are chosen on Expedia.
 const adviceByCity = new Map([
   ["roquetas-de-mar", [
@@ -52,5 +70,14 @@ const adviceByCity = new Map([
 export function hotelChoice(id) {
   const hotel = hotelSearch(id);
   if (!hotel) return "";
+  const stay = staySearch(id, "kohde-"+id);
+  if (stay) {
+    if (!locationTips.has(id)) throw Error("Missing stay comparison for "+id);
+    return `<aside class="trip-booking stay-pair" aria-labelledby="stay-pair-title">
+          <h3 id="stay-pair-title">Hotelli vai loma-asunto?</h3>
+          <p>${locationTips.get(id)}</p>
+          <div>${stayLink(hotel,"Expedia")}${stayLink(stay,"Interhome")}</div>
+        </aside>`;
+  }
   return offer(hotel.href, "Expedia", hotel.label, adviceByCity.get(id)[0]);
 }

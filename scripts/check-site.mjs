@@ -2117,6 +2117,16 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
     for (const id of places) assert.ok(staticHtml("/kohteet/"+id+"/").includes(guideRouteFor(guide)));
   }
   const expediaRegions = new Map([
+  ["alicante", "356"],
+  ["benidorm", "181363"],
+  ["calp", "6034540"],
+  ["denia", "6023993"],
+  ["fuengirola", "5775"],
+  ["guardamar-del-segura", "6048974"],
+  ["javea-xabia", "55335"],
+  ["malaga", "312"],
+  ["orihuela-costa", "553248635976929118"],
+  ["torrevieja", "182408"],
     ["roquetas-de-mar", "5769"],
     ["almeria", "2045"],
     ["san-pedro-del-pinatar", "6049012"],
@@ -2151,7 +2161,14 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
       assert.equal(target.searchParams.get("regionId"), expediaRegions.get(id), id);
       assert.ok(target.searchParams.get("destination").endsWith(", Espanja"));
       assert.ok(page.split('id="majoitusalueet"')[1].split("</section>")[0].includes(ads[0][0]), id);
-      assert.ok(!page.includes("tc.tradetracker.net"), id);
+      const section = page.split('id="majoitusalueet"')[1].split("</section>")[0];
+      const apartment = staySearch(id,"kohde-"+id);
+      assert.equal(page.split("tc.tradetracker.net").length-1,Number(!!apartment),id);
+      assert.equal(section.includes("stay-pair-title"),!!apartment,id);
+      if (apartment) assert.ok(section.includes(apartment.href.replaceAll("&","&amp;")),id);
+      const budgetHotel = new URL(hotelSearch(id,"eo-bud-"+id).href);
+      assert.equal(budgetHotel.searchParams.get("url"),target.href,id);
+      assert.equal(budgetHotel.searchParams.get("sid"),"eo-bud-"+id,id);
     }
     assert.equal(page.match(/id="majoitusalueet"/g)?.length,1,id);
     assert.ok(page.includes('href="#majoitusalueet"'));
