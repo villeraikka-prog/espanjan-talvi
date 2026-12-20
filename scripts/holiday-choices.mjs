@@ -109,7 +109,7 @@ export const pairs = [
     route:["costa-calida-ilman-autoa/#kartta-san-pedro-del-pinatar-las-salinas","Etsi luontokeskus ja rannat kartalta"],related:"costa-blanca-vai-costa-calida",
   },
   {
-    slug:"fuengirola-vai-torrevieja",name:"Fuengirola vai Torrevieja?",title:"Fuengirola vai Torrevieja talveksi? Vuokrat ja liikkuminen",
+    slug:"fuengirola-vai-torrevieja",name:"Fuengirola vai Torrevieja?",title:"Fuengirola vai Torrevieja – kumpi on halvempi talvella?",
     teaser:"Paljonko junan läheisyys merkitsee, kun etsit asuntoa koko talveksi?",
     summary:"Fuengirola vai Torrevieja ilman autoa? Vertaa talviasuntojen kuluja, C1-junaa ja lentokenttäbussia. Katso kartalta Los Boliches ja Playa del Cura.",
     topic:"Talvehtijan valinta",month:1,
@@ -315,9 +315,9 @@ export const months = [
     nextText:"Jos toivot lämpimämpää uintivettä, helmikuuhun odottaminen ei auta. Alicanten edustalla meri on helmikuussa hieman tammikuuta viileämpi.", next:2,
   },
   {
-    slug:"espanja-helmikuussa", name:"Espanja helmikuussa", title:"Espanja helmikuussa – sää ja hiihtoloma lasten kanssa",
+    slug:"espanja-helmikuussa", name:"Espanja helmikuussa", title:"Espanja helmikuussa – missä on lämpimintä hiihtolomalla?",
     teaser:"Vietä talvilomaviikko junan varrella tai tee kävelyretkiä kaupungissa.",
-    summary:"Minne Espanjaan helmikuussa? Vertaile talviloman säätä ja merivettä, valitse rannan ja kaupunkiloman väliltä ja suunnittele sadepäivä.",
+    summary:"Murciassa päivän ylin on helmikuussa keskimäärin 18,4 °C. Vertaa Alicanten ja Fuengirolan säätä, merivettä ja tekemistä lasten kanssa.",
     lead:"Helmikuussa vertailumme lämpimimmät päivät ovat Murciassa. Päivän ylin lämpötila on siellä keskimäärin 18,4 °C. Rannikolla Alicante sopii kävelylomaan ja Fuengirola junaretkiin.",
     month:2, ids:["fuengirola","alicante","cartagena","valencia"],
     question:"Mihin helmikuun talvilomalla ilman autoa?",

@@ -1,7 +1,29 @@
+import pages from "./click-pages.mjs";
+
+async function record(request, env) {
+  const end = status => new Response(null,{status,headers:{
+    "Cache-Control":"no-store", "X-Robots-Tag":"noindex"
+  }});
+  if (request.method !== "POST") return end(405);
+  const h = request.headers;
+  if (h.get("Origin") !== "https://espanjaopas.fi" || h.get("Sec-Fetch-Site") !== "same-origin") return end(403);
+  if (h.get("DNT")==="1" || h.get("Sec-GPC")==="1") return end(204);
+  const size = Number(h.get("Content-Length"));
+  if (!size || size > 160 || !h.get("Content-Type")?.startsWith("text/plain")) return end(400);
+  const fields = (await request.text()).split("|");
+  const [page,partner] = fields;
+  if (fields.length !== 2 || !Object.hasOwn(pages,page) || !pages[page].includes(partner)) return end(400);
+  await env.CLICKS.prepare(
+    "INSERT INTO clicks(day,page,partner,hits) VALUES(date('now'),?,?,1) ON CONFLICT(day,page,partner) DO UPDATE SET hits=hits+1"
+  ).bind(page,partner).run();
+  return end(204);
+}
+
 // Keep the interactive search state in the fragment, outside the document URL.
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/mittaus/linkki") return record(request, env);
     if (url.pathname === "/meriveden-lampotila-espanjassa/" && ["GET","HEAD"].includes(request.method)) {
       const params = url.searchParams;
       const month = Number(params.get("kuukausi"));

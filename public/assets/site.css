@@ -1366,3 +1366,23 @@ body .editor-contact p { color:white }
   .editor-nav a { padding:.35rem .7rem }
 }
 @media print { .editor-note,.editor-nav { display:none } }
+
+.season-picks,.trip-booking {
+  margin:2rem auto; padding:clamp(1rem,2.4vw,1.7rem); max-width:100%;
+  border:1px solid var(--sage-link-line); border-radius:14px; background:var(--white);
+  min-width:0; overflow-wrap:anywhere; grid-column:1/-1;
+}
+.season-picks { border-top:4px solid var(--ochre) }
+.season-picks h2,.trip-booking h2 { margin:0 0 .65rem; font-size:clamp(1.35rem,2.4vw,1.85rem); line-height:1.2 }
+.season-picks > div,.trip-booking > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem }
+.season-picks article { display:flex; flex-direction:column; padding:.75rem 0 0; border-top:1px solid var(--sage-link-line) }
+.season-picks article p { flex:1; margin:.4rem 0 .75rem }
+.season-picks h3 { margin:0; font-size:1.15rem }
+.season-picks article a { padding:.55rem 0; min-height:44px }
+.trip-booking > p { margin:0 0 1rem; max-width:73ch; line-height:1.55 }
+.trip-booking > p > a { display:inline-block; padding:.7rem 0; min-height:44px; max-width:100% }
+.trip-booking a[rel="sponsored"] { display:block; padding:.85rem 1rem; border-radius:10px; text-decoration:none; background:var(--green-light); color:var(--green); line-height:1.45 }
+.trip-booking a[rel="sponsored"]:is(:hover,:focus-visible) { background:#d3e6dc }
+.trip-booking a span { display:block; font-size:.86rem; font-weight:500; margin-bottom:.2rem }
+.trip-booking u { font-weight:700; text-underline-offset:.2em }
+@media print { .trip-booking { display:none } }

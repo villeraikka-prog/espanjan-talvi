@@ -114,7 +114,13 @@ Vanhan URL-prefix-propertyn `https://espanjan-talvi.netlify.app/` omistajuus sä
 - **Hakutulokset:** tarkista Performance-raportista impressions/clicks/queries/pages sekä ajan myötä CTR. Tämänhetkisiä lukuja ei ole tarkistettu eikä niitä päätellä lähdekoodista.
 - **Budjettilaskurin käyttö:** tällä hetkellä ei mitata. Search Console näyttää budjettisivun haku- ja laskeutumissivutietoja, ei lomakkeen käyttöä. Jos erillinen mittaus myöhemmin hyväksytään, mittaa korkeintaan laskurin aloitus/laskentatapahtuma suostumus- ja tietosuojaratkaisun jälkeen; älä koskaan lähetä euroarvoja, matkan päivämääriä tai muita lomakekenttien sisältöjä analytiikkaan.
 - **Mainoslinkit:** Interhomen syvälinkit ja sivukohtaiset TradeTracker-viitteet määritetään oppaiden ja kohdesivujen lähdetiedostoissa sekä tiedostossa `scripts/interhome-links.mjs`. EconomyBookingsin yleinen Circlewise-seurantalinkki on tiedostossa `scripts/economybookings-link.mjs`. Verkostot raportoivat klikkaukset ja varaukset omissa palveluissaan.
-- **Nykyinen tila:** uuden domainin omistajuus, sitemap ja osoitteenmuutto on varmennettu 28.11.2026. Uuden domainin hakumittareita ja indeksoitumisen etenemistä ei vielä ole varmennettu. Cloudflare Web Analyticsin Hosts-erittelyssä näkyi espanjaopas.fi:n käyntejä ja sivukatseluja 28.11.2026 tehdyssä tarkistuksessa. Raportti oli edelleen vanhalla sivuston nimellä. Budjettilaskurin käyttöä tai mainoslinkkien klikkauksia ei mitata erillisinä tapahtumina sivuston omassa analytiikassa.
+- **Nykyinen tila:** uuden domainin omistajuus, sitemap ja osoitteenmuutto on varmennettu 28.11.2026. Uuden domainin hakumittareita ja indeksoitumisen etenemistä ei vielä ole varmennettu. Cloudflare Web Analyticsin Hosts-erittelyssä näkyi espanjaopas.fi:n käyntejä ja sivukatseluja 28.11.2026 tehdyssä tarkistuksessa. Raportti oli edelleen vanhalla sivuston nimellä. Budjettilaskurin käyttöä ei mitata. Mainoslinkkien erillinen laskenta on kuvattu alla.
+
+### Mainoslinkit ja seuranta
+
+Selaimen site.js lähettää omaan osoitteeseen /mittaus/linkki vain sivupolun ja kumppanin. Worker hyväksyy vain tunnetut parit ja kasvattaa D1-kannassa espanjaopas-linkit yhtä UTC-päivän laskuria. Katso tiedot Cloudflaren D1 Consolessa komennolla `SELECT day,page,partner,hits FROM clicks ORDER BY day DESC,hits DESC`. Luvut ovat avauksia. Estot, robotit ja keskeytyneet pyynnöt vaikuttavat tuloksiin. Vahvistetut varaukset tarkistetaan verkostojen raporteista.
+
+Linkkejä muutettaessa generoi sivut ja aja `node scripts/check-partners.mjs --write` sekä `node scripts/check-partners.mjs`. Viikoittainen GitHub Actions -tarkistus avaa suorat tuotesivut ilman seurantaa. Tarkista varoitukset selaimella ja puuttuvat kohdeosoitteet kumppaniverkostossa. Tee GSC-vertailu kokonaisilta 7 ja 28 päivän jaksoilta. Tarkista ensin, milloin Google näki uudet otsikot.
 
 ## Avoimet tietotäydennykset ja ylläpito
 

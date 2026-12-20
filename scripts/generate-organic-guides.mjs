@@ -307,6 +307,7 @@ function renderArticleDirectory(photo) {
         </section>
         <section id="lentokentat">
           <h2>Lentokentältä perille</h2>
+          <p>Jatkatko Torreviejasta etelään? <a href="/artikkelit/costa-calida-ilman-autoa/">Costa Cálidan reittioppaasta</a> löydät Cartagenan, La Mangan ja Mar Menorin pysäkit kartalta.</p>
           <p><a class="profile-link" href="/espanja-ilman-autoa/#kuljetusvertailu">Vertaa bussin, junan ja kyydin hintaa seurueellesi →</a></p>
           ${["alicanten","malagan"].map(city=>`<h3>${city==="alicanten"?"Alicante (ALC)":"Málaga (AGP)"}</h3><ul class="guide-directory-grid" role="list">${renderLinks(arrivals.filter(a=>a.slug.startsWith(city)))}</ul>`).join("")}
         </section>

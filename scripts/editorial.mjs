@@ -1,3 +1,4 @@
+import { insertOffers } from "./guide-bookings.mjs";
 import { readFileSync,writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
@@ -35,7 +36,7 @@ export function editorial(html) {
   const block = value => `<!-- editorial:start -->${value}<!-- editorial:end -->\n`;
   const head = block(`<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<","\\u003c")}</script>`);
   const note = ["/toimitusperiaatteet/","/tietosuoja/"].includes(path) ? "" : block(strip);
-  return clean.replace(/ *<\/head>/,head+"</head>").replace(/ *<footer class="site-footer">/,note+'<footer class="site-footer">');
+  return insertOffers(clean,path,block).replace(/ *<\/head>/,head+"</head>").replace(/ *<footer class="site-footer">/,note+'<footer class="site-footer">');
 }
 
 // Hand-written pages use the same metadata as both sets of generated pages.

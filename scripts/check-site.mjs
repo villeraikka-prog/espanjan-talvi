@@ -4,6 +4,8 @@ import { leaders, warmYear } from "./warm-year.mjs";
 import { compareTransfer } from "../public/assets/transfer.mjs";
 import { swimStart } from "../public/assets/month-window.mjs";
 import { pairs, months as monthGuides, pairIds, routeFor as guideRouteFor } from "./holiday-choices.mjs";
+import "./check-partners.mjs";
+import { hotelSearch } from "../public/assets/hotel-search.mjs";
 import { staySearch } from "../public/assets/stay-search.mjs";
 import { trips } from "../public/assets/trip-data.mjs";
 import { rankDestinations } from "../public/assets/recommend.mjs";
@@ -82,7 +84,12 @@ const publicRoot = path.join(projectRoot, "public");
     const page = readFileSync(path.join(publicRoot, "kohteet", id, "index.html"), "utf8");
     assert.ok(page.includes('id="majoitusalueet"'), id);
     const search = staySearch(id, "budjetti-" + id);
-    if (!search) continue;
+    if (!search) {
+      const hotel = hotelSearch(id,"eo-bud-"+id);
+      assert.ok(hotel && page.includes(hotel.href.split("&url=")[1]),id);
+      assert.equal(new URL(hotel.href).searchParams.get("sid"),"eo-bud-"+id);
+      continue;
+    }
     const url = new URL(search.href);
     assert.equal(url.origin, "https://tc.tradetracker.net");
     assert.equal(url.searchParams.get("r"), "budjetti-" + id);
@@ -897,8 +904,21 @@ assert.equal(sitemapUrls.length, canonicalRoutes.size, "Sitemap must contain eve
 assert.deepEqual([...sitemapUrls].sort(), [...canonicalRoutes].sort(), "Sitemap URLs must exactly match the indexable pages' canonical URLs");
 const workerSettings = JSON.parse(readFileSync(path.join(publicRoot,"../wrangler.jsonc"),"utf8"));
 assert.equal(workerSettings.workers_dev,false);
-assert.deepEqual(workerSettings.assets.run_worker_first,["/meriveden-lampotila-espanjassa/"]);
+assert.deepEqual(workerSettings.assets.run_worker_first,["/meriveden-lampotila-espanjassa/","/mittaus/linkki"]);
 const { default: worker } = await import("./canonical-worker.mjs");
+{
+  const log = [];
+  const db = { prepare:()=>({bind:(...args)=>({run:()=>log.push(args)})}) };
+  const send = (body, extra={})=>worker.fetch(new Request(canonicalOrigin+"/mittaus/linkki",{
+    method:"POST", body, headers:{Origin:canonicalOrigin,"Sec-Fetch-Site":"same-origin","Content-Length":String(body.length),...extra}
+  }),{CLICKS:db});
+  assert.equal((await send("/budjetti/|Interhome")).status,204);
+  assert.equal((await send("/budjetti/|Interhome",{DNT:"1"})).status,204);
+  assert.equal((await send("/budjetti/|Interhome",{Origin:"https://example.org"})).status,403);
+  assert.equal((await send("/budjetti/?arvo=900|Interhome")).status,400);
+  assert.equal((await send("/budjetti/|unknown")).status,400);
+  assert.deepEqual(log,[["/budjetti/","Interhome"]]);
+}
 const seaPath = canonicalOrigin + "/meriveden-lampotila-espanjassa/";
 for (const [query,expected] of [["kuukausi=1","#haku-1"],["kohde=aguilas","#haku-aguilas"],["kuukausi=12&kohde=calp&utm_source=opas","?utm_source=opas#haku-12-calp"]]) {
   const res = await worker.fetch(new Request(seaPath+"?"+query),{});

@@ -1,0 +1,20 @@
+name: Check partner destinations
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 7 * * 2'
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/check-partners.mjs
+      - run: node scripts/check-destinations.mjs

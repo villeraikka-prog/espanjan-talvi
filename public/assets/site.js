@@ -27,3 +27,20 @@ if (header && navigation) {
 }
 
 if (document.querySelector("main") && document.querySelector('link[rel="canonical"]')) import("/assets/trip.mjs");
+
+// Only count deliberate outbound actions. No URL parameters, form values or identifiers.
+function countPartner(event) {
+  if (!event.isTrusted || event.defaultPrevented || (event.type === "auxclick" && event.button !== 1)) return;
+  const link = event.target.closest?.('a[rel~="sponsored"]');
+  if (!link || navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
+  const names = /Interhome|Expedia|Tiqets|Kiwitaxi|Radical Storage|EconomyBookings|Campcation|Peruutetut Lennot/;
+  const partner = link.textContent.match(names)?.[0];
+  const page = document.querySelector('link[rel="canonical"]')?.href;
+  if (!partner || !page) return;
+  fetch("/mittaus/linkki", {
+    method:"POST", credentials:"omit", keepalive:true, referrerPolicy:"no-referrer",
+    body:new URL(page).pathname + "|" + partner
+  }).catch(()=>{});
+}
+document.addEventListener("click", countPartner);
+document.addEventListener("auxclick", countPartner);
