@@ -1,8 +1,9 @@
 // Each plan has a short outing and a longer version. Times include stops and breaks.
+import { extraRoutes } from "./day-cost.mjs";
 export const days = {
   alicante: {
-    title:"Alicante – nähtävyydet, päiväreitit ja rannat",
-    description:"Mitä tehdä Alicantessa päivässä? Valitse kävelyreitti, käy Santa Bárbaran linnassa tai vietä lasten kanssa rantapäivä. Katso kartat ja hissin sijainti.",
+    title:"Alicanten nähtävyydet – linna, rannat ja päiväreitit",
+    description:"Mitä tehdä Alicantessa lasten kanssa tai sateella? Katso Santa Bárbaran hissin hinta, maksuttomat museot ja kävelyreitit. Laske päivän kulut.",
     heading:"Mitä tehdä Alicantessa päivässä?",
     intro:"Postiguetin rannalta pääsee sekä vanhaankaupunkiin että linnalle. Valitse ensin, haluatko viettää aamun kujilla, lasten kanssa veden äärellä vai näköalapaikalla.",
     hours:[4,7], city:"Alicante", more:["#alicante-paivassa","Vain kaksi tuntia? Katso lyhyt kierros"],
@@ -23,11 +24,12 @@ export const days = {
         ["Raatihuone","Plaza del Ayuntamiento","Palaa alas hissillä ja kävele raatihuoneen aukiolle. Jatka lounaalle läheisille kujille."],
         ["Explanada","Explanada de España","Kiertele vanhassakaupungissa ja päätä iltapäivä rantakadun kahvilaan."],
         "Kartta alkaa hissin alapäästä. Tarkista hissin paluuaika jo ennen nousua. Jalan La Eretan puiston kautta kulkeva reitti on jyrkkä."],
+      extraRoutes.alicante,
     ]
   },
   malaga: {
-    title:"Málaga – nähtävyydet, päiväohjelmat ja majoitus",
-    description:"Valitse Málagan nähtävyydet 3 tai 6 tunniksi. Kävele satamaan, käy Alcazabassa tai suunnittele sadepäivä museoissa. Katso reitit kartalla.",
+    title:"Málagan nähtävyydet päivässä – reitit ja lippuhinnat",
+    description:"Mitä tehdä Málagassa 3 tai 6 tunnissa? Valitse Alcazaba, museot tai maksuton kävely satamaan. Avaa reitti kartalla ja laske päivän hinta.",
     heading:"Málagan nähtävyydet päivässä",
     intro:"Keskustasta pääset puiston läpi satamaan. Jos haluat nähdä myös linnoituksen, aloita rinteestä ennen päivän kuuminta hetkeä.",
     hours:[3,6], city:"Málaga", more:["#linnoitukset","Vertaa Alcazabaa ja Gibralfaroa"],
@@ -48,6 +50,7 @@ export const days = {
         ["Plaza de la Merced","Plaza de la Merced","Päätä lyhyt kierros kahvitaukoon aukiolla. Picasson syntymäkoti on eri museo."],
         ["Centre Pompidou Málaga","Centre Pompidou Málaga","Laskeudu lounaan jälkeen satamaan. Valitse näyttely etukäteen, jos iltapäivästä jää vain tunti."],
         "Pompidou on yleensä kiinni tiistaisin. Sunnuntaisin klo 16 alkaen sisäänpääsy on tavallisesti maksuton. Tarkista poikkeukset ennen lipun ostoa."],
+      extraRoutes.malaga,
     ]
   },
   valencia: {
@@ -126,8 +129,8 @@ export const days = {
     ]
   },
   cartagena: {
-    title:"Cartagena, Espanja – nähtävyydet 3 tai 6 tunnissa",
-    description:"Cartagena päivässä satamasta käsin. Valitse maksuton kävely, lasten retki tai roomalaiset nähtävyydet. Katso kartat, museoliput ja paluu satamaan.",
+    title:"Cartagena, Espanja – nähtävyydet ja lippuhinnat",
+    description:"Mitä nähdä Cartagenassa 3 tai 6 tunnissa? Kävele satamasta roomalaiselle teatterille tai valitse sadepäivän museot. Laske retken hinta.",
     heading:"Mihin satamasta kannattaa kävellä?",
     intro:"Jos aikaa on vähän, valitse joko teatteri tai foorumi. Molemmat museot mahtuvat pidemmälle kierrokselle. Maksuttakin pääset näkemään vanhankaupungin ja sataman.",
     hours:[3,6], city:"Cartagena, Murcia", more:["#cartagena-paivassa","Katso museoiden hinnat ja paluu satamaan"],
@@ -148,6 +151,7 @@ export const days = {
         ["Plaza de San Francisco","Plaza de San Francisco","Tauon jälkeen ehdit vielä takaisin satamaan. Jatka foorumille vain, jos sinulla on pidempi päivä."],
         ["Museo Foro Romano Molinete","Museo Foro Romano Molinete","Tutki kylpylöiden ja juhlasalien jäänteitä. Palaa satamaan Calle Mayorin kautta."],
         "Jos ehdit yhteen museoon, valitse teatteri katsomon takia tai foorumi, jos sinua kiinnostaa roomalaisten arki."],
+      extraRoutes.cartagena,
     ]
   }
 };

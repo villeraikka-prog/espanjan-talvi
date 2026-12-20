@@ -362,6 +362,7 @@ export const events = {
   "/kohteet/vera/|Expedia|eo-vera": ["hotelli","Vera Playa"],
   "/kohteet/vera/|Kiwitaxi|eo_c_vera_lei": ["kenttäkyyti","Veraan vai Vera Playalle?"],
   "/kohteet/malaga/|Tiqets|paiva_pompidou": ["nähtävyys","Picasso-museo ja kahvitaukoPicasson kotikaupungista sataman taiteeseen"],
+  "/kohteet/malaga/|Tiqets|eo_malaga_alcazaba": ["nähtävyys","Milloin pääsee maksutta?"],
   "/kohteet/malaga/|Expedia|eo-malaga": ["hotelli","Hotelli vai loma-asunto?"],
   "/kohteet/malaga/|Interhome|kohde-malaga": ["loma-asunto","Hotelli vai loma-asunto?"],
   "/kohteet/malaga/|Tiqets|malaga_picasso": ["nähtävyys","Mitä tehdä 2–3 päivässä?"],

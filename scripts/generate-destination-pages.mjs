@@ -1,4 +1,5 @@
 import { hotelChoice } from "./expedia-links.mjs";
+import { extraRoutes } from "./day-cost.mjs";
 import { days } from "./outing-data.mjs";
 import { outing } from "./outing.mjs";
 import { fuengirolaRide, picassoTickets, vlc_ocean, fue_bioparc, calp_kyyti } from "./travelpayouts-links.mjs";
@@ -288,7 +289,7 @@ function renderHead({ title, description, canonical, breadcrumb, image, monthCom
     <meta property="og:title" content="${escapeHtml(title)}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:url" content="${canonical}">
-    <link rel="stylesheet" href="/assets/site.css">${monthAssets}${dayPlan ? '<link rel="stylesheet" href="/assets/outing.css"><script type="module" src="/assets/outing.mjs"></script>' : ""}${canonical === canonicalOrigin + "/kohteet/" ? '<link rel="stylesheet" href="/assets/directory-atlas.css">' : ""}
+    <link rel="stylesheet" href="/assets/site.css">${monthAssets}${extraRoutes[dayPlan]?'<link rel="stylesheet" href="/assets/day-cost.css">':""}${dayPlan ? '<link rel="stylesheet" href="/assets/outing.css"><script type="module" src="/assets/outing.mjs"></script>' : ""}${canonical === canonicalOrigin + "/kohteet/" ? '<link rel="stylesheet" href="/assets/directory-atlas.css">' : ""}
     <script type="application/ld+json">${ld}</script>
     <script defer src="/assets/site.js"></script>
     <!-- Cloudflare Web Analytics -->
@@ -670,14 +671,14 @@ function renderProfile(record) {
     ...record.seasonalHighlights.map(({ checkedOn }) => checkedOn),
   ])].sort();
   const checkedPeriod = [checkedDates[0],checkedDates.at(-1)].filter((d,i,a)=>a.indexOf(d)===i).map(finnishDate).join("–");
-  return `${renderHead({ title, description, canonical, breadcrumb, image: record.image, monthComparison: true, dayPlan: Boolean(plan) })}
+  return `${renderHead({ title, description, canonical, breadcrumb, image: record.image, monthComparison: true, dayPlan: plan && record.id })}
   <body>
     ${renderHeader("/kohteet/")}
     <main id="sisalto" class="article-shell article-shell-wide destination-profile-page">
       ${renderBreadcrumbs([{ name: "Etusivu", href: "/" }, { name: "Kohteet", href: "/kohteet/" }, { name: record.region.name, href: regionAnchor }], record.name)}
       <div id="yleiskuva" class="destination-profile-hero page-hero">
         <header class="page-heading destination-profile-heading"><p class="eyebrow">${escapeHtml(record.region.name)} · ${escapeHtml(record.placeType)}</p><h1>${escapeHtml(heading)}${record.id === "cartagena" ? ", Espanja" : ""}</h1><p class="lede">${escapeHtml(leads[record.id] ?? winterBase ?? stayProfile?.introduction ?? page.introduction)}</p>
-          ${actions(record.id,plan ? '<a href="#paivaohjelma">Suunnittele päivä</a>' + (dayGuide?.links ?? "") : dayGuide?.links,map,areaLinks + (winterBase ? `<a href="${winterBaseGuide}">Vertaa alueita ilman autoa</a>` : ""))}</header>
+          ${actions(record.id,plan ? '<a href="#paivaohjelma">Suunnittele päivä</a>' + (extraRoutes[record.id]?'<a href="#paivan-hinta">Päivän hinta</a>':"") + (dayGuide?.links ?? "") : dayGuide?.links,map,areaLinks + (winterBase ? `<a href="${winterBaseGuide}">Vertaa alueita ilman autoa</a>` : ""))}</header>
         ${renderImage(record.image, { eager: true })}
       </div>
       ${overview(record.id,map)}

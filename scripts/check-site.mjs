@@ -2224,13 +2224,24 @@ for(const [id,[,,slug]] of Object.entries(airportRoutes)) {
   assert.ok(html.includes(`href="/espanja-ilman-autoa/?reitti=${id}#kuljetusvertailu"`));
 }
 
+import { dayTotal } from "../public/assets/day-cost.mjs";
+assert.equal(dayTotal([0,0,700,700],2,0,2500,"malaga").total,4500);
+assert.equal(dayTotal([0,0,700,0],2,0,0,"malaga").tickets,1400);
+assert.equal(dayTotal([270,0],2,150,0,"alicante").tickets,690);
+assert.equal(dayTotal([700,700,300,400],2,0,0,"cartagena").tickets,3800);
+assert.equal(dayTotal([700,700,0,0],2,0,0,"cartagena").tickets,2800);
 // Each outing has a short and a longer map, even with no JS support.
 for (const city of ["alicante","malaga","valencia","fuengirola","benidorm","cartagena"]) {
   const page = readFileSync(path.join(publicRoot,"kohteet",city,"index.html"),"utf8");
   const block = page.match(/<section class="outing"[\s\S]*?<\/section>/)?.[0];
   assert.ok(block && page.includes('href="#paivaohjelma"'),city);
-  assert.equal((block.match(/class="outing-plan"/g)||[]).length,3,city);
-  assert.equal((block.match(/class="outing-map"/g)||[]).length,6,city);
+  const expanded=["malaga","cartagena","alicante"].includes(city);
+  assert.equal((block.match(/class="outing-plan"/g)||[]).length,expanded?4:3,city);
+  if(expanded) {
+    assert.ok(page.includes('id="paivan-hinta"') && page.includes('href="/budjetti/?kohde='+city+'#lomabudjetti"'));
+    assert.equal((page.match(/class="day-item"/g)||[]).length,city==="alicante"?2:4);
+  }
+  assert.equal((block.match(/class="outing-map"/g)||[]).length,expanded?8:6,city);
   for (const [,href] of block.matchAll(/class="outing-map" href="([^"]+)"/g)) {
     const target = new URL(href.replaceAll("&amp;","&"));
     assert.equal(target.hostname,"www.google.com");

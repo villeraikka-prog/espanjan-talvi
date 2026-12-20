@@ -39,6 +39,7 @@ if (typeof document!=="undefined") {
       links.append(a);
     }
     link("/kohteet/"+id+"/#majoitusalueet","Vertaa majoitusalueita");
+    if(["malaga","alicante","cartagena"].includes(id)) link("/kohteet/"+id+"/#paivaohjelma","Valitse kävelyreitti ja laske pääsyliput");
     for(const [brand,item] of [["Expedia",hotelSearch(id,"eo-loma-"+id)],["Interhome",staySearch(id,"loma-"+id)]]) {
       if(item) link(item.href,"Mainoslinkki · "+brand+" · "+item.label,true);
     }
