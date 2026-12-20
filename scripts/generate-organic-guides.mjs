@@ -409,6 +409,13 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   if (slug === "costa-calida-ilman-autoa") {
     articleSections.push({ id: "veraan", heading: "Matka jatkuu Veran suuntaan", html: '<p>Katso <a href="/artikkelit/costa-de-almeria-ilman-autoa/#kartta-vera">Veran kartalta</a>, miten vaihdat Cartagenan suunnasta tulevasta kaukobussista Vera Playan paikallisbussiin.</p>' });
   }
+  const outingCity = {
+    "alicanten-lentokentalta-keskustaan":["alicante","Kävelyreitit Alicantessa"],
+    "malagan-lentokentalta-keskustaan":["malaga","Málagan museot ja satama"],
+    "alicanten-lentokentalta-benidormiin":["benidorm","Benidormin nähtävyydet ja rantareitit"],
+    "malagan-lentokentalta-fuengirolaan":["fuengirola","Fuengirola lasten kanssa ja ilman autoa"],
+  }[slug];
+  if (outingCity) articleSections.push({id:"ensimmainen-paiva",heading:"Mitä ehdit tehdä tulopäivänä?",html:`<p>Laske retkeen käytettävissä oleva aika vasta siitä, kun olet vienyt laukut majoitukseen. <a href="/kohteet/${outingCity[0]}/#paivaohjelma">${outingCity[1]} · valitse päiväohjelma ja avaa kartta</a>.</p>`});
   const compareId = {"alicanten-lentokentalta-torreviejaan":"torrevieja","malagan-lentokentalta-fuengirolaan":"fuengirola"}[slug];
   if (compareId) articleSections.push({id:"muut-kyydit",heading:"Entä jos vuokraat auton?",html:`<p>Jos auto on tarpeen myös perillä, ota vertailuun mukaan noudon ja pysäköinnin kulut. Voit laskea myös, milloin ehdit pysäkille laukkujen noudon jälkeen.</p>${compareLink(compareId)}`});
   const annual = slug === "milloin-espanjaan";

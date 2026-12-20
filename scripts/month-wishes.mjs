@@ -1,3 +1,4 @@
+import { days } from "./outing-data.mjs";
 import { trips } from "../public/assets/trip-data.mjs";
 
 // Editorial pairs. Weather values come from the same series as the destination pages.
@@ -60,7 +61,8 @@ export function wishes(month) {
         <div class="wish-content">${[a,b].map(id=>{
           const place = trips.find(t=>t.id===id);
           const [high,low,sea] = place.year[month-1];
-          return `<div><a href="/kohteet/${id}/?kuukausi=${month}">${place.name}</a><span>Päivä ${fmt(high)} °C · ${i===1?"meri "+fmt(sea):"yö "+fmt(low)} °C</span></div>`;
+          const family = i===2 && days[id];
+          return `<div><a href="/kohteet/${id}/?kuukausi=${month}${family?"#retki-1":""}">${place.name}${family?" lasten kanssa":""}</a><span>Päivä ${fmt(high)} °C · ${i===1?"meri "+fmt(sea):"yö "+fmt(low)} °C</span></div>`;
         }).join("")}<p>${copy}</p>${action}</div></details>`;
     }).join("")}</div></section>`;
 }

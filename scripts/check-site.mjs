@@ -2146,3 +2146,26 @@ for(const [id,[,,slug]] of Object.entries(airportRoutes)) {
   const html=readFileSync(path.join(publicRoot,"artikkelit",slug,"index.html"),"utf8");
   assert.ok(html.includes(`href="/espanja-ilman-autoa/?reitti=${id}#kuljetusvertailu"`));
 }
+
+// Each outing has a short and a longer map, even with no JS support.
+for (const city of ["alicante","malaga","valencia","fuengirola","benidorm","cartagena"]) {
+  const page = readFileSync(path.join(publicRoot,"kohteet",city,"index.html"),"utf8");
+  const block = page.match(/<section class="outing"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(block && page.includes('href="#paivaohjelma"'),city);
+  assert.equal((block.match(/class="outing-plan"/g)||[]).length,3,city);
+  assert.equal((block.match(/class="outing-map"/g)||[]).length,6,city);
+  for (const [,href] of block.matchAll(/class="outing-map" href="([^"]+)"/g)) {
+    const target = new URL(href.replaceAll("&amp;","&"));
+    assert.equal(target.hostname,"www.google.com");
+    assert.ok(target.searchParams.get("query") || (target.searchParams.get("origin") && target.searchParams.get("destination") && target.searchParams.get("travelmode")==="walking"));
+  }
+  const offer = {malaga:"pompidou",valencia:"valencia",benidorm:"benidorm",cartagena:"cartagena"}[city];
+  if (offer) {
+    const links=[...block.matchAll(/href="(https:\/\/tp\.media[^"]+)" rel="sponsored"/g)];
+    assert.equal(links.length,1,city);
+    const params=new URL(links[0][1].replaceAll("&amp;","&")).searchParams;
+    assert.equal(params.get("sub_id"),"paiva_"+offer);
+    assert.equal(params.get("trs"),"617588");
+    assert.equal(new URL(params.get("u")).hostname,"www.tiqets.com");
+  }
+}

@@ -53,6 +53,10 @@ export function actions(id, links, map, extras) {
   const local = links?.match(/<a [^>]+>.*?<\/a>/g) ?? [];
   if (id === "cartagena") local.push('<a href="#cartagena-paivassa">Päiväretki · 3 tai 6 h</a>');
   if (id === "los-alcazares" || id === "san-pedro-del-pinatar") local.push('<a href="#uimavesi">Uimaveden laatu</a>');
+  if (local[0]?.includes("#paivaohjelma")) {
+    const duplicate = local.findIndex(a=>a.includes("#majoitusalueet"));
+    if (duplicate>=0) local.splice(duplicate,1);
+  }
   const stay = '<a href="#majoitusalueet">Majoitus</a>';
   const main = id === "los-alcazares" || !local.length ? stay : local.shift();
   const second = main.includes("#majoitusalueet") ? (local.shift() ?? '<a href="#liikkuminen">Liikkuminen</a>') : stay;

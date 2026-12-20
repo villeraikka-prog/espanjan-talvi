@@ -1,4 +1,6 @@
 import { hotelChoice } from "./expedia-links.mjs";
+import { days } from "./outing-data.mjs";
+import { outing } from "./outing.mjs";
 import { fuengirolaRide, picassoTickets, vlc_ocean, fue_bioparc, calp_kyyti } from "./travelpayouts-links.mjs";
 import { pinatar } from "./pinatar.mjs";
 import { railMap, fuengirolaTips, benidormGuide } from "./coastal-stays.mjs";
@@ -263,7 +265,7 @@ function breadcrumbJsonLd(items) {
   }).replaceAll("</script", "<\\/script");
 }
 
-function renderHead({ title, description, canonical, breadcrumb, image, monthComparison = false }) {
+function renderHead({ title, description, canonical, breadcrumb, image, monthComparison = false, dayPlan = false }) {
   const ld = breadcrumbJsonLd(breadcrumb);
   const monthAssets = monthComparison ? `
     <link rel="stylesheet" href="/assets/destination-month-comparison.css">
@@ -287,7 +289,7 @@ function renderHead({ title, description, canonical, breadcrumb, image, monthCom
     <meta property="og:title" content="${escapeHtml(title)}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:url" content="${canonical}">
-    <link rel="stylesheet" href="/assets/site.css">${monthAssets}${canonical === canonicalOrigin + "/kohteet/" ? '<link rel="stylesheet" href="/assets/directory-atlas.css">' : ""}
+    <link rel="stylesheet" href="/assets/site.css">${monthAssets}${dayPlan ? '<link rel="stylesheet" href="/assets/outing.css"><script type="module" src="/assets/outing.mjs"></script>' : ""}${canonical === canonicalOrigin + "/kohteet/" ? '<link rel="stylesheet" href="/assets/directory-atlas.css">' : ""}
     <script type="application/ld+json">${ld}</script>
     <script defer src="/assets/site.js"></script>
     <!-- Cloudflare Web Analytics -->
@@ -648,10 +650,11 @@ function renderProfile(record) {
   const page = dayGuide ?? travelGuide ?? record.profilePage;
   const winterBase = winterBaseProfiles[record.id];
   const stayProfile = marMenorStayProfiles[record.id];
-  const title = record.id === "cartagena" ? "Cartagena, Espanja – nähtävyydet 3 tai 6 tunnissa | Espanjaopas"
+  const plan = days[record.id];
+  const title = plan ? plan.title + " | Espanjaopas"
     : record.id === "almeria" ? "Almería talvella – missä asua ilman autoa? | Espanjaopas"
     : stayProfile ? `${stayProfile.title} | Espanjaopas` : page.title;
-  const description = record.id === "almeria"
+  const description = plan ? plan.description : record.id === "almeria"
     ? "Valitse Almerían keskusta tai El Zapillon ranta. Katso talven sää, majoitusalueet ja lentokenttäbussi sekä vertaa Almerimaria ja Roquetas de Maria."
     : stayProfile?.description ?? page.description;
   const heading = record.id === "almeria" ? "Almería talvella" : record.name;
@@ -673,18 +676,18 @@ function renderProfile(record) {
     ...record.seasonalHighlights.map(({ checkedOn }) => checkedOn),
   ])].sort();
   const checkedPeriod = [checkedDates[0],checkedDates.at(-1)].filter((d,i,a)=>a.indexOf(d)===i).map(finnishDate).join("–");
-  return `${renderHead({ title, description, canonical, breadcrumb, image: record.image, monthComparison: true })}
+  return `${renderHead({ title, description, canonical, breadcrumb, image: record.image, monthComparison: true, dayPlan: Boolean(plan) })}
   <body>
     ${renderHeader("/kohteet/")}
     <main id="sisalto" class="article-shell article-shell-wide destination-profile-page">
       ${renderBreadcrumbs([{ name: "Etusivu", href: "/" }, { name: "Kohteet", href: "/kohteet/" }, { name: record.region.name, href: regionAnchor }], record.name)}
       <div id="yleiskuva" class="destination-profile-hero page-hero">
         <header class="page-heading destination-profile-heading"><p class="eyebrow">${escapeHtml(record.region.name)} · ${escapeHtml(record.placeType)}</p><h1>${escapeHtml(heading)}${record.id === "cartagena" ? ", Espanja" : ""}</h1><p class="lede">${escapeHtml(leads[record.id] ?? winterBase ?? stayProfile?.introduction ?? page.introduction)}</p>
-          ${actions(record.id,dayGuide?.links,map,areaLinks + (winterBase ? `<a href="${winterBaseGuide}">Vertaa alueita ilman autoa</a>` : ""))}</header>
+          ${actions(record.id,plan ? '<a href="#paivaohjelma">Suunnittele päivä</a>' + (dayGuide?.links ?? "") : dayGuide?.links,map,areaLinks + (winterBase ? `<a href="${winterBaseGuide}">Vertaa alueita ilman autoa</a>` : ""))}</header>
         ${renderImage(record.image, { eager: true })}
       </div>
       ${overview(record.id,map)}
-      ${dayGuide?.html ?? ""}${renderChoice(record)}
+      ${outing(record.id)}${dayGuide?.html ?? ""}${renderChoice(record)}
       ${travelGuide ? renderTravelGuide(record, travelGuide, accommodation) + "\n      " : dayGuide?.includesLodging ? "" : lodging(record.id,escapeHtml) + "\n      "}${renderAssessments(record)}
       ${renderHighlights(record)}
       ${renderClaims(record) ? `<section id="liikkuminen" class="destination-profile-section" aria-labelledby="${record.id}-daily-title"><div class="section-heading"><h2 id="${record.id}-daily-title">Liikkuminen ja arjen palvelut</h2><p>Miten pääset majapaikasta kauppaan ja keskustaan?</p></div><div class="destination-profile-claims">${renderClaims(record)}</div>${record.id === "calp" ? `<h3>Alicanten lentoasemalta Calpiin</h3><p>Katso <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">Aenan bussiyhteydet</a> kohdasta Airport-Calpe. Tarkista myös paluuvuoro ennen kuin ostat meno–paluulipun.</p>${calp_kyyti}` : ""}</section>` : ""}

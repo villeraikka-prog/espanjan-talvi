@@ -1,0 +1,29 @@
+.outing{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr);gap:20px clamp(22px,4vw,60px);padding:clamp(18px,3vw,40px);margin:clamp(22px,3vw,38px) 0;color:#173c42;border:1px solid #c9dcd5;border-radius:22px;background:linear-gradient(115deg,#eef5f1,#faf6e9);scroll-margin-top:6rem}
+.outing [hidden]{display:none}
+.outing .eyebrow{margin:0 0 .65rem;color:#924222}
+.outing h2,.outing h3{margin:0 0 .75rem;font:500 clamp(1.7rem,2.7vw,2.45rem)/1.13 Georgia,serif;color:#143d43;letter-spacing:-.025em}
+.outing h3{font-size:clamp(1.4rem,2vw,1.85rem)}
+.outing p{margin:0;line-height:1.55}
+.outing-controls{margin-top:1.25rem}
+.outing-pick{display:flex;flex-wrap:wrap;gap:6px;margin:.45rem 0 1.1rem}
+.outing-pick button{min-height:46px;color:#17474a;font:600 .94rem system-ui;cursor:pointer;background:#fffefa;border:1px solid #9db9b3;border-radius:12px;padding:.65rem .85rem}
+.outing-pick button:hover{border-color:#17474a}
+.outing-pick button[aria-pressed=true]{color:white;background:#11484d;border-color:#11484d}
+.outing :focus-visible{outline:3px solid #ae5923;outline-offset:3px}
+.outing .outing-more,.outing .outing-map{display:inline-flex;align-items:center;min-height:46px;color:#10555a;font-weight:650;text-underline-offset:3px}
+.outing-plan{background:#fffefa;padding:clamp(16px,2.2vw,28px);border:1px solid #e0dfd1;border-radius:16px}
+.outing-plan:not([hidden])~.outing-plan:not([hidden]){margin-top:1rem}
+.outing-plan ol{list-style:none;padding:0;margin:1.25rem 0;counter-reset:stop}
+.outing-plan li{position:relative;padding-left:2.55rem;counter-increment:stop}
+.outing-plan li+li{margin-top:1rem}
+.outing-plan li::before{content:counter(stop);background:#f7e7bc;position:absolute;left:0;top:0;width:1.9rem;height:1.9rem;display:grid;place-items:center;border-radius:50%;font-weight:700;color:#68441b}
+.outing-plan li p{margin-top:.15rem}
+.outing-extra{font-size:.87rem;color:#775124}
+.outing-foot{padding-top:.8rem;border-top:1px solid #dddaca}
+.outing .outing-note{grid-column:1/-1;font-size:.92rem;color:#425b5f}
+.outing-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.outing .booking-choice{display:block;margin:10px 0 0;padding:14px}
+.outing .booking-choice a{margin-top:8px}
+@media(max-width:800px){.outing{grid-template-columns:1fr;gap:12px}.outing-pick{margin-bottom:.75rem}.outing .outing-more{font-size:.95rem}}
+@media(max-width:480px){.outing{padding:15px}.outing-plan{padding:15px}.outing-pick button{flex:1 1 auto;padding:.52rem .6rem}.outing-plan li{padding-left:2.05rem}.outing-plan li::before{width:1.6rem;height:1.6rem}.outing .booking-choice{padding:10px}}
+@media print{.outing{display:block}.outing-controls,.outing-more{display:none}}
