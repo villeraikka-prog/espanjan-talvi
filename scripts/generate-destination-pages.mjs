@@ -541,6 +541,25 @@ function renderMonthComparison(record, stationCoverage) {
         </article>`;
 }
 
+const airportLinks = {
+  "alicante": [
+    "alicanten-lentokentalta-keskustaan",
+    "C6-bussilla kentältä Alicanten keskustaan"
+  ],
+  "malaga": [
+    "malagan-lentokentalta-keskustaan",
+    "Málagan lentoasemalta keskustaan junalla tai bussilla"
+  ],
+  "benidorm": [
+    "alicanten-lentokentalta-benidormiin",
+    "Lentoasemalta Benidormiin ja takaisin"
+  ],
+  "calp": [
+    "alicanten-lentokentalta-calpiin",
+    "Calpen bussit ja vaihdot lentoasemalta"
+  ]
+};
+
 function renderTravelGuide(record, guide, accommodation) {
   const areas = guide.areas.map(([name, text], index) => `<article id="majoitus-${index + 1}"><h3>${escapeHtml(name)}</h3><p>${escapeHtml(text)}</p></article>`).join("");
   const days = guide.days.map(([name, text], index) => `<li><strong>${index === 2 ? "Lisäpäivä" : `Päivä ${index + 1}`} · ${escapeHtml(name)}</strong><p>${escapeHtml(text)}</p></li>`).join("");
@@ -669,7 +688,7 @@ function renderProfile(record) {
       ${travelGuide ? renderTravelGuide(record, travelGuide, accommodation) + "\n      " : dayGuide?.includesLodging ? "" : lodging(record.id,escapeHtml) + "\n      "}${renderAssessments(record)}
       ${renderHighlights(record)}
       ${renderClaims(record) ? `<section id="liikkuminen" class="destination-profile-section" aria-labelledby="${record.id}-daily-title"><div class="section-heading"><h2 id="${record.id}-daily-title">Liikkuminen ja arjen palvelut</h2><p>Miten pääset majapaikasta kauppaan ja keskustaan?</p></div><div class="destination-profile-claims">${renderClaims(record)}</div>${record.id === "calp" ? `<h3>Alicanten lentoasemalta Calpiin</h3><p>Katso <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">Aenan bussiyhteydet</a> kohdasta Airport-Calpe. Tarkista myös paluuvuoro ennen kuin ostat meno–paluulipun.</p>${calp_kyyti}` : ""}</section>` : ""}
-${record.id === "fuengirola" ? '<p class="rail-next"><a class="choice-link" href="/artikkelit/malagan-lentokentalta-fuengirolaan/">Málagan lentokentältä Fuengirolaan: junaliput ja paluu →</a></p>' : ""}${["fuengirola", "malaga"].includes(record.id) ? '<p class="rail-next"><a class="choice-link" href="/artikkelit/aurinkorannikko-ilman-autoa/#c1">C1-junan asemat järjestyksessä ja vaihto lentoasemalla →</a></p>' : ""}
+${airportLinks[record.id] ? `<p class="rail-next"><a class="choice-link" href="/artikkelit/${airportLinks[record.id][0]}/">${airportLinks[record.id][1]} →</a></p>` : ""}${record.id === "fuengirola" ? '<p class="rail-next"><a class="choice-link" href="/artikkelit/malagan-lentokentalta-fuengirolaan/">Málagan lentokentältä Fuengirolaan: junaliput ja paluu →</a></p>' : ""}${["fuengirola", "malaga"].includes(record.id) ? '<p class="rail-next"><a class="choice-link" href="/artikkelit/aurinkorannikko-ilman-autoa/#c1">C1-junan asemat järjestyksessä ja vaihto lentoasemalla →</a></p>' : ""}
       ${record.id === "torrevieja" ? '<p class="rail-next"><a class="choice-link" href="/kohteet/guardamar-del-segura/#torreviejasta">Päiväretki bussilla Guardamarin dyyneille ja rannalle →</a> <a class="choice-link" href="/kohteet/san-pedro-del-pinatar/#torreviejasta">Torreviejasta Lo Pagánin mutakylvyille bussilla →</a></p>' : ""}${renderTorreviejaWinterStay(record)}
       <section id="hyvat-ja-huonot-puolet" class="destination-profile-section destination-fit-guidance" aria-labelledby="${record.id}-fit-title"><div class="section-heading"><p class="eyebrow">Talvehtijan valinta</p><h2 id="${record.id}-fit-title">Sopiiko kohde sinulle?</h2></div><div class="destination-fit-grid"><article><h3>Mikä täällä toimii hyvin?</h3><p>${escapeHtml(record.fitGuidance.maySuit)}</p></article><article><h3>Mikä voi hankaloittaa lomaa?</h3><p>${escapeHtml(record.fitGuidance.weigh)}</p></article></div>${travelGuide ? "" : accommodation}</section>
       <section class="destination-profile-section destination-profile-context" aria-labelledby="${record.id}-context-title"><div class="section-heading"><p class="eyebrow">Taustatietoa</p><h2 id="${record.id}-context-title">Ilmasto ja vuokran vertailuluku</h2><p><a href="#kuukausivertailu">Vertaa kahta kuukautta taulukossa</a></p></div><section class="weather-view" data-weather="${record.id}" hidden aria-labelledby="year-title"><h3 id="year-title">Sää ja meri vuoden mittaan</h3></section>

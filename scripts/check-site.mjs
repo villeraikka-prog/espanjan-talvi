@@ -1,3 +1,4 @@
+import { cents, ready, compare as compareAirport, routes as airportRoutes } from "../public/assets/airport-routes.mjs";
 import { seasons } from "../public/assets/weather-match.mjs";
 import { leaders, warmYear } from "./warm-year.mjs";
 import { compareTransfer } from "../public/assets/transfer.mjs";
@@ -106,7 +107,7 @@ for (const [filePath, expectedHtml] of generatedDestinationOutputs) {
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated destination page is stale: ${path.relative(publicRoot, filePath)}`);
 }
 const generatedOrganicGuideOutputs = renderOrganicGuideOutputs();
-assert.equal(generatedOrganicGuideOutputs.size, 30, "Guide generator must produce 29 guides and their directory");
+assert.equal(generatedOrganicGuideOutputs.size, 35, "Guide generator must produce 34 guides and their directory");
 for (const [filePath, expectedHtml] of generatedOrganicGuideOutputs) {
   assert.ok(existsSync(filePath), `Generated organic guide is missing: ${path.relative(publicRoot, filePath)}`);
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated organic guide is stale: ${path.relative(publicRoot, filePath)}`);
@@ -503,8 +504,13 @@ for (const [filePath, html] of generatedDestinationOutputs) {
   for (const item of breadcrumbData.itemListElement) assert.ok(breadcrumbNav.includes(item.name), `Structured breadcrumb item is not visible: ${item.name}`);
   assert.doesNotMatch(jsonLd, /"@type"\s*:\s*"(?:Article|BlogPosting)"/);
 }
-assert.equal(pages.length, 62, "Check the published page count including June");
+assert.equal(pages.length, 67, "Check the published page count including airport guides");
 for (const [route, sub, campaign] of [
+  ["artikkelit/alicanten-lentokentalta-keskustaan","alc_c6_keskusta","1"],
+  ["artikkelit/malagan-lentokentalta-keskustaan","agp_c1_keskusta","1"],
+  ["artikkelit/alicanten-lentokentalta-benidormiin","alc_ben_opas","1"],
+  ["artikkelit/malagan-lentokentalta-marbellaan","agp_mar_opas","1"],
+  ["artikkelit/alicanten-lentokentalta-calpiin","alc_calp_opas","1"],
   ["artikkelit/malagan-lentokentalta-fuengirolaan","agp_c1_ilta","1"],
   ["artikkelit/alicante-ilman-autoa","alc_laukut","209"],
   ["kohteet/valencia","vlc_ocean","89"],
@@ -2124,3 +2130,19 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
 }
 
 console.log(`OK: ${pages.length} indexable pages and matching canonical sitemap URLs; ${analyticsTaggedPages} validated Cloudflare Web Analytics tags on indexable pages only; shared navigation on ${htmlFiles.length} HTML files; permanent legacy-route redirects; internal href/src/srcset targets; metadata and canonicals; labelled forms and responsive/accessibility basics; ${destinationCards.length} destination profiles (${destinationImages.size} with unique, identified photos); all destination profiles linked in ${destinationNavGroups.length} category groups; ${expectedCostaBlancaProfiles.length} Costa Blanca profiles and exact rent rows; ${rentalRows.length} static rental rows checked against homepage data and sources across ${rentalRegionCounts.size} regions; ${sharedRentRows.length} shared cost-page rent rows; ${Object.keys(MAPA_FOOD_REGION_DESTINATIONS).length} MAPA food regions / ${MAPA_FOOD_PRODUCTS.length} food indicators; ${DESTINATION_AIRPORTS.size} destination airport mappings; ${climateBlocks.length} climate tables × 12 months; ${DESTINATION_STATIONS.size} climate-station assignments and ${DESTINATION_SEA_TEMPERATURES.size} NOAA/OISST sea cells; ${rentRows.length} dated rental indices; 7 editorial comparisons, 14 linked map points, 6 monthly guides, 24 winter rows and lodging sections, 24 trip profiles, multi-month rankings, climate thresholds, 17 C1 stops, 5 Almería maps, 288 sea temperatures, offer comparisons, budget arithmetic and invalid-input cases.`);
+
+assert.equal(cents("4,70"), 470);
+assert.equal(cents("-1"), null);
+assert.equal(cents(""), null);
+assert.equal(cents("3.456"), null);
+assert.equal(ready("23:40", 45), "00:25 seuraavana päivänä");
+assert.equal(ready("08:15", 15), "08:30");
+assert.deepEqual(compareAirport(4,470,500,[4300,4400,null]), [2380,4300,4400,null]);
+assert.deepEqual(compareAirport(1,null,0,[2100]), [null,2100]);
+assert.deepEqual(compareAirport(4,1485,300,[],true),[1785]);
+assert.throws(()=>compareAirport(0,200,0,[]));
+for(const [id,[,,slug]] of Object.entries(airportRoutes)) {
+  assert.ok(carFreeGuideHtml.includes(`href="/artikkelit/${slug}/"`));
+  const html=readFileSync(path.join(publicRoot,"artikkelit",slug,"index.html"),"utf8");
+  assert.ok(html.includes(`href="/espanja-ilman-autoa/?reitti=${id}#kuljetusvertailu"`));
+}

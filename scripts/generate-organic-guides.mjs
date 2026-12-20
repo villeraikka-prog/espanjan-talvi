@@ -1,6 +1,7 @@
 import { editorial } from "./editorial.mjs";
 import { weatherCalendar } from "./weather-calendar.mjs";
 import { warmYear } from "./warm-year.mjs";
+import { airportPanel, compareLink } from "./airport-panel.mjs";
 import { wishes } from "./month-wishes.mjs";
 import { renderMonthWindow } from "./month-window.mjs";
 import { decisionPages, directoryChoices, winterContent } from "./decision-guides.mjs";
@@ -179,12 +180,12 @@ function renderCarFreeGuide(destinations, photo) {
       <td role="cell"><span class="route-label">Lentoasemat </span>${renderAirportOptions(destination)}</td>
     </tr>`;
   }).join("");
-  return `${renderHead({ photo, title, description, route, breadcrumb })}
+  return `${renderHead({ photo, title, description, route, breadcrumb, mapStyles:'<link rel="stylesheet" href="/assets/airport-compare.css">' })}
 <body class="car-free">
     ${renderHeader(articleDirectoryRoute)}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs("Espanja ilman autoa")}
-      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Liikkuminen 24 kohteessa</p><h1>Espanja ilman autoa: kohteet, yhteydet ja päiväretket</h1><p class="lede">Vertaa, missä pärjäät kävellen ja minne pääset bussilla tai junalla. Tarkista jo ennen varausta, miten pääset lentoasemalta majoitukselle.</p><a class="choice-link" href="#vertailu">Etsi kohde ja yhteydet ↓</a><p class="page-date">Reittiesimerkit tarkistettu ${travelGuideSourcesCheckedOn}</p></header>${renderImage(photo, { eager: true })}</div>
+      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Liikkuminen 24 kohteessa</p><h1>Espanja ilman autoa: kohteet, yhteydet ja päiväretket</h1><p class="lede">Vertaa, missä pärjäät kävellen ja minne pääset bussilla tai junalla. Tarkista jo ennen varausta, miten pääset lentoasemalta majoitukselle.</p><a class="choice-link" href="#vertailu">Etsi kohde ja yhteydet ↓</a> <a class="choice-link" href="#kuljetusvertailu">Vertaa lentokenttäkyytejä ↓</a><p class="page-date">Reittiesimerkit tarkistettu ${travelGuideSourcesCheckedOn}</p></header>${renderImage(photo, { eager: true })}</div>
       <div class="article-layout"><article class="prose">
         <section id="mista-aloittaa"><h2>Mikä kohde sopii matkalle ilman autoa?</h2>
           <p>Valitse Alicante, jos haluat yhdistää kaupunkiloman ja ratikkaretket. Málagasta on helppo suunnitella museo- ja junapäiviä. Fuengirola sopii rantatukikohdaksi, ja Valenciassa voit yhdistää keskustan, puiston ja rannan joukkoliikenteellä.</p>
@@ -228,6 +229,7 @@ function renderCarFreeGuide(destinations, photo) {
         <section id="jatka"><p class="eyebrow">Seuraava askel</p><h2>Rajaa vaihtoehdot ja tarkista oma suunnitelma</h2><p><a href="/#comparison-app">Vertaa kaikki 24 kohdetta etusivun työkalussa</a>, avaa <a href="/kohteet/">kohdehakemisto</a> ja lue oman kohteesi saapumis- ja majoitusohjeet. <a href="/alicante-vai-torrevieja/">Vertaa Alicantea ja Torreviejaa</a>, jos rajaat matkaa Costa Blancalle. Kuukausiksi jäävän kannattaa käydä läpi <a href="/vuokraus/">vuokrauksen tarkistuslista</a> ja lisää omat matkakulusi <a href="/budjetti/">budjettilaskuriin</a>.</p></section>
         <section class="source-list"><h2>Lähteet ja rajaukset</h2><ul><li><a href="https://www.finavia.fi/fi/uutishuone/2026/reittilistaus-minne-finavian-lentoasemilta-voi-lentaa-talvikaudella-2026-2027">Finavia: talvikauden 2026–2027 reitit</a></li><li><a href="https://www.aena.es/en/alicante-elche-miguel-hernandez.html">Aena: Alicante-Elche Miguel Hernández</a></li><li><a href="https://www.aena.es/en/malaga-costa-del-sol.html">Aena: Málaga-Costa del Sol</a></li><li><a href="/toimitusperiaatteet/">Kohteiden lähteet ja toimitusperiaatteet</a></li></ul><p class="small-note">Tähtiarviot ovat toimituksellisia yleisarvioita. Vuorot, vaihdot ja palvelut kannattaa tarkistaa omalle matkapäivälle ja majoitusosoitteelle.</p></section>
       </article><aside class="article-rail"><p class="eyebrow">Tässä oppaassa</p><ol><li><a href="#mista-aloittaa">Kohteen valinta</a></li><li><a href="#miten-vertailu-toimii">Näin vertaat</a></li><li><a href="#vertailu">24 kohdetta</a></li><li><a href="#lento-suomesta">Saapuminen</a></li><li><a href="#paivaretket">Päiväretket</a></li><li><a href="#kaudet">Vuodenajat</a></li><li><a href="#osoitetesti">Osoitetesti</a></li><li><a href="#jatka">Jatka suunnittelua</a></li></ol><div class="rail-card"><span class="note-kicker">Vertailu</span><p>Vertaa ilmastoa ja vuokran ilmoitusindeksiä erikseen.</p><a href="/#comparison-app">Avaa etusivun työkalu <span aria-hidden="true">↗</span></a></div></aside></div>
+  ${airportPanel}
 </main>${renderFooter()}
 <script type="module" src="/assets/destination-directory.mjs"></script>
   </body>
@@ -281,7 +283,8 @@ function renderArticleDirectory(photo) {
   const description = "Espanjaoppaan matkaoppaat auttavat valitsemaan matka-ajan ja kohteen sekä suunnittelemaan siirtymät, päiväretket ja pidemmän oleskelun.";
   const breadcrumb = [{ name: "Etusivu", url: `${canonicalOrigin}/` }, { name: "Oppaat", url: `${canonicalOrigin}${route}` }];
   const renderLinks = (articles) => articles.map(({ slug, title: name, description: summary }) => `<li><a href="${route}${slug}/">${escapeHtml(name)}</a><p>${escapeHtml(summary)}</p></li>`).join("\n            ");
-  const mainArticles = travelArticles.filter((article) => !costaBlancaArticles.includes(article));
+  const arrivals = travelArticles.filter(a=>a.slug.includes("-lentokentalta-"));
+  const mainArticles = travelArticles.filter(a=>!costaBlancaArticles.includes(a) && !arrivals.includes(a));
   return `${renderHead({ photo, title, description, route, breadcrumb, type: "website" })}
   <body>
     ${renderHeader(articleDirectoryRoute)}
@@ -291,12 +294,17 @@ function renderArticleDirectory(photo) {
       <div class="prose section-first">
         ${directoryChoices()}
         <section id="matkan-suunnittelu">
-          <h2>Matka-aika, rannikkokohteet ja saapuminen</h2>
+          <h2>Matka-aika ja rannikkokohteet</h2>
           <ul class="guide-directory-grid" role="list">
             <li><a href="/minne-espanjaan/">Minne Espanjaan?</a><p>Valitse matkakuukausi ja omat toiveesi. Katso, mitkä kohteet sopivat sinulle parhaiten.</p></li>
             <li><a href="/meriveden-lampotila-espanjassa/">Meriveden lämpötila Espanjassa</a><p>Valitse kuukausi ja veden vähimmäislämpö tai selaa yhden kohteen uintikautta.</p></li>
             ${renderLinks(mainArticles)}
           </ul>
+        </section>
+        <section id="lentokentat">
+          <h2>Lentokentältä perille</h2>
+          <p><a class="profile-link" href="/espanja-ilman-autoa/#kuljetusvertailu">Vertaa bussin, junan ja kyydin hintaa seurueellesi →</a></p>
+          ${["alicanten","malagan"].map(city=>`<h3>${city==="alicanten"?"Alicante (ALC)":"Málaga (AGP)"}</h3><ul class="guide-directory-grid" role="list">${renderLinks(arrivals.filter(a=>a.slug.startsWith(city)))}</ul>`).join("")}
         </section>
         <section id="costa-blanca-oppaat">
           <h2>Costa Blanca</h2>
@@ -381,11 +389,11 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     : mapSection ? [mapSection, ...sections] : [...sections];
   const relevant = {
     "milloin-espanjaan": [["espanja-tammikuussa","Tammikuu · missä on lämpimintä?"],["espanja-helmikuussa","Helmikuu · talviloma ilman autoa"],["espanja-maaliskuussa","Maaliskuu · kevään sää ja uiminen"],["espanja-huhtikuussa","Huhtikuu · rantapäivä vai kaupunkiloma?"],["espanja-toukokuussa","Toukokuu · Torreviejan rannat"],["espanja-kesakuussa","Kesäkuu · uiminen ja juhannus"],["espanja-syyskuussa","Syyskuu · lämmin meri"]],
-    "aurinkorannikko-ilman-autoa": [["malagan-lentokentalta-fuengirolaan","Málagan lentokentältä Fuengirolaan"],["malaga-vai-alicante","Málaga vai Alicante?"],["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"]],
+    "aurinkorannikko-ilman-autoa": [["malagan-lentokentalta-keskustaan","C1-junalla Málagan keskustaan"],["malagan-lentokentalta-marbellaan","Bussilla Marbellaan"],["malagan-lentokentalta-fuengirolaan","Málagan lentokentältä Fuengirolaan"],["malaga-vai-alicante","Málaga vai Alicante?"],["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"]],
     "costa-calida-ilman-autoa": [["los-alcazares-vai-san-pedro-del-pinatar","Los Alcázares vai San Pedro del Pinatar?"],["costa-blanca-vai-costa-calida","Costa Blanca vai Costa Cálida?"]],
     "costa-de-almeria-ilman-autoa": [["almeria-vai-almerimar","Almería vai Almerimar?"],["roquetas-de-mar-vai-almerimar","Roquetas de Mar vai Almerimar?"]],
-    "costa-blanca": [["costa-blanca-vai-costa-calida","Costa Blanca vai Costa Cálida?"]],
-    "alicante-ilman-autoa": [["malaga-vai-alicante","Málaga vai Alicante?"]],
+    "costa-blanca": [["alicanten-lentokentalta-benidormiin","Lentoasemalta Benidormiin"],["alicanten-lentokentalta-calpiin","Lentoasemalta Calpiin"],["costa-blanca-vai-costa-calida","Costa Blanca vai Costa Cálida?"]],
+    "alicante-ilman-autoa": [["alicanten-lentokentalta-keskustaan","C6-bussin hinta ja pysäkit"],["malaga-vai-alicante","Málaga vai Alicante?"]],
     "torrevieja-majoitusalueet": [["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"]],
     "costa-blanca-vai-aurinkorannikko": [["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"],["malaga-vai-alicante","Málaga vai Alicante?"]],
     "espanja-syyskuussa":[["espanja-kesakuussa","Kuinka lämmin meri on kesäkuussa?"]],
@@ -401,6 +409,8 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   if (slug === "costa-calida-ilman-autoa") {
     articleSections.push({ id: "veraan", heading: "Matka jatkuu Veran suuntaan", html: '<p>Katso <a href="/artikkelit/costa-de-almeria-ilman-autoa/#kartta-vera">Veran kartalta</a>, miten vaihdat Cartagenan suunnasta tulevasta kaukobussista Vera Playan paikallisbussiin.</p>' });
   }
+  const compareId = {"alicanten-lentokentalta-torreviejaan":"torrevieja","malagan-lentokentalta-fuengirolaan":"fuengirola"}[slug];
+  if (compareId) articleSections.push({id:"muut-kyydit",heading:"Entä jos vuokraat auton?",html:`<p>Jos auto on tarpeen myös perillä, ota vertailuun mukaan noudon ja pysäköinnin kulut. Voit laskea myös, milloin ehdit pysäkille laukkujen noudon jälkeen.</p>${compareLink(compareId)}`});
   const annual = slug === "milloin-espanjaan";
   const articleHtml = articleSections.map(renderTravelSection).join("\n        ");
   const firstSection = quickGuide?.climateComparison
@@ -497,6 +507,11 @@ export function renderOrganicGuideOutputs() {
   const stations = getClimateStations();
   const photoById = new Map(getCatalog().flatMap(({ destinations: group }) => group.map(({ id, image, name }) => [id, { ...image, name }])));
   const articleDestination = new Map([
+    ["alicanten-lentokentalta-keskustaan", "alicante"],
+    ["malagan-lentokentalta-keskustaan", "malaga"],
+    ["alicanten-lentokentalta-benidormiin", "benidorm"],
+    ["malagan-lentokentalta-marbellaan", "malaga"],
+    ["alicanten-lentokentalta-calpiin", "calp"],
     ["costa-de-almeria-ilman-autoa", "almeria"], ["milloin-espanjaan", "valencia"], ["alicanten-lentokentalta-torreviejaan", "torrevieja"], ["malagan-lentokentalta-fuengirolaan", "fuengirola"],
     ["costa-blanca-vai-aurinkorannikko", "fuengirola"], ["aurinkorannikko-ilman-autoa", "malaga"],
     ["costa-calida-ilman-autoa", "cartagena"], ["costa-blanca", "calp"], ["alicante-ilman-autoa", "alicante"],
