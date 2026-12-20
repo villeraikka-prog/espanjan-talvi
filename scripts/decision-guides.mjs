@@ -87,7 +87,7 @@ function monthContent(g) {
   const next = g.next === 5 ? link("/artikkelit/espanja-toukokuussa/","Espanja toukokuussa") : toGuide(months[g.next-1]);
   return `<section class="guide-block" id="saa"><h2>${g.question}</h2><p>${g.answer}</p>
     ${climate(g.ids,g.month,"month","Luvut kuvaavat pitkän ajan keskiarvoja. Oman matkan sää voi poiketa niistä.")}</section>
-    ${week(g.month)}${renderMonthWindow(g.month)}
+    ${[2,3].includes(g.month)?'<p><a href="/artikkelit/hiihtoloma-espanjassa/">Hiihtoloma Espanjassa 2027 lasten kanssa</a> · Tarkista lomaviikko, vertaile kolmea kohdetta ja kysy hotellilta altaan lämmityksestä espanjaksi.</p>':""}${week(g.month)}${renderMonthWindow(g.month)}
     <section class="guide-block" id="matkavinkit"><h2>Kolme tapaa viettää loma</h2>
     <div class="month-ideas">${g.plans.map(([title,copy,url,label,route,routeLabel])=>`<article><h3>${title}</h3><p>${copy}</p>${link(url,label)}${route ? `<p>${link(route,routeLabel)}</p>` : ""}</article>`).join("")}</div></section>
 ${g.month===4 ? `    <section class="guide-block april-dates" id="paasiainen">

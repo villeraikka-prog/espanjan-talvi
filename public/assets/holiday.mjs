@@ -92,6 +92,7 @@ if (typeof document!=="undefined") {
     el("app").scrollIntoView({block:"start"});
   });
   offers();
+  if(new URLSearchParams(location.search).get("esimerkki")==="perhe" && !inputs.some(f=>f.value.trim())) fill(true);
   update();
   el("app").hidden=false;
   el("examples").hidden=false;

@@ -147,6 +147,13 @@ export default {
   "/vuokraus/": [
     "Interhome"
   ],
+  "/artikkelit/hiihtoloma-espanjassa/": [
+    "Expedia",
+    "Interhome",
+    "Kiwitaxi",
+    "Kiwi.com",
+    "Tiqets"
+  ],
   "/artikkelit/milloin-espanjaan/": [
     "Kiwi.com"
   ],
@@ -397,6 +404,18 @@ export const events = {
   "/budjetti/|EconomyBookings|link": ["auto","Koko seurueen kulut euroina"],
   "/budjetti/|Tiqets|eo_loma_2": ["nähtävyys","Koko seurueen kulut euroina"],
   "/budjetti/|Tiqets|eo_loma_3": ["nähtävyys","Koko seurueen kulut euroina"],
+  "/artikkelit/hiihtoloma-espanjassa/|Expedia|eo-ski-fuengirola": ["hotelli","Fuengirola"],
+  "/artikkelit/hiihtoloma-espanjassa/|Interhome|ski-fuengirola": ["loma-asunto","Fuengirola"],
+  "/artikkelit/hiihtoloma-espanjassa/|Kiwitaxi|eo_ski_fuengirola_kiwitaxi": ["kenttäkyyti","Fuengirola"],
+  "/artikkelit/hiihtoloma-espanjassa/|Expedia|eo-ski-malaga": ["hotelli","Málaga"],
+  "/artikkelit/hiihtoloma-espanjassa/|Interhome|ski-malaga": ["loma-asunto","Málaga"],
+  "/artikkelit/hiihtoloma-espanjassa/|Expedia|eo-ski-alicante": ["hotelli","Alicante"],
+  "/artikkelit/hiihtoloma-espanjassa/|Interhome|ski-alicante": ["loma-asunto","Alicante"],
+  "/artikkelit/hiihtoloma-espanjassa/|Kiwitaxi|eo_ski_alicante_kiwitaxi": ["kenttäkyyti","Alicante"],
+  "/artikkelit/hiihtoloma-espanjassa/|Kiwi.com|eo_ski_0": ["lento","Vertaa lentoja ja retkiä omille päiville"],
+  "/artikkelit/hiihtoloma-espanjassa/|Kiwi.com|eo_ski_1": ["lento","Vertaa lentoja ja retkiä omille päiville"],
+  "/artikkelit/hiihtoloma-espanjassa/|Tiqets|eo_ski_2": ["nähtävyys","Vertaa lentoja ja retkiä omille päiville"],
+  "/artikkelit/hiihtoloma-espanjassa/|Tiqets|eo_ski_malaga_paiva_pompidou": ["nähtävyys","Vertaa lentoja ja retkiä omille päiville"],
   "/artikkelit/milloin-espanjaan/|Kiwi.com|eo_c_milloinespanjaan_flights": ["lento","Joustavatko matkapäivät?"],
   "/artikkelit/alicanten-lentokentalta-torreviejaan/|Kiwitaxi|alc_torrevieja_kyyti": ["kenttäkyyti","Bussi vai taksi? Laske matkan hinta"],
   "/artikkelit/alicanten-lentokentalta-torreviejaan/|EconomyBookings|link": ["auto","Paljonko taksi Alicanten lentokentältä Torreviejaan maksaa?"],

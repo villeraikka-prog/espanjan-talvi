@@ -1,0 +1,48 @@
+.ski :is(.ski-weeks,.ski-cities,.ski-pool,.ski-money,.ski-ads){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.ski .ski-pool,.ski .ski-money{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.ski .ski-ads{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ski :is(.ski-weeks>div,.ski-cities article,.ski-pool>div:last-child,.ski-money dl){padding:clamp(1rem,1.8vw,1.4rem);background:#fffdf8;border:1px solid #c8d8cf;border-radius:1rem;min-width:0}
+.ski .ski-weeks>div{display:flex;flex-direction:column;gap:.45rem}
+.ski .ski-weeks>div:has([aria-pressed=true]){background:#e5f1e7;border-color:#1d6251}
+.ski-weeks b{font:500 clamp(1.3rem,2.4vw,1.85rem) Georgia,serif;color:#143e3f}
+.ski-weeks span{flex:1}
+.ski button,.ski .ski-action{display:inline-block;font:650 1rem/1.35 system-ui;color:#124744;background:#e6efe7;border:1px solid #9bb9ae;border-radius:.65rem;min-height:46px;padding:.7rem .85rem;cursor:pointer;text-decoration:none}
+.ski [hidden]{display:none}
+.ski button[aria-pressed=true],.ski .ski-action{color:white;background:#154c45}
+.ski button:hover,.ski .ski-action:hover{background:#ffe5ba;color:#133e38}
+.ski :focus-visible{outline:3px solid #a7480d;outline-offset:3px}
+#ski-selection{margin-top:1rem;background:#143e39;color:white;padding:1rem 1.25rem;border-radius:.8rem;max-width:none}
+.ski h3{font:500 1.55rem/1.25 Georgia,serif;color:#123e40;margin:1.2rem 0 .5rem}
+.ski h3:first-child,.ski dl{margin-top:0}
+.ski h4{margin:1rem 0 .25rem;font-size:1.03rem}
+.ski article{display:flex;flex-direction:column;overflow-wrap:anywhere}
+.ski article p{margin:.5rem 0 1rem}
+.ski article details{margin-top:auto;padding-top:.85rem}
+.ski summary{cursor:pointer;font-weight:650;color:#114e46;min-height:46px;padding:.75rem 0;border-top:1px solid #bfcec6}
+.ski article .ski-ads{grid-template-columns:1fr;gap:.5rem}
+.ski .ski-ads a{padding:.8rem;background:#edf3ed;border-radius:.7rem;font-weight:650;overflow-wrap:anywhere;text-underline-offset:.18em}
+.ski .ski-ads small{display:block;color:#734019;font-weight:550;margin-bottom:.3rem}
+.ski dd{margin:0}
+.ski-climate>div{padding:.7rem .8rem;background:#f4f3ec;border-left:4px solid transparent}
+.ski-climate .selected{background:#e3f0e9;border-color:#226356}
+.ski-climate dt{font-weight:700}
+.ski .ski-pool{background:#f2ecdc;border-radius:1rem;padding:clamp(1rem,3vw,2rem)}
+.ski-days{padding:0;list-style:none;counter-reset:day;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.ski-days li{position:relative;padding:.9rem 0 0 3rem;border-top:1px solid #c5d5cd;counter-increment:day}
+.ski-days li:before{content:counter(day);position:absolute;left:0;top:.9rem;border-radius:50%;background:#ffe2ab;color:#60380d;display:grid;place-items:center;width:2.2rem;height:2.2rem;font-weight:700}
+.ski-days h3{font-size:1.3rem}
+.ski #kulut .ski-money dl{background:#133e38;color:white}
+.ski-money dl>div{display:flex;gap:.6rem;justify-content:space-between;padding:.65rem 0;border-bottom:1px solid #ffffff44}
+.ski-money dl>div:last-child{font-weight:700;color:#ffdea3;font-size:1.12rem;border:0}
+.ski-money dd{white-space:nowrap}
+@media(max-width:950px){.ski .ski-cities{grid-template-columns:minmax(0,1fr)}.ski-climate{display:grid;grid-template-columns:1fr 1fr}.ski .ski-ads{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.ski :is(.ski-weeks,.ski-pool,.ski-money,.ski-days,.ski-ads){grid-template-columns:minmax(0,1fr)}.ski .ski-weeks>div{display:grid;grid-template-columns:1fr auto;align-items:center}.ski-weeks :is(button,span){grid-column:1/-1}.ski .ski-weeks b{font-size:1.2rem}.ski .ski-weeks>div{padding:.85rem}}
+@media(max-width:420px){.ski-climate{grid-template-columns:1fr}.ski .ski-pool{padding:.8rem}.ski-days li{padding-left:2.6rem}}
+
+@supports (grid-template-rows:subgrid){
+  @media(min-width:951px){
+    .ski .ski-cities article{display:grid;grid-row:span 10;grid-template-rows:subgrid;row-gap:0}
+    .ski .ski-cities details{margin-top:0}
+  }
+}
+.ski #ski-copied{display:block;margin-top:.4rem}

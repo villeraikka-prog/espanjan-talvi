@@ -133,7 +133,7 @@ for (const [filePath, expectedHtml] of generatedDestinationOutputs) {
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated destination page is stale: ${path.relative(publicRoot, filePath)}`);
 }
 const generatedOrganicGuideOutputs = renderOrganicGuideOutputs();
-assert.equal(generatedOrganicGuideOutputs.size, 35, "Guide generator must produce 34 guides and their directory");
+assert.equal(generatedOrganicGuideOutputs.size, 36, "Guide generator must produce 35 guides and their directory");
 for (const [filePath, expectedHtml] of generatedOrganicGuideOutputs) {
   assert.ok(existsSync(filePath), `Generated organic guide is missing: ${path.relative(publicRoot, filePath)}`);
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated organic guide is stale: ${path.relative(publicRoot, filePath)}`);
@@ -214,6 +214,12 @@ assert.match(alicanteTorreviejaGuideHtml, /torrevieja\.es\/es\/noticias\/2026-10
 for (const guideRoute of ["/espanja-ilman-autoa/", "/alicante-vai-torrevieja/"]) {
   assert.ok(existsSync(path.join(publicRoot, guideRoute.slice(1), "index.html")), `Organic guide route is missing: ${guideRoute}`);
 }
+const skiPath="/artikkelit/hiihtoloma-espanjassa/";
+const skiHtml=readFileSync(path.join(publicRoot,skiPath,"index.html"),"utf8");
+for(const slug of ["","espanja-helmikuussa","espanja-maaliskuussa"]) assert.ok(readFileSync(path.join(publicRoot,"artikkelit",slug,"index.html"),"utf8").includes('href="'+skiPath+'"'));
+for(const date of ["22.–26.2.2027","1.–5.3.2027","8.–12.3.2027"]) assert.ok(skiHtml.includes(date));
+assert.equal((skiHtml.match(/data-month="/g)||[]).length,6);
+assert.equal((skiHtml.match(/rel="sponsored"/g)||[]).length,12);
 const articleDirectoryHtml = readFileSync(path.join(publicRoot, "artikkelit", "index.html"), "utf8");
 for (const guideRoute of ["/espanja-ilman-autoa/", "/alicante-vai-torrevieja/", "/talvehtiminen-espanjassa/"]) {
   assert.ok(articleDirectoryHtml.includes(`href="${guideRoute}"`), `Guide directory must link to the existing guide: ${guideRoute}`);
@@ -530,7 +536,7 @@ for (const [filePath, html] of generatedDestinationOutputs) {
   for (const item of breadcrumbData.itemListElement) assert.ok(breadcrumbNav.includes(item.name), `Structured breadcrumb item is not visible: ${item.name}`);
   assert.doesNotMatch(jsonLd, /"@type"\s*:\s*"(?:Article|BlogPosting)"/);
 }
-assert.equal(pages.length, 67, "Check the published page count including airport guides");
+assert.equal(pages.length, 68, "Check the published page count including family holidays");
 for (const [route, sub, campaign] of [
   ["artikkelit/alicanten-lentokentalta-keskustaan","alc_c6_keskusta","1"],
   ["artikkelit/malagan-lentokentalta-keskustaan","agp_c1_keskusta","1"],

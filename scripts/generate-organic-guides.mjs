@@ -5,6 +5,7 @@ import { airportPanel, doorRoute, insertDoorSection } from "./airport-panel.mjs"
 import { week } from "./week-plan.mjs";
 import { wishes } from "./month-wishes.mjs";
 import { renderMonthWindow } from "./month-window.mjs";
+import { skiPage, skiSlug } from "./family-week.mjs";
 import { decisionPages, directoryChoices, winterContent } from "./decision-guides.mjs";
 import { plannerRoute, plannerContent } from "./planner-page.mjs";
 import { seaCalendar } from "./sea-calendar.mjs";
@@ -297,6 +298,7 @@ function renderArticleDirectory(photo) {
       ${renderBreadcrumbs("Oppaat")}
       <div class="editorial-hero page-hero"><header class="page-heading"><h1>Espanjan matkaoppaat</h1><p class="lede">Vertaa matkakuukausia ja rannikoita. Katso myös reitit lentoasemalta sekä vinkit päiväretkille ja autottomaan lomaan.</p></header>${renderImage(photo, { eager: true })}</div>
       <div class="prose section-first">
+        <p><a href="/artikkelit/hiihtoloma-espanjassa/">Hiihtoloma Espanjassa 2027 lasten kanssa</a> · Viikot 8–10, perhekohteet ja viikon budjetti</p>
         ${directoryChoices()}
         <section id="matkan-suunnittelu">
           <h2>Matka-aika ja rannikkokohteet</h2>
@@ -546,6 +548,7 @@ export function renderOrganicGuideOutputs() {
   const decisions = decisionPages({photos:photoById, renderImage, renderHead, renderHeader, renderBreadcrumbs, renderFooter, canonicalOrigin, maps:travelMapRenderers});
   return new Map([
     [path.join(publicRoot,"talvehtiminen-espanjassa","index.html"),winter],
+    [path.join(publicRoot,articleDirectoryRoute,skiSlug,"index.html"),skiPage({photos:photoById,renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})],
     ...decisions.map(([slug,html])=>[path.join(publicRoot,articleDirectoryRoute,slug,"index.html"),html]),
     [path.join(publicRoot, plannerRoute, "index.html"), renderPlanner(photoById)],
     [path.join(publicRoot, seaRoute, "index.html"), renderSeaGuide(destinations, stations, photoById)],
