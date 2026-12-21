@@ -488,7 +488,7 @@ function initializeComparison() {
     });
     return button;
   });
-  document.querySelector(".comparison-month-buttons").append(...monthButtons);
+  document.querySelector(".comparison-month-buttons").replaceChildren(...monthButtons);
   regionSelect.replaceChildren();
   appendOption(regionSelect, "all", "Kaikki alueet");
   for (const region of regions) appendOption(regionSelect, region.id, region.name);

@@ -33,6 +33,7 @@
     <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
     <header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio"><a href="/" aria-current="page">Vertaa</a><a href="/kohteet/">Kohteet</a><a href="/artikkelit/">Oppaat</a><a href="/vuokraus/">Vuokraus</a><a href="/budjetti/">Laske budjetti</a><a href="/elinkustannukset/">Vertaa hintoja</a><a href="/palvelut-ja-linkit/">Palvelut ja linkit</a></nav></header>
     <main id="sisalto" class="article-shell article-shell-wide">
+      <nav class="trip-tools" data-initial-tools aria-label="Omat matkavalinnat"><a href="/minne-espanjaan/#valitsin">Kohdevalitsin</a><a href="/minne-espanjaan/#oma-matka">♡ Oma matka (0)</a></nav>
       <section id="comparison-app" class="comparison-app" aria-label="Espanjan matkakohteiden vertailutyökalu">
         <section class="comparison-hero" aria-labelledby="comparison-title">
           <div class="comparison-hero__copy">
@@ -47,11 +48,11 @@
               <a class="comparison-jump" id="comparison-jump" href="#comparison-results">Katso vertailu <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <figure class="comparison-hero__image"><picture class="responsive-picture"><source type="image/avif" srcset="/assets/hero-coast-700.avif 700w, /assets/hero-coast.avif 1500w" sizes="(max-width: 1500px) 100vw, 1500px"><source type="image/webp" srcset="/assets/hero-coast-700.webp 700w, /assets/hero-coast.webp 1500w" sizes="(max-width: 1500px) 100vw, 1500px"><img src="/assets/hero-coast.jpg" srcset="/assets/hero-coast-700.jpg 700w, /assets/hero-coast.jpg 1500w" sizes="(max-width: 1500px) 100vw, 1500px" alt="Rantapromenadi palmujen keskellä, merenlahti ja rantaan sijoittuvia rakennuksia" width="1500" height="895" fetchpriority="high" decoding="async"></picture></figure>
+          <figure class="comparison-hero__image"><picture class="responsive-picture"><source type="image/avif" srcset="/assets/coast-banner-800.avif 800w, /assets/coast-banner-1500.avif 1500w" sizes="(max-width: 1500px) 100vw, 1500px"><source type="image/webp" srcset="/assets/hero-coast-700.webp 700w, /assets/hero-coast.webp 1500w" sizes="(max-width: 1500px) 100vw, 1500px"><img src="/assets/hero-coast.jpg" srcset="/assets/hero-coast-700.jpg 700w, /assets/hero-coast.jpg 1500w" sizes="(max-width: 1500px) 100vw, 1500px" alt="Rantapromenadi palmujen keskellä, merenlahti ja rantaan sijoittuvia rakennuksia" width="1500" height="895" fetchpriority="high" decoding="async"></picture></figure>
         </section>
 
         <section class="comparison-picker" aria-label="Valitse matkakuukausi ja kohde">
-          <div class="comparison-month-buttons" role="group" aria-label="Matkakuukausi"></div>
+          <div class="comparison-month-buttons" role="group" aria-label="Matkakuukausi"><button disabled type="button">Tammikuu</button><button disabled type="button">Helmikuu</button><button disabled type="button">Maaliskuu</button><button disabled type="button">Huhtikuu</button><button disabled type="button">Toukokuu</button><button disabled type="button">Kesäkuu</button><button disabled type="button">Heinäkuu</button><button disabled type="button">Elokuu</button><button disabled type="button">Syyskuu</button><button disabled type="button">Lokakuu</button><button disabled type="button">Marraskuu</button><button disabled type="button">Joulukuu</button></div>
           <div class="comparison-picker__field"><label for="comparison-month">Matkakuukausi</label><select id="comparison-month" disabled><option value="1">Tammikuu</option><option value="2">Helmikuu</option><option value="3">Maaliskuu</option><option value="4">Huhtikuu</option><option value="5">Toukokuu</option><option value="6">Kesäkuu</option><option value="7">Heinäkuu</option><option value="8">Elokuu</option><option value="9">Syyskuu</option><option value="10">Lokakuu</option><option value="11">Marraskuu</option><option value="12">Joulukuu</option></select></div>
           <div class="comparison-picker__field"><label for="comparison-region">Alue</label><select id="comparison-region"><option value="" selected>Alueet latautuvat…</option></select></div>
           <div class="comparison-picker__direct">
@@ -60,8 +61,8 @@
           </div>
         </section>
         <div class="comparison-selection">
-  <strong id="comparison-count"></strong>
-  <div id="comparison-selected" role="group" aria-label="Poista kohde vertailusta"></div>
+  <strong id="comparison-count">Esimerkit 3 / 4</strong>
+  <div id="comparison-selected" role="group" aria-label="Poista kohde vertailusta"><button disabled type="button" aria-label="Poista Torrevieja vertailusta">Torrevieja ×</button><button disabled type="button" aria-label="Poista Málaga vertailusta">Málaga ×</button><button disabled type="button" aria-label="Poista Águilas vertailusta">Águilas ×</button></div>
   <button type="button" class="reset-filter" id="comparison-clear">Aloita oma vertailu</button>
   <div id="comparison-replace" hidden>
     <label for="comparison-old">Vaihda pois</label>

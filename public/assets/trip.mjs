@@ -47,6 +47,7 @@ if (main && document.querySelector('link[rel="canonical"]')) {
   message.setAttribute("role","status");
   const status = make("span", "", "trip-month-label");
   bar.append(status,home,resume,saved);
+  main.querySelector("[data-initial-tools]")?.remove();
   main.prepend(bar, message);
   function reflect() {
     saved.textContent = `${trip.favorites.length ? "♥" : "♡"} Oma matka (${trip.favorites.length})`;

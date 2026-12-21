@@ -1399,3 +1399,10 @@ body .editor-contact p { color:white }
   .trip-booking.trip-extra { margin:1.35rem auto; padding:1rem }
   .trip-extra > div { grid-template-columns:1fr; gap:.65rem }
 }
+
+/* Keep room for the first row while destination records load. */
+#comparison-cards:empty:not([hidden]) { min-height: 26rem; }
+@media (scripting: enabled) and (max-width: 850px) {
+  .comparison-body .site-header:not([data-menu-ready]) { min-height: calc(44px + 1.3rem); }
+  .comparison-body .site-header:not([data-menu-ready]) .site-nav { display: none; }
+}
