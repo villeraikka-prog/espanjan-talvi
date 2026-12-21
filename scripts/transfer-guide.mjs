@@ -1,4 +1,4 @@
-import { torreviejaRide } from "./travelpayouts-links.mjs";
+import { directions, rides, returnPlan } from "./transfer-areas.mjs";
 import { compareTransfer, transferText } from "../public/assets/transfer.mjs";
 
 const example = transferText(compareTransfer({people:2, ticket:"7", onward:"0", quote:"", night:false}));
@@ -8,24 +8,27 @@ function result(key,label) {
 export const transferGuide = {
   id: "kuljetuslaskuri",
   heading: "Bussi vai taksi? Laske matkan hinta",
-  html: `<p>Vertaa yhtä matkaa Alicanten lentoasemalta majoitukseen. Bussin hintaan lisätään mahdollinen jatkokyyti vain kerran.</p>
+  html: `${directions}
     <div id="fare-inputs" hidden>
+      <h3 id="fare-area"></h3><p id="fare-note"></p>
       <div class="fare-fields">
         <div><label for="fare-people">Matkustajia</label><select id="fare-people">${[1,2,3,4,5,6].map(n=>`<option value="${n}"${n===2?" selected":""}>${n}</option>`).join("")}</select></div>
-        <div><label for="fare-ticket">Bussilippu €/hlö</label><input id="fare-ticket" inputmode="decimal" value="7" aria-describedby="fare-help"></div>
-        <div><label for="fare-onward">Jatkokyyti yhteensä €</label><input id="fare-onward" inputmode="decimal" value="0" aria-describedby="fare-help"></div>
+        <div><label for="fare-ticket">L40-lippu €/hlö</label><input id="fare-ticket" inputmode="decimal" value="7" aria-describedby="fare-help"></div>
+        <div><label for="fare-onward">Jatkomatka yhteensä €</label><input id="fare-onward" inputmode="decimal" value="0" aria-describedby="fare-help"></div>
         <div><label for="fare-time">Taksi kentältä</label><select id="fare-time"><option value="day">Päivä klo 7–21</option><option value="night">Yö klo 21–7</option></select></div>
         <div><label for="fare-quote">Oma kyytitarjous €</label><input id="fare-quote" inputmode="decimal" placeholder="Valinnainen" aria-describedby="fare-help"></div>
       </div>
-      <p id="fare-help">Jos kävelet bussiasemalta, jätä jatkokyydiksi 0 €. Oma tarjous korvaa ennakkokyydin esimerkkihinnan. Anna hinta koko seurueelle lisämaksuineen.</p>
+      <p id="fare-help">Laske yksi suunta. Lisää kaikki paikallisliput tai taksi asemalta yhtenä summana. Jos kävelette, merkitse 0 €. Syötä suoran kyydin tarjous koko seurueelle lisineen. Se korvaa ennakkokyydin esimerkin. Jos muutat matkustajamäärää, syötä seurueen hinnat uudelleen.</p>
       <button id="fare-reset" type="button">Palauta esimerkkihinnat</button>
     </div>
-    <p id="fare-fallback">Esimerkki kahdelle matkustajalle päivällä. Bussilippu maksaa 7 € ja asemalta jatketaan kävellen.</p>
+    <p id="fare-fallback">Esimerkki kahdelle matkustajalle Torreviejan keskustaan päivällä. Bussilippu maksaa 7 € ja asemalta jatketaan kävellen.</p>
+    <p id="fare-pending" role="status" hidden></p>
     <p id="fare-error" role="alert" hidden></p>
     <div id="fare-results" role="status" aria-atomic="true">
       <div class="fare-prices">${result("bus","Bussi ja jatkokyyti")}${result("taxi","Kenttätaksi")}${result("pickup",example.kind)}</div>
       <p id="fare-verdict">${example.verdict}</p>
     </div>
-    <p class="fare-sources">Hintaesimerkit tarkistettu 16.12.2026 · <a href="#bussilla">L40-bussilippu</a> · <a href="#taksi">Taksin ja ennakkokyydin hinnat</a>. Varmista hinta omalle osoitteellesi ennen varausta.</p>
-    ${torreviejaRide}`,
+    <p class="fare-sources">Hintaesimerkit tarkistettu 21.12.2026 · <a href="#bussilla">L40-bussilippu</a> · <a href="#taksi">Taksin ja ennakkokyydin hinnat</a>. Varmista hinta omalle osoitteellesi ennen varausta.</p>
+    ${rides}
+    ${returnPlan}`,
 };

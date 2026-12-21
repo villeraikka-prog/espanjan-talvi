@@ -1,11 +1,7 @@
 import { offer } from "./booking-choice.mjs";
 
 // Generated tracking URLs for the EspanjaOpas project. Keep each sub_id tied to one placement.
-export const torreviejaRide = offer(
-  "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=alc_torrevieja_kyyti&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Falicante-airport-torrevieja",
-  "Kiwitaxi", "Tarkista kyydin hinta Torreviejaan",
-  "Kiwitaxin hinta voi poiketa laskurin esimerkistä. Tarkista koko seurueen hinta lisämaksuineen. Voit verrata sitä bussimatkaan syöttämällä summan kohtaan ”Oma kyytitarjous”."
-);
+export const torreviejaRideUrl = "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=alc_torrevieja_kyyti&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Falicante-airport-torrevieja";
 
 export const cartagenaTicket = offer(
   "https://tp.media/r?campaign_id=89&marker=770258&p=2074&sub_id=cartagena_teatteri&trs=617588&u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fcartagena-attractions-c267870%2Ftickets-for-museum-of-the-roman-theatre-of-cartagena-p1066782%2F",

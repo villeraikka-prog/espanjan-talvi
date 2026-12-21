@@ -1,7 +1,7 @@
 import { connection, journeyPrices, cents, ready, compare as compareAirport, routes as airportRoutes } from "../public/assets/airport-routes.mjs";
 import { seasons } from "../public/assets/weather-match.mjs";
 import { leaders, warmYear } from "./warm-year.mjs";
-import { compareTransfer } from "../public/assets/transfer.mjs";
+import { compareTransfer, leaveAt } from "../public/assets/transfer.mjs";
 import { swimStart } from "../public/assets/month-window.mjs";
 import { pairs, months as monthGuides, pairIds, routeFor as guideRouteFor } from "./holiday-choices.mjs";
 import "./check-partners.mjs";
@@ -435,6 +435,17 @@ for (const route of ["/servicio-aeropuerto-2/", "/linea/43", "/tiempos-de-espera
 {
   const ride = (opts = {}) => compareTransfer({ people: 2, ticket: "7", onward: "0", quote: "", night: false, ...opts });
   assert.equal(ride().bus, 1400);
+  assert.equal(ride({area:"la-mata",night:true}).taxi,7000);
+  assert.equal(ride({area:"la-mata",people:6,onward:"9,90"}).bus,5190);
+  assert.equal(ride({area:"orihuela-costa"}).taxi,8200);
+  for(const area of ["playa-del-cura","punta-prima","los-locos"]){
+    assert.equal(ride({area}).taxi,null);
+    assert.equal(ride({area}).pickup,null);
+    assert.equal(ride({area,quote:"25",onward:"14"}).difference,-300);
+  }
+  assert.equal(leaveAt("00:20",20,15),"edellisenä päivänä klo 23.45");
+  assert.equal(leaveAt("06:30",25,15),"klo 05.50");
+  assert.equal(leaveAt("07:15",-1,10),null);
   assert.equal(ride().taxi, 7200);
   assert.equal(ride({ night: true }).taxi, 7900);
   assert.equal(ride({ people: 5 }).taxi, null);

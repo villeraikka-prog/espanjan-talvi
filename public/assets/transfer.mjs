@@ -1,72 +1,153 @@
-// One-way totals in cents. Example fares reviewed 16 Dec 2026.
+// One-way totals in cents. See the operator links in the guide, reviewed 21 Dec 2026.
+const estimates={
+  keskusta:[7200,7900], "la-mata":[6300,7000], "orihuela-costa":[8200,9000]
+};
 export function cents(raw) {
-  const match = /^(\d{1,4})(?:[,.](\d{1,2}))?$/.exec(raw.trim());
-  return match ? Number(match[1]) * 100 + Number((match[2] || "").padEnd(2, "0")) : null;
+  const match=/^(\d{1,4})(?:[,.](\d{1,2}))?$/.exec(raw.trim());
+  return match ? Number(match[1])*100+Number((match[2]||"").padEnd(2,"0")) : null;
 }
 
-export function compareTransfer({people, ticket, onward, quote, night}) {
-  const passengers = Number(people);
-  const fares = {ticket: cents(ticket), onward: cents(onward), quote: quote.trim() ? cents(quote) : undefined};
-  const invalid = Object.keys(fares).filter(key => fares[key] === null || (key !== "onward" && fares[key] === 0));
-  if (!Number.isInteger(passengers) || passengers < 1 || passengers > 6) invalid.push("people");
-  if (invalid.length) return { invalid };
-  const bus = passengers * fares.ticket + fares.onward;
-  const pickup = fares.quote ?? (passengers <= 4 ? 6000 : 7500);
-  const taxi = passengers <= 4 ? (night ? 7900 : 7200) : null;
-  return { bus, taxi, pickup, custom: fares.quote !== undefined, passengers, difference: pickup - bus };
+export function compareTransfer({people,ticket,onward,quote,night,area="keskusta"}) {
+  const passengers=Number(people);
+  const fares={ticket:cents(ticket),onward:cents(onward),quote:quote.trim()?cents(quote):undefined};
+  const invalid=Object.keys(fares).filter(key=>fares[key]===null || (key!=="onward" && fares[key]===0));
+  if(!Number.isInteger(passengers)||passengers<1||passengers>6)invalid.push("people");
+  if(invalid.length)return {invalid};
+  const bus=passengers*fares.ticket+fares.onward;
+  const pickup=fares.quote??(["keskusta","la-mata"].includes(area)?(passengers<=4?6000:7500):null);
+  const taxi=passengers<=4?estimates[area]?.[night?1:0]??null:null;
+  return {bus,taxi,pickup,custom:fares.quote!==undefined,passengers,difference:pickup===null?null:pickup-bus};
 }
 
-const format = new Intl.NumberFormat("fi-FI",{style:"currency",currency:"EUR"});
-const money = value => format.format(value/100);
-
-export function transferText(result) {
-  const { bus, taxi, pickup, custom, passengers, difference } = result;
-  const price = total => total === null ? ["Pyydä arvio", "Varmista auton koko"] :
-    [money(total), money(Math.round(total/passengers))+" / henkilö"];
-  const kind = custom ? "Oma tarjous" : "Ennakkokyyti";
-  const verdict = difference === 0 ? "Bussimatka jatkokyyteineen ja ennakkokyyti maksavat saman verran." :
-    difference > 0 ? `Bussimatka on yhteensä ${money(difference)} ennakkokyytiä edullisempi.` :
-    `${kind} on koko seurueelle ${money(-difference)} bussivaihtoehtoa edullisempi.`;
-  return { bus: price(bus), taxi: price(taxi), pickup: price(pickup), kind, verdict };
+export function leaveAt(time,minutes,margin){
+  if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||![minutes,margin].every(n=>Number.isInteger(n)&&n>=0)||minutes>720||margin>180)return null;
+  const [h,m]=time.split(":").map(Number);
+  const raw=h*60+m-minutes-margin;
+  const at=(raw+1440)%1440;
+  return (raw<0?"edellisenä päivänä ":"")+"klo "+String(Math.floor(at/60)).padStart(2,"0")+"."+String(at%60).padStart(2,"0");
 }
 
-if (typeof document !== "undefined") {
-  const box = document.querySelector("#kuljetuslaskuri");
-  const field = name => box.querySelector("#fare-"+name);
-  const inputs = ["people","ticket","onward","quote"];
-  function refresh() {
-    const result = compareTransfer({
+const format=new Intl.NumberFormat("fi-FI",{style:"currency",currency:"EUR"});
+const money=value=>format.format(value/100);
+export function transferText({bus,taxi,pickup,custom,passengers,difference}){
+  const price=total=>total===null?["Pyydä hinta","Omalle osoitteelle"]:[money(total),money(Math.round(total/passengers))+" / henkilö"];
+  const kind=custom?"Oma tarjous":"Ennakkokyyti";
+  const delta=difference??(taxi===null?null:taxi-bus);
+  const name=difference!==null?(custom?"Tarjous":"Ennakkokyyti"):"Kenttätaksi";
+  const verdict=delta===null?"Syötä suoran kyydin hinta, niin näet koko seurueen hintaeron.":
+    delta===0?name+" ja bussimatka jatkokyyteineen maksavat yhtä paljon.":
+    name+" on koko seurueelle "+money(Math.abs(delta))+(delta>0?" kalliimpi":" edullisempi")+" kuin bussi jatkokyyteineen.";
+  return {bus:price(bus),taxi:price(taxi),pickup:price(pickup),kind,verdict};
+}
+
+if(typeof document!=="undefined"){
+  const box=document.querySelector("#kuljetuslaskuri");
+  const field=name=>box.querySelector("#fare-"+name);
+  const inputs=["people","ticket","onward","quote"];
+  const routes=[...box.querySelectorAll("[data-area]")];
+  const buttons=[...box.querySelectorAll("#maaranpaa nav a")];
+  const ads=box.querySelector("#area-rides");
+
+  const values=new Map();
+  let area;
+  function refresh(){
+    const result=compareTransfer({
       ...Object.fromEntries(inputs.map(key=>[key,field(key).value])),
-      night: field("time").value === "night",
+      night:field("time").value==="night",area
     });
-    for (const key of inputs) field(key).setAttribute("aria-invalid",String(!!result.invalid?.includes(key)));
-    const error = field("error");
-    field("results").hidden = !!result.invalid;
-    error.hidden = !result.invalid;
-    if (result.invalid) {
-      error.textContent = "Tarkista "+result.invalid.map(key=>field(key).labels[0].textContent).join(", ")+". Käytä enintään kahta desimaalia. Vain jatkokyyti voi olla 0 €.";
+    const pending=result.invalid?.length===1&&result.invalid[0]==="onward"&&!field("onward").value.trim();
+    for(const key of inputs)field(key).setAttribute("aria-invalid",String(!pending&&!!result.invalid?.includes(key)));
+    const error=field("error");
+    field("results").hidden=!!result.invalid;
+    const hint=field("pending");
+    hint.hidden=!pending;
+    if(pending){
+      error.hidden=true;
+      const base=Number(field("people").value)*cents(field("ticket").value);
+      hint.textContent="L40 koko seurueelle "+money(base)+". Lisää vielä matka asemalta perille euroina koko seurueelle. Jos kävelette, merkitse 0.";
       return;
     }
-    const text = transferText(result);
-    for (const key of ["bus","taxi","pickup"]) {
-      const row = box.querySelector('[data-fare="'+key+'"]');
-      row.querySelector("strong").textContent = text[key][0];
-      row.querySelector("small").textContent = text[key][1];
+    error.hidden=!result.invalid;
+    if(result.invalid){
+      error.textContent="Tarkista "+result.invalid.map(key=>field(key).labels[0].textContent).join(", ")+". Käytä enintään kahta desimaalia. Vain jatkokyyti voi olla 0 €.";
+      return;
     }
-    field("kind").textContent = text.kind;
-    field("verdict").textContent = text.verdict;
+    const text=transferText(result);
+    for(const key of ["bus","taxi","pickup"]){
+      const row=box.querySelector('[data-fare="'+key+'"]');
+      row.querySelector("strong").textContent=text[key][0];
+      row.querySelector("small").textContent=text[key][1];
+    }
+    field("kind").textContent=text.kind;
+    field("verdict").textContent=text.verdict;
   }
-  field("inputs").addEventListener("input",refresh);
-  field("reset").addEventListener("click",()=>{
-    for (const key of [...inputs,"time"]) {
-      const input = field(key);
-      if (input.tagName === "SELECT") input.selectedIndex = key === "people" ? 1 : 0;
-      else input.value = input.defaultValue;
+  function updateTime(){
+    const start=leaveAt(field("depart").value,field("minutes").valueAsNumber,field("margin").valueAsNumber);
+    field("start").textContent=start?"Lähde viimeistään "+start+". Jos jatkat paikallisbussilla, valitse riittävän aikainen vuoro.":"Anna bussin lähtöaika, matka (0–720 min) ja vara (0–180 min) kokonaisina minuutteina.";
+  }
+  const defaults=()=>[["keskusta","playa-del-cura"].includes(area)?"0":"","",""];
+  function select(index){
+    if(area)values.set(area,["onward","quote","minutes"].map(k=>field(k).value));
+    const {area:id,zone}=routes[index].dataset;
+    area=id;
+    routes.forEach((r,i)=>r.hidden=index!==i);
+    buttons.forEach((b,i)=>b.setAttribute("aria-current",String(index===i)));
+    const saved=values.get(area)??defaults();
+    ["onward","quote","minutes"].forEach((key,i)=>field(key).value=saved[i]);
+    field("time").disabled=!estimates[area]||Number(field("people").value)>4;
+    field("area").textContent=buttons[index].textContent+" · Kentältä majoitukseen";
+    field("note").textContent=zone==="lazenia"?"Kenttätaksin arvio La Zeniaan on 82 € päivällä ja 90 € yöllä. Cabo Roigiin arvio on 84 € päivällä ja 92 € yöllä. Syötä oman osoitteesi tarjous.":!estimates[area]?"Tälle alueelle ei ole vahvistettua osoitekohtaista taksiarviota. Pyydä hinta ennen vertailua.":area==="la-mata"?"La Matan kenttätaksiarvio on päivällä 63 € ja yöllä 70 €. Ennakkokyydin esimerkki on 60 € (1–4 henkeä) tai 75 € (5–6 henkeä).":"Hinnat ovat esimerkkejä. Tarkista kuljetuksen hinta osoitteellasi.";
+
+    for(const link of ads.querySelectorAll("[data-ride]"))link.hidden=link.dataset.ride!==zone;
+    ads.querySelector("#ride-note").textContent=zone==="lazenia"?"Haut koskevat vain La Zeniaa. Vaihda määränpää, jos yövyt muualla Orihuela Costalla.":"Vahvista tarkka osoite, auton koko ja hinta lisineen. Paluukyyti varataan erikseen.";
+    refresh();
+    updateTime();
+  }
+  function restore(){
+    select(Math.max(0,buttons.findIndex(b=>b.hash===location.hash)));
+  }
+  buttons.forEach((button,i)=>button.addEventListener("click",event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    select(i);
+    history.replaceState(history.state,"",button.hash);
+  }));
+  window.addEventListener("hashchange",()=>{
+    if(location.hash==="#fare-back")field("back").open=true;
+    if(buttons.some(b=>b.hash===location.hash)){restore();box.scrollIntoView()}
+  });
+  function clearGroup(){
+    field("quote").value="";
+    field("onward").value=defaults()[0];
+    for(const [id,saved] of values){
+      saved[0]=["keskusta","playa-del-cura"].includes(id)?"0":"";
+      saved[1]="";
     }
+  }
+  field("inputs").addEventListener("input",event=>{
+    if(event.target===field("people"))clearGroup();
+    field("time").disabled=!estimates[area]||Number(field("people").value)>4;
     refresh();
   });
-  window.addEventListener("pageshow",refresh);
-  refresh();
-  field("inputs").hidden = false;
-  field("fallback").hidden = true;
+  field("back").addEventListener("input",updateTime);
+  field("reset").addEventListener("click",()=>{
+    if(field("people").value!=="2")clearGroup();
+    field("people").value="2";
+    field("ticket").value="7";
+    field("onward").value=defaults()[0];
+    field("quote").value="";
+    field("time").value="day";
+    field("time").disabled=!estimates[area];
+    refresh();
+  });
+  restore();
+  field("inputs").hidden=ads.hidden=field("back").hidden=false;
+  field("fallback").hidden=true;
+  document.getElementById("back-jump").hidden=false;
+  window.addEventListener("pageshow",e=>{
+    if(location.hash==="#fare-back")field("back").open=true;
+    refresh();
+    updateTime();
+    if(!e.persisted&&buttons.some(b=>b.hash===location.hash))box.scrollIntoView();
+  });
 }

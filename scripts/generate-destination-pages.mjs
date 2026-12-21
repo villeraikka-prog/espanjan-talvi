@@ -572,7 +572,7 @@ function renderTravelGuide(record, guide) {
   const arrivalLink = record.id === "alicante"
     ? 'Jatkatko muualle? Tarkista ensin suora bussi <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Torreviejaan</a> tai <a href="/kohteet/benidorm/#alicantesta">Benidormiin</a>. '
     : record.id === "torrevieja"
-    ? '<a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Katso lentoasemabussin pysäkki ja paluumatka</a> tai <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/#kuljetuslaskuri">laske bussin ja taksin hinta</a>. '
+    ? '<a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Katso lentoasemabussin pysäkki ja paluumatka</a> tai <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/#kuljetuslaskuri">vertaa kuuden alueen jatkoyhteyksiä ja taksihintoja</a>. '
     : "";
   return `<section class="destination-profile-section" aria-labelledby="majoitusalueet">
         <div class="section-heading"><h2 id="majoitusalueet">Missä kannattaa majoittua?</h2></div>
@@ -685,7 +685,7 @@ function renderProfile(record) {
         ${renderImage(record.image, { eager: true })}
       </div>
       ${overview(record.id,map)}
-      ${leiPages[record.id] ?? ""}${record.id==="fuengirola"?fueGuide:""}${outing(record.id)}${dayGuide?.html ?? ""}${renderChoice(record)}
+      ${record.id==="orihuela-costa"?'<p class="rail-next"><a href="/artikkelit/alicanten-lentokentalta-torreviejaan/#kyyti-orihuela-costa">Alicanten kentältä La Zeniaan ja muualle Orihuela Costalle</a> · <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/#kyyti-punta-prima">Jatkomatka Punta Primaan</a></p>':""}${leiPages[record.id] ?? ""}${record.id==="fuengirola"?fueGuide:""}${outing(record.id)}${dayGuide?.html ?? ""}${renderChoice(record)}
       ${travelGuide ? renderTravelGuide(record, travelGuide) + "\n      " : dayGuide?.includesLodging ? "" : lodging(record.id,escapeHtml) + "\n      "}${renderAssessments(record)}
       ${renderHighlights(record)}
       ${renderClaims(record) ? `<section id="liikkuminen" class="destination-profile-section" aria-labelledby="${record.id}-daily-title"><div class="section-heading"><h2 id="${record.id}-daily-title">Liikkuminen ja arjen palvelut</h2><p>Miten pääset majapaikasta kauppaan ja keskustaan?</p></div><div class="destination-profile-claims">${renderClaims(record)}</div>${record.id === "calp" ? `<h3>Alicanten lentoasemalta Calpiin</h3><p>Katso <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">Aenan bussiyhteydet</a> kohdasta Airport-Calpe. Tarkista myös paluuvuoro ennen kuin ostat meno–paluulipun.</p>${calp_kyyti}` : ""}</section>` : ""}

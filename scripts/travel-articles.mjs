@@ -81,10 +81,10 @@ export const travelArticles = [
     slug: "alicanten-lentokentalta-torreviejaan",
     title: "Alicanten lentokentältä Torreviejaan",
     pageTitle: "Alicanten lentokentältä Torreviejaan – bussi ja taksin hinta",
-    description: "Vertaa L40-bussin, taksin ja ennakkokyydin hintaa Alicanten kentältä Torreviejaan. Tarkista pysäkki ja laske, ehditkö viimeiseen bussiin.",
+    description: "Laske bussin ja taksin hinta Alicanten lentokentältä Torreviejaan. Katso jatkoyhteydet La Mataan, Los Locosiin ja Orihuela Costalle sekä paluu kentälle.",
     topic: "Saapuminen · Alicante–Elche (ALC)",
-    lede: "Suora L40-bussi vie Alicanten lentokentältä Torreviejan keskustaan noin tunnissa. Bussilipun esimerkkihinta on 7 € hengeltä. Kentältä lähtevän taksin arvio on päivällä 72 € ja yöllä 79 € autolta.",
-    jumps: [["kuljetuslaskuri","Laske hinta"],["bussi-lyhyesti","Pysäkki"],["bussilla","Liput ja vuorot"],["taksi","Taksit"],["paluumatka","Paluubussi"]],
+    lede: "Suora L40-bussi vie Alicanten lentokentältä Torreviejan keskustaan noin tunnissa. Bussilipun esimerkkihinta on 7 € hengeltä. Taksin hinta-arvio keskustaan on päivällä 72 € ja yöllä 79 € autolta. La Mataan arvio on 63 € tai 70 €.",
+    jumps: [["kuljetuslaskuri","Valitse alue ja laske hinta"],["bussi-lyhyesti","Pysäkki"],["bussilla","Liput ja vuorot"],["taksi","Taksit"],["paluumatka","Paluubussi"]],
     quickGuide: transferGuide,
     sections: [
       {
@@ -107,12 +107,12 @@ export const travelArticles = [
         id: "asemalta-majoitukseen",
         heading: "Torreviejan bussiasemalta majoitukseen",
         html: `<p>Kaupungin ilmoittama jalankulkijoiden sisäänkäynti on <strong>Calle del Mar 40</strong>. Bussien sisäänajo on Calle Antonio Machadon puolella. <a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Mar+40%2C+Torrevieja">Avaa sisäänkäynti kartalla</a> ja katso <a href="/artikkelit/costa-blanca/#kartta-torrevieja-bussiasema">matka asemalta rannoille</a>. <a href="https://torrevieja.es/es/otros-lugares-interes/estacion-autobuses-torrevieja">Kaupungin asematiedoissa</a> mainitaan myös taksitolppa.</p>
-        <p>Jos majoitut keskustassa tai Playa del Curan tuntumassa, tarkista kävelyreitti ensin. Jos jatkat La Mataan, tarkista paikallisbussin 08 pysäkki, kulkusuunta ja viimeinen vuoro omalle matkapäivällesi. Jos odotus on pitkä tai laukkujen kanssa on hankala kävellä, tarkista taksin hinta. <a href="/artikkelit/torrevieja-majoitusalueet/">Vertaa Torreviejan majoitusalueita ilman autoa</a>.</p>`,
+        <p>Tarkista <a href="https://hola-torrevieja.avanzagrupo.com/hc/es-es/articles/53579882083732-Resumen-de-tarifas-actuales">kaupunkibussin kertahinta Avanzalta</a>. Kertalippu maksoi 1,65 € hinnastossa, joka oli voimassa 21.12.2026 asti. L02 on seutulinja, joten tarkista sen hinta erikseen. <a href="#maaranpaa">Katso kuuden alueen jatkoyhteydet</a>. <a href="/artikkelit/torrevieja-majoitusalueet/">Vertaa Torreviejan majoitusalueita ilman autoa</a>.</p>`,
       },
       {
         id: "taksi",
         heading: "Paljonko taksi Alicanten lentokentältä Torreviejaan maksaa?",
-        html: `<p><strong>Kenttätaksi.</strong> <a href="https://servitaxielx.com/reservar-taxi/">Servitaxi Elxin hinnastossa</a> Torreviejaan on 45 km. Hinta-arvio on 72 € klo 7–21 ja 79 € klo 21–7. <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/taxi.html">Aenan viralliset kenttätaksit</a> ovat Radio Taxi Elche ja Servitaxi Elx. Varmista lopullinen hinta lisineen kuljettajalta. Viidelle tai kuudelle matkustajalle laskuri ohjaa pyytämään erillisen arvion.</p>
+        html: `<p><strong>Kenttätaksi.</strong> <a href="https://servitaxielx.com/reservar-taxi/">Servitaxi Elxin hinnastossa</a> Torreviejan hinta-arvio on 72 € klo 7–21 ja 79 € klo 21–7. La Mataan vastaavat arviot ovat 63 € ja 70 €, La Zeniaan 82 € ja 90 €. Playa del Curan, Los Locosin ja Punta Priman tarkka hinta kannattaa pyytää osoitteen perusteella. <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/taxi.html">Aenan viralliset kenttätaksit</a> ovat Radio Taxi Elche ja Servitaxi Elx. Varmista lopullinen hinta lisineen kuljettajalta. Viidelle tai kuudelle matkustajalle laskuri ohjaa pyytämään erillisen arvion.</p>
         <p><strong>Ennakkoon varattu kyyti.</strong> <a href="https://radiotaxitorrevieja.com/tarifas/">Radio Taxi Torreviejan hinnat</a> keskustaan ja La Mataan ovat 60 € (1–4 matkustajaa) ja 75 € (5–6 matkustajaa). <a href="https://radiotaxitorrevieja.com/taxi-aeropuerto-torrevieja/">Yhtiö arvioi ajoajaksi noin 45 minuuttia</a>. Suora nouto säästää etenkin La Matassa yöpyvältä vaihdon Torreviejan keskustassa.</p>
         <p>Ilmoita lennon numero, osoite, matkustajamäärä ja laukkujen määrä. Sovi tarvittaessa lastenistuimesta tai esteettömästä autosta. Pyydä kirjallisesti kokonaishinta, tapaamispaikka ja tieto siitä, kuinka pitkään kuljettaja odottaa myöhästynyttä lentoa.</p>
         <p>Jos tarvitset autoa myös perillä, valitse noutopaikaksi Alicante–Elchen lentoasema (ALC). Tarkista vuokrahinnan lisäksi vakuuden määrä ja myöhäisen noudon ehdot. ${economyBookingsLink}.</p>`,
@@ -121,6 +121,7 @@ export const travelArticles = [
         id: "paluumatka",
         heading: "Paluubussi Torreviejasta Alicanten lentokentälle",
         html: `<p>Valitse <a href="https://regular.autobusing.com/venta?empresa=costa-azul&amp;locale=es">lippuhaussa</a> lähtöpaikaksi Torrevieja ja määränpääksi lentoasema. Lipun voi ostaa ennakkoon myös Torreviejan bussiasemalta. <a href="#asemalta-majoitukseen">Katso aseman sisäänkäynti</a>.</p>
+        <p>Vähennä L40:n lähtöajasta matka majoituksesta asemalle sekä vaihtoihin varaamasi aika. <a href="#fare-back" id="back-jump" hidden>Laske lähtöaika majoituksesta</a></p>
         <p><strong>Ehditkö aamulennolle?</strong> Jos sinun pitää olla kentällä klo 7, joulukuun esimerkkiaikataulun ensimmäinen arkibussi klo 6.30 ei ehdi perille ajoissa. Viikonloppuna ensimmäinen lähtö oli vasta klo 7. Tarkista oman vuorosi saapumisaika ja vertaa sitä lentoyhtiön ohjeeseen. Varaa tarvittaessa suora kyyti jo edellisiltana.</p>
         <p><strong>Tarvitsetko kyydin bussiasemalle?</strong> <a href="https://costazul.net/taxi-autobus-aeropuerto/">Costa Azulin Taxi-connect</a> on tarjolla vain kentälle päin, kun ostat bussilipun vähintään 48 tuntia etukäteen. Nouto keskustasta maksaa 10 € ja reuna-alueilta 16 €. Viikonloppuisin, pyhinä ja klo 22–6 hintoihin lisätään 10 %. Varmista noutoalue ja varausvahvistus ennen lähtöä.</p>
         <p><a href="/kohteet/torrevieja/">Torreviejan kohdeopas</a> · <a href="/espanja-ilman-autoa/">Espanja ilman autoa</a> · <a href="/budjetti/?kohde=torrevieja#budget-form">Laske Torreviejan kuukausibudjetti</a></p>
