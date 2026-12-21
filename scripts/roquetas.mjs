@@ -56,7 +56,7 @@ export const roquetas = {
         <a href="https://www.google.com/maps/search/?api=1&amp;query=36.719931%2C-2.643119">Näytä polun lähtöportti kartalla ↗</a>
       </article>
     </div>
-    <p class="small-note">Reittioppaat · <a href="https://marderutas.turismoroquetasdemar.es/paseos-junto-al-mar/">Kaupungin rantareitti</a> · <a href="https://www.juntadeandalucia.es/medioambiente/portal/documents/20151/64d28c45-fecd-950f-217b-32a8498079dc">Luontopolun kartta (PDF)</a></p>
+    <p class="small-note">Reittioppaat · <a href="https://turismoroquetasdemar.es/rutas/paseos-junto-al-mar/">Kaupungin rantareitti</a> · <a href="https://www.juntadeandalucia.es/medioambiente/portal/documents/20151/64d28c45-fecd-950f-217b-32a8498079dc">Luontopolun kartta (PDF)</a></p>
     <div class="roq-bus" id="m330"><h3>M-330-bussilla Almeríaan ja takaisin</h3>
       <p><strong>Almeríaan päin (Vuelta).</strong> Etsi aikataulusta Playa Serena – Paseo Golf, Urba – Hotel Sabinal tai Roquetas – Puerto. Almerían päätepysäkki on Estación Intermodal. Jos haluat jäädä matkan varrella Aguadulcen satamaan, valitse vuoro, jonka kohdalla on kellonaika sarakkeessa Puerto de Aguadulce.</p>
       <p><strong>Takaisin rannalle (Ida).</strong> Urbassa pysäkit ovat eri nimillä kuin menomatkalla. Tarkista Urba – Plaza Colón ja Urba – Mercadona. Playa Serena – Paseo Golf näkyy vain Almeríaan päin kulkevien vuorojen taulukossa.</p>

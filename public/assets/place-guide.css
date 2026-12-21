@@ -182,3 +182,17 @@ body .destination-profile-page .destination-profile-rent{max-width:100%}
 body .destination-profile-page .destination-profile-rent-value{margin:.5rem 0}
 @media(max-width:760px){body .destination-profile-page .place-rail summary{min-height:48px}}
 @media print{.guide-fold>summary{display:none}.trip-spend{background:none;color:#082d3b}.trip-spend a{color:inherit}}
+
+/* Local booking advice */
+.compare-nearby,.booking-check>div{display:flex;align-items:center;gap:.2rem 1rem;flex-wrap:wrap}
+.compare-nearby a,.booking-check a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;font-size:.95rem;line-height:1.35}
+.compare-nearby .pair-paths{display:contents}
+body .booking-check{margin-top:1.15rem;border:1px solid #b8d0c8;border-radius:.9rem;background:#edf5ef;scroll-margin-top:1rem}
+body .booking-check summary{cursor:pointer;padding:1rem 1.15rem;color:#103f44;font-weight:700;line-height:1.4}
+.booking-check ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin:0;padding:.6rem 1.25rem 1rem 2.45rem}
+.booking-check li{padding-left:.2rem;line-height:1.55;overflow-wrap:anywhere}
+.booking-check li::marker{font-weight:750;color:#175d59}
+.booking-check li strong{display:block;color:#093e43}
+.booking-check>div{margin:0 1.15rem;padding:.3rem 0;border-top:1px solid #c8dcd4}
+@media(max-width:800px){.booking-check ol{grid-template-columns:1fr;gap:.75rem}.booking-check>div{align-items:flex-start;flex-direction:column}}
+@media print{.booking-check ol{grid-template-columns:1fr}}

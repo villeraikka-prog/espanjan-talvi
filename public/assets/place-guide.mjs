@@ -115,10 +115,20 @@ for(const fold of document.querySelectorAll(".guide-fold"))fold.addEventListener
 revealGuide();
 const openedForPrint=[];
 window.addEventListener("beforeprint",()=>{
-  for(const fold of document.querySelectorAll(".guide-fold:not([open])")){
+  for(const fold of document.querySelectorAll(".guide-fold:not([open]),.booking-check:not([open])")){
     openedForPrint.push(fold);fold.open=true;
   }
 });
 window.addEventListener("afterprint",()=>{
   for(const fold of openedForPrint.splice(0))fold.open=false;
+});
+
+function openBookingNotes(){
+  const notes=document.getElementById("ennen-varausta");
+  if(notes&&location.hash==="#ennen-varausta") notes.open=true;
+}
+window.addEventListener("hashchange",openBookingNotes);
+openBookingNotes();
+document.addEventListener("click",event=>{
+  if(event.target.closest('a[href="#ennen-varausta"]'))document.getElementById("ennen-varausta").open=true;
 });

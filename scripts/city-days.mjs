@@ -106,7 +106,7 @@ export const cityDays = {
       </div>
       <details><summary>Real Casinon liput ja aukioloajat</summary>
         <p>Real Casino de Murcia on historiallinen seuratalo. Kuuden euron normaalilippuun sisältyy ääniopastus. Tavallinen vierailuaika on klo 10.30–19. Elokuussa aukioloajat muuttuvat.</p>
-        <p><a href="https://realcasinomurcia.com/visitas/">Tarkista vierailuajat ja hinnat</a> · <a href="https://turismodemurcia.es/es/ruta-de-la-catedral-a-alfonso-x">Murcian matkailutoimiston kävelyreitti</a></p>
+        <p><a href="https://realcasinomurcia.com/visitas/">Tarkista vierailuajat ja hinnat</a> · <a href="https://www.turismodemurcia.es/es/ruta-de-la-catedral-a-alfonso-x">Murcian matkailutoimiston kävelyreitti</a></p>
       </details>
       <details><summary>Mitä tilata Plaza de las Floresilla?</summary>
         <p>Kokeile aluksi <em>marineraa</em>. Rapean leipärenkaan päällä on majoneesipohjaista perunasalaattia ja suolattu sardellifilee. Jos haluat mukaasi jotain suolaista paluumatkalle, kysy leipomosta paikallista lihapiirakkaa nimeltä <em>pastel de carne</em>.</p>

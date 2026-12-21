@@ -1303,7 +1303,11 @@ for (const record of DESTINATION_RECORDS) {
   assert.equal((ratingSection.match(/destination-rating-star--half/g) || []).length, scoreRecord.assessments.filter(({ score }) => score % 1 === 0.5).length, `Half-stars must match the data model: ${record.id}`);
   assert.ok(!profileHtml.includes("Mitä kannattaa verrata?") && !profileHtml.includes("Mitä lähteistä dokumentoitu tarjonta kertoo?"), `Profile must not retain the generic V2 section headings: ${record.id}`);
   assert.ok(!profileHtml.includes("Lähteissä nimetyt muodot") && !profileHtml.includes("evidenceTypes"), `Profile must not describe source-count ratings: ${record.id}`);
-  const profileOrder = ["destination-profile-hero", "-fit-title", "destination-profile-context", 'id="majoitusalueet"', "destination-winter-highlights", "destination-assessment", "-daily-title", 'id="matkan-hinta"', `id="${record.id}-sources-title"`]
+  const booking = profileHtml.match(/<details class="booking-check"[\s\S]*?<\/details>/)?.[0] || "";
+  assert.equal((booking.match(/<li>/g)||[]).length,3,`Three local booking checks: ${record.id}`);
+  assert.ok(booking.includes('href="https://') && booking.includes('href="#majoitusalueet"'), `Missing booking references: ${record.id}`);
+  assert.ok(profileHtml.includes('href="/toimitusperiaatteet/#arviointiperusteet"'),record.id);
+  const profileOrder = ["destination-profile-hero", "-fit-title", 'id="ennen-varausta"', "destination-profile-context", 'id="majoitusalueet"', "destination-winter-highlights", "destination-assessment", "-daily-title", 'id="matkan-hinta"', `id="${record.id}-sources-title"`]
     .map((token) => profileHtml.indexOf(token));
   assert.ok(profileOrder.every((index) => index >= 0), `Profile must include each planned section: ${record.id}`);
   assert.deepEqual(profileOrder, [...profileOrder].sort((a, b) => a - b), `Profile sections must follow the requested reading order: ${record.id}`);

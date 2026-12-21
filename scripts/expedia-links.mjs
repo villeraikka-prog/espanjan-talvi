@@ -7,9 +7,9 @@ import { offer } from "./booking-choice.mjs";
 const locationTips = new Map([
   ["alicante", "Jos palaat myöhään C6-bussilla, katso kävelyreitti pysäkiltä ovelle. Santa Cruzin kujilla lyhyeenkin matkaan voi osua portaita."],
   ["benidorm", "Vertaa Levanten ja Ponienten hintoja samalla ateriapaketilla. Jos aiot syödä vanhassakaupungissa, laske mukaan myös kävelymatka illalliselta takaisin."],
-  ["calp", "Valitse ensin Arenal-Bol tai La Fossa. Tarkista sitten kartalta, pääsetkö rannalle suoraan vai kiertääkö reitti sataman kautta."],
+  ["calp", "Jos saavut autolla, kysy pysäköinnin viikkohinta sekä hotellilta että huoneiston vuokraajalta."],
   ["denia", "Jos lähdet aamulla lautalle, tarkista matka oikeaan terminaaliin. Les Marinesin rantamajoituksesta voi olla pitkä kävely satamaan."],
-  ["fuengirola", "Jos palaat illalla junalla, katso reitti lähimmältä asemalta. Torreblancassa kannattaa tarkistaa myös ylämäki, jos kuljet matkalaukun kanssa."],
+  ["fuengirola", "Vertaa viikon loppusummaa samalla alueella. Laske huoneistoon mukaan siivous ja hotelliin tarvitsemasi ateriat."],
   ["guardamar-del-segura", "Mittaa matka rannalle kulkureittiä pitkin. Dyynien takana sijaitsevasta majoituksesta lyhin tie rantaan voi kiertää puiston kautta."],
   ["javea-xabia", "Jos haluat uida aamuisin Arenalilla, tarkista majoituksen sijainti kartalta. Myös sataman ja vanhankaupungin osoitteissa voi lukea Xàbia."],
   ["malaga", "Jos jatkat aamulla junalla, vertaa María Zambranon lähistön hotelleja keskustan asuntoihin. Tarkista myös, voiko avaimet palauttaa ennen lähtöä."],
@@ -42,28 +42,28 @@ const adviceByCity = new Map([
     "Jos käyt iltaisin Río Nalónin ravintoloissa, vertaa kävelymatkaa sieltä Los Narejosin ja vanhan keskustan hotelleihin.",
   ]],
   ["vera", [
-    "Tarkista, lukeeko osoitteessa Vera Playa vai Vera Pueblo. Jos haluat uimaan kävellen, etsi hotelli rannikon puolelta ja katso reitti lähimmälle rantakäytävälle.",
+    "Rajaa hotellihaku kartalla omalle rannallesi. Varmista, onko allas käytössä lomaviikollasi.",
   ]],
   ["aguilas", [
     "Jos vietät aamun La Colonian rannalla ja illan Plaza de Españalla, katso hotellilta kävelymatka molempiin. Sataman toisella puolella olet jo Levanten rannalla.",
   ]],
   ["almerimar", [
-    "Tarkista, kummalla puolella venesatamaa hotelli on. Vastapäätä näkyvään ravintolaan voi joutua kiertämään satama-altaan ympäri.",
+    "Katso, mihin satama-altaaseen huoneesta on näkymä ja mille kadulle hotellin ovi avautuu.",
   ]],
   ["huelva", [
-    "Paseo de la Ría sopii iltakävelylle joen varrella. Jos aiot viettää päivän uimarannalla, tarkista hotellilta yhteys Punta Umbríaan.",
+    "Jos käyt usein Punta Umbríassa, vertaa hotellien sijaintia rannikkobussin lähtöpaikkaan.",
   ]],
   ["la-manga-del-mar-menor", [
     "Jos haluat käydä saman päivän aikana molemmilla rannoilla, tarkista hotellin kohdalta, mistä pääset Gran Vían yli ja rantaan asti.",
   ]],
   ["puerto-de-mazarron", [
-    "Tarkista kartalta, onko hotelli Puerto de Mazarrónin sataman lähellä vai sisämaassa Mazarrónin keskustassa. Rantakadulle pääset helpoimmin sataman puolelta.",
+    "Jos saavut myöhään, sovi avainten nouto ja anna kuljettajalle hotellin katuosoite sataman nimen sijaan.",
   ]],
   ["cadiz", [
-    "Jos saavut autolla La Viñaan, selvitä etukäteen, missä hotellin pysäköintipaikka on ja mitä se maksaa. Vertaa kokonaishintaa Playa de la Victorian hotelleihin.",
+    "Lisää La Viñan hotellihintaan pysäköinti ja vertaa summaa La Victorian majoituksiin.",
   ]],
   ["valencia", [
-    "Jos haluat yhdistää rantapäivät ja illat vanhassakaupungissa, tarkista paluuyhteys Ciutat Vellasta El Cabanyaliin siihen aikaan, jolloin lähtisit illalliselta.",
+    "Vertaa saman viikon hintoja El Cabanyalissa ja Ciutat Vellassa. Lisää arvioon matkat rannalle tai keskustaan.",
   ]],
 ]);
 

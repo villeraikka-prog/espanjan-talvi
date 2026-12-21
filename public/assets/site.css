@@ -1435,3 +1435,8 @@ main .table-tip{font-size:.9rem;color:#305d59;font-weight:600;margin:.55rem 0}
 }
 @media(prefers-reduced-motion:reduce){html:focus-within,html{scroll-behavior:auto!important}}
 @media print{.result-hop,.table-tip{display:none!important}}
+
+.rating-guide{padding:1rem;background:#edf5ef;border-radius:.85rem;scroll-margin-top:5rem}
+.rating-guide summary{font-weight:700;cursor:pointer;padding:.4rem 0}
+.rating-guide dt{font-weight:700;margin-top:1rem}
+.rating-guide dd{margin:.25rem 0;max-width:70ch}

@@ -62,7 +62,7 @@ export function overview(record, map, assessments, first) {
       <a href="#yleiskuva">Alku</a><a href="#${id}-context-title">Sää</a><a href="#majoitusalueet">Majoitus</a><a href="#${visit}">Tekemistä</a>
       <a href="#liikkuminen">Liikkuminen</a><a href="${chart}">Kartta</a><a href="#matkan-hinta">Hinnat</a>
       <details class="place-more"><summary>Lisää</summary><div>
-        <a href="#hyvat-ja-huonot-puolet">Kenelle kohde sopii?</a>
+        <a href="#ennen-varausta">Ennen varausta</a>
         <a href="#liikkuminen">Liikkuminen</a><a href="${chart}">Kartta</a>
         <a href="#matkan-hinta">Matkan hinta</a><a href="#${id}-assessment-title">Arviot</a>
         <a href="#${id}-sources-title">Lähteet</a><a href="/minne-espanjaan/#oma-matka">Oma matka</a>
@@ -73,7 +73,7 @@ export function overview(record, map, assessments, first) {
 export function costs(id) {
   return `<section class="trip-spend" id="matkan-hinta" aria-labelledby="spend-title">
     <div><h2 id="spend-title">Mitä matka maksaa?</h2>
-    <p>${rides[id]}</p><p>Laske ensin viikon liikkumiskulut. Voit siirtää ne suoraan lomabudjettiin ja lisätä lennot, majoituksen ja ruokailut.</p></div>
+    <p>${rides[id]}</p><p>Voit siirtää viikon liikkumiskulut lomabudjettiin.</p></div>
     <div><a href="/espanja-ilman-autoa/?kohde=${id}#autottomuustesti">Vertaa autoa ja julkista liikennettä</a>
     <a href="/budjetti/?kohde=${id}#lomabudjetti">Laske koko loman hinta</a>
     <a href="/budjetti/?kohde=${id}#budget-form">Arvioi talven kustannukset</a></div></section>`;
@@ -92,7 +92,7 @@ export function actions(id, links, map, extras) {
   return `<div class="profile-actions">${main.replace(' class="profile-link"', '').replace('<a ', '<a class="profile-link" ')}${second}<a href="#${id}-context-title">Sää ja meri</a></div>
     <div class="place-tools" data-save-place="${id}"><details><summary>Oppaan sisältö</summary>
       ${local.join("")}${second.includes("#liikkuminen") ? "" : '<a href="#liikkuminen">Liikkuminen</a>'}${map ? `<a href="${map}">Pysäkit kartalla</a>` : ""}
-      <a href="#hyvat-ja-huonot-puolet">Hyvät ja huonot puolet</a>
+      <a href="#hyvat-ja-huonot-puolet">Kenelle kohde sopii?</a><a href="#ennen-varausta">Ennen varausta</a>
       <a href="#kuukausivertailu">Vertaa kuukausia</a>
       <a href="#matkan-hinta">Matkan hinta</a>${extras}
     </details></div>`;
