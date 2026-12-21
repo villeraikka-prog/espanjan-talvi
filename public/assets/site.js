@@ -50,3 +50,44 @@ function countPartner(event) {
 }
 document.addEventListener("click", countPartner);
 document.addEventListener("auxclick", countPartner);
+
+
+// Only show scroll guidance for tables that actually overflow.
+if ("ResizeObserver" in window) {
+  for (const wrap of document.querySelectorAll("main .table-wrap, main .comparison-table-wrap")) {
+    const table = wrap.querySelector("table");
+    if (!table) continue;
+    const hint = document.createElement("p");
+    hint.className = "table-tip";
+    hint.textContent = "Vieritä taulukkoa sivusuunnassa ↔";
+    hint.hidden = true;
+    wrap.before(hint);
+    const focusable = wrap.hasAttribute("tabindex");
+    function edges() {
+      const room = wrap.scrollWidth - wrap.clientWidth;
+      const active = wrap.clientWidth > 0 && room > 2;
+      if (!focusable && active) wrap.tabIndex = 0;
+      else if (!focusable) wrap.removeAttribute("tabindex");
+      hint.hidden = !active;
+      wrap.classList.toggle("edge-next", active && wrap.scrollLeft < room - 2);
+    }
+    const observer = new ResizeObserver(edges);
+    observer.observe(wrap);
+    observer.observe(table);
+    wrap.addEventListener("scroll", edges, {passive:true});
+  }
+}
+for (const [formId, resultId, label] of [
+  ["budget-form","budget-result","Katso talven kustannukset"],
+  ["air-form","air-results","Vertaa kuljetusten hintoja"]
+]) {
+  const form = document.getElementById(formId);
+  const target = document.getElementById(resultId);
+  if (!form || !target || form.querySelector('a[href="#'+resultId+'"]')) continue;
+  const jump = document.createElement("a");
+  jump.href = "#"+resultId;
+  jump.className = "result-hop";
+  jump.textContent = label;
+  target.tabIndex = -1;
+  form.prepend(jump);
+}

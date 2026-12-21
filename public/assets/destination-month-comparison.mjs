@@ -19,6 +19,8 @@ if (comparison) {
 
   const quick = document.getElementById("quick-month");
   if (quick) {
+    quick.replaceChildren();
+    quick.disabled=false;
     for (const option of pickers[0].options) quick.add(option.cloneNode(true));
     quick.addEventListener("change", () => {
       pickers[0].value = quick.value;

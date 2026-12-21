@@ -21,7 +21,7 @@ const guides = {
     }
   ],
   "/kohteet/almeria/": [
-    "hyvat-ja-huonot-puolet",
+    "matkan-hinta",
     "Päivä Cabo de Gatassa",
     "Jos lähdet merelle, tarkista lähtöranta ja paluukyyti. Retken hinta ei välttämättä sisällä kuljetusta Almerían keskustasta.",
     {
@@ -141,7 +141,7 @@ const guides = {
     }
   ],
   "/kohteet/malaga/": [
-    "hyvat-ja-huonot-puolet",
+    "matkan-hinta",
     "Kahdella pyörällä rannikolle",
     "Vertaa noutopaikkaa omaan reittiisi. Kysy pyörän lukosta tai tarkista skootterin ajokorttivaatimus ja mahdollisen toisen kypärän hinta.",
     {
@@ -158,7 +158,7 @@ const guides = {
     }
   ],
   "/kohteet/calp/": [
-    "hyvat-ja-huonot-puolet",
+    "matkan-hinta",
     "Pyörä päiväksi Calpiin",
     "Jos aiot ajaa rantaa pidemmälle, tarkista vaihteet ja sähköpyörän akun kesto. Vertaa myös noutopaikan etäisyyttä omalta rannaltasi.",
     {
@@ -166,7 +166,7 @@ const guides = {
     }
   ],
   "/kohteet/benidorm/": [
-    "hyvat-ja-huonot-puolet",
+    "matkan-hinta",
     "Viimeinen päivä Benidormissa",
     "Jos luovutat huoneen aamulla, kysy ensin hotellin säilytyksestä. Avenida de Europan seudulla voit jättää laukut lähelle lähtöpaikkaasi, jos bussi kulkee sitä kautta.",
     {
@@ -174,7 +174,7 @@ const guides = {
     }
   ],
   "/kohteet/cartagena/": [
-    "hyvat-ja-huonot-puolet",
+    "matkan-hinta",
     "Satamakävely ennen junaa",
     "Tarkista säilytyspisteen osoite ja varaa noutoon aikaa. Aseman lähellä oleva piste voi sijaita erillisessä liikkeessä.",
     {
@@ -190,7 +190,7 @@ const guides = {
     }
   ],
   "/kohteet/cadiz/": [
-    "hyvat-ja-huonot-puolet",
+    "matkan-hinta",
     "Vielä kierros ennen junan lähtöä",
     "Jos palaat vanhastakaupungista asemalle, jätä laukut matkan varrelle. Tarkista kävelymatka säilytyspisteestä laiturille.",
     {
@@ -198,7 +198,7 @@ const guides = {
     }
   ],
   "/kohteet/orihuela-costa/": [
-    "hyvat-ja-huonot-puolet",
+    "matkan-hinta",
     "Tarvitsetko auton koko viikoksi?",
     "Laske mukaan pysäköinti ja vertaa viikon vuokraa muutaman retkipäivän hintaan. Tarkista, onko nouto lentoasemalla vai Alicanten keskustassa.",
     {
@@ -263,7 +263,7 @@ const guides = {
     }
   ],
   "/kohteet/huelva/": [
-    "hyvat-ja-huonot-puolet",
+    "matkan-hinta",
     "Retkipäivä Huelvan ulkopuolella",
     "Jos lennät Sevillaan, vertaa auton noutoa jo kentältä siihen, että vuokraat auton vasta Huelvassa. Tarkista mahdollinen maksu palautuksesta eri paikkaan.",
     {
@@ -271,7 +271,7 @@ const guides = {
     }
   ],
   "/kohteet/roquetas-de-mar/": [
-    "hyvat-ja-huonot-puolet",
+    "matkan-hinta",
     "Lentoasemalta oikealle rannalle",
     "Syötä hotellin osoite jo hintahakuun. Roquetasin keskustaan päättyvä kyyti voi jättää pitkän matkan Playa Serenaan.",
     {
@@ -279,7 +279,7 @@ const guides = {
     }
   ],
   "/kohteet/almerimar/": [
-    "hyvat-ja-huonot-puolet",
+    "matkan-hinta",
     "Kyyti suoraan venesatamaan",
     "Jos yövyt satamassa, anna kuljettajalle majoituksen osoite El Ejidon keskustan sijaan. Varaussivu on espanjaksi.",
     {
@@ -287,7 +287,7 @@ const guides = {
     }
   ],
   "/kohteet/vera/": [
-    "hyvat-ja-huonot-puolet",
+    "matkan-hinta",
     "Veraan vai Vera Playalle?",
     "Valitse määränpää majoituksen osoitteen mukaan. Tarkista erityisesti, että tarjous ulottuu rannikolle asti, jos yövyt Vera Playalla.",
     {
@@ -295,7 +295,7 @@ const guides = {
     }
   ],
   "/kohteet/puerto-de-mazarron/": [
-    "hyvat-ja-huonot-puolet",
+    "matkan-hinta",
     "Varmista lähtöpaikka paluupäiväksi",
     "Valitse noutopaikaksi Puerto de Mazarrón, jos lähdet satamasta. Tarkista lentoaseman nimi ja sovittu lähtöaika varausvahvistuksesta.",
     {
@@ -303,7 +303,7 @@ const guides = {
     }
   ],
   "/kohteet/aguilas/": [
-    "hyvat-ja-huonot-puolet",
+    "matkan-hinta",
     "Jos saavut Corveran kautta",
     "Hae kyytiä suoraan majoitukseesi Águilasissa. Jos vertaat hintaa bussilippuihin, laske mukaan myös matka asemalta perille.",
     {
@@ -337,7 +337,7 @@ const guides = {
     }
   ],
   "/kohteet/fuengirola/": [
-    "hyvat-ja-huonot-puolet",
+    "matkan-hinta",
     "Ehditkö illan junaan?",
     "Vertaa Helsingistä lähtevien lentojen saapumisaikoja C1-junan aikatauluun. Myöhäisen lennon säästö voi kulua taksiin.",
     {
@@ -345,7 +345,7 @@ const guides = {
     }
   ],
   "/kohteet/valencia/": [
-    "hyvat-ja-huonot-puolet",
+    "matkan-hinta",
     "Aamuksi vai illaksi Valenciaan?",
     "Laske, mihin aikaan pääset perille majoitukseen. Tarkista vaihdollisella matkalla, pitääkö laukut noutaa välillä itse.",
     {

@@ -14,17 +14,17 @@ export default {
     "Expedia"
   ],
   "/kohteet/torrevieja/": [
+    "Kiwitaxi",
     "Expedia",
     "Interhome",
-    "BikesBooking",
-    "Kiwitaxi"
+    "BikesBooking"
   ],
   "/kohteet/fuengirola/": [
     "Expedia",
-    "BikesBooking",
     "Interhome",
     "Kiwitaxi",
     "Tiqets",
+    "BikesBooking",
     "Kiwi.com"
   ],
   "/kohteet/benidorm/": [
@@ -35,11 +35,11 @@ export default {
     "Radical Storage"
   ],
   "/kohteet/alicante/": [
+    "Kiwitaxi",
     "Expedia",
     "Interhome",
     "Radical Storage",
-    "BikesBooking",
-    "Kiwitaxi"
+    "BikesBooking"
   ],
   "/kohteet/orihuela-costa/": [
     "Expedia",
@@ -47,22 +47,22 @@ export default {
     "Auto Europe"
   ],
   "/kohteet/guardamar-del-segura/": [
+    "Kiwitaxi",
     "Expedia",
     "Interhome",
-    "Kiwi.com",
-    "Kiwitaxi"
+    "Kiwi.com"
   ],
   "/kohteet/denia/": [
+    "Kiwitaxi",
     "Expedia",
     "Interhome",
-    "Kiwi.com",
-    "Kiwitaxi"
+    "Kiwi.com"
   ],
   "/kohteet/javea-xabia/": [
+    "Kiwitaxi",
     "Expedia",
     "Interhome",
-    "Kiwi.com",
-    "Kiwitaxi"
+    "Kiwi.com"
   ],
   "/kohteet/calp/": [
     "Expedia",
@@ -71,21 +71,21 @@ export default {
     "BikesBooking"
   ],
   "/kohteet/cartagena/": [
-    "Tiqets",
     "Expedia",
+    "Tiqets",
     "Radical Storage"
   ],
   "/kohteet/los-alcazares/": [
-    "Expedia",
-    "Kiwitaxi"
+    "Kiwitaxi",
+    "Expedia"
   ],
   "/kohteet/san-pedro-del-pinatar/": [
-    "Expedia",
-    "Kiwitaxi"
+    "Kiwitaxi",
+    "Expedia"
   ],
   "/kohteet/la-manga-del-mar-menor/": [
-    "Expedia",
-    "Kiwitaxi"
+    "Kiwitaxi",
+    "Expedia"
   ],
   "/kohteet/puerto-de-mazarron/": [
     "Expedia",
@@ -96,9 +96,9 @@ export default {
     "Kiwitaxi"
   ],
   "/kohteet/almeria/": [
+    "Expedia",
     "Kiwi.com",
     "Kiwitaxi",
-    "Expedia",
     "Tiqets"
   ],
   "/kohteet/roquetas-de-mar/": [
@@ -106,9 +106,9 @@ export default {
     "Kiwitaxi"
   ],
   "/kohteet/almerimar/": [
+    "Expedia",
     "Kiwi.com",
     "EconomyBookings",
-    "Expedia",
     "Kiwitaxi"
   ],
   "/kohteet/vera/": [
@@ -116,23 +116,23 @@ export default {
     "Kiwitaxi"
   ],
   "/kohteet/malaga/": [
-    "Tiqets",
     "Expedia",
     "Interhome",
+    "Tiqets",
     "Radical Storage",
     "BikesBooking"
   ],
   "/kohteet/valencia/": [
-    "Tiqets",
     "Expedia",
+    "Tiqets",
     "Radical Storage",
     "Kiwi.com"
   ],
   "/kohteet/murcia/": [
+    "Kiwitaxi",
     "Tiqets",
     "Expedia",
-    "Radical Storage",
-    "Kiwitaxi"
+    "Radical Storage"
   ],
   "/kohteet/cadiz/": [
     "Tiqets",
@@ -331,95 +331,95 @@ export const events = {
   "/kohteet/|Expedia|eo-dir-cartagena": ["hotelli","Hotellit valituissa kohteissa"],
   "/kohteet/|Expedia|eo-dir-murcia": ["hotelli","Hotellit valituissa kohteissa"],
   "/kohteet/|Expedia|eo-dir-torrevieja": ["hotelli","Hotellit valituissa kohteissa"],
+  "/kohteet/torrevieja/|Kiwitaxi|eo_torre": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
   "/kohteet/torrevieja/|Expedia|eo-torrevieja": ["hotelli","Hotelli vai loma-asunto?"],
   "/kohteet/torrevieja/|Interhome|kohde-torrevieja": ["loma-asunto","Hotelli vai loma-asunto?"],
   "/kohteet/torrevieja/|BikesBooking|eo_b_torrevieja_tor": ["pyörä tai skootteri","Kokeile pyörää ennen pitkää vuokraa"],
-  "/kohteet/torrevieja/|Kiwitaxi|eo_torre": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
+  "/kohteet/fuengirola/|Expedia|eo-fuengirola": ["hotelli","Hotelli vai loma-asunto?"],
+  "/kohteet/fuengirola/|Interhome|kohde-fuengirola": ["loma-asunto","Hotelli vai loma-asunto?"],
+  "/kohteet/fuengirola/|Kiwitaxi|agp_fuengirola": ["kenttäkyyti","Lentoasemalta perille"],
+  "/kohteet/fuengirola/|Tiqets|fue_bioparc": ["nähtävyys","Fuengirolan nähtävyydet ja päiväretket"],
   "/kohteet/fuengirola/|Expedia|eo-fue-centro": ["hotelli","Fuengirola · C1-asema"],
   "/kohteet/fuengirola/|Expedia|eo-fue-boliches": ["hotelli","Los Boliches · C1-asema"],
   "/kohteet/fuengirola/|Expedia|eo-fue-torreblanca": ["hotelli","Torreblanca · C1-asema"],
   "/kohteet/fuengirola/|Expedia|eo-fue-carvajal": ["hotelli","Carvajal · C1-asema"],
   "/kohteet/fuengirola/|BikesBooking|eo_fue_bike": ["pyörä tai skootteri","Pyörällä Fuengirolassa"],
-  "/kohteet/fuengirola/|Expedia|eo-fuengirola": ["hotelli","Hotelli vai loma-asunto?"],
-  "/kohteet/fuengirola/|Interhome|kohde-fuengirola": ["loma-asunto","Hotelli vai loma-asunto?"],
-  "/kohteet/fuengirola/|Kiwitaxi|agp_fuengirola": ["kenttäkyyti","Lentoasemalta perille"],
-  "/kohteet/fuengirola/|Tiqets|fue_bioparc": ["nähtävyys","Fuengirolan nähtävyydet ja päiväretket"],
   "/kohteet/fuengirola/|Kiwi.com|eo_c_fuengirola_agpair": ["lento","Ehditkö illan junaan?"],
   "/kohteet/benidorm/|Tiqets|paiva_benidorm": ["nähtävyys","Eläinpuisto omassa tahdissa"],
   "/kohteet/benidorm/|Expedia|eo-benidorm": ["hotelli","Hotelli vai loma-asunto?"],
   "/kohteet/benidorm/|Interhome|kohde-benidorm": ["loma-asunto","Hotelli vai loma-asunto?"],
   "/kohteet/benidorm/|Kiwitaxi|ben_kyyti": ["kenttäkyyti","Alicanten keskustasta ratikalla"],
   "/kohteet/benidorm/|Radical Storage|eo_b_benidorm_ben": ["laukkusäilytys","Viimeinen päivä Benidormissa"],
+  "/kohteet/alicante/|Kiwitaxi|eo_via": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
   "/kohteet/alicante/|Expedia|eo-alicante": ["hotelli","Hotelli vai loma-asunto?"],
   "/kohteet/alicante/|Interhome|kohde-alicante": ["loma-asunto","Hotelli vai loma-asunto?"],
   "/kohteet/alicante/|Radical Storage|eo_alc": ["laukkusäilytys","Jos huone ei ole vielä valmis"],
   "/kohteet/alicante/|BikesBooking|eo_b_alicante_alc": ["pyörä tai skootteri","Pyörällä vai skootterilla?"],
   "/kohteet/alicante/|BikesBooking|eo_b_alicante_scoot": ["pyörä tai skootteri","Pyörällä vai skootterilla?"],
-  "/kohteet/alicante/|Kiwitaxi|eo_via": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
   "/kohteet/orihuela-costa/|Expedia|eo-orihuela-costa": ["hotelli","Hotelli vai loma-asunto?"],
   "/kohteet/orihuela-costa/|Interhome|kohde-orihuela-costa": ["loma-asunto","Hotelli vai loma-asunto?"],
   "/kohteet/orihuela-costa/|Auto Europe|eo_b_orihuelacos_alccar": ["auto","Tarvitsetko auton koko viikoksi?"],
+  "/kohteet/guardamar-del-segura/|Kiwitaxi|eo_guardamar_del_segura": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
   "/kohteet/guardamar-del-segura/|Expedia|eo-guardamar-del-segura": ["hotelli","Hotelli vai loma-asunto?"],
   "/kohteet/guardamar-del-segura/|Interhome|kohde-guardamar-del-segura": ["loma-asunto","Hotelli vai loma-asunto?"],
   "/kohteet/guardamar-del-segura/|Kiwi.com|eo_c_guardamardelsegu_alcair": ["lento","Ehtiikö lennolta jatkoyhteyteen?"],
-  "/kohteet/guardamar-del-segura/|Kiwitaxi|eo_guardamar_del_segura": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
+  "/kohteet/denia/|Kiwitaxi|eo_denia": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
   "/kohteet/denia/|Expedia|eo-denia": ["hotelli","Hotelli vai loma-asunto?"],
   "/kohteet/denia/|Interhome|kohde-denia": ["loma-asunto","Hotelli vai loma-asunto?"],
   "/kohteet/denia/|Kiwi.com|eo_c_denia_alcair": ["lento","Vertaa kahta tulokenttää"],
   "/kohteet/denia/|Kiwi.com|eo_c_denia_vlcair": ["lento","Vertaa kahta tulokenttää"],
-  "/kohteet/denia/|Kiwitaxi|eo_denia": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
+  "/kohteet/javea-xabia/|Kiwitaxi|eo_javea": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
   "/kohteet/javea-xabia/|Expedia|eo-javea-xabia": ["hotelli","Hotelli vai loma-asunto?"],
   "/kohteet/javea-xabia/|Interhome|kohde-javea-xabia": ["loma-asunto","Hotelli vai loma-asunto?"],
   "/kohteet/javea-xabia/|Kiwi.com|eo_c_javeaxabia_vlcair": ["lento","Lento ja jatkomatka Jáveaan"],
   "/kohteet/javea-xabia/|Kiwi.com|eo_c_javeaxabia_alcair": ["lento","Lento ja jatkomatka Jáveaan"],
-  "/kohteet/javea-xabia/|Kiwitaxi|eo_javea": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
   "/kohteet/calp/|Expedia|eo-calp": ["hotelli","Hotelli vai loma-asunto?"],
   "/kohteet/calp/|Interhome|kohde-calp": ["loma-asunto","Hotelli vai loma-asunto?"],
   "/kohteet/calp/|Kiwitaxi|calp_kyyti": ["kenttäkyyti","Alicanten lentoasemalta Calpiin"],
   "/kohteet/calp/|BikesBooking|eo_b_calp_cal": ["pyörä tai skootteri","Pyörä päiväksi Calpiin"],
+  "/kohteet/cartagena/|Expedia|eo-cartagena": ["hotelli","Asemien ympäristö"],
   "/kohteet/cartagena/|Tiqets|paiva_cartagena": ["nähtävyys","Roomalainen teatteri ja vanhakaupunkiTeatterista roomalaisiin kylpylöihin"],
   "/kohteet/cartagena/|Tiqets|cartagena_teatteri": ["nähtävyys","Milloin museot ovat auki?"],
-  "/kohteet/cartagena/|Expedia|eo-cartagena": ["hotelli","Asemien ympäristö"],
   "/kohteet/cartagena/|Radical Storage|eo_b_cartagena_car": ["laukkusäilytys","Satamakävely ennen junaa"],
-  "/kohteet/los-alcazares/|Expedia|eo-los": ["hotelli","Río Nalón"],
   "/kohteet/los-alcazares/|Kiwitaxi|eo_los_alcazares": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
-  "/kohteet/san-pedro-del-pinatar/|Expedia|eo-pinatar": ["hotelli","Las Salinasin suunta"],
+  "/kohteet/los-alcazares/|Expedia|eo-los": ["hotelli","Río Nalón"],
   "/kohteet/san-pedro-del-pinatar/|Kiwitaxi|eo_san_pedro_del_pinatar": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
-  "/kohteet/la-manga-del-mar-menor/|Expedia|eo-manga": ["hotelli","3 Tomás Maestren satama ↗"],
+  "/kohteet/san-pedro-del-pinatar/|Expedia|eo-pinatar": ["hotelli","Las Salinasin suunta"],
   "/kohteet/la-manga-del-mar-menor/|Kiwitaxi|eo_la_manga": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
+  "/kohteet/la-manga-del-mar-menor/|Expedia|eo-manga": ["hotelli","3 Tomás Maestren satama ↗"],
   "/kohteet/puerto-de-mazarron/|Expedia|eo-puerto": ["hotelli","El Rihuete"],
   "/kohteet/puerto-de-mazarron/|Kiwitaxi|eo_c_puertodemazarron_maz": ["kenttäkyyti","Varmista lähtöpaikka paluupäiväksi"],
   "/kohteet/aguilas/|Expedia|eo-aguilas": ["hotelli","La Colonia"],
   "/kohteet/aguilas/|Kiwitaxi|eo_c_aguilas_cor": ["kenttäkyyti","Jos saavut Corveran kautta"],
+  "/kohteet/almeria/|Expedia|eo-almeria": ["hotelli","Estación Intermodal"],
   "/kohteet/almeria/|Kiwi.com|eo_lei_fly_city": ["lento","Lentokentältä keskustaan"],
   "/kohteet/almeria/|Kiwitaxi|eo_lei_ride_city": ["kenttäkyyti","Lentokentältä keskustaan"],
-  "/kohteet/almeria/|Expedia|eo-almeria": ["hotelli","Estación Intermodal"],
   "/kohteet/almeria/|Tiqets|eo_a_almeria_gata": ["nähtävyys","Päivä Cabo de Gatassa"],
   "/kohteet/roquetas-de-mar/|Expedia|eo-roquetas": ["hotelli","4Playa Serena"],
   "/kohteet/roquetas-de-mar/|Kiwitaxi|eo_c_roquetasdemar_roqu": ["kenttäkyyti","Lentoasemalta oikealle rannalle"],
+  "/kohteet/almerimar/|Expedia|eo-almerimar": ["hotelli","Playa Levante"],
   "/kohteet/almerimar/|Kiwi.com|eo_lei_fly_port": ["lento","Miten Almerimariin pääsee Suomesta?"],
   "/kohteet/almerimar/|EconomyBookings|eo_lei_car_port": ["auto","Miten Almerimariin pääsee Suomesta?"],
-  "/kohteet/almerimar/|Expedia|eo-almerimar": ["hotelli","Playa Levante"],
   "/kohteet/almerimar/|Kiwitaxi|eo_c_almerimar_mar": ["kenttäkyyti","Kyyti suoraan venesatamaan"],
   "/kohteet/vera/|Expedia|eo-vera": ["hotelli","Vera Playa"],
   "/kohteet/vera/|Kiwitaxi|eo_c_vera_lei": ["kenttäkyyti","Veraan vai Vera Playalle?"],
-  "/kohteet/malaga/|Tiqets|paiva_pompidou": ["nähtävyys","Picasso-museo ja kahvitaukoPicasson kotikaupungista sataman taiteeseen"],
-  "/kohteet/malaga/|Tiqets|eo_malaga_alcazaba": ["nähtävyys","Milloin pääsee maksutta?"],
   "/kohteet/malaga/|Expedia|eo-malaga": ["hotelli","Hotelli vai loma-asunto?"],
   "/kohteet/malaga/|Interhome|kohde-malaga": ["loma-asunto","Hotelli vai loma-asunto?"],
   "/kohteet/malaga/|Tiqets|malaga_picasso": ["nähtävyys","Mitä tehdä 2–3 päivässä?"],
   "/kohteet/malaga/|Radical Storage|eo_zam": ["laukkusäilytys","Jos huone ei ole vielä valmis"],
+  "/kohteet/malaga/|Tiqets|paiva_pompidou": ["nähtävyys","Picasso-museo ja kahvitaukoPicasson kotikaupungista sataman taiteeseen"],
+  "/kohteet/malaga/|Tiqets|eo_malaga_alcazaba": ["nähtävyys","Milloin pääsee maksutta?"],
   "/kohteet/malaga/|BikesBooking|eo_b_malaga_agp": ["pyörä tai skootteri","Kahdella pyörällä rannikolle"],
   "/kohteet/malaga/|BikesBooking|eo_b_malaga_scootm": ["pyörä tai skootteri","Kahdella pyörällä rannikolle"],
-  "/kohteet/valencia/|Tiqets|paiva_valencia": ["nähtävyys","Kokeita ja arkkitehtuuria"],
   "/kohteet/valencia/|Expedia|eo-valencia": ["hotelli","El Cabanyal ja Malva-rosa"],
   "/kohteet/valencia/|Tiqets|vlc_ocean": ["nähtävyys","Mitä tehdä 2–3 päivässä?"],
   "/kohteet/valencia/|Radical Storage|eo_nord": ["laukkusäilytys","Jos huone ei ole vielä valmis"],
+  "/kohteet/valencia/|Tiqets|paiva_valencia": ["nähtävyys","Kokeita ja arkkitehtuuria"],
   "/kohteet/valencia/|Kiwi.com|eo_c_valencia_vlcair": ["lento","Aamuksi vai illaksi Valenciaan?"],
+  "/kohteet/murcia/|Kiwitaxi|eo_murcia": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
   "/kohteet/murcia/|Tiqets|eo_zoomurcia": ["nähtävyys","Lisäpäivä lasten kanssa"],
   "/kohteet/murcia/|Expedia|eo-murcia": ["hotelli","Segurajoen varsi ja Malecón"],
   "/kohteet/murcia/|Radical Storage|eo_b_murcia_mur": ["laukkusäilytys","Ilman laukkuja vanhaankaupunkiin"],
-  "/kohteet/murcia/|Kiwitaxi|eo_murcia": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
   "/kohteet/cadiz/|Tiqets|eo_buscadiz": ["nähtävyys","Cádiz bussin kyydissä"],
   "/kohteet/cadiz/|Expedia|eo-cadiz": ["hotelli","Playa de la Victoria"],
   "/kohteet/cadiz/|Radical Storage|eo_b_cadiz_cad": ["laukkusäilytys","Vielä kierros ennen junan lähtöä"],

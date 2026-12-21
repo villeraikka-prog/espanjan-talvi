@@ -104,3 +104,81 @@ body .destination-profile-page :is(#majoitusalueet, #liikkuminen, #yleiskuva, [i
 }
 @media(max-height:450px), (max-width:305px) { .place-rail { position:static; flex-wrap:wrap } }
 @media print { .place-rail,.place-tools,.profile-actions { display:none!important } }
+
+/* Compact guide masthead and in-page navigation */
+body .destination-profile-hero.page-hero{align-items:center}
+body .destination-profile-hero .destination-profile-heading{padding:0;background:none}
+body .destination-profile-hero .lede{max-width:49ch;line-height:1.55}
+body .destination-profile-hero h1{font-size:clamp(2.35rem,4vw,4rem);line-height:1.08;text-wrap:balance}
+body .destination-profile-hero .eyebrow{letter-spacing:.025em}
+body .destination-profile-hero .destination-profile-photo img{aspect-ratio:16/9}
+.month-strip{grid-template-columns:10rem 1fr 1.24fr;gap:.45rem 1rem}
+.month-strip .place-facts{grid-template-columns:.94fr 1.2fr 1.2fr}
+.place-facts dd span{font:500 .9rem system-ui;color:#355d58}
+.month-strip .place-facts dd{white-space:nowrap}
+.place-facts div:last-child dd{font:650 clamp(.93rem,1.35vw,1.1rem)/2 system-ui}
+.month-strip small{margin-top:.25rem}
+.place-rail{box-shadow:0 6px 12px -12px #092d3980}
+.place-rail>a{padding:.25rem clamp(.35rem,1.5vw,1.4rem)}
+.place-more{display:none;position:relative}
+.place-more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:center;gap:.25rem;font-weight:650;color:#0c4e51}
+.place-more summary::after{content:"";width:.38rem;height:.38rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px}
+.place-more[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.place-more div{position:absolute;right:0;top:100%;width:min(17rem,85vw);background:#fffefa;border:1px solid #b7cdc5;border-radius:0 0 .85rem .85rem;box-shadow:0 .8rem 1.5rem #082d3b20;max-height:68dvh;overflow:auto}
+.place-more div a{justify-content:start;padding:.55rem 1rem;border-bottom:1px solid #dfe7df;min-height:46px;font-size:1rem}
+body #hyvat-ja-huonot-puolet{margin:1.6rem 0 1rem;padding:0;border:0;background:none;box-shadow:none}
+body #hyvat-ja-huonot-puolet .section-heading{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+body #hyvat-ja-huonot-puolet .destination-fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0}
+body #hyvat-ja-huonot-puolet article{border:0;border-radius:0;border-inline-start:4px solid #20746b;background:none;padding:.2rem 1rem;box-shadow:none}
+body #hyvat-ja-huonot-puolet article+article{border-color:#dc964c}
+body #hyvat-ja-huonot-puolet h3{color:#0b4144;font:700 1rem/1.35 system-ui;margin:0 0 .35rem}
+body #hyvat-ja-huonot-puolet p{margin:0;line-height:1.55}
+.guide-fold{margin:1.35rem 0;border-block:1px solid #b1c9c1}
+.guide-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;color:#104c51;padding:.95rem .35rem;font:650 1.05rem/1.45 system-ui}
+.guide-fold>summary::after{content:"+";font:500 1.6rem/1 Georgia}
+.guide-fold[open]>summary::after{content:"−"}
+.guide-fold>summary:hover{background:#edf4ee}
+body .guide-fold .destination-profile-section{margin:0 0 1.3rem}
+.trip-spend{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:1.5rem;margin:2rem 0 1rem;padding:clamp(1rem,3vw,2rem);background:#0b3941;border-radius:1rem;color:#fffefa}
+body .trip-spend :is(h2,p){color:inherit;margin:0}
+body .trip-spend p{margin-top:.65rem;line-height:1.55}
+.trip-spend a{display:flex;align-items:center;min-height:46px;padding:.65rem 1rem;border:1px solid #89aba8;color:white;border-radius:.65rem;text-decoration:none;font-weight:650}
+.trip-spend a+a{margin-top:.55rem}
+.trip-spend a:nth-child(2){background:#ffd38b;color:#082d3b}
+.trip-spend a:hover{color:#082d3b;background:white}
+body .destination-profile-page>.destination-profile-rent{margin:1rem 0;padding:1.25rem;background:#edf3ed;border-radius:1rem}
+@media(max-width:980px){
+ .month-strip{grid-template-columns:1fr 1.2fr}
+ .month-strip label,.month-strip small{grid-column:1/-1}
+ .month-strip label{display:flex;align-items:center;gap:1rem}
+ .month-strip select{width:min(55%,14rem)}
+}
+@media(max-width:760px){
+ .month-strip{grid-template-columns:1fr;gap:.65rem}
+ .month-strip .place-facts{padding-top:.6rem;border-top:1px solid #b2cdc6}
+ .place-facts dt{font-size:clamp(.72rem,3.35vw,.9rem)}
+ .place-facts div:last-child dd{font-size:clamp(.8rem,3.5vw,1.05rem)}
+ .place-rail>a:nth-of-type(n+5){display:none}
+ .place-more{display:block;flex:auto;font-size:clamp(.8rem,3.55vw,1rem)}
+ .place-rail>a{font-size:clamp(.8rem,3.55vw,1rem);padding:.2rem .12rem}
+ body #hyvat-ja-huonot-puolet .destination-fit-grid,.trip-spend{grid-template-columns:minmax(0,1fr)}
+ body #hyvat-ja-huonot-puolet article{padding:.1rem .75rem}
+ body .destination-profile-hero.page-hero{display:flex;flex-direction:column;align-items:stretch;padding:0;gap:0;overflow:hidden}
+ body .destination-profile-hero .destination-profile-photo{order:-1;margin:0;position:relative;width:100%}
+ body .destination-profile-hero .destination-profile-photo img{height:clamp(155px,48vw,305px);border-radius:0}
+ body .destination-profile-hero .destination-profile-photo figcaption{margin:0;padding:0}
+ body .destination-profile-photo details:not([open]) summary{position:absolute;right:.45rem;bottom:.4rem;background:#082d3bde;border-radius:.45rem;color:white;padding:.35rem .65rem;font-size:.78rem}
+ body .destination-profile-photo details[open]{padding:.55rem 1rem}
+ body .destination-profile-hero .destination-profile-heading{padding:1rem}
+ body .destination-profile-hero .lede{font-size:1rem;margin-top:.7rem}
+ body .destination-profile-hero h1{font-size:clamp(2rem,8vw,2.7rem)}
+ body .destination-profile-hero .eyebrow{font-size:.87rem}
+}
+@media(max-width:360px){.month-strip{padding-inline:.6rem}.place-rail>a,.place-more{font-size:.77rem}}
+
+
+body .destination-profile-page #hyvat-ja-huonot-puolet{scroll-margin-top:1rem}
+body .destination-profile-page .destination-profile-rent{max-width:100%}
+body .destination-profile-page .destination-profile-rent-value{margin:.5rem 0}
+@media(max-width:760px){body .destination-profile-page .place-rail summary{min-height:48px}}
+@media print{.guide-fold>summary{display:none}.trip-spend{background:none;color:#082d3b}.trip-spend a{color:inherit}}

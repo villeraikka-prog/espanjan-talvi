@@ -35,20 +35,49 @@ export const leads = {
   "roquetas-de-mar":"Aguadulcessa voit päättää rantapäivän illalliseen venesatamassa. Playa Serenasta kävelet kohti luonnonsuojelualuetta, Urbasta pääset bussilla Almeríaan.",
 };
 
-export function overview(id, map) {
+import {DESTINATION_AIRPORTS} from "../public/assets/elinkustannukset.mjs";
+import {normalizeRentalPlaceName} from "../public/assets/rental-index.mjs";
+const visits={
+  alicante:"paivaohjelma",malaga:"paivaohjelma",fuengirola:"paivaohjelma",valencia:"paivaohjelma",cartagena:"paivaohjelma",
+  benidorm:"paivaohjelma",aguilas:"rannat",denia:"linna","puerto-de-mazarron":"rannat",
+  almeria:"kaupunkipaiva",almerimar:"satamakavely",cadiz:"cadiz-paivassa",murcia:"murcia-paivassa",
+  "san-pedro-del-pinatar":"nahtavyydet","javea-xabia":"nahtavyydet",torrevieja:"suolajarvi","la-manga-del-mar-menor":"mar-menor"
+};
+export function overview(record, map, assessments, first) {
+  const {id,name}=record;
+  const airport=DESTINATION_AIRPORTS.get(normalizeRentalPlaceName(id==="alicante"?"Alicante / Alacant":name));
+  if(!airport)throw new Error(name);
+  const rating=k=>assessments.find(a=>a.categoryId===k).score.toLocaleString("fi-FI");
+  const visit=visits[id]||id+"-highlights-title";
+  const chart=id==="fuengirola"?"#fuengirola-kartta":map||"/kohteet/#kartta";
   if (!rides[id]) throw new Error("Missing local travel note for " + id);
   const lagoon = ["los-alcazares","san-pedro-del-pinatar","la-manga-del-mar-menor"].includes(id);
-  return `<div class="month-strip" hidden>
-      <label for="quick-month">Matkakuukausi<select id="quick-month"></select></label>
-      <dl aria-live="polite" aria-atomic="true">${["Päivän ylin",lagoon ? "Välimeri" : "Merivesi","Sade / kk"].map((label,i)=>`<div><dt>${label}</dt><dd data-reading="${["high","sea","rain"][i]}"></dd></div>`).join("")}</dl>
-      <p><a href="#liikkuminen">Ilman autoa</a> · ${rides[id]}</p>
-      <small><a href="#kuukausivertailu">Pitkän ajan keskiarvot ja lähteet</a>${lagoon ? " · Merilämpötila koskee avomerta. Laguunin lämpötila voi poiketa siitä." : id === "murcia" ? " · Merilämpötila koskee lähirannikkoa." : ""}</small>
+  return `<div class="month-strip">
+      <label for="quick-month">Matkakuukausi<select id="quick-month" disabled><option>${first.name}</option></select></label>
+      <dl aria-live="polite" aria-atomic="true">${["Päivän ylin",lagoon ? "Välimeri" : "Merivesi","Sade / kk"].map((label,i)=>`<div><dt>${label}</dt><dd data-reading="${["high","sea","rain"][i]}">${first.values[[1,5,3][i]]}</dd></div>`).join("")}</dl>
+      <dl class="place-facts"><div><dt>Käveltävyys</dt><dd>${rating("walkability")}<span>/5</span></dd></div><div><dt>Joukkoliikenne</dt><dd>${rating("public-transport")}<span>/5</span></dd></div><div><dt>${airport.length>1?"Lentoasemat":"Lentoasema"}</dt><dd>${airport.join(" / ")}</dd></div></dl>
+      <small><a href="#kuukausivertailu">Pitkän ajan keskiarvot</a> · <a href="#${id}-assessment-title">Arvioiden perusteet</a>${lagoon ? " · Merilämpötila koskee avomerta. Laguunin lämpötila voi poiketa siitä." : id === "murcia" ? " · Merilämpötila koskee lähirannikkoa." : ""}</small>
     </div>
     <nav class="place-rail" aria-label="Kohdeoppaan osiot">
-      <a href="#yleiskuva">Alku</a><a href="#majoitusalueet">Majoitus</a><a href="#${id}-context-title">Sää</a><a href="#liikkuminen">Liikkuminen</a><a href="${id==="fuengirola"?"#fuengirola-kartta":map || "/kohteet/#kartta"}">Kartta</a>
+      <a href="#yleiskuva">Alku</a><a href="#${id}-context-title">Sää</a><a href="#majoitusalueet">Majoitus</a><a href="#${visit}">Tekemistä</a>
+      <a href="#liikkuminen">Liikkuminen</a><a href="${chart}">Kartta</a><a href="#matkan-hinta">Hinnat</a>
+      <details class="place-more"><summary>Lisää</summary><div>
+        <a href="#hyvat-ja-huonot-puolet">Kenelle kohde sopii?</a>
+        <a href="#liikkuminen">Liikkuminen</a><a href="${chart}">Kartta</a>
+        <a href="#matkan-hinta">Matkan hinta</a><a href="#${id}-assessment-title">Arviot</a>
+        <a href="#${id}-sources-title">Lähteet</a><a href="/minne-espanjaan/#oma-matka">Oma matka</a>
+      </div></details>
     </nav>`;
 }
 
+export function costs(id) {
+  return `<section class="trip-spend" id="matkan-hinta" aria-labelledby="spend-title">
+    <div><h2 id="spend-title">Mitä matka maksaa?</h2>
+    <p>${rides[id]}</p><p>Laske ensin viikon liikkumiskulut. Voit siirtää ne suoraan lomabudjettiin ja lisätä lennot, majoituksen ja ruokailut.</p></div>
+    <div><a href="/espanja-ilman-autoa/?kohde=${id}#autottomuustesti">Vertaa autoa ja julkista liikennettä</a>
+    <a href="/budjetti/?kohde=${id}#lomabudjetti">Laske koko loman hinta</a>
+    <a href="/budjetti/?kohde=${id}#budget-form">Arvioi talven kustannukset</a></div></section>`;
+}
 export function actions(id, links, map, extras) {
   const local = links?.match(/<a [^>]+>.*?<\/a>/g) ?? [];
   if (id === "cartagena") local.push('<a href="#cartagena-paivassa">Päiväretki · 3 tai 6 h</a>');
@@ -65,6 +94,6 @@ export function actions(id, links, map, extras) {
       ${local.join("")}${second.includes("#liikkuminen") ? "" : '<a href="#liikkuminen">Liikkuminen</a>'}${map ? `<a href="${map}">Pysäkit kartalla</a>` : ""}
       <a href="#hyvat-ja-huonot-puolet">Hyvät ja huonot puolet</a>
       <a href="#kuukausivertailu">Vertaa kuukausia</a>
-      <a href="/budjetti/?kohde=${id}#budget-form">Laske budjetti</a>${extras}
+      <a href="#matkan-hinta">Matkan hinta</a>${extras}
     </details></div>`;
 }

@@ -63,6 +63,7 @@ function highlight() {
   frame = null;
   let active = stops[0], top = -Infinity;
   for (const item of stops) {
+    if (!item.section.getClientRects().length) continue;
     const y = item.section.getBoundingClientRect().top;
     if (y < rail.offsetHeight + 110 && y > top) {
       top = y;
@@ -81,3 +82,43 @@ window.addEventListener("scroll", queue, {passive:true});
 window.addEventListener("resize", queue);
 window.addEventListener("load", queue);
 queue();
+
+const more=rail.querySelector(".place-more");
+if(more){
+document.addEventListener("click",event=>{
+  if(!more.contains(event.target)||event.target.closest("a"))more.open=false;
+});
+more.addEventListener("keydown",event=>{
+  if(event.key==="Escape"){
+    more.open=false;
+    more.querySelector("summary").focus();
+  }
+});
+more.addEventListener("focusout",event=>{
+  if(event.relatedTarget&&!more.contains(event.relatedTarget))more.open=false;
+});
+}
+function revealGuide(){
+  const target=document.getElementById(location.hash.slice(1));
+  const fold=target?.closest(".guide-fold");
+  if(fold&&!fold.open){
+    fold.open=true;
+    requestAnimationFrame(()=>target.scrollIntoView());
+  }
+}
+window.addEventListener("hashchange",revealGuide);
+document.addEventListener("click",event=>{
+  const link=event.target.closest('a[href^="#"]');
+  if(link&&link.hash===location.hash)revealGuide();
+});
+for(const fold of document.querySelectorAll(".guide-fold"))fold.addEventListener("toggle",queue);
+revealGuide();
+const openedForPrint=[];
+window.addEventListener("beforeprint",()=>{
+  for(const fold of document.querySelectorAll(".guide-fold:not([open])")){
+    openedForPrint.push(fold);fold.open=true;
+  }
+});
+window.addEventListener("afterprint",()=>{
+  for(const fold of openedForPrint.splice(0))fold.open=false;
+});
