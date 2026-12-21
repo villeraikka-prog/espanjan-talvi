@@ -71,7 +71,7 @@ export function week(month) {
     <div class="week-tip"><strong>Ennen varausta</strong> ${p.tip}</div>
     <nav aria-label="Suunnittele lomaviikko">${next("kentta","/artikkelit/"+p.route[0]+"/",p.route[1])}${next("alue","/kohteet/"+p.city+"/?kuukausi="+month+"#majoitusalueet",p.area)}${next("retki",...p.outing)}</nav>
     <div class="trip-booking week-prices"><h3>Vertaa viikon hintaa</h3>
-    <p>Hae lennot ja majoitus samoille päiville. Laske mukaan myös matkatavaramaksut ja kenttämatkat molempiin suuntiin.</p>
-    <div>${ad(flights[month],"Kiwi.com","Lennot Helsingistä "+p.airport)}${ad(hotel.href,"Expedia",hotel.label)}</div><p><a href="/budjetti/?kohde=${p.city}#lomabudjetti">Laske viikon lomabudjetti →</a></p></div>
+    <p>${({1:"Vertaa Málagan keskustan huoneita samoilla päivillä. Jos lento saapuu myöhään, tarkista myös viimeinen C1-juna.",2:"Hae huonetta koko seurueelle. Kysy hotellilta ennen varausta, onko allas lämmitetty juuri hiihtolomaviikollanne.",3:"Vertaa Alicanten hotelleja kävelyreitin varrelta. Lisää lentohintaan tarvitsemasi matkatavarat.",5:"Vertaa touko- ja kesäkuun hintoja yhtä pitkälle matkalle. Lisää Alicanten lentoasemalta bussimatkat Torreviejaan ja takaisin."})[month]}</p>
+    <div>${ad(flights[month],"Kiwi.com","Lennot Helsingistä "+p.airport)}${ad(hotel.href,"Expedia",hotel.label)}</div><p><a href="/budjetti/?kohde=${p.city}#lomabudjetti">Laske viikon lomabudjetti →</a> · <a href="/espanja-ilman-autoa/?kohde=${p.city}#autottomuustesti">Kannattaako auto vuokrata viikoksi?</a></p></div>
   </section>`;
 }

@@ -52,11 +52,9 @@ export function wishes(month) {
       : ["alicante","torrevieja","Vertaa samojen öiden kokonaishintaa. Lisää Torreviejan tarjoukseen matkat lentoasemalta ja takaisin. Alicantessa keskustamajoitus voi säästää päivittäiset rantakyydit."],
   ];
   return `<section class="trip-wishes" aria-labelledby="wish-title" id="lomatoive">
-    <div><p class="eyebrow">Kohdevinkit</p><h2 id="wish-title">Mitä toivot lomaltasi?</h2>
-    <p>Valitse toive ja vertaa kahta kohdetta. Luvut ovat pitkän ajan keskiarvoja.</p>
-    <a href="/artikkelit/milloin-espanjaan/?kohde=kaikki&amp;kk=${month}#saakalenteri">Vertaa koko vuoden säätä →</a></div>
-    <div>${pairs.map(([a,b,copy],i)=>{
-      const action = i===4 ? '<a href="/budjetti/">Laske matkan hinta →</a>' : i===3 ? '<a href="/espanja-ilman-autoa/">Vertaa kulkuyhteyksiä →</a>' : `<a href="/?kuukausi=${month}&amp;kohteet=${a},${b}#comparison-results">Vertaa näitä kohteita →</a>`;
+    ${monthAnswer(month)}
+    <div><h3>Valitse loma toiveidesi mukaan</h3>${pairs.map(([a,b,copy],i)=>{
+      const action = i===4 ? '<a href="/budjetti/#lomabudjetti">Laske matkan hinta →</a>' : i===3 ? `<a href="/espanja-ilman-autoa/?kohde=${a}#autottomuustesti">Laske viikon liikkumiskulut · ${trips.find(d=>d.id===a).name} →</a>` : `<a href="/?kuukausi=${month}&amp;kohteet=${a},${b}#comparison-results">Vertaa näitä kohteita →</a>`;
       return `<details name="lomatoive"><summary>${headings[i]}</summary>
         <div class="wish-content">${[a,b].map(id=>{
           const place = trips.find(t=>t.id===id);
@@ -65,4 +63,38 @@ export function wishes(month) {
           return `<div><a href="/kohteet/${id}/?kuukausi=${month}${family?"#retki-1":""}">${place.name}${family?" lasten kanssa":""}</a><span>Päivä ${fmt(high)} °C · ${i===1?"meri "+fmt(sea):"yö "+fmt(low)} °C</span></div>`;
         }).join("")}<p>${copy}</p>${action}</div></details>`;
     }).join("")}</div></section>`;
+}
+
+// Count each station once. Sea cells can be shared and inland towns are excluded.
+const questions = {
+  1:["Missä tammikuun päivät ovat lämpimimmät?","Alicante sopii aurinkoisena päivänä rantakävelylle. Jos lähdet ulos jo aamulla, vertaa myös Cádizin leutoja öitä.","#lomaviikko","Viikko Málagassa ilman autoa"],
+  2:["Missä Espanjassa on lämpimintä helmikuussa?","Murcia on sisämaassa. Jos haluat hiihtolomalla rannalle ja junaretkille, valitse Fuengirola ja tarkista hotellin altaan talviaukiolo.","#lomaviikko","Viikon ohjelma Fuengirolassa"],
+  3:["Missä maaliskuussa on jo 20 astetta?","Murciassa ja Huelvassa päivän ylin ylittää keskimäärin 20 astetta. Meri lämpenee ilmaa hitaammin.","#lomaviikko","Kävelyloma Alicantessa"],
+  4:["Missä merivesi on lämpimintä huhtikuussa?","Cádizin edustalla meri on vertailun lämpimin. Jos uit mieluiten vähintään 20-asteisessa vedessä, tarkista, milloin raja ylittyy omassa kohteessasi.","#matka-aika","Valitse oma uintilämpötilasi"],
+  5:["Missä toukokuussa tarkenee rannalla?","Torreviejassa päivän ylin on keskimäärin 23,8 °C. Jos toivot vähintään 20-asteista merivettä, vertaa toukokuuta kesäkuuhun.","#torrevieja-toukokuussa","Torreviejan sää ja rannat"],
+  6:["Missä kesäkuussa on lämmin uimavesi?","Alicanten edustalla meriveden keskiarvo ylittää 20 astetta. Málagassa päivät ovat lähes yhtä lämpimiä, mutta merivesi on viileämpää.","#matka-aika","Vertaa kesäkuuta heinäkuuhun"],
+  9:["Missä meri on vielä lämmin syyskuussa?","Costa Blancalla merivesi on lämmintä vielä syyskuussa. Jos matkasi osuu kuun vaihteeseen, katso myös lokakuun keskiarvot.","#matka-aika","Syyskuu vai lokakuu?"]
+};
+export function extremes(month) {
+  const stations=new Map();
+  for(const place of trips)stations.set(place.station,place.year[month-1][0]);
+  const air=Math.max(...stations.values());
+  const warm=[...stations].filter(([,n])=>n===air).map(([name])=>name.split(" / ")[0]);
+  const coast=trips.filter(t=>!["murcia","huelva"].includes(t.id));
+  const sea=Math.max(...coast.map(t=>t.year[month-1][2]));
+  const beaches=coast.filter(t=>t.year[month-1][2]===sea);
+  return {air,warm,sea,beaches,count:stations.size,coastCount:coast.length};
+}
+function monthAnswer(month) {
+  const {air,warm,sea,beaches,count,coastCount}=extremes(month);
+  const [heading,advice,url,cta]=questions[month];
+  const row=(title,value,where)=>`<div><dt>${title}</dt><dd><strong>${fmt(value)} °C</strong> ${where}</dd></div>`;
+  return `<div class="season-answer"><h2 id="wish-title">${heading}</h2>
+    <p class="season-scope">Manner-Espanja · vertailun korkeimmat keskiarvot</p>
+    <dl>${row("Päivän ylin",air,warm.join(" ja "))}${row("Merivesi",sea,beaches.map(d=>d.name).join(", "))}</dl>
+    <p>${advice} <a href="${url}">${cta} →</a></p>
+    <details class="season-basis"><summary>Miten luvut on valittu?</summary>
+    <p>Vertasimme ${count} sääaseman mittauksia ja ${coastCount} rannikkokohteen meriveden lämpötiloja. Ilman lämpötila on päivän ylimpien lukemien keskiarvo. Yksi asema voi edustaa useita kohteita. Murcian asema on sisämaassa.</p>
+    <p>Merivesi kuvaa avomerta, myös Mar Menorin kohdalla. Kanariansaaret ja Baleaarit jäävät vertailun ulkopuolelle. Oman lomaviikon sää voi poiketa keskiarvosta.</p>
+    <a href="/artikkelit/milloin-espanjaan/?kohde=kaikki&amp;kk=${month}#saakalenteri">Vuosikalenteri</a> · <a href="/artikkelit/milloin-espanjaan/#lampotiedot">Lähteet ja vertailun rajat</a></details></div>`;
 }

@@ -14,6 +14,10 @@ export function swimStart(place, threshold) {
 export function monthWindow(place, month) {
   const values = [-1, 0, 1].map(offset => place.year[(month + offset + 11) % 12]);
   const difference = Math.round((values[2][2] - values[1][2]) * 10) / 10;
+  const delta=(i,unit)=> {
+    const n=Math.round((values[2][i]-values[1][i])*10)/10;
+    return (n>0?"+":"")+number(n)+" "+unit;
+  };
   const following = monthNames[month % 12] + "kuussa";
   const current = monthNames[month - 1].toLowerCase() + "kuussa";
   const sea = difference === 0
@@ -23,6 +27,7 @@ export function monthWindow(place, month) {
     cells: ["Päivä", "Yö", "Meri", "Sade"].map((label, i) =>
       [label, ...values.map(row => number(row[i]) + (i === 3 ? " mm" : " °C"))]),
     sea,
+    change: `${following} verrattuna ${monthNames[month-1].toLowerCase()}kuuhun · päivän ylin ${delta(0,"°C")}, yön alin ${delta(1,"°C")}, sademäärä ${delta(3,"mm")}.`,
     source: `Ilma ja sade: ${place.station} (${place.period}). Merivesi: ${place.water} (1991–2020).`,
     href: `/kohteet/${place.id}/?kuukausi=${month}&vertaa=${month % 12 + 1}#kuukausivertailu`,
   };
@@ -43,6 +48,8 @@ if (typeof document !== "undefined") {
     box.querySelector("[data-window-link]").href = data.href;
     box.querySelector("[data-window-link]").textContent = place.name + " · koko vuosi ja lähteet →";
     box.querySelector("[data-window-sea]").textContent = data.sea;
+    const change=box.querySelector("[data-window-change]");
+    if(change)change.textContent=data.change;
     if (limit) box.querySelector("[data-swim-result]").textContent = swimStart(place, Number(limit.value));
   }
   if (limit) {

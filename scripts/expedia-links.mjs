@@ -39,7 +39,7 @@ const adviceByCity = new Map([
     "Jos saavut junalla, tarkista kävelyreitti Murcia del Carmenin asemalta hotellille. Katedraalin lähelle majoittuessasi ylität Segurajoen.",
   ]],
   ["los-alcazares", [
-    "Jos käyt iltaisin Río Nalónin ravintoloissa, vertaa kävelymatkaa sieltä Los Narejosin ja vanhan keskustan hotelleihin.",
+    "Etsi hotellin sisäänkäynti kartalta. Jos varaat huoneen merinäköalalla, tarkista myös reitti lähimmälle uimarannalle.",
   ]],
   ["vera", [
     "Rajaa hotellihaku kartalla omalle rannallesi. Varmista, onko allas käytössä lomaviikollasi.",

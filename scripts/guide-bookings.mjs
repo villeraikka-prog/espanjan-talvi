@@ -7,7 +7,7 @@ const transfers = {
   "guardamar-del-segura":["guardamar_del_segura","Guardamar del Seguraan","Jos majoitut keskustan ulkopuolella, vertaa suoraa kyytiä bussimatkaan ja viimeiseen taksiosuuteen."],
   denia:["denia","Déniaan","Vertaa Alicanten ja Valencian lentoasemien yhteyksiä ennen lentojen varaamista. Alla oleva haku lähtee Alicantesta."],
   "javea-xabia":["javea","Jáveaan","Ilmoita, onko määränpää vanhakaupunki, satama vai Arenal. Tarkista hinta majoituksen osoitteeseen asti."],
-  "los-alcazares":["los_alcazares","Los Alcázaresiin","Jos matkustat lasten kanssa, lisää tarvittavat turvaistuimet ennen kuin vertaat hintaa muihin kyyteihin."],
+  "los-alcazares":["los_alcazares","Los Alcázaresiin","Syötä määränpääksi hotellin katuosoite. Tarkista, sisältyvätkö mahdolliset turvaistuimet koko seurueen hintaan."],
   "san-pedro-del-pinatar":["san_pedro_del_pinatar","San Pedro del Pinatariin","Jos yövyt Lo Pagánissa, tarkista, että tarjous kattaa matkan rantaan asti."],
   "la-manga-del-mar-menor":["la_manga","La Mangaan","Tarkista majoituksen kilometrimerkki. Niemen alkuun laskettu hinta ei välttämättä päde pohjoiskärkeen."],
   murcia:["murcia","Murciaan","Tarkista ensin suoran bussin aikataulu. Tämä kyyti lähtee Alicanten lentoasemalta, ei Corverasta."],
@@ -22,7 +22,7 @@ function add(path, before, heading, advice, ...ids) {
   offers.set(key,list);
 }
 for (const [city,[id,to,advice]] of Object.entries(transfers)) {
-  add("kohteet/"+city, "hyvat-ja-huonot-puolet", "Suoraan Alicanten lentoasemalta", advice, [id,"Katso kyydin hinta "+to]);
+  add("kohteet/"+city, city==="los-alcazares"?"matkan-hinta":"hyvat-ja-huonot-puolet", "Suoraan Alicanten lentoasemalta", advice, [id,"Katso kyydin hinta "+to]);
 }
 const bag = (path,anchor,id,place,advice) => add(path,anchor,"Jos huone ei ole vielä valmis", advice, [id,"Tarkista laukkusäilytys "+place]);
 bag("kohteet/alicante","vuodenajat","alc","Alicanten rautatieaseman lähellä","Kysy ensin, voiko laukun jättää majoitukseen. Jos jatkat junalla, tarkista säilytyspaikan osoite ja viimeinen noutoaika.");

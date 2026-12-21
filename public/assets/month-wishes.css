@@ -54,3 +54,18 @@
   .week-plan nav { display:grid; grid-template-columns:minmax(0,1fr) }
   .week-plan nav a + a { border-top:1px solid var(--sage-link-line) }
 }
+
+body .trip-wishes{align-items:start;grid-template-columns:1fr 1fr;gap:clamp(1.3rem,4vw,3rem)}
+.trip-wishes h3{margin:.5rem 0 1rem;font:650 1.15rem/1.35 system-ui;color:#143f44}
+.season-answer dl{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.15rem 0}
+.season-answer dl div{border-top:2px solid #34716c;padding-top:.45rem}
+.season-answer dt{font-size:.92rem;font-weight:650}
+.season-answer dd{margin:0;line-height:1.4;overflow-wrap:anywhere}
+.season-answer dd strong{display:block;font:500 clamp(1.5rem,2.4vw,2rem)/1.4 Georgia,serif;color:#0b4448}
+.season-basis{font-size:.92rem}
+.season-basis[open]{padding-bottom:.8rem}
+body .mw-panel [data-window-change]{font-size:.96rem;line-height:1.55;border-left:3px solid #31796f;padding-left:.75rem}
+@media(max-width:850px){body .trip-wishes{grid-template-columns:minmax(0,1fr);gap:.65rem}}
+
+.trip-wishes .season-scope{font-size:.92rem;color:#355852;margin:.5rem 0 0}
+.season-answer .season-scope+dl{margin-top:.7rem}

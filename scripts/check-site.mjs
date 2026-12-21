@@ -2,6 +2,7 @@ import { connection, journeyPrices, cents, ready, compare as compareAirport, rou
 import { seasons } from "../public/assets/weather-match.mjs";
 import { leaders, warmYear } from "./warm-year.mjs";
 import { compareTransfer, leaveAt } from "../public/assets/transfer.mjs";
+import { extremes } from "./month-wishes.mjs";
 import { swimStart } from "../public/assets/month-window.mjs";
 import { pairs, months as monthGuides, pairIds, routeFor as guideRouteFor } from "./holiday-choices.mjs";
 import "./check-partners.mjs";
@@ -2245,6 +2246,22 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
   assert.ok(guidePage.includes('id="talvivertailu"') && guidePage.includes('id="guide-order"'));
   assert.equal((staticHtml("/artikkelit/torrevieja-majoitusalueet/").split('id="alueet"')[1].split("</tbody>")[0].match(/scope="row"/g)||[]).length,5);
 }
+
+// Compare published monthly highlights with the station and offshore series.
+for(const [month,air,sea,places] of [
+  [1,17,15.7,["cadiz"]],[2,18.4,15.2,["fuengirola","cadiz"]],
+  [3,20.9,15.6,["cadiz"]],[4,23.3,16.6,["cadiz"]],[5,26.6,18.4,["alicante"]],
+  [6,31,21.8,["alicante"]],[9,30.4,24.8,["alicante","benidorm","guardamar-del-segura"]]
+]){
+  const result=extremes(month);
+  assert.equal(result.count,8);
+  assert.equal(result.coastCount,22);
+  assert.equal(result.air,air);
+  assert.equal(result.sea,sea);
+  assert.deepEqual(result.beaches.map(place=>place.id).sort(),places.sort());
+}
+const lagoonProfile=readFileSync(path.join(publicRoot,"kohteet/los-alcazares/index.html"),"utf8");
+assert.equal((lagoonProfile.match(/<a href="#alue-[123]" aria-label=/g)||[]).length,3);
 
 console.log(`OK: ${pages.length} indexable pages and matching canonical sitemap URLs; ${analyticsTaggedPages} validated Cloudflare Web Analytics tags on indexable pages only; shared navigation on ${htmlFiles.length} HTML files; permanent legacy-route redirects; internal href/src/srcset targets; metadata and canonicals; labelled forms and responsive/accessibility basics; ${destinationCards.length} destination profiles (${destinationImages.size} with unique, identified photos); all destination profiles linked in ${destinationNavGroups.length} category groups; ${expectedCostaBlancaProfiles.length} Costa Blanca profiles and exact rent rows; ${rentalRows.length} static rental rows checked against homepage data and sources across ${rentalRegionCounts.size} regions; ${sharedRentRows.length} shared cost-page rent rows; ${Object.keys(MAPA_FOOD_REGION_DESTINATIONS).length} MAPA food regions / ${MAPA_FOOD_PRODUCTS.length} food indicators; ${DESTINATION_AIRPORTS.size} destination airport mappings; ${climateBlocks.length} climate tables × 12 months; ${DESTINATION_STATIONS.size} climate-station assignments and ${DESTINATION_SEA_TEMPERATURES.size} NOAA/OISST sea cells; ${rentRows.length} dated rental indices; 7 editorial comparisons, 14 linked map points, 6 monthly guides, 24 winter rows and lodging sections, 24 trip profiles, multi-month rankings, climate thresholds, 17 C1 stops, 5 Almería maps, 288 sea temperatures, offer comparisons, budget arithmetic and invalid-input cases.`);
 

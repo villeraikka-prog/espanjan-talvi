@@ -30,6 +30,7 @@ export function renderMonthWindow(month) {
       <label hidden for="mw-place">Vaihda vertailukohdetta<select id="mw-place">${options}</select></label>
       <table><caption>${place.name}</caption><thead><tr><th scope="col">Kuukausi</th>${headers}</tr></thead>
       <tbody>${data.cells.map(([label,...row])=>`<tr><th scope="row">${label}</th>${row.map(value=>`<td>${value}</td>`).join("")}</tr>`).join("")}</tbody></table>
+      <p data-window-change>${data.change}</p>
       <p data-window-sea role="status">${data.sea}</p>
 ${month === 4 ? `      <div class="mw-swim">
         <label hidden for="mw-limit">Minulle sopiva meriveden lämpötila<select id="mw-limit">${[16,18,20,22,24].map(t=>`<option value="${t}"${t===20?" selected":""}>${t} °C</option>`).join("")}</select></label>

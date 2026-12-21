@@ -522,6 +522,28 @@ const views = [
   },
 ];
 
+export function alcazaresLocator(){
+  const view=views.find(v=>v.id==="los-alcazares");
+  const [west,south,east,north]=view.bounds;
+  const points=[
+    ["playa-manzanares","Manzanares","Vanhan keskustan ranta. La Encarnaciónin kortteleista kävelet rantakadulle ja kaupungintalon pysäkille."],
+    ["playa-los-narejos","Los Narejos","Pohjoisempi ranta. Katso majoitusta rannan ja Avenida de la Libertadin väliltä, jos haluat uimaan kävellen."],
+    ["rio-nalon","Río Nalón","Ravintolakadulta pääset Los Narejosin rannalle. Kysy ennen varausta, avautuuko makuuhuone kadulle."]
+  ];
+  const pins=points.map(([key,label],i)=>{
+    const [lon,lat]=view.places.find(p=>p.id===key).coordinates;
+    const pos=(n)=>n.toFixed(2)+"%";
+    return `<a href="#alue-${i+1}" aria-label="${i+1}. ${label}" style="left:${pos(100*(lon-west)/(east-west))};top:${pos(100*(north-lat)/(north-south))}">${i+1}</a>`;
+  }).join("");
+  return `<section class="lagoon-guide" id="rannat-kartalla" aria-labelledby="lagoon-title">
+    <div><h2 id="lagoon-title">Los Alcázaresin rannat ja palvelut kartalla</h2>
+    <p>Manzanares ja Los Narejos ovat Mar Menorin rannalla. Rantakatu yhdistää ne. Valitse kartalta tai luettelosta lähtöpaikka, niin löydät kävelyreitit rannalle, kauppaan ja bussille.</p>
+    <ol>${points.map(([,label,note],i)=>`<li><a href="#alue-${i+1}">${label}</a> ${note}</li>`).join("")}</ol>
+    <p><a href="/artikkelit/costa-calida-ilman-autoa/#kartta-los-alcazares">Katso pysäkit ja bussiyhteydet</a> · <a href="#uimavesi">Tarkista uimaveden laatu</a></p></div>
+    <figure><div><img src="/assets/costa-calida-map-los-alcazares.webp" alt="${view.alt}" loading="lazy" decoding="async" width="1100" height="1400">${pins}</div>
+    <figcaption>Kartta © <a href="https://www.ign.es/wms-inspire/ign-base?service=WMS&amp;request=GetCapabilities">IGN / Sistema Cartográfico Nacional</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Rajaus ja merkit Espanjaopas.</figcaption></figure>
+  </section>`;
+}
 export const westViews = views.filter(view => ["aguilas","puerto-de-mazarron"].includes(view.id));
 export const laMangaView = views.find(view => view.id === "la-manga-del-mar-menor");
 

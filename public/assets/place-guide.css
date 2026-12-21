@@ -196,3 +196,17 @@ body .booking-check summary{cursor:pointer;padding:1rem 1.15rem;color:#103f44;fo
 .booking-check>div{margin:0 1.15rem;padding:.3rem 0;border-top:1px solid #c8dcd4}
 @media(max-width:800px){.booking-check ol{grid-template-columns:1fr;gap:.75rem}.booking-check>div{align-items:flex-start;flex-direction:column}}
 @media print{.booking-check ol{grid-template-columns:1fr}}
+
+body .lagoon-guide{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,2.4rem);padding:clamp(1rem,3vw,2.1rem);background:#ecf4f0;border-radius:1rem;margin:1.6rem 0}
+.lagoon-guide h2{margin:0;text-wrap:balance}
+.lagoon-guide ol{padding-inline-start:1.45rem}
+.lagoon-guide li{line-height:1.5;margin-bottom:.65rem}
+.lagoon-guide li::marker,.lagoon-guide li a{font-weight:700;color:#0b5053}
+.lagoon-guide figure{margin:0;width:100%;max-width:390px;justify-self:center}
+.lagoon-guide figure div{position:relative}
+.lagoon-guide img{display:block;width:100%;height:auto;border-radius:.8rem}
+.lagoon-guide figcaption{font-size:.84rem;margin-top:.5rem;line-height:1.45}
+.lagoon-guide figure div a{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);background:#083d46;color:white;border:3px solid white;box-shadow:0 2px 6px #083d4666;border-radius:50%;width:44px;height:44px;font-weight:700;text-decoration:none}
+.lagoon-guide figure div a:is(:hover,:focus-visible){background:#ffd38b;color:#082d3b}
+@media(max-width:765px){body .lagoon-guide{grid-template-columns:minmax(0,1fr)}.lagoon-guide li a{display:flex;align-items:center;min-height:44px}}
+@media(max-width:355px){body .lagoon-guide{padding:.75rem}.lagoon-guide figure div a{width:40px;height:40px}}

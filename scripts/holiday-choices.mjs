@@ -1,3 +1,4 @@
+import { alcazaresLocator } from "./costa-calida-map.mjs";
 import { areaWalks, routeHelp, waterGuide } from "./area-walks.mjs";
 import { hotelChoice } from "./expedia-links.mjs";
 // Each comparison answers a distinct travel decision. The climate renderer uses the same
@@ -5,8 +6,8 @@ import { hotelChoice } from "./expedia-links.mjs";
 export const marMenorPairRoute = "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/#valitse-tukikohta";
 export const marMenorStayProfiles = {
   "los-alcazares": {
-    title: "Los Alcázares – rannat, majoitus ja bussit",
-    description: "Missä Los Alcázaresissa kannattaa majoittua? Vertaa keskustaa ja Los Narejosia. Katso kävelyreitit rannalle, ruokakauppaan ja bussipysäkille.",
+    title: "Los Alcázares – rannat kartalla, majoitus ja palvelut",
+    description: "Keskusta vai Los Narejos? Katso Los Alcázaresin rannat kartalla, vertaa majoitusalueita ja löydä kävelyreitit ruokakauppaan ja bussipysäkille.",
     introduction: "Valitse Los Alcázaresin vanha keskusta, jos haluat Manzanaresin rannalle ja kaupungintalon bussipysäkille kävellen. Los Narejos sopii, jos vietät päiväsi pohjoisemmalla rannalla ja iltasi Río Nalónin ravintoloissa.",
   },
   "san-pedro-del-pinatar": {
@@ -201,9 +202,9 @@ const areas = {
     ["Playa Levante","Täällä voit lähteä aamulenkille suoraan rantakadulle. Jos käyt satamassa joka ilta, valitse rannan länsipää.","https://turismo.elejido.es/index.php/playa-levante/"],
   ],
   "los-alcazares":[
-    ["La Encarnación ja Manzanares","Vanhan keskustan puolelta pääset rantapromenadille. Jos jatkat bussilla Cartagenaan, merkitse myös kaupungintalon pysäkki kartalle.","la-encarnacion"],
-    ["Los Narejos","Valitse pohjoisemmat rantakorttelit, jos vietät päivän Los Narejosin rannalla. Tarkista myös kävelymatka Avenida de Cartagenan pysäkiltä.","playa-los-narejos"],
-    ["Río Nalón","Río Nalónin varrella ravintolat ovat lähellä, mutta illan äänet voivat kantautua asuntoon. Jos nukut kevyesti, kysy, mille puolelle taloa makuuhuoneen ikkunat avautuvat.","rio-nalon"],
+    ["La Encarnación ja Manzanares","Aloita kävely La Encarnaciónilta. Jos jatkat Cartagenaan, etsi pysäkin nimellä Ayuntamiento.","la-encarnacion"],
+    ["Los Narejos","Reitit alkavat Hotel 525:n luota. Vertaa oman majapaikkasi sijaintia Avenida de Cartagenan pysäkkiin ennen kuin valitset bussivuoron.","playa-los-narejos"],
+    ["Río Nalón","Käytä ravintolakatua lähtöpisteenä, jos haluat käydä illallisella jalan. Kauppareitti vie sisämaan suuntaan ja rantareitti laguunille.","rio-nalon"],
   ],
   "san-pedro-del-pinatar":[
     ["Plaza de la Constitución","Keskusta sopii, jos käyt usein asioilla ja lähdet bussilla naapurikaupunkeihin. Päivittäiseen rantalenkkiin tarvitset täältä enemmän aikaa.","plaza-constitucion"],
@@ -286,7 +287,7 @@ export function lodging(id, escape) {
   }
   const marMenor = marMenorStayProfiles[id];
   const heading = marMenor ? (id === "los-alcazares" ? "Majoitus Los Alcázaresissa: keskusta vai Los Narejos?" : "Majoitus San Pedro del Pinatarissa: keskusta vai Lo Pagán?") : "Missä kannattaa majoittua?";
-  return `<section class="destination-profile-section" aria-labelledby="majoitusalueet">
+  return `${id==="los-alcazares"?alcazaresLocator():""}<section class="destination-profile-section" aria-labelledby="majoitusalueet">
     <div class="section-heading"><h2 id="majoitusalueet">${id === "benidorm" ? "Missä majoittua Benidormissa – Levante vai Poniente?" : heading}</h2>${marMenor || ["almeria","almerimar","cartagena"].includes(id) ? routeHelp : ""}</div>
     <div class="stay-areas"${marMenor || ["almeria","almerimar","cartagena"].includes(id) ? ` data-places="${id}"` : ""}>${areas[id].map(([title,copy,ref],index)=>{
       const local = !ref.startsWith("https:");
@@ -301,10 +302,10 @@ export const months = [
   {
     slug:"espanja-tammikuussa", name:"Espanja tammikuussa", title:"Espanja tammikuussa – sää ja lämpimimmät kohteet",
     teaser:"Leudot yöt, vähäinen sade vai lämpimät päivät? Katso, missä ero tuntuu.",
-    summary:"Vertaa tammikuun päivä- ja yölämpöä, sadetta ja merivettä Alicantessa, Almeríassa, Málagassa ja Cádizissa. Löydä sopiva talvikohde.",
-    lead:"Tammikuussa päivän ylin on Alicantessa keskimäärin 17 °C ja merivesi noin 15 °C. Cádizissa yöt ovat vertailun leudoimmat. Jos toivot pitkiä ulkoilupäiviä, vertaa myös sateita. Almeríassa sataa tammikuussa noin kolmannes Málagan sademäärästä.",
+    summary:"Alicantessa päivän ylin on tammikuussa keskimäärin 17 °C. Vertaa sadetta, yölämpöä ja merivettä sekä suunnittele viikko Málagassa ilman autoa.",
+    lead:"Manner-Espanjassa tammikuu sopii kaupunkilomaan ja kävelyretkiin. Alicantessa päivän ylin on keskimäärin 17 °C ja merivesi noin 15 °C. Almeríassa sataa kuukaudessa noin kolmannes Málagan sademäärästä.",
     month:1, ids:["alicante","almeria","malaga","cadiz"],
-    question:"Missä Espanjassa on tammikuussa lämpimintä?",
+    question:"Miten tammikuun sää vaihtelee rannikolla?",
     answer:"Vertailun kahdeksalla sääasemalla Manner-Espanjassa päivän ylimmän lämpötilan keskiarvo on 16–17 °C. Alicantessa se on 17 °C ja Almeríassa 16,9 °C. Cádizissa yön alin on keskimäärin 9,4 °C, Alicantessa 6,3 °C. Kanariansaaret eivät ole mukana.",
     plans:[
       ["Kävelyloma Alicantessa","Käy aamulla kauppahallissa ja jätä Santa Bárbaran linnan nousu valoisaan aikaan. Jos viivyt yhden yön, Postiguetin ja vanhankaupungin väli säästää siirtymiä.","/artikkelit/alicante-ilman-autoa/","Alicante kävellen ja ratikalla"],
@@ -315,10 +316,10 @@ export const months = [
     nextText:"Jos toivot lämpimämpää uintivettä, helmikuuhun odottaminen ei auta. Alicanten edustalla meri on helmikuussa hieman tammikuuta viileämpi.", next:2,
   },
   {
-    slug:"espanja-helmikuussa", name:"Espanja helmikuussa", title:"Espanja helmikuussa – missä on lämpimintä hiihtolomalla?",
+    slug:"espanja-helmikuussa", name:"Espanja helmikuussa", title:"Espanja helmikuussa – sää ja lämpimimmät lomakohteet",
     teaser:"Vietä talvilomaviikko junan varrella tai tee kävelyretkiä kaupungissa.",
-    summary:"Murciassa päivän ylin on helmikuussa keskimäärin 18,4 °C. Vertaa Alicanten ja Fuengirolan säätä, merivettä ja tekemistä lasten kanssa.",
-    lead:"Helmikuussa vertailumme lämpimimmät päivät ovat Murciassa. Päivän ylin lämpötila on siellä keskimäärin 18,4 °C. Rannikolla Alicante sopii kävelylomaan ja Fuengirola junaretkiin.",
+    summary:"Missä helmikuussa on lämpimintä? Vertaa Murcian, Fuengirolan ja Alicanten lämpötiloja, sadetta ja merivettä. Katso viikon hiihtolomaohjelma.",
+    lead:"Helmikuussa päivän ylin on Murciassa keskimäärin 18,4 °C ja Fuengirolan vertailuasemalla 17,7 °C. Fuengirolassa meri on noin 15-asteinen. Uimista kaipaavalle lapsiperheelle lämmitetty allas voi ratkaista hotellivalinnan.",
     month:2, ids:["fuengirola","alicante","cartagena","valencia"],
     question:"Mihin helmikuun talvilomalla ilman autoa?",
     answer:"Fuengirolassa voit kulkea junalla, Alicanten keskustassa kävellen. Päivän ylimmät lämpötilat ovat lähes samat. Helmikuussa Málagan lentoasemalla sataa keskimäärin 60 mm ja Alicantessa 22 mm. Käytämme lentoaseman tietoja myös Fuengirolan vertailussa. Koko kuukauden sademäärästä ei voi päätellä oman lomaviikon säätä.",

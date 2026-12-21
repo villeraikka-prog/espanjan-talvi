@@ -76,8 +76,8 @@ export default {
     "Radical Storage"
   ],
   "/kohteet/los-alcazares/": [
-    "Kiwitaxi",
-    "Expedia"
+    "Expedia",
+    "Kiwitaxi"
   ],
   "/kohteet/san-pedro-del-pinatar/": [
     "Kiwitaxi",
@@ -381,8 +381,8 @@ export const events = {
   "/kohteet/cartagena/|Tiqets|paiva_cartagena": ["nähtävyys","Roomalainen teatteri ja vanhakaupunkiTeatterista roomalaisiin kylpylöihin"],
   "/kohteet/cartagena/|Tiqets|cartagena_teatteri": ["nähtävyys","Milloin museot ovat auki?"],
   "/kohteet/cartagena/|Radical Storage|eo_b_cartagena_car": ["laukkusäilytys","Satamakävely ennen junaa"],
-  "/kohteet/los-alcazares/|Kiwitaxi|eo_los_alcazares": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
   "/kohteet/los-alcazares/|Expedia|eo-los": ["hotelli","Río Nalón"],
+  "/kohteet/los-alcazares/|Kiwitaxi|eo_los_alcazares": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
   "/kohteet/san-pedro-del-pinatar/|Kiwitaxi|eo_san_pedro_del_pinatar": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
   "/kohteet/san-pedro-del-pinatar/|Expedia|eo-pinatar": ["hotelli","Las Salinasin suunta"],
   "/kohteet/la-manga-del-mar-menor/|Kiwitaxi|eo_la_manga": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],

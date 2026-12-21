@@ -26,7 +26,7 @@ const rides = {
 };
 
 export const leads = {
-  "los-alcazares":"Vanhassa keskustassa aamu alkaa Manzanaresin rantakadulta. Los Narejosissa voit kävellä rannalta illalliselle Río Nalónin ravintoloihin.",
+  "los-alcazares":"Los Alcázares on rantakaupunki Mar Menorin laguunin länsirannalla. Valitse vanha keskusta, jos haluat Manzanaresin rannalle. Los Narejosista kävelet illalliselle Río Nalónin ravintoloihin.",
   "san-pedro-del-pinatar":"Lo Pagánin satamasta kävelet rantaa pitkin mutakylvyille ja vanhoille myllyille. Flamingoja voit nähdä Las Salinasin suola-altailla.",
   "la-manga-del-mar-menor":"La Mangan hiekkakannas erottaa Mar Menorin laguunin Välimerestä. Plaza Bohemian kohdalla voit kokeilla molempia rantoja samana päivänä.",
   cartagena:"Kolmessa tunnissa ehdit satamasta roomalaiseen teatteriin ja vanhankaupungin kahviloihin. Jos sinulla on kuusi tuntia, jää lounaalle ja kiipeä Molineten kukkulalle.",
@@ -49,7 +49,7 @@ export function overview(record, map, assessments, first) {
   if(!airport)throw new Error(name);
   const rating=k=>assessments.find(a=>a.categoryId===k).score.toLocaleString("fi-FI");
   const visit=visits[id]||id+"-highlights-title";
-  const chart=id==="fuengirola"?"#fuengirola-kartta":map||"/kohteet/#kartta";
+  const chart=id==="los-alcazares"?"#rannat-kartalla":id==="fuengirola"?"#fuengirola-kartta":map||"/kohteet/#kartta";
   if (!rides[id]) throw new Error("Missing local travel note for " + id);
   const lagoon = ["los-alcazares","san-pedro-del-pinatar","la-manga-del-mar-menor"].includes(id);
   return `<div class="month-strip">
@@ -87,7 +87,7 @@ export function actions(id, links, map, extras) {
     if (duplicate>=0) local.splice(duplicate,1);
   }
   const stay = '<a href="#majoitusalueet">Majoitus</a>';
-  const main = id === "los-alcazares" || !local.length ? stay : local.shift();
+  const main = id === "los-alcazares" ? '<a href="#rannat-kartalla">Rannat kartalla</a>' : !local.length ? stay : local.shift();
   const second = main.includes("#majoitusalueet") ? (local.shift() ?? '<a href="#liikkuminen">Liikkuminen</a>') : stay;
   return `<div class="profile-actions">${main.replace(' class="profile-link"', '').replace('<a ', '<a class="profile-link" ')}${second}<a href="#${id}-context-title">Sää ja meri</a></div>
     <div class="place-tools" data-save-place="${id}"><details><summary>Oppaan sisältö</summary>
