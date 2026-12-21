@@ -4,6 +4,7 @@ import { days } from "./outing-data.mjs";
 import { outing } from "./outing.mjs";
 import { fuengirolaRide, picassoTickets, vlc_ocean, fue_bioparc, calp_kyyti } from "./travelpayouts-links.mjs";
 import { pinatar } from "./pinatar.mjs";
+import { leiPages, leiStyle } from "./lei.mjs";
 import { fueGuide } from "./fuengirola.mjs";
 import { railMap, fuengirolaTips, benidormGuide } from "./coastal-stays.mjs";
 import { atlas, coastChoices } from "./directory-atlas.mjs";
@@ -290,7 +291,7 @@ function renderHead({ title, description, canonical, breadcrumb, image, monthCom
     <meta property="og:title" content="${escapeHtml(title)}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:url" content="${canonical}">
-    <link rel="stylesheet" href="/assets/site.css">${monthAssets}${dayPlan==="fuengirola"?'<link rel="stylesheet" href="/assets/fue.css"><script type="module" src="/assets/fue.mjs"></script>':""}${extraRoutes[dayPlan]?'<link rel="stylesheet" href="/assets/day-cost.css">':""}${dayPlan ? '<link rel="stylesheet" href="/assets/outing.css"><script type="module" src="/assets/outing.mjs"></script>' : ""}${canonical === canonicalOrigin + "/kohteet/" ? '<link rel="stylesheet" href="/assets/directory-atlas.css">' : ""}
+    <link rel="stylesheet" href="/assets/site.css">${monthAssets}${/\/kohteet\/(almeria|almerimar)\/$/.test(canonical)?leiStyle:""}${dayPlan==="fuengirola"?'<link rel="stylesheet" href="/assets/fue.css"><script type="module" src="/assets/fue.mjs"></script>':""}${extraRoutes[dayPlan]?'<link rel="stylesheet" href="/assets/day-cost.css">':""}${dayPlan ? '<link rel="stylesheet" href="/assets/outing.css"><script type="module" src="/assets/outing.mjs"></script>' : ""}${canonical === canonicalOrigin + "/kohteet/" ? '<link rel="stylesheet" href="/assets/directory-atlas.css">' : ""}
     <script type="application/ld+json">${ld}</script>
     <script defer src="/assets/site.js"></script>
     <!-- Cloudflare Web Analytics -->
@@ -648,10 +649,10 @@ function renderProfile(record) {
   const stayProfile = marMenorStayProfiles[record.id];
   const plan = days[record.id];
   const title = plan ? plan.title + " | Espanjaopas"
-    : record.id === "almeria" ? "Almería talvella – missä asua ilman autoa? | Espanjaopas"
+    : record.id === "almeria" ? "Almería talvella – nähtävyydet ja majoitus ilman autoa | Espanjaopas"
     : stayProfile ? `${stayProfile.title} | Espanjaopas` : page.title;
   const description = plan ? plan.description : record.id === "almeria"
-    ? "Valitse Almerían keskusta tai El Zapillon ranta. Katso talven sää, majoitusalueet ja lentokenttäbussi sekä vertaa Almerimaria ja Roquetas de Maria."
+    ? "Katso Almerían nähtävyydet päivässä, retki Cabo de Gataan bussilla ja talven sää. Vertaa vanhaakaupunkia ja El Zapillon rantaa ilman autoa."
     : stayProfile?.description ?? page.description;
   const heading = record.id === "almeria" ? "Almería talvella" : record.name;
   const map = travelNotes[record.id].map;
@@ -679,11 +680,11 @@ function renderProfile(record) {
       ${renderBreadcrumbs([{ name: "Etusivu", href: "/" }, { name: "Kohteet", href: "/kohteet/" }, { name: record.region.name, href: regionAnchor }], record.name)}
       <div id="yleiskuva" class="destination-profile-hero page-hero">
         <header class="page-heading destination-profile-heading"><p class="eyebrow">${escapeHtml(record.region.name)} · ${escapeHtml(record.placeType)}</p><h1>${escapeHtml(heading)}${record.id === "cartagena" ? ", Espanja" : ""}</h1><p class="lede">${escapeHtml(leads[record.id] ?? winterBase ?? stayProfile?.introduction ?? page.introduction)}</p>
-          ${actions(record.id,plan ? '<a href="#paivaohjelma">Suunnittele päivä</a>' + (extraRoutes[record.id]?'<a href="#paivan-hinta">Päivän hinta</a>':"") + (dayGuide?.links ?? "") : dayGuide?.links,map,areaLinks + (winterBase ? `<a href="${winterBaseGuide}">Vertaa alueita ilman autoa</a>` : ""))}</header>
+          ${actions(record.id,plan ? '<a href="#paivaohjelma">Suunnittele päivä</a>' + (extraRoutes[record.id]?'<a href="#paivan-hinta">Päivän hinta</a>':"") + (dayGuide?.links ?? "") : record.id==="almeria"?'<a class="profile-link" href="#kaupunkipaiva">Nähtävyydet ja päiväretket</a>':dayGuide?.links,map,areaLinks + (winterBase ? `<a href="${winterBaseGuide}">Vertaa alueita ilman autoa</a>` : ""))}</header>
         ${renderImage(record.image, { eager: true })}
       </div>
       ${overview(record.id,map)}
-      ${record.id==="fuengirola"?fueGuide:""}${outing(record.id)}${dayGuide?.html ?? ""}${renderChoice(record)}
+      ${leiPages[record.id] ?? ""}${record.id==="fuengirola"?fueGuide:""}${outing(record.id)}${dayGuide?.html ?? ""}${renderChoice(record)}
       ${travelGuide ? renderTravelGuide(record, travelGuide) + "\n      " : dayGuide?.includesLodging ? "" : lodging(record.id,escapeHtml) + "\n      "}${renderAssessments(record)}
       ${renderHighlights(record)}
       ${renderClaims(record) ? `<section id="liikkuminen" class="destination-profile-section" aria-labelledby="${record.id}-daily-title"><div class="section-heading"><h2 id="${record.id}-daily-title">Liikkuminen ja arjen palvelut</h2><p>Miten pääset majapaikasta kauppaan ja keskustaan?</p></div><div class="destination-profile-claims">${renderClaims(record)}</div>${record.id === "calp" ? `<h3>Alicanten lentoasemalta Calpiin</h3><p>Katso <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">Aenan bussiyhteydet</a> kohdasta Airport-Calpe. Tarkista myös paluuvuoro ennen kuin ostat meno–paluulipun.</p>${calp_kyyti}` : ""}</section>` : ""}

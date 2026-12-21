@@ -76,9 +76,9 @@ import { marinaPair } from "./marina-alta.mjs";
 export const pairs = [
   marinaPair,
   {
-    slug:"almeria-vai-almerimar", name:"Almería vai Almerimar?", title:"Almería vai Almerimar talvella? Kaupunki vai satama",
+    slug:"almeria-vai-almerimar", name:"Almería vai Almerimar?", title:"Almería vai Almerimar talvella? Vertaa kuluja ja autoilua",
     teaser:"Vanhankaupungin kujat vai venesataman rauha? Sama sääasema, erilainen arki.",
-    summary:"Almerían vanhakaupunki vai Almerimarin venesatama? Vertaa talvipäivää, bussimatkoja ja asuinalueita. Katso kartat ja valitse oma kuukautesi.",
+    summary:"Valitse Almería tai Almerimar lomatoiveidesi mukaan. Laske, miten vuokra-auto ja kenttäkyydit vaikuttavat loman hintaan. Vertaa säätä ja vuokria.",
     topic:"Costa de Almería", month:1,
     lead:"Valitse Almería, jos haluat tehdä retkiä bussilla ja lähteä illalla vanhaankaupunkiin. Almerimar sopii paremmin, jos hyvä päivä alkaa rantakävelyllä ja päättyy satamaan.",
     sides:[

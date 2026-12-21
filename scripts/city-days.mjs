@@ -17,9 +17,9 @@ function trail(stops, split = stops.length) {
 
 export const cityDays = {
   almerimar: {
-    title: "Almerimar – satama, rannat ja loma ilman autoa | Espanjaopas",
-    description: "Poniente vai Levante? Valitse Almerimarin ranta, avaa kävelyreitti satamasta ja katso, milloin pärjäät ilman autoa myös talvella.",
-    links: '<a class="profile-link" href="#satamakavely">Satamasta rannalle</a><a href="#auto">Tarvitsetko auton?</a>',
+    title: "Almerimar talvella – satama, rannat ja matka Suomesta | Espanjaopas",
+    description: "Missä Almerimarissa kannattaa asua ilman autoa? Vertaa satamaa ja rantoja, katso kaupan ja apteekin sijainnit sekä matka Almerían lentoasemalta.",
+    links: '<a class="profile-link" href="#satama-arki">Talvi ja saapuminen</a><a href="#satamakavely">Satamasta rannalle</a><a href="#auto">Tarvitsetko auton?</a>',
     html: `<section class="destination-profile-section city-days" id="satamakavely">
       <p class="eyebrow">Almerimarin rannat</p>
       <h2>Satamasta länteen vai itään?</h2>

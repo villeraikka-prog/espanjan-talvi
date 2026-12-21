@@ -93,6 +93,8 @@ export default {
     "Kiwitaxi"
   ],
   "/kohteet/almeria/": [
+    "Kiwi.com",
+    "Kiwitaxi",
     "Expedia",
     "Tiqets"
   ],
@@ -101,6 +103,8 @@ export default {
     "Kiwitaxi"
   ],
   "/kohteet/almerimar/": [
+    "Kiwi.com",
+    "EconomyBookings",
     "Expedia",
     "Kiwitaxi"
   ],
@@ -207,6 +211,8 @@ export default {
     "Expedia"
   ],
   "/artikkelit/almeria-vai-almerimar/": [
+    "Kiwi.com",
+    "EconomyBookings",
     "Kiwitaxi",
     "Expedia"
   ],
@@ -366,10 +372,14 @@ export const events = {
   "/kohteet/puerto-de-mazarron/|Kiwitaxi|eo_c_puertodemazarron_maz": ["kenttäkyyti","Varmista lähtöpaikka paluupäiväksi"],
   "/kohteet/aguilas/|Expedia|eo-aguilas": ["hotelli","La Colonia"],
   "/kohteet/aguilas/|Kiwitaxi|eo_c_aguilas_cor": ["kenttäkyyti","Jos saavut Corveran kautta"],
+  "/kohteet/almeria/|Kiwi.com|eo_lei_fly_city": ["lento","Lentokentältä keskustaan"],
+  "/kohteet/almeria/|Kiwitaxi|eo_lei_ride_city": ["kenttäkyyti","Lentokentältä keskustaan"],
   "/kohteet/almeria/|Expedia|eo-almeria": ["hotelli","Estación Intermodal"],
   "/kohteet/almeria/|Tiqets|eo_a_almeria_gata": ["nähtävyys","Päivä Cabo de Gatassa"],
   "/kohteet/roquetas-de-mar/|Expedia|eo-roquetas": ["hotelli","4Playa Serena"],
   "/kohteet/roquetas-de-mar/|Kiwitaxi|eo_c_roquetasdemar_roqu": ["kenttäkyyti","Lentoasemalta oikealle rannalle"],
+  "/kohteet/almerimar/|Kiwi.com|eo_lei_fly_port": ["lento","Miten Almerimariin pääsee Suomesta?"],
+  "/kohteet/almerimar/|EconomyBookings|eo_lei_car_port": ["auto","Miten Almerimariin pääsee Suomesta?"],
   "/kohteet/almerimar/|Expedia|eo-almerimar": ["hotelli","Playa Levante"],
   "/kohteet/almerimar/|Kiwitaxi|eo_c_almerimar_mar": ["kenttäkyyti","Kyyti suoraan venesatamaan"],
   "/kohteet/vera/|Expedia|eo-vera": ["hotelli","Vera Playa"],
@@ -463,6 +473,8 @@ export const events = {
   "/artikkelit/costa-de-almeria-ilman-autoa/|Auto Europe|eo_b_costadealme_esp": ["auto","Jos bussit eivät sovi retkipäivään"],
   "/artikkelit/costa-de-almeria-ilman-autoa/|Expedia|e-costa-de-almeria-ilman--almeria": ["hotelli","Valitse tukikohta bussin mukaan"],
   "/artikkelit/costa-de-almeria-ilman-autoa/|Expedia|e-costa-de-almeria-ilman--roquetas-de-mar": ["hotelli","Valitse tukikohta bussin mukaan"],
+  "/artikkelit/almeria-vai-almerimar/|Kiwi.com|eo_lei_fly_pair": ["lento","Paljonko auto muuttaa loman hintaa?"],
+  "/artikkelit/almeria-vai-almerimar/|EconomyBookings|eo_lei_car_pair": ["auto","Paljonko auto muuttaa loman hintaa?"],
   "/artikkelit/almeria-vai-almerimar/|Kiwitaxi|eo_c_almeriavaialmeri_lei": ["kenttäkyyti","Valitse oikea määränpää"],
   "/artikkelit/almeria-vai-almerimar/|Kiwitaxi|eo_c_almeriavaialmeri_mar": ["kenttäkyyti","Valitse oikea määränpää"],
   "/artikkelit/almeria-vai-almerimar/|Expedia|e-almeria-vai-almerimar-almeria": ["hotelli","Etsi huone kävelyreitin varrelta"],
