@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Mitä loma tai talvi Espanjassa maksaa? Budjettilaskuri</title>
-    <meta name="description" content="Laske Espanjan matkan hinta koko perheelle ja henkilöä kohti. Katso viikon lomabudjetti tai vertaa 1–6 kuukauden talvehtimista Suomessa asumiseen.">
+    <meta name="description" content="Laske Espanjan loman hinta koko seurueelle ja henkilöä kohti. Vertaa lippujen hintoja, tallenna lomabudjetti tai arvioi talven kustannukset.">
     <link rel="canonical" href="https://espanjaopas.fi/budjetti/">
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
     <meta property="og:site_name" content="Espanjaopas">
@@ -49,7 +49,7 @@
         <noscript>Ota JavaScript käyttöön, jos haluat laskea oman lomabudjetin.</noscript>
         <div id="loma-app" hidden>
           <div class="loma-entry">
-            <h3>Keitä lähtee mukaan?</h3><a class="loma-skip" href="#lomatulos"><span id="loma-quick">Yhteensä</span> <strong>Tulos ↓</strong></a>
+            <p id="loma-plan-note" role="status"></p><h3>Keitä lähtee mukaan?</h3><a class="loma-skip" href="#lomatulos"><span id="loma-quick">Yhteensä</span> <strong>Tulos ↓</strong></a>
             <div class="loma-row">
               <label for="loma-days">Kesto<select id="loma-days"><option value="3">3 päivää</option><option value="7" selected>7 päivää</option><option value="10">10 päivää</option><option value="14">14 päivää</option><option value="own">Oma kesto</option></select></label>
               <label for="loma-custom" hidden>Päiviä (1–90)<input id="loma-custom" inputmode="numeric"></label>
@@ -66,7 +66,8 @@
               <label for="loma-city">Majoituskohde<select id="loma-city"><option value="">Valitse kohde</option></select></label>
               <div id="loma-offers" class="loma-links"></div>
             </details>
-            <div class="loma-row"><label for="loma-transfer">Kenttämatkat meno–paluu<input id="loma-transfer" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><label for="loma-visit">Nähtävyydet ja retket<input id="loma-visit" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><label for="loma-car">Vuokra-auto kuluineen<input id="loma-car" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><label for="loma-other">Muut kulut ja vakuutukset<input id="loma-other" inputmode="decimal" placeholder="0,00" autocomplete="off"></label></div>
+            <div class="fare-panel" id="loma-prices" hidden></div>
+            <div class="loma-row"><label for="loma-transfer">Kenttämatkat ja muu liikkuminen<input id="loma-transfer" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><label for="loma-visit">Nähtävyydet ja retket<input id="loma-visit" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><label for="loma-car">Vuokra-auto kuluineen<input id="loma-car" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><label for="loma-other">Muut kulut ja vakuutukset<input id="loma-other" inputmode="decimal" placeholder="0,00" autocomplete="off"></label></div>
             <details><summary>Vertaa kyytejä, autonvuokrausta ja pääsylippuja</summary>
               <p>Jos haet auton kentältä, jätä erillinen kenttäkyyti pois. Lisää auton hintaan vakuutukset, polttoaine ja pysäköinti.</p>
               <div class="loma-links"><a href="/espanja-ilman-autoa/#kuljetusvertailu" target="_blank" rel="noopener">Laske kenttämatkat meno–paluu ↗</a> <a href="https://c.trackmytarget.com/?a=y28i35&amp;i=t39092" rel="sponsored" target="_blank" referrerpolicy="no-referrer">Mainoslinkki · EconomyBookings · Vertaile vuokra-autoja</a> <a href="https://tp.media/r?campaign_id=89&amp;marker=770258&amp;p=2074&amp;sub_id=eo_loma_2&amp;trs=617588&amp;u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fbioparc-fuengirola-tickets-l146001%2F" rel="sponsored" target="_blank" referrerpolicy="no-referrer">Mainoslinkki · Tiqets · Bioparc Fuengirola ↗</a> <a href="https://tp.media/r?campaign_id=89&amp;marker=770258&amp;p=2074&amp;sub_id=eo_loma_3&amp;trs=617588&amp;u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Ftorrevieja-attractions-c65854%2Ftickets-for-aquopolis-torrevieja-skip-the-ticket-line-p977807%2F" rel="sponsored" target="_blank" referrerpolicy="no-referrer">Mainoslinkki · Tiqets · Aquopolis Torrevieja ↗</a></div>
@@ -89,7 +90,10 @@
               </div>
               <p id="loma-notice"></p>
             </div>
-            <small>Henkilöhinta on kaikkien matkustajien keskiarvo. Laskelmaa ei tallenneta.</small>
+            <small>Henkilöhinta on kaikkien matkustajien keskiarvo. </small>
+            <div class="journey-save"><label for="loma-verified"><input id="loma-verified" type="checkbox"> Tarkistin summat ja korvasin esimerkkihinnat omillani.</label>
+            <button type="button" id="loma-save-plan">Vie Oma matka -osioon →</button>
+            <small id="loma-plan-saved" role="status">Valitse kohde. Siirto korvaa tämän välilehden suunnitelman kulut.</small></div>
             <button type="button" data-holiday="reset">Tyhjennä luvut</button>
           </div>
         </div>

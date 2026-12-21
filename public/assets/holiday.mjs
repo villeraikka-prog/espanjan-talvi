@@ -1,3 +1,5 @@
+import {showPrices} from "./trip-prices.mjs";
+import {readJourney,writeJourney,changedJourney} from "./journey.mjs";
 import { trips } from "./trip-data.mjs";
 import { hotelSearch } from "./hotel-search.mjs";
 import { staySearch } from "./stay-search.mjs";
@@ -23,12 +25,19 @@ if (typeof document!=="undefined") {
   const inputs=[...root.querySelectorAll("input[inputmode=decimal]")];
   const money=n=>(n/100).toLocaleString("fi-FI",{style:"currency",currency:"EUR"});
   const city=el("city");
-  const dest=new URLSearchParams(location.search).get("kohde");
+  const dest=new URLSearchParams(location.search).get("kohde")||readJourney()?.city;
   for(const d of [...trips].sort((a,b)=>a.name.localeCompare(b.name,"fi"))) city.add(new Option(d.name,d.id,false,d.id===dest));
   function offers(){
     const id=city.value;
     const links=el("offers");
     links.replaceChildren();
+    showPrices(el("prices"),id,false);
+    for(const [i,ids] of [["0",["malaga","fuengirola","torremolinos","benalmadena","marbella","nerja"]],["1",["alicante","torrevieja","benidorm","guardamar-del-segura","denia","javea"]],["2",["fuengirola"]],["3",["torrevieja"]]]){
+      const a=root.querySelector('a[href*="eo_loma_'+i+'"]');
+      if(a)a.hidden=!!id&&!ids.includes(id)||Number(i)<2&&Number(readJourney()?.origin)>1;
+    }
+    const airport=root.querySelector('a[href*="#kuljetusvertailu"]');
+    if(airport)airport.href="/espanja-ilman-autoa/"+(id?"?reitti="+id:"")+"#kuljetusvertailu";
     if(!id) return;
     function link(url,text,ad=false){
       const a=document.createElement("a");
@@ -38,6 +47,11 @@ if (typeof document!=="undefined") {
       a.rel=ad?"sponsored noopener noreferrer":"noopener";
       links.append(a);
     }
+    const place=trips.find(d=>d.id===id);
+    const rent=document.createElement("p");
+    rent.textContent="Pitkä vuokra-aika · "+place.rentArea+" · "+place.rent.toLocaleString("fi-FI")+" €/m²/kk (Idealista, syyskuu 2026). Lomamajoitukseen tarvitset oman tarjouksen.";
+    links.append(rent);
+    link("/kohteet/"+id+"/#"+id+"-sources-title","Vuokratiedon lähde");
     link("/kohteet/"+id+"/#majoitusalueet","Vertaa majoitusalueita");
     if(["malaga","alicante","cartagena"].includes(id)) link("/kohteet/"+id+"/#paivaohjelma","Valitse kävelyreitti ja laske pääsyliput");
     for(const [brand,item] of [["Expedia",hotelSearch(id,"eo-loma-"+id)],["Interhome",staySearch(id,"loma-"+id)]]) {
@@ -73,6 +87,7 @@ if (typeof document!=="undefined") {
     el("notice").textContent=message;
   }
   function fill(family) {
+    status.textContent="";el("verified").checked=false;
     const empty=family===null;
     el("days").value="7";
     el("custom").value="";
@@ -92,7 +107,44 @@ if (typeof document!=="undefined") {
     el("app").scrollIntoView({block:"start"});
   });
   offers();
-  if(new URLSearchParams(location.search).get("esimerkki")==="perhe" && !inputs.some(f=>f.value.trim())) fill(true);
+  const plan=readJourney();
+  const status=el("plan-note");
+  function loadPlan(j){
+    const same=city.value===j.city;
+    el("adults").value=j.adults;
+    el("children").value=j.children;
+    el("days").value=[3,7,10,14].includes(j.days)?String(j.days):"own";
+    el("custom").value=j.days;
+    if(!same||!j.budget)return;
+    for(const field of inputs){
+      const n=j.budget.costs[field.id.slice(5)];
+      field.value=n==null?"":(n/100).toFixed(2).replace(".",",");
+    }
+    el("sample").hidden=!j.budget.example;
+    status.textContent=j.week?"Viikkotestistä tuotu "+(j.week.mode==="foot"?"autoton viikko. Kenttämatkat, paikallisliput, retkimatkat ja taksit ovat jo liikkumiskuluissa.":"vuokra-auto kaikkine kuluineen. Kenttämatkoihin on merkitty 0 €. ")+(j.week.estimate?" Mukana voi olla esimerkkihintoja.":""):"Oma matka · Tarkista aiemmin tallennetut hinnat.";
+  }
+  el("save-plan").onclick=()=>{
+    update();
+    if(!city.value||el("numbers").hidden||el("paid").getAttribute("aria-invalid")==="true"){
+      el("plan-saved").textContent="Valitse kohde ja korjaa mahdolliset virheet.";return;
+    }
+    const j=readJourney();
+    const next=changedJourney(j,city.value,+el("adults").value,+el("children").value,Number(el("days").value==="own"?el("custom").value:el("days").value));
+    const costs=Object.fromEntries(inputs.map(f=>[f.id.slice(5),f.value.trim()?cents(f.value):null]));
+    if(el("verified").checked||!el("sample").hidden)next.week=null;
+    next.budget={costs,partial:inputs.some(f=>!f.value.trim()&&f.id!=="loma-paid"),example:!el("verified").checked&&(!el("sample").hidden||!!next.week?.estimate||!!j?.budget?.example)};
+    if(writeJourney(next))location.assign("/minne-espanjaan/#oma-matka");
+    else el("plan-saved").textContent="Selain esti tallennuksen.";
+  };
+  root.addEventListener("input",e=>{
+    if(["loma-city","loma-adults","loma-children","loma-days","loma-custom"].includes(e.target.id)&&inputs.some(f=>f.value.trim()))status.textContent="Hinnat eivät päivity automaattisesti.";
+    if(e.target!==el("verified")&&status.textContent)status.textContent="Tarkista summat koko seurueelle. Kohteen tai seurueen vaihto ei muuta syötettyjä hintoja.";
+    if(e.target!==el("verified"))el("verified").checked=false;
+  });
+  const family=new URLSearchParams(location.search).get("esimerkki")==="perhe";
+  if(plan&&!family)loadPlan(plan);
+  if(family&&!inputs.some(f=>f.value.trim()))fill(true);
+
   update();
   el("app").hidden=false;
   el("examples").hidden=false;

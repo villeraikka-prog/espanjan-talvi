@@ -78,11 +78,21 @@
       </section>
       <section id="oma-matka" class="trip-paper" tabindex="-1" aria-labelledby="plan-heading">
         <p class="eyebrow">Matkasuunnitelma</p><h2 id="plan-heading">Oma matka</h2>
-        <p class="plan-intro">Lisää suosikkeja kohdeoppaista tai hakutuloksista. Valitse alta 2–4 kohdetta vertailuun tai tulosta kaikki suosikkisi.</p>
+        <p class="plan-intro">Valitse seurue ja kohde. Voit laskea matkakulut, tallentaa suunnitelman tai vertailla 2–4 suosikkia. Lisää suosikkeja kohdeoppaista tai hakutuloksista.</p>
         <div id="saved-plan" hidden>
           <div class="trip-fields"><label for="plan-month">Matkakuukausi<select id="plan-month"><option value="1">Tammikuu</option><option value="2">Helmikuu</option><option value="3">Maaliskuu</option><option value="4">Huhtikuu</option><option value="5">Toukokuu</option><option value="6">Kesäkuu</option><option value="7">Heinäkuu</option><option value="8">Elokuu</option><option value="9">Syyskuu</option><option value="10">Lokakuu</option><option value="11">Marraskuu</option><option value="12">Joulukuu</option></select></label>
             <label for="remember-plan" class="save-local"><input id="remember-plan" type="checkbox"> Muista suosikit ja kuukausi tällä laitteella</label></div>
-          <p class="small-note plan-notice" id="plan-storage"></p>
+          <p class="small-note plan-notice" id="plan-storage"></p><section id="journey" hidden>
+  <div id="my-fields" class="trip-fields"></div>
+  <p><a href="#valitsin">Muuta säätoiveita ja liikkumistapaa ↑</a></p>
+  <p id="my-summary"></p>
+  <p id="my-warn"></p>
+  <div class="trip-actions"><a class="trip-action" id="my-profile">Kohdeopas</a><a class="trip-action" id="my-week">Viikon liikkumiskulut</a><a class="trip-action trip-primary" id="my-money">Lomabudjetti</a></div>
+  <p class="small-note">Viikkotesti laskee aina seitsemän päivää. Laite muistaa erikseen tallennetun suunnitelman kuluineen myös välilehden sulkemisen jälkeen. Muut saman selaimen käyttäjät voivat nähdä sen. Uusi tallennus korvaa vanhan.</p>
+  <div class="trip-actions"><button type="button" class="trip-action" id="my-use">Käytä tässä välilehdessä</button><button type="button" class="trip-action" id="my-save">Tallenna laitteelle</button><button type="button" class="trip-action" id="my-copy">Kopioi suunnitelma kuluineen</button></div>
+  <textarea id="my-text" aria-label="Kopioitava suunnitelma" hidden readonly></textarea>
+  <p id="my-status" role="status"></p>
+</section>
           <p id="plan-summary" role="status"></p><div id="plan-list"></div>
           <div class="trip-actions">
             <a class="trip-action trip-primary" id="compare-plan" hidden>Vertaa valittuja</a>
@@ -90,7 +100,7 @@
             <button type="button" class="trip-action" id="print-plan">Tulosta suunnitelma</button>
             <button type="button" class="trip-action" id="clear-plan">Tyhjennä suunnitelma</button>
           </div>
-          <div id="clear-confirm" class="trip-actions" hidden><strong>Poistetaanko suosikit ja matkavalinnat?</strong><button class="trip-action" type="button" id="clear-ok">Poista kaikki</button><button class="trip-action" type="button" id="clear-no">Peruuta</button></div>
+          <div id="clear-confirm" class="trip-actions" hidden><strong>Poistetaanko suosikit, matkavalinnat ja tallennettu lomabudjetti myös laitteelta?</strong><button class="trip-action" type="button" id="clear-ok">Poista kaikki</button><button class="trip-action" type="button" id="clear-no">Peruuta</button></div>
         </div>
         <p class="trip-next"><a href="/meriveden-lampotila-espanjassa/#haku">Etsi uintikuukausi</a> · <a href="/vuokraus/#vertailu">Vertaa asuntoja</a> · <a href="/budjetti/">Laske matkabudjetti</a></p>
       </section>

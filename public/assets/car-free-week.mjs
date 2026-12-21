@@ -1,3 +1,5 @@
+import {showPrices} from "./trip-prices.mjs";
+import {readJourney,writeJourney,applyWeek} from "./journey.mjs";
 import { cents, routes } from "./airport-routes.mjs";
 
 export function weekCost(people,days,{airport,taxi,rent,fuel,park,extra}){
@@ -18,13 +20,37 @@ if(typeof document!=="undefined"&&document.getElementById("wk-tool")){
   const fields=["airport","taxi","rent","fuel","park","extra"];
   const rows=Array.from({length:7},(_,i)=>[el("day"+i),el("cost"+i)]);
   const saved=new Map();
-  let active;
+  let active,comparison;
+  const children=el("children");
+  function syncChildren(){
+    for(const o of children.options)o.disabled=Number(o.value)>=Number(people.value);
+    if(+children.value>=+people.value)children.value=String(+people.value-1);
+  }
+  function carry(event){
+    event.preventDefault();
+    const j=readJourney();
+    const count=Number(people.value);
+    if(!comparison||comparison[el("mode").value]>9999999){
+      el("notice").textContent="Tarkista hinnat. Budjettiin voi siirtää enintään 99 999,99 €.";
+      return;
+    }
+    const mode=el("mode").value;
+    if(j?.budget&&!confirm("Korvataanko suunnitelman liikkumiskulut? Jos kohde, seurue tai kesto vaihtuu, vanha budjetti jää pois."))return;
+    const next=applyWeek(j,city.value,count,+children.value,comparison,mode,true);
+    if(writeJourney(next))location.assign(el("budget").href);
+    else el("notice").textContent="Selain esti siirron. Kirjaa tulos käsin lomabudjettiin.";
+  }
+  el("budget").addEventListener("click",carry);
+  people.addEventListener("change",syncChildren);
+  el("reset").addEventListener("click",()=>{children.value="0";syncChildren()});
+  syncChildren();
   const initial=["walk","local","first","walk","next","local","walk"];
   const examples={walk:"0",local:"3",first:"10",next:"10",third:"10",other:""};
   function remember(){
     saved.set(active,{values:fields.map(k=>el(k).value),days:rows.map(([s,c])=>[s.value,c.value]),people:people.value});
   }
   function show(){
+    comparison=null;el("notice").textContent="";
     const opt=city.selectedOptions[0];
     const picks=rows.map(([s])=>s.value);
     const car=opt.dataset.region==="Costa Blanca"?"alc":opt.dataset.region==="Costa del Sol"?"agp":opt.dataset.region==="Costa de Almería"?"lei":"spain";
@@ -51,6 +77,7 @@ if(typeof document!=="undefined"&&document.getElementById("wk-tool")){
     }
     const count=Number(people.value);
     const {foot,car:total,limit,saving,local,outings}=weekCost(count,days,costs);
+    comparison={foot,car:total};
     const verdict=saving===0?"Vaihtoehdot maksavat yhtä paljon":(saving>0?"Ilman autoa säästät ":"Autolla säästät ")+money(Math.abs(saving));
     el("quick").textContent=verdict+" · Katso erittely ↓";
     const point=limit>0?"Samalla ohjelmalla auto tulee halvemmaksi, jos viikon vuokra vakuutuksineen jää alle "+money(limit)+".":limit===0?"Jo auton muut kulut maksavat yhtä paljon kuin autoton viikko.":"Auton muut kulut ylittävät autottoman viikon hinnan jo ilman vuokraa.";
@@ -64,9 +91,11 @@ if(typeof document!=="undefined"&&document.getElementById("wk-tool")){
   }
   function load(reset=false){
     active=city.value;
+    showPrices(el("prices"),active,true);
     const state=reset?null:saved.get(active);
     if(reset)people.value="2";
     else if(state)people.value=state.people;
+    syncChildren();
     const stops=city.selectedOptions[0].dataset.trips.split("|");
     const options={walk:"Kävellen",local:"Paikallisliikenne",first:stops[0],next:stops[1],third:stops[2],other:"Oma retki"};
     rows.forEach(([s,c],i)=>{
@@ -91,8 +120,14 @@ if(typeof document!=="undefined"&&document.getElementById("wk-tool")){
   el("tool").addEventListener("input",e=>{if(e.target.tagName!=="SELECT"||e.target===people)show()});
   el("reset").addEventListener("click",()=>load(true));
   const params=new URLSearchParams(location.search);
-  const requested=params.get("kohde")||params.get("reitti");
+  const requested=params.get("kohde")||params.get("reitti")||readJourney()?.city;
   city.value=[...city.options].some(o=>o.value===requested)?requested:"alicante";
+  const plan=readJourney();
+  if(plan&&plan.adults+plan.children<=12){
+    people.value=String(plan.adults+plan.children);
+    children.value=String(plan.children);
+    el("mode").value=plan.week?.mode==="car"?"car":"foot";
+  }
   load();
   el("tool").hidden=false;
   for(const a of document.querySelectorAll("[data-week-city]")){
@@ -110,7 +145,7 @@ if(typeof document!=="undefined"&&document.getElementById("wk-tool")){
   document.addEventListener("week:import",({detail:{id,count,total}})=>{
     if(![...city.options].some(o=>o.value===id))return;
     if(city.value!==id){remember();city.value=id;load()}
-    people.value=String(count);
+    people.value=String(count);syncChildren();
     el("airport").value=(total/100).toFixed(2).replace(".",",");
     show();
     el("airport").focus({preventScroll:true});

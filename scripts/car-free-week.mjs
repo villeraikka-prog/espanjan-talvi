@@ -53,19 +53,23 @@ function ad(key){
   return `<a href="${urls[key].replaceAll("&","&amp;")}" rel="sponsored" target="_blank" referrerpolicy="no-referrer" data-week-ad="${key}" hidden><small>Mainoslinkki · ${partner}</small>${label} ↗</a>`;
 }
 const amount=(key,label,value)=>`<label for="wk-${key}">${label}<input type="text" inputmode="decimal" id="wk-${key}" value="${value}" autocomplete="off"></label>`;
+import {fares,line,intro} from "../public/assets/trip-prices.mjs";
+const names={alicante:"Alicante",torrevieja:"Torrevieja",malaga:"Málaga",fuengirola:"Fuengirola",valencia:"Valencia",almeria:"Almería"};
 export const weekTest=`<section class="week-test" id="autottomuustesti" aria-labelledby="wk-title">
   <p class="eyebrow">Seitsemän päivän autottomuustesti</p>
   <h2 id="wk-title">Kannattaako Espanjassa vuokrata auto viikoksi?</h2>
   <p>Jos kävelet rannalle ja teet yhden junaretken, auton voi usein jättää vuokraamatta. Kokeile, miten toinen retki tai myöhäisen lennon taksikyyti muuttaa viikon hintaa.</p>
-  <noscript><p class="wk-example"><strong>Laskuesimerkki kahdelle.</strong> Kenttämatkat 40 €, paikallisliikenne 12 €, retkimatkat 40 € ja taksi 18 € tekevät yhteensä 110 €. Jos polttoaineeseen ja pysäköintiin kuluu 50 €, auton viikkovuokran pitäisi jäädä alle 60 euron, jotta auto säästäisi rahaa.</p></noscript>
+  <noscript><h3>Lippujen hinnat kuudessa kohteessa</h3><p>${intro}</p>${Object.entries(fares).map(([id,items])=>`<h4>${names[id]}</h4>${items.map(item=>`<p>${line(item)}</p>`).join("")}`).join("")}<p class="wk-example"><strong>Laskuesimerkki kahdelle.</strong> Kenttämatkat 40 €, paikallisliikenne 12 €, retkimatkat 40 € ja taksi 18 € tekevät yhteensä 110 €. Jos polttoaineeseen ja pysäköintiin kuluu 50 €, auton viikkovuokran pitäisi jäädä alle 60 euron, jotta auto säästäisi rahaa.</p></noscript>
   <div id="wk-tool" hidden>
     <div class="wk-top">
       <label for="wk-city">Majoituskohde<select id="wk-city" autocomplete="off">${cities.map(t=>`<option value="${t.id}" data-trips="${stops[t.id].join("|")}" data-region="${t.region}">${t.name}</option>`).join("")}</select></label>
       <label for="wk-people">Matkustajia<select id="wk-people" autocomplete="off">${Array.from({length:12},(_,i)=>`<option${i===1?" selected":""}>${i+1}</option>`).join("")}</select></label>
+      <label for="wk-children">Joista lapsia<select id="wk-children">${Array.from({length:12},(_,i)=>`<option>${i}</option>`).join("")}</select></label>
       <button type="button" id="wk-reset">Palauta esimerkki</button>
     </div>
     <div id="wk-route">${cities.map(t=>`<div data-base="${t.id}" hidden><p>${travelNotes[t.id].day}</p><a href="/kohteet/${t.id}/">Kohdeopas · ${t.name}</a>${travelNotes[t.id].map?' · <a href="'+travelNotes[t.id].map+'">Pysäkit kartalla</a>':""}${routes[t.id]?' · <a href="/artikkelit/'+routes[t.id][2]+'/">Kentältä perille</a>':""}</div>`).join("")}</div>
     <p class="wk-note">Esimerkkihinnat ovat kuvitteellisia ja samat kaikissa kohteissa. Vaihda ne omiin hintoihisi. Tarkista myös retkipäivän paluuyhteys.</p>
+    <div id="wk-prices" class="fare-panel" hidden></div>
     <a id="wk-quick" href="#wk-output"></a>
     <div class="wk-columns">
       <div>
@@ -97,7 +101,9 @@ export const weekTest=`<section class="week-test" id="autottomuustesti" aria-lab
     <p id="wk-advice"></p>
     <details><summary>Miten vertailu toimii?</summary><p>Ilman autoa lasketaan seitsemän päivän liput kerrottuna matkustajamäärällä sekä koko seurueen kenttämatkat ja taksit. Jos lippujen hinnat vaihtelevat iän mukaan, jaa päivän lippusumma matkustajamäärällä. Tarkista tulos senttien pyöristysten varalta.</p>
     <p>Autovaihtoehdossa yksi vuokra kattaa koko seurueen ja molemmat kenttämatkat. Jos tarvitset kaksi autoa, laske molempien kulut yhteen. Lisää auton kanssa tarvittavat muut kyydit lisäkuluihin. Päiväretkien pääsyliput, lennot ja majoitus jäävät vertailun ulkopuolelle.</p></details>
-    <p><a id="wk-budget" href="/budjetti/#lomabudjetti">Laske koko lomabudjetti →</a> · <a href="#vertailu">Vertaa 24 kohteen yhteyksiä ↓</a></p>
+    <div class="wk-top"><label for="wk-mode">Vie lomabudjettiin<select id="wk-mode"><option value="foot">Autoton viikko</option><option value="car">Vuokra-auto kuluineen</option></select></label>
+    <p>Valinta korvaa viikon liikkumiskulut. Kaikille lasketaan sama lipun hinta.</p></div>
+    <p id="wk-notice" role="status"></p><p><a id="wk-budget" href="/budjetti/#lomabudjetti">Laske koko lomabudjetti →</a> · <a href="#vertailu">Vertaa 24 kohteen yhteyksiä ↓</a></p>
     <details id="wk-offers"><summary>Tarkista hinnat omille päivillesi</summary><h3>Viikon autonvuokra ja retket</h3>
       <p>Tarkista noutopaikka, palautusaika ja vakuutukset. Lisää mahdolliset pääsyliput lomabudjettiin erikseen. Tarkista retken lähtöpaikka ja kausi ennen ostoa.</p>
       <div class="wk-ads">${Object.keys(urls).map(ad).join("")}</div>

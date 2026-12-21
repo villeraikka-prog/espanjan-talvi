@@ -174,3 +174,18 @@ body .trip-page .trip-weather .trip-actions { gap:.5rem; margin:.8rem 0 1rem; }
   #trip-message .trip-action { margin-right:0; }
   #trip-finder .trip-weather .trip-fields { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
 }
+
+#my-summary,.journey-save{background:#edf4ef;color:#143e40;padding:1rem;border-radius:1rem;line-height:1.65}
+#my-summary{white-space:pre-line;font-variant-numeric:tabular-nums;border-inline-start:4px solid #337572}
+#my-text{width:100%;min-height:12rem}
+@media print{#journey>:not(#my-summary){display:none!important}}
+
+#lomabudjetti .journey-save{margin:1rem 0;display:grid;gap:.8rem}
+#lomabudjetti .loma-result .journey-save :is(label,small){color:#143e40;margin:0}
+#lomabudjetti .journey-save input{width:1.15rem;height:1.15rem;vertical-align:middle}
+#lomabudjetti #loma-save-plan{background:#15534a;color:white}
+#lomabudjetti .fare-panel details,.fare-panel details{border:1px solid #aac5ba;border-radius:.9rem;padding:.85rem 1rem;margin:1rem 0;background:#f6faf6;color:#173c3d}
+.fare-panel summary{cursor:pointer;font-weight:700;line-height:1.45;padding:.45rem 0}
+.fare-panel strong{display:block}
+.fare-panel p{padding-top:.65rem;border-top:1px solid #d5e3dd}
+.fare-panel button{display:block;margin:.7rem 0;white-space:normal;max-width:100%}

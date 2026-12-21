@@ -8,7 +8,12 @@ const read = (store, name) => {
 const validMonth = m => Number.isInteger(m) && m >= 1 && m <= 12;
 const validIds = ids => Array.isArray(ids)
   ? [...new Set(ids.filter(id => typeof id === "string" && /^[a-z-]+$/.test(id)))].slice(0, 24) : [];
+import {readJourney} from "./journey.mjs";
 const last = read("sessionStorage", key);
+const journey=readJourney();
+if(journey && !Object.keys(last).length){
+  Object.assign(last,{month:journey.month,preferences:journey.preferences,favorites:journey.favorites,duration:({7:"week",14:"fortnight",30:"1",60:"2",90:"3"})[journey.days]});
+}
 const saved = read("localStorage", extra);
 const queryMonth = typeof location !== "undefined" ? Number(new URLSearchParams(location.search).get("kuukausi")) : 0;
 const fallback = validMonth(last.month) ? last.month : saved.month;

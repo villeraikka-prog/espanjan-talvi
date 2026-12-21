@@ -1,5 +1,6 @@
+import {fares,usable} from "./trip-prices.mjs";
 export const routes = {
-  alicante: ["ALC","Alicante, keskusta","alicanten-lentokentalta-keskustaan","C6-bussi",470,"Vectalian kertalippu. Lucerosilla voit vaihtaa ratikkaan.","https://alicante.vectalia.es/linea/linea-c-6alicante-aeropuerto/"],
+  alicante: ["ALC","Alicante, keskusta","alicanten-lentokentalta-keskustaan","C6-bussi",usable(fares.alicante[0])?fares.alicante[0][1]:null,"Vectalian kertalippu. Lucerosilla voit vaihtaa ratikkaan.","https://alicante.vectalia.es/linea/linea-c-6alicante-aeropuerto/"],
   benidorm: ["ALC","Benidorm","alicanten-lentokentalta-benidormiin","Alsa",null,"Katso päivän hinta ja valitse hotellia lähin pysäkki.","https://www.alsa.es/"],
   calp: ["ALC","Calp (Calpe)","alicanten-lentokentalta-calpiin","Alsa",null,"Hae nimellä Calpe. Tarkista, vaatiiko vuoro vaihtoa.","https://www.alsa.es/"],
   torrevieja: ["ALC","Torrevieja","alicanten-lentokentalta-torreviejaan","L40-bussi",700,"Lipun esimerkkihinta. Tarkista oman vuorosi hinta.","https://regular.autobusing.com/venta?empresa=costa-azul&locale=es"],
@@ -7,7 +8,7 @@ export const routes = {
   fuengirola: ["AGP","Fuengirola","malagan-lentokentalta-fuengirolaan","C1-juna",null,"Valitse ensin oikea asema. Kertalipun hinta riippuu vyöhykkeistä.","https://horarioscercanias.renfe.com/"],
   marbella: ["AGP","Marbella","malagan-lentokentalta-marbellaan","Avanza",648,"Lähtöhinta. Korvaa se oman lähtösi hinnalla ja lisää tarvittaessa jatkokyyti asemalta.","https://malaga.avanzagrupo.com/es/destinos/aeropuerto"],
 };
-export const express = ["AGP","Málaga, keskusta","malagan-lentokentalta-keskustaan","Express-bussi",400,"Aenan ilmoittama kertalippu. Matkatavarat sisältyvät hintaan.","https://www.aena.es/en/malaga-costa-del-sol/getting-there/bus.html"];
+export const express = ["AGP","Málaga, keskusta","malagan-lentokentalta-keskustaan","Express-bussi",usable(fares.malaga[0])?fares.malaga[0][1]:null,"Aenan ilmoittama kertalippu. Matkatavarat sisältyvät hintaan.","https://www.aena.es/en/malaga-costa-del-sol/getting-there/bus.html"];
 export function cents(input) {
   const clean = input.trim().replace(",",".");
   if (!/^\d{1,5}(\.\d{1,2})?$/.test(clean)) return null;

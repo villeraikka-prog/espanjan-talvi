@@ -1,3 +1,4 @@
+import {fares} from "../public/assets/trip-prices.mjs";
 import { offer } from "./booking-choice.mjs";
 const castle = "https://alcazabaygibralfaro.malaga.eu/es/visitas/horarios-y-tarifas/";
 const ct = "https://puertodeculturas.cartagena.es/ficha_";
@@ -8,7 +9,7 @@ const info = {
     advance:"Jos haluat museoon tiettyyn aikaan, varaa Museo Picasso Málagan lippu etukäteen. Picasson syntymäkoti on eri osoitteessa. Sateella valitse museoreitti ja jätä linnan rinne väliin.",
     free:"Sunnuntaina Picasso-museoon pääsee maksutta kahden viimeisen aukiolotunnin aikana ja Pompidouhun klo 16 alkaen. Ajat voivat mennä päällekkäin. Valitse silloin yksi museo ja vaihda sen hinnaksi 0 €.",
     fees:[
-      ["Picasso-museo",13,"https://www.museopicassomalaga.org/visita","20 21"],
+      ["Picasso-museo",fares.malaga[1][1]/100,fares.malaga[1][4],"20 21"],
       ["Centre Pompidou · molemmat näyttelyt",9,"https://centrepompidou-malaga.eu/visita/","21"],
       ["Alcazaba",7,castle,"30 31"],
       ["Gibralfaro",7,castle,"31"]
@@ -22,7 +23,7 @@ const info = {
     free:'Sateella voit kiertää <a href="https://alicanteturismo.com/museos/museo-de-bellas-artes-alicante-mubag/">MUBAGin</a> ja <a href="https://alicanteturismo.com/museos/museo-de-arte-contemporaneo-de-alicante-maca/">MACAn</a> maksutta. MARQin tavallinen pääsylippu maksaa sunnuntaisin ja pyhäpäivinä 3 €. Muuta hinta, jos käyt silloin.',
     fees:[
       ["Santa Bárbaran hissi",2.7,"https://castillodesantabarbara.com/","20 21"],
-      ["MARQ · arkeologinen museo",6,"https://www.marqalicante.com/tarifas-34993/","31"]
+      ["MARQ · arkeologinen museo",fares.alicante[2][1]/100,fares.alicante[2][4],"31"]
     ],
     extra:'<p><a href="/artikkelit/alicante-ilman-autoa/">Ratikalla rannalle ja bussilla keskustaan →</a></p>'
   },

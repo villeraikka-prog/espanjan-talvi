@@ -186,7 +186,7 @@ function updateSelected() {
   button.href = compareLink([...picked],+planMonth.value);
   const list = el("plan-list");
   for (const input of list.querySelectorAll("input")) input.disabled = !input.checked && picked.size >= 4;
-  el("plan-summary").textContent = dates(+planMonth.value)+" · "+length.selectedOptions[0].textContent+
+  el("plan-summary").textContent = planMonth.selectedOptions[0].textContent+
     (trip.favorites.length ? ` · Suosikkeja ${trip.favorites.length}. Valittu vertailuun ${picked.size}/4.` : " · Et ole vielä lisännyt suosikkeja.");
 }
 function plan(reset = false) {
@@ -222,7 +222,7 @@ function plan(reset = false) {
   if (!favorites.length) list.append(link("Etsi kohteita valitsimella ↑","#valitsin")," · ",link("Selaa kohdeoppaita","/kohteet/"));
   el("resume-plan").hidden = trip.comparison.length<2;
   el("resume-plan").href = compareLink(trip.comparison,m);
-  el("print-plan").disabled = !favorites.length;
+  el("print-plan").disabled = false;
   updateSelected();
 }
 function updateNotice(state = {}) {
@@ -230,7 +230,7 @@ function updateNotice(state = {}) {
     : state.persistent === false && !remember.checked ? "Selaimen asetukset estivät tietojen poistamisen. Voit poistaa sivustotiedot selaimen asetuksista."
     : state.persistent === false && remember.checked ? "Selain esti pysyvän tallennuksen. Valinnat säilyvät tässä välilehdessä."
     : remember.checked ? "Suosikit ja kuukausi säilyvät tällä laitteella. Poista valinta, jos haluat käyttää vain välilehden muistia."
-    : "Valinnat säilyvät tämän välilehden ajan. Rahasummia ei tallenneta matkasuunnitelmaan.";
+    : "Valinnat säilyvät tämän välilehden ajan. Voit tallentaa koko suunnitelman erikseen.";
 }
 
 form.addEventListener("submit",e=>{ e.preventDefault();showResults(true); });
@@ -288,3 +288,5 @@ form.hidden=false;
 el("saved-plan").hidden=false;
 restore();
 if (location.hash==="#oma-matka") el("oma-matka").scrollIntoView();
+
+import("./my-plan.mjs");
