@@ -14,6 +14,7 @@ export function plannerContent(photos, escapeHtml) {
   return `<section class="trip-paper" id="valitsin" aria-labelledby="finder-title">
         <p class="eyebrow">Kohdevalitsin · 24 vaihtoehtoa</p>
         <h2 id="finder-title">Millaiselle lomalle haluat?</h2>
+        <p>Jos vasta etsit ideoita, <a href="/kohteet/#lomatoiveet">vertaa lomakohteita kahdeksan lomatyypin mukaan</a>.</p>
         <form id="trip-finder" hidden>
           <div class="trip-fields">
             ${field("trip-month","Lähtökuukausi",monthOptions)}

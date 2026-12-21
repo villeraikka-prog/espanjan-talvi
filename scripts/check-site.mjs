@@ -508,6 +508,22 @@ for (const route of expectedPublishedProfileRoutes) {
   }
 }
 assert.deepEqual(directoryProfileLinks.sort(), [...expectedPublishedProfileRoutes].sort(), "Directory must link to all 24 published profiles");
+const topics = [...destinationDirectoryHtml.matchAll(/<section class="pick-topic" id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
+assert.equal(topics.length,8);
+const pickIds = new Set();
+for (const [,anchor,content] of topics) {
+  assert.ok(destinationDirectoryHtml.includes('href="#'+anchor+'"'));
+  const ids = [...content.matchAll(/data-pick="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(ids).size,3);
+  assert.equal((content.match(/class="pick-but"/g)||[]).length,ids.length);
+  for (const id of ids) {
+    pickIds.add(id);
+    assert.ok(trips.some(t=>t.id===id));
+    assert.ok(content.includes('/budjetti/?kohde='+id));
+  }
+}
+const stayIds = [...destinationDirectoryHtml.matchAll(/data-stay-city="([^"]+)"/g)].map(m=>m[1]);
+assert.deepEqual(stayIds.sort(),[...pickIds].sort());
 const atlasPins = [...destinationDirectoryHtml.matchAll(/<a class="atlas-pin" [^>]*href="([^"]+)"[^>]*>/g)].map(m=>m[1]);
 assert.deepEqual(atlasPins.filter(h=>h.startsWith("/")).sort(), [...expectedPublishedProfileRoutes].sort(), "Each destination needs one map pin");
 assert.equal(new Set(atlasPins.filter(h=>h.startsWith("#region-"))).size,4);

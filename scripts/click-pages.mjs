@@ -10,6 +10,9 @@ export default {
   "/": [
     "Interhome"
   ],
+  "/kohteet/": [
+    "Expedia"
+  ],
   "/kohteet/torrevieja/": [
     "Expedia",
     "Interhome",
@@ -312,6 +315,19 @@ export const events = {
   "/budjetti/|Interhome|lomamajoitus": ["loma-asunto","Lomamatkan majoitus"],
   "/budjetti/|Expedia|lomamajoitus": ["hotelli","Lomamatkan majoitus"],
   "/|Interhome|etusivu-espanja": ["loma-asunto","Kohteet vertailussa"],
+  "/kohteet/|Expedia|eo-dir-malaga": ["hotelli","Hotellit valituissa kohteissa"],
+  "/kohteet/|Expedia|eo-dir-alicante": ["hotelli","Hotellit valituissa kohteissa"],
+  "/kohteet/|Expedia|eo-dir-fuengirola": ["hotelli","Hotellit valituissa kohteissa"],
+  "/kohteet/|Expedia|eo-dir-valencia": ["hotelli","Hotellit valituissa kohteissa"],
+  "/kohteet/|Expedia|eo-dir-almeria": ["hotelli","Hotellit valituissa kohteissa"],
+  "/kohteet/|Expedia|eo-dir-roquetas-de-mar": ["hotelli","Hotellit valituissa kohteissa"],
+  "/kohteet/|Expedia|eo-dir-aguilas": ["hotelli","Hotellit valituissa kohteissa"],
+  "/kohteet/|Expedia|eo-dir-guardamar-del-segura": ["hotelli","Hotellit valituissa kohteissa"],
+  "/kohteet/|Expedia|eo-dir-almerimar": ["hotelli","Hotellit valituissa kohteissa"],
+  "/kohteet/|Expedia|eo-dir-cadiz": ["hotelli","Hotellit valituissa kohteissa"],
+  "/kohteet/|Expedia|eo-dir-cartagena": ["hotelli","Hotellit valituissa kohteissa"],
+  "/kohteet/|Expedia|eo-dir-murcia": ["hotelli","Hotellit valituissa kohteissa"],
+  "/kohteet/|Expedia|eo-dir-torrevieja": ["hotelli","Hotellit valituissa kohteissa"],
   "/kohteet/torrevieja/|Expedia|eo-torrevieja": ["hotelli","Hotelli vai loma-asunto?"],
   "/kohteet/torrevieja/|Interhome|kohde-torrevieja": ["loma-asunto","Hotelli vai loma-asunto?"],
   "/kohteet/torrevieja/|BikesBooking|eo_b_torrevieja_tor": ["pyörä tai skootteri","Kokeile pyörää ennen pitkää vuokraa"],

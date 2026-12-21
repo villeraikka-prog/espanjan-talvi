@@ -291,7 +291,7 @@ function renderHead({ title, description, canonical, breadcrumb, image, monthCom
     <meta property="og:title" content="${escapeHtml(title)}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:url" content="${canonical}">
-    <link rel="stylesheet" href="/assets/site.css">${monthAssets}${/\/kohteet\/(almeria|almerimar)\/$/.test(canonical)?leiStyle:""}${dayPlan==="fuengirola"?'<link rel="stylesheet" href="/assets/fue.css"><script type="module" src="/assets/fue.mjs"></script>':""}${extraRoutes[dayPlan]?'<link rel="stylesheet" href="/assets/day-cost.css">':""}${dayPlan ? '<link rel="stylesheet" href="/assets/outing.css"><script type="module" src="/assets/outing.mjs"></script>' : ""}${canonical === canonicalOrigin + "/kohteet/" ? '<link rel="stylesheet" href="/assets/directory-atlas.css">' : ""}
+    <link rel="stylesheet" href="/assets/site.css">${monthAssets}${/\/kohteet\/(almeria|almerimar)\/$/.test(canonical)?leiStyle:""}${dayPlan==="fuengirola"?'<link rel="stylesheet" href="/assets/fue.css"><script type="module" src="/assets/fue.mjs"></script>':""}${extraRoutes[dayPlan]?'<link rel="stylesheet" href="/assets/day-cost.css">':""}${dayPlan ? '<link rel="stylesheet" href="/assets/outing.css"><script type="module" src="/assets/outing.mjs"></script>' : ""}${canonical === canonicalOrigin + "/kohteet/" ? '<link rel="stylesheet" href="/assets/directory-atlas.css"><link rel="stylesheet" href="/assets/holiday-guide.css">' : ""}
     <script type="application/ld+json">${ld}</script>
     <script defer src="/assets/site.js"></script>
     <!-- Cloudflare Web Analytics -->
@@ -350,13 +350,13 @@ function renderDirectory(groups) {
     { name: "Etusivu", url: `${canonicalOrigin}/` },
     { name: "Kohteet", url: canonical },
   ];
-  const description = "Tutustu 24 lomakohteeseen Manner-Espanjan kartalla. Vertaa neljän rannikon säätä, merivettä, vuokria ja liikkumista sekä löydä omaan lomaasi sopiva kaupunki.";
+  const description = "Katso 24 Espanjan lomakohdetta kartalla. Löydä sopiva ranta tai kaupunki lasten kanssa, ilman autoa tai talveksi. Vertaa säätä, budjettia ja majoitusta.";
   return `${renderHead({ title: "Espanjan lomakohteet kartalla – 24 kohdetta | Espanjaopas", description, canonical, breadcrumb, image: groups[0].destinations[0].image })}
   <body>
     ${renderHeader("/kohteet/")}
     <main id="sisalto" class="article-shell article-shell-wide destination-directory-page">
       ${renderBreadcrumbs([{ name: "Etusivu", href: "/" }], "Kohteet")}
-      <header class="destination-directory-heading"><p class="eyebrow">24 kohdetta Manner-Espanjassa</p><h1>Espanjan lomakohteet kartalla</h1><p class="lede">Tutustu neljään rannikkoon ja 24 matkakohteeseen. Vertaa säätä, vuokria ja kulkuyhteyksiä tai hae kohdetta nimellä.</p><div class="directory-quick-links"><a href="#kohdelista">Hae kohdetta</a><a href="#lomatoiveet">Mihin lomalle?</a><a href="#rannikot">Vertaa rannikoita</a><a href="/#comparison-app">Vertaa kohteita</a></div></header>
+      <header class="destination-directory-heading"><p class="eyebrow">24 kohdetta Manner-Espanjassa</p><h1>Espanjan lomakohteet kartalla</h1><p class="lede">Valitse kartalta rannikko tai etsi matkakuukauteesi sopiva kohde. Näet myös, missä pärjäät ilman autoa ja mikä ranta sopii lasten kanssa matkustavalle.</p><div class="directory-quick-links"><a href="#lomatoiveet">Valitse lomatyyppi</a><a href="#kartta">Kartta</a><a href="#kohdelista">Hae kohdetta</a><a href="#rannikot">Vertaa rannikoita</a><a href="/#comparison-app">Vertaa kohteita</a></div></header>
       ${atlas(groups)}
       ${coastChoices(groups)}
       <section id="kohdelista" aria-labelledby="list-title"><h2 id="list-title">Matkakohteet alueittain</h2>
@@ -373,6 +373,7 @@ function renderDirectory(groups) {
     </main>
     ${renderFooter()}
     <script type="module" src="/assets/destination-directory.mjs"></script>
+    <script type="module" src="/assets/holiday-guide.mjs"></script>
   </body>
 </html>
 `;

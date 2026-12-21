@@ -1,3 +1,4 @@
+import {holidayGuide} from "./holiday-guide.mjs";
 import land from "./directory-land.json" with { type: "json" };
 import { trips } from "../public/assets/trip-data.mjs";
 
@@ -105,21 +106,9 @@ export function atlas(groups) {
   </section>`;
 }
 
-const holidays = [
-  ["Ensimmäinen matka", "malaga","alicante","Málagassa museot ja satama mahtuvat samaan päivään. Alicantessa linna ja uimaranta ovat lähellä toisiaan, mutta linnalle on jyrkkä nousu."],
-  ["Rantaloma ilman autoa","fuengirola","benidorm","Fuengirolaan pääset lentoasemalta junalla. Benidormissa rantojen välillä pääsee kävellen, mutta matka Alicanten lentoasemalta vaatii erillisen kyydin."],
-  ["Kaupunki ja ranta","valencia","cadiz","Cádizissa voit kävellä kauppahallilta La Caletaan. Valenciassa vanhakaupunki ja hiekkaranta ovat kauempana toisistaan, joten varaa aikaa siirtymiseen."],
-  ["Rauhalliset rantapäivät","guardamar-del-segura","almerimar","Guardamarissa voit kävellä dyynien ja mäntymetsän tuntumassa. Almerimarissa ravintolat löytyvät satamasta, mutta Almeríaan pääsy bussilla vaatii vaihdon."],
-  ["Historia ja nähtävyydet","cartagena","murcia","Cartagenassa roomalainen teatteri on lähellä satamaa. Murcia sopii katedraalista ja tapasbaareista kiinnostuneelle. Merelle sieltä on lähdettävä erikseen."],
-  ["Talvi Espanjassa","torrevieja","roquetas-de-mar","Torreviejan keskustassa pärjäät kävellen. Roquetas de Marin vuokrapyynnöt ovat vertailussa alempia, mutta ranta-alueiden välimatkat ovat pitkiä."],
-];
 const fi = n => n.toFixed(1).replace(".",",");
 export function coastChoices(groups) {
-  return `<section class="atlas-tips" id="lomatoiveet"><h2>Minne Espanjaan kannattaa matkustaa?</h2>
-    <div>${holidays.map(([title,a,b,copy])=>`<details><summary>${title}</summary><p>${copy}</p>
-      <p><a href="${profile(a)}">${places[a].name}</a> · <a href="${profile(b)}">${places[b].name}</a></p></details>`).join("")}</div>
-    <p><a href="/minne-espanjaan/">Etsi kohde omilla säätoiveilla</a> · <a href="/espanja-ilman-autoa/">Espanja ilman autoa</a> · <a href="/alicante-vai-torrevieja/">Alicante vai Torrevieja?</a></p>
-  </section>
+  return `${holidayGuide()}
   <section class="atlas-compare" id="rannikot"><h2>Neljä Espanjan rannikkoa vertailussa</h2>
     <p>Valitse kuukausi ja vertaa säätä neljällä rannikolla. Lämpötilat perustuvat yhteen sääasemaan ja yhteen merialueeseen.</p>
     <label for="atlas-month" hidden>Matkakuukausi <select id="atlas-month">${"Tammi Helmi Maalis Huhti Touko Kesä Heinä Elo Syys Loka Marras Joulu".split(" ").map((m,i)=>`<option value="${i+1}">${m}kuu</option>`).join("")}</select></label>
