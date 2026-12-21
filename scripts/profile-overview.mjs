@@ -45,7 +45,7 @@ export function overview(id, map) {
       <small><a href="#kuukausivertailu">Pitkän ajan keskiarvot ja lähteet</a>${lagoon ? " · Merilämpötila koskee avomerta. Laguunin lämpötila voi poiketa siitä." : id === "murcia" ? " · Merilämpötila koskee lähirannikkoa." : ""}</small>
     </div>
     <nav class="place-rail" aria-label="Kohdeoppaan osiot">
-      <a href="#yleiskuva">Alku</a><a href="#majoitusalueet">Majoitus</a><a href="#${id}-context-title">Sää</a><a href="#liikkuminen">Liikkuminen</a><a href="${map || "/kohteet/#kartta"}">Kartta</a>
+      <a href="#yleiskuva">Alku</a><a href="#majoitusalueet">Majoitus</a><a href="#${id}-context-title">Sää</a><a href="#liikkuminen">Liikkuminen</a><a href="${id==="fuengirola"?"#fuengirola-kartta":map || "/kohteet/#kartta"}">Kartta</a>
     </nav>`;
 }
 

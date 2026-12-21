@@ -24,7 +24,7 @@ const plans = {
     city:"fuengirola", heading:"Hiihtolomaviikko lasten kanssa Fuengirolassa", airport:"Málagaan",
     intro:"Helmikuussa merivesi on Fuengirolassa keskimäärin 15,2 °C. Jos lapset haluavat uida joka päivä, selvitä jo ennen lentojen ostoa, onko hotellin allas lämmitetty ja lasten käytössä juuri lomaviikollanne.",
     days:[
-      ["1–2","Ranta ja lähikorttelit","Etsi ensin lähikauppa, leikkipaikka ja reitti juna-asemalle. Varaa seuraava aamupäivä hiekkaleikkeihin Los Bolichesissa."],
+      ["1–2","Ranta ja lähikorttelit","Etsi ensin lähikauppa, leikkipaikka ja reitti juna-asemalle. Katso <a href=\"/kohteet/fuengirola/#fuengirola-kartta\">reitti Los Bolichesin asemalta rannalle</a> ja varaa aamupäivä hiekkaleikkeihin."],
       ["3–4","Eläinpuisto ja vapaa päivä","Lähde Bioparciin aamulla. Jätä seuraava päivä ilman pääsylippuja, jotta voit vaihtaa päivien järjestystä sään ja lasten jaksamisen mukaan."],
       ["5–7","Yksi junaretki riittää","Valitse <a data-next=\"kohde\" href=\"/kohteet/malaga/?kuukausi=2#paivaohjelma\">Málagasta lyhyt kävelyreitti</a>. Vietä viimeinen kokonainen päivä lähellä majoitusta ja tarkista paluujuna lentoasemalle jo illalla."]
     ],

@@ -109,6 +109,7 @@ export function skiPage({photos,renderHead,renderHeader,renderImage,renderBreadc
       <p>Jos sunnuntain paluulento säästää 35 € matkustajalta, säästö on neljältä 140 €. Kun lisäyö maksaa 120 € ja ylimääräisen päivän ruoka 80 €, sunnuntaina palaaminen tuleekin 60 € kalliimmaksi.</p>
       <a class="ski-action" href="/budjetti/?kohde=alicante&amp;esimerkki=perhe#lomabudjetti">Muokkaa perheen esimerkkibudjettia →</a></div></div>
       <h3>Vertaa lentoja ja retkiä omille päiville</h3>
+      <p>Vertaa <a href="/kohteet/fuengirola/#fuengirola-kartta">kävelymatkoja Fuengirolan asemilta rannalle ja Bioparciin</a> ennen kuin valitset hotellin.</p>
       <p>Haut avautuvat uuteen välilehteen. Lisää päivät ja lasten iät itse. Tarkista ensin <a href="https://www.bioparcfuengirola.es/entradas/">Bioparcin liput</a> ja <a href="https://centrepompidou-malaga.eu/visita/">Pompidoun maksuttomat ajat</a>.</p>
       <div class="ski-ads">${ad(links[0],"Kiwi.com","Helsinki–Málaga")}${ad(links[1],"Kiwi.com","Helsinki–Alicante")}${ad(links[2],"Tiqets","Bioparc Fuengirola")}${ad(links.malaga_paiva_pompidou,"Tiqets","Centre Pompidou Málaga")}</div>
     </section>

@@ -73,6 +73,7 @@ function pairContent(g,{photos,renderImage,maps}) {
   <h3>Kuinka paljon aseman läheisyydestä kannattaa maksaa?</h3>
   <p>Jos Los Bolichesin asunto maksaa 50 €/kk enemmän, ero on kolmessa kuukaudessa 150 €. Jos säästät saman verran lentokenttämatkoissa ja iltakyydeissä, valinnan voi tehdä kävelymatkan perusteella. Kyseessä on laskuesimerkki.</p>
   ${community}
+  <p><a href="/kohteet/fuengirola/#aluevalitsin">Mikä Fuengirolan alue sopii sinulle?</a></p>
   <p><a href="/budjetti/?kohde=fuengirola#budget-form">Laske Fuengirolan kulut</a> · <a href="/budjetti/?kohde=torrevieja#budget-form">Laske Torreviejan kulut</a></p>` : ""}
   <p>${link("/artikkelit/"+g.route[0],g.route[1])}${rail?' · <a href="/artikkelit/aurinkorannikko-ilman-autoa/#c1">C1-junan asemat</a>':""}</p></div>
   <aside><h3>Ennen varausta</h3><p>${g.tip}</p><a href="/vuokraus/#vertailu">Vertaa kahta tarjousta →</a></aside></section>

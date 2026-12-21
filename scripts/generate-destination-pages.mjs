@@ -4,6 +4,7 @@ import { days } from "./outing-data.mjs";
 import { outing } from "./outing.mjs";
 import { fuengirolaRide, picassoTickets, vlc_ocean, fue_bioparc, calp_kyyti } from "./travelpayouts-links.mjs";
 import { pinatar } from "./pinatar.mjs";
+import { fueGuide } from "./fuengirola.mjs";
 import { railMap, fuengirolaTips, benidormGuide } from "./coastal-stays.mjs";
 import { atlas, coastChoices } from "./directory-atlas.mjs";
 import { roquetas } from "./roquetas.mjs";
@@ -289,7 +290,7 @@ function renderHead({ title, description, canonical, breadcrumb, image, monthCom
     <meta property="og:title" content="${escapeHtml(title)}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:url" content="${canonical}">
-    <link rel="stylesheet" href="/assets/site.css">${monthAssets}${extraRoutes[dayPlan]?'<link rel="stylesheet" href="/assets/day-cost.css">':""}${dayPlan ? '<link rel="stylesheet" href="/assets/outing.css"><script type="module" src="/assets/outing.mjs"></script>' : ""}${canonical === canonicalOrigin + "/kohteet/" ? '<link rel="stylesheet" href="/assets/directory-atlas.css">' : ""}
+    <link rel="stylesheet" href="/assets/site.css">${monthAssets}${dayPlan==="fuengirola"?'<link rel="stylesheet" href="/assets/fue.css"><script type="module" src="/assets/fue.mjs"></script>':""}${extraRoutes[dayPlan]?'<link rel="stylesheet" href="/assets/day-cost.css">':""}${dayPlan ? '<link rel="stylesheet" href="/assets/outing.css"><script type="module" src="/assets/outing.mjs"></script>' : ""}${canonical === canonicalOrigin + "/kohteet/" ? '<link rel="stylesheet" href="/assets/directory-atlas.css">' : ""}
     <script type="application/ld+json">${ld}</script>
     <script defer src="/assets/site.js"></script>
     <!-- Cloudflare Web Analytics -->
@@ -639,7 +640,7 @@ function renderProfile(record) {
   const localGuide = costaBlancaArticles.find(({ destinationId }) => destinationId === record.id);
   const dayGuide = {
     "san-pedro-del-pinatar": pinatar,
-    fuengirola: { ...travelGuide, links: '<a class="profile-link" href="#rantakartta">Rannat ja C1-asemat</a><a href="#tekemista">Nähtävyydet ja retket</a>', html: "" },
+    fuengirola: { ...travelGuide, links: '<a class="profile-link" href="#fuengirola-kartta">Nähtävyydet kartalla</a><a href="#aluevalitsin">Valitse alue</a><a href="#tekemista">Nähtävyydet ja retket</a>', html: "" },
     benidorm: { ...record.profilePage, links: '<a class="profile-link" href="#majoitusalueet">Levante vai Poniente?</a><a href="#benidorm-reitti">Nähtävyydet</a><a href="#alicantesta">Alicantesta perille</a>', includesLodging: true, html: lodging("benidorm", escapeHtml) + benidormGuide },
     ...westernCalida, ...cityDays, "roquetas-de-mar": roquetas, malaga: { ...travelGuide, ...cityDays.malaga }, torrevieja: { ...travelGuide, ...cityDays.torrevieja }, alicante: { ...travelGuide, ...alicanteDay }, ...marinaGuides, "la-manga-del-mar-menor": laManga, cartagena: cartagenaDay, "guardamar-del-segura": guardamar }[record.id];
   const page = dayGuide ?? travelGuide ?? record.profilePage;
@@ -682,7 +683,7 @@ function renderProfile(record) {
         ${renderImage(record.image, { eager: true })}
       </div>
       ${overview(record.id,map)}
-      ${outing(record.id)}${dayGuide?.html ?? ""}${renderChoice(record)}
+      ${record.id==="fuengirola"?fueGuide:""}${outing(record.id)}${dayGuide?.html ?? ""}${renderChoice(record)}
       ${travelGuide ? renderTravelGuide(record, travelGuide) + "\n      " : dayGuide?.includesLodging ? "" : lodging(record.id,escapeHtml) + "\n      "}${renderAssessments(record)}
       ${renderHighlights(record)}
       ${renderClaims(record) ? `<section id="liikkuminen" class="destination-profile-section" aria-labelledby="${record.id}-daily-title"><div class="section-heading"><h2 id="${record.id}-daily-title">Liikkuminen ja arjen palvelut</h2><p>Miten pääset majapaikasta kauppaan ja keskustaan?</p></div><div class="destination-profile-claims">${renderClaims(record)}</div>${record.id === "calp" ? `<h3>Alicanten lentoasemalta Calpiin</h3><p>Katso <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">Aenan bussiyhteydet</a> kohdasta Airport-Calpe. Tarkista myös paluuvuoro ennen kuin ostat meno–paluulipun.</p>${calp_kyyti}` : ""}</section>` : ""}

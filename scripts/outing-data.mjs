@@ -79,8 +79,8 @@ export const days = {
     ]
   },
   fuengirola: {
-    title:"Fuengirola – nähtävyydet, rannat kartalla ja C1-juna",
-    description:"Mitä tehdä Fuengirolassa lasten kanssa tai ilman autoa? Valitse kävely Sohailin linnalle, rantapäivä tai Bioparc. Katso lähtöasemat ja kartat.",
+    title:"Fuengirola kartalla – nähtävyydet, rannat ja C1-asemat",
+    description:"Katso Fuengirolan nähtävyydet kartalla ja kävelymatkat neljältä C1-asemalta rannoille, Bioparciin ja Sohailin linnalle. Vertaa alueita ennen hotellin varaamista.",
     heading:"Fuengirolan nähtävyydet ilman autoa",
     intro:"Valitse ensin oikea C1-asema. Sohailin linnaa ja Bioparcia varten kannattaa jatkaa Fuengirolan pääteasemalle. Rantapäivän voi aloittaa jo Los Bolichesista.",
     hours:[4,7], city:"Fuengirola", more:["#rantakartta","Katso asemat ja rannat kartalla"],

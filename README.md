@@ -151,3 +151,17 @@ node scripts/check-site.mjs
 ```
 
 Etusivun vertailulinkissä `kohteet` sisältää enintään neljä tunnistetta pilkuilla eroteltuina. `kuukausi` on luku 1–12. Käytä valmiissa vertailussa ankkuria `#comparison-results` ja kohteiden valinnassa `#comparison-app`. Kohdeoppaan kahden kuukauden vertailuun voi linkittää esimerkiksi osoitteella `/kohteet/torrevieja/?kuukausi=5&vertaa=9#kuukausivertailu`.
+
+## Kumppaniraportti
+
+Aja paikallisesti PowerShell 7:ssä. Pidä lähtötiedostot ja raportti julkaisuhakemiston ja Gitin ulkopuolella.
+
+```powershell
+node scripts/channel-report.mjs 2026-11-22 2026-12-19 ../gscG.json ../d1G.json ../tpG.json > ../report.html
+```
+
+- GSC on samalle aikavälille rajattu JSON-taulukko riveistä `[polku, näyttökerrat, klikkaukset, sijoitus]`. Käytä kanonista polkua ilman verkkotunnusta.
+- D1 on taulukko `[clicks, link_events]`, jossa kumpikin osa sisältää vastaavan taulun rivit objekteina. Päiväsummat alkavat 20.12.2026 ja linkkierittely 21.12.2026 UTC. Älä laske taulujen lukuja yhteen.
+- Hae Travelpayouts vain paikallisen Invoke-Travelpayouts.ps1-apurin Report-toiminnolla EspanjaOpas-projektille. Vie JSON-taulukkoon tapahtumarivit kenttineen `date, campaign_name_en, type, sub_id, is_bot, paid_profit_eur`. Kohdistus perustuu sivuston yksilöllisiin sub_id-tunnuksiin.
+- Muiden verkostojen erillisen JSON-tiedoston voi antaa viimeisenä argumenttina. Rivin kentät ovat `day, page, partner, placement, openings, paidEUR`. Älä tuo samoja tapahtumia kahteen kertaan.
+- Tarkista tunnisteet ja laskureiden toiminta komennoilla `node scripts/check-partners.mjs` ja `node scripts/check-events.mjs`. Jälkimmäinen käyttää muistissa toimivaa testitietokantaa.
