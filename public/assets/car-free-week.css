@@ -1,0 +1,50 @@
+.week-test{--pine:#123e3c;--rule:#c4d6ce;--paper:#fffdf8;color:var(--pine);background:var(--paper);border:1px solid var(--rule);border-radius:1.35rem;padding:clamp(14px,2.4vw,32px);margin:1.5rem 0;scroll-margin-top:5rem;overflow-wrap:anywhere}
+.week-test [hidden]{display:none!important}
+.week-test :is(h2,h3,h4,p){margin:0 0 .75rem;line-height:1.5}
+.week-test h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.13}
+.week-test h3{font-size:1.35rem;line-height:1.2}
+.week-test .wk-example,.week-test .wk-note{font-size:.94rem}
+.week-test .wk-note{color:#78411f;margin-top:.85rem}
+.wk-top{display:flex;align-items:end;gap:.8rem;flex-wrap:wrap;border-radius:1rem;background:#edf3eb;padding:1rem;margin:1.2rem 0}
+.wk-top label{display:grid;gap:.3rem;flex:1 1 10rem;font-weight:650;min-width:0}
+.week-test :is(select,input,button),.wk-import{display:block;min-width:0;width:100%;min-height:45px;padding:.55rem;border:1px solid #76968b;border-radius:.65rem;color:var(--pine,#123e3c);background:white;font:inherit;font-size:1rem;cursor:pointer}
+.week-test input{cursor:text;text-align:right;font-variant-numeric:tabular-nums}
+.week-test input:disabled{background:#edf1ed;border-color:#d5ded8;color:#566861}
+.week-test [aria-invalid=true]{border:2px solid #a43515}
+.week-test button,.wk-import{font-weight:700;width:auto;padding:.6rem 1rem}
+.week-test button:hover,.wk-import:hover{text-decoration:underline}
+#wk-route{border-left:4px solid #277863;padding-left:1rem}
+#wk-route p{margin-bottom:.4rem}
+.wk-columns{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(1rem,3vw,3rem);margin:1.35rem 0}
+.wk-columns>div{min-width:0}
+.wk-head,.wk-day{display:grid;align-items:center;gap:.55rem;grid-template-columns:2.4rem minmax(0,1fr) 5.5rem;margin:.5rem 0}
+.wk-day b{display:grid;place-items:center;background:#e4efe8;color:#13493e;border-radius:50%;height:2.1rem;width:2.1rem}
+.wk-head{font-size:.88rem;font-weight:650}
+.wk-box{padding:1rem;background:#eef3eb;border-radius:1rem;margin-top:.8rem}
+.wk-box h4{font-size:1.08rem}
+.wk-box label{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.6rem 0;font-size:.96rem}
+.wk-box input{width:6.4rem;flex:none}
+#wk-output{color:white;background:#123e3c;padding:clamp(1rem,2.5vw,1.8rem);border-radius:1rem;font-variant-numeric:tabular-nums}
+#wk-output :is(strong,b,p){color:white}
+#wk-output strong{font-size:clamp(1.25rem,2.5vw,1.7rem);line-height:1.25}
+#wk-output>div{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;padding:.8rem 0;margin:.9rem 0;border-block:1px solid #62827b}
+#wk-output b{display:block;font-size:clamp(1.25rem,2.2vw,1.65rem)}
+#wk-output p:last-child,#wk-output div p{margin:0}
+#wk-advice{margin:1rem 0}
+.week-test details{margin:.75rem 0;border-top:1px solid var(--rule)}
+.week-test summary{padding:.75rem 0;min-height:46px;font-weight:700;cursor:pointer}
+#wk-offers{background:#f8edda;border:0;border-radius:1rem;padding:.25rem 1rem}
+.wk-ads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:.8rem;padding-bottom:1rem}
+.wk-ads a{padding:.8rem;background:var(--paper);color:var(--pine);font-weight:700;text-decoration:none;border-radius:.8rem}
+.wk-ads a:hover{text-decoration:underline}
+.wk-ads small{display:block;font-weight:500}
+.wk-import{font-size:.92rem;margin:.5rem 0;text-align:left;max-width:100%}
+@media(max-width:850px){.wk-columns{grid-template-columns:1fr}.wk-top button{flex:1 1 9rem}}
+@media(max-width:520px){.wk-head,.wk-day{grid-template-columns:1.65rem minmax(0,1fr) 4.65rem;gap:.4rem}.wk-day b{width:1.6rem;height:1.6rem}.wk-head span:first-child{font-size:.72rem}.wk-box{padding:.8rem}.wk-box input{width:5.25rem}.wk-top label{flex-basis:100%}.wk-day select{padding-inline:.25rem}.wk-columns{gap:.7rem}.wk-day input{padding-inline:.4rem}}
+@media(max-width:370px){#wk-output>div{grid-template-columns:1fr}.wk-box label{flex-wrap:wrap}.wk-box input{width:100%}}
+.wk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#wk-quick{display:block;color:white;background:#123e3c;text-decoration:none;padding:.9rem 1rem;border-radius:.85rem;font-weight:700}
+#wk-quick:hover{text-decoration:underline}
+#wk-output{scroll-margin-top:6rem}
+.wk-day select{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:440px){.wk-day{grid-template-columns:1.75rem minmax(0,1fr) 4.65rem;row-gap:.3rem}.wk-day select{font-size:1rem}.wk-head span:first-child{font-size:.84rem}}

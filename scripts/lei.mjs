@@ -50,7 +50,7 @@ almerimar:`<section class="lei" id="satama-arki">
 <ol><li>Ota kentältä <a href="https://www.aena.es/es/almeria/como-llegar/autobus.html">bussi 30 Almeríaan</a>. Varaa aikaa siirtymiseen Estación Intermodalille.</li>
 <li>Jatka bussilla El Ejidoon ja vaihda siellä <a href="https://www.culturaelejido.com/bus-urbano-linea-11/">linjalle 11</a>. Sataman pysäkki on Calle del Faro – Puerto de Almerimar.</li>
 <li>Jos viimeinen jatkoyhteys ei sovi lennolle, katso <a href="#trip-extra-title">suora kenttäkyyti satamaan</a>. Viikon autovuokraa kannattaa verrata myös kahteen kenttäkyytiin ja yhden päivän autovuokraan.</li></ol>
-<p>Jos käyt <a href="/kohteet/almeria/#kaupunkipaiva">Almerían vanhassakaupungissa</a> vain kerran, et välttämättä tarvitse autoa koko lomaksi. ${costLink}.</p>
+<p><a href="/espanja-ilman-autoa/?kohde=almerimar#autottomuustesti">Vertaa viikon matkakuluja Almerimarissa</a>. Jos käyt <a href="/kohteet/almeria/#kaupunkipaiva">Almerían vanhassakaupungissa</a> vain kerran, et välttämättä tarvitse autoa koko lomaksi. ${costLink}.</p>
 <div class="lei-grid">${flight("port")}${car("port")}</div>
 <small>Palveluiden osoitteet ja liikenneyhteydet tarkistettu 21.12.2026. Tarkista vielä viikonlopun paluuvuorot.</small></section>`
 };

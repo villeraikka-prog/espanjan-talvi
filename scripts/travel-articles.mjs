@@ -124,7 +124,7 @@ export const travelArticles = [
         <p>Vähennä L40:n lähtöajasta matka majoituksesta asemalle sekä vaihtoihin varaamasi aika. <a href="#fare-back" id="back-jump" hidden>Laske lähtöaika majoituksesta</a></p>
         <p><strong>Ehditkö aamulennolle?</strong> Jos sinun pitää olla kentällä klo 7, joulukuun esimerkkiaikataulun ensimmäinen arkibussi klo 6.30 ei ehdi perille ajoissa. Viikonloppuna ensimmäinen lähtö oli vasta klo 7. Tarkista oman vuorosi saapumisaika ja vertaa sitä lentoyhtiön ohjeeseen. Varaa tarvittaessa suora kyyti jo edellisiltana.</p>
         <p><strong>Tarvitsetko kyydin bussiasemalle?</strong> <a href="https://costazul.net/taxi-autobus-aeropuerto/">Costa Azulin Taxi-connect</a> on tarjolla vain kentälle päin, kun ostat bussilipun vähintään 48 tuntia etukäteen. Nouto keskustasta maksaa 10 € ja reuna-alueilta 16 €. Viikonloppuisin, pyhinä ja klo 22–6 hintoihin lisätään 10 %. Varmista noutoalue ja varausvahvistus ennen lähtöä.</p>
-        <p><a href="/kohteet/torrevieja/">Torreviejan kohdeopas</a> · <a href="/espanja-ilman-autoa/">Espanja ilman autoa</a> · <a href="/budjetti/?kohde=torrevieja#budget-form">Laske Torreviejan kuukausibudjetti</a></p>
+        <p><a href="/kohteet/torrevieja/">Torreviejan kohdeopas</a> · <a href="/espanja-ilman-autoa/?kohde=torrevieja#autottomuustesti">Laske viikon liikkumiskulut Torreviejassa</a> · <a href="/budjetti/?kohde=torrevieja#budget-form">Laske Torreviejan kuukausibudjetti</a></p>
         <p>Jos lentosi viivästyi tai peruuntui, voit selvittää korvausmahdollisuutta erillisen palvelun kautta. <a href="https://addrevenue.io/t?a=984862&amp;c=3473446&amp;m=FI" rel="sponsored">Mainoslinkki · Peruutetut Lennot · Tarkista lentosi</a>.</p>`,
       },
     ],

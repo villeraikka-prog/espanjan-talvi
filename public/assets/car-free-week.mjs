@@ -1,0 +1,119 @@
+import { cents, routes } from "./airport-routes.mjs";
+
+export function weekCost(people,days,{airport,taxi,rent,fuel,park,extra}){
+  if(!Number.isInteger(people)||people<1||people>12||days.length!==7||
+    ![airport,taxi,rent,fuel,park,extra,...days.map(d=>d.price)].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=9999999))throw new RangeError();
+  const local=days.reduce((sum,d)=>sum+(d.kind==="local"?d.price*people:0),0);
+  const outings=days.reduce((sum,d)=>sum+(d.kind!=="local"&&d.kind!=="walk"?d.price*people:0),0);
+  const foot=airport+taxi+local+outings;
+  const fixed=fuel+park+extra;
+  const car=rent+fixed;
+  return {local,outings,foot,car,limit:foot-fixed,saving:car-foot};
+}
+
+if(typeof document!=="undefined"&&document.getElementById("wk-tool")){
+  const el=id=>document.getElementById("wk-"+id);
+  const city=el("city"),people=el("people"),output=el("output");
+  const money=n=>(n/100).toLocaleString("fi-FI",{style:"currency",currency:"EUR",minimumFractionDigits:n%100?2:0});
+  const fields=["airport","taxi","rent","fuel","park","extra"];
+  const rows=Array.from({length:7},(_,i)=>[el("day"+i),el("cost"+i)]);
+  const saved=new Map();
+  let active;
+  const initial=["walk","local","first","walk","next","local","walk"];
+  const examples={walk:"0",local:"3",first:"10",next:"10",third:"10",other:""};
+  function remember(){
+    saved.set(active,{values:fields.map(k=>el(k).value),days:rows.map(([s,c])=>[s.value,c.value]),people:people.value});
+  }
+  function show(){
+    const opt=city.selectedOptions[0];
+    const picks=rows.map(([s])=>s.value);
+    const car=opt.dataset.region==="Costa Blanca"?"alc":opt.dataset.region==="Costa del Sol"?"agp":opt.dataset.region==="Costa de Almería"?"lei":"spain";
+    for(const a of document.querySelectorAll("[data-week-ad]")){
+      const id=a.dataset.weekAd;
+      a.hidden=id!==car&&!(id===city.value&&picks.includes("first"));
+    }
+    const invalid=[];
+    for(const [select] of rows)select.title=select.selectedOptions[0].textContent;
+    function read(input,label){
+      const price=cents(input.value);
+      input.setAttribute("aria-invalid",String(price===null));
+      if(price===null)invalid.push(label);
+      return price;
+    }
+    const days=rows.map(([s,c],i)=>({kind:s.value,price:read(c,"päivä "+(i+1))}));
+    const costs=Object.fromEntries(fields.map(k=>[k,read(el(k),el(k).labels[0].textContent)]));
+    const advice=el("advice");
+    if(invalid.length){
+      el("quick").textContent="Täydennä puuttuvat hinnat ↓";
+      output.textContent="Täytä tai korjaa "+invalid.join(", ")+". Käytä lukuja 0–99 999,99. Jos matka ei maksa mitään, merkitse 0.";
+      advice.textContent="";
+      return;
+    }
+    const count=Number(people.value);
+    const {foot,car:total,limit,saving,local,outings}=weekCost(count,days,costs);
+    const verdict=saving===0?"Vaihtoehdot maksavat yhtä paljon":(saving>0?"Ilman autoa säästät ":"Autolla säästät ")+money(Math.abs(saving));
+    el("quick").textContent=verdict+" · Katso erittely ↓";
+    const point=limit>0?"Samalla ohjelmalla auto tulee halvemmaksi, jos viikon vuokra vakuutuksineen jää alle "+money(limit)+".":limit===0?"Jo auton muut kulut maksavat yhtä paljon kuin autoton viikko.":"Auton muut kulut ylittävät autottoman viikon hinnan jo ilman vuokraa.";
+    output.innerHTML=`<strong>${verdict}</strong><div><p>Ilman autoa <b>${money(foot)}</b>${money(Math.round(foot/count))} / hlö</p><p>Vuokra-autolla <b>${money(total)}</b>${money(Math.round(total/count))} / hlö</p></div><p>Paikallisliikenne ${money(local)} · Retkimatkat ${money(outings)} · Kenttämatkat ${money(costs.airport)} · Taksit ${money(costs.taxi)}</p><p>${point}</p>`;
+    const walks=picks.filter(k=>k==="walk").length;
+    advice.textContent=(count>4?"Varmista, että kaikki matkustajat ja laukut mahtuvat valitsemaasi autoon. ":"")+
+      (saving>0?(walks>=4?"Ainakin neljä päivää kuluu kävellen. Koko viikon vuokrausta on vaikea perustella, jos pääset myös retkiltä takaisin.":"Jätä auto vuokraamatta, jos viimeiset paluuvuorot sopivat ohjelmaasi. ")+
+        (walks>=4?" ":"")+"Voit käyttää vielä "+money(saving)+" lisäkyyteihin ennen kuin hinnat ovat tasoissa.":
+       saving<0?"Vuokra-auto voittaa hinnassa näillä luvuilla. Tarkista vielä hotellin pysäköintimaksu ja auton nouto lennon saapuessa.":
+       "Ratkaise valinta vertaamalla pysäköintiä ja viimeisiä paluuvuoroja.");
+  }
+  function load(reset=false){
+    active=city.value;
+    const state=reset?null:saved.get(active);
+    if(reset)people.value="2";
+    else if(state)people.value=state.people;
+    const stops=city.selectedOptions[0].dataset.trips.split("|");
+    const options={walk:"Kävellen",local:"Paikallisliikenne",first:stops[0],next:stops[1],third:stops[2],other:"Oma retki"};
+    rows.forEach(([s,c],i)=>{
+      s.replaceChildren(...Object.entries(options).map(([v,t])=>new Option(t,v)));
+      s.value=state?.days[i][0]??initial[i];
+      c.value=state?.days[i][1]??examples[s.value];
+      c.disabled=s.value==="walk";
+    });
+    fields.forEach((k,i)=>el(k).value=state?.values[i]??el(k).defaultValue);
+    for(const d of document.querySelectorAll("[data-base]"))d.hidden=d.dataset.base!==active;
+    el("budget").href="/budjetti/?kohde="+active+"#lomabudjetti";
+    el("air-link").hidden=!routes[active];
+    el("offers").open=false;
+    show();
+  }
+  for(const [s,c] of rows)s.addEventListener("change",()=>{
+    c.disabled=s.value==="walk";
+    c.value=c.disabled?"0":"";
+    show();
+  });
+  city.addEventListener("change",()=>{remember();load()});
+  el("tool").addEventListener("input",e=>{if(e.target.tagName!=="SELECT"||e.target===people)show()});
+  el("reset").addEventListener("click",()=>load(true));
+  const params=new URLSearchParams(location.search);
+  const requested=params.get("kohde")||params.get("reitti");
+  city.value=[...city.options].some(o=>o.value===requested)?requested:"alicante";
+  load();
+  el("tool").hidden=false;
+  for(const a of document.querySelectorAll("[data-week-city]")){
+    a.hidden=false;
+    a.addEventListener("click",()=>{
+      remember();
+      city.value=a.dataset.weekCity;
+      load();
+    });
+  }
+  el("air-link").addEventListener("click",e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+    document.dispatchEvent(new CustomEvent("week:airport",{detail:{id:city.value,people:people.value}}));
+  });
+  document.addEventListener("week:import",({detail:{id,count,total}})=>{
+    if(![...city.options].some(o=>o.value===id))return;
+    if(city.value!==id){remember();city.value=id;load()}
+    people.value=String(count);
+    el("airport").value=(total/100).toFixed(2).replace(".",",");
+    show();
+    el("airport").focus({preventScroll:true});
+    el("airport").scrollIntoView({block:"center"});
+  });
+}

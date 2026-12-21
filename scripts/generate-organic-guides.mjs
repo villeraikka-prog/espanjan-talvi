@@ -1,6 +1,7 @@
 import { editorial } from "./editorial.mjs";
 import { weatherCalendar } from "./weather-calendar.mjs";
 import { warmYear } from "./warm-year.mjs";
+import { weekTest } from "./car-free-week.mjs";
 import { airportPanel, doorRoute, insertDoorSection } from "./airport-panel.mjs";
 import { week } from "./week-plan.mjs";
 import { wishes } from "./month-wishes.mjs";
@@ -162,8 +163,8 @@ function renderAirportOptions(destination) {
 
 function renderCarFreeGuide(destinations, photo) {
   const route = "/espanja-ilman-autoa/";
-  const title = "Espanja ilman autoa – 24 kohdetta, yhteydet ja retket | Espanjaopas";
-  const description = "Vertaa 24 kohdetta ilman autoa. Laske lentokenttäkuljetuksen hinta Alicantesta tai Málagasta majoitukseen ja takaisin bussilla, junalla tai taksilla.";
+  const title = "Espanja ilman autoa – 24 kohdetta ja viikon hintavertailu | Espanjaopas";
+  const description = "Missä Espanjassa pärjää ilman autoa? Vertaa 24 kohdetta ja laske, tuleeko viikon loma halvemmaksi bussilla ja junalla vai vuokra-autolla. Mukana kenttämatkat.";
   const canonical = `${canonicalOrigin}${route}`;
   const breadcrumb = [{ name: "Etusivu", url: `${canonicalOrigin}/` }, { name: "Espanja ilman autoa", url: canonical }];
   const rows = destinations.map((destination) => {
@@ -178,16 +179,17 @@ function renderCarFreeGuide(destinations, photo) {
       <th role="rowheader" scope="row"><a href="/kohteet/${escapeHtml(destination.slug)}/">${escapeHtml(destination.name)}</a><span class="small-note">${escapeHtml(destination.regionName)}</span></th>
       <td role="cell"><span class="route-label">Kävely </span>${renderScore(destination.walkability, "Käveltävyys")}</td>
       <td role="cell"><span class="route-label">Julkinen liikenne </span>${renderScore(destination.transit, "Julkinen liikenne")}</td>
-      <td role="cell"><p>${escapeHtml(note.day)}</p>${map}<details><summary>Yhteydet ja lähteet</summary>${transportNote}${renderTransportSources(destination)}</details></td>
+      <td role="cell"><p>${escapeHtml(note.day)}</p>${map}<a class="route-map" href="#autottomuustesti" data-week-city="${destination.slug}" hidden>Testaa viikon kulut</a><details><summary>Yhteydet ja lähteet</summary>${transportNote}${renderTransportSources(destination)}</details></td>
       <td role="cell"><span class="route-label">Lentoasemat </span>${renderAirportOptions(destination)}</td>
     </tr>`;
   }).join("");
-  return `${renderHead({ photo, title, description, route, breadcrumb, mapStyles:'<link rel="stylesheet" href="/assets/airport-compare.css">' })}
+  return `${renderHead({ photo, title, description, route, breadcrumb, mapStyles:'<link rel="stylesheet" href="/assets/airport-compare.css"><link rel="stylesheet" href="/assets/car-free-week.css"><script type="module" src="/assets/car-free-week.mjs"></script>' })}
 <body class="car-free">
     ${renderHeader(articleDirectoryRoute)}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs("Espanja ilman autoa")}
-      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Liikkuminen 24 kohteessa</p><h1>Espanja ilman autoa: kohteet, yhteydet ja päiväretket</h1><p class="lede">Vertaa, missä pärjäät kävellen ja minne pääset bussilla tai junalla. Tarkista jo ennen varausta, miten pääset lentoasemalta majoitukselle.</p><a class="choice-link" href="#vertailu">Etsi kohde ja yhteydet ↓</a> <a class="choice-link" href="#kuljetusvertailu">Vertaa lentokenttäkyytejä ↓</a><p class="page-date">Reittiesimerkit tarkistettu ${travelGuideSourcesCheckedOn}</p></header>${renderImage(photo, { eager: true })}</div>
+      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Liikkuminen 24 kohteessa</p><h1>Espanja ilman autoa</h1><p class="lede">Vertaa 24 kohteen kävelymatkoja ja joukkoliikennettä. Laske omalla viikko-ohjelmallasi, mitä kenttämatkat, paikallisliikenne ja retket maksavat verrattuna vuokra-autoon.</p><a class="choice-link" href="#autottomuustesti">Testaa viikon hinta ↓</a> <a class="choice-link" href="#vertailu">Etsi kohde ja yhteydet ↓</a> <a class="choice-link" href="#kuljetusvertailu">Vertaa lentokenttäkyytejä ↓</a><p class="page-date">Reittiesimerkit tarkistettu ${travelGuideSourcesCheckedOn}</p></header>${renderImage(photo, { eager: true })}</div>
+      ${weekTest}
       <div class="article-layout"><article class="prose">
         <section id="mista-aloittaa"><h2>Mikä kohde sopii matkalle ilman autoa?</h2>
           <p>Valitse Alicante, jos haluat yhdistää kaupunkiloman ja ratikkaretket. Málagasta on helppo suunnitella museo- ja junapäiviä. Fuengirola sopii rantatukikohdaksi, ja Valenciassa voit yhdistää keskustan, puiston ja rannan joukkoliikenteellä.</p>
@@ -230,7 +232,7 @@ function renderCarFreeGuide(destinations, photo) {
         <section id="osoitetesti"><p class="eyebrow">Ennen varausta</p><h2>Tee kuuden kohdan testi majoitusosoitteelle</h2><ol class="numbered-list"><li>Merkitse karttaan sisäänkäynti, lähin pysäkki ja matkasi tärkein kohde. Pidemmällä jaksolla lisää kauppa, apteekki ja muut arkipalvelut.</li><li>Tarkista kävelyreitti maaston, jalkakäytävien, ylitysten ja mahdollisten esteiden kannalta, ei vain linnuntie-etäisyys.</li><li>Etsi virallisesta reittihausta matka asuntoalueelta keskustaan, palveluun ja lähimmälle asemalle. Tarkista arkipäivä, viikonloppu ja matkustuskuukausi erikseen.</li><li>Varmista liikennöitsijältä vuorojen liikennöintipäivät, vaihtotarve, häiriöilmoitukset ja paluuvuoro. Vanha kartta ei todista nykyistä palvelua.</li><li>Varmista lähialueen palvelujen aukiolo matkasi ajankohtana, varsinkin jos majoitut sesongin ulkopuolella.</li><li>Laske taksi tai satunnainen autonvuokra varavaihtoehtona. Älä oleta, että paikallisliikenne kattaa päiväretket tai matkat matkatavaroiden kanssa.</li></ol><p>Jos tärkeä matka vaatii taksin joka kerta, vertaa myös lähempänä sijaitsevaa majoitusta. Talvehtijalle kannattaa tarkistaa tavallisen arkipäivän meno ja paluu ennen sopimusta.</p></section>
         <section id="jatka"><p class="eyebrow">Seuraava askel</p><h2>Rajaa vaihtoehdot ja tarkista oma suunnitelma</h2><p><a href="/#comparison-app">Vertaa kaikki 24 kohdetta etusivun työkalussa</a>, avaa <a href="/kohteet/">kohdehakemisto</a> ja lue oman kohteesi saapumis- ja majoitusohjeet. <a href="/alicante-vai-torrevieja/">Vertaa Alicantea ja Torreviejaa</a>, jos rajaat matkaa Costa Blancalle. Kuukausiksi jäävän kannattaa käydä läpi <a href="/vuokraus/">vuokrauksen tarkistuslista</a> ja lisää omat matkakulusi <a href="/budjetti/">budjettilaskuriin</a>.</p></section>
         <section class="source-list"><h2>Lähteet ja rajaukset</h2><ul><li><a href="https://www.finavia.fi/fi/uutishuone/2026/reittilistaus-minne-finavian-lentoasemilta-voi-lentaa-talvikaudella-2026-2027">Finavia: talvikauden 2026–2027 reitit</a></li><li><a href="https://www.aena.es/en/alicante-elche-miguel-hernandez.html">Aena: Alicante-Elche Miguel Hernández</a></li><li><a href="https://www.aena.es/en/malaga-costa-del-sol.html">Aena: Málaga-Costa del Sol</a></li><li><a href="/toimitusperiaatteet/">Kohteiden lähteet ja toimitusperiaatteet</a></li></ul><p class="small-note">Tähtiarviot ovat toimituksellisia yleisarvioita. Vuorot, vaihdot ja palvelut kannattaa tarkistaa omalle matkapäivälle ja majoitusosoitteelle.</p></section>
-      </article><aside class="article-rail"><p class="eyebrow">Tässä oppaassa</p><ol><li><a href="#mista-aloittaa">Kohteen valinta</a></li><li><a href="#miten-vertailu-toimii">Näin vertaat</a></li><li><a href="#vertailu">24 kohdetta</a></li><li><a href="#lento-suomesta">Saapuminen</a></li><li><a href="#paivaretket">Päiväretket</a></li><li><a href="#kaudet">Vuodenajat</a></li><li><a href="#osoitetesti">Osoitetesti</a></li><li><a href="#jatka">Jatka suunnittelua</a></li></ol><div class="rail-card"><span class="note-kicker">Vertailu</span><p>Vertaa ilmastoa ja vuokran ilmoitusindeksiä erikseen.</p><a href="/#comparison-app">Avaa etusivun työkalu <span aria-hidden="true">↗</span></a></div></aside></div>
+      </article><aside class="article-rail"><p class="eyebrow">Tässä oppaassa</p><ol><li><a href="#autottomuustesti">Viikon autottomuustesti</a></li><li><a href="#mista-aloittaa">Kohteen valinta</a></li><li><a href="#miten-vertailu-toimii">Näin vertaat</a></li><li><a href="#vertailu">24 kohdetta</a></li><li><a href="#lento-suomesta">Saapuminen</a></li><li><a href="#paivaretket">Päiväretket</a></li><li><a href="#kaudet">Vuodenajat</a></li><li><a href="#osoitetesti">Osoitetesti</a></li><li><a href="#jatka">Jatka suunnittelua</a></li></ol><div class="rail-card"><span class="note-kicker">Vertailu</span><p>Vertaa ilmastoa ja vuokran ilmoitusindeksiä erikseen.</p><a href="/#comparison-app">Avaa etusivun työkalu <span aria-hidden="true">↗</span></a></div></aside></div>
   ${airportPanel}
 </main>${renderFooter()}
 <script type="module" src="/assets/destination-directory.mjs"></script>

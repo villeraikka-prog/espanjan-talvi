@@ -147,6 +147,9 @@ export default {
     "Campcation"
   ],
   "/espanja-ilman-autoa/": [
+    "Auto Europe",
+    "Tiqets",
+    "EconomyBookings",
     "Kiwitaxi"
   ],
   "/alicante-vai-torrevieja/": [
@@ -423,6 +426,20 @@ export const events = {
   "/kohteet/huelva/|Expedia|eo-huelva": ["hotelli","Paseo de la Rían suunta"],
   "/kohteet/huelva/|Auto Europe|eo_b_huelva_esp": ["auto","Retkipäivä Huelvan ulkopuolella"],
   "/talvehtiminen-espanjassa/|Campcation|link": ["leirintä","Talvehtiminen matkailuautolla"],
+  "/espanja-ilman-autoa/|Auto Europe|eo_nocar_spain": ["auto","Viikon autonvuokra ja retket"],
+  "/espanja-ilman-autoa/|Tiqets|eo_nocar_benidorm": ["nähtävyys","Viikon autonvuokra ja retket"],
+  "/espanja-ilman-autoa/|Auto Europe|eo_nocar_alc": ["auto","Viikon autonvuokra ja retket"],
+  "/espanja-ilman-autoa/|Auto Europe|eo_nocar_agp": ["auto","Viikon autonvuokra ja retket"],
+  "/espanja-ilman-autoa/|EconomyBookings|eo_nocar_lei": ["auto","Viikon autonvuokra ja retket"],
+  "/espanja-ilman-autoa/|Tiqets|eo_nocar_cadiz": ["nähtävyys","Viikon autonvuokra ja retket"],
+  "/espanja-ilman-autoa/|Tiqets|eo_nocar_almeria": ["nähtävyys","Viikon autonvuokra ja retket"],
+  "/espanja-ilman-autoa/|Tiqets|eo_nocar_fuengirola": ["nähtävyys","Viikon autonvuokra ja retket"],
+  "/espanja-ilman-autoa/|Tiqets|eo_nocar_torrevieja": ["nähtävyys","Viikon autonvuokra ja retket"],
+  "/espanja-ilman-autoa/|Tiqets|eo_nocar_valencia": ["nähtävyys","Viikon autonvuokra ja retket"],
+  "/espanja-ilman-autoa/|Tiqets|eo_nocar_murcia": ["nähtävyys","Viikon autonvuokra ja retket"],
+  "/espanja-ilman-autoa/|Tiqets|eo_nocar_alicante": ["nähtävyys","Viikon autonvuokra ja retket"],
+  "/espanja-ilman-autoa/|Tiqets|eo_nocar_cartagena": ["nähtävyys","Viikon autonvuokra ja retket"],
+  "/espanja-ilman-autoa/|Tiqets|eo_nocar_malaga": ["nähtävyys","Viikon autonvuokra ja retket"],
   "/espanja-ilman-autoa/|Kiwitaxi|eo_door_torrevieja": ["kenttäkyyti","Kuljetusvertailu"],
   "/espanja-ilman-autoa/|Kiwitaxi|eo_door_fuengirola": ["kenttäkyyti","Kuljetusvertailu"],
   "/espanja-ilman-autoa/|Kiwitaxi|eo_door_benidorm": ["kenttäkyyti","Kuljetusvertailu"],

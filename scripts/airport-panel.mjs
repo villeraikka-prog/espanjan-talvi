@@ -101,6 +101,7 @@ export const airportPanel = `<section id="kuljetusvertailu" aria-labelledby="air
         <div class="air-total" tabindex="-1" id="air-summary">
           <p class="eyebrow" id="air-direction"></p><h3 id="air-name">Kuljetusvertailu</h3>
           <div role="status" aria-atomic="true" id="air-results"></div>
+          <div id="air-week"></div>
           <button type="button" id="air-reset">Palauta alkuarvot</button>
         </div>
         <div class="air-offers">${doorRoutes.map(id=>`<div data-ride="${id}" hidden><p>Pyydä hinta majoituksen osoitteeseen. Tarkista, mitä hintaan sisältyy, ja lisää summa kohtaan ”Taksi, ennakkokyyti ja vuokra-auto”.</p><a href="${rides[id].replaceAll("&","&amp;")}" target="_blank" referrerpolicy="no-referrer" rel="sponsored"><span>Mainoslinkki · Kiwitaxi</span>Tarkista kyyti ${labels[id]} ↗</a></div>`).join("")}</div>

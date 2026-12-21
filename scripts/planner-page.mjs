@@ -95,7 +95,7 @@ export function plannerContent(photos, escapeHtml) {
           </section>
         </article>
         <aside class="article-rail"><nav aria-label="Matkasuunnittelu"><p class="eyebrow">Jatka suunnittelua</p><ul>
-          <li><a href="/kohteet/">Kaikki 24 kohdetta</a></li><li><a href="/espanja-ilman-autoa/">Espanja ilman autoa</a></li><li><a href="/talvehtiminen-espanjassa/">Talvehtiminen Espanjassa</a></li>
+          <li><a href="/kohteet/">Kaikki 24 kohdetta</a></li><li><a href="/espanja-ilman-autoa/#autottomuustesti">Testaa lomaviikko ilman autoa</a></li><li><a href="/talvehtiminen-espanjassa/">Talvehtiminen Espanjassa</a></li>
           <li><a href="#valitsin">Muuta valintoja</a></li></ul></nav></aside>
       </div>
       <script type="module" src="/assets/planner.mjs"></script>`;

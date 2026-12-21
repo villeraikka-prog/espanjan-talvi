@@ -28,6 +28,8 @@ function calculate() {
   el("direction").textContent=trip==="one"?"Yksi suunta":separate?"Meno ja paluu":"Meno ja paluu · sama hinta";
   el("name").textContent=destination+" · "+people+(people===1?" matkustaja":" matkustajaa");
   const results=el("results");
+  const send=el("week");
+  send.replaceChildren();
   results.replaceChildren();
   const invalid=[...inputs,...(separate?backInputs:[])].filter(id=>{
     const bad=el(id).value.trim()!=="" && cents(el(id).value)===null;
@@ -61,6 +63,17 @@ function calculate() {
   const margin=transferMargin(el("time").value,Number(el("delay").value),el("depart").value,el("next").checked);
   const missed=margin!==null && margin<=0;
   if(missed) note("Et ehdi valitsemaasi vuoroon näillä ajoilla. Tarkista myöhemmän yhteyden hinta tai vertaa suoria kyytejä.");
+  if(inbound && el("place").value!=="marbella"){
+    for(const [total,index] of complete){
+      if(index===3||(index===0&&missed))continue;
+      const button=document.createElement("button");
+      button.type="button";
+      button.className="wk-import";
+      button.textContent="Siirrä viikkotestiin · "+names[index]+" "+money(total)+" ↑";
+      button.onclick=()=>document.dispatchEvent(new CustomEvent("week:import",{detail:{id:el("place").value,count:people,total}}));
+      send.append(button);
+    }
+  }
   if(!missed && complete.length>1) {
     const [[a,i],[b,j]]=complete;
     note(a===b?"Edullisimmat vaihtoehdot ovat samanhintaisia.":names[i]+" on "+money(b-a)+" edullisempi kuin seuraava vaihtoehto ("+names[j]+").");
@@ -124,5 +137,14 @@ form.addEventListener("input",e=>{
   calculate();
 });
 el("reset").addEventListener("click",reset);
+document.addEventListener("week:airport",({detail:{id,people}})=>{
+  if(!Object.hasOwn(routes,id))return;
+  el("people").value=people;
+  if(el("trip").value==="one")el("trip").value="same";
+  if(el("place").value!==id){
+    el("port").value=routes[id][0];
+    airport(id);
+  }else calculate();
+});
 reset();
 form.hidden=false;

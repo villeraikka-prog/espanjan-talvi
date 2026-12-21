@@ -139,6 +139,18 @@ for (const [filePath, expectedHtml] of generatedOrganicGuideOutputs) {
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated organic guide is stale: ${path.relative(publicRoot, filePath)}`);
 }
 const carFreeGuideHtml = readFileSync(path.join(publicRoot, "espanja-ilman-autoa", "index.html"), "utf8");
+import {weekCost} from "../public/assets/car-free-week.mjs";
+const weekDays=["walk","local","first","walk","next","local","walk"].map((kind,i)=>({kind,price:[0,300,1000,0,1000,300,0][i]}));
+const weekExample={airport:4000,taxi:1800,rent:17500,fuel:3000,park:2000,extra:0};
+const cost=(rent,people=2)=>weekCost(people,weekDays,{...weekExample,rent});
+assert.deepEqual(cost(17500),{foot:11000,car:22500,local:1200,outings:4000,saving:11500,limit:6000});
+assert.equal(cost(6000).saving,0);
+assert.equal(cost(5999).saving,-1);
+assert.equal(cost(6001).saving,1);
+assert.equal(cost(6000,4).foot,16200);
+assert.throws(()=>cost(0,0));
+assert.throws(()=>cost(-1));
+assert.equal((carFreeGuideHtml.match(/data-week-city="/g)||[]).length,24);
 const carFreeTableRows = [...carFreeGuideHtml.matchAll(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/g)].flatMap(([, body]) => [...body.matchAll(/<tr role="row" data-destination-card\b/g)]);
 assert.equal(carFreeTableRows.length, 24, "Car-free guide must include all 24 current destinations exactly once");
 for (const { id } of DESTINATION_SCORE_RECORDS) {
