@@ -68,6 +68,7 @@ export const weekTest=`<section class="week-test" id="autottomuustesti" aria-lab
       <button type="button" id="wk-reset">Palauta esimerkki</button>
     </div>
     <div id="wk-route">${cities.map(t=>`<div data-base="${t.id}" hidden><p>${travelNotes[t.id].day}</p><a href="/kohteet/${t.id}/">Kohdeopas · ${t.name}</a>${travelNotes[t.id].map?' · <a href="'+travelNotes[t.id].map+'">Pysäkit kartalla</a>':""}${routes[t.id]?' · <a href="/artikkelit/'+routes[t.id][2]+'/">Kentältä perille</a>':""}</div>`).join("")}</div>
+    <p id="wk-import" role="status" hidden></p><p><a href="/artikkelit/autonvuokraus-espanjassa/#laskuri">Vertaa kahta vuokra-autoa ja tuo viikon kulut testiin</a></p>
     <p class="wk-note">Esimerkkihinnat ovat kuvitteellisia ja samat kaikissa kohteissa. Vaihda ne omiin hintoihisi. Tarkista myös retkipäivän paluuyhteys.</p>
     <div id="wk-prices" class="fare-panel" hidden></div>
     <a id="wk-quick" href="#wk-output"></a>

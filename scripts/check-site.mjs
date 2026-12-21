@@ -134,7 +134,7 @@ for (const [filePath, expectedHtml] of generatedDestinationOutputs) {
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated destination page is stale: ${path.relative(publicRoot, filePath)}`);
 }
 const generatedOrganicGuideOutputs = renderOrganicGuideOutputs();
-assert.equal(generatedOrganicGuideOutputs.size, 36, "Guide generator must produce 35 guides and their directory");
+assert.equal(generatedOrganicGuideOutputs.size, 37, "Guide generator must produce 36 guides and their directory");
 for (const [filePath, expectedHtml] of generatedOrganicGuideOutputs) {
   assert.ok(existsSync(filePath), `Generated organic guide is missing: ${path.relative(publicRoot, filePath)}`);
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated organic guide is stale: ${path.relative(publicRoot, filePath)}`);
@@ -576,7 +576,7 @@ for (const [filePath, html] of generatedDestinationOutputs) {
   for (const item of breadcrumbData.itemListElement) assert.ok(breadcrumbNav.includes(item.name), `Structured breadcrumb item is not visible: ${item.name}`);
   assert.doesNotMatch(jsonLd, /"@type"\s*:\s*"(?:Article|BlogPosting)"/);
 }
-assert.equal(pages.length, 68, "Check the published page count including family holidays");
+assert.equal(pages.length, 69, "Check the published page count including car rental");
 for (const [route, sub, campaign] of [
   ["artikkelit/alicanten-lentokentalta-keskustaan","alc_c6_keskusta","1"],
   ["artikkelit/malagan-lentokentalta-keskustaan","agp_c1_keskusta","1"],
@@ -2323,3 +2323,13 @@ for (const city of ["alicante","malaga","valencia","fuengirola","benidorm","cart
     assert.equal(new URL(params.get("u")).hostname,"www.tiqets.com");
   }
 }
+
+
+import {offer as rentalOffer} from "../public/assets/rental.mjs";
+const rentalQuote = ["140","65","45","20","65","900","1100"];
+assert.deepEqual(rentalOffer(rentalQuote),{cost:27000,pickup:96500,risk:110000,invalid:false,week:[14000,4500,2000,6500]});
+assert.equal(rentalOffer(["140,51",...rentalQuote.slice(1)]).cost,27051);
+assert.equal(rentalOffer(["",...rentalQuote.slice(1)]).cost,null);
+assert.equal(rentalOffer([...rentalQuote.slice(0,4),"206","100","0"]).invalid,true);
+assert.equal(rentalOffer([...rentalQuote.slice(0,5),"","0"]).pickup,null);
+assert.equal(rentalOffer(rentalQuote.map(()=>"0")).cost,0);

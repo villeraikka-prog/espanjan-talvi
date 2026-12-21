@@ -1,0 +1,37 @@
+.hire .prose{max-width:48rem;margin-inline:auto}
+.hire nav a,.hire .prose a{text-underline-offset:.2em}
+#hire-tool{padding:clamp(.65rem,3vw,1.6rem);border:1px solid #d9e3dd;border-radius:20px;background:#f6f7ef;color:#123e41;margin-block:1.6rem}
+.hire-row{display:grid;grid-template-columns: minmax(0,1.6fr) repeat(2,minmax(0,1fr));align-items:center;text-align:right;gap:8px;margin:.45rem 0;font-size:1rem;font-variant-numeric:tabular-nums}
+.hire-row>:first-child{text-align:left}
+.hire-row input,#hire-city,.hire-bar button,.hire .hire-ad{font:inherit;min-width:0;min-height:46px;padding:8px 10px;border:1px solid #799795;border-radius:10px;background:white;color:#103d42}
+.hire-row input{text-align:right;width:100%;box-sizing:border-box}
+#hire-city{width:100%;margin-bottom:1rem}
+.hire-bar,.hire-ads{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hire-bar strong{flex:1 0 100%}
+.hire-bar button,.hire .hire-ad{cursor:pointer;flex:1 1 11rem;text-align:center;font-weight:700}
+.hire .hire-ad small{display:block;font-weight:500;font-size:.86rem}
+.hire-bar button:not(#hire-restore),.hire-results{background:#0b3941;color:white}
+.hire-bar button:hover,.hire .hire-ad:hover{box-shadow:0 0 0 2px #0b3941}
+.hire-bar button:disabled{opacity:.55;cursor:default}
+#hire-tool :focus-visible{outline:3px solid #0e7878;outline-offset:2px}
+.hire-results{border-radius:14px;padding:.7rem 1rem;margin-top:1.3rem}
+.hire-results .hire-row{grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));border-bottom:1px solid #ffffff44;padding-bottom:.4rem}
+.hire-results strong,.hire-results b{color:inherit}
+#hire-diff{display:block;color:#ffda99;padding:.4rem 0}
+#hire-error{color:#982414}
+.hire-row input[aria-invalid=true]{border:2px solid #982414}
+@media(max-width:600px){
+.hire .page-heading h1{font-size:clamp(1.7rem,7.3vw,2.4rem)}
+.hire-row,.hire-results .hire-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.hire-row>:first-child{grid-column:1/-1}
+.hire-row[aria-hidden]{display:none}
+.hire-row:has(input)::before,.hire-row:has(input)::after{grid-row:2;text-align:left;font-size:.8rem;font-weight:bold}
+.hire-row:has(input)::before{content:"A"}
+.hire-row:has(input)::after{content:"B";grid-column:2}
+.hire-results .hire-row:first-child strong:first-child{display:none}
+.hire-results .hire-row{font-size:.92rem}
+.hire-results{padding:.5rem}
+}
+
+.hire .hire-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#hire-tool .hire-bar+p{margin-top:1rem}

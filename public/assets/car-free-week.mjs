@@ -90,6 +90,7 @@ if(typeof document!=="undefined"&&document.getElementById("wk-tool")){
        "Ratkaise valinta vertaamalla pysäköintiä ja viimeisiä paluuvuoroja.");
   }
   function load(reset=false){
+    el("import").hidden=true;
     active=city.value;
     showPrices(el("prices"),active,true);
     const state=reset?null:saved.get(active);
@@ -129,6 +130,25 @@ if(typeof document!=="undefined"&&document.getElementById("wk-tool")){
     el("mode").value=plan.week?.mode==="car"?"car":"foot";
   }
   load();
+  if(params.get("vertailu")==="auto"){
+    const note=el("import");
+    note.hidden=false;
+    note.textContent="Tarjouksen siirto ei onnistunut. Tarkista auton hinnat ennen vertailua.";
+    try{
+      const data=JSON.parse(sessionStorage.getItem("eo-rental"));
+      sessionStorage.removeItem("eo-rental");
+      if(data && ["A","B"].includes(data.k) && Math.abs(Date.now()-data.at)<120000 &&
+         Array.isArray(data.values) && data.values.length===4 &&
+         data.values.every(n=>Number.isSafeInteger(n)&&n>=0&&n<=9999999)){
+        fields.slice(2).forEach((key,i)=>el(key).value=(data.values[i]/100).toFixed(2).replace(".",","));
+        el("mode").value="car";
+        show();
+        note.textContent="Auton kulut siirrettiin tarjouksesta "+data.k+". Tarkista muut hinnat ja seurueen koko.";
+      }
+      params.delete("vertailu");
+      history.replaceState(null,"",location.pathname+"?"+params+location.hash);
+    }catch{}
+  }
   el("tool").hidden=false;
   for(const a of document.querySelectorAll("[data-week-city]")){
     a.hidden=false;

@@ -310,6 +310,10 @@ export default {
     "BikesBooking",
     "Kiwitaxi",
     "Interhome"
+  ],
+  "/artikkelit/autonvuokraus-espanjassa/": [
+    "Auto Europe",
+    "EconomyBookings"
   ]
 };
 export const events = {
@@ -601,5 +605,8 @@ export const events = {
   "/artikkelit/malagan-lentokentalta-marbellaan/|Interhome|e-malagan-lentokentalta-m-costa-del-sol": ["loma-asunto","Majoitus Marbellan seudulla"],
   "/artikkelit/alicanten-lentokentalta-calpiin/|BikesBooking|eo_b_alicantenle_cal": ["pyörä tai skootteri","Calpissa ilman vuokra-autoa"],
   "/artikkelit/alicanten-lentokentalta-calpiin/|Kiwitaxi|alc_calp_opas": ["kenttäkyyti","Mitä suorasta kyydistä kannattaa maksaa?"],
-  "/artikkelit/alicanten-lentokentalta-calpiin/|Interhome|e-alicanten-lentokentalta-calp": ["loma-asunto","Millä pysäkillä jäät pois?"]
+  "/artikkelit/alicanten-lentokentalta-calpiin/|Interhome|e-alicanten-lentokentalta-calp": ["loma-asunto","Millä pysäkillä jäät pois?"],
+  "/artikkelit/autonvuokraus-espanjassa/|Auto Europe|eo_rental_alc": ["auto","Hae tarjoukset omille päivillesi"],
+  "/artikkelit/autonvuokraus-espanjassa/|Auto Europe|eo_rental_agp": ["auto","Hae tarjoukset omille päivillesi"],
+  "/artikkelit/autonvuokraus-espanjassa/|EconomyBookings|eo_rental_lei": ["auto","Hae tarjoukset omille päivillesi"]
 };

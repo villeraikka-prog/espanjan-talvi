@@ -161,6 +161,85 @@ function renderAirportOptions(destination) {
   }).join("<br>");
 }
 
+function rentalGuide(destinations,photo){
+  const route="/artikkelit/autonvuokraus-espanjassa/";
+  const title="Autonvuokraus Espanjassa – hinta, vakuus ja omavastuu | Espanjaopas";
+  const description="Vertaa kahden vuokra-auton kokonaishintaa ja noudossa tarvittavaa korttivaraa. Tarkista maksukortti, vakuutus ja auton nouto Alicantessa tai Málagassa.";
+  const breadcrumb=[{name:"Etusivu",url:canonicalOrigin+"/"},{name:"Oppaat",url:canonicalOrigin+"/artikkelit/"},{name:"Autonvuokraus Espanjassa",url:canonicalOrigin+route}];
+  const fields=[
+    ["Vuokra veroineen",140,210],
+    ["Lisäpalvelut ja lisäturva",65,10],
+    ["Polttoaine tai lataus",45,45],
+    ["Pysäköinti ja tietullit",20,20],
+    ["Vuokrasta ja lisistä maksamatta noutohetkellä",65,0],
+    ["Palautettavat vakuudet yhteensä",900,200],
+    ["Omavastuu kolarissa",1100,0]
+  ];
+  const ads=[
+    "https://tp.media/r?campaign_id=143&marker=770258&p=4354&sub_id=eo_rental_alc&trs=617588&u=https%3A%2F%2Fwww.autoeurope.eu%2Fcar-rental%2Fcar-rental-spain%2Fcar-rental-alicante%2F",
+    "https://tp.media/r?campaign_id=143&marker=770258&p=4354&sub_id=eo_rental_agp&trs=617588&u=https%3A%2F%2Fwww.autoeurope.eu%2Fcar-rental-malaga-airport%2F",
+    "https://tp.media/r?campaign_id=10&marker=770258&p=2018&sub_id=eo_rental_lei&trs=617588&u=https%3A%2F%2Fwww.economybookings.com%2Fcar-rental%2Feurope%2Fspain-mainland%2Falmeria"
+];
+  const ad=(i,name)=>`<a class="hire-ad" href="${escapeHtml(ads[i])}" rel="sponsored" target="_blank" referrerpolicy="no-referrer"><small>Mainoslinkki · ${i===2?"EconomyBookings":"Auto Europe"}</small>${name} ↗</a>`;
+  return `${renderHead({photo,title,description,route,breadcrumb,mapStyles:'<link rel="stylesheet" href="/assets/rental.css"><script type="module" src="/assets/rental.mjs"></script>'})}
+<body>
+  ${renderHeader(articleDirectoryRoute)}
+  <main id="sisalto" class="article-shell hire">
+    ${renderBreadcrumbs("Autonvuokraus Espanjassa",'<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>')}
+    <header class="page-heading">
+      <p class="eyebrow">Matkan suunnittelu</p>
+      <h1>Autonvuokraus Espanjassa</h1>
+      <p class="lede">Paljonko auto maksaa koko matkalta ja paljonko kortilla pitää olla tilaa noutopäivänä? Halvempi auto voi vaatia suuremman vakuuden.</p>
+      <nav aria-label="Oppaan osat"><a href="#laskuri">Vertaa hintoja</a> · <a href="#kortti">Kortti ja vakuutus</a> · <a href="#nouto">Nouto kentältä</a></nav>
+    </header>
+    <article class="prose">
+      <section id="laskuri"><h2>Mitä vuokra-auto maksaa?</h2>
+      <p>Esimerkiksi viikon vuokra voi olla 140 €. Jos lastenistuin ja lisäturva maksavat yhteensä 65 €, polttoaine 45 € ja pysäköinti 20 €, viikon hinnaksi tulee <strong>270 €</strong>. Jos maksat lisät noudossa ja vuokraamo varaa kortilta 900 € vakuudeksi, tarvitset silloin kortille 965 € vapaata käyttövaraa.</p>
+      <div id="hire-tool" hidden>
+        <div class="hire-bar"><strong id="hire-state"></strong><button type="button" id="hire-clear">Tyhjennä kentät</button><button type="button" id="hire-restore">Palauta esimerkki</button></div>
+        <p>Syötä summat euroina koko vuokra-ajalta. Laske lisät vain kerran. Merkitse 0, jos kulua ei ole. Jätä tuntematon summa tyhjäksi.</p>
+        <div class="hire-row" aria-hidden="true"><span>Euroa (€)</span><b>A</b><b>B</b></div>
+        ${fields.map(([name,...nums],i)=>`${i===4?'<h3>Nouto ja vahingot</h3><p>Nämä luvut eivät kasvata matkan hintaa. Laske vakuuksiin myös mahdollinen polttoainevakuus.</p>':""}<div class="hire-row"><span>${name}</span>${nums.map((n,j)=>{
+          const k="AB"[j];
+          return `<label class="hire-label" for="hire-${k}${i}">Tarjous ${k}, ${name} euroina</label><input type="text" inputmode="decimal" autocomplete="off" data-offer="${k}" id="hire-${k}${i}" value="${n}" aria-label="Tarjous ${k}, ${name} euroina">`;
+        }).join("")}</div>`).join("")}
+        <div id="hire-error" role="alert"></div>
+        <div class="hire-results" aria-live="polite" aria-atomic="true">
+          <div class="hire-row"><strong>Vertailu</strong><strong>A</strong><strong>B</strong></div>
+          ${[["cost","Matkan autokulut"],["pickup","Korttivara noudossa"],["risk","Omavastuu"]].map(([key,label])=>`<div class="hire-row"><span>${label}</span><b id="hire-${key}A"></b><b id="hire-${key}B"></b></div>`).join("")}
+          <strong id="hire-diff"></strong>
+        </div>
+        <h3>Entä jos kulkisit viikon ilman autoa?</h3>
+        <p>Jos vertaat seitsemän päivän vuokria, siirrä yhden tarjouksen kulut viikon testiin. Valitse kohde ja tarkista siellä vielä bussien, junien ja taksien hinnat.</p>
+        <label for="hire-city">Lomakohde</label>
+        <select id="hire-city">${destinations.map(d=>`<option value="${d.slug}"${d.slug==="alicante"?" selected":""}>${escapeHtml(d.name)}</option>`).join("")}</select>
+        <div class="hire-bar"><button type="button" id="hire-useA">Siirrä A viikon testiin</button><button type="button" id="hire-useB">Siirrä B viikon testiin</button></div>
+      </div>
+      <noscript>Hintavertailu tarvitsee JavaScriptin. Voit laskea kulut yllä olevan esimerkin avulla.</noscript>
+      <p>Jos tarvitset autoa vain retkelle, laske yhteen yhden päivän vuokra ja <a href="/espanja-ilman-autoa/#kuljetusvertailu">kenttämatkat molempiin suuntiin</a>. Vertaa summaa koko viikon autokuluihin. Lisää valitsemasi vaihtoehto <a href="/budjetti/#lomabudjetti">lomabudjettiin</a>.</p></section>
+      <section id="kortti"><h2>Voiko Espanjassa vuokrata auton ilman luottokorttia?</h2>
+      <p>Se riippuu vuokraamosta ja valitusta autoluokasta. Vaikka voisit maksaa varauksen verkossa debit-kortilla, varmista erikseen, hyväksyykö noutopiste sen myös vakuuteen. Tarkista, pitääkö mukana olla pääkuljettajan nimissä oleva fyysinen luottokortti.</p>
+      <p>Voit kysyä vuokraamolta espanjaksi <em lang="es">¿Aceptan una tarjeta de débito a nombre del conductor principal para el depósito? ¿Qué importe bloquean?</em> Kysyt samalla, paljonko kortilta varataan.</p>
+      <h3>Mitä eroa on vakuudella ja omavastuulla?</h3>
+      <p><strong>Vakuus</strong> (<i lang="es">depósito</i>) sitoo rahaa tai kortin käyttövaraa. <strong>Omavastuu</strong> (<i lang="es">franquicia</i>) kertoo, mikä osuus korvattavasta vahingosta voi jäädä sinulle. Tarkista lasien, renkaiden ja alustan ehdot erikseen.</p>
+      <p>Jos välittäjä lupaa korvata omavastuun jälkikäteen, saatat silti joutua maksamaan vahingosta ensin vuokraamolle. Katso esimerkiksi <a href="https://www.centauro.net/en/help-center/prices-and-cover/">Centauron vakuutusehdot</a>. Tarkista omasta tarjouksestasi, kuka korvaa vahingon ja mitä tositteita tarvitset.</p></section>
+      <section id="nouto"><h2>Vuokra-auton nouto Alicantessa ja Málagassa</h2>
+      <p><strong>Alicante (ALC).</strong> <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/airport-services/car-hire.html">Aenan luettelosta</a> näet, millä vuokraamoilla on palvelutiski saapuvien lentojen kerroksessa 0. Jos ajat <a href="/kohteet/torrevieja/">Torreviejaan</a>, kysy majoittajalta myös oman autopaikan viikkohinta.</p>
+      <p><strong>Málaga (AGP).</strong> Tarkista <a href="https://www.aena.es/en/malaga-costa-del-sol/airport-services/car-hire.html">vuokraamosi sijainti Aenan sivulta</a> ja vertaa sitä varausvahvistukseen. Jos majoitut <a href="/kohteet/fuengirola/">Fuengirolassa</a> aseman lähellä, vertaa myös junamatkaa ja auton vuokraamista vasta retkipäiväksi.</p>
+      <p>Jos nouto vaatii kuljetuksen terminaalista, tarkista lähtöpaikka ja viimeinen kyyti. Kysy myöhäistä lentoa varten, kuinka kauan varausta pidetään voimassa ja mitä nouto aukioloajan jälkeen maksaa.</p>
+      <h3>Hae tarjoukset omille päivillesi</h3>
+      <p>Käytä molemmissa hauissa samoja kellonaikoja ja samaa autoluokkaa. Tarkista noutopiste, kilometriraja ja polttoaineen palautusehto. Voimme saada palkkion mainoslinkin kautta tehdystä varauksesta.</p>
+      <div class="hire-ads">${ad(0,"Alicante")}${ad(1,"Málagan lentoasema")}${ad(2,"Almería")}</div></section>
+      <section><h2>Ennen kuin lähdet parkkihallista</h2>
+      <ol><li>Vertaa sopimuksen loppusummaa varausvahvistukseen. Pyydä selvitys uusista veloituksista ennen allekirjoitusta.</li>
+      <li>Kuvaa auto, mittarilukema ja polttoainemittari. Pyydä lisäämään kuntoraporttiin myös ne naarmut ja kolhut, joita siihen ei ole vielä merkitty.</li>
+      <li>Merkitse palautuspaikka kartalle. Ota palautuksessa uudet kuvat ja säilytä tankkauskuitti sekä palautustosite.</li></ol>
+      <p>Lisätietoja antavat <a href="https://www.ecc.fi/ajankohtaista/uutiskirjeet/autolla-lomalle-vinkit-sujuvaan-vuokraukseen/">Euroopan kuluttajakeskuksen vuokrausohje</a> ja <a href="https://europa.eu/youreurope/citizens/travel/driving-abroad/car-rental-abroad/index_fi.htm">EU:n opas auton vuokraamiseen</a>.</p></section>
+    </article>
+  </main>${renderFooter()}
+</body></html>`;
+}
+
 function renderCarFreeGuide(destinations, photo) {
   const route = "/espanja-ilman-autoa/";
   const title = "Espanja ilman autoa – 24 kohdetta ja viikon hintavertailu | Espanjaopas";
@@ -312,6 +391,7 @@ function renderArticleDirectory(photo) {
         </section>
         <section id="lentokentat">
           <h2>Lentokentältä perille</h2>
+          <p><a href="/artikkelit/autonvuokraus-espanjassa/">Autonvuokraus Espanjassa</a> · Vertaa kahden tarjouksen hintaa, vakuutta ja omavastuuta.</p>
           <p>Jatkatko Torreviejasta etelään? <a href="/artikkelit/costa-calida-ilman-autoa/">Costa Cálidan reittioppaasta</a> löydät Cartagenan, La Mangan ja Mar Menorin pysäkit kartalta.</p>
           <p><a class="profile-link" href="/espanja-ilman-autoa/#kuljetusvertailu">Vertaa bussin, junan ja kyydin hintaa seurueellesi →</a></p>
           ${["alicanten","malagan"].map(city=>`<h3>${city==="alicanten"?"Alicante (ALC)":"Málaga (AGP)"}</h3><ul class="guide-directory-grid" role="list">${renderLinks(arrivals.filter(a=>a.slug.startsWith(city)))}</ul>`).join("")}
@@ -554,6 +634,7 @@ export function renderOrganicGuideOutputs() {
     ...decisions.map(([slug,html])=>[path.join(publicRoot,articleDirectoryRoute,slug,"index.html"),html]),
     [path.join(publicRoot, plannerRoute, "index.html"), renderPlanner(photoById)],
     [path.join(publicRoot, seaRoute, "index.html"), renderSeaGuide(destinations, stations, photoById)],
+    [path.join(publicRoot,"artikkelit","autonvuokraus-espanjassa","index.html"), rentalGuide(destinations,photoById.get("alicante"))],
     [path.join(publicRoot, "espanja-ilman-autoa", "index.html"), renderCarFreeGuide(destinations, photoById.get("valencia"))],
     [path.join(publicRoot, "alicante-vai-torrevieja", "index.html"), renderAlicanteTorreviejaGuide(photoById.get("alicante"))],
     [path.join(publicRoot, articleDirectoryRoute, "index.html"), renderArticleDirectory(photoById.get("javea-xabia"))],
