@@ -396,12 +396,69 @@ function initializeComparison() {
   const oldDestination = document.getElementById("comparison-old");
   const chips = document.getElementById("comparison-selected");
 
+  // Move the existing controls so that changing viewport never resets a selection.
+  const narrow = matchMedia("(max-width: 760px)");
+  const bar = document.createElement("div");
+  bar.className = "compact-compare";
+  const edit = createCell("button", "");
+  edit.type = "button";
+  const names = createCell("span", "");
+  const compare = createCell("a", "Vertaa");
+  const panel = document.createElement("div");
+  panel.id = "comparison-options";
+  edit.setAttribute("aria-controls",panel.id);
+  edit.append(createCell("strong","Kohteet"),names);
+  bar.append(edit,compare);
+  const picker = app.querySelector(".comparison-picker");
+  const controls = [monthSelect.parentElement, app.querySelector(".comparison-views"),picker,
+    app.querySelector(".comparison-selection"),app.querySelector(".comparison-hero__lede")];
+  const slots = controls.map(node=>{
+    const slot = document.createComment("control");
+    node.before(slot);
+    return slot;
+  });
+  function expandChoices(open) {
+    panel.hidden = !open;
+    edit.setAttribute("aria-expanded",String(open));
+  }
+  function compactLayout(){
+    expandChoices(false);
+    if(narrow.matches){
+      app.querySelector(".comparison-hero").after(bar,panel);
+      bar.prepend(controls[0]);
+      panel.append(...controls.slice(1));
+      app.classList.add("compact-ready");
+    }else{
+      controls.forEach((node,i)=>slots[i].after(node));
+      bar.remove();
+      panel.remove();
+      app.classList.remove("compact-ready");
+    }
+  }
+  edit.onclick=()=>expandChoices(panel.hidden);
+  panel.addEventListener("keydown",event=>{
+    if(event.key==="Escape"){expandChoices(false);edit.focus()}
+  });
+  compare.onclick=event=>{
+    if(!comparisonIds.length){
+      event.preventDefault();
+      expandChoices(true);
+      destinationSelect.focus();
+    }else expandChoices(false);
+  };
+  compactLayout();
+  narrow.addEventListener("change",()=>{compactLayout();updateMobileColumns()});
+
   function updateJump() {
     const practices = app.dataset.view === "practices";
     jumpLink.href = practices ? "#practical-panel" : "#comparison-results";
     jumpLink.firstChild.nodeValue = practices ? "Näytä arjen erot " : `Vertailu (${comparisonIds.length}) `;
     const go = document.getElementById("comparison-go");
     go.href = jumpLink.hash;
+    compare.href = jumpLink.hash;
+    compare.textContent = !comparisonIds.length ? "Valitse" : practices ? "Arki" : "Vertaa";
+    edit.firstChild.textContent = "Kohteet ("+comparisonIds.length+")";
+    names.textContent = comparisonIds.map(id=>byId.get(id).name).join(", ") || "Lisää kohde";
     go.textContent = practices ? "Näytä arjen erot ↓" : "Katso tulokset ↓";
     go.hidden = !comparisonIds.length;
   }
@@ -705,7 +762,7 @@ function initializeComparison() {
     const active = comparisonIds.map((id) => byId.get(id)).filter(Boolean);
     comparisonHead.replaceChildren();
     const headerRow = document.createElement("tr");
-    const firstHeading = createCell("th", "Vertailtava tieto");
+    const firstHeading = createCell("th", "Tieto");
     firstHeading.scope = "col";
     headerRow.append(firstHeading);
     for (const destination of active) {
@@ -742,7 +799,7 @@ function initializeComparison() {
       removeButton.addEventListener("click", () => {
         changeComparison(destination.id, true);
         const nextControl = [...comparisonHead.querySelectorAll("button")].find((button) => button.getClientRects().length);
-        (nextControl || jumpLink).focus({ preventScroll: true });
+        (nextControl || (narrow.matches ? edit : jumpLink)).focus({ preventScroll: true });
       });
       card.append(removeButton);
       header.append(card);
@@ -786,6 +843,9 @@ function initializeComparison() {
       cell.classList.toggle("comparison-column-extra", pair.length === 2 && !pair.includes(cell.dataset.destinationId));
     }
     comparisonWrap.classList.toggle("comparison-table-wrap--all", showAllMobileColumns);
+    // A hidden destination must not leave a phantom column in the rent header.
+    const period = comparisonBody.querySelector(".rent-period");
+    if(period) period.colSpan = 1 + (narrow.matches && !showAllMobileColumns ? Math.min(2,comparisonIds.length) : comparisonIds.length);
     mobilePair.disabled = showAllMobileColumns;
     mobileHint.hidden = !showAllMobileColumns;
     mobileToggle.textContent = showAllMobileColumns ? "Näytä kaksi rinnakkain" : "Näytä kaikki kohteet";
@@ -807,7 +867,11 @@ function initializeComparison() {
       tr.dataset.rowType = row.type;
       const heading = document.createElement("th");
       heading.scope = "row";
-      heading.append(createIcon(row.icon), createCell("span", row.label));
+      const compact = {high:"Päivän ylin",low:"Yön alin",rain:"Sade",sea:"Merivesi"}[row.key]
+        || (row.label.includes("40 m²") ? "40 m²" : row.label.includes("60 m²") ? "60 m²" : "Indeksi");
+      const shortLabel = createCell("span", compact, "metric-short");
+      shortLabel.setAttribute("aria-hidden","true");
+      heading.append(createIcon(row.icon), createCell("span", row.label, "metric-long"),shortLabel);
       if (row === rows[climateMetrics.length]) {
         const divider = document.createElement("tr");
         const label = createCell("th", "Pitkäaikainen vuokra · syyskuu 2026", "rent-period");

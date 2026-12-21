@@ -49,6 +49,13 @@ if (main && document.querySelector('link[rel="canonical"]')) {
   bar.append(status,home,resume,saved);
   main.querySelector("[data-initial-tools]")?.remove();
   main.prepend(bar, message);
+  const menu=document.querySelector(".comparison-body .site-nav");
+  if(menu){
+    const small=matchMedia("(max-width:760px)");
+    const placeTools=()=>small.matches ? menu.append(bar) : message.before(bar);
+    placeTools();
+    small.addEventListener("change",placeTools);
+  }
   function reflect() {
     saved.textContent = `${trip.favorites.length ? "♥" : "♡"} Oma matka (${trip.favorites.length})`;
     status.textContent = trip.month ? months[trip.month - 1] : "";

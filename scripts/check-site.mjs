@@ -254,10 +254,16 @@ for (const [slug, heading] of [
 ]) {
   const route = `/artikkelit/${slug}/`;
   const articleHtml = readFileSync(path.join(publicRoot, "artikkelit", slug, "index.html"), "utf8");
-  assert.ok(articleDirectoryHtml.includes(`<a href="${route}">${heading}</a>`), `Guide directory must list the new guide: ${route}`);
+  const directoryLabel = slug.endsWith("kuussa")
+    ? "<strong>"+heading[8].toUpperCase()+heading.slice(9,-3)+"</strong><span>Opas</span>" : heading;
+  assert.ok(articleDirectoryHtml.includes(`<a href="${route}">${directoryLabel}</a>`), `Guide directory must list the new guide: ${route}`);
   assert.ok(articleHtml.includes(`<h1>${heading}</h1>`), `New guide must use its editorial title: ${route}`);
   assert.ok(articleHtml.includes('<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>'), `Guide breadcrumbs must link to the directory: ${route}`);
 }
+const yearStrip = articleDirectoryHtml.split('class="guide-year">')[1].split('</div>')[0];
+assert.equal((yearStrip.match(/<a href=/g)||[]).length,12);
+for(const month of [7,8,10,11,12]) assert.ok(yearStrip.includes("?kk="+month+"#saakalenteri"));
+assert.ok(readFileSync(path.join(publicRoot,"alicante-vai-torrevieja/index.html"),"utf8").includes('href="/?kohteet=alicante,torrevieja#comparison-results"'));
 const coastGuide = readFileSync(path.join(publicRoot, "artikkelit/costa-de-almeria-ilman-autoa/index.html"), "utf8");
 assert.equal((coastGuide.match(/data-map-panel/g) || []).length, 5);
 assert.equal((coastGuide.match(/data-map-place/g) || []).length, 13);
