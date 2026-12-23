@@ -2,8 +2,8 @@
 import { extraRoutes } from "./day-cost.mjs";
 export const days = {
   alicante: {
-    title:"Alicanten nähtävyydet – linna, rannat ja päiväreitit",
-    description:"Mitä tehdä Alicantessa lasten kanssa tai sateella? Katso Santa Bárbaran hissin hinta, maksuttomat museot ja kävelyreitit. Laske päivän kulut.",
+    title:"Alicanten nähtävyydet kartalla – linna ja rannat",
+    description:"Kävele Alicanten vanhastakaupungista Postiguetin rannalle. Avaa 2, 4 tai 7 tunnin reitti kartalla ja katso, mitä tehdä lasten kanssa tai sateella.",
     heading:"Mitä tehdä Alicantessa päivässä?",
     intro:"Postiguetin rannalta pääsee sekä vanhaankaupunkiin että linnalle. Valitse ensin, haluatko viettää aamun kujilla, lasten kanssa veden äärellä vai näköalapaikalla.",
     hours:[4,7], city:"Alicante", more:["#alicante-paivassa","Vain kaksi tuntia? Katso lyhyt kierros"],
@@ -129,11 +129,11 @@ export const days = {
     ]
   },
   cartagena: {
-    title:"Cartagena, Espanja – nähtävyydet ja lippuhinnat",
-    description:"Mitä nähdä Cartagenassa 3 tai 6 tunnissa? Kävele satamasta roomalaiselle teatterille tai valitse sadepäivän museot. Laske retken hinta.",
+    title:"Cartagena, Espanja – nähtävyydet kävellen satamasta",
+    description:"Mitä Cartagenassa ehtii nähdä ennen laivalle paluuta? Valitse 2–6 tunnin kävelyreitti kartalta, löydä roomalainen teatteri ja laske retken hinta.",
     heading:"Mihin satamasta kannattaa kävellä?",
     intro:"Jos aikaa on vähän, valitse joko teatteri tai foorumi. Molemmat museot mahtuvat pidemmälle kierrokselle. Maksuttakin pääset näkemään vanhankaupungin ja sataman.",
-    hours:[3,6], city:"Cartagena, Murcia", more:["#cartagena-paivassa","Katso museoiden hinnat ja paluu satamaan"],
+    hours:[3,6], city:"Cartagena, Murcia", more:["#cartagena-paivassa","Risteilyllä? Laske retkiaika ja valitse reitti"],
     source:["https://puertodeculturas.cartagena.es/horarios_tarifas.asp","Cartagenan museoiden hinnat ja kausiaukiolo"],
     plans:[
       ["Maksutta","Lasiparvekkeita ja Molineten kukkula","Ei pääsylippuja",

@@ -151,7 +151,7 @@ const views = [
         coordinates: [-0.98561, 37.59905],
         offset: [-8, 14],
         description: "Etsi majoitusta Calle Mayorin ja Plaza del Ayuntamienton ympäristöstä, jos haluat kävellä suoraan satamapromenadille. Täältä voit jatkaa rannikkoa pitkin kohti Cala Cortinaa.",
-        links: [[cartagenaGuide + "#cartagena-paivassa", "Satamasta kävellen 3 tai 6 tunnissa"], ["https://turismo.cartagena.es/senderos.asp", "Kaupungin kävelyreitit ja Sendero Azul"]],
+        links: [[cartagenaGuide + "#cartagena-paivassa", "Satamasta kävellen 2–6 tunnissa ja paluu laivalle"], ["https://turismo.cartagena.es/senderos.asp", "Kaupungin kävelyreitit ja Sendero Azul"]],
       },
       {
         id: "cala-cortina",

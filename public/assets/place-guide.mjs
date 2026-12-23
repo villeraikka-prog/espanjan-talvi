@@ -6,7 +6,7 @@ const labels = {
   roquetas: ["Aguadulce", "Urba", "Playa Serena"],
   manga: ["Entremares", "Plaza Bohemia", "Satama"],
   cartagena: ["Vanhakaupunki", "Satama", "Asemat"],
-  day: ["3 tuntia", "6 tuntia"],
+  day: ["2 tuntia", "3 tuntia", "4 tuntia", "6 tuntia"],
 };
 
 // Keep every route readable in print, with no script, and via existing map anchors.
@@ -33,6 +33,13 @@ for (const group of document.querySelectorAll("[data-places]")) {
     return button;
   });
   function show(index) {
+    if (key === "day") {
+      const price = document.querySelector(".ct-price");
+      if (price) {
+        price.hidden = false;
+        price.textContent = "Laske retken hinta · " + labels.day[index];
+      }
+    }
     panels.forEach((panel, i) => {
       panel.hidden = i !== index;
       buttons[i].setAttribute("aria-pressed", String(i === index));
@@ -47,7 +54,7 @@ for (const group of document.querySelectorAll("[data-places]")) {
   group.before(controls);
   group.classList.add("area-view");
   group.setAttribute("aria-live","polite");
-  show(key === "san-pedro-del-pinatar" || key === "manga" || key === "roquetas" ? 1 : 0);
+  show(key === "day" ? 2 : key === "san-pedro-del-pinatar" || key === "manga" || key === "roquetas" ? 1 : 0);
   reveal();
   window.addEventListener("hashchange", reveal);
   window.addEventListener("beforeprint", () => panels.forEach(panel => panel.hidden = false));
@@ -132,3 +139,42 @@ openBookingNotes();
 document.addEventListener("click",event=>{
   if(event.target.closest('a[href="#ennen-varausta"]'))document.getElementById("ennen-varausta").open=true;
 });
+
+
+const fields = document.getElementById("ct-times");
+if (fields) {
+  const result = document.getElementById("ct-fit");
+  const link = document.getElementById("ct-use");
+  const [start, end, margin] = fields.querySelectorAll("input, select");
+  function updateTime() {
+    const from = start.valueAsNumber / 60000;
+    const until = end.valueAsNumber / 60000 - Number(margin.value);
+    const available = until - from;
+    link.hidden = true;
+    link.removeAttribute("href");
+    if (!Number.isFinite(available) || available <= 0) {
+      result.textContent = "Tarkista saman päivän kellonajat ja paluuvara. Retkelle ei jää aikaa.";
+      return;
+    }
+    const pad = n => String(n).padStart(2, "0");
+    const hours = [6,4,3,2].find(h => available >= h*60);
+    result.textContent = "Takaisin muistomerkillä viimeistään klo " + pad(Math.floor(until/60)) + "." + pad(until%60)
+      + ". Aikaa kierrokseen " + Math.floor(available/60) + " h" + (available%60 ? " " + available%60 + " min" : "") + ".";
+    if (!hours) {
+      result.textContent += " Lyhinkin reitti vie kaksi tuntia. Pysy sataman lähellä.";
+      return;
+    }
+    link.href = "#cartagena-" + hours + "h";
+    link.textContent = "Näytä " + hours + " tunnin reitti ↓";
+    link.hidden = false;
+  }
+  link.addEventListener("click", () => {
+    const button = document.querySelector('.ct-day [aria-controls="' + link.hash.slice(1) + '"]');
+    button?.click();
+    button?.focus({preventScroll:true});
+  });
+  fields.hidden = false;
+  fields.addEventListener("input", updateTime);
+  fields.addEventListener("change", updateTime);
+  updateTime();
+}

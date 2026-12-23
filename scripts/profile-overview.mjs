@@ -29,7 +29,7 @@ export const leads = {
   "los-alcazares":"Los Alcázares sopii rauhalliseen rantalomaan ja pitkiin kävelyihin Mar Menorin rannalla. Vanhassa keskustassa olet lähellä Manzanaresin rantaa, Los Narejosissa Río Nalónin ravintoloita.",
   "san-pedro-del-pinatar":"San Pedro del Pinatarin mutakylvyt löydät Lo Pagánista. Kävele satamasta rantaa pitkin kohti myllyjä. Jos haluat nähdä flamingoja, jatka Las Salinasin suola-altaille.",
   "la-manga-del-mar-menor":"Mar Menor on laguuni, jonka La Mangan kapea hiekkakannas erottaa Välimerestä. Plaza Bohemian kohdalla voit kävellä rannalta toiselle ja uida samana päivänä molemmilla puolilla.",
-  cartagena:"Kolmessa tunnissa ehdit satamasta roomalaiseen teatteriin ja vanhankaupungin kahviloihin. Jos sinulla on kuusi tuntia, jää lounaalle ja kiipeä Molineten kukkulalle.",
+  cartagena:"Kahdessa tunnissa ehdit satamasta Calle Mayorin lasiparvekkeiden alle ja takaisin. Jos haluat nähdä myös roomalaisen teatterin, varaa kierrokseen vähintään kolme tuntia.",
   almeria:"Katedraalin lähellä asut vanhankaupungin kujien ja kauppahallin tuntumassa. Jos aloitat päiväsi mieluummin rantakävelyllä, katso El Zapillon asuntoja.",
   almerimar:"Almerimarin venesataman länsipuolella Ponienten ranta jatkuu dyyneille. Idässä Levanten rantakatu sopii pitkälle aamulenkille.",
   "roquetas-de-mar":"Aguadulcessa voit päättää rantapäivän illalliseen venesatamassa. Playa Serenasta kävelet kohti luonnonsuojelualuetta, Urbasta pääset bussilla Almeríaan.",
@@ -80,6 +80,8 @@ export function costs(id) {
 }
 // Keep the first three jumps visible on phones. Retain the other options in the contents menu.
 const localShortcuts = {
+  cartagena: ["cartagena-paivassa", "Paluu laivalle"],
+  alicante: ["alicante-paivassa", "Reitit kartalla"],
   "los-alcazares": ["hyvat-ja-huonot-puolet", "Plussat ja miinukset"],
   "san-pedro-del-pinatar": ["mutakylvyt", "Mutakylvyt"],
   "la-manga-del-mar-menor": ["uimavesi", "Uimaveden laatu"],
@@ -90,7 +92,7 @@ const localShortcuts = {
 
 export function actions(id, links, map, extras) {
   const local = links?.match(/<a [^>]+>.*?<\/a>/g) ?? [];
-  if (id === "cartagena") local.push('<a href="#cartagena-paivassa">Päiväretki · 3 tai 6 h</a>');
+  if (id === "cartagena") local.push('<a href="#cartagena-paivassa">Satamasta kävellen · 2–6 h</a>');
   if (id === "los-alcazares" || id === "san-pedro-del-pinatar") local.push('<a href="#uimavesi">Uimaveden laatu</a>');
   if (local[0]?.includes("#paivaohjelma")) {
     const duplicate = local.findIndex(a=>a.includes("#majoitusalueet"));

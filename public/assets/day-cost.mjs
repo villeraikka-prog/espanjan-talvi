@@ -41,10 +41,10 @@ export function mountCosts(root) {
     if(joint) sum.append(document.createElement("br"),"Molemmat linnoitukset yhteislipulla 10 € / henkilö.");
     else if(Number(count.value) && panel.dataset.city==="malaga" && units[2] && units[3]) sum.append(document.createElement("br"),"Käytössä omat hinnat, ei yhteislippua.");
   }
-  function select(length,theme){
-    selection=[length,theme];
+  function select(length,theme,hours){
+    selection=[length,theme,hours];
     const label=root.querySelectorAll(".outing-pick [aria-pressed=true]");
-    get("route").textContent="Reitti · "+label[1].textContent+" · "+label[0].textContent;
+    get("route").textContent=hours ? "Satamasta kävellen · "+hours+" tuntia" : "Reitti · "+label[1].textContent+" · "+label[0].textContent;
     for(const {row,check} of items) check.checked=row.dataset.plans.split(" ").includes(String(theme)+length);
     update();
   }
@@ -59,5 +59,11 @@ export function mountCosts(root) {
     discount.value=other.value="";
     select(...selection);
   };
+  const priceLink=document.querySelector(".ct-price");
+  if (priceLink) priceLink.addEventListener("click",()=>{
+    const active=document.querySelector(".ct-routes article:not([hidden])");
+    const hours=Number(active.id.match(/(\d+)h$/)[1]);
+    select(hours===6?1:0,hours===2?0:2,hours);
+  });
   return select;
 }

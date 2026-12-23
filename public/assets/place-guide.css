@@ -210,3 +210,28 @@ body .lagoon-guide{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,
 .lagoon-guide figure div a:is(:hover,:focus-visible){background:#ffd38b;color:#082d3b}
 @media(max-width:765px){body .lagoon-guide{grid-template-columns:minmax(0,1fr)}.lagoon-guide li a{display:flex;align-items:center;min-height:44px}}
 @media(max-width:355px){body .lagoon-guide{padding:.75rem}.lagoon-guide figure div a{width:40px;height:40px}}
+
+
+.ct-clock {
+  margin:1rem 0; padding:clamp(1rem,3vw,1.6rem);
+  background:#e4f1ed; border-radius:1rem; color:#113942;
+}
+#ct-times:not([hidden]) {
+  display:grid; gap:.85rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));
+}
+#ct-times label { min-width:0; font-weight:650 }
+#ct-times :is(input,select) {
+  display:block; margin-top:.4rem; width:100%; min-width:0; min-height:46px;
+  padding:.55rem; background:white; color:#113942; font:inherit; font-size:1rem;
+  border:1px solid #769491; border-radius:.5rem; box-sizing:border-box;
+}
+#ct-fit { font-weight:650; line-height:1.55 }
+#ct-use:not([hidden]), .ct-price:not([hidden]) {
+  display:inline-flex; align-items:center; min-height:46px; margin:.8rem 0;
+  background:#103a43; color:white; padding:.7rem 1rem; border-radius:.6rem; font-weight:650;
+}
+#ct-use:hover,.ct-price:hover { text-decoration:underline }
+.ct-day .area-switch button { min-height:44px }
+@media(max-width:540px) {
+  .ct-day .area-switch { display:grid; grid-template-columns:1fr 1fr }
+}
