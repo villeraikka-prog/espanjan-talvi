@@ -26,9 +26,9 @@ const rides = {
 };
 
 export const leads = {
-  "los-alcazares":"Los Alcázares on rantakaupunki Mar Menorin laguunin länsirannalla. Valitse vanha keskusta, jos haluat Manzanaresin rannalle. Los Narejosista kävelet illalliselle Río Nalónin ravintoloihin.",
-  "san-pedro-del-pinatar":"Lo Pagánin satamasta kävelet rantaa pitkin mutakylvyille ja vanhoille myllyille. Flamingoja voit nähdä Las Salinasin suola-altailla.",
-  "la-manga-del-mar-menor":"La Mangan hiekkakannas erottaa Mar Menorin laguunin Välimerestä. Plaza Bohemian kohdalla voit kokeilla molempia rantoja samana päivänä.",
+  "los-alcazares":"Los Alcázares sopii rauhalliseen rantalomaan ja pitkiin kävelyihin Mar Menorin rannalla. Vanhassa keskustassa olet lähellä Manzanaresin rantaa, Los Narejosissa Río Nalónin ravintoloita.",
+  "san-pedro-del-pinatar":"San Pedro del Pinatarin mutakylvyt löydät Lo Pagánista. Kävele satamasta rantaa pitkin kohti myllyjä. Jos haluat nähdä flamingoja, jatka Las Salinasin suola-altaille.",
+  "la-manga-del-mar-menor":"Mar Menor on laguuni, jonka La Mangan kapea hiekkakannas erottaa Välimerestä. Plaza Bohemian kohdalla voit kävellä rannalta toiselle ja uida samana päivänä molemmilla puolilla.",
   cartagena:"Kolmessa tunnissa ehdit satamasta roomalaiseen teatteriin ja vanhankaupungin kahviloihin. Jos sinulla on kuusi tuntia, jää lounaalle ja kiipeä Molineten kukkulalle.",
   almeria:"Katedraalin lähellä asut vanhankaupungin kujien ja kauppahallin tuntumassa. Jos aloitat päiväsi mieluummin rantakävelyllä, katso El Zapillon asuntoja.",
   almerimar:"Almerimarin venesataman länsipuolella Ponienten ranta jatkuu dyyneille. Idässä Levanten rantakatu sopii pitkälle aamulenkille.",
@@ -78,6 +78,16 @@ export function costs(id) {
     <a href="/budjetti/?kohde=${id}#lomabudjetti">Laske koko loman hinta</a>
     <a href="/budjetti/?kohde=${id}#budget-form">Arvioi talven kustannukset</a></div></section>`;
 }
+// Keep the first three jumps visible on phones. Retain the other options in the contents menu.
+const localShortcuts = {
+  "los-alcazares": ["hyvat-ja-huonot-puolet", "Plussat ja miinukset"],
+  "san-pedro-del-pinatar": ["mutakylvyt", "Mutakylvyt"],
+  "la-manga-del-mar-menor": ["uimavesi", "Uimaveden laatu"],
+  "guardamar-del-segura": ["dyynit", "Dyynipolut"],
+  aguilas: ["kavelyt", "Kävelyreitit"],
+  denia: ["linna", "Päivä Déniassa"],
+};
+
 export function actions(id, links, map, extras) {
   const local = links?.match(/<a [^>]+>.*?<\/a>/g) ?? [];
   if (id === "cartagena") local.push('<a href="#cartagena-paivassa">Päiväretki · 3 tai 6 h</a>');
@@ -88,11 +98,19 @@ export function actions(id, links, map, extras) {
   }
   const stay = '<a href="#majoitusalueet">Majoitus</a>';
   const main = id === "los-alcazares" ? '<a href="#rannat-kartalla">Rannat kartalla</a>' : !local.length ? stay : local.shift();
-  const second = main.includes("#majoitusalueet") ? (local.shift() ?? '<a href="#liikkuminen">Liikkuminen</a>') : stay;
+  let second = main.includes("#majoitusalueet") ? (local.shift() ?? '<a href="#liikkuminen">Liikkuminen</a>') : stay;
+  const shortcut = localShortcuts[id];
+  if (shortcut) {
+    const [target, label] = shortcut;
+    const index = local.findIndex(link => link.includes(`href="#${target}"`));
+    if (index >= 0) local.splice(index, 1);
+    local.unshift(second);
+    second = `<a href="#${target}">${label}</a>`;
+  }
   return `<div class="profile-actions">${main.replace(' class="profile-link"', '').replace('<a ', '<a class="profile-link" ')}${second}<a href="#${id}-context-title">Sää ja meri</a></div>
     <div class="place-tools" data-save-place="${id}"><details><summary>Oppaan sisältö</summary>
       ${local.join("")}${second.includes("#liikkuminen") ? "" : '<a href="#liikkuminen">Liikkuminen</a>'}${map ? `<a href="${map}">Pysäkit kartalla</a>` : ""}
-      <a href="#hyvat-ja-huonot-puolet">Kenelle kohde sopii?</a><a href="#ennen-varausta">Ennen varausta</a>
+      ${shortcut?.[0] === "hyvat-ja-huonot-puolet" ? "" : '<a href="#hyvat-ja-huonot-puolet">Kenelle kohde sopii?</a>'}<a href="#ennen-varausta">Ennen varausta</a>
       <a href="#kuukausivertailu">Vertaa kuukausia</a>
       <a href="#matkan-hinta">Matkan hinta</a>${extras}
     </details></div>`;

@@ -6,13 +6,13 @@ import { hotelChoice } from "./expedia-links.mjs";
 export const marMenorPairRoute = "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/#valitse-tukikohta";
 export const marMenorStayProfiles = {
   "los-alcazares": {
-    title: "Los Alcázares – rannat kartalla, majoitus ja palvelut",
-    description: "Keskusta vai Los Narejos? Katso Los Alcázaresin rannat kartalla, vertaa majoitusalueita ja löydä kävelyreitit ruokakauppaan ja bussipysäkille.",
+    title: "Los Alcázares lomakohteena – rannat ja kartta",
+    description: "Millainen lomakohde Los Alcázares on? Katso rannat kartalla, vertaa vanhaa keskustaa ja Los Narejosia ja selvitä, missä pärjäät ilman autoa.",
     introduction: "Valitse Los Alcázaresin vanha keskusta, jos haluat Manzanaresin rannalle ja kaupungintalon bussipysäkille kävellen. Los Narejos sopii, jos vietät päiväsi pohjoisemmalla rannalla ja iltasi Río Nalónin ravintoloissa.",
   },
   "san-pedro-del-pinatar": {
-    title: "San Pedro del Pinatar – mutakylvyt, rannat ja nähtävyydet",
-    description: "Löydä Lo Pagánin mutakylvyt, flamingot ja myllyt kartalta. Katso kävelyreitit, vertaa majoitusalueita ja suunnittele päiväretki Torreviejasta bussilla.",
+    title: "San Pedro del Pinatar – Lo Pagánin mutakylvyt ja rannat",
+    description: "Mistä Lo Pagánin mutakylvyille pääsee? Katso reitti satamasta myllyille, etsi suola-altaat kartalta ja suunnittele bussiretki Torreviejasta.",
     introduction: "Lo Pagánin rantakatu vie satamasta mutakylvyille. Sieltä voit jatkaa kävellen kahden vanhan myllyn välistä reittiä Mar Menorin rannalla. Jos haluat nähdä flamingoja, suuntaa Las Salinasin suola-altaille. Keskusta on kätevin tukikohta bussiretkiin.",
   },
 };
@@ -112,14 +112,14 @@ export const pairs = [
   {
     slug:"fuengirola-vai-torrevieja",name:"Fuengirola vai Torrevieja?",title:"Fuengirola vai Torrevieja? Hinnat, sää ja arki ilman autoa",
     teaser:"Vertaa kahta majoitustarjousta ja katso, miten kenttämatkat muuttavat hintaa.",
-    summary:"Kumpi on halvempi, Torrevieja vai Fuengirola? Laske majoitus ja kenttäkyydit yhteen. Vertaa merivettä, talvisäätä ja liikkumista ilman autoa.",
+    summary:"Torreviejassa vuokrataso on alempi, Fuengirolasta pääsee junalla Málagaan. Vertaa säätä kuukausittain ja laske, kumpi tulee kenttäkyyteineen halvemmaksi.",
     topic:"Costa del Sol ja Costa Blanca",month:1,
-    lead:"Valitse Fuengirola, jos haluat tehdä junalla retkiä Málagaan. Torreviejassa vuokrataso on alempi ja Playa del Curan rannalle voi kävellä keskustasta. Tammikuussa päivälämpötiloissa on vain asteen kymmenyksen ero.",
+    lead:"Torrevieja on edullisempi vuokratasoltaan. Fuengirola sopii paremmin, jos haluat tehdä junalla retkiä Málagaan. Tammikuun päivälämpötiloissa on eroa vain asteen kymmenesosa.",
     sides:[
       ["fuengirola","Kun Málagaan tekee mieli usein","Los Bolichesissa voit etsiä asunnon aseman ja meren välistä. Pitkän päivän jälkeen junalta on mukava kävellä kotiin ilman bussinvaihtoa.","los-boliches-asema","Los Bolichesin asema"],
-      ["torrevieja","Kun ranta on olohuoneesi","Playa del Cura yhdistää keskustan ja uimarannan. La Mata sopii pidemmälle kävelylle, mutta keskustaan kulkevan bussin aikataulu alkaa merkitä enemmän.","playa-del-cura","Playa del Cura"],
+      ["torrevieja","Kun haluat kävellä keskustasta rannalle","Playa del Cura yhdistää keskustan ja uimarannan. La Mata sopii pidemmälle kävelylle, mutta keskustaan kulkevan bussin aikataulu alkaa merkitä enemmän.","playa-del-cura","Playa del Cura"],
     ],
-    question:"Mitä halvempaan vuokraan sisältyy?",
+    question:"Kumpi tulee halvemmaksi kenttämatkoineen?",
     story:"Torreviejan ilmoitusten neliöhinta on tässä aineistossa alempi. Pyydä silti molemmista asunnoista hinta samoille päiville. Lisää sähkö, lämmitys, loppusiivous ja matka lentoasemalta. Laske myös, montako taksimatkaa tarvitset myöhäisinä iltoina.",
     tip:"Jos lähtölento on aikaisin, vertaa Fuengirolan ensimmäistä C1-junaa ja Torreviejan lentokenttäbussia. Lisää varasuunnitelman hinta vain siihen vaihtoehtoon, jossa yhteys ei sovi.",
     note:"Fuengirolan sääasema on Málagan lentoasemalla, Torreviejan Alicante-Elchen lentoasemalla. Sademäärä kertoo kuukauden vesimäärän, ei sadepäivien lukumäärää.",

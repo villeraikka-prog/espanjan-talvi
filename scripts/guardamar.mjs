@@ -33,8 +33,8 @@ function trail([title, name, km, ends, text], i) {
 
 export const guardamar = {
   title: "Guardamar del Segura – rannat, dyynit ja nähtävyydet | Espanjaopas",
-  description: "Mikä Guardamarin ranta sopii sinulle? Vertaa viittä rantaa ja kolmea kävelyreittiä. Katso myös bussit Torreviejasta ja päiväretken aikataulu.",
-  introduction: "Jos tulet Guardamariin päiväksi, yhdistä mäntymetsän dyynipolut ja Playa Centren rantakatu. Pidemmällä kävelyllä pääset Segura-joen suulle asti. Naturistiranta Els Tossals on joen toisella puolella.",
+  description: "Päiväretki Guardamariin Torreviejasta? Katso bussiyhteydet, valitse kolmesta kävelyreitistä ja vertaa viittä rantaa Playa Centrestä Els Tossalsiin.",
+  introduction: "Guardamarissa voit kävellä mäntymetsän dyynipoluilla ja päättää päivän Playa Centren rantakadulla. Jos aiot Els Tossalsin naturistirannalle, huomaa, että se on Segura-joen toisella puolella.",
   links: '<a class="profile-link" href="#rannat">Rannat</a><a href="#dyynit">Kävelyreitit</a><a href="#torreviejasta">Bussilla Torreviejasta</a>',
   html: `<div class="gd-guide">
     <section id="rannat" aria-labelledby="gd-beach">

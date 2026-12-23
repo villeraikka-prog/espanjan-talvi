@@ -42,8 +42,8 @@ export const marinaGuides = {
   },
   denia: {
     title:"Dénia, Espanja – linna, rannat ja päiväretki | Espanjaopas",
-    description:"Suunnittele päivä Déniassa. Katso linnan sisäänkäynti, kävelymatkat hiekkarannoille, Les Marinesin ja Les Rotesin erot sekä bussit ja TRAM-juna.",
-    introduction:"Dénian sataman pohjoispuolella alkavat Les Marinesin hiekkarannat. Etelässä Marineta Cassianan jälkeen rannikko muuttuu kallioiseksi. Jos haluat sekä linnaan että uimaan saman päivän aikana, aloita vanhastakaupungista.",
+    description:"Miten pääset Dénian linnaan ja rannalle samana päivänä? Katso kävelymatkat, vertaile Les Marinesin ja Les Rotesin rantoja ja löydä oikea bussi.",
+    introduction:"Jos haluat Déniassa sekä linnaan että uimaan, aloita vanhastakaupungista. Hiekkarantoja löydät sataman pohjoispuolelta Les Marinesista. Etelässä rannikko muuttuu kallioiseksi Marineta Cassianan jälkeen.",
     links:'<a class="profile-link" href="#rannat">Rannat ja bussit</a><a href="#linna">Päivä Déniassa</a>',
     html:`<section class="mn-walk" id="rannat" aria-labelledby="denia-title">
       <div><p class="eyebrow">Dénian rannat</p><h2 id="denia-title">Les Marines vai Les Rotes?</h2>

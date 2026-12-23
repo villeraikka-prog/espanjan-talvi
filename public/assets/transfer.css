@@ -68,3 +68,27 @@
 @media(max-width:640px){#maaranpaa nav{grid-template-columns:repeat(2,minmax(0,1fr));font-size:.94rem}#fare-back .fare-fields,#area-rides>div{grid-template-columns:minmax(0,1fr)}#fare-back input{min-width:0;max-width:100%;box-sizing:border-box}}
 #kuljetuslaskuri #fare-pending{background:#e8f2eb;color:#123e43;border-radius:.75rem;padding:1rem;font-weight:650}
 #back-jump[hidden]{display:none}
+
+
+@media (max-width: 640px) {
+  .page-hero .may-guide-jumps:has(a[href="#kuljetuslaskuri"]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .45rem;
+    margin-top: 1rem;
+    & a {
+      margin: 0;
+      min-height: 44px;
+      padding: .45rem .25rem;
+      justify-content: center;
+      text-align: center;
+      text-wrap: balance;
+    }
+    & a:not(:first-child) {
+      color: white;
+      border: 1px solid #ffffff99;
+      background: transparent;
+    }
+    & a:not(:first-child):hover { background: #ffffff22; }
+  }
+}

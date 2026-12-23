@@ -2,8 +2,8 @@ import { westViews } from "./costa-calida-map.mjs";
 
 const aguilas = {
   title: "Águilas, Espanja – rannat, kävelyreitit ja majoitus | Espanjaopas",
-  description: "La Colonia vai Las Delicias? Vertaa Águilasin rantoja kartalla, kävele Plaza de Españalta kahdelle lahdelle ja suunnittele retki Calabardinaan.",
-  introduction: "Águilasin vanhakaupunki jää kahden lahden väliin. Plaza de Españalta on noin 400 metriä La Colonian rantakadulle. Jos saavut bussilla ja haluat heti meren ääreen, Las Delicias on lähempänä asemaa.",
+  description: "Águilasin keskustorilta on noin 400 metriä La Colonian rantakadulle. Vertaa kahden lahden rantoja kartalla ja katso, miten pääset bussilla Calabardinaan.",
+  introduction: "Águilasin vanhakaupunki jää kahden lahden väliin. Plaza de Españalta on noin 400 metriä La Colonian rantakadulle. Jos tulet bussilla, Las Delicias on lähempänä asemaa.",
   heading: "Kummalle puolelle Águilasia lähtisit?",
   beaches: [
     ["poniente","Poniente","Pitkä rantakävely","Jatka La Coloniasta länteen Paseo de la Constituciónille. Takaisin keskusaukiolle on samaa reittiä noin 1,3 km."],
