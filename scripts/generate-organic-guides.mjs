@@ -1,3 +1,4 @@
+import { winterPair } from "./winter-pair.mjs";
 import { editorial } from "./editorial.mjs";
 import { weatherCalendar } from "./weather-calendar.mjs";
 import { warmYear } from "./warm-year.mjs";
@@ -631,7 +632,7 @@ export function renderOrganicGuideOutputs() {
     ["torrevieja-majoitusalueet", "torrevieja"], ["espanja-toukokuussa", "denia"], ["espanja-kesakuussa", "alicante"], ["espanja-syyskuussa", "cadiz"],
   ]);
   const winter = readFileSync(path.join(projectRoot,"scripts/winter-template.html"),"utf8")
-    .replaceAll("\r\n","\n").replace("{{token}}",readAnalyticsToken()).replace("{{winter}}",winterContent());
+    .replaceAll("\r\n","\n").replace("{{token}}",readAnalyticsToken()).replace("{{pair}}",winterPair()).replace("{{winter}}",winterContent());
   const decisions = decisionPages({photos:photoById, renderImage, renderHead, renderHeader, renderBreadcrumbs, renderFooter, canonicalOrigin, maps:travelMapRenderers});
   return new Map([
     [path.join(publicRoot,"talvehtiminen-espanjassa","index.html"),winter],

@@ -1997,6 +1997,17 @@ for (const id of ["comparison-clear", "comparison-selected", "comparison-switch"
 // A refundable deposit changes cash flow only. Common home costs cancel out.
 import { winterCost } from "../public/assets/winter-cost.mjs";
 const winterExample = {months:3,people:2,monthly:148000,once:76000,fixed:70000,saved:60000,deposit:85000,rate:10};
+import { estimate as winterEstimate } from "../public/assets/winter-pair.mjs";
+{
+  const city = trips.find(d=>d.id==="alicante");
+  const sample = winterEstimate(city,12,2,50,[null,3500,9000]);
+  assert.equal(sample.monthly,69500);
+  assert.equal(sample.total,155000);
+  assert.equal(sample.day,(city.year[11][0]+city.year[0][0])/2);
+  assert.equal(sample.night,(city.year[11][1]+city.year[0][1])/2);
+  assert.equal(winterEstimate(city,1,6,40,[80000,0,5000]).total,485000);
+  assert.equal(winterEstimate(city,1,1,40,[0,0,0]).total,0);
+}
 const winterResult = winterCost(winterExample);
 assert.deepEqual([winterResult.trip,winterResult.home,winterResult.normal,winterResult.extra,winterResult.perPerson,
   winterResult.budget,winterResult.upfront],[520000,210000,390000,340000,170000,782000,379000]);

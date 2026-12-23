@@ -1,0 +1,44 @@
+.ws { margin:2rem 0; color:#113d43; scroll-margin-top:1rem }
+.ws :is(p,summary) { line-height:1.55; max-width:76ch }
+.ws-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.ws td small { display:block; font-size:.8rem; color:#465e5a }
+.ws h2 { font:500 clamp(1.75rem,3vw,2.4rem)/1.12 Georgia,serif; margin:.4rem 0 }
+.ws form { background:#e6f1ec; border-radius:1rem; padding:clamp(.75rem,2vw,1.3rem) }
+.ws-picks,.ws-period,.ws-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem }
+.ws-period { grid-template-columns:1.45fr 1fr 1fr; margin-top:.8rem }
+.ws label,.ws legend { font-weight:650; display:block; font-size:.94rem }
+.ws :is(input,select) { display:block; margin:.3rem 0 0; width:100%; min-width:0; min-height:46px; border:1px solid #79948c; border-radius:.55rem; background:white; color:#103c43; padding:.45rem; font:400 1rem system-ui; box-sizing:border-box }
+.ws summary,.ws button { cursor:pointer; padding:.75rem 0; font-weight:650 }
+.ws details { margin-top:.7rem; border-top:1px solid #bccfc9 }
+.ws button { border:0; padding:.8rem; border-radius:.6rem; background:#103c43; color:white; margin-top:.6rem }
+.ws fieldset { min-width:0; padding:.7rem; border:1px solid #a4bcb4; border-radius:.6rem }
+.ws fieldset label { margin-bottom:.55rem }
+.ws [aria-invalid=true] { border-color:#a32813; outline:1px solid #a32813 }
+#ws-error { color:#8b2a14; margin:0 }
+.ws .ws-note { font-size:.92rem; color:#415b5b; max-width:94ch }
+.ws .ws-summary { background:#103c43; padding:1rem; margin:0; color:#fff; max-width:none; border-radius:1rem 1rem 0 0 }
+.ws-summary strong { color:#ffda99; display:block; font-size:clamp(1.1rem,2vw,1.5rem) }
+.ws table { border-collapse:collapse; width:100%; min-width:0; table-layout:fixed; font-variant-numeric:tabular-nums; background:white }
+.ws caption { padding:.65rem; background:#f6e8d2; font-weight:650; text-align:left }
+.ws :is(th,td) { text-align:right; padding:.65rem; border-bottom:1px solid #d6e0d9; overflow-wrap:anywhere; white-space:normal }
+.ws th:first-child { text-align:left }
+.ws tbody th { font-weight:500 }
+.ws tr:last-child td { font-weight:750 }
+.ws thead,.ws tbody tr:last-child { background:#e6f1ec }
+.ws article { padding:clamp(.9rem,2vw,1.5rem); background:#fffefa; border:1px solid #d3ddd7; border-top:4px solid #ae603f; border-radius:.6rem }
+.ws h3 { margin:.2rem 0; font:500 1.65rem Georgia,serif }
+.ws a { color:#065e60; text-underline-offset:.2em }
+.ws nav { display:flex; flex-wrap:wrap; gap:.45rem }
+.ws nav a { display:inline-flex; align-items:center; min-height:44px; padding:.55rem .85rem; background:#e6f1ec; border-radius:.6rem; font-weight:650 }
+@media(max-width:680px) {
+  .ws-cards,.ws details .ws-picks { grid-template-columns:minmax(0,1fr) }
+  .ws-picks,.ws-period { gap:.45rem }
+  .ws :is(th,td) { padding:.55rem .28rem; font-size:.92rem; hyphens:auto }
+  .ws-period { grid-template-columns:1.45fr .95fr 1fr }
+  .ws select { padding:.25rem }
+}
+@media(max-width:410px) {
+  .ws-picks { grid-template-columns:minmax(0,1fr) }
+  .ws-period { grid-template-columns:1fr 1fr }
+  .ws-period label:first-child { grid-column:1/-1 }
+}
