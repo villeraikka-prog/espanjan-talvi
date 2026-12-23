@@ -36,6 +36,35 @@ const block = `<!-- food:start -->
           </div>
           <p class="small-note">Laskuri pyöristää vasta loppusumman. <a href="/kohteet/alicante/">Alicante</a> kuuluu Valencian alueeseen, <a href="/kohteet/aguilas/">Águilas</a> Murcian alueeseen ja <a href="/kohteet/malaga/">Málaga</a> Andalusiaan. Aluekeskiarvot eivät kerro yksittäisen kaupan hintoja.</p>
         </div>
+        <section class="food-plan" id="paivabudjetti" aria-labelledby="fp-title">
+          <h2 id="fp-title">Mitä lomapäivä maksaa yhdelle tai kahdelle?</h2>
+          <p>Esimerkiksi Alicantessa Lunzar Barin aamupala maksaa 4,20 €. Hintaan kuuluu kahvi ja paahtoleipä serranokinkulla, tomaatilla ja oliiviöljyllä. Kana-caesarsalaatti ja puolen litran vesi maksavat yhteensä 13,50 €. Näistä tulee päivässä <strong>17,70 € hengeltä</strong>. Lisää illallisen ainekset <a href="#ruokakori">ostoslistaan</a> tai nosta ravintolasummaa.</p>
+          <p>Maitokahvi erikseen maksaa Lunzarissa 1,70 € ja Harry’sissa 2 €. Hinnat ovat esimerkkejä kahdesta kahvilasta. <a href="https://lunzarbar.com/es/carta">Lunzarin ruokalista</a> ja <a href="https://www.harryscoffee.es/carta.html">Harry’sin hinnasto</a> tarkistettu 23.12.2026.</p>
+          <div id="fp-tool" hidden>
+            <h3>Sama ostoslista Suomessa ja Espanjassa</h3>
+            <p>Yllä oleva kori kattaa koko seurueen ostokset yhdellä kauppareissulla. Valitse ostoskertojen määrä viikossa. Henkilömäärän vaihto palauttaa esimerkkikorin. Korin muuttaminen tyhjentää kuitin hinnan.</p>
+            <div class="fp-fields">
+              <label for="fp-people">Seurue<select id="fp-people"><option value="1">Yksi henkilö</option><option value="2">Kaksi henkilöä</option></select></label>
+              <label for="fp-times">Ostoskertoja viikossa<select id="fp-times"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+              <label for="fp-receipt">Sama kori Suomessa (€)<input id="fp-receipt" inputmode="decimal" type="text" placeholder="Oma kuitti, jos tiedät"></label>
+            </div>
+            <p class="small-note">Ilman kuittia laskuri arvioi Suomen hinnan kertomalla Espanjan valtakunnallisen korihinnan Eurostatin vuoden 2025 indeksien suhteella 105,7 / 94,9. Tämä on karkea arvio koko ruokaryhmästä. Tuotekohtaiset hintaerot voivat olla aivan toiset. <a href="#suomi">Katso erot tuoteryhmittäin</a>.</p>
+            <div class="fp-sums" role="status" aria-atomic="true">
+              <span>Espanja / viikko<b id="fp-week"></b></span><span><span id="fp-source"></span> / viikko<b id="fp-reference"></b></span><span>Espanja / kk<b id="fp-month"></b></span>
+              <strong id="fp-difference"></strong>
+            </div>
+            <h3>Lisää muut kulut</h3>
+            <p>Vaihda esimerkkihinnat omiin arvioihisi. Majoitus on koko seurueelle. Jos aamupala kuuluu huonehintaan, vähennä se ravintolakuluista.</p>
+            <div class="fp-fields">
+              <label for="fp-meals">Kahvilat ja ravintolat<br>€/henkilö päivässä<input id="fp-meals" type="text" inputmode="decimal" value="17,70"></label>
+              <label for="fp-bus">Paikallismatkat<br>€/henkilö päivässä<input id="fp-bus" type="text" inputmode="decimal" value="3"></label>
+              <label for="fp-room">Majoitus yhteensä<br>€/yö<input id="fp-room" type="text" inputmode="decimal" value="80"></label>
+            </div>
+            <p id="fp-error" role="alert"></p>
+            <div class="fp-sums fp-total" role="status" aria-atomic="true"><strong id="fp-label"></strong><span>Päivässä<b id="fp-daily"></b></span><span>7 päivää ja 7 yötä<b id="fp-seven"></b></span></div>
+            <p>Viikon hinta lasketaan ennen päiväsumman pyöristystä. Kuukausiarvio perustuu 52 viikkoon vuodessa. Lisää lennot, retket ja kenttämatkat <a href="/budjetti/#lomabudjetti">lomabudjettiin</a>.</p>
+          </div>
+        </section>
         <details class="basket-prices" open>
           <summary>Ruokakaupan hinnat tuoteryhmittäin</summary>
           <div class="table-wrap cost-food-table-wrap" role="region" aria-label="Ruoan keskihinnat ja indeksit" tabindex="0">

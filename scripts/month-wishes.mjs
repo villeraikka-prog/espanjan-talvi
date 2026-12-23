@@ -41,6 +41,33 @@ const choices = {
 };
 const headings = ["Lämpöä päivään", "Uimaan mereen", "Lasten kanssa", "Ilman autoa", "Pienellä budjetilla"];
 const fmt = value => String(value).replace(".", ",");
+import {monthPicks,criteria,priorities} from "../public/assets/month-picks.mjs";
+import {monthNames} from "../public/assets/weather-match.mjs";
+
+export const seasonDescriptions={
+  1:"Alicantessa päivän ylin on tammikuussa noin 17 °C. Vertaa Manner-Espanjan 24 kohteen säätä ja katso, miten vietät viikon Málagassa ilman autoa.",
+  2:"Missä Manner-Espanjassa on lämpimintä helmikuussa? Vertaa päivälämpöä, sadetta ja merivettä. Katso viikon hiihtolomaohjelma Fuengirolaan.",
+  3:"Missä Manner-Espanjassa on maaliskuussa jo 20 astetta? Vertaa 24 kohteen kevätsäätä ja suunnittele kävelyloma Alicantessa.",
+  4:"Vertaa Manner-Espanjan huhtikuun säätä ja meriveden lämpöä. Valitse oma uintilämpötilasi ja katso, milloin meri lämpenee sinulle sopivaksi.",
+  5:"Torreviejassa päivän ylin on toukokuussa noin 24 °C ja merivesi 18 °C. Vertaa Manner-Espanjan kohteita ja katso, mitä kesäkuussa muuttuu.",
+  6:"Missä Manner-Espanjassa tarkenee uida kesäkuussa? Vertaa rantojen merivettä ja katso, miten juhannus näkyy Alicantessa.",
+  9:"Missä Manner-Espanjan rannoilla meri on syyskuussa lämpimin? Vertaa päivälämpöä, öitä ja sadetta ja katso, miten sää muuttuu lokakuussa."
+};
+function pickPanel(month){
+  const family=choices[month][2].slice(0,2);
+  const mode=month>=4?"sea":"day";
+  const places=monthPicks(month,mode,family).slice(0,3);
+  const href="/?kuukausi="+month+"&amp;kohteet="+places.slice(0,2).map(t=>t.id).join(",")+"#comparison-results";
+  return `<div class="season-pick" id="kohdetoive" data-pick-month="${month}" data-family="${family.join(",")}">
+    <h3>Mihin Manner-Espanjassa ${monthNames[month-1].toLowerCase()}ssa?</h3>
+    <div data-choices hidden role="group" aria-label="Mikä on lomallasi tärkeintä?">${priorities.map(([key,label])=>`<button type="button" aria-pressed="${key===mode}" data-pick="${key}">${label}</button>`).join("")}</div>
+    <p data-rule>${criteria[mode]}</p>
+    <ol id="pick-results" role="list">${places.map(item=>`<li><a href="/kohteet/${item.id}/?kuukausi=${month}">${item.name}</a><b>${item.metric}</b><small>${item.info}</small></li>`).join("")}</ol>
+    <span role="status" data-status></span>
+    <div class="pick-actions"><button type="button" data-more hidden aria-controls="pick-results">Näytä kaikki</button><a data-compare href="${href}">Vertaa kahta ensimmäistä →</a></div>
+    <p>Moni kohde jakaa saman sääaseman. Luvut ovat pitkän ajan keskiarvoja. Tasatulokset ovat aakkosjärjestyksessä. <a href="/artikkelit/milloin-espanjaan/?kk=${month}#saakalenteri">Vertaa kaikkia kuukausia</a>.</p>
+  </div>`;
+}
 export function wishes(month) {
   const winter = month < 4;
   const pairs = [...choices[month],
@@ -52,8 +79,9 @@ export function wishes(month) {
       : ["alicante","torrevieja","Vertaa samojen öiden kokonaishintaa. Lisää Torreviejan tarjoukseen matkat lentoasemalta ja takaisin. Alicantessa keskustamajoitus voi säästää päivittäiset rantakyydit."],
   ];
   return `<section class="trip-wishes" aria-labelledby="wish-title" id="lomatoive">
-    ${monthAnswer(month)}
-    <div><h3>Valitse loma toiveidesi mukaan</h3>${pairs.map(([a,b,copy],i)=>{
+    <div>${monthAnswer(month)}
+    <p><a href="/elinkustannukset/#paivabudjetti">Mitä lomapäivä maksaa?</a></p></div>
+    ${pickPanel(month)}<div class="season-advice"><h3>Vinkit kahden kohteen valintaan</h3>${pairs.map(([a,b,copy],i)=>{
       const action = i===4 ? '<a href="/budjetti/#lomabudjetti">Laske matkan hinta →</a>' : i===3 ? `<a href="/espanja-ilman-autoa/?kohde=${a}#autottomuustesti">Laske viikon liikkumiskulut · ${trips.find(d=>d.id===a).name} →</a>` : `<a href="/?kuukausi=${month}&amp;kohteet=${a},${b}#comparison-results">Vertaa näitä kohteita →</a>`;
       return `<details name="lomatoive"><summary>${headings[i]}</summary>
         <div class="wish-content">${[a,b].map(id=>{

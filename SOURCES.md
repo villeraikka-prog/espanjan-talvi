@@ -245,3 +245,6 @@ Uusia lähteitä aluevalintoihin ja matka-ajankohtaan
 - [Comunitat Valencianan Los Náufragos](https://www.comunitatvalenciana.com/es/alacant-alicante/torrevieja/playas/playa-de-los-naufragos) ja [Torreviejan kaupungin 23.9.2026 tiedote](https://torrevieja.es/es/noticias/2026-09-23-ayuntamiento-inicia-corte-primer-tramo-obras-reurbanizacion-paseo-playa-locos) käsittelevät eteläistä uimarantaa ja Los Locosin rantakadun työvaihetta. Työmaan nykytilaa ei päätellä syyskuun tiedotteesta.
 - [Huelvan kaupungin opas](https://turismo.huelva.es/wp-content/uploads/2026/11/ca428b3a-3f7e-456d-8ef6-acd704b53142.pdf) ja [Murcian Paseo del Malecón](https://www.turismodemurcia.es/es/paseo-del-malecon) taustoittavat majoitusalueita.
 - [Visit Valèncian Fallas-opas](https://blog.visitvalencia.com/en/ten-must-sees-during-the-fallas-de-valencia) kuvaa maaliskuun juhlaa. Ohjelma vaihtelee vuosittain.
+
+## Hintavertailu 23.12.2026
+Alicanten esimerkit [Lunzar Bar](https://lunzarbar.com/es/carta) ja [Harry’s](https://www.harryscoffee.es/carta.html). Aamiainen 4,20 €, salaatti 11,50 € ja 0,5 litraa vettä 2 €. Tarkista ruokalistat ennen seuraavaa hintapäivitystä. Suomen vertailuhinta on käyttäjän kuitti tai MAPA-korin arvio Eurostatin vuoden 2025 elintarvikeindeksien suhteella 105,7 / 94,9. Majoitus ja paikallismatkat ovat käyttäjän vaihdettavia esimerkkikuluja.

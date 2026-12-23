@@ -155,6 +155,9 @@ export default {
   "/alicante-vai-torrevieja/": [
     "Interhome"
   ],
+  "/elinkustannukset/": [
+    "Kiwi.com"
+  ],
   "/vuokraus/": [
     "Interhome"
   ],
@@ -451,6 +454,8 @@ export const events = {
   "/espanja-ilman-autoa/|Kiwitaxi|eo_door_calp": ["kenttäkyyti","Kuljetusvertailu"],
   "/alicante-vai-torrevieja/|Interhome|kaupunkivertailu-alicante": ["loma-asunto","Missä kannattaa majoittua?"],
   "/alicante-vai-torrevieja/|Interhome|kaupunkivertailu-torrevieja": ["loma-asunto","Missä kannattaa majoittua?"],
+  "/elinkustannukset/|Kiwi.com|eo_cost_alc": ["lento","Vertaa kahden lentoreitin hintoja"],
+  "/elinkustannukset/|Kiwi.com|eo_cost_agp": ["lento","Vertaa kahden lentoreitin hintoja"],
   "/vuokraus/|Interhome|vuokraus-espanja": ["loma-asunto","Hae kalustettuja loma-asuntoja omille päivillesi"],
   "/budjetti/|Kiwi.com|eo_loma_0": ["lento","Koko seurueen kulut euroina"],
   "/budjetti/|Kiwi.com|eo_loma_1": ["lento","Koko seurueen kulut euroina"],

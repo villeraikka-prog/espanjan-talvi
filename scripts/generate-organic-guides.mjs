@@ -4,7 +4,7 @@ import { warmYear } from "./warm-year.mjs";
 import { weekTest } from "./car-free-week.mjs";
 import { airportPanel, doorRoute, insertDoorSection } from "./airport-panel.mjs";
 import { week } from "./week-plan.mjs";
-import { wishes } from "./month-wishes.mjs";
+import { wishes, seasonDescriptions } from "./month-wishes.mjs";
 import { renderMonthWindow } from "./month-window.mjs";
 import { skiPage, skiSlug } from "./family-week.mjs";
 import { decisionPages, directoryChoices, winterContent } from "./decision-guides.mjs";
@@ -300,6 +300,8 @@ function renderCarFreeGuide(destinations, photo) {
   <p class="small-note">Tähtiarviot on tarkistettu 1.11.2026. Avaa kohdeopas, jos haluat lukea perustelut tai tarkistaa, milloin reitit ja aukioloajat on selvitetty.</p>
 </section>
         <section id="lento-suomesta"><h2>Lentoasemalta majoitukseen</h2>
+          <p>Menetkö suoraan rannikolle? Katso yhteydet <a href="/artikkelit/alicanten-lentokentalta-benidormiin/">Benidormiin</a>, <a href="/artikkelit/alicanten-lentokentalta-calpiin/">Calpiin</a> tai <a href="/artikkelit/malagan-lentokentalta-marbellaan/">Marbellaan</a>.</p>
+      <nav class="route-next" aria-label="Reitit ja hinnat"><a href="/artikkelit/costa-calida-ilman-autoa/">Costa Cálidan bussit ja rantakartat</a><a href="/artikkelit/autonvuokraus-espanjassa/">Vertaa vuokra-autojen hintoja</a><a href="/elinkustannukset/#paivabudjetti">Arvioi muut päiväkulut</a></nav>
           <ul><li><strong>Alicante–Elche (ALC).</strong> <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">Aenan bussisivulla</a> ovat C6 Alicanten keskustaan sekä suora bussi Torreviejaan. Ne ovat eri yhteyksiä. <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Katso Torreviejan bussin liput ja jatkoyhteydet</a>.</li><li><strong>Málaga (AGP).</strong> <a href="https://www.aena.es/en/malaga-costa-del-sol/getting-there/trains.html">C1 kulkee lentoasemalta</a> toiseen suuntaan Málagaan ja toiseen Fuengirolaan. Tarkista oikea suunta ja asema.</li><li><strong>Valencia (VLC).</strong> <a href="https://www.aena.es/en/valencia/como-llegar/underground.html">Metrolinjat 3 ja 5</a> vievät keskustaan. Rantamajoitusta varten tarkista viimeinen osuus ja mahdollinen vaihto.</li></ul>
           <p>Vertaa ensin lentoja omille päivillesi. Finavian talvikauden 2026–2027 reittilistassa Helsingin kohteisiin kuuluvat Alicante ja Málaga, ja Tampere-Pirkkalan listalla on Málaga. Finavia ilmoittaa kohteet varmistetuiksi 8.10.2026. Tarkista valitun kauden ja päivän lennot lentoyhtiöltä. <a href="https://www.finavia.fi/fi/uutishuone/2026/reittilistaus-minne-finavian-lentoasemilta-voi-lentaa-talvikaudella-2026-2027">Finavian päivätty talvireittilista</a>.</p>
           <p>Jätä lennon ja viimeisen bussin tai junan väliin aikaa laukuille ja viiveille. Katso etukäteen, miten toimit, jos myöhästyt jatkoyhteydestä.</p>
@@ -536,12 +538,12 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   const transfer = quickGuide?.id === "kuljetuslaskuri";
   const mapStyles = (doorId ? '<link rel="stylesheet" href="/assets/airport-compare.css">' : "") + (shift ? '<link rel="stylesheet" href="/assets/month-wishes.css">' : annual ? '<link rel="stylesheet" href="/assets/warm-year.css">' : transfer ? '<link rel="stylesheet" href="/assets/transfer.css">' : mapSection ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "");
   const mapScript = (doorId ? '<script type="module" src="/assets/airport-clock.mjs"></script>' : "") + (annual ? '<script type="module" src="/assets/weather-calendar.mjs"></script>' : transfer ? '<script type="module" src="/assets/transfer.mjs"></script>' : mapSection ? '\n    <script type="module" src="/assets/costa-blanca-map.mjs"></script>' : "");
-  return `${renderHead({ photo, title: `${pageTitle} | Espanjaopas`, description, route, breadcrumb, mapStyles })}
+  return `${renderHead({ photo, title: `${pageTitle} | Espanjaopas`, description:shift?seasonDescriptions[quickGuide.climateComparison.month]:description, route, breadcrumb, mapStyles })}
   <body>
     ${renderHeader(articleDirectoryRoute)}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs(title, parentLink)}
-      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${jumpLinks}</header>${renderImage(photo, { eager: true })}</div>${shift ? wishes(quickGuide.climateComparison.month) : ""}${annual ? `<div class="article-quick-guide prose">${renderTravelSection(weatherCalendar)}
+      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${shift?'<a class="choice-link" href="#kohdetoive">Valitse kohde toiveidesi mukaan ↓</a>':""}${jumpLinks}</header>${renderImage(photo, { eager: true })}</div>${shift ? wishes(quickGuide.climateComparison.month) : ""}${annual ? `<div class="article-quick-guide prose">${renderTravelSection(weatherCalendar)}
       ${renderTravelSection(warmYear)}</div>` : ""}${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}${shift}
       <div class="article-layout">
         <article class="prose">

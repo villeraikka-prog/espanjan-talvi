@@ -212,6 +212,40 @@ export function basketTotals(amounts) {
 
 export const euro = value => value.toLocaleString("fi-FI",{style:"currency",currency:"EUR"});
 
+// All prices in euros. A Finnish receipt replaces the broad food index estimate.
+export function foodPlan(es,fi,times,people,meals,transport,room) {
+  if (![es,times,people,meals,transport,room].every(n=>Number.isFinite(n)&&n>=0) ||
+      (fi!==null && (!Number.isFinite(fi)||fi<0)) || ![1,2].includes(people) ||
+      !Number.isInteger(times)||times<1||times>21) return null;
+  const cents = n=>Math.round(n*100);
+  const week=cents(es)*times;
+  const reference=cents(fi===null?es*105.7/FOOD_PRICE_LEVEL.value:fi)*times;
+  const daily=Math.round(week/7)+people*(cents(meals)+cents(transport))+cents(room);
+  return {week,reference,month:Math.round(week*52/12),difference:Math.round(reference*52/12)-Math.round(week*52/12),daily,
+    seven:week+7*(people*(cents(meals)+cents(transport))+cents(room))};
+}
+
+function refreshPlan(totals){
+  const get=id=>document.getElementById("fp-"+id);
+  const read=id=>{
+    const field=get(id), raw=field.value.trim();
+    const valid=/^\d{1,5}([,.]\d{1,2})?$/.test(raw);
+    field.setAttribute("aria-invalid",String(!valid && !(id==="receipt"&&!raw)));
+    return valid?Number(raw.replace(",",".")):null;
+  };
+  const receipt=read("receipt");
+  const invalid=receipt===null&&get("receipt").value.trim()!=="";
+  const values=["meals","bus","room"].map(read);
+  const es=totals[0];
+  const result=invalid?null:foodPlan(es,receipt,+get("times").value,+get("people").value,...values);
+  const price=n=>euro(n/100);
+  get("error").textContent=totals.length===0?"Tarkista ensin ostoskorin määrät.":result?"":"Anna hinta väliltä 0–99 999,99 € enintään kahden desimaalin tarkkuudella. Jos kulua ei ole, merkitse 0.";
+  for(const key of ["week","reference","month","daily","seven"])get(key).textContent=result?price(result[key]):"—";
+  get("source").textContent=receipt===null?"Suomi · indeksiarvio":"Suomi · oma kuitti";
+  get("difference").textContent=!result?"":result.difference===0?"Ruokaostoksiin menee sama summa molemmissa maissa.":
+    "Kuukauden ruokaostokset maksavat Espanjassa "+price(Math.abs(result.difference))+(result.difference>0?" vähemmän":" enemmän")+" kuin Suomessa.";
+  get("label").textContent=+get("people").value===1?"Yhden henkilön kulut":"Kahden henkilön kulut yhteensä";
+}
 function enableBasket(box) {
   if (!box) return;
   const inputs = [...box.querySelectorAll("input")];
@@ -232,11 +266,14 @@ function enableBasket(box) {
     }
     error.textContent = issue;
     const totals = issue ? [] : basketTotals(amounts);
+    refreshPlan(totals);
     outputs.forEach((output,i)=>output.textContent = issue ? "—" : euro(totals[i]));
     buttons.forEach(button=>button.setAttribute("aria-pressed",String(!issue && inputs.every(field=>
       amounts[field.dataset.item] === sampleBasket[field.dataset.item]*Number(button.dataset.size)))));
   }
   for (const button of buttons) button.addEventListener("click",()=>{
+    document.getElementById("fp-receipt").value="";
+    if(button.dataset.size!=="0")document.getElementById("fp-people").value=button.dataset.size;
     for (const field of inputs) {
       const amount = sampleBasket[field.dataset.item]*Number(button.dataset.size);
       field.value = amount ? String(amount).replace(".",",") : "";
@@ -244,7 +281,16 @@ function enableBasket(box) {
     update();
   });
   box.querySelector("fieldset").disabled = false;
-  box.addEventListener("input",update);
+  box.addEventListener("input",()=>{
+    document.getElementById("fp-receipt").value="";
+    update();
+  });
+  const plan=document.getElementById("fp-tool");
+  plan.hidden=false;
+  plan.addEventListener("input",update);
+  document.getElementById("fp-people").addEventListener("change",event=>{
+    buttons.find(b=>b.dataset.size===event.target.value).click();
+  });
   window.addEventListener("pageshow",update);
   update();
 }

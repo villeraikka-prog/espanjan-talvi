@@ -61,3 +61,9 @@ if (typeof document !== "undefined") {
   refresh();
   select.parentElement.hidden = false;
 }
+
+import {mountPicks} from "./month-picks.mjs";
+if(typeof document!=="undefined"){
+  const panel=document.querySelector("[data-pick-month]");
+  if(panel)mountPicks(panel);
+}

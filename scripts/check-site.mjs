@@ -1510,6 +1510,12 @@ for (const [guidePath, expectedPresets] of [
 ]) {
   const guide = readFileSync(path.join(publicRoot, guidePath, "index.html"), "utf8");
   const links = [...guide.matchAll(/href="(\/\?[^"]*kohteet=[^"]*)"/g)];
+  if(guidePath.startsWith("artikkelit/espanja-") && guidePath.endsWith("kuussa")){
+    const m=expectedPresets[0][0];
+    const ids={1:["alicante","benidorm"],2:["cartagena","la-manga-del-mar-menor"],3:["cartagena","la-manga-del-mar-menor"],4:["cadiz","aguilas"],5:["alicante","aguilas"],6:["alicante","benidorm"],9:["alicante","benidorm"]};
+    expectedPresets.unshift([m,ids[m]]);
+    assert.ok(guide.includes('data-pick-month="'+m+'"'));
+  }
   assert.equal(links.length, expectedPresets.length, `Unexpected number of comparison presets: ${guidePath}`);
   for (const [index, [, href]] of links.entries()) {
     assert.ok(href.includes("&amp;kohteet="), `Escape the guide link's query separator: ${guidePath}`);
@@ -2339,3 +2345,21 @@ assert.equal(rentalOffer(["",...rentalQuote.slice(1)]).cost,null);
 assert.equal(rentalOffer([...rentalQuote.slice(0,4),"206","100","0"]).invalid,true);
 assert.equal(rentalOffer([...rentalQuote.slice(0,5),"","0"]).pickup,null);
 assert.equal(rentalOffer(rentalQuote.map(()=>"0")).cost,0);
+
+import {foodPlan as compareFood} from "../public/assets/elinkustannukset.mjs";
+assert.deepEqual(compareFood(16.23,20,2,1,17.70,3,80),{week:3246,reference:4000,month:14066,difference:3267,daily:10534,seven:73736});
+assert.equal(compareFood(16.23,null,2,2,0,0,0).reference,3616);
+assert.equal(compareFood(10,8,1,2,5,3,80).seven,68200);
+assert.equal(compareFood(10,0,1,2,0,0,0).reference,0);
+assert.equal(compareFood(10,8,1,2,null,3,80),null);
+
+import {monthPicks,priorities} from "../public/assets/month-picks.mjs";
+for(const m of [1,2,3,4,5,6,9]){
+  for(const [key] of priorities){
+    const hits=monthPicks(m,key,["valencia","alicante"]);
+    assert.equal(hits.length,key==="sea"?22:key==="kids"?2:24);
+    assert.ok(hits.every(hit=>Number.isFinite(hit.value)));
+    if(key==="sea")assert.ok(!hits.some(hit=>["murcia","huelva"].includes(hit.id)));
+    if(key!=="kids")assert.ok(hits.slice(1).every((hit,i)=>key==="rain"?hits[i].value<=hit.value:hits[i].value>=hit.value));
+  }
+}

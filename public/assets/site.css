@@ -1500,3 +1500,6 @@ main .table-tip{font-size:.9rem;color:#305d59;font-weight:600;margin:.55rem 0}
 }
 .coast-pair .prose section:not(.source-list) > p:not([class]) {font-size:clamp(1.06rem,1rem + .24vw,1.2rem)}
 .coast-pair .prose .coast-next ul {padding:0;list-style:none}
+
+.route-next{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:1rem 0}
+.route-next a{display:flex;align-items:center;min-height:44px;font-weight:650;color:#13545a;text-underline-offset:.2em}

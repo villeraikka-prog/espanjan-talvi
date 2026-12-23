@@ -3,7 +3,7 @@ import {leiCompare,leiStyle} from "./lei.mjs";
 const lei=g=>g.slug==="almeria-vai-almerimar";
 const twoTowns = g => g.slug === "fuengirola-vai-torrevieja";
 import { week } from "./week-plan.mjs";
-import { wishes } from "./month-wishes.mjs";
+import { wishes, seasonDescriptions } from "./month-wishes.mjs";
 import { renderMonthWindow } from "./month-window.mjs";
 import { trips } from "../public/assets/trip-data.mjs";
 import { pairs, months, guides, pairIds, routeFor, coastFor, localMap } from "./holiday-choices.mjs";
@@ -112,12 +112,12 @@ export function decisionPages(env) {
     const route = routeFor(g);
     const photo = photos.get(g.ids?.[0] ?? g.sides[0][0]);
     const breadcrumb = [["Etusivu","/"],["Oppaat","/artikkelit/"],[g.name,route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
-    const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.summary,route,breadcrumb,mapStyles:lei(g)?leiStyle+'<script type="module" src="/assets/lei.mjs"></script>':twoTowns(g)?'<link rel="stylesheet" href="/assets/two-towns.css">':!g.sides ? '<link rel="stylesheet" href="/assets/month-wishes.css">' : ""});
+    const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.sides?g.summary:seasonDescriptions[g.month],route,breadcrumb,mapStyles:lei(g)?leiStyle+'<script type="module" src="/assets/lei.mjs"></script>':twoTowns(g)?'<link rel="stylesheet" href="/assets/two-towns.css">':!g.sides ? '<link rel="stylesheet" href="/assets/month-wishes.css">' : ""});
     const monthJumps = g.month === 4
       ? '<a href="#matka-aika">Milloin meri on tarpeeksi lämmin?</a><a href="#paasiainen">Pääsiäinen 2027</a>'
       : '<a href="#matka-aika">Vertaa kuukausia</a><a href="#uinti">Uiminen</a>';
     const heading = `<header class="decision-head"><p class="eyebrow">${g.topic||"Matka-aika"} · Manner-Espanja</p><h1>${g.name}</h1>
-      <p class="lede">${g.lead}</p>${g.sides?'<nav class="guide-jumps" aria-label="Oppaan sisältö">'+(lei(g)?'<a href="#lomavalinta">Valitse kohde</a><a href="#matkahinta">Laske hinta</a>':'')+(g.walkPlanner?'<a href="#rantamatka">Rantamatkalaskuri</a>':'')+(twoTowns(g)?'<a href="#vertailu">Valitse toiveet ja kuukausi</a><a href="#kulut">Vertaa hintoja</a>':'<a href="#vertailu">Sää ja vuokrat ↓</a>')+'<a href="#arki">Arki perillä</a><a href="#kartat">Kartat</a></nav>':'<nav class="guide-jumps" aria-label="Oppaan sisältö"><a href="#saa">Sää ja merivesi</a>'+monthJumps+(g.month <= 3 ? '<a href="#lomaviikko">Viikon ohjelma</a>' : '')+'</nav>'}</header>`;
+      <p class="lede">${g.lead}</p>${g.sides?'<nav class="guide-jumps" aria-label="Oppaan sisältö">'+(lei(g)?'<a href="#lomavalinta">Valitse kohde</a><a href="#matkahinta">Laske hinta</a>':'')+(g.walkPlanner?'<a href="#rantamatka">Rantamatkalaskuri</a>':'')+(twoTowns(g)?'<a href="#vertailu">Valitse toiveet ja kuukausi</a><a href="#kulut">Vertaa hintoja</a>':'<a href="#vertailu">Sää ja vuokrat ↓</a>')+'<a href="#arki">Arki perillä</a><a href="#kartat">Kartat</a></nav>':'<nav class="guide-jumps" aria-label="Oppaan sisältö"><a href="#kohdetoive">Valitse kohde</a><a href="#saa">Sää ja merivesi</a>'+monthJumps+(g.month <= 3 ? '<a href="#lomaviikko">Viikon ohjelma</a>' : '')+'</nav>'}</header>`;
     return [g.slug,`${head}
 <body>
   ${renderHeader("/artikkelit/")}

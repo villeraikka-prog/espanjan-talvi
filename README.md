@@ -1,12 +1,12 @@
 # Espanjaopas
 
-Espanjaopas on suomenkielinen matkaopas, jossa on 24 Manner-Espanjan kohdetta ja 68 indeksoitavaa sivua. Tuotanto on Cloudflaren Workerissa `espanjaopas` osoitteessa [espanjaopas.fi](https://espanjaopas.fi/). Lähdekoodi on [GitHubissa](https://github.com/villeraikka-prog/espanjan-talvi).
+Espanjaopas on suomenkielinen matkaopas, jossa on 24 Manner-Espanjan kohdetta ja 69 indeksoitavaa sivua. Tuotanto on Cloudflaren Workerissa `espanjaopas` osoitteessa [espanjaopas.fi](https://espanjaopas.fi/). Lähdekoodi on [GitHubissa](https://github.com/villeraikka-prog/espanjan-talvi).
 
 ## Toimitustiedot
 
 Kun sivun sisältö muuttuu olennaisesti, päivitä sen lastmod tiedostoon `public/sitemap.xml` ja kopioi sama sisältö tiedostoon `public/sitemap-google.xml`. Merkitse lähteen tarkistuspäivä erikseen kyseisen tiedon yhteyteen. Pelkkä sivupohjan muutos ei vaihda sisältöpäivää.
 
-Aja `node scripts/editorial.mjs` käsin ylläpidetyille sivuille ja sen jälkeen molemmat sivugeneraattorit. Tarkista tulos komennoilla `node scripts/editorial.mjs --check` ja `node scripts/check-site.mjs`. Yhteinen toimitusmoduuli muodostaa sivukartan päivämäärästä näkyvän päiväyksen ja WebPage-tiedon. Tarkista tietosuoja- ja toimitusperiaatesivujen otsikon päiväys myös käsin.
+Jos muokkaat ruokakoria tai päiväbudjettia, päivitä ensin `scripts/generate-food.mjs` ja aja `node scripts/generate-food.mjs`. Aja `node scripts/editorial.mjs` käsin ylläpidetyille sivuille ja sen jälkeen molemmat sivugeneraattorit. Tarkista tulos komennoilla `node scripts/editorial.mjs --check` ja `node scripts/check-site.mjs`. Yhteinen toimitusmoduuli muodostaa sivukartan päivämäärästä näkyvän päiväyksen ja WebPage-tiedon. Tarkista tietosuoja- ja toimitusperiaatesivujen otsikon päiväys myös käsin.
 
 ## Rakenne
 
