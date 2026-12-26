@@ -1,3 +1,4 @@
+import { guidePhoto } from "./guide-photos.mjs";
 import { chooser, costs, community } from "./two-towns.mjs";
 import {leiCompare,leiStyle} from "./lei.mjs";
 const lei=g=>g.slug==="almeria-vai-almerimar";
@@ -110,7 +111,7 @@ export function decisionPages(env) {
   const {photos,renderImage,renderHead,renderHeader,renderBreadcrumbs,renderFooter,canonicalOrigin} = env;
   return guides.map(g=>{
     const route = routeFor(g);
-    const photo = photos.get(g.ids?.[0] ?? g.sides[0][0]);
+    const photo = guidePhoto(route, photos.get(g.ids?.[0] ?? g.sides[0][0]));
     const breadcrumb = [["Etusivu","/"],["Oppaat","/artikkelit/"],[g.name,route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
     const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.sides?g.summary:seasonDescriptions[g.month],route,breadcrumb,mapStyles:lei(g)?leiStyle+'<script type="module" src="/assets/lei.mjs"></script>':twoTowns(g)?'<link rel="stylesheet" href="/assets/two-towns.css">':!g.sides ? '<link rel="stylesheet" href="/assets/month-wishes.css">' : ""});
     const monthJumps = g.month === 4

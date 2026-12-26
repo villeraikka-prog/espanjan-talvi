@@ -324,9 +324,10 @@ export function renderImage(image, { className = "", eager = false } = {}) {
     ? ` Lisenssitieto: ${escapeHtml(credit.license)}${credit.licenseUrl ? ` (<a href="${escapeHtml(credit.licenseUrl)}" rel="noopener">lisenssin ehdot</a>)` : ""}.`
     : "";
   const modification = credit.modification ? ` ${escapeHtml(credit.modification)}` : "";
-  return `<figure class="destination-profile-photo ${className}">
+  const caption = image.caption ? `<span class="guide-photo-caption">${escapeHtml(image.caption)}</span>` : "";
+  return `<figure class="destination-profile-photo ${image.caption ? "guide-photo" : className}">
       <picture class="responsive-picture">${renderModernImageSources(image.srcset, sizes)}<img src="${escapeHtml(image.src)}" srcset="${escapeHtml(image.srcset)}" sizes="${sizes}" alt="${escapeHtml(image.alt)}" width="${image.width}" height="${image.height}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}></picture>
-      <figcaption><details><summary>Kuvan lähde ja lisenssi</summary><p>${escapeHtml(credit.display)} · <a href="${escapeHtml(credit.sourceUrl)}" rel="noopener">kuvan lähdesivu</a>.${licenseText}${modification}</p></details></figcaption>
+      <figcaption>${caption}<details><summary>Kuvan lähde ja lisenssi</summary><p>${escapeHtml(credit.display)} · <a href="${escapeHtml(credit.sourceUrl)}" rel="noopener">kuvan lähdesivu</a>.${licenseText}${modification}</p></details></figcaption>
     </figure>`;
 }
 

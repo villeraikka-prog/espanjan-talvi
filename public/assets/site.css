@@ -1683,3 +1683,31 @@ body main .loma-links a[rel~=sponsored]:hover {background:#f9edda}
 @media (forced-colors:active) {
   body .site-header .brand-mark {color:ButtonText;background:none}
 }
+
+/* Guide photography: show the place outside the fold, keep full credit accessible. */
+body main figure.destination-profile-photo.guide-photo {min-width:0;margin:0}
+body main figure.destination-profile-photo.guide-photo picture.responsive-picture {display:block;overflow:hidden;border-radius:.9rem;aspect-ratio:auto}
+body main figure.destination-profile-photo.guide-photo picture img {
+  display:block;width:100%;height:auto;max-height:none;aspect-ratio:3/2;object-fit:cover
+}
+body main figure.destination-profile-photo.guide-photo figcaption {
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
+  gap:0 1rem;padding:.4rem 0 0;font-size:.89rem;line-height:1.45;overflow-wrap:anywhere
+}
+.guide-photo-caption {font-weight:550}
+body .guide-photo details {min-width:0;margin:0}
+body .guide-photo details[open] {flex-basis:100%}
+body .guide-photo figcaption summary {cursor:pointer;padding:.6rem 0;min-height:44px;font-size:.86rem}
+body main .guide-photo figcaption details p {font-size:.92rem;line-height:1.55;overflow-wrap:anywhere;margin:.15rem 0 .55rem}
+body main .page-hero .guide-photo figcaption :is(p,a,summary) {color:#ebf6f0}
+body main .page-hero .guide-photo figcaption a:hover {color:#ffdc9e}
+.hire-intro {display:grid;grid-template-columns:1.12fr 1fr;gap:2rem;align-items:center;margin-bottom:1.6rem}
+.hire-intro .page-heading {min-width:0;padding:0}
+@media (max-width:850px) {
+  .hire-intro {grid-template-columns:minmax(0,1fr);gap:1rem}
+  body main figure.destination-profile-photo.guide-photo picture img {aspect-ratio:1.85;max-height:21rem}
+  body main figure.destination-profile-photo.guide-photo figcaption {column-gap:.7rem}
+  body main figure.destination-profile-photo.guide-photo figcaption .guide-photo-caption {padding-block:.25rem}
+  body main figure.destination-profile-photo.guide-photo img[src*="torrevieja-talvi"] {object-position:center top}
+  body main figure.destination-profile-photo.guide-photo img[src*="marbella-asema"] {object-position:center top}
+}

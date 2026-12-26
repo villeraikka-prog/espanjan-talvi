@@ -6,6 +6,7 @@ import { extremes } from "./month-wishes.mjs";
 import { swimStart } from "../public/assets/month-window.mjs";
 import { pairs, months as monthGuides, pairIds, routeFor as guideRouteFor } from "./holiday-choices.mjs";
 import "./check-partners.mjs";
+import "./check-guide-photos.mjs";
 import { hotelSearch } from "../public/assets/hotel-search.mjs";
 import { staySearch } from "../public/assets/stay-search.mjs";
 import { trips } from "../public/assets/trip-data.mjs";

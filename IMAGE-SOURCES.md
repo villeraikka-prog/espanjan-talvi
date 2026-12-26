@@ -43,3 +43,199 @@ Kaikilla 24 kohdeprofiililla on oma paikkansa perusteella tunnistettu kuva. Täs
 Vanhempien kuvien lähdetiedot tarkistettiin 27.–29.10.2026. Yhdeksän tässä kierroksessa käyttöön otettua Wikimedia Commons -kuvaa, niiden tekijät, kuvauspaikat ja lisenssit tarkistettiin 5.11.2026. CC BY- ja CC BY-SA -kuvien kuvatekstit nimeävät tekijän, lähteen ja lisenssin sekä kertovat koonmuutoksesta ja rajauksesta. Kuvien lähdesivut on linkitetty rekisterissä ja kuvateksteissä. Tarkista lähdesivu ja lisenssimerkintä uudelleen ennen kuvan myöhempää uudelleenkäyttöä.
 
 Historiallinen lähdehuomautus: ennen 29.10.2026 tehtyä kuvanvaihtoa `los-alcazares.jpg` ja `los-alcazares-700.jpg` sisälsivät Vordmeilsin Wikimedia Commons -kuvan [Los_Alcazares_del_mar_menor.JPG](https://commons.wikimedia.org/wiki/File:Los_Alcazares_del_mar_menor.JPG). Tiedostosivun ilmoittama public domain -dedikaatio (ei CC0-merkintä) koski aiempaa kuvaa, ei nykyisiä saman nimisiä Pexels-tiedostoja.
+
+## Oppaiden valokuvat 26.12.2026
+
+Käyttöoikeus perustuu kunkin tiedostosivun alla yksilöityyn Creative Commons -lisenssiin tai CC0-luovutukseen. Lähteenä on Wikimedia Commonsin tiedostosivu ja sen imageinfo-metatieto. Kuvat on rajattu ja pienennetty paikallisiin 700 ja 1 400 pikselin JPEG-, WebP- ja AVIF-versioihin. Mahdollisiin muunnelmiin sovelletaan samaa lisenssiä kuin alkuperäiseen kuvaan. Sivun muu sisältö ei kuulu kuvan lisenssiin.
+
+### Playa del Cura, Torrevieja joulukuussa
+
+- Sivu [/talvehtiminen-espanjassa/](https://espanjaopas.fi/talvehtiminen-espanjassa/)
+- Ximonic (Simo Räsänen) · [Playa del Cura in Torrevieja, Alicante, Valencia, Spain, 2019 December - 4.jpg](https://commons.wikimedia.org/wiki/File:Playa_del_Cura_in_Torrevieja,_Alicante,_Valencia,_Spain,_2019_December_-_4.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Tiedostot `public/assets/opas-torrevieja-talvi.jpg` ja `public/assets/opas-torrevieja-talvi-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Raitiovaunulla El Campellosta Alicanteen
+
+- Sivu [/espanja-ilman-autoa/](https://espanjaopas.fi/espanja-ilman-autoa/)
+- Falk2 · [J29 393 WÜ Avenida Costablanca, ET 4230.jpg](https://commons.wikimedia.org/wiki/File:J29_393_W%C3%9C_Avenida_Costablanca,_ET_4230.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Tiedostot `public/assets/opas-trami.jpg` ja `public/assets/opas-trami-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Alicanten kauppahalli
+
+- Sivu [/palvelut-ja-linkit/](https://espanjaopas.fi/palvelut-ja-linkit/)
+- Varondán · [Mercado Central de Alicante 03.jpg](https://commons.wikimedia.org/wiki/File:Mercado_Central_de_Alicante_03.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Tiedostot `public/assets/opas-alicante-kauppahalli.jpg` ja `public/assets/opas-alicante-kauppahalli-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Parveke espanjalaisessa asuintalossa
+
+- Sivu [/vuokraus/](https://espanjaopas.fi/vuokraus/)
+- jenny downing · [2010 Spain 5128012911 90acd840cd o.jpg](https://commons.wikimedia.org/wiki/File:2010_Spain_5128012911_90acd840cd_o.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- Tiedostot `public/assets/opas-parveke.jpg` ja `public/assets/opas-parveke-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Mercado Central, Alicante
+
+- Sivu [/budjetti/](https://espanjaopas.fi/budjetti/)
+- Susitao · [Mercado de Alicante en 2025 07.jpg](https://commons.wikimedia.org/wiki/File:Mercado_de_Alicante_en_2025_07.jpg) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- Tiedostot `public/assets/opas-kauppahalli.jpg` ja `public/assets/opas-kauppahalli-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Málaga
+
+- Sivu [/artikkelit/](https://espanjaopas.fi/artikkelit/)
+- Holger Uwe Schmitt · ["Malaga ist eine lebendige Stadt an der Costa del Sol". 03.jpg](https://commons.wikimedia.org/wiki/File:%22Malaga_ist_eine_lebendige_Stadt_an_der_Costa_del_Sol%22._03.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Tiedostot `public/assets/opas-malaga-kaupunki.jpg` ja `public/assets/opas-malaga-kaupunki-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Fuengirolan rantakatu talvella
+
+- Sivu [/artikkelit/hiihtoloma-espanjassa/](https://espanjaopas.fi/artikkelit/hiihtoloma-espanjassa/)
+- Partonez · [Palm Avenue, Fuengirola.jpg](https://commons.wikimedia.org/wiki/File:Palm_Avenue,_Fuengirola.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Tiedostot `public/assets/opas-fuengirola-kavely.jpg` ja `public/assets/opas-fuengirola-kavely-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Torremolinosin rannikolla
+
+- Sivu [/artikkelit/milloin-espanjaan/](https://espanjaopas.fi/artikkelit/milloin-espanjaan/)
+- BloggerBert · [View from Torremolinos, Spain across the bay to Benajarafe at sunrise. A local fishing boat is in the centre of the image with its nets also visible. The fish caught will be cooked in the local chiringuitos.jpg](https://commons.wikimedia.org/wiki/File:View_from_Torremolinos,_Spain_across_the_bay_to_Benajarafe_at_sunrise._A_local_fishing_boat_is_in_the_centre_of_the_image_with_its_nets_also_visible._The_fish_caught_will_be_cooked_in_the_local_chiringuitos.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Tiedostot `public/assets/opas-torremolinos.jpg` ja `public/assets/opas-torremolinos-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Alicanten lentoasema, lähtöalue
+
+- Sivu [/artikkelit/alicanten-lentokentalta-torreviejaan/](https://espanjaopas.fi/artikkelit/alicanten-lentokentalta-torreviejaan/)
+- Laborinquen · [Zona de salidas del Aeropuerto de Alicante.jpg](https://commons.wikimedia.org/wiki/File:Zona_de_salidas_del_Aeropuerto_de_Alicante.jpg) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- Tiedostot `public/assets/opas-alc-terminaali.jpg` ja `public/assets/opas-alc-terminaali-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Puerto Banús, Marbella
+
+- Sivu [/artikkelit/costa-blanca-vai-aurinkorannikko/](https://espanjaopas.fi/artikkelit/costa-blanca-vai-aurinkorannikko/)
+- Adam Cli · [PuertoBanus 02.jpg](https://commons.wikimedia.org/wiki/File:PuertoBanus_02.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Tiedostot `public/assets/opas-puerto-banus.jpg` ja `public/assets/opas-puerto-banus-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Balcón de Europa, Nerja
+
+- Sivu [/artikkelit/aurinkorannikko-ilman-autoa/](https://espanjaopas.fi/artikkelit/aurinkorannikko-ilman-autoa/)
+- Grenzlandstern · [Der Balkon Europas in Nerja.jpg](https://commons.wikimedia.org/wiki/File:Der_Balkon_Europas_in_Nerja.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Tiedostot `public/assets/opas-nerja.jpg` ja `public/assets/opas-nerja-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Cartagenan keskusta
+
+- Sivu [/artikkelit/costa-calida-ilman-autoa/](https://espanjaopas.fi/artikkelit/costa-calida-ilman-autoa/)
+- Øyvind Holmstad · [Street interior of Cartagena.jpg](https://commons.wikimedia.org/wiki/File:Street_interior_of_Cartagena.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Tiedostot `public/assets/opas-cartagena-kavely.jpg` ja `public/assets/opas-cartagena-kavely-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Olla Altean pysäkki Costa Blancalla
+
+- Sivu [/artikkelit/costa-blanca/](https://espanjaopas.fi/artikkelit/costa-blanca/)
+- RayRMC · [ParadaOAalc.jpg](https://commons.wikimedia.org/wiki/File:ParadaOAalc.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Tiedostot `public/assets/opas-altea-tram.jpg` ja `public/assets/opas-altea-tram-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Fabraquerin pysäkki Alicanten seudulla
+
+- Sivu [/artikkelit/alicante-ilman-autoa/](https://espanjaopas.fi/artikkelit/alicante-ilman-autoa/)
+- RayRMC · [ParadaFABalc.jpg](https://commons.wikimedia.org/wiki/File:ParadaFABalc.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Tiedostot `public/assets/opas-fabraquer.jpg` ja `public/assets/opas-fabraquer-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Playa del Curan rantakorttelit
+
+- Sivu [/artikkelit/torrevieja-majoitusalueet/](https://espanjaopas.fi/artikkelit/torrevieja-majoitusalueet/)
+- Ximonic (Simo Räsänen) · [Apartment buildings by Playa del Cura in Torrevieja, Alicante, Valencia, Spain, 2019 December.jpg](https://commons.wikimedia.org/wiki/File:Apartment_buildings_by_Playa_del_Cura_in_Torrevieja,_Alicante,_Valencia,_Spain,_2019_December.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Tiedostot `public/assets/opas-playa-cura.jpg` ja `public/assets/opas-playa-cura-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Dénia toukokuussa
+
+- Sivu [/artikkelit/espanja-toukokuussa/](https://espanjaopas.fi/artikkelit/espanja-toukokuussa/)
+- Joanbanjo · [Platja de les Arenetes, les Rotes, Dénia.JPG](https://commons.wikimedia.org/wiki/File:Platja_de_les_Arenetes,_les_Rotes,_D%C3%A9nia.JPG) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Tiedostot `public/assets/opas-denia-kevat.jpg` ja `public/assets/opas-denia-kevat-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Torrevieja syyskuussa
+
+- Sivu [/artikkelit/espanja-syyskuussa/](https://espanjaopas.fi/artikkelit/espanja-syyskuussa/)
+- Phillip Capper · [Torrevieja, Costa Blanca, Spain, 16 Sept. 2011 - Flickr - PhillipC.jpg](https://commons.wikimedia.org/wiki/File:Torrevieja,_Costa_Blanca,_Spain,_16_Sept._2011_-_Flickr_-_PhillipC.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- Tiedostot `public/assets/opas-torrevieja-syys.jpg` ja `public/assets/opas-torrevieja-syys-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Almerían matkakeskus vuonna 2024
+
+- Sivu [/artikkelit/costa-de-almeria-ilman-autoa/](https://espanjaopas.fi/artikkelit/costa-de-almeria-ilman-autoa/)
+- Ismael Olea · [Estación intermodal de Almería en 2024 4.jpg](https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_intermodal_de_Almer%C3%ADa_en_2024_4.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Tiedostot `public/assets/opas-almeria-asema.jpg` ja `public/assets/opas-almeria-asema-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Cala del Tangó, Jávea
+
+- Sivu [/meriveden-lampotila-espanjassa/](https://espanjaopas.fi/meriveden-lampotila-espanjassa/)
+- Joanbanjo · [Roca a la cala del Tangó de Xàbia.JPG](https://commons.wikimedia.org/wiki/File:Roca_a_la_cala_del_Tang%C3%B3_de_X%C3%A0bia.JPG) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Tiedostot `public/assets/opas-xabia-meri.jpg` ja `public/assets/opas-xabia-meri-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Mar Menor ilmasta
+
+- Sivu [/minne-espanjaan/](https://espanjaopas.fi/minne-espanjaan/)
+- Jose A. · [Mar Menor. Vista aérea.jpg](https://commons.wikimedia.org/wiki/File:Mar_Menor._Vista_a%C3%A9rea.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- Tiedostot `public/assets/opas-mar-menor-ilmasta.jpg` ja `public/assets/opas-mar-menor-ilmasta-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Alicante tammikuussa
+
+- Sivu [/artikkelit/espanja-tammikuussa/](https://espanjaopas.fi/artikkelit/espanja-tammikuussa/)
+- Joanbanjo · [Vista cap a la casa Carbonell des del parc de l'Ereta, Alacant.JPG](https://commons.wikimedia.org/wiki/File:Vista_cap_a_la_casa_Carbonell_des_del_parc_de_l%27Ereta,_Alacant.JPG) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Tiedostot `public/assets/opas-alicante-talvi.jpg` ja `public/assets/opas-alicante-talvi-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Dénia helmikuussa
+
+- Sivu [/artikkelit/espanja-helmikuussa/](https://espanjaopas.fi/artikkelit/espanja-helmikuussa/)
+- Gbeltranp · [Denia febrero 2025 45.jpg](https://commons.wikimedia.org/wiki/File:Denia_febrero_2025_45.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Tiedostot `public/assets/opas-denia-helmi.jpg` ja `public/assets/opas-denia-helmi-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Calp maaliskuussa
+
+- Sivu [/artikkelit/espanja-maaliskuussa/](https://espanjaopas.fi/artikkelit/espanja-maaliskuussa/)
+- Carmen Sanz Cabedo · [Penyal d'Ifac 06.jpg](https://commons.wikimedia.org/wiki/File:Penyal_d%27Ifac_06.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Tiedostot `public/assets/opas-calp-kevat.jpg` ja `public/assets/opas-calp-kevat-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Málaga huhtikuussa
+
+- Sivu [/artikkelit/espanja-huhtikuussa/](https://espanjaopas.fi/artikkelit/espanja-huhtikuussa/)
+- Jeff Hitchcock · [Playa de la Malagueta (52862083599).jpg](https://commons.wikimedia.org/wiki/File:Playa_de_la_Malagueta_%2852862083599%29.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- Tiedostot `public/assets/opas-malagueta-kevat.jpg` ja `public/assets/opas-malagueta-kevat-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Málagan lentoaseman juna-asema vuonna 2014
+
+- Sivu [/artikkelit/malagan-lentokentalta-fuengirolaan/](https://espanjaopas.fi/artikkelit/malagan-lentokentalta-fuengirolaan/)
+- Marek Slusarczyk · [010 Malaga Airport train station - Estación de Aeropuerto (Cercanías Málaga).jpg](https://commons.wikimedia.org/wiki/File:010_Malaga_Airport_train_station_-_Estaci%C3%B3n_de_Aeropuerto_%28Cercan%C3%ADas_M%C3%A1laga%29.jpg) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- Tiedostot `public/assets/opas-agp-juna.jpg` ja `public/assets/opas-agp-juna-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Málaga kesäkuussa
+
+- Sivu [/artikkelit/espanja-kesakuussa/](https://espanjaopas.fi/artikkelit/espanja-kesakuussa/)
+- NationalMac · [View Malaga From Muelle 1 (cropped).jpg](https://commons.wikimedia.org/wiki/File:View_Malaga_From_Muelle_1_%28cropped%29.jpg) · [CC BY-SA 3.0 es](https://creativecommons.org/licenses/by-sa/3.0/es/)
+- Tiedostot `public/assets/opas-malaga-kesa.jpg` ja `public/assets/opas-malaga-kesa-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Alicanten lentoasema, lähtöalue
+
+- Sivu [/artikkelit/alicanten-lentokentalta-keskustaan/](https://espanjaopas.fi/artikkelit/alicanten-lentokentalta-keskustaan/)
+- CybJubal · [Alicante Airport Departures June 2024.jpg](https://commons.wikimedia.org/wiki/File:Alicante_Airport_Departures_June_2024.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Tiedostot `public/assets/opas-alc-katos.jpg` ja `public/assets/opas-alc-katos-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Lentoaseman juna-asema vuonna 2012
+
+- Sivu [/artikkelit/malagan-lentokentalta-keskustaan/](https://espanjaopas.fi/artikkelit/malagan-lentokentalta-keskustaan/)
+- Tyk · [Estación de Aeropuerto, Cercanías Málaga1.jpg](https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_de_Aeropuerto,_Cercan%C3%ADas_M%C3%A1laga1.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Tiedostot `public/assets/opas-agp-asema.jpg` ja `public/assets/opas-agp-asema-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Playa de Poniente, Benidorm
+
+- Sivu [/artikkelit/alicanten-lentokentalta-benidormiin/](https://espanjaopas.fi/artikkelit/alicanten-lentokentalta-benidormiin/)
+- Diego Delso · [Playa de Poniente, Benidorm, España, 2014-07-02, DD 08.JPG](https://commons.wikimedia.org/wiki/File:Playa_de_Poniente,_Benidorm,_Espa%C3%B1a,_2014-07-02,_DD_08.JPG) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Tiedostot `public/assets/opas-poniente.jpg` ja `public/assets/opas-poniente-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Marbellan linja-autoasema vuonna 2020
+
+- Sivu [/artikkelit/malagan-lentokentalta-marbellaan/](https://espanjaopas.fi/artikkelit/malagan-lentokentalta-marbellaan/)
+- Zarateman · [Marbella - Estación de autobuses 1.jpg](https://commons.wikimedia.org/wiki/File:Marbella_-_Estaci%C3%B3n_de_autobuses_1.jpg) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- Tiedostot `public/assets/opas-marbella-asema.jpg` ja `public/assets/opas-marbella-asema-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Calpin rannikko
+
+- Sivu [/artikkelit/alicanten-lentokentalta-calpiin/](https://espanjaopas.fi/artikkelit/alicanten-lentokentalta-calpiin/)
+- Joanbanjo · [Roca tallada entre la cala del Morelló i els Banys de la Reina, Calp.JPG](https://commons.wikimedia.org/wiki/File:Roca_tallada_entre_la_cala_del_Morell%C3%B3_i_els_Banys_de_la_Reina,_Calp.JPG) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Tiedostot `public/assets/opas-calp-ranta.jpg` ja `public/assets/opas-calp-ranta-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+### Nueva Andalucía, Marbella
+
+- Sivu [/artikkelit/autonvuokraus-espanjassa/](https://espanjaopas.fi/artikkelit/autonvuokraus-espanjassa/)
+- Jelger Groeneveld · [A-7 highway Nueva Andalucia (48781744067).jpg](https://commons.wikimedia.org/wiki/File:A-7_highway_Nueva_Andalucia_%2848781744067%29.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- Tiedostot `public/assets/opas-a7.jpg` ja `public/assets/opas-a7-700.jpg` sekä niiden WebP- ja AVIF-versiot.

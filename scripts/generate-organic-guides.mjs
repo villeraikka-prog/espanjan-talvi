@@ -1,3 +1,4 @@
+import { guidePhoto } from "./guide-photos.mjs";
 import { winterPair } from "./winter-pair.mjs";
 import { editorial } from "./editorial.mjs";
 import { weatherCalendar } from "./weather-calendar.mjs";
@@ -187,12 +188,12 @@ function rentalGuide(destinations,photo){
   ${renderHeader(articleDirectoryRoute)}
   <main id="sisalto" class="article-shell hire">
     ${renderBreadcrumbs("Autonvuokraus Espanjassa",'<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>')}
-    <header class="page-heading">
+    <div class="hire-intro"><header class="page-heading">
       <p class="eyebrow">Matkan suunnittelu</p>
       <h1>Autonvuokraus Espanjassa</h1>
       <p class="lede">Laske autonvuokrauksen kokonaishinta ja tarkista, paljonko kortilla tarvitaan vapaata käyttövaraa autoa noudettaessa. Halvempi auto voi vaatia suuremman vakuuden.</p>
       <nav aria-label="Oppaan osat"><a href="#laskuri">Vertaa hintoja</a> · <a href="#kortti">Kortti ja vakuutus</a> · <a href="#nouto">Nouto kentältä</a></nav>
-    </header>
+    </header>${renderImage(photo,{eager:true})}</div>
     <article class="prose">
       <section id="laskuri"><h2>Mitä vuokra-auto maksaa?</h2>
       <p>Esimerkiksi viikon vuokra voi olla 140 €. Jos lastenistuin ja lisäturva maksavat yhteensä 65 €, polttoaine 45 € ja pysäköinti 20 €, viikon hinnaksi tulee <strong>270 €</strong>. Jos maksat lisät noudossa ja vuokraamo varaa kortilta 900 € vakuudeksi, tarvitset silloin kortille 965 € vapaata käyttövaraa.</p>
@@ -563,7 +564,7 @@ function renderPlanner(photos) {
   const name = "Minne Espanjaan?";
   const title = "Minne Espanjaan? Valitse lomakohde sään mukaan | Espanjaopas";
   const description = "Vertaa 24 Espanjan lomakohdetta kuukausittain. Rajaa kohteita päivälämpötilan, meriveden lämpötilan ja sademäärän mukaan ja tallenna suosikkisi.";
-  const photo = photos.get("calp");
+  const photo = guidePhoto(plannerRoute);
   const breadcrumb = [
     { name: "Etusivu", url: canonicalOrigin + "/" },
     { name: "Oppaat", url: canonicalOrigin + articleDirectoryRoute },
@@ -589,7 +590,7 @@ function renderPlanner(photos) {
 const seaRoute = "/meriveden-lampotila-espanjassa/";
 
 function renderSeaGuide(destinations, stations, photoById) {
-  const photo = photoById.get("denia");
+  const photo = guidePhoto(seaRoute);
   const name = "Meriveden lämpötila Espanjassa";
   const title = "Meriveden lämpötila Espanjassa kuukausittain – 24 kohdetta";
   const description = "Missä Espanjassa merivesi on lämmintä? Hae kohteita kuukauden ja lämpötilan mukaan tai vertaa 24 kohteen uintikautta vuosikalenterista.";
@@ -631,20 +632,23 @@ export function renderOrganicGuideOutputs() {
     ["costa-calida-ilman-autoa", "cartagena"], ["costa-blanca", "calp"], ["alicante-ilman-autoa", "alicante"],
     ["torrevieja-majoitusalueet", "torrevieja"], ["espanja-toukokuussa", "denia"], ["espanja-kesakuussa", "alicante"], ["espanja-syyskuussa", "cadiz"],
   ]);
+  const winterPhoto = guidePhoto("/talvehtiminen-espanjassa/");
   const winter = readFileSync(path.join(projectRoot,"scripts/winter-template.html"),"utf8")
-    .replaceAll("\r\n","\n").replace("{{token}}",readAnalyticsToken()).replace("{{pair}}",winterPair()).replace("{{winter}}",winterContent());
+    .replaceAll("\r\n","\n").replace("{{photo}}",renderImage(winterPhoto,{eager:true}))
+    .replace("{{photoSrc}}",winterPhoto.src).replace("{{photoAlt}}",escapeHtml(winterPhoto.alt))
+    .replace("{{token}}",readAnalyticsToken()).replace("{{pair}}",winterPair()).replace("{{winter}}",winterContent());
   const decisions = decisionPages({photos:photoById, renderImage, renderHead, renderHeader, renderBreadcrumbs, renderFooter, canonicalOrigin, maps:travelMapRenderers});
   return new Map([
     [path.join(publicRoot,"talvehtiminen-espanjassa","index.html"),winter],
-    [path.join(publicRoot,articleDirectoryRoute,skiSlug,"index.html"),skiPage({photos:photoById,renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})],
+    [path.join(publicRoot,articleDirectoryRoute,skiSlug,"index.html"),skiPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})],
     ...decisions.map(([slug,html])=>[path.join(publicRoot,articleDirectoryRoute,slug,"index.html"),html]),
     [path.join(publicRoot, plannerRoute, "index.html"), renderPlanner(photoById)],
     [path.join(publicRoot, seaRoute, "index.html"), renderSeaGuide(destinations, stations, photoById)],
-    [path.join(publicRoot,"artikkelit","autonvuokraus-espanjassa","index.html"), rentalGuide(destinations,photoById.get("alicante"))],
-    [path.join(publicRoot, "espanja-ilman-autoa", "index.html"), renderCarFreeGuide(destinations, photoById.get("valencia"))],
+    [path.join(publicRoot,"artikkelit","autonvuokraus-espanjassa","index.html"), rentalGuide(destinations,guidePhoto("/artikkelit/autonvuokraus-espanjassa/"))],
+    [path.join(publicRoot, "espanja-ilman-autoa", "index.html"), renderCarFreeGuide(destinations, guidePhoto("/espanja-ilman-autoa/"))],
     [path.join(publicRoot, "alicante-vai-torrevieja", "index.html"), renderAlicanteTorreviejaGuide(photoById.get("alicante"))],
-    [path.join(publicRoot, articleDirectoryRoute, "index.html"), renderArticleDirectory(photoById.get("javea-xabia"))],
-    ...travelArticles.map((article) => [path.join(publicRoot, articleDirectoryRoute, article.slug, "index.html"), renderTravelArticle(article, destinationsById, stations, photoById.get(articleDestination.get(article.slug) || "valencia"))]),
+    [path.join(publicRoot, articleDirectoryRoute, "index.html"), renderArticleDirectory(guidePhoto(articleDirectoryRoute))],
+    ...travelArticles.map((article) => [path.join(publicRoot, articleDirectoryRoute, article.slug, "index.html"), renderTravelArticle(article, destinationsById, stations, guidePhoto(articleDirectoryRoute + article.slug + "/", photoById.get(articleDestination.get(article.slug) || "valencia")))]),
   ].map(([file,html])=>[file,editorial(html)]));
 }
 

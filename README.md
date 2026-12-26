@@ -20,6 +20,10 @@ Sivusto on staattinen HTML-, CSS- ja JavaScript-sivusto. Generoi sivut ennen jul
 
 Matkakuukausi, valitsimen toiveet, suosikit ja viimeisin vertailu säilyvät välilehdessä erillään budjetista. Käyttäjän valinnasta vain suosikit ja kuukausi tallennetaan laitteelle (`localStorage`). Osoitteen `kuukausi` ohittaa aiemman valinnan. Kun kuukautta ei ole valittu, työkalut käyttävät omia oletuksiaan.
 
+## Opaskuvien päivittäminen
+
+Oppaiden kuvavalinnat ja krediitit ovat tiedostossa `scripts/guide-photos.json`. Tallenna molemmat koot (700 ja 1 400 pikseliä) kaikissa kolmessa muodossa ja kirjaa lähde tiedostoon `IMAGE-SOURCES.md`. Aja sivugeneraattorien jälkeen `node scripts/check-guide-photos.mjs --write` päivittääksesi budjetin, vuokrauksen ja palvelusivun kuvat. Sivustotesti tarkistaa myös kuvien ja lisenssitietojen vastaavuuden.
+
 ## Kumppanilinkkien tarkistus
 
 Aja `node scripts/check-partners.mjs` ja `node scripts/check-events.mjs`. Komento `python scripts/check-booking-ui.py` tarkistaa Chromessa lomabudjetin näkyvät tarjoukset Fuengirolassa ja Torreviejassa. Se edellyttää Pythonin Playwright-kirjastoa. Testi estää ulkoiset pyynnöt ja käsittelee mittaustapahtumat paikallisesti.

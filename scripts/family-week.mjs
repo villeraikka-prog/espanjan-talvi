@@ -1,3 +1,4 @@
+import { guidePhoto } from "./guide-photos.mjs";
 import { trips } from "../public/assets/trip-data.mjs";
 import { hotelSearch } from "../public/assets/hotel-search.mjs";
 import { staySearch } from "../public/assets/stay-search.mjs";
@@ -50,8 +51,8 @@ function cityCard([id,theme,area,stay,ride,slug,rain]) {
 export const skiSlug="hiihtoloma-espanjassa";
 export const skiName="Hiihtoloma Espanjassa 2027";
 export const skiRoute="/artikkelit/"+skiSlug+"/";
-export function skiPage({photos,renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin}) {
-  const photo=photos.get("alicante");
+export function skiPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin}) {
+  const photo=guidePhoto(skiRoute);
   const breadcrumb=[["Etusivu","/"],["Oppaat","/artikkelit/"],[skiName,skiRoute]].map(([name,url])=>({name,url:canonicalOrigin+url}));
   return `${renderHead({photo,route:skiRoute,breadcrumb,title:skiName+" lasten kanssa | Espanjaopas",description:"Minne hiihtolomalla lasten kanssa? Vertaa Fuengirolaa, Málagaa ja Alicantea viikoilla 8–10. Katso lomapäivät, uintivinkit, retket ja perheen budjetti.",mapStyles:'<link rel="stylesheet" href="/assets/family-week.css"><script type="module" src="/assets/family-week.mjs"></script>'})}
 <body>
