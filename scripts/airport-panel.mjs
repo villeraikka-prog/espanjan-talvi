@@ -104,7 +104,7 @@ export const airportPanel = `<section id="kuljetusvertailu" aria-labelledby="air
           <div id="air-week"></div>
           <button type="button" id="air-reset">Palauta alkuarvot</button>
         </div>
-        <div class="air-offers">${doorRoutes.map(id=>`<div data-ride="${id}" hidden><p>Pyydä hinta majoituksen osoitteeseen. Tarkista, mitä hintaan sisältyy, ja lisää summa kohtaan ”Taksi, ennakkokyyti ja vuokra-auto”.</p><a href="${rides[id].replaceAll("&","&amp;")}" target="_blank" referrerpolicy="no-referrer" rel="sponsored"><span>Mainoslinkki · Kiwitaxi</span>Tarkista kyyti ${labels[id]} ↗</a></div>`).join("")}</div>
+        <div class="air-offers">${doorRoutes.map(id=>`<div data-ride="${id}" hidden><p>Anna määränpääksi majoituksesi osoite. Tarkista koko seurueen hinta ja syötä se kohtaan ”Taksi, ennakkokyyti ja vuokra-auto”.</p><a href="${rides[id].replaceAll("&","&amp;")}" target="_blank" referrerpolicy="no-referrer" rel="sponsored"><span>Mainoslinkki · Kiwitaxi</span>Katso kyydin hinta ${labels[id]} ↗</a></div>`).join("")}</div>
       </div>
     </div>
     <p class="small-note">Esitäytetyt hinnat ovat esimerkkejä. Tarkista oman vuorosi hinta reittioppaasta tai liikennöitsijältä.</p>

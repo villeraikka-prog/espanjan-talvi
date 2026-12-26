@@ -20,6 +20,12 @@ Sivusto on staattinen HTML-, CSS- ja JavaScript-sivusto. Generoi sivut ennen jul
 
 Matkakuukausi, valitsimen toiveet, suosikit ja viimeisin vertailu säilyvät välilehdessä erillään budjetista. Käyttäjän valinnasta vain suosikit ja kuukausi tallennetaan laitteelle (`localStorage`). Osoitteen `kuukausi` ohittaa aiemman valinnan. Kun kuukautta ei ole valittu, työkalut käyttävät omia oletuksiaan.
 
+## Kumppanilinkkien tarkistus
+
+Aja `node scripts/check-partners.mjs` ja `node scripts/check-events.mjs`. Komento `python scripts/check-booking-ui.py` tarkistaa Chromessa lomabudjetin näkyvät tarjoukset Fuengirolassa ja Torreviejassa. Se edellyttää Pythonin Playwright-kirjastoa. Testi estää ulkoiset pyynnöt ja käsittelee mittaustapahtumat paikallisesti.
+
+Viikoittainen GitHub Actions -ajo tallentaa 30 päiväksi tiedoston `partner-check.json`. Siinä on tarkistusaika, lähdesivu, sijoittelu, kumppani, suora kohde ja vastaus. 200 kertoo sivun vastanneen. Tarkista 403, 429 ja Kiwitaxin 404 tavallisessa selaimessa suorasta kohdeosoitteesta ilman seurantaa. Varmista tarjouksen sisältö, lähtöpaikka ja suunta. Tarkista pelkät seurantaosoitteet kumppanin hallinnasta. Älä tee omia mainosklikkauksia.
+
 ## Paikallinen käyttö ja testit
 
 Avaa PowerShell tässä projektikansiossa:

@@ -115,7 +115,7 @@ export const travelArticles = [
         html: `<p><strong>Kenttätaksi.</strong> <a href="https://servitaxielx.com/reservar-taxi/">Servitaxi Elxin hinnastossa</a> Torreviejan hinta-arvio on 72 € klo 7–21 ja 79 € klo 21–7. La Mataan vastaavat arviot ovat 63 € ja 70 €, La Zeniaan 82 € ja 90 €. Playa del Curan, Los Locosin ja Punta Priman tarkka hinta kannattaa pyytää osoitteen perusteella. <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/taxi.html">Aenan viralliset kenttätaksit</a> ovat Radio Taxi Elche ja Servitaxi Elx. Varmista lopullinen hinta lisineen kuljettajalta. Viidelle tai kuudelle matkustajalle laskuri ohjaa pyytämään erillisen arvion.</p>
         <p><strong>Ennakkoon varattu kyyti.</strong> <a href="https://radiotaxitorrevieja.com/tarifas/">Radio Taxi Torreviejan hinnat</a> keskustaan ja La Mataan ovat 60 € (1–4 matkustajaa) ja 75 € (5–6 matkustajaa). <a href="https://radiotaxitorrevieja.com/taxi-aeropuerto-torrevieja/">Yhtiö arvioi ajoajaksi noin 45 minuuttia</a>. Suora nouto säästää etenkin La Matassa yöpyvältä vaihdon Torreviejan keskustassa.</p>
         <p>Ilmoita lennon numero, osoite, matkustajamäärä ja laukkujen määrä. Sovi tarvittaessa lastenistuimesta tai esteettömästä autosta. Pyydä kirjallisesti kokonaishinta, tapaamispaikka ja tieto siitä, kuinka pitkään kuljettaja odottaa myöhästynyttä lentoa.</p>
-        <p>Jos tarvitset autoa myös perillä, valitse noutopaikaksi Alicante–Elchen lentoasema (ALC). Tarkista vuokrahinnan lisäksi vakuuden määrä ja myöhäisen noudon ehdot. ${economyBookingsLink}.</p>`,
+        <p>Jos tarvitset autoa myös perillä, valitse noutopaikaksi Alicante–Elchen lentoasema (ALC). Tarkista vuokrahinnan lisäksi vakuuden määrä ja myöhäisen noudon ehdot. ${economyBookingsLink("eo_car_alc_bus")}.</p>`,
       },
       {
         id: "paluumatka",
@@ -125,7 +125,7 @@ export const travelArticles = [
         <p><strong>Ehditkö aamulennolle?</strong> Jos sinun pitää olla kentällä klo 7, joulukuun esimerkkiaikataulun ensimmäinen arkibussi klo 6.30 ei ehdi perille ajoissa. Viikonloppuna ensimmäinen lähtö oli vasta klo 7. Tarkista oman vuorosi saapumisaika ja vertaa sitä lentoyhtiön ohjeeseen. Varaa tarvittaessa suora kyyti jo edellisiltana.</p>
         <p><strong>Tarvitsetko kyydin bussiasemalle?</strong> <a href="https://costazul.net/taxi-autobus-aeropuerto/">Costa Azulin Taxi-connect</a> on tarjolla vain kentälle päin, kun ostat bussilipun vähintään 48 tuntia etukäteen. Nouto keskustasta maksaa 10 € ja reuna-alueilta 16 €. Viikonloppuisin, pyhinä ja klo 22–6 hintoihin lisätään 10 %. Varmista noutoalue ja varausvahvistus ennen lähtöä.</p>
         <p><a href="/kohteet/torrevieja/">Torreviejan kohdeopas</a> · <a href="/espanja-ilman-autoa/?kohde=torrevieja#autottomuustesti">Laske viikon liikkumiskulut Torreviejassa</a> · <a href="/budjetti/?kohde=torrevieja#budget-form">Laske Torreviejan kuukausibudjetti</a></p>
-        <p>Jos lentosi viivästyi tai peruuntui, voit selvittää korvausmahdollisuutta erillisen palvelun kautta. <a href="https://addrevenue.io/t?a=984862&amp;c=3473446&amp;m=FI" rel="sponsored">Mainoslinkki · Peruutetut Lennot · Tarkista lentosi</a>.</p>`,
+        <p>Jos lentosi viivästyi tai peruuntui, voit hakea korvausta suoraan lentoyhtiöltä. Jos käytät välityspalvelua, tarkista sen palkkio ensin. <a href="https://addrevenue.io/t?a=984862&amp;c=3473446&amp;m=FI" rel="sponsored">Mainoslinkki · Peruutetut Lennot · Arvioi mahdollisuutesi saada korvausta</a>.</p>`,
       },
     ],
   },
@@ -165,7 +165,7 @@ export const travelArticles = [
         id: "budjetti",
         heading: "Laske koko matkan hinta ennen varausta",
         html: `<p>Vertaa samalle ajalle lennot, lentoasemasiirrot, asunto ja arjen liikkuminen. Edullisempi asunto voi tarkoittaa enemmän bussimatkoja tai takseja. Kuukaudeksi jäävän kannattaa käyttää <a href="/vuokraus/">vuokrauksen tarkistuslistaa</a> ja merkitä omat tarjoukset <a href="/budjetti/">budjettilaskuriin</a>.</p>
-        <p>Jos aiot tehdä useita retkiä paikkoihin, joihin bussi tai juna kulkee harvoin, vertaa vuokra-auton kokonaishintaa Alicanten ja Málagan lentoasemilta. Laske mukaan vakuutuksen omavastuu, polttoaine ja majoituksen pysäköinti. ${economyBookingsLink}.</p>
+        <p>Jos aiot tehdä useita retkiä paikkoihin, joihin bussi tai juna kulkee harvoin, vertaa vuokra-auton kokonaishintaa Alicanten ja Málagan lentoasemilta. Laske mukaan polttoaine ja pysäköinti. Tarkista erikseen vakuutuksen omavastuu. ${economyBookingsLink("eo_car_coasts")}.</p>
         <p>Jos vaihtoehdot ovat jo Alicanten maakunnassa, <a href="/alicante-vai-torrevieja/">Alicante vai Torrevieja?</a> auttaa vertailemaan kaupunkeja alueittain. Voit myös <a href="/#comparison-app">verrata 24 kohteen ilmasto- ja vuokratietoja</a>.</p>`,
       },
     ],

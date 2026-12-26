@@ -47,6 +47,29 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
     const target = q.get("u") || q.get("url") || "";
     const dest = target.startsWith("/search/") ? "https://www.interhome.fi"+target : target;
     if (dest) assert.match(dest,/^https:\/\//);
+    assert.ok(content.includes("Mainoslinkki") || (attrs.includes('aria-describedby="comparison-stays-disclosure"') && html.includes('id="comparison-stays-disclosure">Mainoslinkki</span>')), "Missing disclosure: "+page);
+    if (partner==="Expedia") {
+      const hotel = new URL(dest);
+      assert.ok(["www.jdoqocy.com","www.dpbolvw.net","www.tkqlhce.com","www.kqzyfj.com","www.anrdoezrs.net"].includes(u.hostname),u.hostname);
+      assert.equal(u.pathname,"/click-101957555-16953863");
+      assert.equal(hotel.origin+hotel.pathname,"https://www.expedia.fi/Hotel-Search");
+      assert.ok(hotel.searchParams.get("destination")?.trim());
+      assert.match(hotel.searchParams.get("regionId"),/^\d+$/);
+    } else if (partner==="Interhome") {
+      assert.equal(u.hostname,"tc.tradetracker.net");
+      assert.deepEqual(["c","m","a"].map(k=>q.get(k)),["9825","12","526550"]);
+      assert.ok(q.get("r"));
+      assert.match(dest,/^https:\/\/www\.interhome\.fi\/search\/[a-z0-9]+$/i);
+    } else if (partner==="Peruutetut Lennot" || partner==="Campcation") {
+      assert.equal(u.origin+u.pathname,"https://addrevenue.io/t");
+      assert.deepEqual(["c","m","a"].map(k=>q.get(k)),["3473446","FI",partner==="Campcation"?"986005":"984862"]);
+    } else {
+      assert.equal(u.origin+u.pathname,"https://tp.media/r");
+      assert.equal(q.get("marker"),"770258");
+      assert.ok(q.get("campaign_id") && q.get("p") && dest);
+      if (partner==="Kiwitaxi") assert.match(dest,/^https:\/\/kiwitaxi\.com\/(en|es)\/spain\/[a-z-]+$/);
+      if (partner==="EconomyBookings") assert.match(dest,/^https:\/\/www\.economybookings\.com\/car-rental\/europe\/spain-mainland(\/[a-z-]+)?$/);
+    }
     const slot = q.get("sub_id") || q.get("sid") || q.get("r") || "link";
     const headings = html.slice(0,match.index).matchAll(/<h[123]\b[^>]*>([\s\S]*?)<\/h[123]>/g);
     const section = [...headings].at(-1)?.[1].replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();

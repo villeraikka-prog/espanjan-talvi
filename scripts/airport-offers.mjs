@@ -4,7 +4,7 @@ export const airportRides = {
   alicante: offer(
     "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=alc_c6_keskusta&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Falicante-airport-alicante",
     "Kiwitaxi", "Tarkista ennakkokyydin hinta Alicanten keskustaan",
-    "Kun vertaat tarjousta C6-bussiin, käytä hintaa koko seurueelle ja tarkista noutopaikka."
+    "Vertaa kyydin hintaa koko seurueen C6-bussilippuihin. Tarkista myös noutopaikka."
   ),
   malaga: offer(
     "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=agp_c1_keskusta&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Fcheap-malaga-airport-transfers",
