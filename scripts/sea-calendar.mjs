@@ -49,7 +49,7 @@ export function seaCalendar(destinations, stations, escapeHtml, photoById) {
           <a id="sea-compare" class="profile-link" href="/#comparison-app">Vertaa kohteita</a></div>
         <p id="sea-nearest" hidden></p>
         <div id="sea-matches"></div>
-        <p class="small-note">Päivälämpö on päivän ylimpien lämpötilojen keskiarvo. Sade on koko kuukauden sademäärä. Rajaukset perustuvat taulukossa näkyviin arvoihin.</p>
+        <p class="small-note">Päivälämpö on päivän ylimpien lämpötilojen keskiarvo. Sademäärä kertoo, paljonko koko kuukauden aikana yleensä sataa. Haku käyttää taulukossa näkyviä lukuja.</p>
       </section>
       <section id="kalenteri" class="sea-calendar" aria-labelledby="calendar-title">
         <p class="eyebrow">24 kohdetta · 12 kuukautta</p>

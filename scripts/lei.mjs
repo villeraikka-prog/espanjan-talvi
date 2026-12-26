@@ -84,6 +84,6 @@ export const leiCompare=`<section class="lei" id="lomavalinta">
 <div class="lei-result" role="status"></div>
 <button type="reset">Palauta viikon esimerkki</button>
 </form>
-<details><summary>Mitä laskuri laskee?</summary><p>Kummankin loman hintaan lasketaan majoitus, kyydit, vuokrapäivät kertaa päivävuokra, polttoaine, pysäköinti ja yhteiset kulut. Merkitse auton vuorokausiksi nolla, jos kuljet koko matkan ilman autoa. Silloin laskuri jättää myös polttoaineen ja pysäköinnin pois.</p></details>
+<details><summary>Mitä laskuri laskee?</summary><p>Laskuri laskee kummallekin matkalle majoituksen, kyydit ja yhteiset kulut. Auton hinta saadaan kertomalla päivävuokra vuokrapäivien määrällä. Lisäksi maksat polttoaineesta ja pysäköinnistä. Jos et vuokraa autoa, merkitse päivien määräksi nolla. Silloin myös polttoaine ja pysäköinti jäävät pois.</p></details>
 <p>Hae hinnat samoille päiville. Tarkista auton noutopaikka ja paluulennon vaatima palautusaika. <a href="#trip-extra-title">Vertaa myös kenttäkyytejä</a>.</p>
 <div class="lei-grid">${flight("pair")}${car("pair")}</div></section>`;

@@ -1174,7 +1174,7 @@ assert.deepEqual(DESTINATION_ASSESSMENT_METHOD.scale.map(({ score }) => score), 
 assert.ok(DESTINATION_ASSESSMENT_METHOD.explanation && DESTINATION_ASSESSMENT_METHOD.limitation, "Assessment method must disclose its interpretation and limitations");
 assert.ok(DESTINATION_ASSESSMENT_METHOD.sharedScope, "Shared assessment scope must be defined once in the destination model");
 assert.deepEqual(Object.keys(DESTINATION_ASSESSMENT_METHOD.categoryMethods), DESTINATION_SCORE_CATEGORY_IDS, "Assessment method must define the seven published star categories in order");
-assert.match(DESTINATION_ASSESSMENT_METHOD.explanation, /mainintojen määrää ei muuteta pisteiksi|lähteiden tai mainintojen määrää ei muuteta pisteiksi/i, "Assessment method must rule out source-count scoring");
+assert.match(DESTINATION_ASSESSMENT_METHOD.explanation, /lähteiden tai mainintojen määrä ei vaikuta pisteisiin/i, "Assessment method must rule out source-count scoring");
 assert.deepEqual(DESTINATION_RECORDS.map(({ id }) => id), expectedPilotIds, "The shared dataset should contain only the three approved pilot destinations");
 assert.equal(DESTINATION_RECORDS_BY_ID.size, DESTINATION_RECORDS.length, "Pilot IDs must be unique");
 assert.equal(new Set(DESTINATION_RECORDS.map(({ slug }) => slug)).size, DESTINATION_RECORDS.length, "Pilot slugs must be unique");
@@ -1450,9 +1450,9 @@ assert.ok(rentalPage.includes('id="rental-index-table"') && rentalPage.includes(
 assert.ok(rentalPage.includes('src="/assets/rental-index.mjs"'), "Rental page must load its small local region-filter module");
 assert.ok(rentalPage.includes('href="/#vuokrausdata"'), "Rental page must link directly to the destination rent-index section on the homepage");
 assert.match(rentalPage, /Idealistan vuokrailmoitusindeksi[\s\S]{0,180}alustavaan alueiden väliseen vertailuun/i, "Rental page must explain the indicative use of the rent index");
-assert.match(rentalPage, /indeksit eivät ole toteutuneita vuokria[\s\S]{0,160}talvivuokrauksille ei ole käytettävissä/i, "Rental page must distinguish asking-price indices from seasonal rent");
-assert.match(rentalPage, /vertailukelpoista aineistoa kalustetuille 1–6 kuukauden talvivuokrauksille ei ole käytettävissä/i, "Seasonal-rental data limitations must be clear");
-assert.match(rentalPage, /indeksi ei ole talvikauden vuokrahinta|indeksit eivät ole[\s\S]{0,120}talvivuokrauksille/i, "Rental page must disclaim actual winter-rent pricing");
+assert.match(rentalPage, /indeksit perustuvat syyskuun 2026 vuokrapyyntöihin[\s\S]{0,110}kalustetuista talviasunnoista ei ole vertailukelpoisia hintatietoja/i, "Rental page must distinguish asking-price indices from seasonal rent");
+assert.match(rentalPage, /kalustetuista talviasunnoista ei ole vertailukelpoisia hintatietoja 1–6 kuukauden ajalle/i, "Seasonal-rental data limitations must be clear");
+assert.match(rentalPage, /niistä ei näe, paljonko vuokralaiset lopulta maksoivat/i, "Rental page must disclaim actual winter-rent pricing");
 assert.ok(rentalPage.includes('href="/budjetti/"') && rentalPage.includes('href="/#comparison-app"'), "Rental page must link to budget and the homepage comparison");
 
 const climateBlocks = [...comparison.matchAll(/<details class="climate-station">([\s\S]*?)<\/details>/g)];

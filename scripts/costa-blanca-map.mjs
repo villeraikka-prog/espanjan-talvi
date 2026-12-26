@@ -153,7 +153,7 @@ const views = [
         kind: "beach",
         category: "Ranta ja majoitusalue",
         coordinates: [-0.409887, 38.368393],
-        description: "Rantapainotteinen tukikohta. Valitse majoitus sen mukaan, mitä rantaosuutta käytät, ja tarkista TRAMin paluuyhteys.",
+        description: "Jos haluat kävellä aamuisin uimaan, etsi majoitus läheltä suosikkirantaasi. Tarkista myös, milloin viimeinen ratikka palaa keskustasta.",
         links: [[alicanteGuide + "#kenttakyyti", "Rannalle ilman autoa"], ["/kohteet/alicante/#alicante-rannat", "Keskusta vai Playa de San Juan?"], ["https://alicanteturismo.com/en/playas/san-juan-beach/", "San Juanin rantatiedot"]],
       },
     ],

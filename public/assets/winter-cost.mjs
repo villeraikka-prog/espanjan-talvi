@@ -200,7 +200,7 @@ export function mountWinter(form, amounts) {
         status.textContent = "Tallennettu. Voit avata tai poistaa laskelman lomakkeen alusta.";
       } catch { status.textContent = fail; }
     };
-    summary.append(save,print,status,node("small","Tallennus säilyy tässä selainprofiilissa myös nollauksen jälkeen. Vältä tallentamista yhteiskäyttöisellä laitteella."));
+    summary.append(save,print,status,node("small","Laskurin nollaus ei poista tallennettua budjettia. Jos muutkin käyttävät samaa selainprofiilia, älä tallenna lukuja tähän selaimeen."));
     id("budget-result").querySelector(".eyebrow").textContent = (b ? "A · " : "") + "Matkan erittely ilman Suomen menoja";
   }
   function trackOffers(offers) {

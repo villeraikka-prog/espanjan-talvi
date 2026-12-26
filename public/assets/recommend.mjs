@@ -42,7 +42,7 @@ export function rankDestinations(data, prefs) {
     else { weights.beach = 1; weights.city = 1; }
     for (const id of interests) if (id !== "walk" && Object.hasOwn(types, id)) weights[id] = (weights[id] ?? 0) + 2;
     for (const [id, weight] of Object.entries(weights)) score(...types[id], weight);
-    if (water) score("beaches-and-outdoors", "Uintitoiveen rantapaino", 1);
+    if (water) score("beaches-and-outdoors", "Rannat ja uinti", 1);
     if (cost) {
       const value = 1 - (place.rent - low) / (high - low || 1);
       add("Vuokrataso", value, cost, place.rent.toLocaleString("fi-FI") + " €/m²/kk");

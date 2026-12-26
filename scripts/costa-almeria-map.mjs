@@ -110,7 +110,7 @@ const sunday21 = local21[0] + "?franja=sabado-domingo-y-festivos&amp;salida=2";
 const winterBaseSection = {
   id: "talviasunto-ilman-autoa",
   heading: "Kolme paikkaa talviasunnolle ilman autoa",
-  html: `<p>Almerían keskustassa pääset palveluihin kävellen. Almerimarissa ja Roquetas de Marissa voit asua lähempänä rantaa, mutta lentokenttämatkalle pitää varata enemmän aikaa. Avaa kävelyreitit kartalta ja tarkista samat yhteydet asunnon omasta osoitteesta.</p>
+  html: `<p>Almerían keskustassa voit hoitaa asiat kävellen. Almerimarissa ja Roquetas de Marissa pääset asumaan lähemmäs rantaa, mutta matka lentoasemalta kestää pidempään. Katso reitit kartalta ja tarkista vielä kävelymatka pysäkiltä omalle ovellesi.</p>
     <div class="destination-fit-grid winter-base-grid">
       <article><h3><a href="/kohteet/almeria/#majoitusalueet">Almería · Rambla Obispo Orberá</a></h3>
         <p><strong>Kauppa ja pysäkki.</strong> Kävele Ramblalta <a href="${walkingRoute("Rambla Obispo Orberá, Almería", "Mercado Central, Almería")}">Mercado Centraliin</a> tai <a href="${walkingRoute("Mercado Central, Almería", "Colegio La Salle, Almería")}">kauppahallilta La Sallen suuntaan</a>. Kenttäbussin lähtöpysäkki on Gregorio Marañón – La Salle.</p>

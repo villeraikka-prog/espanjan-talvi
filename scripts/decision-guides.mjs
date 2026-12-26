@@ -31,8 +31,8 @@ function mapPreview([id,,,pin,label], maps) {
     <strong>${label} ↗</strong><small>${get(id).name} · Avaa kartta ja pysäkit</small></a>`;
 }
 const refs = destinations => `<details class="guide-refs"><summary>Sääasemat, merialueet ja vuokralähteet</summary>
-  <p>AEMETin päivän ylimmän ja yön alimman lämpötilan kuukausikeskiarvot sekä kuukauden sademäärä. Meriveden luvut ovat NOAA/OISSTin vuosien 1991–2020 keskiarvoja. Yksi mittausruutu kattaa 0,25 astetta. Rannalla vesi voi olla eri lämpöistä.</p>
-  <p>Vuokrataso on Idealistan syyskuun 2026 ilmoitusindeksi kuukaudessa neliömetriä kohti. Kalustetun talviasunnon tai loma-asunnon hinta voi poiketa siitä.</p>
+  <p>AEMETin luvut kertovat, kuinka korkealle lämpötila päivisin yleensä nousee, kuinka alas se öisin laskee ja paljonko kuukauden aikana sataa. Meriveden lämpötilat ovat vuosien 1991–2020 keskiarvoja (NOAA/OISST). Yksi mittausruutu kattaa 0,25 astetta, joten oman uimarannan vesi voi olla lämpimämpää tai viileämpää.</p>
+  <p>Vertailussa käytämme Idealistan syyskuun 2026 vuokrapyyntöjä. Hinta on ilmoitettu neliömetriltä kuukaudessa. Kalustetusta talviasunnosta tai loma-asunnosta voidaan pyytää eri hintaa.</p>
   <ul>${destinations.map(d=>`<li>${link(`/kohteet/${d.id}/#${d.id}-sources-title`,d.name)} · ${d.station} (${d.period}) · ${d.water} · ${d.rentArea}</li>`).join("")}</ul></details>`;
 
 function row(d,m) {
@@ -171,7 +171,7 @@ function marMenorChoiceContent() {
     <div class="comparison-grid mar-menor-choice-grid">
       ${marMenorOptions.map(([id, name, copy]) => `<article class="comparison-column"><h4><a href="/kohteet/${id}/">${name}</a></h4><p>${copy}</p></article>`).join("")}
     </div>
-    <p class="season-note">Kuvaukset tiivistävät kohdeprofiilien majoitusalueita, talviarkea ja liikkumista. Tarkista reitit ja vuorot liikennöitsijältä ennen matkaa.</p>
+    <p class="season-note">Vertaa majoitusalueita ja katso, miten niillä pääsee liikkumaan talvella. Tarkista matkapäivän reitit ja vuorot liikennöitsijältä.</p>
     <p class="mar-menor-links"><a href="/kohteet/la-manga-del-mar-menor/#uimavesi">Tarkista La Mangan uimavesi rannoittain</a><a href="/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/">Los Alcázares vai San Pedro del Pinatar?</a><a href="/artikkelit/costa-blanca-vai-costa-calida/">Costa Blanca vai Costa Cálida?</a></p>
   </section>`;
 }

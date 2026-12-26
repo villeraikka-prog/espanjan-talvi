@@ -316,7 +316,7 @@ const views = [
     id: "torremolinos", label: "Torremolinos", image: "torremolinos", title: "Torremolinosin C1-asemat ja ranta-alueet",
     bounds: [-4.531, 36.600, -4.425, 36.657], dimensions: [1200, 800],
     alt: "C1-asemat sisämaassa Los Álamosista El Pinilloon. Rannikolla ovat Los Álamosin ranta, El Bajondillo ja La Carihuela.",
-    intro: "Valitse keskusta, jos käyt usein junalla. El Bajondillo ja La Carihuela sopivat rantapainotteiseen lomaan. Keskustan ja rannan välisellä kävelyllä on korkeuseroa.",
+    intro: "Jos matkustat usein junalla, majoitu keskustaan. Rantalomalle sopivat El Bajondillo ja La Carihuela. Varaudu ylämäkeen, kun palaat rannalta keskustaan.",
     places: [
       { ...torremolinosStation, offset: [16, -24] },
       {
@@ -896,7 +896,7 @@ const views = [
         kind: "stay",
         coordinates: [-4.98671, 36.47656],
         offset: [33, 4],
-        description: "Rantapainotteinen tukikohta Bulevarin eteläpuolella. Katso majoitusta Avenida del Mediterráneon ympäriltä ja vertaa kävelyä rantakadulle, kauppaan ja bussiterminaaliin.",
+        description: "Jos vietät päivät rannalla, etsi majoitusta Bulevarin eteläpuolelta Avenida del Mediterráneon läheltä. Tarkista kävelymatkat rantakadulle, kauppaan ja bussiasemalle.",
         links: [[sanPedroPromenade, "San Pedron rantakatu"]],
       },
       {

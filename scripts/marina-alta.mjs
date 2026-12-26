@@ -94,7 +94,7 @@ export const marinaPair = {
   walkPlanner:beachWalks(),
   question:"Voiko toisessa kaupungissa käydä päiväseltään?",
   story:`Kyllä. Jos lähdet Jávean Arenalilta, varaa ensin aikaa matkaan Xàbian bussiasemalle. Tarkista ${carrio} molempiin suuntiin. Katso myös <a href="${coast}denia-bussiasema">Dénian bussiaseman sijainti</a> ennen paluuta.`,
-  tip:`Jos haluat patikoida, <a href="${hike}">Les Rotesin päästä Jávean satamaan</a> on 8,8 km yhteen suuntaan. Kaupungin reittiarvio on vajaat kolme tuntia. Lähtöpaikalle pääset Déniasta L4-bussilla. Varaa lisäksi aikaa taukoihin ja siirtymiseen satamasta paluubussille.`,
+  tip:`Jos haluat patikoida, <a href="${hike}">Les Rotesin päästä Jávean satamaan</a> on 8,8 km yhteen suuntaan. Kaupungin arvion mukaan kävelyyn menee vajaat kolme tuntia. Pääset lähtöpaikalle Déniasta L4-bussilla. Varaa aikaa myös taukoihin ja kävelyyn satamasta paluubussille.`,
   note:"Dénian ilman lämpötilat ja sateet perustuvat Valencian, Jávean Alicanten sääasemaan. Pieniä eroja ei kannata käyttää kohdevalinnan perusteena. Merilämpötilat perustuvat samaan merialueen havaintoruutuun. Lukema ei kerro yksittäisen poukaman veden lämpötilaa.",
   route:["costa-blanca/#kartta-javea-xabia-bussiasema","Xàbian bussiasema kartalla"],related:"costa-blanca-vai-costa-calida",
 };

@@ -255,7 +255,7 @@ const views = [
         category: "Los Narejosin bussipysäkki",
         coordinates: [-0.84446, 37.76400],
         offset: [-18, -6],
-        description: "Linjojen 46 ja 47 pysäkki Los Narejosin pohjoisosassa. Tarkista pysäkki suhteessa majapaikkaan. Murcian kaupungin suuntaan katso erikseen Interbusin MUR 055:n reitti ja lähtöpaikka.",
+        description: "Linjat 46 ja 47 pysähtyvät täällä Los Narejosin pohjoisosassa. Katso kävelymatka pysäkiltä majapaikkaasi. Jos jatkat Murciaan, tarkista erikseen Interbusin linjan MUR 055 reitti ja lähtöpaikka.",
         links: [[line47Route, "Linjan 47 reittikaavio (PDF)"], [line46Route, "Linjan 46 reittikaavio (PDF)"], [alcazaresInterbus, "Interbusin MUR 055:n aikataulut"]],
       },
       {

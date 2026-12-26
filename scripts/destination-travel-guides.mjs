@@ -151,7 +151,7 @@ export const destinationTravelGuides = new Map(Object.entries({
   valencia: {
     title: "Valencia – nähtävyydet, majoitus ja 3 päivää | Espanjaopas",
     description: "Suunnittele 2–3 päivää Valenciassa. Vertaa Ciutat Vellaa, Russafaa ja Cabanyalia sekä katso kenttämetro, Turia ja Albuferan retki.",
-    introduction: "Valenciassa vanhakaupunki, Turian puisto ja merenranta ovat kolme erilaista päivää. Ensikertalaiselle keskusta on helppo tukikohta. Cabanyal sopii, jos haluat asua lähempänä rantaa.",
+    introduction: "Valenciassa voit viettää päivän vanhassakaupungissa, toisen Turian puistossa ja kolmannen merenrannalla. Ensikertalaiselle keskusta on helppo tukikohta. Cabanyal sopii, jos haluat asua lähempänä rantaa.",
     areas: [
       ["Ciutat Vella", "Valitse vanhakaupunki, kun kauppahalli, katedraali ja Lonja de la Seda ovat matkasi pääkohteita. Jos saavut myöhään, varmista reitti metroasemalta majoitukseen."],
       ["Russafa / Ruzafa", "Hyvä vaihtoehto, jos haluat tukikohdan, jossa ravintolat ja iltakävelyt ovat osa matkaa. Rannalle kannattaa suunnitella oma matka."],

@@ -58,7 +58,7 @@ export const malagaAirportGuide = {
       id: "paluu",
       heading: "Fuengirolasta takaisin lentoasemalle",
       html: `<p>Valitse Renfen haussa lähtöpaikaksi majoituksesi lähin asema ja määränpääksi <strong>Aeropuerto</strong>. Paluusuunta on <strong>Málaga Centro Alameda</strong>. Jää pois lentoasemalla, älä jatka Málagan keskustaan asti.</p>
-      <p>Aamulennolle laske taaksepäin lentoyhtiön kentälle saapumista koskevasta ohjeesta. Lisää kävely asemalle, junamatka ja siirtymä asemalta lähtöselvitykseen. Jos ensimmäinen juna ei ehdi ajoissa, sovi kyyti jo edellisiltana.</p>
+      <p>Jos lentosi lähtee aamulla, tarkista ensin, mihin aikaan lentoyhtiö neuvoo saapumaan kentälle. Laske siitä taaksepäin matka junalta lähtöselvitykseen, junamatka ja kävely majapaikasta asemalle. Jos päivän ensimmäinen juna tulee liian myöhään, sovi kyyti jo edellisiltana.</p>
       <p><a href="/kohteet/fuengirola/">Fuengirolan kohdeopas</a> · <a href="/artikkelit/aurinkorannikko-ilman-autoa/">Aurinkorannikko ilman autoa</a></p>`,
     },
   ],

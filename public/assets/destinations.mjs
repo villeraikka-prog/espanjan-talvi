@@ -43,25 +43,25 @@ export const DESTINATION_CATEGORY_LABELS = Object.freeze({
 export const DESTINATION_ASSESSMENT_METHOD = Object.freeze({
   version: "2026-11-01-v4",
   heading: "Miten kohteita arvioidaan?",
-  explanation: "Tähdet ovat toimituksellisia matkailuarvioita, eivät virallisia tilastoja tai kohteen yleisarvosanoja. Arvio kuvaa kategorian tarjontaa yleisellä tasolla; se ei takaa esimerkiksi aukioloa, saavutettavuutta jokaisesta asunnosta tai tietyn talven ohjelmaa. Lähteiden tai mainintojen määrää ei muuteta pisteiksi. Jos kohdetta ei voi arvioida erillisenä tai lähteet eivät riitä, näytetään “Ei arvioitu”. Tähtiä ei lasketa yhteen eikä kohteita järjestetä kokonaispisteiden mukaan.",
-  sharedScope: "Arvio koskee koko kohdetta. Palvelut ja etäisyydet vaihtelevat kaupunginosittain. Tarkista aukioloajat ja kulkuyhteydet ennen matkaa.",
+  explanation: "Annamme tähtiä erikseen esimerkiksi rannoista ja joukkoliikenteestä. Tähdet ovat toimituksen arvioita. Emme laske niitä yhteen tai aseta kohteita paremmuusjärjestykseen. Lähteiden tai mainintojen määrä ei vaikuta pisteisiin. Merkintä ”Ei arvioitu” tarkoittaa, että tietoa on liian vähän tai sitä ei voi erottaa lähialueiden tiedoista.",
+  sharedScope: "Arvio koskee koko kohdetta. Tarkista omalta majoitusalueeltasi, miten pääset liikkumaan ja mitkä palvelut ovat auki matkasi aikana.",
   scale: [
     { score: 1, label: "Tarjonta on hyvin rajallista" },
-    { score: 2, label: "Tarjonta on melko suppeaa tai hajautunutta" },
-    { score: 3, label: "Perustarjonta toimii, mutta siinä on selviä rajoitteita" },
-    { score: 4, label: "Tarjonta on vahvaa ja monipuolista" },
-    { score: 5, label: "Kohde erottuu aidosti edukseen näiden 24 kohteen joukossa" },
+    { score: 2, label: "Vaihtoehtoja on vähän tai ne ovat kaukana toisistaan" },
+    { score: 3, label: "Perusasiat ovat kunnossa, mutta valinnanvaraa on rajallisesti" },
+    { score: 4, label: "Vaihtoehtoja on runsaasti" },
+    { score: 5, label: "Kohde on tässä asiassa vertailun parhaimmistoa" },
   ],
   categoryMethods: Object.freeze({
-    "beaches-and-outdoors": "Arviossa huomioidaan rantojen, ulkoiluympäristöjen ja reittien monipuolisuus sekä sijaintien erot. Piste ei kuvaa kulloisia olosuhteita tai jokaisen asunnon etäisyyttä.",
-    "culture-and-sights": "Arviossa huomioidaan nähtävyyksien ja kulttuurin erilaiset muodot. Aukioloajat ja talvikauden tarjonta on tarkistettava lähteistä.",
-    events: "Arvio kuvaa lähteiden perusteella kohteen tapahtumatarjontaa yleisellä tasolla. Tarkista omien matkapäiviesi ohjelma järjestäjän kalenterista. Jos tarjontaa ei voi kohdistaa kohteeseen, tulos jätetään arvioimatta.",
-    "restaurants-and-shopping": "Arvio kuvaa ravintoloiden ja ostosmahdollisuuksien yleistä valikoimaa. Palvelujen sijainti ja aukiolo voivat vaihdella alueittain ja vuodenajoittain.",
-    nightlife: "Arviossa huomioidaan iltaelämän valikoima ja eri alueiden luonne. Yksittäisten paikkojen talviaukiolo tarkistetaan ennen vierailua.",
-    walkability: "Arviossa huomioidaan kaupunkirakenne, keskeisten palvelujen etäisyydet ja maasto. Keskustan käveltävyys ei automaattisesti kuvaa koko kuntaa.",
-    "public-transport": "Arviossa huomioidaan julkisen liikenteen tarjonta ja yhteyksien käytännöllisyys. Tarkista reitit ja aikataulut valitusta osoitteesta ja matkustuspäivältä.",
+    "beaches-and-outdoors": "Millaisia rantoja ja ulkoilureittejä kohteessa on ja missä ne sijaitsevat? Arvio ei kerro päivän säästä tai matkan pituudesta omalta asunnoltasi.",
+    "culture-and-sights": "Mitä kohteessa voi nähdä ja kokea? Varmista ennen käyntiä, ovatko sinua kiinnostavat museot ja nähtävyydet auki myös talvella.",
+    events: "Millaisia tapahtumia kohteessa järjestetään? Jos lähteistä ei selviä, mitkä tapahtumat pidetään juuri tässä kohteessa, jätämme sen arvioimatta.",
+    "restaurants-and-shopping": "Kuinka paljon valinnanvaraa on ravintoloissa ja kaupoissa? Aukioloajat vaihtelevat alueen ja vuodenajan mukaan.",
+    nightlife: "Millaisia illanviettopaikkoja eri kaupunginosista löytyy? Tarkista talviaukioloajat ennen lähtöä.",
+    walkability: "Miten helposti pääset kävellen kauppaan ja muihin palveluihin? Otamme huomioon myös mäet ja sen, miten kaukana toisistaan palvelut ovat.",
+    "public-transport": "Mihin pääset julkisilla ja miten sujuvasti? Katso oman pysäkkisi vuorot matkapäivällesi.",
   }),
-  limitation: "Arviot ovat yleisiä toimituksellisia vertailuja, eivät palvelu-, reitti- tai talvikauden aukiolokartoituksia. Ne eivät mittaa kohteen yleistä laatua tai yksittäisen kävijän kokemusta. Tapahtumia ja palveluja koskevat tiedot voivat muuttua.",
+  limitation: "Talvella osa ravintoloista voi olla kiinni ja bussit voivat kulkea harvemmin. Tarkista myös tapahtumapäivät järjestäjältä.",
 });
 
 function coverage({ walkability = "qualitative-only", publicTransport = "sources-not-comparable", climate = "proxy-data", price = "rental-index-only", events = "not-assessed" } = {}) {
@@ -480,7 +480,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
       {
         categoryId: "culture-and-sights",
         title: "Santa Bárbaran linna",
-        text: "Benacantilin kukkulalla sijaitseva linna ja sen ympäristö tarjoavat näkökulman kaupungin historiaan ja sataman maisemaan. Reitit, aukiolo ja kulkutapa kannattaa tarkistaa ennen vierailua.",
+        text: "Benacantilin kukkulalla pääset tutustumaan linnan historiaan ja näet sataman ylhäältä. Tarkista aukioloajat ja valitse nousureitti ennen lähtöä.",
         period: "Nähtävyys; aukiolo tarkistettava",
         source: "https://www.turismoalicante.es/en/experiences-in-alicante/alicante-and-santa-barbara-castle",
         checkedOn: profileCheckedOn,
@@ -605,7 +605,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
       {
         categoryId: "beaches-and-outdoors",
         title: "Kävelyreitti rannalle",
-        text: "Virallinen reittikuvaus yhdistää kaupungin, pinadan, dyynimaiseman ja meren. Se antaa vaihtoehdon pelkälle rantapromenadille; varmista reitin lähtöpaikka ja kulloinenkin käytettävyys.",
+        text: "Kaupungista pääset mäntymetsän ja dyynien kautta merelle. Tarkista lähtöpaikka ja mahdolliset reittimuutokset ennen kävelyä.",
         period: "Kävelyreitti; reitti tarkistettava",
         source: "https://guardamarturismo.com/ruta-de-las-dunas-y-la-gola-de-guardamar-del-segura/",
         checkedOn: profileCheckedOn,
@@ -700,7 +700,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
         categoryId: "public-transport",
         kind: "source-linked-description",
         statement: "BusDénian bussit yhdistävät keskustan ja ranta-alueita. Etsi pysäkki majoituksesi kohdalta.",
-        geographicScope: "Dénian kaupunkibussiverkko; yhteyden kattavuus on osoite- ja reittikohtainen.",
+        geographicScope: "Dénian kaupunkibussit. Tarkista yhteys omalta pysäkiltäsi.",
         checkedOn: profileCheckedOn,
         sources: ["https://denia.net/en/plan/frequently-asked-questions/"],
       },
@@ -796,7 +796,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     profilePage: {
       title: "Calp eli Calpe talvella – rannat ja Peñón de Ifach | Espanjaopas",
       description: "Calpissa eli Calpessa kannattaa verrata matkaa rannalta vanhaankaupunkiin. Peñón de Ifachin juurelta löytyy satama ja kaksi erilaista rantaa.",
-      introduction: "Peñón de Ifach näkyy kauas Calpin rannoilta. Arenal-Bol, La Fossa ja vanhakaupunki sopivat erilaisiin oleskeluihin. Tarkista asunnolta kauppaan ja rannalle kulkevan reitin mäet.",
+      introduction: "Peñón de Ifach näkyy kauas Calpin rannoilta. Arenal-Bol ja La Fossa ovat kallion eri puolilla. Vanhakaupunki on kauempana rannasta. Tarkista asunnolta kauppaan ja rannalle kulkevan reitin mäet.",
     },
     fitGuidance: {
       maySuit: "Pitkät rantakävelyt ja näkymä Ifachin kalliolle ovat hyviä syitä valita Calp.",
@@ -881,7 +881,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
       {
         categoryId: "culture-and-sights",
         title: "Roomalaisten jäljillä",
-        text: "Kunnan arkeologinen reitti yhdistää muun muassa roomalaisen teatterin museon, Forum-museon ja useita eri aikakausien kohteita. Kokonaisuuteen kannattaa varata aikaa; tarkista kunkin kohteen aukiolo ennen lähtöä.",
+        text: "Arkeologisen reitin varrella ovat muun muassa roomalaisen teatterin museo ja Forum-museo. Tarkista kummankin aukioloajat ennen kuin päätät, missä järjestyksessä käyt niissä.",
         period: "Museot ja arkeologiset kohteet; aukiolot tarkistettava",
         source: "https://turismo.cartagena.es/itinerario_arqueologico.asp",
         checkedOn: profileCheckedOn,
@@ -1182,7 +1182,7 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
       {
         categoryId: "culture-and-sights",
         title: "Roomalainen kalasuolaamo",
-        text: "Paikallinen museo esittelee myöhäisantiikin kalasuolausta ja siihen liittyvän tehdaskokonaisuuden rakenteita. Aukiolo ja vierailun käytännöt kannattaa tarkistaa ennen käyntiä.",
+        text: "Museossa näet, miten kalaa suolattiin myöhäisantiikissa ja mitä vanhasta suolaamosta on jäljellä. Tarkista aukioloajat ja käyntiohjeet etukäteen.",
         period: "Arkeologinen kohde; aukiolo tarkistettava",
         source: "https://visitamazarron.com/museums/museo/1",
         checkedOn: profileCheckedOn,

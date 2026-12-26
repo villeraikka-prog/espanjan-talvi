@@ -165,8 +165,8 @@ function showResults(jump) {
     if (limits.length>1) msg.append(make("p","Sama kohde voi jäädä pois useasta syystä."));
     const alt = alternatives[0];
     if (alt) {
-      msg.append(make("p",`Seuraava sopiva lähtökuukausi on ${months[alt.start-1].toLowerCase()}. Paras osuma on ${alt.best.place.name}. ${forecast(alt.best)}.`));
-      buttons.append(action("Näytä osumat ("+alt.count+") · "+dates(alt.start),()=>{month.value=alt.start;showResults(true);}));
+      msg.append(make("p",`Seuraava sopiva lähtökuukausi on ${months[alt.start-1].toLowerCase()}. Toiveisiisi sopii parhaiten ${alt.best.place.name}. ${forecast(alt.best)}.`));
+      buttons.append(action("Näytä kohteet ("+alt.count+") · "+dates(alt.start),()=>{month.value=alt.start;showResults(true);}));
     } else {
       msg.append(make("p","Mikään lähtökuukausi ei sovi näillä säärajoilla. Kokeile väljempiä rajoja tai lyhyempää matkaa."));
     }
@@ -226,7 +226,7 @@ function plan(reset = false) {
   updateSelected();
 }
 function updateNotice(state = {}) {
-  el("plan-storage").textContent = state.tab === false ? "Selain esti välilehtimuistin käytön. Valintoja ei välttämättä voi siirtää sivulta toiselle."
+  el("plan-storage").textContent = state.tab === false ? "Selain ei voinut tallentaa valintoja tähän välilehteen. Saatat joutua valitsemaan ne uudelleen seuraavalla sivulla."
     : state.persistent === false && !remember.checked ? "Selaimen asetukset estivät tietojen poistamisen. Voit poistaa sivustotiedot selaimen asetuksista."
     : state.persistent === false && remember.checked ? "Selain esti pysyvän tallennuksen. Valinnat säilyvät tässä välilehdessä."
     : remember.checked ? "Suosikit ja kuukausi säilyvät tällä laitteella. Poista valinta, jos haluat käyttää vain välilehden muistia."

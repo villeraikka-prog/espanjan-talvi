@@ -8,7 +8,7 @@ const features = {
   4: ["alicante", "Huhtikuu vai toukokuu?", "Alicantessa kuukauden odotus tuo lähes kolme astetta lisää päivälämpöä. Meri lämpenee 2,5 astetta. Vertaa maaliskuuta, huhtikuuta ja toukokuuta omassa kohteessasi ja katso, milloin vesi on sinulle tarpeeksi lämmintä."],
   5: ["torrevieja", "Toukokuu vai kesäkuu?", "Torreviejassa toukokuu sopii pitkiin kävelyihin. Jos haluat uida yli 20-asteisessa vedessä, kesäkuu on parempi valinta. Meriveden keskiarvo nousee 18,3 asteesta 21,6 asteeseen."],
   6: ["alicante", "Kesäkuu vai heinäkuu?", "Alicantessa meri lämpenee kuukaudessa keskimäärin runsaat kolme astetta. Jos haluat kävellä päivällä linnalle, kesäkuu on viileämpi. Pitkiin uintiretkiin heinäkuu tarjoaa lämpimämpää vettä."],
-  9: ["alicante", "Syyskuu vai lokakuu?", "Alicantessa lokakuu sopii sinulle, jos haluat yhdistää kaupunkikävelyt ja uimisen. Päivän ylin laskee noin 25 asteeseen, mutta meri on vielä keskimäärin 22-asteista. Málagan edustalla vesi jää lokakuussa alle 20 asteen."],
+  9: ["alicante", "Syyskuu vai lokakuu?", "Alicantessa voit lokakuussa yhdistää kaupunkikävelyn ja uinnin. Päivän ylin lämpötila on keskimäärin noin 25 astetta ja merivesi vielä 22-asteista. Málagan edustalla veden lämpötila jää jo alle 20 asteen."],
 };
 export function renderMonthWindow(month) {
   const [id, title, lead] = features[month];

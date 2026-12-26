@@ -21,7 +21,7 @@ const towns=[
   ["fuengirola","Hiekkaleikkejä ja lyhyitä päiviä","Los Boliches","Etsi asunto aseman ja rannan välistä. Käykää aamupäivällä hiekalla ja palatkaa lounaaksi kotiin. Jos eläinpuisto on viikon tärkein retki, myös Fuengirolan keskustan aseman ympäristö on kätevä.",
    "C1-juna Málagan kentältä pysähtyy Los Bolichesissa ennen Fuengirolan pääteasemaa. Tarkista, kumpi on lähempänä ovea.","malagan-lentokentalta-fuengirolaan",
    "Säästä Bioparc kuivaan päivään. Pitkän sateen ajaksi vaihtoehtona on junaretki Málagaan. Junalta on vielä kävelyä satamaan, joten pidä sadevaatteet mukana."],
-  ["malaga","Museoita ja kävelyjä satamassa","Centro Alameda tai Soho","Aseman lähellä matkalaukkuja tarvitsee vetää vain lyhyt matka. Sohosta voi kävellä satamaan tai vanhaankaupunkiin. Jos iltaisin mennään aikaisin nukkumaan, kysy huonetta sisäpihan puolelta.",
+  ["malaga","Museoita ja kävelyjä satamassa","Centro Alameda tai Soho","Aseman lähellä säästyt pitkältä kävelyltä matkalaukkujen kanssa. Sohosta pääset kävellen satamaan ja vanhaankaupunkiin. Jos lapset menevät aikaisin nukkumaan, pyydä huonetta sisäpihan puolelta.",
    "Valitse C1-juna keskustan suuntaan. Jos hotelli on María Zambranon vieressä, jää pois jo ennen Centro Alamedaa.","malagan-lentokentalta-keskustaan",
    "Etsikää sataman värikäs lasikuutio ja käykää sen alla Centre Pompidoussa. Museo on yleensä kiinni tiistaisin. Alle 18-vuotiaat pääsevät maksutta."],
   ["alicante","Ranta ja vanhakaupunki samalla kävelyllä","Postiguet ja Puerta del Mar","Rantakadun päästä pääsee sekä hiekalle että keskustaan. Jos liikut rattaiden kanssa, tarkista kartalta kulku kadulta ulko-ovelle. Ylempänä Santa Cruzin kujilla on portaita.",

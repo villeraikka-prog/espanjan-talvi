@@ -13,7 +13,7 @@ export const costaBlancaArticles = [
     slug: "costa-blanca",
     title: "Costa Blancan matkaopas",
     pageTitle: "Costa Blancan matkaopas – missä majoittua ja miten liikkua?",
-    description: "Valitse tukikohta Costa Blancalta. Vertaa Alicantea, Torreviejaa ja lähikohteita rantojen, päiväretkien ja autottoman liikkumisen kannalta.",
+    description: "Missä kannattaa yöpyä, jos haluat sekä rannalle että päiväretkille ilman autoa? Vertaa Alicantea, Torreviejaa ja lähikohteita.",
     topic: "Costa Blanca",
     lede: "Yhdistä Alicantessa kaupunkiloma, ranta ja ratikkaretket. Valitse Torrevieja, jos haluat viettää päivät rannalla ja kävellä rantareiteillä.",
     quickGuide: {
@@ -53,7 +53,7 @@ export const costaBlancaArticles = [
       {
         id: "matka-aika",
         heading: "Kevään kaupunkiloma vai syksyn rantaloma?",
-        html: `<p><a href="/artikkelit/espanja-toukokuussa/">Toukokuussa</a> kannattaa aloittaa käveltävästä tukikohdasta ja pitää uinti valinnaisena. <a href="/artikkelit/espanja-syyskuussa/">Syyskuussa</a> vertaa meriveden lisäksi sadetta ja suunnittele pilviselle päivälle vaihtoehto. Jos valintasi on jo Alicante tai Torrevieja, <a href="/alicante-vai-torrevieja/">kaupunkien vertailu</a> auttaa arvioimaan majoitusalueiden ja yhteyksien eroa.</p>`,
+        html: `<p><a href="/artikkelit/espanja-toukokuussa/">Toukokuussa</a> meri voi olla vielä viileä. Valitse paikka, jossa pääset kävellen myös muualle kuin rannalle. <a href="/artikkelit/espanja-syyskuussa/">Syyskuussa</a> kannattaa verrata myös sademääriä ja miettiä, mitä teet sadepäivänä. Jos valintasi on jo Alicante tai Torrevieja, <a href="/alicante-vai-torrevieja/">kaupunkien vertailu</a> auttaa arvioimaan majoitusalueiden ja yhteyksien eroa.</p>`,
       },
     ],
   },
@@ -90,7 +90,7 @@ export const costaBlancaArticles = [
           <li><strong>Keskusta ja ranta.</strong> Aloita Mercado Centralilta ja jatka Explanadan kautta satamaan ja Postiguetille. Jos haluat Santa Bárbaran linnaan samana päivänä, tarkista erikseen ylös kulkeva hissi tai valitse kävelyreitti, jonka nousu sopii seurueelle. <a href="https://alicanteturismo.com/en/santa-barbara-castle/">Linna ja rantareitti</a> · <a href="/kohteet/alicante/#alicante-paivassa">Alicante päivässä – kolme kävelyreittiä kartalla</a></li>
           <li><strong>San Juan tai El Campello.</strong> Valitse yksi kohde niin, että rannalle jää aikaa ilman ylimääräistä vaihtoa. Selvitä paluuvuoro ennen rantapäivää ja päätä sen mukaan, syötkö rannan tuntumassa vai keskustassa. <a href="https://www.tramalacant.es/ca/consulta-horaris-i-planificador/">TRAMin reittihaku</a></li>
         </ol>
-        <p>Jos sinulla on kolmas päivä, tee Benidormin-retki omana päivänään. Jos taas yövyt San Juanissa ja haluat kaupunkiin vain kerran, tee kauppahalli, Explanada ja vanhakaupunki samalla käynnillä. <a href="/kohteet/benidorm/">Benidormin kohdeprofiili</a></p>`,
+        <p>Varaa kolmas päivä retkelle Benidormiin. Jos yövyt San Juanissa ja käyt keskustassa vain kerran, ehdit samalla tutustua kauppahalliin, Explanadaan ja vanhaankaupunkiin. <a href="/kohteet/benidorm/">Benidormin kohdeprofiili</a></p>`,
       },
       {
         id: "ennen-varausta",
@@ -134,7 +134,7 @@ export const costaBlancaArticles = [
       {
         id: "etelainen-ranta",
         heading: "Sataman pohjois- vai eteläpuolelle?",
-        html: `<p>Keskusta sopii, jos lähdet usein bussiasemalta retkille. Playa del Curalla taas pääset uimaan heti aamulla ja voit kävellä rantaa pitkin takaisin keskustaan. Monen kuukauden oleskelussa parin korttelin erokin tuntuu, kun kuljet välin kahdesti päivässä.</p>
+        html: `<p>Jos teet usein bussiretkiä, majoitu keskustaan lähelle linja-autoasemaa. Playa del Curalla taas pääset aamulla suoraan uimaan ja voit palata keskustaan rantaa pitkin. Jos jäät useaksi kuukaudeksi, kokeile kävelyreittiä ennen kuin päätät asunnosta.</p>
         <p>Eteläpuolella vaihtoehtona on <a href="https://www.comunitatvalenciana.com/es/alacant-alicante/torrevieja/playas/playa-de-los-naufragos">Playa de los Náufragos</a>. Se on Torreviejan eteläisin uimaranta. Jos käyt usein keskustassa, mittaa kävelymatka sataman ympäri. Talvella kannattaa myös selvittää, onko lähin ruokakauppa avoinna koko oleskelun ajan.</p>
         <p>Los Locosin rantakadun uudistus alkoi <a href="https://torrevieja.es/es/noticias/2026-09-23-ayuntamiento-inicia-corte-primer-tramo-obras-reurbanizacion-paseo-playa-locos">kaupungin syyskuun 2026 tiedotteen</a> mukaan vaiheittain. Kysy majoittajalta, vaikuttavatko työt kulkuun oman matkasi aikana.</p>`,
       },
@@ -142,7 +142,7 @@ export const costaBlancaArticles = [
         id: "lomapaivat",
         heading: "Miltä lomapäivä näyttää eri alueilla?",
         html: `<p><strong>Keskustassa</strong> voit yhdistää Playa del Curan ja Paseo Juan Aparicion samaan rantakävelyyn. Jos yövyt Los Locosissa, tee keskustakäynnistä oma kävelyretki ja pidä toinen päivä vapaana oman rannan lähellä.</p>
-        <p><strong>La Matassa</strong> valitse ensimmäisenä rannan sisäänkäynti ja kaikille seurueessa sopiva reitti majapaikasta sinne. Kaupungin rantalistassa La Matan pohjois- ja eteläosa ovat erillisiä. Tarkista kartalta majoituksen sijainti suhteessa siihen osuuteen, jota aiot käyttää. <a href="https://torrevieja.es/es/ciudad/lugares/playas">Torreviejan rantalista ja sijainnit</a></p>`,
+        <p><strong>La Matassa</strong> katso kartalta, onko majapaikastasi helpompi päästä rannan pohjois- vai eteläpäähän. Kaupunki esittelee ne erikseen. Tarkista, että reitti sopii koko seurueelle. <a href="https://torrevieja.es/es/ciudad/lugares/playas">Torreviejan rantalista ja sijainnit</a></p>`,
       },
       {
         id: "osoitetesti",
@@ -166,7 +166,7 @@ export const seasonalTravelArticles = [
     pageTitle: "Espanja toukokuussa – sää, merivesi ja rantaloma",
     description: "Torreviejassa päivän ylin on toukokuussa noin 24 °C ja merivesi 18 °C. Vertaa Alicanten, Málagan ja Valencian säätä ja katso, mitä kesäkuussa muuttuu.",
     topic: "Matka-aika",
-    lede: "Toukokuussa päivän ylin lämpötila on Alicantessa, Torreviejassa, Málagassa ja Valenciassa keskimäärin 23–24 °C. Meri on vielä noin 18-asteinen. Sisämaassa Murcian sääasemalla päivän ylin on 26,6 °C, eniten vertailun kahdeksasta asemasta.",
+    lede: "Toukokuussa päivän ylin lämpötila on Alicantessa, Torreviejassa, Málagassa ja Valenciassa keskimäärin 23–24 °C. Merivesi on vielä noin 18-asteista. Vertailun kahdeksasta sääasemasta lämpimin on sisämaassa Murciassa, jossa päivän ylin lämpötila on keskimäärin 26,6 °C.",
     jumps: [
       ["toukokuu-saataulukko", "Vertaa toukokuun säätä"],
       ["torrevieja-toukokuussa", "Torrevieja toukokuussa"],
@@ -214,7 +214,7 @@ export const seasonalTravelArticles = [
     pageTitle: "Espanja kesäkuussa – sää, merivesi ja parhaat rannat",
     description: "Missä Espanjassa tarkenee uida kesäkuussa? Vertaa Alicanten, Torreviejan, Málagan ja Valencian säätä ja katso, miten juhannus näkyy Alicantessa.",
     topic: "Alkukesä Manner-Espanjassa",
-    lede: "Kesäkuussa Alicantessa ja Málagassa on päivisin keskimäärin 28 astetta. Uimarin kannalta eroa on enemmän. Alicanten edustalla meri on noin 22-asteista, Málagan edustalla noin 20-asteista.",
+    lede: "Kesäkuussa päivän ylin lämpötila on sekä Alicantessa että Málagassa keskimäärin 28 astetta. Eron huomaa uidessa. Alicanten edustalla meri on noin 22-asteista ja Málagan edustalla noin 20-asteista.",
     jumps: [["kesakuu-saataulukko","Sää ja merivesi"],["rantapaiva","Rannan valinta"],["juhannus","Juhannus Alicantessa"]],
     quickGuide: {
       compareMonths: true,

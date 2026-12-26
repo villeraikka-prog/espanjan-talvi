@@ -79,7 +79,7 @@ export function holidayGuide(){
     <div class="pick-grid">${hotelIds.map(hotel).join("")}</div>
   </details>
   <details><summary>Mihin suositukset ja lämpötilat perustuvat?</summary>
-  <p>Valitsimme kuhunkin ryhmään kolme Manner-Espanjan kohdetta. Ilman vuokra-autoa suosittelemme kohteita, joissa sekä kävely että joukkoliikenne saavat oppaassa vähintään 3/5. Tarkista silti reitti omalle majoituksellesi.</p>
+  <p>Valitsimme jokaiseen ryhmään kolme kohdetta Manner-Espanjasta. Autottomalle matkalle suosittelemme paikkoja, joissa sekä kävely että joukkoliikenne saavat vähintään kolme tähteä viidestä. Tarkista vielä, miten pääset perille majapaikkaasi.</p>
   <p>Luvut ovat pitkän ajan kuukausikeskiarvoja. Päivän ylin lämpötila tulee sääasemalta ja meriveden lämpötila rannikon mittausruudusta. Asema voi olla toisessa kaupungissa. Kohdeoppaista löydät lähteet ja mittausjaksot.</p>
   <a href="/toimitusperiaatteet/">Näin arvioimme kohteita</a></details>
   <p class="pick-next"><a href="/minne-espanjaan/">Kohdevalitsin</a> · <a href="/espanja-ilman-autoa/#autottomuustesti">Viikon autottomuustesti</a> · <a href="/artikkelit/hiihtoloma-espanjassa/">Hiihtoloma lasten kanssa</a> · <a href="/artikkelit/almeria-vai-almerimar/#matkahinta">Auton vaikutus loman hintaan</a> · <a href="/alicante-vai-torrevieja/">Alicante vai Torrevieja?</a></p>

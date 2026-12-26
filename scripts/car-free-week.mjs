@@ -101,7 +101,7 @@ export const weekTest=`<section class="week-test" id="autottomuustesti" aria-lab
     <div id="wk-output" role="status" aria-atomic="true"></div>
     <p id="wk-advice"></p>
     <details><summary>Miten vertailu toimii?</summary><p>Ilman autoa lasketaan seitsemän päivän liput kerrottuna matkustajamäärällä sekä koko seurueen kenttämatkat ja taksit. Jos lippujen hinnat vaihtelevat iän mukaan, jaa päivän lippusumma matkustajamäärällä. Tarkista tulos senttien pyöristysten varalta.</p>
-    <p>Autovaihtoehdossa yksi vuokra kattaa koko seurueen ja molemmat kenttämatkat. Jos tarvitset kaksi autoa, laske molempien kulut yhteen. Lisää auton kanssa tarvittavat muut kyydit lisäkuluihin. Päiväretkien pääsyliput, lennot ja majoitus jäävät vertailun ulkopuolelle.</p></details>
+    <p>Laskuri olettaa, että koko seurue mahtuu yhteen vuokra-autoon ja käyttää sitä myös molempiin lentokenttämatkoihin. Jos tarvitsette kaksi autoa, laske niiden kulut yhteen. Merkitse muut kyydit lisäkuluihin. Vertailuun eivät sisälly pääsyliput, lennot tai majoitus.</p></details>
     <div class="wk-top"><label for="wk-mode">Vie lomabudjettiin<select id="wk-mode"><option value="foot">Autoton viikko</option><option value="car">Vuokra-auto kuluineen</option></select></label>
     <p>Valinta korvaa viikon liikkumiskulut. Kaikille lasketaan sama lipun hinta.</p></div>
     <p id="wk-notice" role="status"></p><p><a id="wk-budget" href="/budjetti/#lomabudjetti">Laske koko lomabudjetti →</a> · <a href="#vertailu">Vertaa 24 kohteen yhteyksiä ↓</a></p>

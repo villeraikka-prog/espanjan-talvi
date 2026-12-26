@@ -48,7 +48,7 @@ export const travelArticles = [
       {
         id: "kesalla",
         heading: "Kesä · rantaloma ja majoituksen viilennys",
-        html: `<p>Kesä–elokuussa valitse ensin ranta, jota haluat käyttää, ja vasta sitten majoitus. <a href="/kohteet/alicante/#majoitusalueet">Alicantessa</a> kaupungin Postiguet ja San Juanin rantavyöhyke sopivat erilaiseen lomaan. Jos matkustat lasten kanssa, tarkista kävelyreitin varjo ja helppo paluu asunnolle keskipäiväksi.</p>
+        html: `<p>Jos matkustat kesä–elokuussa, valitse ensin ranta ja sitten majoitus. <a href="/kohteet/alicante/#majoitusalueet">Alicantessa</a> Postiguet on aivan keskustan vieressä ja San Juan kauempana. Jos matkustat lasten kanssa, katso, löytyykö matkalta varjoa ja pääsettekö helposti takaisin asunnolle keskipäivän helteellä.</p>
         <p>Varmista ennen varausta, että ilmastointi on myös makuutilassa. Sijoita linnakäynti tai pitkä kävely aamuun, jos ennuste lupaa hellettä. Vielä avoimesta kohdevalinnasta kannattaa rajata vaihtoehtoja myös Pohjois-Espanjaan, jos viileämpi sää sopii lomaan paremmin.</p>`,
       },
       {
@@ -133,7 +133,7 @@ export const travelArticles = [
     slug: "costa-blanca-vai-aurinkorannikko",
     title: "Costa Blanca vai Aurinkorannikko?",
     pageTitle: "Costa Blanca vai Aurinkorannikko? Vertaa lomakohteita",
-    description: "Vertaa Costa Blancaa ja Aurinkorannikkoa rantaloman, autottoman matkan ja pidemmän oleskelun kannalta. Katso konkreettiset tukikohdat kummaltakin rannikolta.",
+    description: "Kummalla rannikolla pääset helpommin rannalle ilman autoa? Katso myös, missä kaupungeissa arki sujuu, jos jäät koko talveksi.",
     topic: "Kohteen valinta",
     lede: "Aurinkorannikolla voit yöpyä rannan tuntumassa ja kulkea junalla Málagaan tai lentoasemalle. Costa Blancalla Alicante sopii kaupunkilomaan ja ratikkaretkille, Torrevieja rantapäiviin ja kävelyille.",
     sections: [
@@ -153,12 +153,12 @@ export const travelArticles = [
         heading: "Ilman autoa reitit ratkaisevat",
         html: `<p><strong>Costa Blanca.</strong> ALC-lentoasemalta kulkevat <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">C6 Alicanten keskustaan ja erillinen bussi Torreviejaan</a>. Alicantesta voit jatkaa <a href="https://www.tramalacant.es/">TRAMilla</a> kohti El Campelloa ja Benidormia. Torreviejan suunta kannattaa suunnitella bussiyhteyksien varaan. <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Katso lentoasemareitti Torreviejaan</a> tai valitse tukikohta <a href="/artikkelit/costa-blanca/">Costa Blancan alueoppaasta</a>.</p>
         <p><strong>Aurinkorannikko.</strong> <a href="https://www.aena.es/en/malaga-costa-del-sol/getting-there/trains.html">AGP-lentoaseman C1</a> yhdistää Málagan ja Fuengirolan samaan junalinjaan. <a href="https://www.renfe.com/es/es/cercanias/cercanias-malaga/mapas">Tarkista Renfen kartalta</a>, onko oma tukikohta radan varrella. La Cala de Mijasiin voit jatkaa bussilla Fuengirolasta. Lentoasemalta kulkee busseja Marbellaan, San Pedro Alcántaraan, Esteponaan ja Nerjaan. Esteponasta voit jatkaa M-240:llä Casares Costaan, Sabinillasiin ja La Duquesaan. Rincón de la Victoriaan, Torre del Mariin ja Torrox Costaan pääset bussilla Málagasta. <a href="/artikkelit/aurinkorannikko-ilman-autoa/#kartta">Avaa Aurinkorannikon autottoman matkailijan kartta</a>.</p>
-        <p>Vertaa ensin yhtä oikeaa, ovelta ovelle ulottuvaa matkaa kumpaankin vaihtoehtoon. Lisää siihen matkatavarat, saapumisaika ja viimeinen kävelyosuus. <a href="/espanja-ilman-autoa/">Autottoman matkan oppaassa</a> on lisää tukikohtia ja päiväretkiä.</p>`,
+        <p>Katso kummaltakin rannikolta reitti lentoasemalta majapaikan ovelle. Kulkeeko bussi tai juna vielä lentosi saapuessa? Kuinka pitkän matkan joudut kävelemään laukkujen kanssa? <a href="/espanja-ilman-autoa/">Autottoman matkan oppaassa</a> on lisää tukikohtia ja päiväretkiä.</p>`,
       },
       {
         id: "vuodenajat",
         heading: "Vuodenaika ja oleskelun pituus",
-        html: `<p><strong>Keväällä ja syksyllä</strong> suunnittele rantapäivän rinnalle kävely- tai kaupunkikohde. <strong>Kesällä</strong> majoituksen etäisyys omalle rannalle ja makuuhuoneen viilennys voivat ratkaista valinnan. <a href="/artikkelit/milloin-espanjaan/">Matka-aikaopas</a> auttaa sovittamaan suunnitelman vuodenaikaan.</p>
+        html: `<p><strong>Keväällä ja syksyllä</strong> kannattaa miettiä valmiiksi kaupunkiretki viileän päivän varalle. <strong>Kesällä</strong> tarkista matka rannalle ja kysy, onko makuuhuoneessa ilmastointi. <a href="/artikkelit/milloin-espanjaan/">Matka-aikaopas</a> auttaa sovittamaan suunnitelman vuodenaikaan.</p>
         <p><strong>Talvella ja muilla pitkillä oleskeluilla</strong> vertaa kahta oikeaa asuntoa. Merkitse kartalle ruokakauppa, asema tai pysäkki ja reitti, jota kävelisit mielelläsi lähes päivittäin. Kysy talveksi lämmityksestä ja kesäksi viilennyksestä. Katso ilmastosta <a href="/kohteet/alicante/#vuodenajat">Alicanten</a> ja <a href="/kohteet/malaga/#vuodenajat">Málagan</a> kuukausitiedot. Ne kuvaavat mittausasemia, joten tarkista myös oma paikkakunta.</p>`,
       },
       {

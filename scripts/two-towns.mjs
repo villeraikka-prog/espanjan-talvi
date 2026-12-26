@@ -18,7 +18,7 @@ export const chooser = `<div id="town-choice" hidden>
   <div class="town-verdict" role="status" aria-atomic="true"></div>
   <button type="button" class="trip-action" id="clear-wishes">Tyhjennä toiveet</button>
   <details class="guide-refs"><summary>Miten suositus syntyy?</summary>
-  <p>Juna tuo Fuengirolalle yhden edun, jos liikut ilman autoa tai teet päiväretkiä. Torrevieja saa edun edullisemmasta vuokratasosta, jos etsit kuukausiasuntoa. Ilman ja meriveden lämpöä vertaamme erikseen. Lämpimämpi kohde saa edun, kun ero on vähintään yksi aste.</p>
+  <p>Jos liikut ilman autoa tai teet päiväretkiä, junayhteys puoltaa Fuengirolaa. Jos etsit asuntoa kuukaudeksi, edullisempi vuokrataso puoltaa Torreviejaa. Vertaamme ilman ja meriveden lämpötiloja erikseen. Lämpimämpi kohde saa edun, kun eroa on vähintään yksi aste.</p>
   <p>Jos edut menevät tasan, suosittelemme molempia. Lasten kanssa matkustamisesta, suomenkielisistä palveluista ja kenttämatkoista saat vinkit kumpaankin kaupunkiin. Hintalaskuri vertaa omia tarjouksiasi erikseen.</p></details>
 </div>`;
 

@@ -114,7 +114,7 @@ export const days = {
       ["Maksutta","Näkymä kahdelle rannalle","Ei pääsylippuja",
         ["Parque de Elche","Parque de Elche","Kävele palmujen alta sataman viereen ja katso pieni Mal Pasin ranta ennen nousua."],
         ["Plaza del Castillo","Plaza del Castillo","Nouse kirkon luota aukiolle. Jos et halua portaisiin, ihaile rannikkoa ylhäältä."],
-        ["Levanten ranta","Playa de Levante","Pidä lounastauko vanhassakaupungissa. Jatka sitten rantaa itään ja palaa ennen kuin pitkä kävely alkaa painaa jaloissa."],
+        ["Levanten ranta","Playa de Levante","Syö lounas vanhassakaupungissa ja jatka sitten rantaa pitkin itään. Varaa aikaa myös paluukävelyyn."],
         "Jos aurinko porottaa, tee nousu heti aamulla ja säästä rantakatu iltaan."],
       ["Lasten kanssa","Satama ja Ponienten hiekkaranta","Ei pääsylippuja",
         ["Sataman reuna","Puerto de Benidorm","Aloita veneiden katselusta. Käänny puiston suuntaan, jos haluat välttää portaat."],
