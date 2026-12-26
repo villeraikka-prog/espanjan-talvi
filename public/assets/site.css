@@ -1701,6 +1701,11 @@ body .guide-photo figcaption summary {cursor:pointer;padding:.6rem 0;min-height:
 body main .guide-photo figcaption details p {font-size:.92rem;line-height:1.55;overflow-wrap:anywhere;margin:.15rem 0 .55rem}
 body main .page-hero .guide-photo figcaption :is(p,a,summary) {color:#ebf6f0}
 body main .page-hero .guide-photo figcaption a:hover {color:#ffdc9e}
+.page-hero .page-heading > a[href="#talven-hinta"] {
+  display:inline-flex;align-items:center;min-height:44px;
+  color:#ffe0a6;font-weight:600;text-underline-offset:.2em;
+}
+.page-hero .page-heading > a[href="#talven-hinta"]:hover {color:white}
 .hire-intro {display:grid;grid-template-columns:1.12fr 1fr;gap:2rem;align-items:center;margin-bottom:1.6rem}
 .hire-intro .page-heading {min-width:0;padding:0}
 @media (max-width:850px) {
