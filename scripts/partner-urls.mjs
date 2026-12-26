@@ -1,5 +1,8 @@
 // Travelpayouts · EspanjaOpas · yksi sub_id sijoitusta kohti.
 export const links = {
+  "eo_javea_vlc": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_javea_vlc&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Fvalencia-airport-javea",
+  "eo_javea_vlccar": "https://tp.media/r?campaign_id=10&marker=770258&p=2018&sub_id=eo_javea_vlccar&trs=617588&u=https%3A%2F%2Fwww.economybookings.com%2Fcar-rental%2Feurope%2Fspain-mainland%2Fvalencia%2Fvlc",
+  "eo_javea_alccar": "https://tp.media/r?campaign_id=10&marker=770258&p=2018&sub_id=eo_javea_alccar&trs=617588&u=https%3A%2F%2Fwww.economybookings.com%2Fcar-rental%2Feurope%2Fspain-mainland%2Falicante%2Falc",
   "eo_guardamar_del_segura": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_guardamar_del_segura&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Falicante-airport-guardamar-del-segura",
   "eo_denia": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_denia&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Falicante-airport-denia",
   "eo_javea": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_javea&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Falicante-airport-javea",

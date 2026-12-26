@@ -59,9 +59,10 @@ export default {
     "Kiwi.com"
   ],
   "/kohteet/javea-xabia/": [
-    "Kiwitaxi",
     "Expedia",
     "Interhome",
+    "Kiwitaxi",
+    "EconomyBookings",
     "Kiwi.com"
   ],
   "/kohteet/calp/": [
@@ -375,9 +376,12 @@ export const events = {
   "/kohteet/denia/|Interhome|kohde-denia": ["loma-asunto","Hotelli vai loma-asunto?"],
   "/kohteet/denia/|Kiwi.com|eo_c_denia_alcair": ["lento","Vertaa kahta tulokenttää"],
   "/kohteet/denia/|Kiwi.com|eo_c_denia_vlcair": ["lento","Vertaa kahta tulokenttää"],
-  "/kohteet/javea-xabia/|Kiwitaxi|eo_javea": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
   "/kohteet/javea-xabia/|Expedia|eo-javea-xabia": ["hotelli","Hotelli vai loma-asunto?"],
   "/kohteet/javea-xabia/|Interhome|kohde-javea-xabia": ["loma-asunto","Hotelli vai loma-asunto?"],
+  "/kohteet/javea-xabia/|Kiwitaxi|eo_javea": ["kenttäkyyti","Alicante · ALC"],
+  "/kohteet/javea-xabia/|Kiwitaxi|eo_javea_vlc": ["kenttäkyyti","Valencia · VLC"],
+  "/kohteet/javea-xabia/|EconomyBookings|eo_javea_alccar": ["auto","Milloin vuokra-auto kannattaa?"],
+  "/kohteet/javea-xabia/|EconomyBookings|eo_javea_vlccar": ["auto","Milloin vuokra-auto kannattaa?"],
   "/kohteet/javea-xabia/|Kiwi.com|eo_c_javeaxabia_vlcair": ["lento","Lento ja jatkomatka Jáveaan"],
   "/kohteet/javea-xabia/|Kiwi.com|eo_c_javeaxabia_alcair": ["lento","Lento ja jatkomatka Jáveaan"],
   "/kohteet/calp/|Expedia|eo-calp": ["hotelli","Hotelli vai loma-asunto?"],

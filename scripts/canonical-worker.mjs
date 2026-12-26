@@ -1,6 +1,6 @@
 import pages, {events} from "./click-pages.mjs";
 
-async function record(request, env) {
+async function record(request, env, view = false) {
   const end = status => new Response(null,{status,headers:{
     "Cache-Control":"no-store", "X-Robots-Tag":"noindex"
   }});
@@ -16,6 +16,13 @@ async function record(request, env) {
   const legacy = fields.length === 2 && Object.hasOwn(pages,page) && pages[page].includes(partner);
   const event = fields.length === 3 && Object.hasOwn(events,body) && events[body];
   if (!legacy && !event) return end(400);
+  if (view) {
+    if (!event || partner === "internal") return end(400);
+    await env.CLICKS.prepare(
+      "INSERT INTO link_views(day,page,partner,placement,hits) VALUES(date('now'),?,?,?,1) ON CONFLICT(day,page,partner,placement) DO UPDATE SET hits=hits+1"
+    ).bind(page,partner,slot).run();
+    return end(204);
+  }
   const total = () => env.CLICKS.prepare(
     "INSERT INTO clicks(day,page,partner,hits) VALUES(date('now'),?,?,1) ON CONFLICT(day,page,partner) DO UPDATE SET hits=hits+1"
   ).bind(page,partner);
@@ -35,6 +42,7 @@ async function record(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/mittaus/nakyma") return record(request, env, true);
     if (url.pathname === "/mittaus/linkki") return record(request, env);
     if (url.pathname === "/meriveden-lampotila-espanjassa/" && ["GET","HEAD"].includes(request.method)) {
       const params = url.searchParams;

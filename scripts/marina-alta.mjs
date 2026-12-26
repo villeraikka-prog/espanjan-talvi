@@ -1,3 +1,4 @@
+import {shore,plans,airports} from "./javea.mjs";
 const comparison = "javea-vai-denia";
 const coast = "/artikkelit/costa-blanca/#kartta-";
 const carrio = '<a href="https://www.autocarescarrio.es/horarios">Carrión linja 2 ja liikennöintikalenteri</a>';
@@ -17,12 +18,12 @@ function walk(from,to,label,length,mins) {
 
 export const marinaGuides = {
   "javea-xabia": {
-    title:"Jávea eli Xàbia – rannat, nähtävyydet ja majoitus | Espanjaopas",
-    description:"Majoitu Jávean vanhaankaupunkiin, satamaan tai Arenalille. Katso kävelymatkat, korkeuserot, hiekkaranta ja retki Cap de Sant Antonin näköalapaikalle.",
+    title:"Jávea (Xàbia), Espanja – rannat, nähtävyydet ja majoitus",
+    description:"Missä Jáveassa kannattaa yöpyä? Vertaa viittä rantaa, kävelymatkoja ja nähtävyyksiä. Laske kyydin hinta Alicanten tai Valencian lentoasemalta.",
     introduction:"Jávea ja Xàbia ovat saman kaupungin espanjan- ja valenciankieliset nimet. Jos haluat uida hiekkarannalla joka päivä, valitse Arenal. Satamassa meri on yhtä lähellä, mutta La Gravan rannalla jalkojen alla on pyöreitä kiviä.",
-    links:'<a class="profile-link" href="#kavelymatkat">Kävelymatkat</a><a href="#nahtavyydet">Nähtävyydet</a>',
+    links:'<a class="profile-link" href="#rannat">Vertaa rantoja</a><a href="#kavelymatkat">Kävelymatkat</a><a href="#nahtavyydet">Päivä Jáveassa</a><a href="#kolme-paivaa">Kolme päivää</a><a href="#kyytivertailu">Laske kyydin hinta</a>',
     html:`<section class="mn-walk" id="kavelymatkat" aria-labelledby="xabia-title">
-      <div><p class="eyebrow">Jávea ilman autoa</p><h2 id="xabia-title">Vanhakaupunki, satama vai Arenal?</h2>
+      <div><p class="eyebrow">Jávea ilman autoa</p><h2 id="xabia-title">Kauanko rannalle kävelee?</h2>
       <p>Sant Bertomeun kirkolta on noin kaksi kilometriä satamakaupunginosaan. Vanhakaupunki on noin 55 metriä La Gravan rantaa ylempänä. Helteellä kannattaa käydä vanhassakaupungissa ensin ja kävellä alamäkeen merelle.</p>
       <a href="${coast}javea-xabia">Katso kaikki kolme aluetta ja bussiasema kartalla →</a></div>
       <div><h3>Kävellen yhteen suuntaan</h3><ul>
@@ -31,14 +32,15 @@ export const marinaGuides = {
       ${walk("old","arenal","Sant Bertomeu – Arenal suoraan",beachKm.javea,50)}
       </ul><p class="small-note">Reitit avautuvat Google Mapsissa. Sataman kautta matkaa Arenalille tulee noin 4,3 km.</p></div>
     </section>
-    <section class="mn-day" id="nahtavyydet" aria-labelledby="xabia-day"><h2 id="xabia-day">Jávean nähtävyydet ja rannat</h2>
+    ${shore}
+    <section class="mn-day" id="nahtavyydet" aria-labelledby="xabia-day"><h2 id="xabia-day">Jávean nähtävyydet päivässä</h2>
       <div><article><h3>Aamu kauppahallilla</h3><p>Aloita Sant Bertomeun kirkolta ja poikkea viereiseen kauppahalliin sen aukioloaikana. Jos saavut <a href="${coast}javea-xabia-bussiasema">Xàbian bussiasemalle</a>, kirkolle on noin puoli kilometriä ylämäkeen.</p></article>
       <article><h3>Lounas satamassa</h3><p>Suuntaa Duanes de la Marin kalastajakortteleihin ja kävele La Gravan rantaa pitkin. Jos jatkat Arenalille, matkalla on kivikkoinen Primer Muntanyar. Hiekkaranta alkaa vasta perillä.</p></article>
       <article><h3>Näköala majakan vierestä</h3><p>Varaa Cap de Sant Antonin näköalapaikalle oma retki. Majakka näkyy sataman yläpuolella, mutta rantakatu ei vie sinne. <a href="${hike}">Katso sataman ja majakan välinen polku</a> Dénian reittikuvauksesta, joka kulkee vastakkaiseen suuntaan.</p></article></div>
-      <p><strong>Entä Portitxolin poukama?</strong> Cala de la Barraca ja Cala de Portitxol tarkoittavat samaa kivikkorantaa. Kävelypolku alas lähtee Cruz del Portitxolin näköalapaikalta. Kesäisin kaupunki rajoittaa pääsyä poukamaan. <a href="https://www.comunitatvalenciana.com/es/alacant-alicante/xabia-javea/playas/cala-de-la-barraca-o-cala-de-portitxol">Katso Portitxolin saapumisohjeet</a>.</p>
+
       <p><strong>Paluumatka Arenalilta.</strong> Tarkista <a href="https://www.denibus.es/lineas-regulares/">Jávean paikallisbussin aikataulu</a> ennen rannalle lähtöä. Jos jatkat Déniaan, tarkista erikseen ${carrio}.</p>
       <p class="small-note">${checked} Korkeusero on arvio <a href="https://open-meteo.com/en/docs/elevation-api">Open-Meteon maastomallista</a>. <a href="https://www.xabia.org/bd/archivos/archivo1270.pdf">Jávean rannat ja näköalapaikat (PDF)</a>.</p>
-    </section>`,
+    </section>${plans}${airports}`,
   },
   denia: {
     title:"Dénia, Espanja – linna, rannat ja päiväretki | Espanjaopas",
@@ -94,7 +96,7 @@ export const marinaPair = {
   walkPlanner:beachWalks(),
   question:"Voiko toisessa kaupungissa käydä päiväseltään?",
   story:`Kyllä. Jos lähdet Jávean Arenalilta, varaa ensin aikaa matkaan Xàbian bussiasemalle. Tarkista ${carrio} molempiin suuntiin. Katso myös <a href="${coast}denia-bussiasema">Dénian bussiaseman sijainti</a> ennen paluuta.`,
-  tip:`Jos haluat patikoida, <a href="${hike}">Les Rotesin päästä Jávean satamaan</a> on 8,8 km yhteen suuntaan. Kaupungin arvion mukaan kävelyyn menee vajaat kolme tuntia. Pääset lähtöpaikalle Déniasta L4-bussilla. Varaa aikaa myös taukoihin ja kävelyyn satamasta paluubussille.`,
+  tip:`<a href="/kohteet/javea-xabia/#rannat">Vertaa Jávean viittä rantaa</a>. Jos haluat patikoida, <a href="${hike}">Les Rotesin päästä Jávean satamaan</a> on 8,8 km yhteen suuntaan. Kaupungin arvion mukaan kävelyyn menee vajaat kolme tuntia. Pääset lähtöpaikalle Déniasta L4-bussilla. Varaa aikaa myös taukoihin ja kävelyyn satamasta paluubussille.`,
   note:"Dénian ilman lämpötilat ja sateet perustuvat Valencian, Jávean Alicanten sääasemaan. Pieniä eroja ei kannata käyttää kohdevalinnan perusteena. Merilämpötilat perustuvat samaan merialueen havaintoruutuun. Lukema ei kerro yksittäisen poukaman veden lämpötilaa.",
   route:["costa-blanca/#kartta-javea-xabia-bussiasema","Xàbian bussiasema kartalla"],related:"costa-blanca-vai-costa-calida",
 };

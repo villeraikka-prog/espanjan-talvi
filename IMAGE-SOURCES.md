@@ -239,3 +239,7 @@ Käyttöoikeus perustuu kunkin tiedostosivun alla yksilöityyn Creative Commons 
 - Sivu [/artikkelit/autonvuokraus-espanjassa/](https://espanjaopas.fi/artikkelit/autonvuokraus-espanjassa/)
 - Jelger Groeneveld · [A-7 highway Nueva Andalucia (48781744067).jpg](https://commons.wikimedia.org/wiki/File:A-7_highway_Nueva_Andalucia_%2848781744067%29.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
 - Tiedostot `public/assets/opas-a7.jpg` ja `public/assets/opas-a7-700.jpg` sekä niiden WebP- ja AVIF-versiot.
+
+## Granadella, Jávea · 26.12.2026
+
+[Diego Delso, delso.photo](https://delso.photo/) · [Cala de la Granadella, Jávea, España, 2014-07-01, DD 29-33 PAN.jpg](https://commons.wikimedia.org/wiki/File:Cala_de_la_Granadella,_Jávea,_España,_2014-07-01,_DD_29-33_PAN.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Wikimedia Commonsin 960 ja 1920 pikselin JPEG-versiot public/assets/granadella-*.jpg. Näkyvä rajaus CSS:llä, sama lisenssi. Ei somejakokuva.

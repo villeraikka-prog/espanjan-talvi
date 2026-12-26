@@ -39,6 +39,10 @@ if (document.querySelector("main") && document.querySelector('link[rel="canonica
 function countPartner(event) {
   if (!event.isTrusted || event.defaultPrevented || (event.type === "auxclick" && event.button !== 1)) return;
   const link = event.target.closest?.('a[rel~="sponsored"], a[data-next]');
+  const key = placementKey(link);
+  if (key) sendCount("/mittaus/linkki",key);
+}
+function placementKey(link) {
   if (!link || navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
   const names = /Interhome|Expedia|Tiqets|Kiwitaxi|Radical Storage|EconomyBookings|Campcation|Peruutetut Lennot|Auto Europe|BikesBooking|WeGoTrip|Kiwi\.com/;
   const next = link.dataset.next;
@@ -50,14 +54,64 @@ function countPartner(event) {
   const slot = next || (link.closest("#loma-offers") ? "lomamajoitus" : path === "/budjetti/" && !link.closest("#lomabudjetti") ? "budjetti" :
     params.get("sub_id") || params.get("sid") || params.get("r") || "link");
   if (!/^[a-zA-Z0-9._-]{1,90}$/.test(slot)) return;
-  fetch("/mittaus/linkki", {
+  return [path,partner,slot].join("|");
+}
+function sendCount(endpoint,key) {
+  fetch(endpoint, {
     method:"POST", credentials:"omit", keepalive:true, referrerPolicy:"no-referrer",
-    body:[path,partner,slot].join("|")
+    body:key
   }).catch(()=>{});
 }
 document.addEventListener("click", countPartner);
 document.addEventListener("auxclick", countPartner);
 
+
+// Count each placement once per document after one continuous second in a visible tab.
+if ("IntersectionObserver" in window && !navigator.globalPrivacyControl && navigator.doNotTrack !== "1") {
+  const seen = new Set();
+  const timers = new Map();
+  const selector = 'a[rel~="sponsored"]';
+  function cancel(link) {
+    clearTimeout(timers.get(link));
+    timers.delete(link);
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const {target:link,intersectionRatio} of entries) {
+      cancel(link);
+      if (intersectionRatio < .5 || document.hidden) continue;
+      const key = placementKey(link);
+      if (!key || seen.has(key)) continue;
+      timers.set(link, setTimeout(() => {
+        timers.delete(link);
+        if (!link.isConnected || document.hidden || key !== placementKey(link) || seen.has(key)) return;
+        seen.add(key);
+        sendCount("/mittaus/nakyma",key);
+      },1000));
+    }
+  },{threshold:.5});
+  const observe = node => {
+    if (node.nodeType!==1) return;
+    if (node.matches(selector)) observer.observe(node);
+    node.querySelectorAll(selector).forEach(link=>observer.observe(link));
+  };
+  new MutationObserver(records=>{
+    for (const change of records) {
+      if (change.type==="attributes") {
+        cancel(change.target);
+        observer.unobserve(change.target);
+        observe(change.target);
+      } else {
+        for (const node of change.addedNodes) observe(node);
+      }
+    }
+  }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["href","rel"]});
+  document.addEventListener("visibilitychange",()=>{
+    observer.disconnect();
+    for (const link of timers.keys()) cancel(link);
+    if (!document.hidden) observe(document.body);
+  });
+  observe(document.body);
+}
 
 // Only show scroll guidance for tables that actually overflow.
 if ("ResizeObserver" in window) {

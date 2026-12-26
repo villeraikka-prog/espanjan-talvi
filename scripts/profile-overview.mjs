@@ -41,7 +41,7 @@ const visits={
   alicante:"paivaohjelma",malaga:"paivaohjelma",fuengirola:"paivaohjelma",valencia:"paivaohjelma",cartagena:"paivaohjelma",
   benidorm:"paivaohjelma",aguilas:"rannat",denia:"linna","puerto-de-mazarron":"rannat",
   almeria:"kaupunkipaiva",almerimar:"satamakavely",cadiz:"cadiz-paivassa",murcia:"murcia-paivassa",
-  "san-pedro-del-pinatar":"nahtavyydet","javea-xabia":"nahtavyydet",torrevieja:"suolajarvi","la-manga-del-mar-menor":"mar-menor"
+  "san-pedro-del-pinatar":"nahtavyydet","javea-xabia":"rannat",torrevieja:"suolajarvi","la-manga-del-mar-menor":"mar-menor"
 };
 export function overview(record, map, assessments, first) {
   const {id,name}=record;
@@ -80,6 +80,7 @@ export function costs(id) {
 }
 // Keep the first three jumps visible on phones. Retain the other options in the contents menu.
 const localShortcuts = {
+  "javea-xabia": ["lentokentalta","Kentältä perille"],
   cartagena: ["cartagena-paivassa", "Paluu laivalle"],
   alicante: ["alicante-paivassa", "Reitit kartalla"],
   "los-alcazares": ["hyvat-ja-huonot-puolet", "Plussat ja miinukset"],

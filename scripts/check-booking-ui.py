@@ -22,6 +22,8 @@ def check(page, base):
         if route.request.url == base + "/mittaus/linkki":
             hits.append(route.request.post_data)
             route.fulfill(status=204)
+        elif route.request.url == base + "/mittaus/nakyma":
+            route.fulfill(status=204)
         elif route.request.url.startswith(base + "/"):
             route.continue_()
         else:

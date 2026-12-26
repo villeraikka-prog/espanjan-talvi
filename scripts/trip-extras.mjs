@@ -330,7 +330,7 @@ const guides = {
   "/kohteet/javea-xabia/": [
     "liikkuminen",
     "Lento ja jatkomatka Jáveaan",
-    "Katso, kummalta kentältä pääset majoitukseen samana iltana. Jos vaihdat konetta, tarkista, kuuluvatko lennot samaan varaukseen ja kuka vastaa vaihdosta.",
+    "Vertaa lentojen saapumisaikoja ja paluulennon lähtöaikoja. Aikainen aamulento voi vaatia yöpymisen kentän lähellä.",
     {
       "eo_c_javeaxabia_vlcair": "Helsingistä Valenciaan",
       "eo_c_javeaxabia_alcair": "Helsingistä Alicanteen"

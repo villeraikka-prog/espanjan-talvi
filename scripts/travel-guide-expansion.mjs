@@ -47,6 +47,7 @@ export const costaBlancaArticles = [
         heading: "Kun etsit toisenlaista rantaa tai tukikohtaa",
         html: `<p><a href="/kohteet/orihuela-costa/">Orihuela Costalla</a> tarkista ensin, kuljetko samalta osoitteelta helposti rannalle ja iltaostoksille. Rannikon asuinalueilla nämä voivat olla eri suunnissa. Pidempää oleskelua varten vertaile asuntoa ja arjen reittejä yhdessä.</p>
         <p>Pohjoisempana <a href="/kohteet/calp/">Calp</a> sopii rannan ja Peñón de Ifachin maisemista kiinnostuneelle. <a href="/kohteet/javea-xabia/">Jáveassa</a> vanhakaupunki, satama ja Arenal ovat eri tukikohtia. <a href="/kohteet/denia/">Déniassa</a> voit yhdistää sataman ja keskustan. <a href="/artikkelit/javea-vai-denia/#rantamatka">Vertaa Jávean ja Dénian kävelymatkoja hiekkarannalle</a>.</p>
+        <p>Jos suuntaat Jáveaan, <a href="/kohteet/javea-xabia/#lentokentalta">vertaa jatkoyhteyksiä Alicanten ja Valencian lentoasemilta</a>.</p>
         <p>Katso pysäkit ja majoitusalueet kartalta. <a href="#kartta-denia">Dénia</a> · <a href="#kartta-javea-xabia">Jávea</a> · <a href="#kartta-calp">Calp</a> · <a href="#kartta-orihuela-costa">Orihuela Costa</a></p>
         <p>Kun olet rajannut tukikohdan, etsi loma-asuntoja omille päivillesi ja vertaa sijainteja yllä olevaan karttaan. ${renderInterhomeLink("costa-blanca", "costa-blanca-opas")}.</p>`,
       },

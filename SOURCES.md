@@ -248,3 +248,7 @@ Uusia lähteitä aluevalintoihin ja matka-ajankohtaan
 
 ## Hintavertailu 23.12.2026
 Alicanten esimerkit [Lunzar Bar](https://lunzarbar.com/es/carta) ja [Harry’s](https://www.harryscoffee.es/carta.html). Aamiainen 4,20 €, salaatti 11,50 € ja 0,5 litraa vettä 2 €. Tarkista ruokalistat ennen seuraavaa hintapäivitystä. Suomen vertailuhinta on käyttäjän kuitti tai MAPA-korin arvio Eurostatin vuoden 2025 elintarvikeindeksien suhteella 105,7 / 94,9. Majoitus ja paikallismatkat ovat käyttäjän vaihdettavia esimerkkikuluja.
+
+## Jávea 26.12.2026
+
+Rantojen lähteet (Comunitat Valenciana) on linkitetty kunkin rannan kohdalta scripts/javea.mjs:ssä. [Beniconnect](https://www.beniconnect.com/en/shuttle-airport-transfer/alicante-airport-alc/javea/costa-shuttle-connect/) näyttää lähtöhinnan 29,50 €/henkilö, pysäkit ja noin tunnin ajoajan. [Aena](https://www.aena.es/es/valencia/como-llegar/metro.html) ja [Alsa](https://www.alsa.es/es/ruta/valencia-javea) ilmoittavat metrolinjat sekä eri asemien bussivuorot. Kolme tuntia koskee esimerkkiä klo 8–11 linja-autoasemalta. Tarkista hinnat ja kesärajoitukset uudelleen ennen kautta.

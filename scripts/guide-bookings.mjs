@@ -6,7 +6,7 @@ import { links } from "./partner-urls.mjs";
 const transfers = {
   "guardamar-del-segura":["guardamar_del_segura","Guardamar del Seguraan","Jos majoitut keskustan ulkopuolella, vertaa suoraa kyytiä bussimatkaan ja viimeiseen taksiosuuteen."],
   denia:["denia","Déniaan","Vertaa Alicanten ja Valencian lentoasemien yhteyksiä ennen lentojen varaamista. Alla oleva haku lähtee Alicantesta."],
-  "javea-xabia":["javea","Jáveaan","Ilmoita, onko määränpää vanhakaupunki, satama vai Arenal. Tarkista hinta majoituksen osoitteeseen asti."],
+
   "los-alcazares":["los_alcazares","Los Alcázaresiin","Syötä määränpääksi hotellin katuosoite. Tarkista, sisältyvätkö mahdolliset turvaistuimet koko seurueen hintaan."],
   "san-pedro-del-pinatar":["san_pedro_del_pinatar","San Pedro del Pinatariin","Jos yövyt Lo Pagánissa, tarkista, että tarjous kattaa matkan rantaan asti."],
   "la-manga-del-mar-menor":["la_manga","La Mangaan","Tarkista majoituksen kilometrimerkki. Niemen alkuun laskettu hinta ei välttämättä päde pohjoiskärkeen."],

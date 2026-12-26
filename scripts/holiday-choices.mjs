@@ -250,9 +250,9 @@ const areas = {
     ["Marineta Cassiana","Sataman eteläpuoli houkuttelee, jos suuntaat aamuisin kohti Les Rotesia. Mittaa iltakävely takaisin keskustasta.","marineta-cassiana"],
   ],
   "javea-xabia":[
-    ["Vanhakaupunki","Valitse historiallinen keskusta kauppahallin ja kujien vuoksi. Rannalle ja erityisesti takaisin ylämäkeen kannattaa suunnitella kyyti.","vanhakaupunki"],
-    ["Satama ja La Grava","Satamasta voi aloittaa aamun veden äärellä. La Grava on kivikkoinen, joten hiekkarantaa etsivälle Arenal on osuvampi.","satama-la-grava"],
-    ["Arenal","Hiekkarannan lähellä viihdyt, jos päivä kuluu rannalla ja rantakadulla. Katso talvella ruokakauppa ja vuorot vanhaankaupunkiin.","arenal"],
+    ["Vanhakaupunki","Jos jäät talveksi, kauppahallin lähellä voit käydä ostoksilla jalan. La Gravan rannalle kävelet noin puolessa tunnissa. Paluumatka on ylämäkeä.","vanhakaupunki"],
+    ["Satama ja La Grava","Valitse satama, jos haluat uida ennen aamiaista ja syödä illalla rantakadulla. La Gravalla on kiviä. Arenalin hiekkarannalle kävelet noin 35 minuutissa.","satama-la-grava"],
+    ["Arenal","Pienten lasten kanssa lyhyt matka hiekalta päiväunille helpottaa arkea. Jos et vuokraa autoa, tarkista myös reitti lähikauppaan ja viimeinen bussi vanhastakaupungista.","arenal"],
   ],
   calp:[
     ["Vanhakaupunki","Kujat ja illallispaikat ovat lähellä. Ennen varausta selvitä, paljonko rannalta palatessa pitää nousta.","vanhakaupunki"],

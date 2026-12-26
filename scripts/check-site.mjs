@@ -972,7 +972,7 @@ assert.equal(sitemapUrls.length, canonicalRoutes.size, "Sitemap must contain eve
 assert.deepEqual([...sitemapUrls].sort(), [...canonicalRoutes].sort(), "Sitemap URLs must exactly match the indexable pages' canonical URLs");
 const workerSettings = JSON.parse(readFileSync(path.join(publicRoot,"../wrangler.jsonc"),"utf8"));
 assert.equal(workerSettings.workers_dev,false);
-assert.deepEqual(workerSettings.assets.run_worker_first,["/meriveden-lampotila-espanjassa/","/mittaus/linkki"]);
+assert.deepEqual(workerSettings.assets.run_worker_first,["/meriveden-lampotila-espanjassa/","/mittaus/linkki","/mittaus/nakyma"]);
 const { default: worker } = await import("./canonical-worker.mjs");
 {
   const log = [];

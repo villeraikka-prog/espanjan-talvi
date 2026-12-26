@@ -68,7 +68,7 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
       assert.equal(q.get("marker"),"770258");
       assert.ok(q.get("campaign_id") && q.get("p") && dest);
       if (partner==="Kiwitaxi") assert.match(dest,/^https:\/\/kiwitaxi\.com\/(en|es)\/spain\/[a-z-]+$/);
-      if (partner==="EconomyBookings") assert.match(dest,/^https:\/\/www\.economybookings\.com\/car-rental\/europe\/spain-mainland(\/[a-z-]+)?$/);
+      if (partner==="EconomyBookings") assert.match(dest,/^https:\/\/www\.economybookings\.com\/car-rental\/europe\/spain-mainland(\/[a-z-]+|\/alicante\/alc|\/valencia\/vlc)?$/);
     }
     const slot = q.get("sub_id") || q.get("sid") || q.get("r") || "link";
     const headings = html.slice(0,match.index).matchAll(/<h[123]\b[^>]*>([\s\S]*?)<\/h[123]>/g);

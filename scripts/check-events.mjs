@@ -8,13 +8,14 @@ import { events } from "./click-pages.mjs";
 const db = new DatabaseSync(":memory:");
 db.exec("CREATE TABLE clicks(day TEXT, page TEXT, partner TEXT, hits INTEGER, PRIMARY KEY(day,page,partner)) WITHOUT ROWID");
 db.exec(readFileSync(new URL("./link-events.sql",import.meta.url),"utf8"));
+db.exec(readFileSync(new URL("./link-views.sql",import.meta.url),"utf8"));
 const CLICKS = {
   prepare: sql => ({ bind: (...args) => ({ run: () => db.prepare(sql).run(...args) }) }),
   batch: statements => statements.map(statement=>statement.run())
 };
 const origin = "https://espanjaopas.fi";
-async function send(body,extra={}) {
-  const request = new Request(origin+"/mittaus/linkki",{method:"POST",body,headers:{
+async function send(body,extra={},endpoint="linkki") {
+  const request = new Request(origin+"/mittaus/"+endpoint,{method:"POST",body,headers:{
     Origin:origin,"Sec-Fetch-Site":"same-origin","Content-Length":String(Buffer.byteLength(body)),...extra
   }});
   return (await worker.fetch(request,{CLICKS})).status;
@@ -29,6 +30,15 @@ assert.equal(await send(sample,{DNT:"1"}),204);
 assert.equal(await send(sample.replace("week_2","week_3")),400);
 assert.equal(await send(sample+"|extra"),400);
 assert.equal(await send(sample.replace("Kiwi.com","Expedia")),400);
+for(const key of Object.keys(events)) {
+  assert.equal(await send(key,{},"nakyma"),key.includes("|internal|") ? 400 : 204);
+}
+assert.equal(await send(sample,{DNT:"1"},"nakyma"),204);
+assert.equal(await send(sample,{"Sec-GPC":"1"},"nakyma"),204);
+assert.equal(await send(sample,{Origin:"https://example.org"},"nakyma"),403);
+assert.equal(await send(sample+"|extra",{},"nakyma"),400);
+assert.equal(await send(sample.split("|").slice(0,2).join("|"),{},"nakyma"),400);
+assert.equal(db.prepare("SELECT sum(hits) AS n FROM link_views").get().n,Object.keys(events).filter(k=>!k.includes("|internal|")).length);
 const details=db.prepare("SELECT * FROM link_events").all();
 assert.equal(details.length,Object.keys(events).length);
 let total=0;
