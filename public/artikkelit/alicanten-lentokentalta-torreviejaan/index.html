@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Alicanten lentokentältä Torreviejaan – bussi ja taksin hinta | Espanjaopas</title>
-    <meta name="description" content="L40-bussilla pääset Torreviejan keskustaan noin tunnissa. Taksin hinta-arvio on päivällä 72 € ja yöllä 79 € autolta. Laske hinta omalle seurueellesi.">
+    <meta name="description" content="L40-bussilla pääset Torreviejan keskustaan noin tunnissa. Taksin hinta-arvio on päivällä 72 € ja yöllä 79 € autolta. Vertaa hintoja majoituksen ovelle asti.">
     <link rel="canonical" href="https://espanjaopas.fi/artikkelit/alicanten-lentokentalta-torreviejaan/">
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
     <meta property="og:site_name" content="Espanjaopas">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Alicanten lentokentältä Torreviejaan – bussi ja taksin hinta | Espanjaopas">
-    <meta property="og:description" content="L40-bussilla pääset Torreviejan keskustaan noin tunnissa. Taksin hinta-arvio on päivällä 72 € ja yöllä 79 € autolta. Laske hinta omalle seurueellesi.">
+    <meta property="og:description" content="L40-bussilla pääset Torreviejan keskustaan noin tunnissa. Taksin hinta-arvio on päivällä 72 € ja yöllä 79 € autolta. Vertaa hintoja majoituksen ovelle asti.">
     <meta property="og:url" content="https://espanjaopas.fi/artikkelit/alicanten-lentokentalta-torreviejaan/">
 <meta property="og:image" content="https://espanjaopas.fi/assets/opas-alc-terminaali.jpg">
 <meta property="og:image:alt" content="Alicanten lentoaseman kaareva katto ja lasijulkisivu">
@@ -20,7 +20,7 @@
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3417bf6e12fa4f4cb95039eddd2e5af8"}'></script>
     <!-- End Cloudflare Web Analytics -->
-<!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/artikkelit/alicanten-lentokentalta-torreviejaan/#webpage","url":"https://espanjaopas.fi/artikkelit/alicanten-lentokentalta-torreviejaan/","name":"Alicanten lentokentältä Torreviejaan – bussi ja taksin hinta","inLanguage":"fi","dateModified":"2026-12-23","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
+<!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/artikkelit/alicanten-lentokentalta-torreviejaan/#webpage","url":"https://espanjaopas.fi/artikkelit/alicanten-lentokentalta-torreviejaan/","name":"Alicanten lentokentältä Torreviejaan – bussi ja taksin hinta","inLanguage":"fi","dateModified":"2026-12-26","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
 </head>
   <body>
     <a class="skip-link" href="#sisalto">Siirry sisältöön</a><header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio"><a href="/">Vertaa</a><a href="/kohteet/">Kohteet</a><a href="/artikkelit/" aria-current="page">Oppaat</a><a href="/vuokraus/">Vuokraus</a><a href="/budjetti/">Laske budjetti</a><a href="/elinkustannukset/">Vertaa hintoja</a><a href="/palvelut-ja-linkit/">Palvelut ja linkit</a></nav></header>
@@ -59,9 +59,15 @@
 </div>
     <div id="fare-inputs" hidden>
       <h3 id="fare-area"></h3><p id="fare-note"></p>
+      <div class="ride-party" role="group" aria-label="Valitse matkustajamäärä" data-party="fare">
+  <button type="button" data-size="1">Yksin</button>
+  <button type="button" data-size="2">Kahdestaan</button>
+  <button type="button" data-size="4">Perhe (2 + 2)</button>
+</div>
+      <label for="fare-group" class="ride-check"><input type="checkbox" id="fare-group"> Annan kaikkien L40-lippujen yhteishinnan</label>
       <div class="fare-fields">
         <div><label for="fare-people">Matkustajia</label><select id="fare-people"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
-        <div><label for="fare-ticket">L40-lippu €/hlö</label><input id="fare-ticket" inputmode="decimal" value="7" aria-describedby="fare-help"></div>
+        <div><label id="fare-label" for="fare-ticket">L40-lippu €/hlö</label><input id="fare-ticket" inputmode="decimal" value="7" aria-describedby="fare-help"></div>
         <div><label for="fare-onward">Jatkomatka yhteensä €</label><input id="fare-onward" inputmode="decimal" value="0" aria-describedby="fare-help"></div>
         <div><label for="fare-time">Taksi kentältä</label><select id="fare-time"><option value="day">Päivä klo 7–21</option><option value="night">Yö klo 21–7</option></select></div>
         <div><label for="fare-quote">Oma kyytitarjous €</label><input id="fare-quote" inputmode="decimal" placeholder="Valinnainen" aria-describedby="fare-help"></div>
@@ -77,6 +83,9 @@
       <p id="fare-verdict">Ennakkokyyti on koko seurueelle 46,00 € kalliimpi kuin bussi jatkokyyteineen.</p>
     </div>
     <p class="fare-sources">Hintaesimerkit tarkistettu 21.12.2026 · <a href="#bussilla">L40-bussilippu</a> · <a href="#taksi">Taksin ja ennakkokyydin hinnat</a>. Varmista hinta omalle osoitteellesi ennen varausta.</p>
+    <details class="ride-bags"><summary>Lastenistuimet, rattaat ja isot laukut</summary>
+  <p>Laske lapset mukaan auton paikkamäärään. Ilmoita kuljettajalle lasten pituudet ja painot ja varmista istuinten saatavuus ja hinta. Kerro myös, montako laukkua ja millaiset rattaat mukaan tulee.</p>
+  <p>Jos kävelisit asemalta, katso reitti majoituksen ovelle asti. Jyrkkä mäki tai portaat voivat tehdä lyhyestäkin matkasta raskaan. Kokeile silloin laskurissa myös taksia viimeiselle osuudelle.</p></details>
     <div id="area-rides" hidden>
   <h3>Suora kyyti ilman vaihtoa</h3>
   <p id="ride-note"></p>
@@ -126,8 +135,8 @@
       <p role="status" aria-atomic="true" id="air-ready"></p>
     </div>
   </div>
-    <p>Jos et ehdi vuoroon, tarkista seuraava vuoro ja sovi majoittajan kanssa avainten noudosta. Vertaa suoran kyydin hintaa koko seurueen lippuihin ja jatkokyytiin.</p>
-    <a class="profile-link" href="/espanja-ilman-autoa/?reitti=torrevieja#kuljetusvertailu">Vertaa meno-paluun hintoja →</a>
+    <p>Jos saavut viimeisen vuoron jälkeen, sovi avainten noudosta etukäteen. Kysy kuljettajalta, kuinka pitkään hän odottaa lennon viivästyessä ja mitä lisäaika maksaa.</p>
+    <a href="#kuljetuslaskuri">Laske hinta perille asti →</a>
         </section>
         <section id="asemalta-majoitukseen"><h2>Torreviejan bussiasemalta majoitukseen</h2>
           <p>Kaupungin ilmoittama jalankulkijoiden sisäänkäynti on <strong>Calle del Mar 40</strong>. Bussien sisäänajo on Calle Antonio Machadon puolella. <a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Mar+40%2C+Torrevieja">Avaa sisäänkäynti kartalla</a> ja katso <a href="/artikkelit/costa-blanca/#kartta-torrevieja-bussiasema">matka asemalta rannoille</a>. <a href="https://torrevieja.es/es/otros-lugares-interes/estacion-autobuses-torrevieja">Kaupungin asematiedoissa</a> mainitaan myös taksitolppa.</p>
@@ -145,7 +154,7 @@
         <p><strong>Ehditkö aamulennolle?</strong> Jos sinun pitää olla kentällä klo 7, joulukuun esimerkkiaikataulun ensimmäinen arkibussi klo 6.30 ei ehdi perille ajoissa. Viikonloppuna ensimmäinen lähtö oli vasta klo 7. Tarkista oman vuorosi saapumisaika ja vertaa sitä lentoyhtiön ohjeeseen. Varaa tarvittaessa suora kyyti jo edellisiltana.</p>
         <p><strong>Tarvitsetko kyydin bussiasemalle?</strong> <a href="https://costazul.net/taxi-autobus-aeropuerto/">Costa Azulin Taxi-connect</a> on tarjolla vain kentälle päin, kun ostat bussilipun vähintään 48 tuntia etukäteen. Nouto keskustasta maksaa 10 € ja reuna-alueilta 16 €. Viikonloppuisin, pyhinä ja klo 22–6 hintoihin lisätään 10 %. Varmista noutoalue ja varausvahvistus ennen lähtöä.</p>
         <p><a href="/kohteet/torrevieja/">Torreviejan kohdeopas</a> · <a href="/espanja-ilman-autoa/?kohde=torrevieja#autottomuustesti">Laske viikon liikkumiskulut Torreviejassa</a> · <a href="/budjetti/?kohde=torrevieja#budget-form">Laske Torreviejan kuukausibudjetti</a></p>
-        <p>Jos lentosi viivästyi tai peruuntui, voit hakea korvausta suoraan lentoyhtiöltä. Jos käytät välityspalvelua, tarkista sen palkkio ensin. <a href="https://addrevenue.io/t?a=984862&amp;c=3473446&amp;m=FI" rel="sponsored">Mainoslinkki · Peruutetut Lennot · Arvioi mahdollisuutesi saada korvausta</a>.</p>
+        <p>Jos lentosi viivästyi tai peruuntui, voit hakea korvausta suoraan lentoyhtiöltä. Jos käytät välityspalvelua, tarkista sen palkkio ensin. <a href="https://addrevenue.io/t?a=984862&amp;c=3473446&amp;m=FI" rel="sponsored">Mainoslinkki · Peruutetut Lennot · Arvioi mahdollisuutesi saada korvausta</a>.</p><a class="profile-link" href="/espanja-ilman-autoa/?reitti=torrevieja#kuljetusvertailu">Vertaa meno-paluun hintoja →</a>
         </section>
         <section id="jatka-vertailuun"><h2>Vertaa vaihtoehtoja</h2>
           <ul><li><a href="/artikkelit/fuengirola-vai-torrevieja/">Torrevieja vai Fuengirola? Vertaa matkan kuluja</a></li></ul><p><a href="/talvehtiminen-espanjassa/#talvivertailu">Vertaa säätä ja vuokratasoa marraskuusta maaliskuuhun</a></p>
@@ -158,7 +167,7 @@
       </div>
     </main>
 <!-- editorial:start --><aside class="editor-note" aria-label="Sivun tiedot">
-      <span>Espanjaopas · Sisältö päivitetty <time datetime="2026-12-23">23.12.2026</time></span>
+      <span>Espanjaopas · Sisältö päivitetty <time datetime="2026-12-26">26.12.2026</time></span>
       <a href="/toimitusperiaatteet/#lahteet">Lähteet ja toimitusperiaatteet</a>
       <a href="mailto:nettisaitit@gmail.com?subject=Korjausehdotus%20%C2%B7%20Alicanten%20lentokent%C3%A4lt%C3%A4%20Torreviejaan%20%E2%80%93%20bussi%20ja%20taksin%20hinta&amp;body=Sivu%20https%3A%2F%2Fespanjaopas.fi%2Fartikkelit%2Falicanten-lentokentalta-torreviejaan%2F%0A%0AKorjattava%20kohta%20ja%20mahdollinen%20l%C3%A4hde%0A">Ilmoita virheestä</a>
     </aside><!-- editorial:end -->

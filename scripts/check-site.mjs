@@ -455,6 +455,8 @@ for (const route of ["/servicio-aeropuerto-2/", "/linea/43", "/tiempos-de-espera
 {
   const ride = (opts = {}) => compareTransfer({ people: 2, ticket: "7", onward: "0", quote: "", night: false, ...opts });
   assert.equal(ride().bus, 1400);
+  assert.equal(ride({people:4,group:true,ticket:"24,50",onward:"10"}).bus,3450);
+  assert.deepEqual(ride({people:4,group:true,ticket:""}).invalid,["ticket"]);
   assert.equal(ride({area:"la-mata",night:true}).taxi,7000);
   assert.equal(ride({area:"la-mata",people:6,onward:"9,90"}).bus,5190);
   assert.equal(ride({area:"orihuela-costa"}).taxi,8200);
@@ -2327,6 +2329,12 @@ for(const [id,[,,slug]] of Object.entries(airportRoutes)) {
   assert.ok(carFreeGuideHtml.includes(`href="/artikkelit/${slug}/"`));
   const html=readFileSync(path.join(publicRoot,"artikkelit",slug,"index.html"),"utf8");
   assert.ok(html.includes(`href="/espanja-ilman-autoa/?reitti=${id}#kuljetusvertailu"`));
+  if(["fuengirola","benidorm","calp"].includes(id)){
+    for(const key of ["kyytihinta","ride-ticket","ride-onward","ride-quote","ride-early"]){
+      assert.equal(html.split('id="'+key+'"').length,2,slug+" "+key);
+    }
+    assert.ok(html.indexOf('id="kyytihinta"')<html.lastIndexOf("Kiwitaxi"));
+  }
 }
 
 import { dayTotal } from "../public/assets/day-cost.mjs";

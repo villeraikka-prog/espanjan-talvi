@@ -1,3 +1,4 @@
+import { pricePlan } from "./ride-plan.mjs";
 import { routes } from "../public/assets/airport-routes.mjs";
 import { compareLink } from "./airport-panel.mjs";
 import { airportRides } from "./airport-offers.mjs";
@@ -18,7 +19,7 @@ const guide = (id,title,ending,description,lede,brief,sections) => {
     quickGuide:{id:"reitti-lyhyesti",heading:brief[0],html:`<p>${brief[1]}</p>${compareLink(id)}`},
     sections:sections.map(([heading,html],index)=>({
       id:["lahto","perilla","kyyti","paluu"][index],heading,
-      html:html+(index===2 ? airportRides[id] : "")
+      html:html+(index===2 ? pricePlan(id)+airportRides[id] : "")
     }))
   };
 };
@@ -51,7 +52,7 @@ export const airportArticles = [
     [
       ["Suora lentoasemabussi Benidormiin",`<p>${alcStop}</p><p>Valitse <a href="${alsa}">Alsan lippuhaussa</a> lähtöpaikaksi Alicante Aeropuerto ja määränpääksi Benidorm. Katso ennen ostoa, kauanko matka kestää, millä pysäkillä bussi pysähtyy ja paljonko lippu lopulta maksaa. <a href="${alc}">Aena</a> listaa suoran yhteyden. <a href="https://www.alsa.es/ruta/aeropuerto-alicante-elche-benidorm">Alsan matka-aika</a> on suuntaa antava.</p>`],
       ["Miten pääsen pysäkiltä hotellille?",`<p><strong>Levante.</strong> Kokeile karttahaussa lähtöosoitetta Avenida de Europa 8, jos se on merkitty lippuun. Tarkista hotellin sisäänkäynti etenkin, jos kortteli on suuri.</p><p><strong>Poniente ja vanhakaupunki.</strong> Vertaa kävelyn sijaan myös paikallisbussia tai taksia <a href="/artikkelit/costa-blanca/#kartta-benidorm-bussiasema">linja-autoasemalta</a>. Älä sekoita sitä Benidormin TRAM-asemaan.</p>`],
-      ["Suora kyyti vai neljä bussilippua?",`<p>Laske ensin neljän lipun hinta ja lisää taksi asemalta hotellille vain kerran. Jos paluulento on aikainen, voit ostaa menomatkalle bussiliput ja varata auton vain paluulle.</p>`],
+      ["Taksi Benidormiin vai neljä bussilippua?",`<p>Laske ensin neljän lipun hinta ja lisää taksi asemalta hotellille vain kerran. Jos paluulento on aikainen, voit ostaa menomatkalle bussiliput ja varata auton vain paluulle.</p>`],
       ["Benidormista Alicanten kentälle",`<p>Katso <a href="https://www.alsa.es/ruta/benidorm-aeropuerto-alicante-elche">Alsan paluuvuoron</a> lähtöpaikka lipusta. Jos vuoro lähtee linja-autoasemalta ja tulit hotellille Avenida de Europan kautta, varaa aamuksi aikaa siirtymiseen.</p><p><a href="/kohteet/benidorm/#majoitusalueet">Vertaa Levantea ja Ponientea</a> tai katso <a href="/artikkelit/alicanten-lentokentalta-calpiin/">jatkomatka Calpiin suoraan kentältä</a>.</p>`]
     ]),
   guide("marbella","Málagan lentokentältä Marbellaan","bussin hinta ja ajoaika",
@@ -65,13 +66,13 @@ export const airportArticles = [
       ["Marbellasta Málagan lentoasemalle",`<p>Valitse paluulipun määränpääksi <strong>Aeropuerto de Málaga</strong>. Tarkista lähtöasema ja kulje sinne hyvissä ajoin. Jos sopivaa bussia ei ole, vertaa suoraa kyytiä vaihtoon <a href="/artikkelit/malagan-lentokentalta-fuengirolaan/#paluu">Fuengirolan C1-junaan</a>. Laske mukaan myös matka Fuengirolaan.</p><p><a href="/artikkelit/aurinkorannikko-ilman-autoa/">Katso Aurinkorannikon junareitti ja vaihtopaikat</a>.</p>`]
     ]),
   guide("calp","Alicanten lentokentältä Calpiin","bussi ja vaihdot",
-    "Alicanten kentältä Calpiin eli Calpeen bussilla tai taksilla. Tarkista vaihto Benidormissa ja laske matka-aika Arenal-Boliin tai La Fossaan.",
+    "Alicanten kentältä Calpiin eli Calpeen bussilla tai taksilla. Tarkista vaihto Benidormissa ja laske matkan hinta Arenal-Boliin tai La Fossaan.",
     "Etsi Alicanten lentoasemalta lähtevää bussia nimellä Calpe. Calp ja Calpe tarkoittavat samaa kaupunkia. Tarkista yhteydestä erikseen välipysäkit ja se, pitääkö sinun vaihtaa bussia.",
     ["Näin tulkitset lippuhakua",`Valitse <strong>Alicante Aeropuerto → Calpe</strong>. Espanjan <em>paradas</em> kertoo pysähdyksistä, <em>transbordo</em> vaihdosta. Avaa vuoron tiedot ennen kuin ostat lipun.`],
     [
       ["Pääseekö Calpiin samalla bussilla?",`<p>${alcStop}</p><p><a href="${alc}">Aenan reittitiedoissa</a> Calpen linja kulkee muun muassa Altean kautta. Katso <a href="${alsa}">Alsan hausta</a>, löytyykö omalle lennolle yhteys ilman vaihtoa. Pelkkä pitkä pysäkkiluettelo ei edellytä bussin vaihtamista.</p><p>Jos haku ehdottaa vaihtoa <a href="/artikkelit/alicanten-lentokentalta-benidormiin/">Benidormissa</a>, vertaa ensimmäisen bussin saapumispaikkaa seuraavan lähtöpaikkaan. Jätä aikaa laukkujen noutoon ruumasta.</p>`],
       ["Calpen bussiasemalta Arenal-Boliin tai La Fossaan",`<p>Merkitse kartalle <a href="https://www.alsa.es/es/destino/calpe">Calpen linja-autoasema</a> ja majoituksen osoite. Arenal-Bol ja La Fossa ovat Peñón de Ifachin eri puolilla. Katso siis myös rannan nimi, kun suunnittelet jatkomatkaa asemalta.</p><p>Jos majoitus on La Fossalla ja saavut illalla, kysy majoittajalta lähin toimiva bussipysäkki tai taksin hinta. <a href="/kohteet/calp/#majoitusalueet">Vertaa Calpin majoitusalueita</a>.</p>`],
-      ["Mitä suorasta kyydistä kannattaa maksaa?",`<p>Vertaa autohintaa koko bussimatkaan vaihtoineen. Jos käytät kahta erillistä lippua, laske molempien osuuksien hinnat yhteen matkustajaa kohti. Syötä vasta viimeinen taksi erikseen.</p>`],
+      ["Mitä suorasta kyydistä kannattaa maksaa?",`<p>Jos viimeinen vaihto Benidormissa jää väliin, paljonko taksi sieltä Calpiin maksaisi? Kokeile laskurissa bussilippua Benidormiin ja jatkokyytiä sieltä hotellille. Vertaa summaa suoraan kyytiin lentokentältä.</p>`],
       ["Paluumatka Calpista lentoasemalle",`<p>Hae paluu suunnassa Calpe → Alicante Aeropuerto. Tarkista, että määränpää on kenttä eikä Alicanten kaupungin linja-autoasema. Jos joudut kulkemaan kaupungin kautta, varaa aikaa vaihtoon ja katso <a href="/artikkelit/alicanten-lentokentalta-keskustaan/#paluu">C6-bussin paluupysäkki</a>.</p>`]
     ])
 ];

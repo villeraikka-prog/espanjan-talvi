@@ -1,3 +1,4 @@
+import "./ride-plan.mjs";
 import { connection } from "./airport-routes.mjs";
 const clock=document.querySelector(".air-clock");
 const field=id=>document.getElementById("air-"+id);

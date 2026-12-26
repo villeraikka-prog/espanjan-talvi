@@ -1,3 +1,4 @@
+import { pricePlan } from "./ride-plan.mjs";
 const schedule = "https://horarioscercanias.renfe.com/";
 const routeMap = "https://www.renfe.com/es/es/cercanias/cercanias-malaga/mapas";
 const fares = "https://www.renfe.com/es/en/cercanias/cercanias-malaga/tarifas/billetes";
@@ -9,7 +10,7 @@ export const malagaAirportGuide = {
   slug: "malagan-lentokentalta-fuengirolaan",
   title: "Málagan lentokentältä Fuengirolaan",
   pageTitle: "Málagan lentokentältä Fuengirolaan junalla – C1, liput ja asemat",
-  description: "C1-juna Málagan lentoasemalta Fuengirolaan vie noin 34 minuuttia. Valitse asema, tarkista, ehditkö viimeiseen junaan ja vertaa kyydin hintaa.",
+  description: "C1-juna Málagan lentoasemalta Fuengirolaan vie noin 34 minuuttia. Valitse asema, vertaa junan ja taksin hintaa ja laske lähtöaika aamulennolle.",
   topic: "Saapuminen · Málaga–Costa del Sol (AGP)",
   lede: "Málagan lentoasemalta pääset Fuengirolaan suoralla C1-junalla. Matka pääteasemalle kestää noin 34 minuuttia. Jos majoitut Los Bolichesissa, Torreblancassa tai Carvajalissa, voit jäädä pois aiemmin.",
   jumps: [["asemalle", "Näin löydät junalle"], ["liput", "Liput ja aikataulu"], ["jaamispaikka", "Valitse asema"], ["myohaan", "Myöhäinen saapuminen"], ["paluu", "Paluu kentälle"]],
@@ -52,7 +53,7 @@ export const malagaAirportGuide = {
       id: "myohaan",
       heading: "Entä jos saavut viimeisen junan jälkeen?",
       html: `<p>Vertaa viimeistä lähtöä aikaan, jolloin pääset terminaalista asemalle. Esimerkiksi jos junaan on laskeutumisen jälkeen vain 25 minuuttia ja ruumalaukut ovat vielä noutamatta, älä laske pelkän junan varaan.</p>
-      <p>Katso <a href="${taxi}">Aenan ohjeesta virallinen taksipysäkki</a> tai sovi ennakkokyyti. Kysy kokonaishinta majapaikan osoitteeseen ja kerro etukäteen, jos tarvitset lastenistuimen tai tavallista enemmän tilaa laukuille. Jos majoitus vaatii avainten noudon, tarkista myös, miten se toimii myöhään illalla.</p>${agp_c1_ilta}`,
+      <p>Katso <a href="${taxi}">Aenan ohjeesta virallinen taksipysäkki</a> tai sovi ennakkokyyti. Kysy kokonaishinta majapaikan osoitteeseen ja kerro etukäteen, jos tarvitset lastenistuimen tai tavallista enemmän tilaa laukuille. Jos majoitus vaatii avainten noudon, tarkista myös, miten se toimii myöhään illalla.</p>${pricePlan("fuengirola")}${agp_c1_ilta}`,
     },
     {
       id: "paluu",

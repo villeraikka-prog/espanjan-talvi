@@ -59,3 +59,11 @@ export function connection(landing, delay, departure, nextDay, travel, walk) {
   }
   return message;
 }
+
+export function leaveAt(time,minutes,margin){
+  if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||![minutes,margin].every(n=>Number.isInteger(n)&&n>=0)||minutes>720||margin>180)return null;
+  const [h,m]=time.split(":").map(Number);
+  const raw=h*60+m-minutes-margin;
+  const at=(raw+1440)%1440;
+  return (raw<0?"edellisenä päivänä ":"")+"klo "+String(Math.floor(at/60)).padStart(2,"0")+"."+String(at%60).padStart(2,"0");
+}

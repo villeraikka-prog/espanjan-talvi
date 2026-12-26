@@ -26,6 +26,7 @@ function calculate() {
   const separate=trip==="different";
   el("return").hidden=!separate;
   el("direction").textContent=trip==="one"?"Yksi suunta":separate?"Meno ja paluu":"Meno ja paluu · sama hinta";
+  el("people").dispatchEvent(new Event("party-sync"));
   el("name").textContent=destination+" · "+people+(people===1?" matkustaja":" matkustajaa");
   const results=el("results");
   const send=el("week");
@@ -36,6 +37,8 @@ function calculate() {
     el(id).setAttribute("aria-invalid",String(bad));
     return bad;
   });
+  const offer=form.querySelector(".air-offers [data-ride]:not([hidden]) p");
+  if(offer)offer.textContent="Anna määränpääksi majoituksesi osoite. Tarkista koko seurueen hinta ja lisää se kohtaan ”Ennakkokyyti”.";
   if(invalid.length) {
     results.textContent="Tarkista kenttä ”"+el(invalid[0]).parentElement.firstChild.textContent+"”. Anna 0–99 999,99 € ilman valuuttamerkkiä.";
     return;
@@ -62,6 +65,11 @@ function calculate() {
   const complete=totals.map((v,i)=>[v,i]).filter(([v])=>v!==null).sort((a,b)=>a[0]-b[0]);
   const margin=transferMargin(el("time").value,Number(el("delay").value),el("depart").value,el("next").checked);
   const missed=margin!==null && margin<=0;
+  if(offer){
+    if(missed) offer.textContent="Jos myöhempää yhteyttä ei ole, tarkista noutoaika ja hintaan sisältyvä odotusaika lennon viivästyessä.";
+    else if(el("seat").checked||el("bags").checked||people>4) offer.textContent="Varmista paikat koko seurueelle ja tila matkatavaroille. Laske myös lastenistuimet ja mahdollinen toinen auto mukaan tarjoukseen.";
+    else if(outbound[0]!=null && outbound[0]>0 && outbound[2]==null) offer.textContent="Matka perille julkisilla ja mahdollisella jatkokyydillä maksaa "+money(outbound[0])+" yhteen suuntaan. Vertaa summaa koko auton hintaan.";
+  }
   if(missed) note("Et ehdi valitsemaasi vuoroon näillä ajoilla. Tarkista myöhemmän yhteyden hinta tai vertaa suoria kyytejä.");
   if(inbound && el("place").value!=="marbella"){
     for(const [total,index] of complete){
@@ -124,7 +132,13 @@ function reset() {
   el("port").value=routes[start][0];
   airport(start);
 }
+function clearPartyPrices(){
+  for(const key of ["taxi","ride","car","back-taxi","back-ride","back-car"])el(key).value="";
+  for(const key of ["last","back-last"])if(el(key).value!=="0")el(key).value="";
+  if(el("group").checked)el("ticket").value=el("back-ticket").value="";
+}
 form.addEventListener("input",e=>{
+  if(e.target===el("people"))clearPartyPrices();
 
   if(e.target===el("port")) return airport();
   if(e.target===el("place")) el("mode").value="rail";
@@ -139,6 +153,7 @@ form.addEventListener("input",e=>{
 el("reset").addEventListener("click",reset);
 document.addEventListener("week:airport",({detail:{id,people}})=>{
   if(!Object.hasOwn(routes,id))return;
+  if(Number(el("people").value)!==people)clearPartyPrices();
   el("people").value=people;
   if(el("trip").value==="one")el("trip").value="same";
   if(el("place").value!==id){

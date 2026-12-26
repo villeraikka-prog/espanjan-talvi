@@ -81,7 +81,7 @@ export const travelArticles = [
     slug: "alicanten-lentokentalta-torreviejaan",
     title: "Alicanten lentokentältä Torreviejaan",
     pageTitle: "Alicanten lentokentältä Torreviejaan – bussi ja taksin hinta",
-    description: "L40-bussilla pääset Torreviejan keskustaan noin tunnissa. Taksin hinta-arvio on päivällä 72 € ja yöllä 79 € autolta. Laske hinta omalle seurueellesi.",
+    description: "L40-bussilla pääset Torreviejan keskustaan noin tunnissa. Taksin hinta-arvio on päivällä 72 € ja yöllä 79 € autolta. Vertaa hintoja majoituksen ovelle asti.",
     topic: "Saapuminen · Alicante–Elche (ALC)",
     lede: "L40-bussilla pääset Alicanten lentokentältä Torreviejan keskustaan noin tunnissa. Bussilipun esimerkkihinta on 7 € hengeltä. Kenttätaksin hinta-arvio on päivällä 72 € ja yöllä 79 € autolta.",
     jumps: [["kuljetuslaskuri","Laske hinta"],["taksi","Taksin hinta"],["bussi-lyhyesti","Bussipysäkki"],["bussilla","Liput ja vuorot"],["paluumatka","Paluubussi"]],

@@ -20,7 +20,7 @@
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3417bf6e12fa4f4cb95039eddd2e5af8"}'></script>
     <!-- End Cloudflare Web Analytics -->
-<!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/artikkelit/alicanten-lentokentalta-benidormiin/#webpage","url":"https://espanjaopas.fi/artikkelit/alicanten-lentokentalta-benidormiin/","name":"Alicanten lentokentältä Benidormiin – bussi ja pysäkit","inLanguage":"fi","dateModified":"2026-12-21","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
+<!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/artikkelit/alicanten-lentokentalta-benidormiin/#webpage","url":"https://espanjaopas.fi/artikkelit/alicanten-lentokentalta-benidormiin/","name":"Alicanten lentokentältä Benidormiin – bussi ja pysäkit","inLanguage":"fi","dateModified":"2026-12-26","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
 </head>
   <body>
     <a class="skip-link" href="#sisalto">Siirry sisältöön</a><header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio"><a href="/">Vertaa</a><a href="/kohteet/">Kohteet</a><a href="/artikkelit/" aria-current="page">Oppaat</a><a href="/vuokraus/">Vuokraus</a><a href="/budjetti/">Laske budjetti</a><a href="/elinkustannukset/">Vertaa hintoja</a><a href="/palvelut-ja-linkit/">Palvelut ja linkit</a></nav></header>
@@ -63,26 +63,59 @@
       <p role="status" aria-atomic="true" id="air-ready"></p>
     </div>
   </div>
-    <p>Jos et ehdi vuoroon, tarkista seuraava vuoro ja sovi majoittajan kanssa avainten noudosta. Vertaa suoran kyydin hintaa koko seurueen lippuihin ja jatkokyytiin.</p>
-    <a href="#kyyti">Vertaa taksia ja ennakkokyytiä →</a>
+    <p>Jos saavut viimeisen vuoron jälkeen, sovi avainten noudosta etukäteen. Kysy kuljettajalta, kuinka pitkään hän odottaa lennon viivästyessä ja mitä lisäaika maksaa.</p>
+    <a href="#kyytihinta">Vertaa hintoja majoituksen ovelle asti →</a>
         </section>
-        <section id="kyyti"><h2>Suora kyyti vai neljä bussilippua?</h2>
-          <p>Laske ensin neljän lipun hinta ja lisää taksi asemalta hotellille vain kerran. Jos paluulento on aikainen, voit ostaa menomatkalle bussiliput ja varata auton vain paluulle.</p><div class="booking-choice"><p>Tarkista, mahtuvatko kaikki laukut valitsemaasi autoon ja onko hinta koko autolle.</p><a href="https://tp.media/r?campaign_id=1&amp;marker=770258&amp;p=647&amp;sub_id=alc_ben_opas&amp;trs=617588&amp;u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Ftaxi-from-alicante-airport-to-benidorm" rel="sponsored"><span>Mainoslinkki · Kiwitaxi</span><u>Tarkista ennakkokyydin hinta Benidormiin</u></a></div>
+        <section id="kyyti"><h2>Taksi Benidormiin vai neljä bussilippua?</h2>
+          <p>Laske ensin neljän lipun hinta ja lisää taksi asemalta hotellille vain kerran. Jos paluulento on aikainen, voit ostaa menomatkalle bussiliput ja varata auton vain paluulle.</p><div class="ride-plan" id="kyytihinta">
+    <h3>Bussi vai suora kyyti majoitukseen?</h3>
+    <p>Vertaa kävelymatkaa Avenida de Europalta ja linja-autoasemalta hotellille. Jos vain toiselta pysäkiltä tarvitset taksin, kokeile molempia hintoja.</p>
+    <div id="ride-form" hidden>
+      <p>Tarkista <a href="https://www.alsa.es/" target="_blank" rel="noopener">Alsan hinta ↗</a> yhteen suuntaan. Jos liput ovat erihintaisia, syötä niiden yhteishinta.</p>
+      <div class="ride-party" role="group" aria-label="Valitse matkustajamäärä" data-party="ride">
+  <button type="button" data-size="1">Yksin</button>
+  <button type="button" data-size="2">Kahdestaan</button>
+  <button type="button" data-size="4">Perhe (2 + 2)</button>
+</div>
+      <div class="ride-grid">
+        <label for="ride-people">Matkustajia<select id="ride-people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+        <label for="ride-ticket"><span id="ride-label">Lippu / henkilö (€)</span><input id="ride-ticket" inputmode="decimal" placeholder="Anna hinta"></label>
+      </div>
+      <label for="ride-group" class="ride-check"><input type="checkbox" id="ride-group"> Annan kaikkien lippujen yhteishinnan</label>
+      <div class="ride-grid">
+        <label for="ride-onward">Asemalta perille (€)<input id="ride-onward" inputmode="decimal" placeholder="0 jos kävelet"></label>
+        <label for="ride-quote">Suora kyyti kentältä (€)<input id="ride-quote" inputmode="decimal" placeholder="Valinnainen"></label>
+      </div>
+      <p>Anna kyytien hinnat koko seurueelle lisämaksuineen. Jos muutat matkustajamäärää, syötä seurueen hinnat uudelleen.</p>
+      <div class="ride-answer" role="status" aria-atomic="true"><strong id="ride-total"></strong><span id="ride-delta"></span></div>
+    </div>
+    <details class="ride-bags"><summary>Lastenistuimet, rattaat ja isot laukut</summary>
+  <p>Laske lapset mukaan auton paikkamäärään. Ilmoita kuljettajalle lasten pituudet ja painot ja varmista istuinten saatavuus ja hinta. Kerro myös, montako laukkua ja millaiset rattaat mukaan tulee.</p>
+  <p>Jos kävelisit asemalta, katso reitti majoituksen ovelle asti. Jyrkkä mäki tai portaat voivat tehdä lyhyestäkin matkasta raskaan. Kokeile silloin laskurissa myös taksia viimeiselle osuudelle.</p></details>
+  </div><div class="booking-choice"><p>Tarkista, mahtuvatko kaikki laukut valitsemaasi autoon ja onko hinta koko autolle.</p><a href="https://tp.media/r?campaign_id=1&amp;marker=770258&amp;p=647&amp;sub_id=alc_ben_opas&amp;trs=617588&amp;u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Ftaxi-from-alicante-airport-to-benidorm" rel="sponsored"><span>Mainoslinkki · Kiwitaxi</span><u>Tarkista ennakkokyydin hinta Benidormiin</u></a></div>
         </section>
         <!-- editorial:start --><aside class="trip-booking"><h2>Perhepäivä Benidormissa</h2><p>Terra Natura on erillinen retkikohde. Tarkista yhteys hotellilta puistoon ennen lippujen varaamista.</p><div><a href="https://tp.media/r?campaign_id=89&amp;marker=770258&amp;p=2074&amp;sub_id=eo_ben&amp;trs=617588&amp;u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fterra-natura-benidorm-tickets-l153862%2F" rel="sponsored"><span>Mainoslinkki · Tiqets</span><u>Katso Terra Naturan liput</u></a><a href="https://tc.tradetracker.net/?c=9825&amp;m=12&amp;a=526550&amp;r=e-alicanten-lentokentalta-benidorm&amp;u=%2Fsearch%2F594b577ecc3f8" rel="sponsored"><span>Mainoslinkki · Interhome</span><u>Benidormin loma-asunnot</u></a></div></aside><!-- editorial:end -->
 <section id="paluu"><h2>Benidormista Alicanten kentälle</h2>
-          <p>Katso <a href="https://www.alsa.es/ruta/benidorm-aeropuerto-alicante-elche">Alsan paluuvuoron</a> lähtöpaikka lipusta. Jos vuoro lähtee linja-autoasemalta ja tulit hotellille Avenida de Europan kautta, varaa aamuksi aikaa siirtymiseen.</p><p><a href="/kohteet/benidorm/#majoitusalueet">Vertaa Levantea ja Ponientea</a> tai katso <a href="/artikkelit/alicanten-lentokentalta-calpiin/">jatkomatka Calpiin suoraan kentältä</a>.</p>
+          <p>Katso <a href="https://www.alsa.es/ruta/benidorm-aeropuerto-alicante-elche">Alsan paluuvuoron</a> lähtöpaikka lipusta. Jos vuoro lähtee linja-autoasemalta ja tulit hotellille Avenida de Europan kautta, varaa aamuksi aikaa siirtymiseen.</p><p><a href="/kohteet/benidorm/#majoitusalueet">Vertaa Levantea ja Ponientea</a> tai katso <a href="/artikkelit/alicanten-lentokentalta-calpiin/">jatkomatka Calpiin suoraan kentältä</a>.</p><details class="ride-plan" id="ride-early" hidden>
+    <summary>Aamulento – milloin lähden majoituksesta?</summary>
+    <p>Valitse <a href="https://www.alsa.es/" target="_blank" rel="noopener">aikataulusta ↗</a> vuoro, jolla ehdit terminaaliin lentoyhtiön suosittelemaan aikaan. Ellei ensimmäinenkään vuoro ehdi, sovi nouto jo edellisenä iltana.</p>
+    <div class="ride-grid">
+      <label for="ride-time">Bussi lähtee<input type="time" id="ride-time"></label>
+      <label for="ride-walk">Matka pysäkille (min)<input type="number" min="0" max="720" id="ride-walk"></label>
+      <label for="ride-margin">Varaa lisäksi (min)<input type="number" min="0" max="180" id="ride-margin" value="15"></label>
+    </div>
+    <p class="ride-answer" id="ride-start" role="status"></p></details>
         </section>
         <!-- editorial:start --><aside class="trip-booking trip-extra" aria-labelledby="trip-extra-title"><h2 id="trip-extra-title">Pyörä perillä Benidormissa</h2><p>Jos pääset hotellille bussilla ja haluat pyörän vain yhdeksi päiväksi, tarkista noutopaikka ja lyhin vuokra-aika.</p><div><a href="https://tp.media/r?campaign_id=57&amp;marker=770258&amp;p=1767&amp;sub_id=eo_b_alicantenle_bena&amp;trs=617588&amp;u=https%3A%2F%2Fbikesbooking.com%2Fen%2Frent-a-bicycle-in-Benidorm%2F" rel="sponsored"><span>Mainoslinkki · BikesBooking</span><u>Vuokrapyörät Benidormissa</u></a></div></aside><!-- editorial:end -->
 <section id="ensimmainen-paiva"><h2>Mitä ehdit tehdä tulopäivänä?</h2>
           <p>Laske retkeen käytettävissä oleva aika vasta siitä, kun olet vienyt laukut majoitukseen. <a href="/kohteet/benidorm/#paivaohjelma">Benidormin nähtävyydet ja rantareitit · valitse päiväohjelma ja avaa kartta</a>.</p>
         </section>
         </article>
-        <aside class="article-rail guide-rail"><nav aria-label="Oppaan sisältö"><p class="eyebrow">Tässä oppaassa</p><ol><li><a href="#reitti-lyhyesti">Levante vai linja-autoasema?</a></li><li><a href="#lahto">Suora lentoasemabussi Benidormiin</a></li><li><a href="#perilla">Miten pääsen pysäkiltä hotellille?</a></li><li><a href="#ehdinko">Ehdinkö viimeiseen bussiin Benidormiin?</a></li><li><a href="#kyyti">Suora kyyti vai neljä bussilippua?</a></li><li><a href="#paluu">Benidormista Alicanten kentälle</a></li><li><a href="#ensimmainen-paiva">Mitä ehdit tehdä tulopäivänä?</a></li></ol></nav></aside>
+        <aside class="article-rail guide-rail"><nav aria-label="Oppaan sisältö"><p class="eyebrow">Tässä oppaassa</p><ol><li><a href="#reitti-lyhyesti">Levante vai linja-autoasema?</a></li><li><a href="#lahto">Suora lentoasemabussi Benidormiin</a></li><li><a href="#perilla">Miten pääsen pysäkiltä hotellille?</a></li><li><a href="#ehdinko">Ehdinkö viimeiseen bussiin Benidormiin?</a></li><li><a href="#kyyti">Taksi Benidormiin vai neljä bussilippua?</a></li><li><a href="#paluu">Benidormista Alicanten kentälle</a></li><li><a href="#ensimmainen-paiva">Mitä ehdit tehdä tulopäivänä?</a></li></ol></nav></aside>
       </div>
     </main>
 <!-- editorial:start --><aside class="editor-note" aria-label="Sivun tiedot">
-      <span>Espanjaopas · Sisältö päivitetty <time datetime="2026-12-21">21.12.2026</time></span>
+      <span>Espanjaopas · Sisältö päivitetty <time datetime="2026-12-26">26.12.2026</time></span>
       <a href="/toimitusperiaatteet/#lahteet">Lähteet ja toimitusperiaatteet</a>
       <a href="mailto:nettisaitit@gmail.com?subject=Korjausehdotus%20%C2%B7%20Alicanten%20lentokent%C3%A4lt%C3%A4%20Benidormiin%20%E2%80%93%20bussi%20ja%20pys%C3%A4kit&amp;body=Sivu%20https%3A%2F%2Fespanjaopas.fi%2Fartikkelit%2Falicanten-lentokentalta-benidormiin%2F%0A%0AKorjattava%20kohta%20ja%20mahdollinen%20l%C3%A4hde%0A">Ilmoita virheestä</a>
     </aside><!-- editorial:end -->

@@ -252,3 +252,8 @@ Alicanten esimerkit [Lunzar Bar](https://lunzarbar.com/es/carta) ja [Harry’s](
 ## Jávea 26.12.2026
 
 Rantojen lähteet (Comunitat Valenciana) on linkitetty kunkin rannan kohdalta scripts/javea.mjs:ssä. [Beniconnect](https://www.beniconnect.com/en/shuttle-airport-transfer/alicante-airport-alc/javea/costa-shuttle-connect/) näyttää lähtöhinnan 29,50 €/henkilö, pysäkit ja noin tunnin ajoajan. [Aena](https://www.aena.es/es/valencia/como-llegar/metro.html) ja [Alsa](https://www.alsa.es/es/ruta/valencia-javea) ilmoittavat metrolinjat sekä eri asemien bussivuorot. Kolme tuntia koskee esimerkkiä klo 8–11 linja-autoasemalta. Tarkista hinnat ja kesärajoitukset uudelleen ennen kautta.
+
+## Lentokenttämatkat 26.12.2026
+
+- [Renfe, Málaga Cercanías](https://www.renfe.com/es/es/cercanias/cercanias-malaga/tarifas/descuentos/ninos-y-jovenes) – alle 6-vuotiaat C1-junassa.
+- [Aena](https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html), [Alsa](https://www.alsa.es/es/aeropuertos/alicante-elche) ja [Costa Azul](https://costazul.net/en/purchase-ticket-alicante-elche-airport/) – Alicanten lentoaseman reitit. Hinnat ja ajat tarkistetaan matkapäivälle. Lähtölaskurin 15 minuuttia on muutettava esimerkki.

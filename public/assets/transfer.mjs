@@ -1,3 +1,5 @@
+import { leaveAt } from "./airport-routes.mjs";
+export { leaveAt };
 // One-way totals in cents. See the operator links in the guide, reviewed 21 Dec 2026.
 const estimates={
   keskusta:[7200,7900], "la-mata":[6300,7000], "orihuela-costa":[8200,9000]
@@ -7,24 +9,16 @@ export function cents(raw) {
   return match ? Number(match[1])*100+Number((match[2]||"").padEnd(2,"0")) : null;
 }
 
-export function compareTransfer({people,ticket,onward,quote,night,area="keskusta"}) {
+export function compareTransfer({people,ticket,onward,quote,night,group=false,area="keskusta"}) {
   const passengers=Number(people);
   const fares={ticket:cents(ticket),onward:cents(onward),quote:quote.trim()?cents(quote):undefined};
   const invalid=Object.keys(fares).filter(key=>fares[key]===null || (key!=="onward" && fares[key]===0));
   if(!Number.isInteger(passengers)||passengers<1||passengers>6)invalid.push("people");
   if(invalid.length)return {invalid};
-  const bus=passengers*fares.ticket+fares.onward;
+  const bus=(group?1:passengers)*fares.ticket+fares.onward;
   const pickup=fares.quote??(["keskusta","la-mata"].includes(area)?(passengers<=4?6000:7500):null);
   const taxi=passengers<=4?estimates[area]?.[night?1:0]??null:null;
   return {bus,taxi,pickup,custom:fares.quote!==undefined,passengers,difference:pickup===null?null:pickup-bus};
-}
-
-export function leaveAt(time,minutes,margin){
-  if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||![minutes,margin].every(n=>Number.isInteger(n)&&n>=0)||minutes>720||margin>180)return null;
-  const [h,m]=time.split(":").map(Number);
-  const raw=h*60+m-minutes-margin;
-  const at=(raw+1440)%1440;
-  return (raw<0?"edellisenä päivänä ":"")+"klo "+String(Math.floor(at/60)).padStart(2,"0")+"."+String(at%60).padStart(2,"0");
 }
 
 const format=new Intl.NumberFormat("fi-FI",{style:"currency",currency:"EUR"});
@@ -53,8 +47,15 @@ if(typeof document!=="undefined"){
   function refresh(){
     const result=compareTransfer({
       ...Object.fromEntries(inputs.map(key=>[key,field(key).value])),
-      night:field("time").value==="night",area
+      group:field("group").checked,night:field("time").value==="night",area
     });
+    if(field("group").checked&&!field("ticket").value.trim()){
+      field("ticket").setAttribute("aria-invalid","false");
+      field("results").hidden=field("error").hidden=true;
+      field("pending").hidden=false;
+      field("pending").textContent="Anna L40-lippujen yhteishinta. Laske mukaan lasten liput niiden omilla hinnoilla.";
+      return;
+    }
     const pending=result.invalid?.length===1&&result.invalid[0]==="onward"&&!field("onward").value.trim();
     for(const key of inputs)field(key).setAttribute("aria-invalid",String(!pending&&!!result.invalid?.includes(key)));
     const error=field("error");
@@ -63,7 +64,7 @@ if(typeof document!=="undefined"){
     hint.hidden=!pending;
     if(pending){
       error.hidden=true;
-      const base=Number(field("people").value)*cents(field("ticket").value);
+      const base=(field("group").checked?1:Number(field("people").value))*cents(field("ticket").value);
       hint.textContent="L40 koko seurueelle "+money(base)+". Lisää vielä matka asemalta perille euroina koko seurueelle. Jos kävelette, merkitse 0.";
       return;
     }
@@ -125,7 +126,14 @@ if(typeof document!=="undefined"){
     }
   }
   field("inputs").addEventListener("input",event=>{
-    if(event.target===field("people"))clearGroup();
+    if(event.target===field("people")){
+      clearGroup();
+      if(field("group").checked)field("ticket").value="";
+    }
+    if(event.target===field("group")){
+      field("ticket").value="";
+      field("label").textContent=field("group").checked?"L40-liput yhteensä (€)":"L40-lippu €/hlö";
+    }
     field("time").disabled=!estimates[area]||Number(field("people").value)>4;
     refresh();
   });
@@ -133,6 +141,8 @@ if(typeof document!=="undefined"){
   field("reset").addEventListener("click",()=>{
     if(field("people").value!=="2")clearGroup();
     field("people").value="2";
+    field("group").checked=false;
+    field("label").textContent="L40-lippu €/hlö";
     field("ticket").value="7";
     field("onward").value=defaults()[0];
     field("quote").value="";

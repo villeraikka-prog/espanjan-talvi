@@ -1,3 +1,4 @@
+import { party, luggage } from "./ride-plan.mjs";
 import { directions, rides, returnPlan } from "./transfer-areas.mjs";
 import { compareTransfer, transferText } from "../public/assets/transfer.mjs";
 
@@ -11,9 +12,11 @@ export const transferGuide = {
   html: `${directions}
     <div id="fare-inputs" hidden>
       <h3 id="fare-area"></h3><p id="fare-note"></p>
+      ${party("fare")}
+      <label for="fare-group" class="ride-check"><input type="checkbox" id="fare-group"> Annan kaikkien L40-lippujen yhteishinnan</label>
       <div class="fare-fields">
         <div><label for="fare-people">Matkustajia</label><select id="fare-people">${[1,2,3,4,5,6].map(n=>`<option value="${n}"${n===2?" selected":""}>${n}</option>`).join("")}</select></div>
-        <div><label for="fare-ticket">L40-lippu €/hlö</label><input id="fare-ticket" inputmode="decimal" value="7" aria-describedby="fare-help"></div>
+        <div><label id="fare-label" for="fare-ticket">L40-lippu €/hlö</label><input id="fare-ticket" inputmode="decimal" value="7" aria-describedby="fare-help"></div>
         <div><label for="fare-onward">Jatkomatka yhteensä €</label><input id="fare-onward" inputmode="decimal" value="0" aria-describedby="fare-help"></div>
         <div><label for="fare-time">Taksi kentältä</label><select id="fare-time"><option value="day">Päivä klo 7–21</option><option value="night">Yö klo 21–7</option></select></div>
         <div><label for="fare-quote">Oma kyytitarjous €</label><input id="fare-quote" inputmode="decimal" placeholder="Valinnainen" aria-describedby="fare-help"></div>
@@ -29,6 +32,7 @@ export const transferGuide = {
       <p id="fare-verdict">${example.verdict}</p>
     </div>
     <p class="fare-sources">Hintaesimerkit tarkistettu 21.12.2026 · <a href="#bussilla">L40-bussilippu</a> · <a href="#taksi">Taksin ja ennakkokyydin hinnat</a>. Varmista hinta omalle osoitteellesi ennen varausta.</p>
+    ${luggage}
     ${rides}
     ${returnPlan}`,
 };

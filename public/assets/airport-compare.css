@@ -55,3 +55,36 @@
   #kuljetusvertailu { border-radius:14px }
 }
 @media print { .air-offers,#air-reset,.air-skip { display:none!important } }
+
+/* Airport guides and the door-to-door comparison */
+.ride-plan {
+  margin: 1.4rem 0;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid #bcd7ce;
+  border-radius: 18px;
+  background: #f3f9f6;
+  color: #183c39;
+  scroll-margin-top: 7rem;
+}
+.ride-plan h3 { margin-top: 0; }
+.ride-plan p, .ride-bags p, .ride-plan label, .ride-answer { font-size: 1rem; line-height: 1.55; }
+.ride-party { display:flex; flex-wrap:wrap; gap:.4rem; margin:.8rem 0; }
+.ride-party button {
+  min-height:44px; padding:.45rem .8rem; background:white; border:1px solid #749d95;
+  color:#15534a; border-radius:24px; font:inherit; font-size:.94rem; font-weight:650; cursor:pointer;
+}
+.ride-party button:hover { background:#e2f1e9; }
+.ride-party button[aria-pressed=true] { background:#15554c; color:white; border-color:#15554c; }
+.ride-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.8rem; margin:.75rem 0; }
+.ride-grid label { display:flex; flex-direction:column; justify-content:space-between; min-width:0; gap:.3rem; font-weight:650; }
+.ride-grid :is(select,input) {
+  width:100%; min-width:0; min-height:46px; border:1px solid #75988e; border-radius:10px;
+  padding:.55rem .65rem; background:white; color:#183c39; box-sizing:border-box; font:inherit; font-size:1rem;
+}
+.ride-grid [aria-invalid=true] { border:2px solid #a0432b; }
+label.ride-check { display:flex; align-items:center; gap:.55rem; min-height:44px; cursor:pointer; font-size:1rem; }
+label.ride-check input { flex:none; width:20px; height:20px; margin:0; accent-color:#15554c; }
+.ride-plan .ride-answer { display:grid; gap:.3rem; background:#fff; color:#193f39; border-left:4px solid #1d7164; padding:.9rem; border-radius:6px; margin:.9rem 0; }
+.ride-answer strong { font-size:1.13rem; }
+.ride-bags summary, details.ride-plan summary { font-weight:700; color:#145950; padding:.65rem 0; cursor:pointer; line-height:1.5; }
+.ride-party button:focus-visible, .ride-plan :focus-visible { outline:3px solid #ac580d; outline-offset:3px; }

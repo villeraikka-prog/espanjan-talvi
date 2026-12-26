@@ -1,3 +1,4 @@
+import { early, party } from "./ride-plan.mjs";
 import { routes } from "../public/assets/airport-routes.mjs";
 
 export const compareLink = id => `<a class="profile-link" href="/espanja-ilman-autoa/?reitti=${id}#kuljetusvertailu">Vertaa meno-paluun hintoja →</a>`;
@@ -49,12 +50,18 @@ export function doorSection(id) {
   const [,tip,href,label]=stops[id];
   return {id:"ehdinko",heading:id==="fuengirola"?"Ehdinkö viimeiseen C1-junaan?":"Ehdinkö viimeiseen bussiin "+labels[id]+"?",
     html:`<p>${tip} <a href="${href}">${label}</a>.</p>${timing(id)}
-    <p>Jos et ehdi vuoroon, tarkista seuraava vuoro ja sovi majoittajan kanssa avainten noudosta. Vertaa suoran kyydin hintaa koko seurueen lippuihin ja jatkokyytiin.</p>
-    ${id==="fuengirola"||id==="torrevieja" ? compareLink(id) : '<a href="#kyyti">Vertaa taksia ja ennakkokyytiä →</a>'}`};
+    <p>Jos saavut viimeisen vuoron jälkeen, sovi avainten noudosta etukäteen. Kysy kuljettajalta, kuinka pitkään hän odottaa lennon viivästyessä ja mitä lisäaika maksaa.</p>
+    ${id==="torrevieja" ? '<a href="#kuljetuslaskuri">Laske hinta perille asti →</a>' : id!=="marbella" ? '<a href="#kyytihinta">Vertaa hintoja majoituksen ovelle asti →</a>' : '<a href="#kyyti">Vertaa taksia ja ennakkokyytiä →</a>'}`};
 }
 export function insertDoorSection(sections,id) {
   const index=sections.findIndex(s=>s.id===stops[id][0]);
   if(index<0) throw Error(id);
+  if(id==="torrevieja"||id==="fuengirola"){
+    const i=sections.findIndex(s=>s.id===(id==="torrevieja"?"paluumatka":"paluu"));
+    sections[i]={...sections[i],html:sections[i].html+compareLink(id)};
+  }
+  const back=sections.findIndex(s=>s.id==="paluu");
+  if(back>=0) sections[back]={...sections[back],html:sections[back].html+early(id)};
   sections.splice(index+1,0,doorSection(id));
 }
 const amount = (id,label,value="") => `<label for="air-${id}">${label}<input type="text" inputmode="decimal" id="air-${id}" value="${value}" placeholder="Anna hinta" maxlength="9"></label>`;
@@ -63,8 +70,9 @@ const offers = back => ["taxi","ride","car"].map((key,i)=>amount(back+key,["Taks
 export const airportPanel = `<section id="kuljetusvertailu" aria-labelledby="air-title">
   <p class="eyebrow">Alicante ja Málaga · 7 reittiä</p>
   <h2 id="air-title">Lentokentältä majoitukseen</h2>
-  <p>Vertaa bussin tai junan hintaa suoraan kyytiin. Laske mukaan myös matka pysäkiltä ovelle. Reitin vaihto tyhjentää hinnat ja vuoron tiedot.</p>
+  <p>Vertaa bussin tai junan hintaa suoraan kyytiin. Laske mukaan myös matka pysäkiltä ovelle. Kun vaihdat reittiä tai matkustajamäärää, syötä seurueen hinnat uudelleen.</p>
   <div id="air-form" hidden>
+    ${party("air")}
     <div class="air-row air-picks">
       <label for="air-port">Lentoasema<select id="air-port"><option value="ALC">Alicante (ALC)</option><option value="AGP">Málaga (AGP)</option></select></label>
       <label for="air-place">Määränpää<select id="air-place"></select></label>
