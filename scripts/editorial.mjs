@@ -1,3 +1,4 @@
+import { addPlanIndex } from "./guide-start.mjs";
 import {DESTINATION_ASSESSMENT_METHOD, DESTINATION_CATEGORY_LABELS} from "../public/assets/destinations.mjs";
 import { insertOffers } from "./guide-bookings.mjs";
 import { readFileSync,writeFileSync } from "node:fs";
@@ -40,7 +41,7 @@ export function editorial(html) {
   const methods = path==="/toimitusperiaatteet/" ? clean.replace('<section id="arviot"><h2>Miten kohteita arvioidaan?</h2>', heading=>heading+block(
     `<details id="arviointiperusteet" class="rating-guide"><summary>Mistä kohteen tähdet kertovat?</summary><dl>${Object.entries(DESTINATION_ASSESSMENT_METHOD.categoryMethods).map(([key,text])=>`<dt>${DESTINATION_CATEGORY_LABELS[key]}</dt><dd>${text}</dd>`).join("")}</dl></details>`
   )) : clean;
-  return insertOffers(methods,path,block).replace(/ *<\/head>/,head+"</head>").replace(/ *<footer class="site-footer">/,note+'<footer class="site-footer">');
+  return insertOffers(addPlanIndex(methods,path,block),path,block).replace(/ *<\/head>/,head+"</head>").replace(/ *<footer class="site-footer">/,note+'<footer class="site-footer">');
 }
 
 // Hand-written pages use the same metadata as both sets of generated pages.

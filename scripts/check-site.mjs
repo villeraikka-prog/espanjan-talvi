@@ -790,6 +790,21 @@ const expectedComparisonSources = new Map([
 
 for (const filePath of pages) {
   const html = readFileSync(filePath, "utf8");
+  const indexes = html.match(/class="guide-index"/g) || [];
+  const actions = html.match(/<nav class="guide-actions"[^>]*>(.*?)<\/nav>/s)?.[1];
+  if (indexes.length || actions || html.includes('data-pick-month=') || filePath.includes('-lentokentalta-')) {
+    assert.equal(indexes.length, 1, `Missing or duplicated guide navigation in ${filePath}`);
+    const navigation = html.match(/<div class="guide-index">.*?<\/div>/s)?.[0];
+    assert.ok(navigation?.includes('href="#sisalto"'), filePath);
+    for (const [, id] of (navigation + (actions || "")).matchAll(/href="#([^"]+)"/g)) {
+      assert.ok(html.includes(`id="${id}"`), `Missing guide target #${id} in ${filePath}`);
+    }
+    if (html.includes('data-pick-month=')) {
+      assert.deepEqual([...actions.matchAll(/href="#([^"]+)"/g)].map(m=>m[1].replace(/^.+-saataulukko$/, "saa")),
+        ["kohdetoive","saa","matka-aika"], filePath);
+    }
+    if (filePath.includes('-lentokentalta-')) assert.match(actions, /href="#(paluu|paluumatka)"/, filePath);
+  }
   const route = routeFor(filePath);
   const title = html.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim();
   const description = html.match(/<meta\s+name="description"\s+content="([^"]+)"\s*>/i)?.[1]?.trim();

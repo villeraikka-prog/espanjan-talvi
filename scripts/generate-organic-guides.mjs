@@ -1,3 +1,4 @@
+import { monthActions, airportActions, guideActions, guideIndex } from "./guide-start.mjs";
 import { guidePhoto } from "./guide-photos.mjs";
 import { winterPair } from "./winter-pair.mjs";
 import { editorial } from "./editorial.mjs";
@@ -334,7 +335,8 @@ function renderAlicanteTorreviejaGuide(photo) {
     ${renderHeader(articleDirectoryRoute)}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs("Alicante vai Torrevieja?")}
-      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Costa Blanca</p><h1>Alicante vai Torrevieja?</h1><p class="lede">Alicantessa voit yhdistää vanhankaupungin, museot ja ratikkaretket. Torreviejassa voit viettää päivän rannalla tai lähteä kävelylle suolalaguuneille.</p><p class="page-date">Matkailulähteet ja lentoasemayhteydet tarkistettu ${travelGuideSourcesCheckedOn}</p></header>${renderImage(photo, { eager: true })}</div>
+      <div class="guide-start"><header class="page-heading"><p class="eyebrow">Costa Blanca</p><h1>Alicante vai Torrevieja?</h1><p class="lede">Alicantessa voit yhdistää vanhankaupungin, museot ja ratikkaretket. Torreviejassa voit viettää päivän rannalla tai lähteä kävelylle suolalaguuneille.</p>${guideActions([["pikaero","Vertaa kohteita"],["kaupunki","Majoitus"],["liikenne","Ilman autoa"]])}<p class="page-date">Matkailulähteet ja lentoasemayhteydet tarkistettu ${travelGuideSourcesCheckedOn}</p></header>${renderImage(photo, { eager: true })}</div>
+      ${guideIndex([["pikaero","Rannat ja tekeminen"],["kaupunki","Majoitus"],["liikenne","Ilman autoa"],["vuodenajat","Matka-aika"],["talvikuukaudet","Talvehtiminen"],["valitse","Kumpi sopii sinulle?"],["osoitetesti","Tarkista sijainti"]])}
       <div class="article-layout coast-pair"><article class="prose">
         <section id="pikaero"><h2>Nopea vertailu loman suunnitteluun</h2><div class="table-wrap" role="region" tabindex="0" aria-label="Alicanten ja Torreviejan matkavertailu"><table><thead><tr><th scope="col">Mieti tätä</th><th scope="col">Alicante</th><th scope="col">Torrevieja</th></tr></thead><tbody>
           <tr><th scope="row">Ranta</th><td>Postiguet vanhankaupungin tuntumassa tai Playa de San Juan erillisessä rantavyöhykkeessä.</td><td>Playa del Cura keskustassa, Los Locos rantakadun varrella tai La Mata pitkille kävelyille.</td></tr>
@@ -357,7 +359,7 @@ function renderAlicanteTorreviejaGuide(photo) {
           <p>Pyydä kalustetusta asunnosta tarjous samoille päiville. <a href="/vuokraus/#vertailu">Vertaa vuokria lisäkuluineen</a> ja lisää matkakulut laskuriin valitsemasi kohteen mukaan.</p>
           </section>
         <section id="valitse"><h2>Valitse matkasi tärkeimmän päivän mukaan</h2>
-          <div class="comparison-grid"><article class="comparison-column"><h3>Alicante</h3><p>Jos ihannepäiväsi alkaa kauppahallista ja jatkuu linnalle, museoon tai ratikalla rannalle, varaa kaupunkitukikohta. <a href="/kohteet/alicante/#tekemista">Katso Alicanten 2–3 päivän suunnitelma</a>.</p></article><article class="comparison-column"><h3>Torrevieja</h3><p>Jos palaat mieluiten samalle rannalle ja haluat välillä kävellä dyynien tai laguunien suunnalla, valitse majoitus Torreviejasta. <a href="/kohteet/torrevieja/#tekemista">Katso Torreviejan 2–3 päivän suunnitelma</a>.</p></article></div>
+          <div class="comparison-grid"><article class="comparison-column"><h3>Alicante</h3><p>Jos ihannepäiväsi alkaa kauppahallista ja jatkuu linnalle, museoon tai ratikalla rannalle, valitse majoitus keskustasta. <a href="/kohteet/alicante/#tekemista">Katso Alicanten 2–3 päivän suunnitelma</a>.</p></article><article class="comparison-column"><h3>Torrevieja</h3><p>Jos palaat mieluiten samalle rannalle ja haluat välillä kävellä dyynien tai laguunien suunnalla, valitse majoitus Torreviejasta. <a href="/kohteet/torrevieja/#tekemista">Katso Torreviejan 2–3 päivän suunnitelma</a>.</p></article></div>
         </section>
         <section id="osoitetesti"><p class="eyebrow">Ennen varausta</p><h2>Testaa asuntoehdokas tavallisena arkipäivänä</h2><ol class="numbered-list"><li>Merkitse karttaan asunto, lähikauppa, apteekki, pysäkki ja tärkein palvelu.</li><li>Tarkista kävelyreitin pituus ja mahdolliset mäet, portaat ja hankalat ylitykset.</li><li>Avaa virallinen reittihaku päivämäärälläsi ja tarkista meno, paluu sekä viikonloppu.</li><li>Selvitä lähipalvelujen aukiolo omalle matka-ajallesi.</li><li>Pidemmälle vuokrajaksolle pyydä tarkka osoite, sopimus ja kulut kirjallisesti.</li></ol></section>
         <section class="source-list"><h2>Lähteet ja rajaukset</h2><ul><li><a href="https://alicanteturismo.com/wp-content/uploads/2025/04/Rutas-a-pie-por-Alicante-2025.pdf">Alicanten linnareitti ja museot</a></li><li><a href="https://alicanteturismo.com/playas/playa-del-postiguet/">Postiguet</a></li><li><a href="https://alicanteturismo.com/playas/playa-de-san-juan/">Playa de San Juan</a></li><li><a href="https://turismo.torrevieja.es/es/que-ver/playas">Torreviejan rannat</a></li><li><a href="https://turismo.torrevieja.es/es/que-ver/naturaleza">Torreviejan luontokohteet</a></li><li><a href="https://alicanteturismo.com/fiestas/hogueras-de-san-juan/">Alicanten Hogueras-juhla</a></li><li><a href="https://alicanteturismo.com/en/public-transport/">Alicante City &amp; Beach: julkinen liikenne</a></li><li><a href="https://torrevieja.es/es/noticias/2026-10-26-lineas-1-2-autobus-urbano-conectaran-directamente-centro-sin-transbordo">Torreviejan kunta: linjamuutokset 2.11.2026</a></li><li><a href="https://turismo.torrevieja.es/es/planifica/como-desplazarse">Torreviejan virallinen liikkumisohje</a></li><li><a href="https://www.finavia.fi/fi/uutishuone/2026/reittilistaus-minne-finavian-lentoasemilta-voi-lentaa-talvikaudella-2026-2027">Finavia: talvikauden 2026–2027 reittilista</a></li></ul><p class="small-note">Finavian päivätty listaus koskee talvikautta 2026–2027. Tarkista lento ja paikallisvuorot omille päivillesi. Pitkän oleskelun budjettiin tarvitaan tarjous omalle vuokrajaksolle.</p></section>
@@ -365,7 +367,7 @@ function renderAlicanteTorreviejaGuide(photo) {
           <ul><li><a href="/kohteet/alicante/#vuodenajat">Alicanten ilmastotiedot</a></li><li><a href="/kohteet/torrevieja/#vuodenajat">Torreviejan vertailuaseman ilmastotiedot</a></li><li><a href="/budjetti/?kohde=alicante#budget-form">Laske Alicanten talvibudjetti</a></li><li><a href="/budjetti/?kohde=torrevieja#budget-form">Laske Torreviejan talvibudjetti</a></li><li><a href="/artikkelit/alicante-ilman-autoa/">Alicante ilman autoa</a></li><li><a href="/artikkelit/torrevieja-majoitusalueet/">Torreviejan majoitusalueet</a></li><li><a href="/artikkelit/costa-blanca/">Costa Blancan muut kohteet</a></li><li><a href="/kohteet/alicante/">Alicanten kohdeopas</a></li><li><a href="/kohteet/torrevieja/">Torreviejan kohdeopas</a></li><li><a href="/artikkelit/costa-blanca-vai-aurinkorannikko/">Costa Blanca vai Aurinkorannikko?</a></li></ul>
           <a class="coast-action" href="/?kohteet=alicante,torrevieja#comparison-results">Vertaa Alicantea ja Torreviejaa <span aria-hidden="true">→</span></a>
         </section>
-      </article><aside class="article-rail"><p class="eyebrow">Tässä oppaassa</p><ol><li><a href="#pikaero">Pikaero</a></li><li><a href="#kaupunki">Kaupunkirakenne</a></li><li><a href="#liikenne">Ilman autoa</a></li><li><a href="#vuodenajat">Vuodenajat</a></li><li><a href="#talvikuukaudet">Pidempi talvi</a></li><li><a href="#valitse">Kenelle kumpi?</a></li><li><a href="#osoitetesti">Osoitetesti</a></li></ol><div class="rail-card"><span class="note-kicker">Seuraavaksi</span><p>Vertaa myös muita alueita ja paikkakuntia.</p><a href="/kohteet/">Avaa kohdehakemisto <span aria-hidden="true">↗</span></a></div></aside></div>
+      </article><aside class="article-rail"><p class="eyebrow">Tässä oppaassa</p><ol><li><a href="#pikaero">Rannat ja tekeminen</a></li><li><a href="#kaupunki">Majoitus</a></li><li><a href="#liikenne">Ilman autoa</a></li><li><a href="#vuodenajat">Vuodenajat</a></li><li><a href="#talvikuukaudet">Pidempi talvi</a></li><li><a href="#valitse">Kumpi sopii sinulle?</a></li><li><a href="#osoitetesti">Osoitetesti</a></li></ol><div class="rail-card"><span class="note-kicker">Seuraavaksi</span><p>Vertaa myös muita alueita ja paikkakuntia.</p><a href="/kohteet/">Avaa kohdehakemisto <span aria-hidden="true">↗</span></a></div></aside></div>
     </main>${renderFooter()}
   </body>
 </html>`;
@@ -536,7 +538,14 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   if (annual) outlineSections.unshift(weatherCalendar,warmYear);
   if (shift) outlineSections.splice(1,0,{id:"matka-aika",heading:"Vertaa kolmea kuukautta"});
   const outline = outlineSections.map(({ id, heading }) => `<li><a href="#${id}">${escapeHtml(heading)}</a></li>`).join("");
-  const jumpLinks = jumps ? `<nav class="may-guide-jumps" aria-label="Oppaan pikavalinnat">${jumps.map(([id, label]) => `<a class="profile-link" href="#${escapeHtml(id)}">${escapeHtml(label)}</a>`).join("")}</nav>` : "";
+  const airport = slug.includes("-lentokentalta-");
+  const intro = shift || airport;
+  const guideLinks = [
+    ...(shift ? [["kohdetoive","Valitse kohde"]] : []),
+    ...outlineSections.map(({id,heading})=>[id,escapeHtml(heading)]),
+    ...(jumps || []).map(([id,label])=>[id,escapeHtml(label)])
+  ];
+  const jumpLinks = shift ? monthActions(quickGuide.climateComparison.month) : airport ? airportActions(slug,doorId) : slug==="costa-blanca-vai-aurinkorannikko" ? guideActions([["tukikohta","Valitse lomapaikka"],["liikenne","Liikkuminen"],["budjetti","Hinnat"]]) : jumps ? `<nav class="may-guide-jumps" aria-label="Oppaan pikavalinnat">${jumps.map(([id, label]) => `<a class="profile-link" href="#${escapeHtml(id)}">${escapeHtml(label)}</a>`).join("")}</nav>` : "";
   const transfer = quickGuide?.id === "kuljetuslaskuri";
   const mapStyles = (doorId ? '<link rel="stylesheet" href="/assets/airport-compare.css">' : "") + (shift ? '<link rel="stylesheet" href="/assets/month-wishes.css">' : annual ? '<link rel="stylesheet" href="/assets/warm-year.css">' : transfer ? '<link rel="stylesheet" href="/assets/transfer.css">' : mapSection ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "");
   const mapScript = (doorId ? '<script type="module" src="/assets/airport-clock.mjs"></script>' : "") + (annual ? '<script type="module" src="/assets/weather-calendar.mjs"></script>' : transfer ? '<script type="module" src="/assets/transfer.mjs"></script>' : mapSection ? '\n    <script type="module" src="/assets/costa-blanca-map.mjs"></script>' : "");
@@ -545,13 +554,14 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     ${renderHeader(articleDirectoryRoute)}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs(title, parentLink)}
-      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">${escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${shift?'<a class="choice-link" href="#kohdetoive">Valitse kohde toiveidesi mukaan ↓</a>':""}${jumpLinks}</header>${renderImage(photo, { eager: true })}</div>${shift ? wishes(quickGuide.climateComparison.month) : ""}${annual ? `<div class="article-quick-guide prose">${renderTravelSection(weatherCalendar)}
+      <div class="${intro || slug==="costa-blanca-vai-aurinkorannikko" ? "guide-start" : "editorial-hero page-hero"}"><header class="page-heading"><p class="eyebrow">${shift ? "Matka-aika · Manner-Espanja" : escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${jumpLinks}</header>${renderImage(photo, { eager: true })}</div>
+      ${guideIndex(guideLinks)}${shift ? wishes(quickGuide.climateComparison.month) : ""}${annual ? `<div class="article-quick-guide prose">${renderTravelSection(weatherCalendar)}
       ${renderTravelSection(warmYear)}</div>` : ""}${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}${shift}
       <div class="article-layout">
         <article class="prose">
           ${articleHtml}
         </article>
-        <aside class="article-rail"><nav aria-label="Oppaan sisältö"><p class="eyebrow">Tässä oppaassa</p><ol>${outline}</ol></nav></aside>
+        <aside class="article-rail guide-rail"><nav aria-label="Oppaan sisältö"><p class="eyebrow">Tässä oppaassa</p><ol>${outline}</ol></nav></aside>
       </div>
     </main>
     ${renderFooter()}${mapScript}

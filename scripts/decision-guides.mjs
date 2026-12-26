@@ -1,3 +1,4 @@
+import { monthActions, guideActions, guideIndex, pairIntro } from "./guide-start.mjs";
 import { guidePhoto } from "./guide-photos.mjs";
 import { chooser, costs, community } from "./two-towns.mjs";
 import {leiCompare,leiStyle} from "./lei.mjs";
@@ -66,7 +67,7 @@ function pairContent(g,{photos,renderImage,maps}) {
   const rail = g.sides.some(([id])=>["malaga","fuengirola"].includes(id));
   return `<div class="split-places"${g.placeSectionId ? ` id="${g.placeSectionId}"` : ""}>${g.sides.map(([id,heading,body,,,region])=>{
     const d = get(id);
-    return `<section class="place-option">${renderImage(photos.get(id),{eager:true})}
+    return `<section class="place-option" id="opas-${id}">${renderImage(photos.get(id),{eager:true})}
       <div class="place-text"><p class="eyebrow">${region||d.name}</p><h2>${heading}</h2><p>${body}</p>${id==="san-pedro-del-pinatar" ? '<p><a href="/kohteet/san-pedro-del-pinatar/#mutakylvyt">Katso reitti Lo Pagánin mutakylvyille</a></p>' : ""}
       <div class="option-links" data-save-place="${id}">${link(`/kohteet/${id}/#majoitusalueet`,d.name + (g.placeSectionId ? " · Majoitus ja kävelyreitit" : " · Majoitusalueet"))}</div></div></section>`;
   }).join("")}</div>
@@ -114,17 +115,22 @@ export function decisionPages(env) {
     const photo = guidePhoto(route, photos.get(g.ids?.[0] ?? g.sides[0][0]));
     const breadcrumb = [["Etusivu","/"],["Oppaat","/artikkelit/"],[g.name,route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
     const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.sides?g.summary:seasonDescriptions[g.month],route,breadcrumb,mapStyles:lei(g)?leiStyle+'<script type="module" src="/assets/lei.mjs"></script>':twoTowns(g)?'<link rel="stylesheet" href="/assets/two-towns.css">':!g.sides ? '<link rel="stylesheet" href="/assets/month-wishes.css">' : ""});
-    const monthJumps = g.month === 4
-      ? '<a href="#matka-aika">Milloin meri on tarpeeksi lämmin?</a><a href="#paasiainen">Pääsiäinen 2027</a>'
-      : '<a href="#matka-aika">Vertaa kuukausia</a><a href="#uinti">Uiminen</a>';
-    const heading = `<header class="decision-head"><p class="eyebrow">${g.topic||"Matka-aika"} · Manner-Espanja</p><h1>${g.name}</h1>
-      <p class="lede">${g.lead}</p>${g.sides?'<nav class="guide-jumps" aria-label="Oppaan sisältö">'+(lei(g)?'<a href="#lomavalinta">Valitse kohde</a><a href="#matkahinta">Laske hinta</a>':'')+(g.walkPlanner?'<a href="#rantamatka">Rantamatkalaskuri</a>':'')+(twoTowns(g)?'<a href="#vertailu">Valitse toiveet ja kuukausi</a><a href="#kulut">Vertaa hintoja</a>':'<a href="#vertailu">Sää ja vuokrat ↓</a>')+'<a href="#arki">Arki perillä</a><a href="#kartat">Kartat</a></nav>':'<nav class="guide-jumps" aria-label="Oppaan sisältö"><a href="#kohdetoive">Valitse kohde</a><a href="#saa">Sää ja merivesi</a>'+monthJumps+(g.month <= 3 ? '<a href="#lomaviikko">Viikon ohjelma</a>' : '')+'</nav>'}</header>`;
+    const places = g.sides?.map(([id,,,,,region])=>[id,region || get(id).name]);
+    const tools = lei(g) ? [["lomavalinta","Valitse kohde"],["matkahinta","Laske hinta"]]
+      : g.walkPlanner ? [["rantamatka","Laske kävelymatka"]]
+      : twoTowns(g) ? [["kulut","Vertaa hintoja"]] : [];
+    const pairActions = [...tools,["vertailu",twoTowns(g)?"Valitse matkakuukausi":"Sää ja vuokrat"],...(!tools.length ? [["arki","Arki perillä"]] : []),["kartat","Kartat"]];
+    const sections = g.sides
+      ? [...places.map(([id,name])=>["opas-"+id,name]),...tools,["vertailu","Sää ja vuokrat"],["arki","Arki perillä"],["kartat","Kartat"]]
+      : [["kohdetoive","Valitse kohde"],["saa","Sää ja merivesi"],...(g.month<=3?[["lomaviikko","Viikon ohjelma"]]:[]),["matka-aika","Vertaa kuukausia"],["matkavinkit","Matkavinkit"],g.month===4?["paasiainen","Pääsiäinen 2027"]:["uinti","Uiminen"]];
+    const heading = `<header class="${g.sides?"decision-head pair-head":"page-heading"}"><p class="eyebrow">${g.topic||"Matka-aika"} · Manner-Espanja</p><h1>${g.name}</h1>
+      ${g.sides ? pairIntro(g.slug,places)+guideActions(pairActions.slice(0,3)) : `<p class="lede">${g.lead}</p>${monthActions(g.month)}`}</header>`;
     return [g.slug,`${head}
 <body>
   ${renderHeader("/artikkelit/")}
   <main id="sisalto" class="article-shell article-shell-wide decisions">
     ${renderBreadcrumbs(g.name,'<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>')}
-    ${g.sides ? heading+pairContent(g,env) : `<div class="month-top">${heading}${renderImage(photo,{eager:true})}</div>${wishes(g.month)}${monthContent(g)}`}
+    ${g.sides ? heading+guideIndex(sections)+pairContent(g,env) : `<div class="guide-start">${heading}${renderImage(photo,{eager:true})}</div>${guideIndex(sections)}${wishes(g.month)}${monthContent(g)}`}
   </main>
   ${renderFooter()}${g.sides?'<script type="module" src="/assets/season.mjs"></script>':""}${twoTowns(g)?'<script type="module" src="/assets/two-towns.mjs"></script>':""}
 </body>

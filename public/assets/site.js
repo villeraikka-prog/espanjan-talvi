@@ -98,3 +98,38 @@ for (const [formId, resultId, label] of [
   target.tabIndex = -1;
   form.prepend(jump);
 }
+
+// Preserve native fragment links and disclosure controls when scripting is disabled.
+for (const index of document.querySelectorAll(".guide-index")) {
+  const panel = index.querySelector("details");
+  const button = panel.querySelector("summary");
+  panel.addEventListener("toggle", () => {
+    if (panel.open && panel.querySelector("nav").getBoundingClientRect().bottom > innerHeight) {
+      index.scrollIntoView({block:"start",behavior:"instant"});
+    }
+  });
+  index.addEventListener("keydown", event => {
+    if (event.key === "Escape" && panel.open) {
+      panel.open = false;
+      button.focus();
+    }
+  });
+  document.addEventListener("click", event => {
+    if (!index.contains(event.target)) panel.open = false;
+  });
+  index.addEventListener("focusout", event => {
+    if (event.relatedTarget && !index.contains(event.relatedTarget)) panel.open = false;
+  });
+  index.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    panel.open = false;
+    for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+      if (parent.tagName === "DETAILS") parent.open = true;
+    }
+    if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+    target.focus({preventScroll:true});
+  });
+}

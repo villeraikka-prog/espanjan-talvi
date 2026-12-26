@@ -1,6 +1,6 @@
 import { routes } from "../public/assets/airport-routes.mjs";
 
-export const compareLink = id => `<a class="profile-link" href="/espanja-ilman-autoa/?reitti=${id}#kuljetusvertailu">Laske meno ja paluu ovelle asti →</a>`;
+export const compareLink = id => `<a class="profile-link" href="/espanja-ilman-autoa/?reitti=${id}#kuljetusvertailu">Vertaa meno-paluun hintoja →</a>`;
 export const routeLink = id => `<a href="/artikkelit/${routes[id][2]}/">${routes[id][1]} · ${routes[id][3]}</a>`;
 
 const rides = {
