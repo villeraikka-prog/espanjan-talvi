@@ -18,6 +18,13 @@ if (header && navigation) {
   header.insertBefore(toggle, navigation);
   header.setAttribute("data-menu-ready", "");
   toggle.addEventListener("click", () => setOpen(!header.hasAttribute("data-menu-open")));
+  navigation.addEventListener("click", event => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("click", event => {
+    if (header.hasAttribute("data-menu-open") && !header.contains(event.target)) setOpen(false);
+  });
+  window.matchMedia("(max-width: 850px)").addEventListener("change", () => setOpen(false));
   header.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && header.hasAttribute("data-menu-open")) {
       setOpen(false);

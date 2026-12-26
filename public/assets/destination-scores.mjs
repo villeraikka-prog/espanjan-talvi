@@ -483,7 +483,7 @@ export const DESTINATION_SCORE_RECORDS = Object.freeze(scoreRows.map(([id, regio
     const isUnassessedEvent = categoryId === "events" && score === null && unassessedEventIds.has(id);
     const scope = categoryId === "events"
       ? "Tapahtuma-arvio kuvaa kohteen tarjontaa yleisellä tasolla. Päivätyt esimerkit koskevat niissä ilmoitettuja ajankohtia. Tarkista oman matkasi tapahtumapäivät järjestäjän kalenterista."
-      : "Toimituksellinen yleiskuva kohteen tarjonnasta. Kaupunginosat, etäisyydet, aukiolot ja saavutettavuus vaihtelevat; tarkista yksittäinen kohde ja matkustusajankohta alkuperäislähteestä.";
+      : "Arvio koskee koko kohdetta. Palvelut ja etäisyydet vaihtelevat kaupunginosittain. Tarkista aukioloajat ja kulkuyhteydet ennen matkaa.";
     return Object.freeze({
       categoryId,
       score,

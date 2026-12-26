@@ -11,8 +11,8 @@ export const malagaAirportGuide = {
   pageTitle: "Málagan lentokentältä Fuengirolaan junalla – C1, liput ja asemat",
   description: "C1-juna Málagan lentoasemalta Fuengirolaan vie noin 34 minuuttia. Valitse asema, tarkista, ehditkö viimeiseen junaan ja vertaa kyydin hintaa.",
   topic: "Saapuminen · Málaga–Costa del Sol (AGP)",
-  lede: "Málagan lentoasemalta pääset Fuengirolaan suoralla C1-junalla. Aenan mukaan junamatka pääteasemalle kestää noin 34 minuuttia. Jos majoitut Los Bolichesissa, Torreblancassa tai Carvajalissa, voit jäädä pois aiemmin.",
-  jumps: [["asemalle", "Lentoaseman juna"], ["liput", "Liput ja aikataulu"], ["jaamispaikka", "Valitse asema"], ["myohaan", "Myöhäinen saapuminen"], ["paluu", "Paluu kentälle"]],
+  lede: "Málagan lentoasemalta pääset Fuengirolaan suoralla C1-junalla. Matka pääteasemalle kestää noin 34 minuuttia. Jos majoitut Los Bolichesissa, Torreblancassa tai Carvajalissa, voit jäädä pois aiemmin.",
+  jumps: [["asemalle", "Näin löydät junalle"], ["liput", "Liput ja aikataulu"], ["jaamispaikka", "Valitse asema"], ["myohaan", "Myöhäinen saapuminen"], ["paluu", "Paluu kentälle"]],
   quickGuide: {
     id: "reitti-lyhyesti",
     heading: "Oikea juna yhdellä silmäyksellä",

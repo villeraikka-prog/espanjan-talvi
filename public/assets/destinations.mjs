@@ -44,7 +44,7 @@ export const DESTINATION_ASSESSMENT_METHOD = Object.freeze({
   version: "2026-11-01-v4",
   heading: "Miten kohteita arvioidaan?",
   explanation: "Tähdet ovat toimituksellisia matkailuarvioita, eivät virallisia tilastoja tai kohteen yleisarvosanoja. Arvio kuvaa kategorian tarjontaa yleisellä tasolla; se ei takaa esimerkiksi aukioloa, saavutettavuutta jokaisesta asunnosta tai tietyn talven ohjelmaa. Lähteiden tai mainintojen määrää ei muuteta pisteiksi. Jos kohdetta ei voi arvioida erillisenä tai lähteet eivät riitä, näytetään “Ei arvioitu”. Tähtiä ei lasketa yhteen eikä kohteita järjestetä kokonaispisteiden mukaan.",
-  sharedScope: "Toimituksellinen yleiskuva kohteen tarjonnasta. Kaupunginosat, etäisyydet, aukiolot ja saavutettavuus vaihtelevat; tarkista yksittäinen kohde ja matkustusajankohta alkuperäislähteestä.",
+  sharedScope: "Arvio koskee koko kohdetta. Palvelut ja etäisyydet vaihtelevat kaupunginosittain. Tarkista aukioloajat ja kulkuyhteydet ennen matkaa.",
   scale: [
     { score: 1, label: "Tarjonta on hyvin rajallista" },
     { score: 2, label: "Tarjonta on melko suppeaa tai hajautunutta" },
@@ -194,7 +194,7 @@ export const DESTINATION_RECORDS = Object.freeze([
         categoryId: "walkability",
         kind: "editorial-guidance",
         statement: "Keskustassa pärjää kävellen. Jos asunto on kauempana rannasta, katso ensin reitti kauppaan ja pysäkille.",
-        geographicScope: "Kohdekohtainen huomio; ei määrällinen käveltävyysmittaus.",
+        geographicScope: "Käveltävyys on toimituksen arvio. Tarkista oma reittisi kartalta.",
         checkedOn: "2026-10-29",
       },
     ],

@@ -190,7 +190,7 @@ function rentalGuide(destinations,photo){
     <header class="page-heading">
       <p class="eyebrow">Matkan suunnittelu</p>
       <h1>Autonvuokraus Espanjassa</h1>
-      <p class="lede">Paljonko auto maksaa koko matkalta ja paljonko kortilla pitää olla tilaa noutopäivänä? Halvempi auto voi vaatia suuremman vakuuden.</p>
+      <p class="lede">Laske autonvuokrauksen kokonaishinta ja tarkista, paljonko kortilla tarvitaan vapaata käyttövaraa autoa noudettaessa. Halvempi auto voi vaatia suuremman vakuuden.</p>
       <nav aria-label="Oppaan osat"><a href="#laskuri">Vertaa hintoja</a> · <a href="#kortti">Kortti ja vakuutus</a> · <a href="#nouto">Nouto kentältä</a></nav>
     </header>
     <article class="prose">
