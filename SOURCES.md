@@ -257,3 +257,9 @@ Rantojen lähteet (Comunitat Valenciana) on linkitetty kunkin rannan kohdalta sc
 
 - [Renfe, Málaga Cercanías](https://www.renfe.com/es/es/cercanias/cercanias-malaga/tarifas/descuentos/ninos-y-jovenes) – alle 6-vuotiaat C1-junassa.
 - [Aena](https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html), [Alsa](https://www.alsa.es/es/aeropuertos/alicante-elche) ja [Costa Azul](https://costazul.net/en/purchase-ticket-alicante-elche-airport/) – Alicanten lentoaseman reitit. Hinnat ja ajat tarkistetaan matkapäivälle. Lähtölaskurin 15 minuuttia on muutettava esimerkki.
+
+## Kuukausioppaiden viikot 27.12.2026
+
+- AEMETin päivittäisten ylimpien lämpötilojen keskiarvot 1981–2010, [Tenerife Sur](https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=C429I) ja [Málaga Aeropuerto](https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=6155A). Teneriffa on erillinen vertailukohta tammi- ja helmikuun oppaissa.
+- [Centre Pompidou Málaga](https://centrepompidou-malaga.eu/visita/), [Bioparc Fuengirola, 2026](https://bioparcfuengirola.es/en/entradas/), [Santa Bárbaran linna](https://castillodesantabarbara.com/preguntas-frecuentes/), [hissi](https://castillodesantabarbara.com/informacion-del-castillo/) ja [Salinas de Torrevieja](https://www.visitasalinasdetorrevieja.com/es/tren-turistico/). Tarkista retkitiedot ja hinnat uudelleen kauden vaihtuessa.
+- Viikkobudjetit ovat toimituksen laskuesimerkkejä. Lento-, majoitus- ja ruokasummat eivät ole hintahavaintoja. Koko seurueen luvut ovat tiedostossa `public/assets/week-examples.mjs`.

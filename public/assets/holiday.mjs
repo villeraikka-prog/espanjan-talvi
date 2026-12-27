@@ -1,3 +1,4 @@
+import { weekExample } from "./week-examples.mjs";
 import {showPrices} from "./trip-prices.mjs";
 import {readJourney,writeJourney,changedJourney} from "./journey.mjs";
 import { trips } from "./trip-data.mjs";
@@ -141,9 +142,20 @@ if (typeof document!=="undefined") {
     if(e.target!==el("verified")&&status.textContent)status.textContent="Tarkista summat koko seurueelle. Kohteen tai seurueen vaihto ei muuta syötettyjä hintoja.";
     if(e.target!==el("verified"))el("verified").checked=false;
   });
-  const family=new URLSearchParams(location.search).get("esimerkki")==="perhe";
-  if(plan&&!family)loadPlan(plan);
-  if(family&&!inputs.some(f=>f.value.trim()))fill(true);
+  const params=new URLSearchParams(location.search);
+  const preset=params.get("esimerkki");
+  const week=weekExample(params.get("kohde"),preset);
+  if(week){
+    el("days").value=String(week.days);
+    el("adults").value=String(week.adults);
+    el("children").value=String(week.children);
+    for(const field of inputs)field.value=week.costs[field.id.slice(5)];
+    el("verified").checked=false;
+    el("sample").hidden=false;
+    status.textContent=week.name+" · 6 yötä. Vaihda hinnat omiin tarjouksiisi. Aiempi matkasuunnitelma säilyy, kunnes tallennat uuden.";
+  }else if(preset==="perhe"){
+    if(!inputs.some(f=>f.value.trim()))fill(true);
+  }else if(plan)loadPlan(plan);
 
   update();
   el("app").hidden=false;

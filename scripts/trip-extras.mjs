@@ -63,10 +63,9 @@ const guides = {
   ],
   "/artikkelit/espanja-maaliskuussa/": [
     "matkavinkit",
-    "Kaksi tapaa tutustua Alicanteen",
-    "Jos olet kaupungissa vain aamupäivän, valitse joko linnakierros tai pyöräretki rannalla. Tarkista lähtöpaikka ja pyörän palautusaika.",
+    "Pyöräpäivä Alicantessa",
+    "Jos vuokraat pyörän rantaretkelle, tarkista ensin noutopaikka ja palautusaika. Lisää vuokra viikon liikkumiskuluihin.",
     {
-      "eo_a_espanjamaal_castle": "Santa Bárbaran kierrokset",
       "eo_a_espanjamaal_alc": "Pyöränvuokraus Alicantessa"
     }
   ],

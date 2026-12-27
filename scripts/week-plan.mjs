@@ -1,3 +1,4 @@
+import { activity, weekCosts } from "./week-costs.mjs";
 import { hotelSearch } from "../public/assets/hotel-search.mjs";
 
 const flights = {
@@ -13,8 +14,8 @@ const plans = {
     intro:"Málagassa päivän ylin lämpötila on tammikuussa keskimäärin 16,8 °C ja yön alin 7,4 °C. Säästä aurinkoinen päivä linnoituksille ja jätä museopäivän ajankohta auki.",
     days:[
       ["1–2","Keskustasta satamaan","Tutustu ensin vanhaankaupunkiin ja kävele Muelle Unolle. Ota iltaa varten takki mukaan."],
-      ["3–4","Kaksi erilaista päivää","Kiipeä poutapäivänä <a data-next=\"kohde\" href=\"/kohteet/malaga/#linnoitukset\">Gibralfaron näköalapaikalle</a>. Toisena päivänä tutustu Picasson taiteeseen ja käy pitkällä lounaalla keskustassa."],
-      ["5–7","Junalla meren äärelle","Käy Fuengirolassa rantakävelyllä. Jos sade siirtää retkeä, ehdit vielä kuudentena päivänä. Viimeisenä aamuna ehdit vielä kahville."]
+      ["3–4","Kaksi erilaista päivää","Kiipeä poutapäivänä <a data-next=\"kohde\" href=\"/kohteet/malaga/#linnoitukset\">Gibralfaron näköalapaikalle</a>. Käy toisena päivänä Centre Pompidoussa tai istu pitkälle lounaalle keskustaan."],
+      ["5–7","Junalla meren äärelle","Käy Fuengirolassa rantakävelyllä. Jos sataa, siirrä retki kuudennelle päivälle ja jätä lähtöaamuksi aikaa kahville."]
     ],
     tip:"Kysy ennen varausta, lämpiääkö myös makuuhuone ja sisältyykö lämmitys hintaan. Asunnon ilmoituksessa mainittu ilmastointi ei vielä kerro kumpaakaan.",
     route:["malagan-lentokentalta-keskustaan","Málagan kentältä keskustaan"],
@@ -25,7 +26,7 @@ const plans = {
     intro:"Helmikuussa merivesi on Fuengirolassa keskimäärin 15,2 °C. Jos lapset haluavat uida joka päivä, selvitä jo ennen lentojen ostoa, onko hotellin allas lämmitetty ja lasten käytössä juuri lomaviikollanne.",
     days:[
       ["1–2","Ranta ja lähikorttelit","Etsi ensin lähikauppa, leikkipaikka ja reitti juna-asemalle. Katso <a href=\"/kohteet/fuengirola/#fuengirola-kartta\">reitti Los Bolichesin asemalta rannalle</a> ja varaa aamupäivä hiekkaleikkeihin."],
-      ["3–4","Eläinpuisto ja vapaa päivä","Lähde Bioparciin aamulla. Jätä seuraava päivä ilman pääsylippuja, jotta voit vaihtaa päivien järjestystä sään ja lasten jaksamisen mukaan."],
+      ["3–4","Eläinpuisto ja vapaa päivä","Käy aamulla Bioparcissa tai ota ämpäri ja lapio mukaan rannalle. Jätä seuraava päivä ilman pääsylippuja, jotta voit vaihtaa päivien järjestystä sään ja lasten jaksamisen mukaan."],
       ["5–7","Yksi junaretki riittää","Valitse <a data-next=\"kohde\" href=\"/kohteet/malaga/?kuukausi=2#paivaohjelma\">Málagasta lyhyt kävelyreitti</a>. Vietä viimeinen kokonainen päivä lähellä majoitusta ja tarkista paluujuna lentoasemalle jo illalla."]
     ],
     tip:"Jos mukana on rattaat, vertaa matkaa asemalta hotellille ja rannalle erikseen. Kysy myös, saako huoneen luovutuksen jälkeen jättää laukut hotellille.",
@@ -46,10 +47,10 @@ const plans = {
   },
   5: {
     city:"torrevieja", heading:"Viikko Torreviejassa toukokuussa", airport:"Alicanteen",
-    intro:"Torreviejassa iltapäivän ylin lämpötila on toukokuussa keskimäärin 23,8 °C, meri noin 18 °C. Valitse majoitus sen mukaan, viettäisitkö rannalla päivän myös ilman uintia.",
+    intro:"Jos viihdyt rannalla myös ilman uintia, varaa useampi päivä La Mataan. Keskustasta taas pääset helposti kävellen sekä ravintoloihin että Playa del Curalle.",
     days:[
       ["1–2","Kävelymatka rannalle","Kävele keskustasta Playa del Curalle. Jos palaat kesken päivän syömään tai lepäämään, kokeile reitti majoitukseen myös lasten tai rantatavaroiden kanssa."],
-      ["3–4","Suojaa tuulelta","Varaa tyynempi päivä La Matan pitkälle rannalle. Selvitä toiselle päivälle, <a data-next=\"kohde\" href=\"/kohteet/torrevieja/#suolajarvi\">miten pääset suolajärvelle</a>."],
+      ["3–4","Suojaa tuulelta","Kävele tyynellä säällä La Matan pitkällä rannalla. Tarkista ennen seuraavan päivän retkeä, <a data-next=\"kohde\" href=\"/kohteet/torrevieja/#suolajarvi\">miten pääset suolajärvelle</a>."],
       ["5–7","Retki Guardamariin","Käy <a data-next=\"dyynit\" href=\"/kohteet/guardamar-del-segura/#torreviejasta\">Guardamarin dyyneillä</a> ja mäntymetsässä. Jätä viimeinen rantapäivä vapaaksi ja varmista paluubussin lähtöpaikka ennen lähtöaamua."]
     ],
     tip:"Jos lämmin uimavesi ratkaisee, vertaa myös kesäkuuta ennen varausta. Tarkista erikseen, milloin majoituksen allas avataan ja onko se lämmitetty.",
@@ -70,8 +71,9 @@ export function week(month) {
     <ol>${p.days.map(([range,name,copy])=>`<li><span>Päivät ${range}</span><h3>${name}</h3><p>${copy}</p></li>`).join("")}</ol>
     <div class="week-tip"><strong>Ennen varausta</strong> ${p.tip}</div>
     <nav aria-label="Suunnittele lomaviikko">${next("kentta","/artikkelit/"+p.route[0]+"/",p.route[1])}${next("alue","/kohteet/"+p.city+"/?kuukausi="+month+"#majoitusalueet",p.area)}${next("retki",...p.outing)}</nav>
-    <div class="trip-booking week-prices"><h3>Vertaa viikon hintaa</h3>
-    <p>${({1:"Vertaa Málagan keskustan huoneita samoilla päivillä. Jos lento saapuu myöhään, tarkista myös viimeinen C1-juna.",2:"Hae huonetta koko seurueelle. Kysy hotellilta ennen varausta, onko allas lämmitetty juuri hiihtolomaviikollanne.",3:"Vertaa Alicanten hotelleja kävelyreitin varrelta. Lisää lentohintaan tarvitsemasi matkatavarat.",5:"Vertaa touko- ja kesäkuun hintoja yhtä pitkälle matkalle. Lisää Alicanten lentoasemalta bussimatkat Torreviejaan ja takaisin."})[month]}</p>
-    <div>${ad(flights[month],"Kiwi.com","Lennot Helsingistä "+p.airport)}${ad(hotel.href,"Expedia",hotel.label)}</div><p><a href="/budjetti/?kohde=${p.city}#lomabudjetti">Laske viikon lomabudjetti →</a> · <a href="/espanja-ilman-autoa/?kohde=${p.city}#autottomuustesti">Kannattaako auto vuokrata viikoksi?</a></p></div>
+    ${weekCosts(month,p.city)}
+    <div class="trip-booking week-prices"><h3>Tarkista hinnat omille matkapäivillesi</h3>
+    <p>${({1:"Vertaa keskustan hotelleja kuudeksi yöksi. Jos lento saapuu myöhään, tarkista myös viimeinen C1-juna.",2:"Ilmoita lasten iät ja tarkista, mahtuuko koko perhe samaan huoneeseen. Muista lisätä ruumaan menevät laukut lentojen hintaan.",3:"Vertaa Alicanten hotelleja kävelyreitin varrelta. Lisää lentohintaan tarvitsemasi matkatavarat.",5:"Vertaa touko- ja kesäkuun hintoja yhtä pitkälle matkalle. Lisää Alicanten lentoasemalta bussimatkat Torreviejaan ja takaisin."})[month]}</p>
+    <div>${ad(flights[month],"Kiwi.com","Lennot Helsingistä "+p.airport)}${ad(hotel.href,"Expedia",hotel.label)}${activity(month,ad)}</div><p class="week-more"><a href="/budjetti/?kohde=${p.city}#lomabudjetti">Laske oma lomabudjetti →</a><a href="/espanja-ilman-autoa/?kohde=${p.city}#autottomuustesti">Kannattaako auto vuokrata viikoksi?</a></p></div>
   </section>`;
 }

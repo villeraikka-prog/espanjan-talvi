@@ -167,7 +167,7 @@ export const seasonalTravelArticles = [
     pageTitle: "Espanja toukokuussa – sää, merivesi ja rantaloma",
     description: "Torreviejassa päivän ylin on toukokuussa noin 24 °C ja merivesi 18 °C. Vertaa Alicanten, Málagan ja Valencian säätä ja katso, mitä kesäkuussa muuttuu.",
     topic: "Matka-aika",
-    lede: "Toukokuussa päivän ylin lämpötila on Alicantessa, Torreviejassa, Málagassa ja Valenciassa keskimäärin 23–24 °C. Merivesi on vielä noin 18-asteista. Vertailun kahdeksasta sääasemasta lämpimin on sisämaassa Murciassa, jossa päivän ylin lämpötila on keskimäärin 26,6 °C.",
+    lede: "Toukokuussa Alicantessa ja Torreviejassa päivän ylin on keskimäärin 24 °C ja merivesi noin 18 °C. Tyynenä päivänä rannalla tarkenee jo hyvin. Jos toivot vähintään 20-asteista uimavettä, Costa Blancalla kannattaa harkita kesäkuuta.",
     jumps: [
       ["toukokuu-saataulukko", "Vertaa toukokuun säätä"],
       ["torrevieja-toukokuussa", "Torrevieja toukokuussa"],

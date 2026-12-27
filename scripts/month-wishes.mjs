@@ -45,11 +45,11 @@ import {monthPicks,criteria,priorities} from "../public/assets/month-picks.mjs";
 import {monthNames} from "../public/assets/weather-match.mjs";
 
 export const seasonDescriptions={
-  1:"Alicantessa päivän ylin on tammikuussa noin 17 °C. Vertaa Manner-Espanjan 24 kohteen säätä ja katso, miten vietät viikon Málagassa ilman autoa.",
-  2:"Missä Manner-Espanjassa on lämpimintä helmikuussa? Vertaa päivälämpöä, sadetta ja merivettä. Katso viikon hiihtolomaohjelma Fuengirolaan.",
-  3:"Missä Manner-Espanjassa on maaliskuussa jo 20 astetta? Vertaa 24 kohteen kevätsäätä ja suunnittele kävelyloma Alicantessa.",
+  1:"Missä Espanjassa on lämmintä tammikuussa? Vertaa Alicanten ja Málagan säätä Teneriffaan ja katso kaksi esimerkkibudjettia Málagan viikolle.",
+  2:"Fuengirolassa helmikuun merivesi on noin 15 °C. Vertaa Manner-Espanjan ja Teneriffan päivälämpöä ja laske perheen hiihtoloman hinta.",
+  3:"Murciassa ja Huelvassa maaliskuun päivät yltävät keskimäärin 20 asteeseen. Vertaa rannikon säätä ja katso, mitä viikko Alicantessa maksaisi.",
   4:"Vertaa Manner-Espanjan huhtikuun säätä ja meriveden lämpöä. Valitse oma uintilämpötilasi ja katso, milloin meri lämpenee sinulle sopivaksi.",
-  5:"Torreviejassa päivän ylin on toukokuussa noin 24 °C ja merivesi 18 °C. Vertaa Manner-Espanjan kohteita ja katso, mitä kesäkuussa muuttuu.",
+  5:"Millainen on Espanjan sää toukokuussa? Torreviejassa päivän ylin on noin 24 °C ja merivesi 18 °C. Vertaa rantoja ja laske viikon hinta kahdelle.",
   6:"Missä Manner-Espanjassa tarkenee uida kesäkuussa? Vertaa rantojen merivettä ja katso, miten juhannus näkyy Alicantessa.",
   9:"Missä Manner-Espanjan rannoilla meri on syyskuussa lämpimin? Vertaa päivälämpöä, öitä ja sadetta ja katso, miten sää muuttuu lokakuussa."
 };
@@ -95,11 +95,11 @@ export function wishes(month) {
 
 // Count each station once. Sea cells can be shared and inland towns are excluded.
 const questions = {
-  1:["Missä tammikuun päivät ovat lämpimimmät?","Alicante sopii aurinkoisena päivänä rantakävelylle. Jos lähdet ulos jo aamulla, vertaa myös Cádizin leutoja öitä.","#lomaviikko","Viikko Málagassa ilman autoa"],
-  2:["Missä Espanjassa on lämpimintä helmikuussa?","Murcia on sisämaassa. Jos haluat hiihtolomalla rannalle ja junaretkille, valitse Fuengirola ja tarkista hotellin altaan talviaukiolo.","#lomaviikko","Viikon ohjelma Fuengirolassa"],
-  3:["Missä maaliskuussa on jo 20 astetta?","Murciassa ja Huelvassa päivän ylin ylittää keskimäärin 20 astetta. Meri lämpenee ilmaa hitaammin.","#lomaviikko","Kävelyloma Alicantessa"],
+  1:["Missä tammikuun päivät ovat lämpimimmät?",null,"#lomaviikko","Viikko Málagassa ilman autoa"],
+  2:["Missä Espanjassa on lämpimintä helmikuussa?",null,"#lomaviikko","Viikon ohjelma Fuengirolassa"],
+  3:["Missä maaliskuussa on jo 20 astetta?",null,"#lomaviikko","Kävelyloma Alicantessa"],
   4:["Missä merivesi on lämpimintä huhtikuussa?","Cádizin edustalla meri on vertailun lämpimin. Jos uit mieluiten vähintään 20-asteisessa vedessä, tarkista, milloin raja ylittyy omassa kohteessasi.","#matka-aika","Valitse oma uintilämpötilasi"],
-  5:["Missä toukokuussa tarkenee rannalla?","Torreviejassa päivän ylin on keskimäärin 23,8 °C. Jos toivot vähintään 20-asteista merivettä, vertaa toukokuuta kesäkuuhun.","#torrevieja-toukokuussa","Torreviejan sää ja rannat"],
+  5:["Missä toukokuussa tarkenee rannalla?",null,"#lomaviikko","Viikko Torreviejassa"],
   6:["Missä kesäkuussa on lämmin uimavesi?","Alicanten edustalla meriveden keskiarvo ylittää 20 astetta. Málagassa päivät ovat lähes yhtä lämpimiä, mutta merivesi on viileämpää.","#matka-aika","Vertaa kesäkuuta heinäkuuhun"],
   9:["Missä meri on vielä lämmin syyskuussa?","Costa Blancalla merivesi on lämmintä vielä syyskuussa. Jos matkasi osuu kuun vaihteeseen, katso myös lokakuun keskiarvot.","#matka-aika","Syyskuu vai lokakuu?"]
 };
@@ -113,6 +113,41 @@ export function extremes(month) {
   const beaches=coast.filter(t=>t.year[month-1][2]===sea);
   return {air,warm,sea,beaches,count:stations.size,coastCount:coast.length};
 }
+const holidays = {
+  1: [
+    ["malaga",0,"Kiipeä Gibralfarolle iltapäivän lämmössä. Ota satamakävelylle takki mukaan, jos jäät iltaan asti."],
+    ["alicante",2,"Postiguetin rannalla voi istua auringossa. Pitkään uintiin vesi on monelle kylmää."],
+    ["valencia",0,"Aloita Turian puiston leikkipaikoilta ja pidä akvaario varalla sadepäiväksi."]
+  ],
+  2: [
+    ["murcia",0,"Katedraalin aukiolla voi syödä lounaan ulkona. Jos haluat myös rannalle, majoitu mieluummin rannikolle."],
+    ["alicante",2,"Kävele Postiguetin rantaa ja poikkea lämmittelemään vanhankaupungin kahvilaan."],
+    ["fuengirola",0,"Los Bolichesissa pääset junalta hiekkarannalle. Tarkista hotellilta, saavatko lapset käyttää lämmitettyä allasta."]
+  ],
+  3: [
+    ["murcia",0,"Kävele Seguran vartta päivällä. Aamulla takki tulee tarpeeseen."],
+    ["alicante",2,"Kävele San Juanin hiekalla ja palaa ratikalla, jos tuuli yltyy."],
+    ["valencia",0,"Käy Turian puistossa tai tiedemuseossa. Fallas-juhlien kovat äänet voivat säikäyttää pieniä lapsia."]
+  ],
+  5: [
+    ["malaga",0,"Käy Alcazabassa aamulla ja vietä iltapäivä Malaguetan rannalla."],
+    ["torrevieja",2,"La Matassa riittää rantaa kävelyyn, vaikka meri tuntuisi liian viileältä uimiseen."],
+    ["alicante",0,"Postiguetilta pääsee helposti keskustaan lounaalle ja päiväunille. Kysy, onko hotellin allas jo auki."]
+  ]
+};
+function monthChoices(month){
+  const items=holidays[month];
+  if(!items) return "";
+  return `<ul class="month-choices">${items.map(([id,metric,copy],i)=>{
+    const place=trips.find(t=>t.id===id);
+    const value=fmt(place.year[month-1][metric]);
+    return `<li><a href="/kohteet/${id}/?kuukausi=${month}">${["Kaupunkiloma","Rantaloma","Lasten kanssa"][i]} · ${place.name}</a> <span>${metric===2?"Meri":"Päivän ylin"} ${value} °C</span><p>${copy}</p></li>`;
+  }).join("")}</ul>`;
+}
+function canaries(month){
+  if(month!==1&&month!==2) return "";
+  return `<p class="island-note"><strong>Entä Kanariansaaret?</strong> Päivän ylin on <a href="https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=C429I">Teneriffan eteläisellä lentoasemalla</a> keskimäärin ${month===1?"21,7":"22"} °C ja <a href="https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=6155A">Málagan lentoasemalla</a> ${month===1?"16,8":"17,7"} °C.</p>`;
+}
 function monthAnswer(month) {
   const {air,warm,sea,beaches,count,coastCount}=extremes(month);
   const [heading,advice,url,cta]=questions[month];
@@ -120,9 +155,10 @@ function monthAnswer(month) {
   return `<div class="season-answer"><h2 id="wish-title">${heading}</h2>
     <p class="season-scope">Manner-Espanja · vertailun korkeimmat keskiarvot</p>
     <dl>${row("Päivän ylin",air,warm.join(" ja "))}${row("Merivesi",sea,beaches.map(d=>d.name).join(", "))}</dl>
-    <p>${advice} <a href="${url}">${cta} →</a></p>
+    ${holidays[month]?`${canaries(month)}${monthChoices(month)}
+    <div class="season-shortcuts"><a href="${url}">${cta} →</a><a href="#viikon-hinta">Viikon hinta →</a></div>`:`<p>${advice} <a href="${url}">${cta} →</a></p>`}
     <details class="season-basis"><summary>Miten luvut on valittu?</summary>
     <p>Vertasimme ${count} sääaseman mittauksia ja ${coastCount} rannikkokohteen meriveden lämpötiloja. Ilman lämpötila on päivän ylimpien lukemien keskiarvo. Yksi asema voi edustaa useita kohteita. Murcian asema on sisämaassa.</p>
-    <p>Merivesi kuvaa avomerta, myös Mar Menorin kohdalla. Kanariansaaret ja Baleaarit jäävät vertailun ulkopuolelle. Oman lomaviikon sää voi poiketa keskiarvosta.</p>
+    <p>Merivesi kuvaa avomerta, myös Mar Menorin kohdalla. ${month<=2?"Kohdevalitsin kattaa vain Manner-Espanjan. Teneriffan ja Málagan lämpötilat ovat AEMETin kaudelta 1981–2010. Tarkistettu 27.12.2026.":"Kanariansaaret ja Baleaarit jäävät vertailun ulkopuolelle."} Oman lomaviikon sää voi poiketa keskiarvosta.</p>
     <a href="/artikkelit/milloin-espanjaan/?kohde=kaikki&amp;kk=${month}#saakalenteri">Vuosikalenteri</a> · <a href="/artikkelit/milloin-espanjaan/#lampotiedot">Lähteet ja vertailun rajat</a></details></div>`;
 }

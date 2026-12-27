@@ -542,6 +542,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   const intro = shift || airport;
   const guideLinks = [
     ...(shift ? [["kohdetoive","Valitse kohde"]] : []),
+    ...(slug==="espanja-toukokuussa" ? [["lomaviikko","Viikon ohjelma"],["viikon-hinta","Viikon hinta"]] : []),
     ...outlineSections.map(({id,heading})=>[id,escapeHtml(heading)]),
     ...(jumps || []).map(([id,label])=>[id,escapeHtml(label)])
   ];

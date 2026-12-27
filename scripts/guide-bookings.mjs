@@ -31,8 +31,8 @@ bag("kohteet/valencia","vuodenajat","nord","València Nordin lähellä","Katso l
 add("kohteet/cadiz","majoitusalueet","Cádiz bussin kyydissä","Jos kävelymatkat tuntuvat pitkiltä, katso kiertoajelun reitti ennen varausta. Vanhankaupungin kapeilla kujilla liikut edelleen jalan.",["buscadiz","Katso Cádizin kiertoajelun pysäkit ja liput"]);
 add("kohteet/murcia","majoitusalueet","Lisäpäivä lasten kanssa","Jos jätät vanhankaupungin toiselle päivälle, tarkista Terra Naturan aukiolo ja lipputyyppi omalle päivällesi. Vesipuistolla on oma kautensa.",["zoomurcia","Vertaa Terra Natura Murcian lippuja"]);
 const guide = (slug,...args)=>add("artikkelit/"+slug,...args);
+guide("espanja-tammikuussa","uinti","Jos haluat laittaa itse ruokaa Málagassa","Vertaa kuuden yön vuokraa hotellin kokonaishintaan. Tarkista erikseen siivousmaksu ja se, pääsetkö kauppaan kävellen.","malaga");
 for (const [slug,anchor,id,heading,advice,label,stay] of [
- ["tammikuussa","uinti","jan","Málagassa sateen sattuessa","Muelle Unon rannassa voit yhdistää satamakävelyn Pompidoun näyttelyyn. Tarkista aukiolo ennen kuin päätät retkipäivän.","Katso Centre Pompidou Málagan liput","malaga"],
  ["helmikuussa","uinti","feb","Talviloman retki Cartagenaan","Jos käyt vain roomalaisessa teatterissa, vertaa yksittäistä lippua yhdistelmälippuun. Tarkista lasten ikärajat ennen maksua.","Katso teatterimuseon liput","cartagena"],
  ["maaliskuussa","uinti","mar","Tuulisena päivänä Valenciaan","Tiedemuseo sopii sisäpäivään. Jos aiot käydä myös akvaariossa, vertaa erillisiä lippuja yhdistelmälippuun.","Katso Valencian tiedemuseon liput","valencia"],
  ["huhtikuussa","paasiainen","apr","Kevätpäivä Fuengirolassa","Jos vietät pääsiäisen Fuengirolassa, tarkista Bioparcin sisäänpääsy omalle päivällesi. Aseman lähellä pärjäät myös ilman autoa.","Katso Bioparcin lippuvaihtoehdot","fuengirola"],

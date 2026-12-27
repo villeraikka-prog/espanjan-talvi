@@ -8,6 +8,8 @@ Kun sivun sisältö muuttuu olennaisesti, päivitä sen lastmod tiedostoon `publ
 
 Jos muokkaat ruokakoria tai päiväbudjettia, päivitä ensin `scripts/generate-food.mjs` ja aja `node scripts/generate-food.mjs`. Aja `node scripts/editorial.mjs` käsin ylläpidetyille sivuille ja sen jälkeen molemmat sivugeneraattorit. Tarkista tulos komennoilla `node scripts/editorial.mjs --check` ja `node scripts/check-site.mjs`. Yhteinen toimitusmoduuli muodostaa sivukartan päivämäärästä näkyvän päiväyksen ja WebPage-tiedon. Tarkista tietosuoja- ja toimitusperiaatesivujen otsikon päiväys myös käsin.
 
+Tammi-, helmi-, maalis- ja toukokuun oppaiden esimerkkiviikot löytyvät tiedostoista `scripts/week-plan.mjs` ja `scripts/week-costs.mjs`. Esimerkkisummat ovat euroina tiedostossa `public/assets/week-examples.mjs`. Taulukko ja lomabudjetti laskevat samalla `holiday`-funktiolla sentteinä. Esimerkkilinkissä välitetään vain kohde ja valmiin vaihtoehdon tunnus.
+
 ## Rakenne
 
 - `public/` — julkaistava sivusto: HTML-sivut, CSS, paikalliset kuvat, favicon, selainpuolen budjettilaskuri, `robots.txt` ja `sitemap.xml`.

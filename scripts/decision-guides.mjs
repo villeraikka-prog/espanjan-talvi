@@ -122,7 +122,7 @@ export function decisionPages(env) {
     const pairActions = [...tools,["vertailu",twoTowns(g)?"Valitse matkakuukausi":"Sää ja vuokrat"],...(!tools.length ? [["arki","Arki perillä"]] : []),["kartat","Kartat"]];
     const sections = g.sides
       ? [...places.map(([id,name])=>["opas-"+id,name]),...tools,["vertailu","Sää ja vuokrat"],["arki","Arki perillä"],["kartat","Kartat"]]
-      : [["kohdetoive","Valitse kohde"],["saa","Sää ja merivesi"],...(g.month<=3?[["lomaviikko","Viikon ohjelma"]]:[]),["matka-aika","Vertaa kuukausia"],["matkavinkit","Matkavinkit"],g.month===4?["paasiainen","Pääsiäinen 2027"]:["uinti","Uiminen"]];
+      : [["kohdetoive","Valitse kohde"],["saa","Sää ja merivesi"],...(g.month<=3?[["lomaviikko","Viikon ohjelma"],["viikon-hinta","Viikon hinta"]]:[]),["matka-aika","Vertaa kuukausia"],["matkavinkit","Matkavinkit"],g.month===4?["paasiainen","Pääsiäinen 2027"]:["uinti","Uiminen"]];
     const heading = `<header class="${g.sides?"decision-head pair-head":"page-heading"}"><p class="eyebrow">${g.topic||"Matka-aika"} · Manner-Espanja</p><h1>${g.name}</h1>
       ${g.sides ? pairIntro(g.slug,places)+guideActions(pairActions.slice(0,3)) : `<p class="lede">${g.lead}</p>${monthActions(g.month)}`}</header>`;
     return [g.slug,`${head}
