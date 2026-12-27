@@ -70,6 +70,11 @@ def check(br,slug,city,count,totals):
            const b=e.getBoundingClientRect();
            return !b.width || (b.left>=-1 && b.right<=innerWidth+1 && b.height>=43.9 && e.scrollWidth<=e.clientWidth+1);
         })"""),(slug,w)
+        assert p.evaluate("""[...document.querySelectorAll('.sp-grid tbody td,.sp-grid tbody th a')].every(e=>{
+            const range=new Range();
+            range.selectNodeContents(e);
+            return range.getClientRects().length===1;
+        })"""),(slug,w,'spring data must fit on one line')
         if snap and w in [320,390,1440] and slug in ('huhti','kesa'):
             for k in ['matka-aika','viikon-hinta']:
                 L('#'+k).evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
