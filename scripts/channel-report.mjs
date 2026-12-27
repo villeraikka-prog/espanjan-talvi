@@ -2,6 +2,7 @@
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {events} from "./click-pages.mjs";
+import {quality} from "./channel-quality.mjs";
 const [from,to,...files]=process.argv.slice(2);
 assert.ok([from,to].every(v=>/^\d{4}-\d\d-\d\d$/.test(v)) && from<=to && files.length>=3,
   "Usage: node scripts/channel-report.mjs FROM TO gsc.json d1.json travelpayouts.json [partners.json]");
@@ -12,6 +13,7 @@ const page=p=>{
   return rows.get(p);
 };
 const inRange=r=>r.day>=from&&r.day<=to;
+const audit=quality(from,to,detail,visible,tp,events);
 for(const [p,views,clicks,position] of search)Object.assign(page(p),{views,clicks,position});
 for(const r of clicks.filter(inRange)) page(r.page).own+=Number(r.hits);
 const placements=new Map();
@@ -61,9 +63,18 @@ const items=[...rows.values()].sort((a,b)=>b.network-a.network||b.own-a.own||b.v
 const sum=k=>items.reduce((a,r)=>a+r[k],0);
 const own=n=>to<"2026-12-20"?"—":n;
 console.log(`<!doctype html><html lang="fi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Espanjaopas · Sisäinen raportti</title>
-<style>body{max-width:1180px;margin:4vw auto;padding:1rem;background:#faf8f2;color:#123e3c;font:16px/1.5 system-ui}h1{font:2rem Georgia}section{overflow:auto}table{width:100%;border-collapse:collapse;background:white}td,th{padding:.75rem;text-align:right;border-bottom:1px solid #cdd}td:first-child,th:first-child{text-align:left}th{background:#123e3c;color:white}a{color:#085957}summary{cursor:pointer}details{font-size:.87rem}input{font:inherit;padding:.45rem;margin-bottom:1rem}</style>
+<style>body{max-width:1180px;margin:4vw auto;padding:1rem;background:#faf8f2;color:#123e3c;font:16px/1.5 system-ui}h1{font:2rem Georgia}section{overflow:auto}table{width:100%;border-collapse:collapse;background:white}td,th{padding:.75rem;text-align:right;border-bottom:1px solid #cdd}td:first-child,th:first-child{text-align:left}th{background:#123e3c;color:white}a{color:#085957}summary{cursor:pointer}details{font-size:.87rem}input{font:inherit;padding:.45rem;margin-bottom:1rem}th{white-space:nowrap}section{max-height:68vh}thead{position:sticky;top:0}tr.flag{background:#ffefd9}h2{font:1.55rem Georgia;margin-top:1.6em}p{max-width:85ch}</style>
 <p>ESPANJAOPAS · SISÄINEN RAPORTTI</p><h1>Google ja kumppanit · ${from} – ${to}</h1>
 <p>Omat avaukset ${own(sum("own"))} · Verkostoissa ${sum("network")} avausta · TP käsittelyssä ${tp.some(r=>"processing_profit_eur" in r)?money(sum("pending")):"—"} · Maksettu ${money(sum("paid"))} · Mukana Travelpayouts (TP) ilman boteiksi merkittyjä tapahtumia${others.length?" sekä "+esc([...new Set(others.map(r=>r.partner))].join(", ")):""}. Muiden verkostojen myyntiä ei ole mukana. Boteiksi merkittyjä TP-ohjauksia jätettiin pois ${tp.filter(r=>r.date>=from&&r.date<=to&&r.type==="redirect"&&Number(r.is_bot)===1).length}.</p>
 <p>GSC:n sivukohtaiset luvut perustuvat Googlen raportointipäiviin. D1:n omat avaukset alkavat 20.12.2026 UTC ja sijoitteluerittely 21.12.2026. Linkkinäytöt alkavat 26.12.2026 kesken päivän. Näyttö vaatii sekunnin, avaus voi tapahtua nopeammin. Toistuvat avaukset lasketaan erikseen. Viiva tarkoittaa, ettei tietoa ole. Verkostojen avausten ajankohta ja suodatus voivat poiketa omasta mittauksesta. Älä laske niitä yhteen. Avauksia ei voi yhdistää yksittäisiin Google-käynteihin.</p>
-<label>Hae sivua tai kumppania <input type="search" oninput="for(const row of document.querySelectorAll('tbody tr'))row.hidden=!row.textContent.toLowerCase().includes(this.value.toLowerCase())"></label>
-<section><table><thead><tr><th>Sivu ja sijoittelut</th><th>Näytöt</th><th>Klikit</th><th>CTR</th><th>Sija</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>Verkostot</th><th>Maksettu</th></tr></thead><tbody>${items.map(r=>`<tr><td>${/^\/[a-z0-9/-]*$/.test(r.path)?'<a href="https://espanjaopas.fi'+esc(r.path)+'">'+esc(r.path)+'</a>':esc(r.path)}${r.notes.length?'<details><summary>Näytä erittely</summary>'+r.notes.map(esc).join('<br>')+'</details>':''}</td><td>${r.views||"—"}</td><td>${r.views?r.clicks:"—"}</td><td>${r.views?(100*r.clicks/r.views).toFixed(1).replace(".",",")+" %":"—"}</td><td>${r.position??"—"}</td><td>${hasViews?r.seen:"—"}</td><td>${own(r.own)}</td><td>${r.network}</td><td>${money(r.paid)}</td></tr>`).join("")}</tbody></table></section></html>`);
+<h2>Päiväkohtainen tarkistus</h2>
+<p>Oranssi rivi tarkoittaa, että Travelpayoutsissa näkyy ohjauksia ja sivuston mittauksessa ei näy yhtään mainoslinkin avausta. Syy voi liittyä esimerkiksi automaatioon, suodattimiin, aikavyöhykkeisiin tai selaimen tietosuoja-asetuksiin. Omat avaukset kattavat kaikki kumppanit. TP-sarakkeissa näkyvät vain Travelpayoutsin tiedot.</p>
+<section tabindex="0"><table><thead><tr><th>Päivä</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>TP-ohjaukset</th><th>TP-tunnisteita</th><th>TP:n botiksi merkitsemät</th></tr></thead>
+<tbody>${audit.days.map(d=>`<tr class="${d.date>="2026-12-21"&&d.redirects&&!d.opens?"flag":""}"><td>${esc(d.date)}</td><td>${visible&&d.date>="2026-12-26"?d.views:"—"}</td><td>${d.date>="2026-12-21"?d.opens:"—"}</td><td>${d.redirects}</td><td>${d.ids.size}</td><td>${d.bots}</td></tr>`).join("")}</tbody></table></section>
+${audit.start<=to&&visible?`<h2>Linkit ajalta ${audit.start} – ${to}</h2>
+<p>Avauksia sataa näyttöä kohti lasketaan vasta 27.12.2026 alkaen. Mukana ovat myös nopeat ja toistuvat avaukset. Luku voi ylittää sadan, eikä se kerro yksittäisten kävijöiden osuutta. Jos näyttöjä ei ole, suhdetta ei lasketa. TP-sarakkeiden viiva tarkoittaa, ettei tunnisteelle ole kohdistettu verkoston tapahtumia.</p>
+<section tabindex="0"><table class="searchable"><thead><tr><th>Sivu ja kumppani</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>Avauksia / 100 näyttöä</th><th>TP-ohjaukset</th><th>TP käsittelyssä</th><th>TP maksettu</th></tr></thead>
+<tbody>${audit.links.map(l=>`<tr><td>${esc(l.page)}<br>${esc(l.partner)} · ${esc(l.id)}</td><td>${l.views}</td><td>${l.opens}</td><td>${l.per100===null?"—":l.per100.toLocaleString("fi-FI",{maximumFractionDigits:1})}</td><td>${l.redirects||"—"}</td><td>${l.pending?money(l.pending):"—"}</td><td>${l.paid?money(l.paid):"—"}</td></tr>`).join("")}</tbody></table></section>`:""}
+<h2>Sivut ja Google-haut</h2>
+<label>Suodata sivuja ja linkkejä <input type="search" oninput="for(const row of document.querySelectorAll('.searchable tbody tr'))row.hidden=!row.textContent.toLowerCase().includes(this.value.toLowerCase())"></label>
+<section tabindex="0"><table class="searchable"><thead><tr><th>Sivu ja sijoittelut</th><th>Näytöt</th><th>Klikit</th><th>CTR</th><th>Sija</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>Verkostot</th><th>Maksettu</th></tr></thead><tbody>${items.map(r=>`<tr><td>${/^\/[a-z0-9/-]*$/.test(r.path)?'<a href="https://espanjaopas.fi'+esc(r.path)+'">'+esc(r.path)+'</a>':esc(r.path)}${r.notes.length?'<details><summary>Näytä erittely</summary>'+r.notes.map(esc).join('<br>')+'</details>':''}</td><td>${r.views||"—"}</td><td>${r.views?r.clicks:"—"}</td><td>${r.views?(100*r.clicks/r.views).toFixed(1).replace(".",",")+" %":"—"}</td><td>${r.position??"—"}</td><td>${hasViews?r.seen:"—"}</td><td>${own(r.own)}</td><td>${r.network}</td><td>${money(r.paid)}</td></tr>`).join("")}</tbody></table></section></html>`);

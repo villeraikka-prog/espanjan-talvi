@@ -243,3 +243,11 @@ Käyttöoikeus perustuu kunkin tiedostosivun alla yksilöityyn Creative Commons 
 ## Granadella, Jávea · 26.12.2026
 
 [Diego Delso, delso.photo](https://delso.photo/) · [Cala de la Granadella, Jávea, España, 2014-07-01, DD 29-33 PAN.jpg](https://commons.wikimedia.org/wiki/File:Cala_de_la_Granadella,_Jávea,_España,_2014-07-01,_DD_29-33_PAN.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Wikimedia Commonsin 960 ja 1920 pikselin JPEG-versiot public/assets/granadella-*.jpg. Näkyvä rajaus CSS:llä, sama lisenssi. Ei somejakokuva.
+
+## Alicante · majoitusalueet 27.12.2026
+
+Karttapohjat © IGN / Sistema Cartográfico Nacional, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). IGNBaseTodo, WMS 1.1.1, EPSG:4326. Karttapalvelun alkuperäiset JPEG-tiedostot (1 400 × 976) julkaistaan paikallisesti. Espanjaoppaan karttamerkit ja suomenkieliset paikannimet ovat erillisiä HTML-elementtejä.
+
+- [Yleiskartta, alicante-wms.jpg](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-0.5000,38.3260,-0.3900,38.3860&WIDTH=1400&HEIGHT=976&FORMAT=image/jpeg)
+- [Keskusta ja Postiguet, alicante-city.jpg](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-0.494,38.3385,-0.470,38.3516&WIDTH=1400&HEIGHT=976&FORMAT=image/jpeg)
+- [Playa de San Juan, alicante-san.jpg](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-0.4210,38.3635,-0.3970,38.3766&WIDTH=1400&HEIGHT=976&FORMAT=image/jpeg)

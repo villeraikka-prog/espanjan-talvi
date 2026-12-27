@@ -82,7 +82,7 @@ export function costs(id) {
 const localShortcuts = {
   "javea-xabia": ["lentokentalta","Kentältä perille"],
   cartagena: ["cartagena-paivassa", "Paluu laivalle"],
-  alicante: ["alicante-paivassa", "Reitit kartalla"],
+  alicante: ["majoitusalueet", "Alueet kartalla"],
   "los-alcazares": ["hyvat-ja-huonot-puolet", "Plussat ja miinukset"],
   "san-pedro-del-pinatar": ["mutakylvyt", "Mutakylvyt"],
   "la-manga-del-mar-menor": ["uimavesi", "Uimaveden laatu"],
@@ -107,7 +107,7 @@ export function actions(id, links, map, extras) {
     const [target, label] = shortcut;
     const index = local.findIndex(link => link.includes(`href="#${target}"`));
     if (index >= 0) local.splice(index, 1);
-    local.unshift(second);
+    if (!second.includes(`href="#${target}"`)) local.unshift(second);
     second = `<a href="#${target}">${label}</a>`;
   }
   return `<div class="profile-actions">${main.replace(' class="profile-link"', '').replace('<a ', '<a class="profile-link" ')}${second}<a href="#${id}-context-title">Sää ja meri</a></div>

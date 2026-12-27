@@ -471,11 +471,11 @@ export const DESTINATION_PROFILE_CONTENT_RECORDS = Object.freeze([
     seasonalHighlights: [
       {
         categoryId: "beaches-and-outdoors",
-        title: "Postiguet vai San Juan?",
-        text: "Alicanten virallinen matkailusivusto esittelee sekä keskustan tuntumassa sijaitsevan Postiguetin että Playa de San Juanin. Rantapäivän luonne ja matka riippuvat siitä, kumman rannan lähelle majoitut.",
-        period: "Rannat; tarkista palvelut matkustusajalle",
-        source: "https://alicanteturismo.com/en/beaches/",
-        checkedOn: profileCheckedOn,
+        title: "Esteetön kulku San Juanin rannalle",
+        text: "Kesäkaudella uimisessa saa apua matkailuneuvonnan kohdalla sisäänkäynnillä 10. Tarkista palvelun päivät ja ilmoittautuminen ennen lähtöä. Kesäkauden ulkopuolella esteetön kulkuväylä on sisäänkäynnillä 28.",
+        period: "Playa de San Juan",
+        source: "https://alicanteturismo.com/playas/playa-de-san-juan/",
+        checkedOn: "2026-12-27",
       },
       {
         categoryId: "culture-and-sights",

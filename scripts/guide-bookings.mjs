@@ -12,7 +12,7 @@ const transfers = {
   "la-manga-del-mar-menor":["la_manga","La Mangaan","Tarkista majoituksen kilometrimerkki. Niemen alkuun laskettu hinta ei välttämättä päde pohjoiskärkeen."],
   murcia:["murcia","Murciaan","Tarkista ensin suoran bussin aikataulu. Tämä kyyti lähtee Alicanten lentoasemalta, ei Corverasta."],
   torrevieja:["torre","Torreviejaan",'Jos <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/#kuljetuslaskuri">lentoasemabussi</a> ei sovi lentoaikaasi, vertaa ennakkotilauksen hintaa koko seurueelle.'],
-  alicante:["via","Alicanten keskustaan",'Vertaa kyytiä <a href="/artikkelit/alicanten-lentokentalta-keskustaan/">C6-bussiin</a>, jos majoitus on kaukana pysäkiltä.']
+  alicante:["via","Alicanten keskustaan",'Jos kävelymatka C6-pysäkiltä on pitkä, vertaa bussilippujen yhteishintaa suoraan kyytiin. Haku päättyy keskustaan. Syötä majapaikan tarkka osoite, jos jatkat San Juaniin.']
 };
 const offers = new Map();
 function add(path, before, heading, advice, ...ids) {
@@ -22,7 +22,7 @@ function add(path, before, heading, advice, ...ids) {
   offers.set(key,list);
 }
 for (const [city,[id,to,advice]] of Object.entries(transfers)) {
-  add("kohteet/"+city, city==="los-alcazares"?"matkan-hinta":"hyvat-ja-huonot-puolet", "Suoraan Alicanten lentoasemalta", advice, [id,"Katso kyydin hinta "+to]);
+  add("kohteet/"+city, city==="alicante"?"tekemista":city==="los-alcazares"?"matkan-hinta":"hyvat-ja-huonot-puolet", "Suoraan Alicanten lentoasemalta", advice, [id,"Katso kyydin hinta "+to]);
 }
 const bag = (path,anchor,id,place,advice) => add(path,anchor,"Jos huone ei ole vielä valmis", advice, [id,"Tarkista laukkusäilytys "+place]);
 bag("kohteet/alicante","vuodenajat","alc","Alicanten rautatieaseman lähellä","Kysy ensin, voiko laukun jättää majoitukseen. Jos jatkat junalla, tarkista säilytyspaikan osoite ja viimeinen noutoaika.");

@@ -1,0 +1,40 @@
+.alc-atlas,.alc-atlas article,#alicante-paivassa {scroll-margin-top:6rem}
+.alc-atlas nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1rem}
+.alc-atlas nav a{display:grid;place-items:center;min-height:44px;background:var(--white);border:1px solid #b1c9bf;border-radius:2rem;color:var(--green);font-weight:650;padding:.55rem 1.15rem;text-decoration:none}
+.alc-atlas nav a:hover{background:var(--green-light)}
+.alc-atlas nav [aria-current=true]{color:white;background:var(--green);border-color:var(--green)}
+.alc-atlas article{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(18px,3vw,40px);align-items:start}
+.alc-atlas article[hidden]{display:none}
+.alc-atlas article h3{font:500 clamp(1.42rem,2.4vw,2rem)/1.15 Georgia,serif;margin:0;color:var(--ink);text-wrap:balance}
+.alc-atlas article p{margin:.75rem 0 0;line-height:1.55}
+.alc-key{margin:.6rem 0 0;padding:0;list-style:none}
+.alc-key li{padding:.72rem 0;line-height:1.42}
+.alc-key li+li{border-top:1px solid var(--line)}
+.alc-key a{display:block;width:fit-content;font-weight:700;color:var(--green);text-underline-offset:.18em;margin-bottom:.24rem}
+.alc-key a::after{content:" →"}
+.alc-map-frame{position:relative;isolation:isolate;overflow:hidden;border-radius:15px;box-shadow:0 0 0 1px #cbdbd7;container-type:inline-size}
+.alc-map-frame img{display:block;width:100%;height:auto;aspect-ratio:1400/976}
+.alc-map-frame .alc-pin{--h:clamp(13px,5cqw,26px);position:absolute;top:var(--y);left:var(--x);color:#fff;font-size:clamp(.75rem,3.8cqw,.95rem);font-weight:650;line-height:1.15;white-space:nowrap;text-decoration:none}
+.alc-pin::before,.alc-pin::after{content:"";position:absolute;transform:translate(-50%,-50%);background:var(--green)}
+.alc-pin::after{width:11px;height:11px;border:2px solid white;box-shadow:0 1px 5px #20464255;border-radius:50%}
+.alc-pin::before{height:var(--h);width:2px;top:calc(-.5 * var(--h))}
+.alc-pin > :is(a,span){position:absolute;background:var(--green);box-shadow:0 2px 6px #16352f3b;border-radius:.65em;padding:.43em .65em;transform:translate(-50%,calc(-100% - var(--h)))}
+.alc-pin a{color:white;min-height:40px;display:grid;align-items:center;background:#104c49;padding:.67em .76em;text-decoration:underline;text-underline-offset:.16em}
+.alc-pin:is(.is-low,.is-down)::before{top:calc(.5 * var(--h))}
+.alc-pin.is-down a{transform:translate(-32%,var(--h))}
+.alc-pin.is-low{--h:clamp(43px,15cqw,74px)}
+.alc-pin.is-low span{transform:translate(-50%,var(--h))}
+.alc-pin.is-right::before{height:2px;width:var(--h);top:0;left:calc(.5 * var(--h))}
+.alc-pin.is-right span{transform:translate(var(--h),-50%)}
+.alc-pin a:is(:focus-visible,:hover){background:#8c4026;outline:3px solid white}
+.alc-atlas a:focus-visible{outline:3px solid #a34a24;outline-offset:3px}
+.alc-atlas .small-note{margin:.85rem 0}
+#paivaohjelma .alc-short{padding:.75rem 0;margin-top:1rem;border-top:1px solid #b5cfc6}
+#paivaohjelma .alc-short summary{padding:.5rem 0;font-weight:700;color:var(--green);cursor:pointer}
+#paivaohjelma .alc-short .alc-map{display:inline-flex;align-items:center;min-height:44px;color:var(--green);font-weight:700}
+@media(max-width:820px){
+  .alc-atlas article{grid-template-columns:minmax(0,1fr)}
+  .alc-atlas nav a{flex:auto;font-size:.95rem;padding:.45rem .7rem}
+}
+@media(max-width:540px){.alc-atlas nav{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}}
+@media print{.alc-atlas nav{display:none}.alc-atlas article,.alc-atlas article[hidden]{display:grid;break-inside:avoid;margin:1rem 0}.alc-map-frame{print-color-adjust:exact}}

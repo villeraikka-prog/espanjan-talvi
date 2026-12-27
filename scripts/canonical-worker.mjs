@@ -8,6 +8,10 @@ async function record(request, env, view = false) {
   const h = request.headers;
   if (h.get("Origin") !== "https://espanjaopas.fi" || h.get("Sec-Fetch-Site") !== "same-origin") return end(403);
   if (h.get("DNT")==="1" || h.get("Sec-GPC")==="1") return end(204);
+  // Ignore verified automated traffic when Cloudflare supplies that signal.
+  // Never infer automation from country or device, or store request headers.
+  if (request.cf?.botManagement?.verifiedBot === true ||
+      /\b(?:prefetch|prerender)\b/i.test(h.get("Sec-Purpose") || h.get("Purpose") || "")) return end(204);
   const size = Number(h.get("Content-Length"));
   if (!size || size > 160 || !h.get("Content-Type")?.startsWith("text/plain")) return end(400);
   const body = await request.text();

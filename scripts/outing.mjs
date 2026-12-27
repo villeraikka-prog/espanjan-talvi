@@ -1,6 +1,7 @@
 import { dayCosts, extraRoutes } from "./day-cost.mjs";
 import { days } from "./outing-data.mjs";
 import { ticketOffers } from "./outing-tickets.mjs";
+import { shortWalk } from "./alicante-day.mjs";
 
 function directions(stops, city) {
   const points = stops.map(s=>s[1]).filter(Boolean).map(s=>s+", "+city+", España");
@@ -44,10 +45,10 @@ export function outing(id) {
   const d=days[id];
   if (!d) return "";
   return `<section class="outing" id="paivaohjelma" aria-labelledby="outing-title">
-    <div class="outing-intro">
+    <div class="outing-intro"${id==="alicante"?' id="alicante-paivassa"':""}>
       <p class="eyebrow">Suunnittele päiväsi</p>
       <h2 id="outing-title">${d.heading}</h2>
-      <p>${d.intro}</p>
+      <p>${d.intro}</p>${id==="alicante"?shortWalk:""}
       <div class="outing-controls" hidden>
         <strong>Paljonko aikaa sinulla on?</strong>
         ${controls("Retken kesto",d.hours.map(n=>n+" tuntia"))}

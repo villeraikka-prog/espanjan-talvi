@@ -76,14 +76,20 @@ if ("IntersectionObserver" in window && !navigator.globalPrivacyControl && navig
     timers.delete(link);
   }
   const observer = new IntersectionObserver(entries => {
-    for (const {target:link,intersectionRatio} of entries) {
+    for (const {target:link,intersectionRatio,boundingClientRect:box} of entries) {
       cancel(link);
-      if (intersectionRatio < .5 || document.hidden) continue;
+      if (!link.isConnected || intersectionRatio < .5 || document.hidden) continue;
       const key = placementKey(link);
-      if (!key || seen.has(key)) continue;
+      if (!box.width || !box.height || !key || seen.has(key)) continue;
       timers.set(link, setTimeout(() => {
         timers.delete(link);
         if (!link.isConnected || document.hidden || key !== placementKey(link) || seen.has(key)) return;
+        // A hidden, replaced or moved offer must serve a fresh second on screen.
+        const rect = link.getBoundingClientRect();
+        const width = Math.min(innerWidth,rect.right)-Math.max(0,rect.left);
+        const height = Math.min(innerHeight,rect.bottom)-Math.max(0,rect.top);
+        if (width<=0 || height<=0 || width*height<rect.width*rect.height/2 ||
+            getComputedStyle(link).visibility !== "visible") return;
         seen.add(key);
         sendCount("/mittaus/nakyma",key);
       },1000));
@@ -101,15 +107,27 @@ if ("IntersectionObserver" in window && !navigator.globalPrivacyControl && navig
         observer.unobserve(change.target);
         observe(change.target);
       } else {
+        for (const node of change.removedNodes) {
+          if (node.nodeType!==1) continue;
+          for (const link of timers.keys()) {
+            if (node.contains(link)) {
+              cancel(link);
+              observer.unobserve(link);
+              if (link.isConnected) observe(link);
+            }
+          }
+        }
         for (const node of change.addedNodes) observe(node);
       }
     }
   }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["href","rel"]});
-  document.addEventListener("visibilitychange",()=>{
+  function restartViews() {
     observer.disconnect();
     for (const link of timers.keys()) cancel(link);
     if (!document.hidden) observe(document.body);
-  });
+  }
+  document.addEventListener("visibilitychange",restartViews);
+  window.addEventListener("pageshow",event=>{ if (event.persisted) restartViews(); });
   observe(document.body);
 }
 

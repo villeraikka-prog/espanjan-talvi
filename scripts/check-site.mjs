@@ -210,14 +210,20 @@ assert.ok(roquetasHtml.includes("travelmode=walking") && roquetasHtml.includes("
 
 const alicanteHtml = readFileSync(path.join(publicRoot, "kohteet/alicante/index.html"), "utf8");
 const walks = [...alicanteHtml.matchAll(/class="alc-map" href="([^"]+)"/g)];
-assert.equal(walks.length,3);
-for (const [i, [,href]] of walks.entries()) {
-  const url = new URL(href.replaceAll("&amp;","&"));
-  assert.equal(url.hostname,"www.google.com");
-  assert.equal(url.searchParams.get("travelmode"),"walking");
-  assert.equal(url.searchParams.get("waypoints").split("|").length,i===0?1:2);
-  assert.match(url.searchParams.get(i===2?"origin":"destination"),/Postiguet/);
+// The short route now shares the planner with all eight 4/7-hour variants tested below.
+assert.equal(walks.length,1);
+const quickWalk = new URL(walks[0][1].replaceAll("&amp;","&"));
+assert.equal(quickWalk.hostname,"www.google.com");
+assert.equal(quickWalk.searchParams.get("travelmode"),"walking");
+assert.match(quickWalk.searchParams.get("origin"),/Explanada/);
+assert.match(quickWalk.searchParams.get("waypoints"),/Ayuntamiento/);
+assert.match(quickWalk.searchParams.get("destination"),/Postiguet/);
+for (const id of ["alicante-rannat","majoitus-1","majoitus-2","majoitus-3"]) {
+  assert.equal(alicanteHtml.split(`id="${id}"`).length,2);
+  assert.ok(alicanteHtml.includes('href="#'+id+'"'));
 }
+assert.equal((alicanteHtml.match(/rel="sponsored"/g)||[]).length,6);
+assert.ok(alicanteHtml.indexOf("eo_via")>alicanteHtml.indexOf('id="saapuminen"'));
 for (const anchor of ["alicante-paivassa","santa-barbara","saapuminen","majoitusalueet","tekemista"]) {
   assert.ok(alicanteHtml.includes(`id="${anchor}"`));
 }

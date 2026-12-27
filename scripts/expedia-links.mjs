@@ -5,7 +5,7 @@ import { offer } from "./booking-choice.mjs";
 
 // Expedia Finland FI_HP · CJ for EspanjaOpas. Pair with the existing apartment search where available.
 const locationTips = new Map([
-  ["alicante", "Jos palaat myöhään C6-bussilla, katso kävelyreitti pysäkiltä ovelle. Santa Cruzin kujilla lyhyeenkin matkaan voi osua portaita."],
+  ["alicante", "Molemmat haut kattavat Alicanten. Etsi haluamasi alue palvelun kartalta ja tarkista kävelyreitti rannalle. Vertaa koko oleskelun hintaa siivousmaksuineen."],
   ["benidorm", "Vertaa Levanten ja Ponienten hintoja samalla ateriapaketilla. Jos aiot syödä vanhassakaupungissa, laske mukaan myös kävelymatka illalliselta takaisin."],
   ["calp", "Jos saavut autolla, kysy pysäköinnin viikkohinta sekä hotellilta että huoneiston vuokraajalta."],
   ["denia", "Jos lähdet aamulla lautalle, tarkista matka oikeaan terminaaliin. Les Marinesin rantamajoituksesta voi olla pitkä kävely satamaan."],

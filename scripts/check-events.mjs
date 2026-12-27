@@ -14,10 +14,11 @@ const CLICKS = {
   batch: statements => statements.map(statement=>statement.run())
 };
 const origin = "https://espanjaopas.fi";
-async function send(body,extra={},endpoint="linkki") {
+async function send(body,extra={},endpoint="linkki",cf) {
   const request = new Request(origin+"/mittaus/"+endpoint,{method:"POST",body,headers:{
     Origin:origin,"Sec-Fetch-Site":"same-origin","Content-Length":String(Buffer.byteLength(body)),...extra
   }});
+  if (cf) Object.defineProperty(request,"cf",{value:cf});
   return (await worker.fetch(request,{CLICKS})).status;
 }
 for (const key of Object.keys(events)) {
@@ -27,6 +28,13 @@ for (const key of Object.keys(events)) {
 const sample="/artikkelit/espanja-helmikuussa/|Kiwi.com|eo_week_2";
 assert.equal(await send(sample,{"Sec-GPC":"1"}),204);
 assert.equal(await send(sample,{DNT:"1"}),204);
+for(const endpoint of ["linkki","nakyma"]){
+  assert.equal(await send(sample,{},endpoint,{botManagement:{verifiedBot:true}}),204);
+  assert.equal(await send(sample,{"Sec-Purpose":"prefetch;prerender"},endpoint),204);
+  assert.equal(await send(sample,{Purpose:"prefetch"},endpoint),204);
+  assert.equal(await send(sample,{"Sec-Fetch-Site":"cross-site"},endpoint),403);
+  assert.equal(await send(sample,{"Content-Type":"application/json"},endpoint),400);
+}
 assert.equal(await send(sample.replace("week_2","week_3")),400);
 assert.equal(await send(sample+"|extra"),400);
 assert.equal(await send(sample.replace("Kiwi.com","Expedia")),400);
@@ -34,6 +42,13 @@ for(const key of Object.keys(events)) {
   assert.equal(await send(key,{},"nakyma"),key.includes("|internal|") ? 400 : 204);
 }
 assert.equal(await send(sample,{DNT:"1"},"nakyma"),204);
+for(const endpoint of ["linkki","nakyma"]){
+  assert.equal(await send(sample,{},endpoint,{botManagement:{verifiedBot:true}}),204);
+  assert.equal(await send(sample,{"Sec-Purpose":"prefetch;prerender"},endpoint),204);
+  assert.equal(await send(sample,{Purpose:"prefetch"},endpoint),204);
+  assert.equal(await send(sample,{"Sec-Fetch-Site":"cross-site"},endpoint),403);
+  assert.equal(await send(sample,{"Content-Type":"application/json"},endpoint),400);
+}
 assert.equal(await send(sample,{"Sec-GPC":"1"},"nakyma"),204);
 assert.equal(await send(sample,{Origin:"https://example.org"},"nakyma"),403);
 assert.equal(await send(sample+"|extra",{},"nakyma"),400);

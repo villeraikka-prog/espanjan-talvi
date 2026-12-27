@@ -18,6 +18,7 @@ import { laManga } from "./la-manga.mjs";
 import { marinaGuides } from "./marina-alta.mjs";
 import { guardamar } from "./guardamar.mjs";
 import { alicanteDay } from "./alicante-day.mjs";
+import { areaGuide } from "./alicante-areas.mjs";
 import { cartagenaDay } from "./cartagena-day.mjs";
 import { winterBaseGuide, winterBaseProfiles } from "./costa-almeria-map.mjs";
 import { lodging, marMenorStayProfiles, relatedForPlace } from "./holiday-choices.mjs";
@@ -294,7 +295,7 @@ function renderHead({ title, description, canonical, breadcrumb, image, monthCom
     <meta property="og:title" content="${escapeHtml(title)}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:url" content="${canonical}">
-    <link rel="stylesheet" href="/assets/site.css">${monthAssets}${canonical.endsWith("/kohteet/javea-xabia/")?'<link rel="stylesheet" href="/assets/javea.css">':""}${/\/kohteet\/(almeria|almerimar)\/$/.test(canonical)?leiStyle:""}${dayPlan==="fuengirola"?'<link rel="stylesheet" href="/assets/fue.css"><script type="module" src="/assets/fue.mjs"></script>':""}${extraRoutes[dayPlan]?'<link rel="stylesheet" href="/assets/day-cost.css">':""}${dayPlan ? '<link rel="stylesheet" href="/assets/outing.css"><script type="module" src="/assets/outing.mjs"></script>' : ""}${canonical === canonicalOrigin + "/kohteet/" ? '<link rel="stylesheet" href="/assets/directory-atlas.css"><link rel="stylesheet" href="/assets/holiday-guide.css">' : ""}
+    <link rel="stylesheet" href="/assets/site.css">${monthAssets}${dayPlan==="alicante"?'<link rel="stylesheet" href="/assets/alicante.css"><script type="module" src="/assets/alicante.mjs"></script>':""}${canonical.endsWith("/kohteet/javea-xabia/")?'<link rel="stylesheet" href="/assets/javea.css">':""}${/\/kohteet\/(almeria|almerimar)\/$/.test(canonical)?leiStyle:""}${dayPlan==="fuengirola"?'<link rel="stylesheet" href="/assets/fue.css"><script type="module" src="/assets/fue.mjs"></script>':""}${extraRoutes[dayPlan]?'<link rel="stylesheet" href="/assets/day-cost.css">':""}${dayPlan ? '<link rel="stylesheet" href="/assets/outing.css"><script type="module" src="/assets/outing.mjs"></script>' : ""}${canonical === canonicalOrigin + "/kohteet/" ? '<link rel="stylesheet" href="/assets/directory-atlas.css"><link rel="stylesheet" href="/assets/holiday-guide.css">' : ""}
     <script type="application/ld+json">${ld}</script>
     <script defer src="/assets/site.js"></script>
     <!-- Cloudflare Web Analytics -->
@@ -575,22 +576,22 @@ function renderTravelGuide(record, guide) {
   const days = guide.days.map(([name, text], index) => `<li><strong>${index === 2 ? "Lisäpäivä" : `Päivä ${index + 1}`} · ${escapeHtml(name)}</strong><p>${escapeHtml(text)}</p></li>`).join("");
   const seasons = guide.seasons.map((text) => `<li>${escapeHtml(text)}</li>`).join("");
   const arrivalLink = record.id === "alicante"
-    ? 'Jatkatko muualle? Tarkista ensin suora bussi <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Torreviejaan</a> tai <a href="/kohteet/benidorm/#alicantesta">Benidormiin</a>. '
+    ? '<a href="/artikkelit/alicanten-lentokentalta-keskustaan/">Katso C6-bussin pysäkit, liput ja paluumatka</a>. Jatkatko muualle? Tarkista ensin suora bussi <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Torreviejaan</a> tai <a href="/kohteet/benidorm/#alicantesta">Benidormiin</a>. '
     : record.id === "torrevieja"
     ? '<a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Katso lentoasemabussin pysäkki ja paluumatka</a> tai <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/#kuljetuslaskuri">vertaa kuuden alueen jatkoyhteyksiä ja taksihintoja</a>. '
     : "";
   return `<section class="destination-profile-section" aria-labelledby="majoitusalueet">
-        <div class="section-heading"><h2 id="majoitusalueet">Missä kannattaa majoittua?</h2></div>
-        ${record.id === "fuengirola" ? `<div class="sol-layout">${railMap}<div class="sol-areas">${areas}</div></div>` : `<div class="destination-fit-grid">${areas}</div>`}
-        <p class="small-note">${renderTravelSources(guide.areaSources)}</p>${record.id === "fuengirola" ? fuengirolaTips : lodging(record.id,escapeHtml)}${hotelChoice(record.id)}
-        <h3 id="saapuminen">Lentoasemalta perille</h3>
+        <div class="section-heading"><h2 id="majoitusalueet">${record.id==="alicante"?"Missä päin Alicantea kannattaa yöpyä?":"Missä kannattaa majoittua?"}</h2></div>
+        ${record.id==="alicante"?areaGuide:record.id === "fuengirola" ? `<div class="sol-layout">${railMap}<div class="sol-areas">${areas}</div></div>` : `<div class="destination-fit-grid">${areas}</div>`}
+        <p class="small-note">${record.id==="alicante"?"Tarkistettu 27.12.2026 · ":""}${renderTravelSources(guide.areaSources)}</p>${record.id === "fuengirola" ? fuengirolaTips : lodging(record.id,escapeHtml)}${hotelChoice(record.id)}
+        <h3 id="saapuminen">${record.id==="alicante"?"Alicanten lentokentältä keskustaan ja rannalle":"Lentoasemalta perille"}</h3>
         <p>${escapeHtml(guide.arrival)}${fares[record.id]?` <a href="/budjetti/?kohde=${record.id}#lomabudjetti">Katso lippujen hinnat ja laske lomabudjetti</a>.`:""} ${arrivalLink}<a href="/espanja-ilman-autoa/">Vertaa muita kohteita ja yhteyksiä ilman autoa</a>.</p>
-        <p class="small-note">${renderTravelSources(guide.arrivalSources)}</p>${record.id === "fuengirola" ? fuengirolaRide : ""}
+        <p class="small-note">${record.id==="alicante"?"Tarkistettu 27.12.2026 · ":""}${renderTravelSources(guide.arrivalSources)}</p>${record.id === "fuengirola" ? fuengirolaRide : ""}
       </section>
       <section class="destination-profile-section" aria-labelledby="tekemista">
         <div class="section-heading"><h2 id="tekemista">${record.id === "fuengirola" ? "Fuengirolan nähtävyydet ja päiväretket" : "Mitä tehdä 2–3 päivässä?"}</h2></div>
         <ul class="numbered-list">${days}</ul>${record.id === "fuengirola" ? `<p><a href="https://siu.ctmam.ctan.es/es/movil/horarios_lineas_tabla.php?linea=10">M-122-bussin aikataulu Mijas Puebloon</a> · <a href="/kohteet/malaga/">Málagan nähtävyydet</a></p>` : ""}${record.id === "alicante" ? `
-        <p><a href="#alicante-paivassa">Valitse ensimmäisen päivän kävelyreitti</a> · <a href="/artikkelit/alicante-ilman-autoa/#kaksi-paivaa">Suunnittele retket ilman autoa</a> · <a href="https://www.tramalacant.es/ca/consulta-horaris-i-planificador/">Hae TRAMin paluuvuoro</a></p>` : ""}
+        <p><a href="#paivaohjelma">Valitse kävelyreitti ja laske päivän hinta</a> · <a href="/artikkelit/alicante-ilman-autoa/#kaksi-paivaa">Suunnittele retket ilman autoa</a> · <a href="https://www.tramalacant.es/ca/consulta-horaris-i-planificador/">Hae TRAMin paluuvuoro</a></p>` : ""}
         <p class="small-note">${renderTravelSources(guide.daySources)}</p>${record.id === "malaga" ? `
         <p><a href="#linnoitukset">Vertaa Alcazaban ja Gibralfaron lippuja ja kävelyreittejä</a>.</p>
         ${picassoTickets}` : ""}${record.id === "valencia" ? vlc_ocean : record.id === "fuengirola" ? fue_bioparc : ""}
@@ -652,7 +653,7 @@ function renderProfile(record) {
   const description = plan ? plan.description : record.id === "almeria"
     ? "Katso Almerían nähtävyydet päivässä, retki Cabo de Gataan bussilla ja talven sää. Vertaa vanhaakaupunkia ja El Zapillon rantaa ilman autoa."
     : stayProfile?.description ?? page.description;
-  const heading = record.id === "javea-xabia" ? "Jávea eli Xàbia Espanjan Costa Blancalla" : record.id === "almeria" ? "Almería talvella" : record.name;
+  const heading = record.id === "javea-xabia" ? "Jávea eli Xàbia Espanjan Costa Blancalla" : record.id === "almeria" ? "Almería talvella" : record.id === "alicante" ? "Alicante, Espanja" : record.name;
   const map = travelNotes[record.id].map;
   const areaLinks = record.id === "alicante"
     ? '<ul class="area-links"><li>Ensimmäinen viikonloppu? <a href="#majoitus-1">Keskusta</a></li><li>Uimaan kesken kaupunkipäivän? <a href="#majoitus-2">Postiguet</a></li><li>Loma rannalla? <a href="#majoitus-3">Playa de San Juan</a></li></ul>'
@@ -698,7 +699,7 @@ ${["murcia","los-alcazares","san-pedro-del-pinatar","la-manga-del-mar-menor"].in
       ${tripSpend(record.id)}<article class="destination-background-card destination-profile-rent" aria-labelledby="${record.id}-rent-title"><p class="eyebrow">Idealistan vuokrailmoitusindeksi</p><h3 id="${record.id}-rent-title">Pitkäaikaisen vuokrauksen pyyntihinta</h3><p class="destination-profile-rent-value">${rent.value.toLocaleString("fi-FI", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} <span>${escapeHtml(rent.unit)}</span></p><p><strong>${escapeHtml(rent.reportArea)}</strong> · ${rentMonth(rent.period)}. Hinta perustuu pitkäaikaisten vuokra-asuntojen ilmoituksiin. Pyydä kalustetusta asunnosta erillinen tarjous.</p><p><a href="${escapeHtml(rent.sourceUrl)}" rel="noopener">Avaa Idealistan ${escapeHtml(rent.reportArea)}-raportti</a></p></article>
       <section class="destination-profile-section destination-profile-sources" aria-labelledby="${record.id}-sources-title"><div class="section-heading"><p class="eyebrow">Lisätietoa</p><h2 id="${record.id}-sources-title">Sääasemat, vuokrat ja lähteet</h2></div><details><summary>Katso sääaseman, meriveden ja vuokrien lähteet</summary><ul>${sourceLinks.map(({ label, url }) => `<li><a href="${escapeHtml(url)}" rel="noopener">${escapeHtml(label)}</a></li>`).join("")}</ul><p class="small-note">Liikkuminen, nähtävyydet ja tähtiarviot on tarkistettu ${checkedPeriod}. Tarkista tapahtumat, aukioloajat ja vuorot matkapäivällesi.</p></details></section>
       <nav class="destination-profile-related" aria-label="Aiheeseen liittyvät sivut"><h2>Jatka suunnittelua</h2>${relatedForPlace(record.id)}<ul>${({
-        alicante:'<li><a href="/artikkelit/espanja-tammikuussa/#saa">Alicanten tammikuun sää verrattuna muihin talvikohteisiin</a></li>',
+        alicante:'<li><a href="/artikkelit/espanja-tammikuussa/#saa">Alicanten tammikuun sää verrattuna muihin talvikohteisiin</a></li><li><a href="/alicante-vai-torrevieja/">Alicante vai Torrevieja? Vertaa rantoja ja liikkumista</a></li><li><a href="/artikkelit/espanja-toukokuussa/">Sopiiko toukokuu rantalomaan?</a></li>',
         fuengirola:'<li><a href="/artikkelit/espanja-helmikuussa/#lomaviikko">Hiihtolomaviikko Fuengirolassa ilman autoa</a></li>',
         "san-pedro-del-pinatar":'<li><a href="/kohteet/los-alcazares/#rannat-kartalla">Los Alcázaresin rannat ja palvelut kartalla</a></li>',
         "los-alcazares":'<li><a href="/artikkelit/espanja-toukokuussa/#lomatoive">Miten lämmin Manner-Espanjassa on toukokuussa?</a></li>'

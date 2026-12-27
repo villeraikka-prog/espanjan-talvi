@@ -2,11 +2,11 @@
 import { extraRoutes } from "./day-cost.mjs";
 export const days = {
   alicante: {
-    title:"Alicanten nähtävyydet kartalla – linna ja rannat",
-    description:"Kävele Alicanten vanhastakaupungista Postiguetin rannalle. Avaa 2, 4 tai 7 tunnin reitti kartalla ja katso, mitä tehdä lasten kanssa tai sateella.",
-    heading:"Mitä tehdä Alicantessa päivässä?",
-    intro:"Postiguetin rannalta pääsee sekä vanhaankaupunkiin että linnalle. Valitse ensin, haluatko viettää aamun kujilla, lasten kanssa veden äärellä vai näköalapaikalla.",
-    hours:[4,7], city:"Alicante", more:["#alicante-paivassa","Vain kaksi tuntia? Katso lyhyt kierros"],
+    title:"Alicante, Espanja – rannat, majoitus ja nähtävyydet kartalla",
+    description:"Keskusta, Postiguet vai San Juan? Vertaa Alicanten majoitusalueita kartalla, löydä sopiva ranta ja valitse 2, 4 tai 7 tunnin kävelyreitti nähtävyyksille.",
+    heading:"Alicanten nähtävyydet päivässä",
+    intro:"Valitse kävelyreitti ja katso, mitä ehdit nähdä neljässä tai seitsemässä tunnissa. Jos aikaa on vähemmän, kierrä rantakatu ja vanhakaupunki.",
+    hours:[4,7], city:"Alicante", more:["#santa-barbara","Näin pääset linnaan"],
     source:["https://alicanteturismo.com/museos/museo-de-arte-contemporaneo-de-alicante-maca/","MACA-museon vierailutiedot"],
     plans:[
       ["Maksutta","Viikunapuiden alta vanhaankaupunkiin","Vapaa pääsy",

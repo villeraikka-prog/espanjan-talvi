@@ -36,9 +36,9 @@ export default {
     "Radical Storage"
   ],
   "/kohteet/alicante/": [
-    "Kiwitaxi",
     "Expedia",
     "Interhome",
+    "Kiwitaxi",
     "Radical Storage",
     "BikesBooking"
   ],
@@ -359,9 +359,9 @@ export const events = {
   "/kohteet/benidorm/|Interhome|kohde-benidorm": ["loma-asunto","Hotelli vai loma-asunto?"],
   "/kohteet/benidorm/|Kiwitaxi|ben_kyyti": ["kenttäkyyti","Alicanten keskustasta ratikalla"],
   "/kohteet/benidorm/|Radical Storage|eo_b_benidorm_ben": ["laukkusäilytys","Viimeinen päivä Benidormissa"],
-  "/kohteet/alicante/|Kiwitaxi|eo_via": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
   "/kohteet/alicante/|Expedia|eo-alicante": ["hotelli","Hotelli vai loma-asunto?"],
   "/kohteet/alicante/|Interhome|kohde-alicante": ["loma-asunto","Hotelli vai loma-asunto?"],
+  "/kohteet/alicante/|Kiwitaxi|eo_via": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
   "/kohteet/alicante/|Radical Storage|eo_alc": ["laukkusäilytys","Jos huone ei ole vielä valmis"],
   "/kohteet/alicante/|BikesBooking|eo_b_alicante_alc": ["pyörä tai skootteri","Pyörällä vai skootterilla?"],
   "/kohteet/alicante/|BikesBooking|eo_b_alicante_scoot": ["pyörä tai skootteri","Pyörällä vai skootterilla?"],

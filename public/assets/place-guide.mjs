@@ -70,7 +70,7 @@ function highlight() {
   frame = null;
   let active = stops[0], top = -Infinity;
   for (const item of stops) {
-    if (!item.section.getClientRects().length) continue;
+    if (item.section.closest("details:not([open])") || !item.section.getClientRects().length) continue;
     const y = item.section.getBoundingClientRect().top;
     if (y < rail.offsetHeight + 110 && y > top) {
       top = y;
@@ -88,6 +88,7 @@ function queue() {
 window.addEventListener("scroll", queue, {passive:true});
 window.addEventListener("resize", queue);
 window.addEventListener("load", queue);
+window.addEventListener("hashchange", queue);
 queue();
 
 const more=rail.querySelector(".place-more");
