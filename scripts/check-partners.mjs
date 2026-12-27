@@ -28,7 +28,10 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
   const html = read("public"+page+"index.html") + (page==="/kohteet/"
     ? "<h3>Kahden lomakohteen majoitus</h3>"+trips.map(t=>cityOffers(t.id)).join("") : "");
   for (const [,key] of html.matchAll(/<a data-next="([^"]+)"/g)) {
-    register(page,"internal",key,"lomaviikko", {kentta:"kuljetus",alue:"majoitus",retki:"matkavinkki",kohde:"nähtävyys",dyynit:"päiväretki"}[key]);
+    if(key==="ski-pools") register(page,"internal",key,"Fuengirolan hotellit","allasvertailu");
+    else if(key==="ski-ride") register(page,"internal",key,"Fuengirolan majoitus","kuljetus");
+    else if(/^ski-budget-[AB]$/.test(key)) register(page,"internal",key,"Fuengirolan majoitus","lomabudjetti");
+    else register(page,"internal",key,"lomaviikko", {kentta:"kuljetus",alue:"majoitus",retki:"matkavinkki",kohde:"nähtävyys",dyynit:"päiväretki"}[key]);
   }
   for (const match of html.matchAll(/<a\b([^>]*rel="sponsored"[^>]*)>([\s\S]*?)<\/a>/g)) {
     const [,attrs,content] = match;

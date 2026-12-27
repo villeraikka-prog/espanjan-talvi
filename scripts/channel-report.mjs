@@ -51,6 +51,16 @@ for(const r of others.filter(inRange)){
   item.paid+=Math.round(100*Number(r.paidEUR));
   item.notes.push(r.partner+" · "+r.placement+" × "+r.openings);
 }
+// These navigation events are not paid clicks. Do not join visitors between steps.
+const familyPaths=[];
+for(const [key] of Object.entries(events)) {
+  const [path,partner,slot]=key.split("|");
+  if(partner!=="internal"||!slot.startsWith("ski-")) continue;
+  const target={"ski-pools":"Hotellien uima-altaat","ski-ride":"Kenttämatkan hinta","ski-budget-A":"Lomabudjetti A","ski-budget-B":"Lomabudjetti B"}[slot];
+  const count=detail.filter(r=>inRange(r)&&r.page===path&&r.partner===partner&&r.placement===slot)
+    .reduce((n,r)=>n+Number(r.hits),0);
+  familyPaths.push({path,target,count});
+}
 const hasViews=visible && to>="2026-12-26";
 for (const r of placements.values()){
   const counts=["näytöt "+(hasViews?r.seen:"—"),"omat avaukset "+(to>="2026-12-21"?r.opens:"—")];
@@ -94,6 +104,10 @@ ${audit.start<=to&&visible?`<h2>Linkit ajalta ${audit.start} – ${to}</h2>
 <p>Avauksia sataa näyttöä kohti lasketaan vasta 27.12.2026 alkaen. Mukana ovat myös nopeat ja toistuvat avaukset. Luku voi ylittää sadan, eikä se kerro yksittäisten kävijöiden osuutta. Jos näyttöjä ei ole, suhdetta ei lasketa. TP-sarakkeiden viiva tarkoittaa, ettei tunnisteelle ole kohdistettu verkoston tapahtumia.</p>
 <section tabindex="0"><table class="searchable"><thead><tr><th>Sivu ja kumppani</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>Avauksia / 100 näyttöä</th><th>TP-ohjaukset</th><th>TP käsittelyssä</th><th>TP maksettu</th></tr></thead>
 <tbody>${audit.links.map(l=>`<tr><td>${esc(l.page)}<br>${esc(l.partner)} · ${esc(l.id)}</td><td>${l.views}</td><td>${l.opens}</td><td>${l.per100===null?"—":l.per100.toLocaleString("fi-FI",{maximumFractionDigits:1})}</td><td>${l.redirects||"—"}</td><td>${l.pending?money(l.pending):"—"}</td><td>${l.paid?money(l.paid):"—"}</td></tr>`).join("")}</tbody></table></section>`:""}
+${to>="2026-12-27"?`<h2>Fuengirolan hiihtoloma</h2>
+<p>Sivuston sisäiset siirtymät 27.12.2026 illasta alkaen. Mainoslinkkien avaukset ja näytöt on laskettu erikseen. Samalta lukijalta voi tulla useita siirtymiä.</p>
+<section tabindex="0"><table class="searchable"><thead><tr><th>Lähtösivu</th><th>Mihin</th><th>Siirtymät</th></tr></thead>
+<tbody>${familyPaths.map(r=>`<tr><td>${esc(r.path)}</td><td>${esc(r.target)}</td><td>${r.count}</td></tr>`).join("")}</tbody></table></section>`:""}
 <h2>Sivut ja Google-haut</h2>
 <label>Suodata sivuja ja linkkejä <input type="search" oninput="for(const row of document.querySelectorAll('.searchable tbody tr'))row.hidden=!row.textContent.toLowerCase().includes(this.value.toLowerCase())"></label>
 <section tabindex="0"><table class="searchable"><thead><tr><th>Sivu ja sijoittelut</th><th>Näytöt</th><th>Klikit</th><th>CTR</th><th>Sija</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>Verkosto-ohjaukset</th><th>Maksettu</th></tr></thead><tbody>${items.map(r=>`<tr><td>${/^\/[a-z0-9/-]*$/.test(r.path)?'<a href="https://espanjaopas.fi'+esc(r.path)+'">'+esc(r.path)+'</a>':esc(r.path)}${r.notes.length?'<details><summary>Näytä erittely</summary>'+r.notes.map(esc).join('<br>')+'</details>':''}</td><td>${r.views||"—"}</td><td>${r.views?r.clicks:"—"}</td><td>${r.views?(100*r.clicks/r.views).toFixed(1).replace(".",",")+" %":"—"}</td><td>${r.position??"—"}</td><td>${hasViews?r.seen:"—"}</td><td>${own(r.own)}</td><td>${r.network}</td><td>${money(r.paid)}</td></tr>`).join("")}</tbody></table></section></html>`);

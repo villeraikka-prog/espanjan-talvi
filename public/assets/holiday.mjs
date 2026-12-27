@@ -1,3 +1,4 @@
+import { receiveQuote } from "./ski-quote.mjs";
 import { weekExample } from "./week-examples.mjs";
 import {showPrices} from "./trip-prices.mjs";
 import {readJourney,writeJourney,changedJourney} from "./journey.mjs";
@@ -198,7 +199,9 @@ if (typeof document!=="undefined") {
   });
   const params=new URLSearchParams(location.search);
   const preset=params.get("esimerkki");
-  const week=weekExample(params.get("kohde"),preset);
+  const ski=preset==="hiihtoloma"&&params.get("kohde")==="fuengirola";
+  const quote=ski?receiveQuote():null;
+  const week=quote||weekExample(params.get("kohde"),ski?"viikko-2-2":preset);
   if(week){
     el("days").value=String(week.days);
     el("adults").value=String(week.adults);
@@ -206,7 +209,8 @@ if (typeof document!=="undefined") {
     for(const field of inputs)field.value=week.costs[field.id.slice(5)];
     el("verified").checked=false;
     el("sample").hidden=false;
-    status.textContent=week.name+" · 6 yötä. Vaihda hinnat omiin tarjouksiisi. Aiempi matkasuunnitelma säilyy, kunnes tallennat uuden.";
+    const caption=!ski?week.name:quote?"Fuengirolan hiihtoloma. Majoitus, kenttämatkat ja uintimaksut (muut kulut) siirrettiin. Muut luvut ovat esimerkkejä":"Hintoja ei saatu siirrettyä. Näet Fuengirolan alkuperäisen esimerkin";
+    status.textContent=caption+" · 6 yötä. Vaihda hinnat omiin tarjouksiisi. Aiempi matkasuunnitelma säilyy, kunnes tallennat uuden.";
   }else if(preset==="perhe"){
     if(!inputs.some(f=>f.value.trim()))fill("family");
   }else if(plan)loadPlan(plan);

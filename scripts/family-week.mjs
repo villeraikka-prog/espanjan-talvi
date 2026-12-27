@@ -1,3 +1,5 @@
+import { poolGuide } from "./fuengirola-pools.mjs";
+import { skiCosts } from "./ski-costs.mjs";
 import { guidePhoto } from "./guide-photos.mjs";
 import { trips } from "../public/assets/trip-data.mjs";
 import { hotelSearch } from "../public/assets/hotel-search.mjs";
@@ -43,8 +45,9 @@ function cityCard([id,theme,area,stay,ride,slug,rain]) {
     <h4>Lentokentältä ovelle</h4><p>${ride} <a href="/artikkelit/${slug}/">Pysäkit ja liput</a></p>
     <h4>Jos sataa</h4><p>${rain}</p>
     <a href="/kohteet/${id}/#paivaohjelma">Valitse päivän kävelyreitti →</a>
-    <details><summary>Hae majoitusta${taxi?" ja kyytiä":""}</summary>
-    <div class="ski-ads">${ad(hotel.href,"Expedia",hotel.label)}${ad(home.href,"Interhome",home.label)}${taxi?ad(taxi,"Kiwitaxi",id==="alicante"?"Alicanten kentältä keskustaan":"Málagan kentältä Fuengirolaan"):""}</div></details>
+    ${id==="fuengirola" ? '<p><a href="#allas">Vertaa neljää hotellia ja allasehtoja</a> · <a href="#hotelliviikko">Tarkista hinnat ja laske viikkobudjetti</a></p>' :
+    `<details><summary>Hae majoitusta${taxi?" ja kyytiä":""}</summary>
+    <div class="ski-ads">${ad(hotel.href,"Expedia",hotel.label)}${ad(home.href,"Interhome",home.label)}${taxi?ad(taxi,"Kiwitaxi","Alicanten kentältä keskustaan"):""}</div></details>`}
   </article>`;
 }
 
@@ -53,8 +56,11 @@ export const skiName="Hiihtoloma Espanjassa 2027";
 export const skiRoute="/artikkelit/"+skiSlug+"/";
 export function skiPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin}) {
   const photo=guidePhoto(skiRoute);
+  const fuengirolaOffers=ad(hotelSearch("fuengirola","eo-ski-fuengirola").href,"Expedia","Hae Fuengirolan hotelleja")+
+    ad(staySearch("fuengirola","ski-fuengirola").href,"Interhome","Hae Fuengirolan loma-asuntoja")+
+    ad(links.fuengirola_kiwitaxi,"Kiwitaxi","Kyyti Málagan kentältä Fuengirolaan");
   const breadcrumb=[["Etusivu","/"],["Oppaat","/artikkelit/"],[skiName,skiRoute]].map(([name,url])=>({name,url:canonicalOrigin+url}));
-  return `${renderHead({photo,route:skiRoute,breadcrumb,title:skiName+" lasten kanssa | Espanjaopas",description:"Minne hiihtolomalla lasten kanssa? Vertaa Fuengirolaa, Málagaa ja Alicantea viikoilla 8–10. Katso lomapäivät, uintivinkit, retket ja perheen budjetti.",mapStyles:'<link rel="stylesheet" href="/assets/family-week.css"><script type="module" src="/assets/family-week.mjs"></script>'})}
+  return `${renderHead({photo,route:skiRoute,breadcrumb,title:skiName+" lasten kanssa – Fuengirola ja viikon hinta",description:"Vertaa Fuengirolan hotellien lämmitettyjä altaita ja laske perheen viikon hinta. Katso hiihtolomaviikot 8–10 ja vinkit myös Málagaan ja Alicanteen.",mapStyles:'<link rel="stylesheet" href="/assets/family-week.css"><script type="module" src="/assets/family-week.mjs"></script>'})}
 <body>
   ${renderHeader("/artikkelit/")}
   <main id="sisalto" class="article-shell article-shell-wide decisions ski">
@@ -62,8 +68,8 @@ export function skiPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,r
     <div class="month-top"><header class="decision-head">
       <p class="eyebrow">Manner-Espanja · Viikot 8–10</p>
       <h1>Hiihtoloma Espanjassa 2027 lasten kanssa</h1>
-      <p class="lede">Fuengirola sopii perheelle, joka haluaa leikkiä rannalla joka päivä. Málagassa riittää museoita sadepäiviksi. Alicantessa ranta ja vanhakaupunki mahtuvat samalle aamukävelylle.</p>
-      <nav class="guide-jumps" aria-label="Oppaan sisältö"><a href="#viikot">Lomaviikot</a><a href="#kohteet">Kolme kohdetta</a><a href="#allas">Lämmitetty allas</a><a href="#viikko">Viikko Alicantessa</a><a href="#kulut">Budjetti</a></nav>
+      <p class="lede">Fuengirolassa pääset junalta hiekkarannalle, mutta helmikuussa meri on noin 15-asteista. Jos lapset haluavat uida, tarkista hotellin allasehdot ennen varausta. Málagassa riittää museoita sadepäiviksi, ja Alicantessa voit yhdistää rannan ja linnaretken.</p>
+      <nav class="guide-jumps" aria-label="Oppaan sisältö"><a href="#viikot">Lomaviikot</a><a href="#kohteet">Kolme kohdetta</a><a href="#allas">Hotellien uima-altaat</a><a href="#hotelliviikko">Laske viikon hinta</a></nav>
     </header>${renderImage(photo,{eager:true})}</div>
     <section class="guide-block" id="viikot">
       <h2>Milloin koululaisilla on hiihtoloma vuonna 2027?</h2>
@@ -79,15 +85,8 @@ export function skiPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,r
       <div class="ski-cities">${towns.map(cityCard).join("")}</div>
       <p>Jos lento saapuu myöhään, laske mukaan laukkujen odotus ja kävely pysäkiltä. Varmista ennakkokyydin tarjoajalta turvaistuinten määrä, sopivuus ja hinta sekä rattaiden mahtuminen autoon. <a href="/espanja-ilman-autoa/#kuljetusvertailu">Vertaa koko perheen kenttämatkoja</a>.</p>
     </section>
-    <section class="guide-block ski-pool" id="allas">
-      <div><h2>Voiko hiihtolomalla uida?</h2>
-      <p>Merivesi on näissä kohteissa helmi–maaliskuussa keskimäärin noin 14–15 °C. Jos lapset haluavat uida joka päivä, pyydä majoituspaikalta kirjallinen vahvistus ennen kuin varaat huoneen.</p>
-      <p>Ilmoituksen <em lang="es">piscina climatizada</em> voi tarkoittaa myös kylpylän allasta. Kysy, onko allas lämmitetty juuri lomaviikollanne, mikä veden lämpötila on, pääsevätkö lapset sinne ja sisältyykö uinti hintaan.</p></div>
-      <div><h3>Viesti hotellille espanjaksi</h3>
-      <p lang="es" id="ski-message">Hola, vamos a viajar con niños <span>en febrero o marzo de 2027</span>. ¿Estará abierta y climatizada la piscina durante esas fechas? ¿A qué temperatura estará el agua? ¿Hay límites de edad u horarios para los niños? ¿Está incluido el acceso en el precio de la habitación? Muchas gracias.</p>
-      <button id="ski-copy" type="button" hidden>Kopioi viesti</button> <span id="ski-copied" role="status"></span>
-      <p class="small-note">Muuta päivät vastaamaan koko oleskelua ja lisää lasten iät ennen lähettämistä.</p></div>
-    </section>
+    ${poolGuide()}
+    ${skiCosts(fuengirolaOffers)}
     <section class="guide-block" id="viikko">
       <h2>Viikko Alicantessa lasten kanssa ilman autoa</h2>
       <p>Pidä linnapäivä ja museopäivä vaihdettavissa. Tällä viikolla ei tarvita joka päivälle pääsylippuja.</p>
@@ -104,8 +103,8 @@ export function skiPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,r
       <p>Suunnitteletteko lomaa Aurinkorannikolle? Katso myös <a href="/artikkelit/espanja-helmikuussa/#lomaviikko">viikko Fuengirolassa</a> ja <a href="/kohteet/malaga/#paivaohjelma">Málagan lasten kierros</a>.</p>
     </section>
     <section class="guide-block" id="kulut">
-      <h2>Mitä nelihenkisen perheen hiihtoloma maksaa?</h2>
-      <p>Esimerkkiperheen kaksi aikuista ja kaksi lasta käyttävät viikkoon 2 400 €. Voit vaihtaa laskurin esimerkkihinnat omiin tarjouksiisi. Tarkista ensin lennot laukkuineen ja majoitus kaikkine maksuineen.</p>
+      <h2>Viikko Alicantessa 2 400 eurolla</h2>
+      <p>Kaksi aikuista ja kaksi lasta yöpyvät tässä esimerkissä kuusi yötä loma-asunnossa. Voit vaihtaa laskurin esimerkkihinnat omiin tarjouksiisi. Tarkista ensin lennot laukkuineen ja majoitus kaikkine maksuineen.</p>
       <div class="ski-money"><dl><div><dt>Lennot ja laukut</dt><dd>800 €</dd></div><div><dt>Loma-asunto</dt><dd>840 €</dd></div><div><dt>Kenttämatkat molempiin suuntiin</dt><dd>100 €</dd></div><div><dt>Ruoka 7 × 80 €</dt><dd>560 €</dd></div><div><dt>Retket ja liput</dt><dd>100 €</dd></div><div><dt>Yhteensä</dt><dd>2 400 €</dd></div></dl>
       <div><h3>Halvempi lento, ylimääräinen yö?</h3>
       <p>Jos sunnuntain paluulento säästää 35 € matkustajalta, säästö on neljältä 140 €. Kun lisäyö maksaa 120 € ja ylimääräisen päivän ruoka 80 €, sunnuntaina palaaminen tuleekin 60 € kalliimmaksi.</p>

@@ -47,7 +47,7 @@ export const malagaAirportGuide = {
         <tr><th scope="row">Los Boliches</th><td>Majoitut Los Bolichesissa. Keskustan pääteaseman kautta kiertäminen pidentää usein kävelyä.</td></tr>
         <tr><th scope="row">Fuengirola</th><td>Majoitut keskustassa, sataman tuntumassa tai jatkat keskustasta toisella kyydillä.</td></tr>
         </tbody></table></div>
-      <p><a href="/kohteet/fuengirola/#rantakartta">Katso Fuengirolan asemat ja rannat kartalla</a>.</p>`,
+      <p><a href="/kohteet/fuengirola/#rantakartta">Katso Fuengirolan asemat ja rannat kartalla</a>. Jos matkustat lasten kanssa talvella, <a data-next="ski-pools" href="/artikkelit/hiihtoloma-espanjassa/#allas">vertaa neljän hotellin asemia ja uima-altaiden ikärajoja</a>.</p>`,
     },
     {
       id: "myohaan",

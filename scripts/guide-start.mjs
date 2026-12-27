@@ -7,6 +7,7 @@ export function guideActions(items) {
 }
 
 export function monthActions(month) {
+  if(month===2) return guideActions([["kohdetoive","Valitse kohde"],["saa","Sää ja merivesi"],["lomaviikko","Hiihtoloma lasten kanssa"]]);
   return guideActions([["kohdetoive","Valitse kohde"],[weather[month] || "saa","Sää ja merivesi"],["matka-aika",month>=3 && month<=6?"Maalis–kesäkuu":"Vertaa kuukausia"]]);
 }
 
@@ -52,7 +53,7 @@ const plans = {
   "/elinkustannukset/": [["ruokakori","Laske ruokakulut"],["paivabudjetti","Päiväbudjetti"],["kulut","Vertaa kuluja"],["kuukausimenot","Kuukausimenot"]],
   "/vuokraus/": [["vertailu","Vertaa vuokratarjouksia"],["vuokrahinta","Vuokrat kohteittain"],["ennen-varausta","Ennen varausta"],["asunnon-talvi","Asunto talvella"],["kysy","Kysy vuokranantajalta"],["laki","Vuokrasopimus"]],
   "/budjetti/": [["lomabudjetti","Laske loman hinta"],["lomavertailu","Vertaa kahta lomakohdetta"],["matkahaut","Tarkista matkan hinnat"],["budget-form","Laske talven kulut"],["talven-hinta","Vertaa kuluja Suomeen"],["esimerkit","Esimerkit"],["majoitushaku","Etsi majoitusta"]],
-  "/artikkelit/hiihtoloma-espanjassa/": [["viikot","Valitse lomaviikko"],["kohteet","Vertaa kolmea kohdetta"],["allas","Uima-allas"],["viikko","Viikon ohjelma"],["kulut","Laske kulut"]],
+  "/artikkelit/hiihtoloma-espanjassa/": [["viikot","Valitse lomaviikko"],["kohteet","Vertaa kolmea kohdetta"],["allas","Fuengirolan hotellien altaat"],["hotelliviikko","Laske Fuengirolan viikon hinta"],["viikko","Viikko Alicantessa"],["kulut","Alicanten esimerkkibudjetti"]],
   "/meriveden-lampotila-espanjassa/": [["haku","Valitse ranta"],["kalenteri","Vertaa kuukausia"],["uintikausi","Uimakausi"],["aineisto","Tietolähteet"]],
   "/minne-espanjaan/": [["valitsin","Valitse matkatoiveet"],["oma-matka","Oma matka"],["matkatavat","Matkatavat"],["pisteytys","Miten suosittelemme kohteita?"]],
   "/artikkelit/autonvuokraus-espanjassa/": [["laskuri","Vertaa tarjouksia"],["kortti","Kortti ja vakuutus"],["nouto","Nouto kentältä"]]

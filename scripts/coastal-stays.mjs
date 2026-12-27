@@ -21,9 +21,10 @@ export const railMap = `<figure class="sol-plan" id="rantakartta">
 </figure>`;
 
 export const fuengirolaTips = `<div class="coast-pair">
-  <article><h3>Viikon loma vai koko talvi?</h3>
-  <p>Viikoksi valitsisin Los Bolichesin, jos ohjelmassa on sekä uintia että junaretkiä. Talveksi kävelisin ennen vuokrasopimusta reitin kaupasta kotiin ja katsoisin, osuuko olohuoneeseen aurinko iltapäivällä. Torreblancassa merinäköala voi tarkoittaa myös päivittäistä ylämäkeä.</p>
-  <p><a href="/artikkelit/fuengirola-vai-torrevieja/">Fuengirola vai Torrevieja talveksi?</a></p></article>
+  <article><h3>Mihin majoittua hiihtolomalla?</h3>
+  <p>Los Bolichesissa pääset junalta nopeasti rannalle. Jos aiot käydä Bioparcissa ja Miramarissa, valitse keskusta tai Sohailin linnan puoli. Torreblancassa tarkista mäet aseman ja hotellin välillä.</p>
+  <p>Helmikuun merivesi on noin 15-asteista. <a data-next="ski-pools" href="/artikkelit/hiihtoloma-espanjassa/#allas">Vertaa hotellien lämmitettyjä altaita ja viikon hintaa</a>.</p>
+  <p>Jos jäät koko talveksi, käy asunnolla iltapäivällä katsomassa, yltääkö aurinko olohuoneeseen. <a href="/artikkelit/fuengirola-vai-torrevieja/">Fuengirola vai Torrevieja talveksi?</a></p></article>
   <article><h3>Suomenkielistä seuraa Los Bolichesissa</h3>
   <p>Los Bolichesin suomalaisella seurakuntakodilla voi lainata kirjoja ja käydä kahvilla. Osoite on Avenida de las Salinas 3. Katso ennen lähtöä <a href="https://www.aurinkorannikonseurakunta.fi/kirkko-ja-tilat/kohtaamispaikat/seurakuntakoti">kahvilan ja kirjaston aukioloajat</a>.</p></article>
 </div>`;

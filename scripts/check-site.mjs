@@ -869,7 +869,7 @@ for (const filePath of pages) {
     }
     if (html.includes('data-pick-month=')) {
       assert.deepEqual([...actions.matchAll(/href="#([^"]+)"/g)].map(m=>m[1].replace(/^.+-saataulukko$/, "saa")),
-        ["kohdetoive","saa","matka-aika"], filePath);
+        ["kohdetoive","saa",filePath.includes("espanja-helmikuussa")?"lomaviikko":"matka-aika"], filePath);
     }
     if (filePath.includes('-lentokentalta-')) assert.match(actions, /href="#(paluu|paluumatka)"/, filePath);
   }

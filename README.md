@@ -14,6 +14,12 @@ Maalis–kesäkuun oppaissa `scripts/spring.mjs` tuottaa palvelimella luettavan 
 
 Lomabudjetin maksuerittelyn ja kohdevertailun logiikka on tiedostossa `public/assets/holiday-comparison.mjs`. Budjettiraja ja ennen lähtöä vielä maksettava summa tallentuvat sentteinä vain valitun kohteen mukana. Vertailukohde on väliaikainen. Päivitä tulosten kohdekohtaiset kumppanilinkit sivulla `public/budjetti/index.html`, tarkista kohderajaukset tiedostosta `public/assets/holiday.mjs` ja aja `node scripts/check-partners.mjs --write`.
 
+## Hiihtoloma ja sivujen löydettävyys
+
+Hiihtolomaoppaan hotellit ja lähteet ovat tiedostossa `scripts/fuengirola-pools.mjs`. Tarkista ennen sesonkia allasehdot ja lasten vuorot erikseen. Lomaviikon lähtöhinnat tulevat helmikuun toisesta viikkoesimerkistä. Hinnat siirtyvät laskuriin vain käyttäjän valitessa vaihtoehdon, saman välilehden kertakäyttöisessä tallenteessa. Sisäinen raportti erittelee siirtymät allasvertailuun, kyytivertailuun ja budjettiin. Niitä ei lasketa mukaan kumppaniavauksiin.
+
+Aja `python scripts/check-ski.py` ja `python scripts/check-ski.py --webkit` sekä julkaisun jälkeen samat komennot lisävalitsimella `--live`. Testit estävät mittauspyynnöt ja ulkoiset siirtymät. Komento `python scripts/check-discovery.py` tarkistaa sivukartat, ensisijaiset osoitteet ja staattiset sisältölinkit etusivulta. Valitsin `--live` lukee tuotannon. Tulos kertoo, mitä reittiä sivulle pääsee. Tarkista erikseen Search Consolesta indeksointi, Googlen valitsema osoite ja viimeisin lukukerta.
+
 ## Rakenne
 
 - `public/` — julkaistava sivusto: HTML-sivut, CSS, paikalliset kuvat, favicon, selainpuolen budjettilaskuri, `robots.txt` ja `sitemap.xml`.
