@@ -36,6 +36,7 @@ function panel([name,station,label,region,id,tip,places],i) {
       return `<li><a href="${url}" data-route="${points}"><span>${place}</span><b>${m.toLocaleString("fi-FI")} m</b></a></li>`;
     }).join("")}</ul>
     <p>${tip} <a href="#majoitus-${i+1}">Lue lisää alueesta</a></p>
+    <p><a href="/artikkelit/malagan-lentokentalta-fuengirolaan/#juna-${id}">Málagan lentoasemalta tänne · vertaa junaa ja suoraa kyytiä</a></p>
     <a class="fue-ad" href="${escape(hotel.href)}" target="_blank" rel="sponsored" referrerpolicy="no-referrer"><small>Mainoslinkki · Expedia</small>Vertaa hotelleja · ${label} ↗</a>
   </article>`;
 }

@@ -1,3 +1,4 @@
+import { torMap } from "./last-mile.mjs";
 // Source links below checked on 21 December 2026. A destination is not a fare zone.
 import { torreviejaRideUrl } from "./travelpayouts-links.mjs";
 const links = {to_torrevieja:torreviejaRideUrl,...{
@@ -23,13 +24,13 @@ const areas=[
   ["orihuela-costa","Orihuela Costa","lazenia","L40 → L02 kohti Pilar de la Horadadaa","Vaihda Torreviejan asemalla etelään menevään L02-bussiin. La Zeniassa pysäkki on Calle Jade 2 kauppakeskuksen luona. Rantaan on vielä matkaa. Tarkista erikseen Playa Flamencan tai Cabo Roigin pysäkki, jos yövyt siellä.","Valitse L02 Torreviejan suuntaan. Varmista, että vuoro käy bussiasemalla ja ehdit vaihtaa L40:een. Orihuela Costa on rannikkoalue, Orihuelan kaupunki on sisämaassa.",inter+' · <a href="/kohteet/orihuela-costa/">Orihuela Costan alueet</a>']
 ];
 export const directions=`<div id="maaranpaa">
-  <h3>Minne Torreviejassa olet menossa?</h3>
-  <p>L40 vie Alicanten lentokentältä Torreviejan bussiasemalle. Valitse majoituksen sijainti, niin näet, miten pääset ovelle asti ja mistä lähdet paluumatkalle.</p>
-  <nav aria-label="Majoituksen sijainti">${areas.map(([id,name])=>`<a href="#kyyti-${id}">${name}</a>`).join("")}</nav>
+  <h3>Missä majoitut Torreviejan seudulla?</h3>
+  <p>L40 vie Alicanten lentokentältä Torreviejan bussiasemalle. Valitse alue kartalta. Näet ohjeet jatkomatkalle ja paluuseen.</p>
+  <div class="mile-layout">${torMap}<div aria-live="polite">
   ${areas.map(([id,name,zone,route,out,back,source])=>`<article id="kyyti-${id}" data-area="${id}" data-zone="${zone}">
-    <h4>${name} · ${route}</h4>
+    <h4>${zone==="lazenia"?"La Zenia · Orihuela Costa":name}</h4><strong>${route}</strong>
     <p>${out}</p><p><strong>Paluumatka.</strong> ${back}</p><p class="route-source">${source}</p>
-  </article>`).join("")}
+  </article>`).join("")}</div></div>
   <p class="route-source">Reitit tarkistettu 21.12.2026. <a href="#asemalta-majoitukseen">Bussiasema kartalla</a> · <a href="#ehdinko">Ehdinkö viimeiseen bussiin?</a></p>
 </div>`;
 const labels={torrevieja:"Torrevieja",lamata:"La Mata",puntaprima:"Punta Prima",lazenia:"La Zenia"};
@@ -42,7 +43,7 @@ export const rides=`<div id="area-rides" hidden>
     return `<a href="${url.replaceAll("&","&amp;")}" data-ride="${zone}" rel="sponsored" target="_blank" referrerpolicy="no-referrer"><span>Mainoslinkki · Kiwitaxi</span>${route} ↗</a>`;
   }).join("")}</div></div>`;
 export const returnPlan=`<details id="fare-back" hidden>
-  <summary>Milloin pitää lähteä majoituksesta?</summary>
+  <summary>Aamulento – milloin lähden majoituksesta?</summary>
   <p>Valitse ensin <a href="#paluumatka">paluubussi</a>, joka saapuu kentälle ennen lentoyhtiön ilmoittamaa aikaa. Syötä paikalliset ajat. Lisää matkaan myös odotus ja kävely pysäkille.</p>
   <div class="fare-fields">
     <div><label for="fare-depart">L40 lähtee Torreviejasta</label><input id="fare-depart" type="time"></div>

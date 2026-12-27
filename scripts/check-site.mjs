@@ -659,6 +659,7 @@ for (const [route, sub, campaign] of [
   ["artikkelit/malagan-lentokentalta-marbellaan","agp_mar_opas","1"],
   ["artikkelit/alicanten-lentokentalta-calpiin","alc_calp_opas","1"],
   ["artikkelit/malagan-lentokentalta-fuengirolaan","agp_c1_ilta","1"],
+  ["artikkelit/malagan-lentokentalta-fuengirolaan","eo_fue_agp_back","1"],
   ["artikkelit/alicante-ilman-autoa","alc_laukut","209"],
   ["kohteet/valencia","vlc_ocean","89"],
   ["kohteet/fuengirola","fue_bioparc","89"],
@@ -666,7 +667,7 @@ for (const [route, sub, campaign] of [
   ["kohteet/calp","calp_kyyti","1"],
 ]) {
   const page = readFileSync(path.join(publicRoot, route, "index.html"), "utf8");
-  const offers = [...page.matchAll(/<a href="(https:\/\/tp\.media\/r[^"]+)" rel="sponsored"><span>Mainoslinkki · /g)]
+  const offers = [...page.matchAll(/<a href="(https:\/\/tp\.media\/r[^"]+)" rel="sponsored"(?: referrerpolicy="no-referrer")?><span>Mainoslinkki · /g)]
     .map(([,url]) => new URL(url.replaceAll("&amp;", "&")).searchParams)
     .filter(params => params.get("sub_id") === sub);
   assert.equal(offers.length, 1, route);

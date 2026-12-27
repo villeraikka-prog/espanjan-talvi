@@ -675,6 +675,7 @@ export const events = {
   "/artikkelit/malagan-lentokentalta-fuengirolaan/|internal|ski-pools": ["allasvertailu","Fuengirolan hotellit"],
   "/artikkelit/malagan-lentokentalta-fuengirolaan/|Kiwitaxi|agp_c1_ilta": ["kenttäkyyti","Juna vai suora kyyti majoitukseen?"],
   "/artikkelit/malagan-lentokentalta-fuengirolaan/|Kiwi.com|eo_c_malaganlentokent_agpair": ["lento","Jos paluulentoa ei ole vielä varattu"],
+  "/artikkelit/malagan-lentokentalta-fuengirolaan/|Kiwitaxi|eo_fue_agp_back": ["kenttäkyyti","Fuengirolasta takaisin lentoasemalle"],
   "/artikkelit/malagan-lentokentalta-fuengirolaan/|Tiqets|eo_fue": ["nähtävyys","Ensimmäinen retki junalta"],
   "/artikkelit/malagan-lentokentalta-fuengirolaan/|Interhome|e-malagan-lentokentalta-f-fuengirola": ["loma-asunto","Ensimmäinen retki junalta"],
   "/artikkelit/espanja-kesakuussa/|internal|kentta": ["kuljetus","lomaviikko"],

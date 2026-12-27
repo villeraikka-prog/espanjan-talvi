@@ -27,11 +27,17 @@ export const zambranoStorage = offer(
   "Jos junanvaihtoon jää aikaa ja haluat käydä keskustassa ilman laukkuja, tarkista säilytyspaikan osoite ja viimeinen noutoaika. Varaa aikaa myös paluuseen laiturille."
 );
 
+export const fueAirportReturn = offer(
+  "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_fue_agp_back&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Ffuengirola-malaga-airport",
+  "Kiwitaxi", "Tarkista paluukyydin hinta Fuengirolasta Málagan lentoasemalle",
+  "Jos ensimmäinen juna ei ehdi ajoissa, pyydä hinta koko seurueelle. Tarkista noutoaika ja auton koko ennen varausta.", {noReferrer:true}
+);
+
 export const agp_c1_ilta = offer(
   "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=agp_c1_ilta&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Ftaxi-from-malaga-airport-to-fuengirola",
   "Kiwitaxi",
-  "Tarkista kyydin hinta Fuengirolaan viimeisen junan jälkeen",
-  "Jos varaat kyydin etukäteen, tarkista, kuinka kauan kuljettaja odottaa lennon myöhästyessä ja mistä löydät hänet."
+  "Tarkista kyydin hinta Málagan kentältä Fuengirolaan",
+  "Jos varaat kyydin etukäteen, tarkista, kuinka kauan kuljettaja odottaa lennon myöhästyessä ja mistä löydät hänet.", {noReferrer:true}
 );
 
 export const alc_laukut = offer(

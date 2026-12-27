@@ -81,9 +81,9 @@ export const travelArticles = [
     slug: "alicanten-lentokentalta-torreviejaan",
     title: "Alicanten lentokentältä Torreviejaan",
     pageTitle: "Alicanten lentokentältä Torreviejaan – bussi ja taksin hinta",
-    description: "L40-bussilla pääset Torreviejan keskustaan noin tunnissa. Taksin hinta-arvio on päivällä 72 € ja yöllä 79 € autolta. Vertaa hintoja majoituksen ovelle asti.",
+    description: "L40-bussin lippu maksaa noin 7 € ja kenttätaksi keskustaan arviolta 72–79 €. Valitse alue kartalta ja laske, milloin suora kyyti kannattaa.",
     topic: "Saapuminen · Alicante–Elche (ALC)",
-    lede: "L40-bussilla pääset Alicanten lentokentältä Torreviejan keskustaan noin tunnissa. Bussilipun esimerkkihinta on 7 € hengeltä. Kenttätaksin hinta-arvio on päivällä 72 € ja yöllä 79 € autolta.",
+    lede: "L40-bussilla pääset Alicanten lentokentältä Torreviejan keskustaan noin tunnissa. Lipun hinta on noin 7 € hengeltä. Kenttätaksi keskustaan maksaa arviolta 72 € päivällä ja 79 € yöllä. Jos jatkat asemalta toisella kyydillä, vertaa koko matkan hintaa.",
     jumps: [["kuljetuslaskuri","Laske hinta"],["taksi","Taksin hinta"],["bussi-lyhyesti","Bussipysäkki"],["bussilla","Liput ja vuorot"],["paluumatka","Paluubussi"]],
     quickGuide: transferGuide,
     sections: [
@@ -101,7 +101,7 @@ export const travelArticles = [
         <p>Joulukuussa 2026 kertalippu maksoi <a href="https://torreviejago.com/es/guias/autobus-aeropuerto-alicante-torrevieja/">TorreviejaGon mukaan 7 €</a>. Kahdelle se tekee 14 € ja neljälle 28 € ennen mahdollista jatkokyytiä. Voit vaihtaa <a href="#kuljetuslaskuri">laskuriin</a> oman lippusi hinnan.</p>
         <p><a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">Aenan mukaan</a> suora bussi ajaa ilman välipysähdyksiä noin 40 minuutissa. Joulukuun aikatauluissa matkaan on merkitty 50–60 minuuttia. Varaa siis bussissa istumiseen tunti ja lisää odotus sekä matka bussiasemalta majapaikkaan.</p>
         <h3>Entä jos lento saapuu myöhään?</h3>
-        <p>Esimerkiksi joulukuun puolivälissä viimeinen bussi lähti arkena klo 21.30 ja viikonloppuna klo 21. Jos kone laskeutuu klo 21.10, arkenakin jää vain 20 minuuttia koneesta poistumiseen, laukkujen noutoon ja pysäkille siirtymiseen. Silloin kannattaa sopia <a href="#taksi">nouto kentältä</a> etukäteen. Pyhinä vuorot voivat poiketa tavallisista.</p>`,
+        <p>Esimerkiksi joulukuun puolivälissä viimeinen bussi lähti arkena klo 21.30 ja viikonloppuna klo 21. Jos kone laskeutuu klo 21.10, arkenakin jää vain 20 minuuttia koneesta poistumiseen, laukkujen noutoon ja pysäkille siirtymiseen. <a href="#ehdinko">Laske, paljonko vaihtoaikaa jää</a>. Jos et ehdi, <a href="#taksi">tarkista taksin hinta</a>. Pyhinä vuorot voivat poiketa tavallisista.</p>`,
       },
       {
         id: "asemalta-majoitukseen",
@@ -124,7 +124,7 @@ export const travelArticles = [
         <p>Vähennä L40:n lähtöajasta matka majoituksesta asemalle sekä vaihtoihin varaamasi aika. <a href="#fare-back" id="back-jump" hidden>Laske lähtöaika majoituksesta</a></p>
         <p><strong>Ehditkö aamulennolle?</strong> Jos sinun pitää olla kentällä klo 7, joulukuun esimerkkiaikataulun ensimmäinen arkibussi klo 6.30 ei ehdi perille ajoissa. Viikonloppuna ensimmäinen lähtö oli vasta klo 7. Tarkista oman vuorosi saapumisaika ja vertaa sitä lentoyhtiön ohjeeseen. Varaa tarvittaessa suora kyyti jo edellisiltana.</p>
         <p><strong>Tarvitsetko kyydin bussiasemalle?</strong> <a href="https://costazul.net/taxi-autobus-aeropuerto/">Costa Azulin Taxi-connect</a> on tarjolla vain kentälle päin, kun ostat bussilipun vähintään 48 tuntia etukäteen. Nouto keskustasta maksaa 10 € ja reuna-alueilta 16 €. Viikonloppuisin, pyhinä ja klo 22–6 hintoihin lisätään 10 %. Varmista noutoalue ja varausvahvistus ennen lähtöä.</p>
-        <p><a href="/kohteet/torrevieja/">Torreviejan kohdeopas</a> · <a href="/espanja-ilman-autoa/?kohde=torrevieja#autottomuustesti">Laske viikon liikkumiskulut Torreviejassa</a> · <a href="/budjetti/?kohde=torrevieja#budget-form">Laske Torreviejan kuukausibudjetti</a></p>
+        <p><a href="/kohteet/torrevieja/">Torreviejan kohdeopas</a> · <a href="/espanja-ilman-autoa/?kohde=torrevieja#autottomuustesti">Laske viikon liikkumiskulut Torreviejassa</a> · <a href="/budjetti/?kohde=torrevieja#budget-form">Laske Torreviejan kuukausibudjetti</a> · <a href="/budjetti/?kohde=torrevieja#lomabudjetti">Lisää kenttämatkat lomabudjettiin</a></p>
         <p>Jos lentosi viivästyi tai peruuntui, voit hakea korvausta suoraan lentoyhtiöltä. Jos käytät välityspalvelua, tarkista sen palkkio ensin. <a href="https://addrevenue.io/t?a=984862&amp;c=3473446&amp;m=FI" rel="sponsored">Mainoslinkki · Peruutetut Lennot · Arvioi mahdollisuutesi saada korvausta</a>.</p>`,
       },
     ],

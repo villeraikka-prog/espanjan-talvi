@@ -1,10 +1,17 @@
 import "./ride-plan.mjs";
-import { connection } from "./airport-routes.mjs";
+import { connection, transferMargin } from "./airport-routes.mjs";
 const clock=document.querySelector(".air-clock");
 const field=id=>document.getElementById("air-"+id);
 export function refreshClock() {
   field("ready").textContent=connection(field("time").value,Number(field("delay").value),field("depart").value,
     field("next").checked,field("runtime").value.trim(),field("walk").value.trim());
+  const action=document.getElementById("connection-action");
+  if(action){
+    const land=field("time").value, departure=field("depart").value,next=field("next").checked;
+    const gap=transferMargin(land,Number(field("delay").value),departure,next);
+    action.hidden=gap===null||gap>=15||(!next&&departure<land);
+    action.querySelector("span").textContent=gap>0?"Jos et ehdi, tarkista myös seuraava vuoro.":"Etsi myöhempi vuoro. Jos tämä oli päivän viimeinen, varaudu jatkamaan autolla.";
+  }
 }
 if(clock) {
   clock.addEventListener("input",refreshClock);

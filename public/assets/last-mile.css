@@ -1,0 +1,43 @@
+.mile-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.15rem;align-items:center;margin:1.1rem 0}
+.mile-layout>div{min-width:0}
+.mile-layout .mile-figure{display:block;width:100%;margin:0 auto;max-width:29rem;min-width:0;padding:0;box-shadow:none;background:none;border:0}
+.mile-figure figcaption{font-size:.77rem;line-height:1.45;margin-top:.5rem;color:#43605a}
+.mile-figure nav.mile-map{display:block;position:relative;isolation:isolate;width:100%;padding:0;margin:0;aspect-ratio:1;border:1px solid #aac4b9;border-radius:1rem;background:#dcece9;container-type:inline-size}
+#c1-asemat .mile-map{aspect-ratio:14/15}
+.mile-map img,.mile-map svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;box-shadow:none;border:0;margin:0;padding:0;border-radius:inherit;pointer-events:none}
+.mile-map path{fill:none;stroke:#174c49;stroke-width:6;stroke-linecap:round}
+.mile-map circle{stroke:#fff;stroke-width:6;fill:#153f3c}
+.mile-map a,.mile-station{display:grid;align-items:center;justify-content:center;position:absolute;top:var(--y);left:var(--x);transform:translate(-50%,-50%);z-index:1;min-height:44px;font:700 clamp(.81rem,4.35cqw,1rem)/1.18 system-ui;color:#113f3d;text-decoration:none;text-align:center;white-space:nowrap;letter-spacing:-.02em}
+.mile-map a span,.mile-station{border:1px solid #3b7165;background:#fffefa;padding:.6em .65em;box-shadow:0 2px 6px #18382e30;border-radius:.72em}
+.mile-map a:hover span,.mile-map a:focus-visible span{background:#ffdfae}
+.mile-map a[aria-current=true] span{color:white;background:#103f43;border-color:#103f43;box-shadow:0 0 0 2px #fff,0 2px 8px #18382e55}
+.mile-map a[aria-current=true]+svg path{stroke:#a33810;stroke-width:9}
+.mile-map a[aria-current=true]+svg circle{stroke-width:7;fill:#bc4818;r:22}
+.mile-station{--x:30%;--y:31%;background:#ffedc8;color:#593817;border-color:#895520;min-height:0;font-size:clamp(.72rem,3.8cqw,.91rem)}
+.mile-map .mile-terminal path{stroke:#743815;stroke-dasharray:12 7}
+.mile-map .mile-terminal circle{fill:#743815}
+.mile-map a:focus-visible{outline:3px solid #983c14;outline-offset:3px;border-radius:.68rem}
+.mile-layout,.mile-map,.mile-map a,.mile-layout article{scroll-margin-top:6rem}
+#rail-child:not([hidden]){display:block;color:#124c45;background:#e6f1e9;border:1px solid #34796e;font:650 1rem/1.35 system-ui;border-radius:.65rem;min-height:44px;cursor:pointer;margin:.35rem 0 1rem;padding:.65rem .9rem}
+#rail-child:hover{background:#d3e8dd}
+#rail-child[hidden]{display:none}
+#c1-asemat article{padding:1rem 1.15rem;background:#e6f1e9;border-radius:1rem;border-top:4px solid #22665e}
+#c1-asemat article h3{margin-top:0}
+#c1-asemat article p{margin:.65rem 0}
+#c1-asemat article[hidden],.mile-request[hidden],.mile-limit[hidden],.mile-alert[hidden],#early-link[hidden]{display:none}
+.mile-request h4{font-size:1.1rem;margin:1.1rem 0 .45rem}
+.mile-request button{font:650 1rem/1.3 system-ui;border:1px solid #15554c;color:white;background:#15554c;border-radius:.6rem;min-height:44px;padding:.7rem 1rem;cursor:pointer}
+.mile-request [data-request]{background:#fffaf0;color:#163f3d;border:1px solid #c9cabb;border-radius:.7rem;padding:1rem}
+#rail-chosen{font-weight:650}
+#fare-limit,#ride-limit,.air-timing + .mile-alert{color:#59341a;background:#fff1d7;border-left:4px solid #bd5a25;border-radius:.5rem;padding:.9rem 1rem;margin:1rem 0;line-height:1.5;font-size:1rem;font-variant-numeric:tabular-nums}
+#area-rides,#suora-kyyti,#fare-inputs,#ride-early{scroll-margin-top:6rem}
+@container(max-width:245px){
+ .mile-map a{font-size:.75rem}
+ .mile-map a span{padding:.51em .35em}
+}
+@media(max-width:700px){
+ .mile-layout{gap:.4rem}
+ .mile-request .ride-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #maaranpaa article p,.ride-plan p{line-height:1.5}
+ .ride-party button{padding:.55rem .62rem}
+}

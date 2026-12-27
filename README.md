@@ -20,6 +20,12 @@ Hiihtolomaoppaan hotellit ja lähteet ovat tiedostossa `scripts/fuengirola-pools
 
 Aja `python scripts/check-ski.py` ja `python scripts/check-ski.py --webkit` sekä julkaisun jälkeen samat komennot lisävalitsimella `--live`. Testit estävät mittauspyynnöt ja ulkoiset siirtymät. Komento `python scripts/check-discovery.py` tarkistaa sivukartat, ensisijaiset osoitteet ja staattiset sisältölinkit etusivulta. Valitsin `--live` lukee tuotannon. Tulos kertoo, mitä reittiä sivulle pääsee. Tarkista erikseen Search Consolesta indeksointi, Googlen valitsema osoite ja viimeisin lukukerta.
 
+### Kentältä majoitukseen
+
+Torreviejan aluekartta ja Fuengirolan asemakartta syntyvät tiedostossa `scripts/last-mile.mjs`. Tarkista lippuhintojen muuttuessa myös oppaiden tekstit, hakukuvaukset, esimerkit ja laskureiden oletushinnat. Laskuri vertaa koko seurueen lippuja edullisimpaan näytettyyn suoraan kyytiin. Oma tarjous korvaa ennakkokyydin arvion. Suurin lisäkustannus ennen tasahintaa lasketaan sentteinä.
+
+Aja `python scripts/check-last-mile.py` ja `python scripts/check-last-mile.py --webkit` sekä julkaisun jälkeen molemmat valitsimella `--live`. Testit tarkistavat muun muassa karttojen kosketuskohteet, perhehinnat, keskiyön ylittävät matkat ja hintapyynnön. Testiselain pysäyttää kumppanilinkkien siirtymät ja mittauspyynnöt.
+
 ## Rakenne
 
 - `public/` — julkaistava sivusto: HTML-sivut, CSS, paikalliset kuvat, favicon, selainpuolen budjettilaskuri, `robots.txt` ja `sitemap.xml`.

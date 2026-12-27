@@ -1,13 +1,45 @@
+import { limitText, setupBags } from "./last-mile.mjs";
 import { cents, compare, leaveAt } from "./airport-routes.mjs";
 
 const el = key => document.getElementById("ride-"+key);
 const euro = new Intl.NumberFormat("fi-FI",{style:"currency",currency:"EUR"});
 const money = n => euro.format(n/100);
 const form=el("form");
+const limit=el("limit");
+const stations=[...document.querySelectorAll("#c1-asemat [data-station]")];
+const buttons=[...document.querySelectorAll("#c1-asemat nav a")];
+let current;
+
+function chooseStation(index){
+  const stop=stations[index];
+  if(current!==stop){
+    // A hotel, price and transfer on one leg must never be assumed for another.
+    el("ticket").value=el("group").checked?"":stop.dataset.price;
+    el("onward").value="";
+    el("quote").value="";
+    el("walk").value="";
+    el("time").value="";
+    el("early").dispatchEvent(new Event("input",{bubbles:true}));
+    current=stop;
+  }
+  stations.forEach(s=>s.hidden=s!==stop);
+  buttons.forEach((b,i)=>b.setAttribute("aria-current",String(i===index)));
+  const station=stop.dataset.station;
+  const summary=document.getElementById("rail-chosen");
+  summary.textContent="Aeropuerto → "+station+" · Kertalipun arvio "+stop.dataset.price+" €.";
+  summary.hidden=false;
+  el("early").querySelector("summary").textContent="Aamulento · "+station+" – milloin lähden?";
+  render();
+}
 
 function render() {
   const people=Number(el("people").value);
   const total=el("total"), delta=el("delta");
+  const child=document.getElementById("rail-child");
+  if(child&&current){
+    child.hidden=people!==4||!el("group").checked;
+    child.textContent="Kaksi aikuista ja kaksi alle 6-vuotiasta? Käytä kahden aikuisen hintaa "+money(2*cents(current.dataset.price));
+  }
   const [ticket,onward,quote]=["ticket","onward","quote"].map(key=>{
     const field=el(key);
     const value=cents(field.value);
@@ -15,6 +47,7 @@ function render() {
     return value;
   });
   delta.textContent="";
+  if(limit)limit.hidden=true;
   if(form.querySelector('[aria-invalid="true"]')){
     total.textContent="Tarkista hinnat. Käytä enintään kahta desimaalia. Vain matka asemalta voi maksaa 0 €.";
     return;
@@ -24,6 +57,10 @@ function render() {
     return;
   }
   const [cost]=compare(people,ticket,onward??0,[],el("group").checked);
+  if(limit&&quote!==null){
+    limit.textContent=limitText(compare(people,ticket,0,[],el("group").checked)[0],quote,"Oma tarjous");
+    limit.hidden=false;
+  }
   if(onward===null){
     total.textContent="Pelkkien lippujen hinta on "+money(cost)+".";
     delta.textContent="Lisää vielä matka asemalta. Jos kävelet, merkitse 0.";
@@ -43,12 +80,38 @@ if(form){
     }
     if(target===el("group")){
       el("label").textContent=target.checked?"Liput yhteensä (€)":"Lippu / henkilö (€)";
-      el("ticket").value="";
+      el("ticket").value=target.checked?"":current?.dataset.price??"";
     }
     render();
   });
   render();
   form.hidden=false;
+  if(stations.length){
+    setupBags("ride");
+    document.getElementById("rail-child").addEventListener("click",()=>{
+      el("ticket").value=(2*cents(current.dataset.price)/100).toFixed(2).replace(".",",");
+      render();
+    });
+    const restore=()=>{
+      const i=buttons.findIndex(b=>b.hash===location.hash);
+      if(i>=0||!current)chooseStation(i<0?stations.length-1:i);
+      if(location.hash==="#ride-early")el("early").open=true;
+    };
+    buttons.forEach((button,index)=>button.addEventListener("click",event=>{
+      if(event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+      event.preventDefault();
+      chooseStation(index);
+      history.replaceState(history.state,"",button.hash);
+    }));
+    restore();
+    document.getElementById("early-link").hidden=false;
+    function followAnchor(){
+      restore();
+      if(buttons.some(b=>b.hash===location.hash))document.getElementById("c1-asemat").scrollIntoView();
+    }
+    window.addEventListener("hashchange",followAnchor);
+    window.addEventListener("pageshow",e=>{if(!e.persisted)followAnchor();render()});
+  }
 }
 for(const row of document.querySelectorAll("[data-party]")){
   const field=key=>document.getElementById(row.dataset.party+"-"+key);

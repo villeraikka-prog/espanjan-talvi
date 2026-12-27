@@ -16,7 +16,7 @@ export function airportActions(slug, doorId) {
     return guideActions([["kuljetuslaskuri","Laske matkan hinta"],["bussi-lyhyesti","Bussipysäkki"],["paluumatka","Paluu kentälle"]]);
   }
   if (slug==="malagan-lentokentalta-fuengirolaan") {
-    return guideActions([["asemalle","Reitti junalle"],["ehdinko","Viimeinen juna"],["paluu","Paluu kentälle"]]);
+    return guideActions([["jaamispaikka","Asemat ja hinnat"],["ehdinko","Viimeinen juna"],["paluu","Paluu kentälle"]]);
   }
   const train = slug==="malagan-lentokentalta-keskustaan";
   return guideActions([["lahto",train?"Asema ja liput":"Pysäkki ja liput"],
