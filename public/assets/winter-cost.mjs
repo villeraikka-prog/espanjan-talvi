@@ -1,3 +1,6 @@
+import { paymentTable } from "./winter-pay.mjs";
+import { validPair, sourceText } from "./winter-handoff.mjs";
+import { trips } from "./trip-data.mjs";
 // Amounts are cents. A refundable deposit ties up cash but is not an expense.
 const divide = (amount,n) => Math.sign(amount) * Math.round(Math.abs(amount) / n);
 export function winterCost({months, people, monthly, once, deposit, fixed, saved, rate}) {
@@ -23,7 +26,7 @@ const names = {
   "stay-months":"Kesto", rent:"Vuokra / kk", utilities:"Sähkö, vesi ja lämmitys / kk",
   internet:"Internet ja puhelin / kk", deposit:"Palautettava vakuus", "oneoff-other":"Muut kertakulut",
   food:"Ruoka ja ostokset / kk", transport:"Liikkuminen / kk", "monthly-other":"Muut menot / kk",
-  travel:"Matkat", insurance:"Vakuutus",
+  travel:"Matkat", airport:"Kenttäkyydit meno–paluu", insurance:"Vakuutus",
 };
 function node(tag, text, cls) {
   const el = document.createElement(tag);
@@ -35,7 +38,18 @@ function node(tag, text, cls) {
 export function mountWinter(form, amounts) {
   const two = id("winter-two"), box = id("winter-fields"), summary = id("winter-summary");
   const fixed = id("home-fixed"), saved = id("home-saved");
-  let sources = "";
+  let sources = "", pair = null;
+  const context=id("winter-context");
+  const town=i=>trips.find(t=>t.id===pair.pair[i].id).name;
+  function setPair(data){
+    pair=validPair(data)?data:null;
+    context.replaceChildren();
+    context.hidden=!pair;
+    if(pair)context.append(node("strong","Talvikohteiden vertailusta"),node("p",sourceText(pair)),
+      node("p","Tarkista matkustajamäärä ja lisää koko seurueen kulut. Muokkaa A:n lukuja alla ja B:n lukuja lomakkeen lopussa."+
+        (["local","airport"].some(k=>pair.pair[0][k]!==null&&pair.pair[1][k]===null)?
+          " Jos annoit matkakulun vain A:lle, merkitsimme B:lle 0 €. Tarkista hinta ennen vertailua.":"")));
+  }
   const overrides = [];
   for (const [name, title] of Object.entries(names)) {
     const label = node("label",title);
@@ -66,13 +80,14 @@ export function mountWinter(form, amounts) {
   }
   function clearAlt() {
     sources = "";
+    setPair(null);
     two.checked = false;
     for (const name of Object.keys(names)) id("alt-" + name).value = "";
     sync();
   }
   form.addEventListener("input",sync);
   form.addEventListener("change",sync);
-  form.addEventListener("reset", () => { sources = ""; setTimeout(sync,0); });
+  form.addEventListener("reset", () => { sources = ""; setPair(null); setTimeout(sync,0); });
   sync();
 
   const fields = [...form.querySelectorAll("input,select")].filter(f => f.id && f !== two);
@@ -90,12 +105,22 @@ export function mountWinter(form, amounts) {
   id("winter-load").onclick = () => {
     try {
       const data = JSON.parse(localStorage.getItem(key));
+      // Older local plans included transfers in other charges.
+      if(data && typeof data==="object"){
+        data.airport ??= "";
+        data["alt-airport"] ??= "";
+      }
       if (!data || typeof data.two !== "boolean" || fields.some(f => typeof data[f.id] !== "string"
         || !/^(?:\d+(?:[.,]\d{1,2})?)?$/.test(data[f.id])
         || (f.options && ![...f.options].some(o => o.value === data[f.id])))) throw new Error();
       if (fields.some(f => f.value !== f.defaultValue && !f.options && filled(f)) && !confirm("Korvataanko lomakkeen luvut tallennetulla laskelmalla?")) return;
       sources = /^[ABC]{2}$/.test(data.sources ?? "") ? data.sources : "";
       two.checked = data.two;
+      setPair(data.origin);
+      if(pair){
+        id("stay-city").value=pair.pair[0].id;
+        id("stay-city").dispatchEvent(new Event("change"));
+      }
       for (const field of fields) {
         field.value = data[field.id];
         field.setCustomValidity("");
@@ -117,12 +142,32 @@ export function mountWinter(form, amounts) {
     });
     const [a,b] = plans;
     const home = filled(fixed), compare = filled(saved);
-    const partial = amounts.some(f => !filled(f));
+    const partial = amounts.some(f => f.id!=="airport"&&!filled(f));
+    const labels=plans.map((p,i)=>(b?(i?"B":"A"):"Talvi")+(pair?" · "+town(i):""));
     summary.replaceChildren();
     const title = node("h2",b ? "Kaksi talvisuunnitelmaa" : "Talven todellinen hinta");
     summary.append(title);
+    if(pair){
+      summary.append(node("p",labels.join("  /  "),"winter-towns"));
+      const indexNames=plans.flatMap((p,i)=>{
+        const source=pair.pair[i];
+        const field=i&&filled(id("alt-rent"))?id("alt-rent"):id("rent");
+        return !source.custom && cents(field)===source.rent ? [town(i)] : [];
+      });
+      if(indexNames.length)summary.append(node("p",indexNames.join(" ja ")+" · Vuokra perustuu pitkäaikaisten asuntojen ilmoitusindeksiin (9/2026). Tarkista kalustetun talviasunnon hinta omalle ajallesi."));
+    }
     if (b && sources) summary.append(node("p",`Alkuperäiset tarjoukset · A on asunto ${sources[0]}, B on asunto ${sources[1]}.`));
-    if (partial) summary.append(node("p","Osittainen arvio. Tarkista tyhjät kulut ennen kuin vertaat hintoja."));
+    if(partial){
+      const missing=amounts.filter(f=>f.id!=="airport"&&!filled(f));
+      const warning=node("div","","winter-missing");
+      warning.append(node("strong",(b?"A · ":"")+"Osittainen arvio · täydennä puuttuvat kulut"));
+      for(const field of missing){
+        const link=node("a",names[field.id].split(" /")[0]);
+        link.href="#"+field.id;
+        warning.append(link);
+      }
+      summary.append(warning);
+    }
     if (compare && !home) summary.append(node("p","Suomessa jatkuvat kulut puuttuvat. Lisää ne, jotta näet koko rahantarpeen."));
     if (!compare) summary.append(node("p","Näet eron Suomeen, kun täytät kotona säästyvät menot. Jos säästöä ei tule, merkitse 0."));
     if (b && (compare || a.months === b.months)) {
@@ -163,10 +208,11 @@ export function mountWinter(form, amounts) {
     row("Puskuri matkan kuluihin",p=>money(p.reserve));
     row(home ? "Budjetti Suomen menoineen" : "Matkabudjetti",p=>money(p.budget),"winter-head");
     row("Palautettava vakuus",p=>money(p.deposit));
-    row("Alussa tarvittava raha",p=>money(p.upfront));
+
     summary.append(table);
     if (compare) summary.append(node("p","Miinusmerkkinen ero tarkoittaa säästöä. Vertailu ei sisällä puskuria eikä vakuutta."));
-    summary.append(node("p","Alussa tarvitset ensimmäisen kuukauden menot, kertakulut ja vakuuden. Arvio sisältää myös ilmoittamasi Suomen menot ensimmäiseltä kuukaudelta. Tarkista maksupäivät tarjouksesta."));
+    const rents=plans.map((_,i)=>cents(i&&filled(id("alt-rent"))?id("alt-rent"):id("rent")));
+    summary.append(paymentTable(plans,rents,labels,home,money));
     const sensitivity = node("div","","winter-shift");
     sensitivity.append(node("h3","Entä jos sähkö tai vuokra kallistuu?"));
     const output = node("p","");
@@ -193,7 +239,7 @@ export function mountWinter(form, amounts) {
     save.onclick = () => {
       try {
         if (localStorage.getItem(key) && !confirm("Korvataanko aiempi tallennus?")) return;
-        const data = {two:two.checked,sources:two.checked ? sources : ""};
+        const data = {two:two.checked,sources:two.checked ? sources : "",origin:pair};
         for (const field of fields) data[field.id] = !two.checked && field.id.startsWith("alt-") ? "" : field.value.trim();
         localStorage.setItem(key,JSON.stringify(data));
         restore.hidden = false;
@@ -201,11 +247,12 @@ export function mountWinter(form, amounts) {
       } catch { status.textContent = fail; }
     };
     summary.append(save,print,status,node("small","Laskurin nollaus ei poista tallennettua budjettia. Jos muutkin käyttävät samaa selainprofiilia, älä tallenna lukuja tähän selaimeen."));
-    id("budget-result").querySelector(".eyebrow").textContent = (b ? "A · " : "") + "Matkan erittely ilman Suomen menoja";
+    id("budget-result").querySelector(".winter-detail summary").textContent = (b ? "A · " : "") + "Matkan erittely ilman Suomen menoja";
+    return {plans,rents,labels,origin:pair};
   }
   function trackOffers(offers) {
     const letters = offers.map(o => o.letter).join("");
     sources = /^[ABC]{2}$/.test(letters) ? letters : "";
   }
-  return {sync, clearAlt, trackOffers, render, inputs:[fixed,saved,...overrides]};
+  return {sync, clearAlt, setPair, trackOffers, render, inputs:[fixed,saved,...overrides]};
 }

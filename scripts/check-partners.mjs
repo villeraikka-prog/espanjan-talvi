@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {extraLinks} from "./extra-links.mjs";
 import {links} from "./partner-urls.mjs";
 import {trips} from "../public/assets/trip-data.mjs";
+import {winterStay} from "../public/assets/winter-stay.mjs";
+import {defaults as winterDefaults} from "../public/assets/winter-pair.mjs";
 import {cityOffers} from "../public/assets/directory-choices.mjs";
 const read = file=>readFileSync(new URL("../"+file,import.meta.url),"utf8").replaceAll("\r","");
 const pages = {"/budjetti/":["Interhome","Expedia"]};
@@ -27,13 +29,16 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
   // Pair searches are built on demand. Check each option with the same rules as static offers.
   const html = read("public"+page+"index.html") + (page==="/kohteet/"
     ? "<h3>Kahden lomakohteen majoitus</h3>"+trips.map(t=>cityOffers(t.id)).join("") : "");
+  const extra=page==="/talvehtiminen-espanjassa/" ? trips.filter(t=>!winterDefaults.includes(t.id)).map(t=>"<h3>"+t.name+"</h3>"+winterStay(t.id)).join("") : "";
+  const placements=html+extra;
   for (const [,key] of html.matchAll(/<a data-next="([^"]+)"/g)) {
-    if(key==="ski-pools") register(page,"internal",key,"Fuengirolan hotellit","allasvertailu");
+    if(key==="talvibudjetti") register(page,"internal",key,"Talvikohteiden vertailu","talvibudjetti");
+    else if(key==="ski-pools") register(page,"internal",key,"Fuengirolan hotellit","allasvertailu");
     else if(key==="ski-ride") register(page,"internal",key,"Fuengirolan majoitus","kuljetus");
     else if(/^ski-budget-[AB]$/.test(key)) register(page,"internal",key,"Fuengirolan majoitus","lomabudjetti");
     else register(page,"internal",key,"lomaviikko", {kentta:"kuljetus",alue:"majoitus",retki:"matkavinkki",kohde:"nähtävyys",dyynit:"päiväretki"}[key]);
   }
-  for (const match of html.matchAll(/<a\b([^>]*rel="sponsored"[^>]*)>([\s\S]*?)<\/a>/g)) {
+  for (const match of placements.matchAll(/<a\b([^>]*rel="sponsored"[^>]*)>([\s\S]*?)<\/a>/g)) {
     const [,attrs,content] = match;
     const href = attrs.match(/href="([^"]+)"/)[1].replaceAll("&amp;","&");
     const partner = content.match(/Interhome|Expedia|Tiqets|Kiwitaxi|Radical Storage|EconomyBookings|Campcation|Peruutetut Lennot|Auto Europe|BikesBooking|WeGoTrip|Kiwi\.com/)?.[0];
@@ -78,7 +83,7 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
       if (partner==="EconomyBookings") assert.match(dest,/^https:\/\/www\.economybookings\.com\/car-rental\/europe\/spain-mainland(\/[a-z-]+|\/alicante\/alc|\/valencia\/vlc|\/almeria\/lei|\/malaga\/agp)?$/);
     }
     const slot = q.get("sub_id") || q.get("sid") || q.get("r") || "link";
-    const headings = html.slice(0,match.index).matchAll(/<h[123]\b[^>]*>([\s\S]*?)<\/h[123]>/g);
+    const headings = placements.slice(0,match.index).matchAll(/<h[123]\b[^>]*>([\s\S]*?)<\/h[123]>/g);
     const section = [...headings].at(-1)?.[1].replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
     register(page,partner,slot,section);
     rows.push({page,partner,dest,slot,section,category:categories[partner]});

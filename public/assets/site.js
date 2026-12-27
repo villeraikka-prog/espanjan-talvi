@@ -157,14 +157,17 @@ if ("ResizeObserver" in window) {
   }
 }
 for (const [formId, resultId, label] of [
-  ["budget-form","budget-result","Katso talven kustannukset"],
+  ["budget-form","budget-result","Laske talven kulut"],
   ["air-form","air-results","Vertaa kuljetusten hintoja"]
 ]) {
   const form = document.getElementById(formId);
   const target = document.getElementById(resultId);
   if (!form || !target || form.querySelector('a[href="#'+resultId+'"]')) continue;
-  const jump = document.createElement("a");
-  jump.href = "#"+resultId;
+  const jump = document.createElement(formId==="budget-form"?"button":"a");
+  if (formId==="budget-form") {
+    jump.type="button";
+    jump.onclick=()=>form.requestSubmit();
+  } else jump.href = "#"+resultId;
   jump.className = "result-hop";
   jump.textContent = label;
   target.tabIndex = -1;

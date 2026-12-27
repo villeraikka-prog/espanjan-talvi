@@ -42,3 +42,24 @@
   .ws-period { grid-template-columns:1fr 1fr }
   .ws-period label:first-child { grid-column:1/-1 }
 }
+
+.ws-go{display:flex;justify-content:space-between;align-items:center;gap:1.2rem;flex-wrap:wrap;background:linear-gradient(125deg,#0b3640,#0e5453);border-radius:1rem;padding:clamp(1rem,3vw,1.6rem);margin:1rem 0;color:#fff}
+.ws-go>div{flex:1 1 24rem}
+.ws-go h3{color:#ffe0a6;margin:0 0 .5rem;line-height:1.15}
+.ws .ws-go p{color:#fff;margin:0;line-height:1.48}
+.ws .ws-go a:not([hidden]){display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:#ffdd9e;color:#0b3541;border-radius:.6rem;padding:.7rem 1rem;font-weight:700;text-decoration:none;line-height:1.4}
+.ws .ws-go a[hidden]{display:none}
+.ws .ws-go a:hover{background:#ffefcf;text-decoration:underline}
+.ws .ws-stay{border-top:1px solid #cedeD5;margin-top:1rem}
+.ws-stay a{display:block;background:#e6f1ec;border-radius:.65rem;line-height:1.35;padding:.8rem 1rem;font-weight:650;text-decoration:none}
+.ws-stay a:hover{text-decoration:underline}
+.ws-stay a small{display:block;font-size:.88rem;font-weight:500;margin-bottom:.3rem}
+.ws .ws-stay p{margin:.8rem 0;font-size:.97rem}
+#ws-error,#talvikohteet{scroll-margin-top:6rem}
+.ws form summary{min-height:44px}
+.ws article{min-width:0;overflow-wrap:anywhere}
+@media(max-width:540px){
+ .ws .ws-go a:not([hidden]){width:100%}
+ .ws :is(input,select){font-size:1rem}
+ .ws th:first-child{width:32%}
+}

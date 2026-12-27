@@ -1,11 +1,13 @@
 import { hotelSearch } from "./hotel-search.mjs";
 import { staySearch } from "./stay-search.mjs";
+import { mountQuick } from "./winter-quick.mjs";
+import { receivePair } from "./winter-handoff.mjs";
 import { mountWinter } from "./winter-cost.mjs";
 import { trips } from "./trip-data.mjs";
 import { transferKey, validTransfer } from "./offers.mjs";
 
 const MONTHLY_KEYS = new Set(["rent", "utilities", "internet", "food", "transport", "monthlyOther"]);
-const ONE_OFF_KEYS = new Set(["travel", "insurance", "other"]);
+const ONE_OFF_KEYS = new Set(["travel", "insurance", "airport", "other"]);
 
 function validCostMap(values, label) {
   if (!values || typeof values !== "object" || Array.isArray(values)) {
@@ -121,10 +123,10 @@ if (typeof document !== "undefined") {
         links.append(a);
       }
       if (area) link("/kohteet/" + area.id + "/#majoitusalueet", area.name + " – vertaile alueita");
-      if (hotel) link(hotel.href, "Mainoslinkki · Expedia · " + hotel.label, true);
       if (stay) link(stay.href, "Mainoslinkki · Interhome · " + stay.label, true);
+      if (hotel) link(hotel.href, "Mainoslinkki · Expedia · " + hotel.label, true);
       byId("stay-note").textContent = hotel && stay
-        ? "Haut avautuvat uusiin välilehtiin. Valitse samat päivät ja sama määrä matkustajia. Vertaa koko jakson hintaa, myös loppusiivousta ja muita pakollisia maksuja."
+        ? "Tarkista loma-asunnon saatavuus koko ajalle ja pyydä hinta siivouksineen. Jos käyt katsomassa asuntoa, voit etsiä hotellin ensimmäisiksi öiksi. Haut avautuvat uuteen välilehteen."
         : hotel
         ? "Hotellihaku avautuu uuteen välilehteen. Vertaa ensimmäisiä öitä tai lyhyttä lomaa. Pyydä koko talvesta erillinen kuukausitarjous ennen laskemista."
         : "Pyydä kalustetusta asunnosta kirjallinen hinta koko ajalle. Tarkista erikseen lämmitys, loppusiivous ja vakuus.";
@@ -136,20 +138,45 @@ if (typeof document !== "undefined") {
     showLinks();
     const prompt = byId("replace-sample");
     const winter = mountWinter(form,amounts);
-    const demo = byId("winter-demo");
-    demo.hidden = false;
-    demo.onclick = () => {
-      if ([...amounts, ...winter.inputs,deposit,limit].some(hasAmount) && !confirm("Korvataanko laskurin tiedot kolmen kuukauden esimerkillä?")) return;
+    const replacing=()=>[...amounts,...winter.inputs,deposit,limit].some(hasAmount)||byId("winter-two").checked||byId("contingency").value!=="0";
+    const setEuro=(name,value)=>byId(name).value=value===null?"":String(value/100).replace(".",",");
+    mountQuick(({values,cost})=>{
+      if(replacing()&&!confirm("Korvataanko laskurin tiedot pika-arvion luvuilla? Tallennettu laskelma säilyy."))return;
       form.reset();
       winter.clearAlt();
-      byId("home-fixed").value = "700";
-      byId("home-saved").value = "600";
-      applySample(byId("budget-example").closest("article"));
-    };
+      byId("stay-months").value=String(cost.months);
+      byId("travellers").value=String(cost.people);
+      for(const [name,value] of Object.entries(values))setEuro(name,value);
+      byId("airport").value="0";
+      winter.sync();
+      form.requestSubmit();
+    });
+    receivePair(data=>{
+      if(replacing()&&!confirm("Aloitetaanko uusi laskelma kahdelle talvikohteelle? Tallennettu laskelma säilyy."))return false;
+      form.reset();
+      winter.clearAlt();
+      byId("winter-two").checked=true;
+      byId("stay-months").value=String(data.months);
+      data.pair.forEach((p,i)=>{
+        const prefix=i?"alt-":"";
+        setEuro(prefix+"rent",p.rent);
+        for(const [name,k] of [["transport","local"],["airport","airport"]]){
+          const value=p[k]===null&&i===1&&data.pair[0][k]!==null?0:p[k];
+          setEuro(prefix+name,value);
+        }
+      });
+      winter.setPair(data);
+      city.value=data.pair[0].id;
+      showLinks();
+      winter.sync();
+      return true;
+    });
     let pending;
     function applySample(card) {
       prompt.hidden = true;
       winter.trackOffers([]);
+      winter.setPair(null);
+      byId("airport").value="0";
       byId("stay-months").value = card.dataset.months;
       byId("travellers").value = card.dataset.people;
       for (const row of card.querySelectorAll("[data-field]")) {
@@ -181,33 +208,46 @@ if (typeof document !== "undefined") {
       const valid = !hasAmount(input) || (/^[0-9]+(?:[.,][0-9]{1,2})?$/.test(input.value.trim()) && readValue(input) <= 10000000);
       input.setCustomValidity(valid ? "" : "Anna summa väliltä 0–10 000 000 € enintään kahden desimaalin tarkkuudella. Esimerkiksi 850,50.");
     };
-    function showOffer(totals, monthly, oneOff) {
-      const current = monthly.rent;
-      finder.hidden = false;
-      price.value = "";
-      price.setCustomValidity("");
-      difference.textContent = "";
-      const compare = byId("winter-two").checked;
-      byId("stay-term").textContent = (compare ? "Vaihtoehto A · " : "") + totals.months + " kk · " +
-        (hasAmount(rent) ? "Vuokra nyt " + money.format(current) + "/kk" : "Vuokra puuttuu");
-      price.oninput = () => {
-        validateAmount(price);
-        difference.textContent = "";
-        if (!price.validity.valid) return;
-        const next = calculateBudget({
-          months: totals.months, travellers: totals.travellers, contingencyPercent: totals.contingencyPercent,
-          monthly: { ...monthly, rent: readValue(price) }, oneOff
-        }).total;
-        const delta = Math.round(next*100) - Math.round(totals.total*100);
-        difference.textContent = "Matka ilman Suomen menoja " + money.format(next) +
-          (delta ? " eli " + money.format(Math.abs(delta)/100) + (delta < 0 ? " vähemmän." : " enemmän.") : ". Hinta pysyy samana.") +
-          (compare && !hasAmount(byId("alt-rent")) ? " Myös B käyttää tätä vuokraa." : "");
-      };
+    const stayPlan=byId("stay-plan");
+    function showOffer({plans,rents,labels,origin}) {
+      finder.hidden=false;
+      const previous=stayPlan.value;
+      stayPlan.replaceChildren(...labels.map((label,i)=>new Option(label,String(i))));
+      stayPlan.value=plans[previous]?previous:"0";
+      stayPlan.closest("div").hidden=plans.length===1;
+      function choose(){
+        price.value="";
+        price.setCustomValidity("");
+        difference.textContent="";
+        const i=Number(stayPlan.value);
+        const plan=plans[i];
+        if(origin){
+          city.value=origin.pair[i].id;
+          showLinks();
+        }
+        const provided=i===1&&hasAmount(byId("alt-rent"))||hasAmount(rent);
+        byId("stay-term").textContent=labels[i]+" · "+plan.months+" kk · "+
+          (provided?"Vuokra nyt "+money.format(rents[i]/100)+"/kk":"Vuokra puuttuu");
+        price.oninput=()=>{
+          validateAmount(price);
+          difference.textContent="";
+          if(!hasAmount(price)||!price.validity.valid)return;
+          const trip=plan.trip+(Math.round(readValue(price)*100)-rents[i])*plan.months;
+          const next=trip+Math.round(trip*readValue(byId("contingency"))/100);
+          const delta=next-plan.trip-plan.reserve;
+          difference.textContent="Matka puskureineen ilman Suomen menoja "+money.format(next/100)+
+            (delta?" eli "+money.format(Math.abs(delta)/100)+(delta<0?" vähemmän.":" enemmän."):". Hinta pysyy samana.")+
+            (plans.length===2&&!i&&!hasAmount(byId("alt-rent"))?" Myös B käyttää tätä vuokraa.":"");
+        };
+      }
+      stayPlan.onchange=choose;
+      choose();
     }
-    finder.onsubmit = event => {
+    finder.onsubmit=event=>{
       event.preventDefault();
-      rent.value = price.value.trim();
-      rent.dispatchEvent(new Event("input", { bubbles:true }));
+      const field=stayPlan.value==="1"?byId("alt-rent"):rent;
+      field.value=price.value.trim();
+      field.dispatchEvent(new Event("input",{bubbles:true}));
       form.requestSubmit();
     };
     function invalidate(event) {
@@ -228,16 +268,17 @@ if (typeof document !== "undefined") {
       notice.textContent = "";
       [...amounts,limit,deposit,...winter.inputs].forEach(validateAmount);
       if (!form.reportValidity()) return;
-      const missing = amounts.filter(input => !hasAmount(input));
-      if (missing.length === amounts.length) {
+      const requiredCosts=amounts.filter(f=>f.id!=="airport");
+      const missing = requiredCosts.filter(input=>!hasAmount(input));
+      if (!amounts.some(hasAmount)) {
         error.textContent = "Anna ainakin yksi kulu ennen laskemista.";
         error.hidden = false;
         amounts[0].focus();
         return;
       }
       coverage.textContent = missing.length
-        ? `Osittainen arvio. Täytettyjä kulukenttiä ${amounts.length - missing.length}/${amounts.length}. Tyhjät kentät eivät kasvata summaa.`
-        : "Kaikki kuluerät on täytetty.";
+        ? `Osittainen arvio. Täytettyjä kulukenttiä ${requiredCosts.length - missing.length}/${requiredCosts.length}. Tyhjät kentät eivät kasvata summaa.`
+        : "Kaikki peruskulut on täytetty. Tarkista myös kenttäkyydit.";
 
       const monthly = {};
       const oneOff = {};
@@ -264,6 +305,7 @@ if (typeof document !== "undefined") {
         write("#per-traveller-result", totals.perTraveller);
         const plan = planRent(totals, monthly.rent, readValue(deposit), readValue(limit));
         byId("rent-plan").hidden = !hasAmount(limit);
+        byId("rent-plan").querySelector("h3").textContent=(byId("winter-two").checked?"A · ":"")+"Paljonko vuokraan jää?";
         byId("rent-room").textContent = plan.ceiling < 0
           ? "Muut kulut ylittävät budjetin jo ilman vuokraa."
           : `Vuokraan jää enintään ${money.format(plan.ceiling)}/kk.`;
@@ -275,11 +317,11 @@ if (typeof document !== "undefined") {
           " sisältää ensimmäisen kuukauden menot, kaikki kertakulut ja vakuuden (" + money.format(readValue(deposit)) +
           "). Puskuri ei sisälly summaan. Tarkista maksuaikataulu sopimuksesta.";
         byId("rent-change").textContent = `Jos vuokra nousee 100 €/kk, koko matkan budjetti kasvaa puskurin kanssa ${money.format(plan.extra)}.`;
-        byId("budget-result").querySelector("h2").textContent = hasAmount(rent) ? "Matkabudjetin erittely" : "Kulut ilman vuokraa";
-        winter.render();
-        showOffer(totals, monthly, oneOff);
+        result.querySelector(".winter-detail h2").textContent = hasAmount(rent) ? "Matkabudjetin erittely" : "Kulut ilman vuokraa";
+        showOffer(winter.render());
         result.hidden = false;
-        result.focus();
+        result.focus({preventScroll:true});
+        result.scrollIntoView({block:"start"});
       } catch {
         error.textContent = "Tarkista syöttämäsi luvut.";
         error.hidden = false;
@@ -351,6 +393,7 @@ if (typeof document !== "undefined") {
       finder.hidden = true;
       finder.reset();
       showLinks();
+      result.querySelector(".winter-detail").open=false;
       notice.textContent = "";
       [...amounts,limit,deposit,...winter.inputs].forEach(input => input.setCustomValidity(""));
       prompt.hidden = true;
@@ -358,5 +401,6 @@ if (typeof document !== "undefined") {
       error.hidden = true;
     });
     if (calculate) calculate.disabled = false;
+
   }
 }

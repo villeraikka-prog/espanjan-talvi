@@ -11,7 +11,7 @@ export function winterPair() {
   return `<section class="ws" id="talvikohteet" aria-labelledby="ws-title" data-airports='${JSON.stringify(airports)}'>
     <p class="eyebrow">Talviasunto · 1–6 kuukautta</p>
     <h2 id="ws-title">Missä Espanjassa kannattaa talvehtia?</h2>
-    <p>Alicantessa kävelet keskustasta kauppahalliin ja rannalle. Fuengirolasta pääset junalla Málagaan. Kumpi sopii omaan talveesi?</p>
+    <p>Halvempi vuokra ei aina tarkoita halvempaa talvea. Jos toinen asunto maksaa 80 € vähemmän kuussa, mutta sieltä tarvitset taksia 100 € edestä enemmän, kolmen kuukauden säästö kääntyy 60 € lisäkuluksi.</p>
     <form hidden id="ws-form">
       <div class="ws-picks">
         ${defaults.map((id,i)=>pick("town"+i,"Kohde "+(i+1),towns.map(d=>[d.id,d.name]),id)).join("")}
@@ -22,7 +22,7 @@ export function winterPair() {
         ${pick("size","Pinta-ala",[25,30,35,40,45,50,55,60,65,70,75,80,90,100].map(n=>[n,n+" m²"]),50)}
       </div>
       <details>
-        <summary>Lisää omat vuokrat ja matkakulut</summary>
+        <summary>Lisää vuokrat, paikallismatkat ja kenttäkyydit</summary>
         <p>Syötä koko seurueen kulut euroina. Laske kuukauden matkoihin esimerkiksi bussiliput tai auton vuokra, polttoaine ja pysäköinti. Lisää kenttäkyydit vain kerran.</p>
         <div class="ws-picks">${defaults.map((id,i)=>`<fieldset><legend>${pair[i].town.name}</legend>
         ${field("rent"+i,"Vuokra €/kk","Indeksi")}
@@ -33,7 +33,7 @@ export function winterPair() {
       </details>
       <p role="alert" id="ws-error"></p>
     </form>
-    <p class="ws-note">Vuokra-arvio perustuu Idealistan ilmoitusindeksiin 9/2026. Kalustettu asunto voi maksaa enemmän. Lisää liikkumiskulut itse. Laskelma ei sisällä ruokaa, lentoja eikä asumisen lisäkuluja.</p>
+    <p class="ws-note">Vuokra-arvio perustuu Idealistan ilmoitusindeksiin 9/2026. Kalustettu asunto voi maksaa enemmän. Lisää liikkumiskulut itse. Taulukon yhteissummaan sisältyvät vain vuokra ja lisäämäsi matkat.</p>
     <div role="status" id="ws-status" class="ws-sr"></div><div id="ws-output">${results(pair,1,3,50,airports)}</div>
     <h3>Tarvitsetko talvella autoa?</h3>
     <p><strong>Ilman autoa</strong> kannattaa tarkistaa kauppamatka ovelta ovelle. <a href="/kohteet/almerimar/#satama-arki">Almerimarin satamassa</a> altaat voivat pidentää matkaa. <a href="/kohteet/los-alcazares/#rannat-kartalla">Los Alcázaresin kartalta</a> näet, miten rannalta pääsee kauppaan ja bussille. Varmista talven aukioloajat ja paluuvuorot.</p>

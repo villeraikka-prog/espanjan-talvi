@@ -20,6 +20,14 @@ Hiihtolomaoppaan hotellit ja lähteet ovat tiedostossa `scripts/fuengirola-pools
 
 Aja `python scripts/check-ski.py` ja `python scripts/check-ski.py --webkit` sekä julkaisun jälkeen samat komennot lisävalitsimella `--live`. Testit estävät mittauspyynnöt ja ulkoiset siirtymät. Komento `python scripts/check-discovery.py` tarkistaa sivukartat, ensisijaiset osoitteet ja staattiset sisältölinkit etusivulta. Valitsin `--live` lukee tuotannon. Tulos kertoo, mitä reittiä sivulle pääsee. Tarkista erikseen Search Consolesta indeksointi, Googlen valitsema osoite ja viimeisin lukukerta.
 
+### Talven kustannukset
+
+Talvikohteiden vertailusta voi siirtää kaksi kohdetta, vuokrat, paikallismatkat ja kenttäkyydit samalla välilehdellä budjettiin. `winter-handoff.mjs` tarkistaa tiedot, poistaa kertakäyttöisen siirron ja näyttää esikatselun ennen tuontia. Syötetyt hinnat eivät kuulu verkko-osoitteeseen eivätkä mittaustapahtumiin. Tallennettu laskelma säilyy vain käyttäjän valitessa tallennuksen.
+
+Pika-arvio käyttää sivun laskuesimerkkejä. Tarkista myös `winter-quick.mjs` muuttaessasi esimerkkihintoja. Kertamaksu ja kuukausivuokra vaikuttavat maksuaikatauluun. Palautettava vakuus kasvattaa alkusummaa, ja puskuri näytetään erikseen. Kohdekorteissa näkyy ensisijaisesti Interhomen loma-asuntohaku tai vaihtoehtoisesti Expedia ensimmäisille öille.
+
+Aja `node scripts/check-winter.mjs` ja `python scripts/check-winter.py` sekä selaintestit valitsimilla `--webkit` ja `--chrome` (paikallinen Edge). Lisää kullekin selaintestille `--live` julkaisun jälkeen. Testiselain pysäyttää mittauspyynnöt ja kumppanisivuille siirtymisen.
+
 ### Kentältä majoitukseen
 
 Torreviejan aluekartta ja Fuengirolan asemakartta syntyvät tiedostossa `scripts/last-mile.mjs`. Tarkista lippuhintojen muuttuessa myös oppaiden tekstit, hakukuvaukset, esimerkit ja laskureiden oletushinnat. Laskuri vertaa koko seurueen lippuja edullisimpaan näytettyyn suoraan kyytiin. Oma tarjous korvaa ennakkokyydin arvion. Suurin lisäkustannus ennen tasahintaa lasketaan sentteinä.

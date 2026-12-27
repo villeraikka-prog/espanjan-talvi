@@ -1,4 +1,5 @@
 import { towns, estimate, results } from "./winter-pair.mjs";
+import { winterKey } from "./winter-handoff.mjs";
 import { cents } from "./airport-routes.mjs";
 
 const form=document.getElementById("ws-form");
@@ -7,6 +8,7 @@ const get=id=>document.getElementById("ws-"+id);
 const output=get("output");
 const error=get("error");
 const fields=i=>["rent","local","transfer"].map(key=>get(key+i));
+let selection;
 function render(){
   const start=Number(get("start").value);
   const count=Number(get("count").value);
@@ -28,7 +30,14 @@ function render(){
   const same=pair[0].town===pair[1].town;
   error.textContent=same?"Valitse kaksi eri kohdetta.":invalid?"Tarkista omat hinnat. Anna 0–99 999,99 euroa ilman valuuttamerkkiä.":"";
   output.hidden=same||invalid;
-  if (!output.hidden) output.innerHTML=results(pair,start,count,size,airports);
+  selection=null;
+  if (!output.hidden){
+    output.innerHTML=results(pair,start,count,size,airports);
+    selection={months:count,pair:pair.map((p,i)=>({
+      id:p.town.id, custom:p.custom, rent:p.monthly, local:cents(get("local"+i).value), airport:cents(get("transfer"+i).value)
+    }))};
+    get("continue").hidden=false;
+  }
   get("status").textContent=output.hidden?"":output.querySelector("strong").textContent;
 }
 form.addEventListener("input",event=>{
@@ -39,3 +48,13 @@ form.addEventListener("reset",()=>setTimeout(render,0));
 form.addEventListener("submit",event=>event.preventDefault());
 render();
 form.hidden=false;
+output.addEventListener("click",event=>{
+  if(!event.target.closest("#ws-continue")||!selection||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  try {
+    sessionStorage.setItem(winterKey,JSON.stringify(selection));
+  }catch{
+    event.preventDefault();
+    get("error").textContent="Selain estää siirron. Voit avata budjettilaskurin alempana olevasta linkistä ja syöttää luvut käsin.";
+    get("error").scrollIntoView({block:"center"});
+  }
+});
