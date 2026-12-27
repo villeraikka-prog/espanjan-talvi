@@ -1,4 +1,5 @@
 import { links } from "./partner-urls.mjs";
+import { shuttleUrl } from "./javea-map.mjs";
 
 const coast = "https://www.comunitatvalenciana.com/es/alacant-alicante/xabia-javea/playas/";
 const beaches = [
@@ -28,15 +29,15 @@ export const plans = `<section class="ja-guide" id="kolme-paivaa"><h2>Kolme päi
 export const airports = `<section class="ja-guide" id="lentokentalta" aria-labelledby="ja-air"><p class="eyebrow">Alicante vai Valencia?</p><h2 id="ja-air">Miten pääsen lentokentältä Jáveaan?</h2>
 <p>Jos et vuokraa autoa, aloita Alicanten kenttäkuljetuksen pysäkeistä. Valenciasta tullessa katso ensin, miltä asemalta bussi lähtee. Lisää lentolipun hintaan myös viimeinen matka pysäkiltä asunnolle.</p>
 <div class="ja-grid ja-air">
-<article><h3>Alicante · ALC</h3><p><a href="https://www.beniconnect.com/en/shuttle-airport-transfer/alicante-airport-alc/javea/costa-shuttle-connect/">Beniconnectin Costa Connect</a> vie kentältä Jávean pysäkeille. Arenalissa yksi niistä on Katmandoo Playa del Arenal. Tarkista lähin pysäkki kartalta ennen varausta.</p>
-<p>Palvelu arvioi ajoajaksi noin tunnin. Lisäksi kentällä voi joutua odottamaan muita matkustajia, ja pysähdykset voivat pidentää matkaa.</p>
+<article><h3>Alicante · ALC</h3><p><a href="${shuttleUrl}">Beniconnectin Costa Connect</a> tarjoaa Jáveassa kahdeksan pysäkkivaihtoehtoa. <a href="#kenttapysakit">Katso pysäkit kartalta</a> ennen varausta. Jos yövyt satamassa, etsi nimellä Rotonda de los Delfines.</p>
+<p>Itse ajomatka kestää noin tunnin. Kentällä voit joutua odottamaan muita matkustajia. Jos tarvitset vielä taksin pysäkiltä, vertaa yhteishintaa suoraan kyytiin ovelle.</p>
 ${ad("","Kiwitaxi","Kyyti Alicanten kentältä majapaikkaan")}</article>
 <article><h3>Valencia · VLC</h3><p><a href="https://www.aena.es/es/valencia/como-llegar/metro.html">Metrolinjat 3 ja 5</a> vievät kentältä kaupunkiin. Tarkista <a href="https://www.alsa.es/es/ruta/valencia-javea">Alsan lipusta</a>, lähteekö bussisi linja-autoasemalta vai AVE-juna-asemalta. Ne ovat eri paikoissa.</p>
 <p>Esimerkiksi linja-autoaseman aamuvuorolla matka Jáveaan kestää noin kolme tuntia. Varaa erikseen aikaa kentältä asemalle ja vaihtoon.</p>
 ${ad("_vlc","Kiwitaxi","Kyyti Valencian kentältä majapaikkaan")}</article></div>
-<p class="small-note">Reitit ja esimerkkihinta tarkistettu 26.12.2026. Tarkista oman lentosi jatkoyhteys ennen lippujen ostamista. <a href="/artikkelit/costa-blanca/#kartta-javea-xabia-bussiasema">Xàbian bussiasema kartalla</a>.</p>
+<p class="small-note">Alicanten yhteiskuljetus tarkistettu 27.12.2026. Tarkista oman lentosi jatkoyhteys ennen lippujen ostamista. <a href="#javea-bussiasema">Xàbian bussiasema kartalla</a>.</p>
 <div class="ja-calc" id="kyytivertailu"><h3>Paljonko kyyti maksaa koko seurueelle?</h3>
-<p>Vertaa hintoja yhteen suuntaan. Beniconnectin yhteiskuljetus Alicantesta maksaa alkaen 29,50 € hengeltä. Tällä hinnalla kaksi matkustaa 59 eurolla. Lisää vielä matka pysäkiltä asunnolle.</p>
+<p>Esimerkkihinta Alicantesta on 29,50 € hengeltä eli kahdelta 59 € yhteen suuntaan. Tarkista <a href="${shuttleUrl}">oman lähtösi hinta</a> ja lisää mahdollinen jatkokyyti pysäkiltä ovelle.</p>
 <form hidden id="ja-form" autocomplete="off">
 <label for="ja-n">Matkustajia<select id="ja-n">${Array.from({length:12},(_,i)=>`<option${i===1?" selected":""}>${i+1}</option>`).join("")}</select></label>
 <label for="ja-price">Liput / henkilö (€)<input id="ja-price" value="29,50" inputmode="decimal" maxlength="8"></label>

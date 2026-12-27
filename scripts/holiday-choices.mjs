@@ -1,6 +1,7 @@
 import { alcazaresLocator } from "./costa-calida-map.mjs";
 import { areaWalks, routeHelp, waterGuide } from "./area-walks.mjs";
 import { hotelChoice } from "./expedia-links.mjs";
+import { javeaMap } from "./javea-map.mjs";
 // Each comparison answers a distinct travel decision. The climate renderer uses the same
 // station and rent series as the destination pages. A regional comparison shows examples.
 export const marMenorPairRoute = "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/#valitse-tukikohta";
@@ -246,9 +247,9 @@ const areas = {
     ["Marineta Cassiana","Sataman eteläpuoli houkuttelee, jos suuntaat aamuisin kohti Les Rotesia. Mittaa iltakävely takaisin keskustasta.","marineta-cassiana"],
   ],
   "javea-xabia":[
-    ["Vanhakaupunki","Jos jäät talveksi, kauppahallin lähellä voit käydä ostoksilla jalan. La Gravan rannalle kävelet noin puolessa tunnissa. Paluumatka on ylämäkeä.","vanhakaupunki"],
-    ["Satama ja La Grava","Valitse satama, jos haluat uida ennen aamiaista ja syödä illalla rantakadulla. La Gravalla on kiviä. Arenalin hiekkarannalle kävelet noin 35 minuutissa.","satama-la-grava"],
-    ["Arenal","Pienten lasten kanssa lyhyt matka hiekalta päiväunille helpottaa arkea. Jos et vuokraa autoa, tarkista myös reitti lähikauppaan ja viimeinen bussi vanhastakaupungista.","arenal"],
+    ["Vanhakaupunki","Kauppahallin lähistö sopii pidempään oleskeluun. Bussiasema on lähellä, mutta rannalta palaat ylämäkeen.","vanhakaupunki"],
+    ["Satama ja La Grava","Duanes de la Marin rantakadulta pääset suoraan La Gravan kivirannalle. Jos haluat joka päivä hiekalle, Arenal on parempi valinta.","satama-la-grava"],
+    ["Arenal","Etsi majoitusta rantakadun läheltä, jos haluat päästä hiekalta päiväunille tai lounaalle kävellen. Bussiasema on vanhankaupungin puolella.","arenal"],
   ],
   calp:[
     ["Vanhakaupunki","Kujat ja illallispaikat ovat lähellä. Ennen varausta selvitä, paljonko rannalta palatessa pitää nousta.","vanhakaupunki"],
@@ -277,6 +278,7 @@ const winters = {
   valencia:"Kokeile kahta reittiä, aamulla rannalle ja illalla takaisin vanhastakaupungista. Jos käyt rannalla vain viikonloppuna, keskustan puolelta voi kertyä vähemmän matkoja.",
 };
 export function lodging(id, escape) {
+  if(id==="javea-xabia")return javeaMap(areas[id],hotelChoice(id));
   if (!areas[id]) {
     if (!winters[id]) throw new Error("Missing lodging advice for " + id);
     return `<p class="stay-advice"><strong>Talveksi kaupunkiin?</strong> ${winters[id]}</p>`;

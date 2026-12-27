@@ -2278,6 +2278,19 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
       mangaPage.split(`PLAYA ${beach}</strong>`)[1].split("</p>")[0].includes("codMunicipio="+municipality), beach);
   }
   const marinaPage = staticHtml("/artikkelit/javea-vai-denia/");
+  const javea=staticHtml("/kohteet/javea-xabia/");
+  assert.ok(marinaPage.includes('href="/kohteet/javea-xabia/#javea-kartta"'));
+  assert.ok(staticHtml("/artikkelit/costa-blanca/").includes('href="/kohteet/javea-xabia/#kenttapysakit"'));
+  assert.ok(javea.includes('href="#javea-kartta">Kartta</a>'));
+  const pins=[...javea.matchAll(/data-jm-pin="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(pins).size,12);
+  for(const key of pins){
+    assert.ok(javea.includes('id="'+key+'" data-jm-panel='));
+    if(key.startsWith("pysakki-"))assert.ok(javea.includes('option value="'+key+'"'));
+  }
+  assert.equal((javea.match(/data-jm-panel="stops"/g)||[]).length,8);
+  assert.equal((javea.match(/class="jm-walk"/g)||[]).length,12);
+  assert.equal((javea.match(/rel="sponsored"/g)||[]).length,8);
   assert.ok(marinaPage.includes('id="mn-days"') && marinaPage.includes('src="/assets/beach-walks.mjs"'));
   for (const [km, total] of [["6.4","19,2"],["2.4","7,2"]]) {
     assert.ok(marinaPage.includes('data-roundtrip="' + km + '"') && marinaPage.includes(total + " km"));

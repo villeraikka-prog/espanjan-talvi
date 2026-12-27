@@ -49,7 +49,7 @@ export function overview(record, map, assessments, first) {
   if(!airport)throw new Error(name);
   const rating=k=>assessments.find(a=>a.categoryId===k).score.toLocaleString("fi-FI");
   const visit=visits[id]||id+"-highlights-title";
-  const chart=["murcia","cadiz"].includes(id)?"#kaupunkikartta":id==="los-alcazares"?"#rannat-kartalla":id==="fuengirola"?"#fuengirola-kartta":map||"/kohteet/#kartta";
+  const chart=id==="javea-xabia"?"#javea-kartta":["murcia","cadiz"].includes(id)?"#kaupunkikartta":id==="los-alcazares"?"#rannat-kartalla":id==="fuengirola"?"#fuengirola-kartta":map||"/kohteet/#kartta";
   if (!rides[id]) throw new Error("Missing local travel note for " + id);
   const lagoon = ["los-alcazares","san-pedro-del-pinatar","la-manga-del-mar-menor"].includes(id);
   return `<div class="month-strip">
@@ -115,7 +115,7 @@ export function actions(id, links, map, extras) {
   }
   return `<div class="profile-actions">${main.replace(' class="profile-link"', '').replace('<a ', '<a class="profile-link" ')}${second}<a href="#${id}-context-title">Sää ja meri</a></div>
     <div class="place-tools" data-save-place="${id}"><details><summary>Oppaan sisältö</summary>
-      ${local.join("")}${second.includes("#liikkuminen") ? "" : '<a href="#liikkuminen">Liikkuminen</a>'}${map ? `<a href="${map}">Pysäkit kartalla</a>` : ""}
+      ${local.join("")}${second.includes("#liikkuminen") ? "" : '<a href="#liikkuminen">Liikkuminen</a>'}${id==="javea-xabia"?'<a href="#kenttapysakit">Alicanten kenttäpysäkit</a>':map ? `<a href="${map}">Pysäkit kartalla</a>` : ""}
       ${shortcut?.[0] === "hyvat-ja-huonot-puolet" ? "" : '<a href="#hyvat-ja-huonot-puolet">Kenelle kohde sopii?</a>'}<a href="#ennen-varausta">Ennen varausta</a>
       <a href="#kuukausivertailu">Vertaa kuukausia</a>
       <a href="#matkan-hinta">Matkan hinta</a>${extras}

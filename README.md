@@ -189,3 +189,9 @@ node scripts/channel-report.mjs 2026-11-22 2026-12-19 ../gscG.json ../d1G.json .
 - Aja `python scripts/check-airport-board.py` ja julkaisun jälkeen sama komento valitsimella `--live`. Testi estää ulkoiset siirtymät ja mittauspyynnöt.
 - Sääkalenterin valinnat jaetaan muodossa `#saakalenteri?kohde=aguilas&kk=7`. Worker ohjaa vanhat kyselyt pysyvästi ja jättää muut parametrit osoitteen kyselyosaan. Pidä polku mukana asetuksessa `run_worker_first`.
 - Yksityinen `channel-report.mjs` yhdistää päivän, sivun, kumppanin ja sijoittelun vain, jos Travelpayoutsin tunniste on yksiselitteinen. Valinnainen `created_at_hour` kertoo ohjausten jakaumasta verkoston ajassa. Yhteinen päivä ja linkki eivät osoita, että kyseessä olisi sama käynti. Älä julkaise aineistoja sivustolla.
+
+### Jávean kartta
+
+Tiedosto `scripts/javea-map.mjs` tuottaa majoitusalueet, bussiaseman, kahdeksan kenttäkyydin maamerkkiä ja kävelyreitit. `scripts/holiday-choices.mjs` lisää aluekuvaukset ja nykyisen majoitushaun. Pisteiden paikat lasketaan IGN-kartan rajauksesta. Nimet ja numerot sijoitetaan erikseen, jotta niihin voi osua puhelimella. `public/assets/javea-map.mjs` vaihtaa näkymää ja säilyttää valinnan ankkurissa. Alueiden vanhat linkit `#alue-1`–`#alue-3` toimivat edelleen. Ilman JavaScriptiä reitit näkyvät luettelona.
+
+Aja `python scripts/check-javea.py` ja `python scripts/check-javea.py --webkit`. Lisää `--live` tarkistaaksesi tuotannon. Testi estää ulkoiset siirtymät ja mittauspyynnöt. Tarkista lähteiden muutokset erityisesti ennen kenttäpysäkkien, kävelymatkojen tai lippuhinnan päivittämistä.

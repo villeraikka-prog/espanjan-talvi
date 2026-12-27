@@ -262,3 +262,7 @@ Kävelykartat © IGN / Sistema Cartográfico Nacional, [CC BY 4.0](https://creat
 
 - [Murcian keskusta, murcia-walk.jpg, 1 480 × 1 160](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-1.1400,37.9791,-1.1254,37.9881&WIDTH=1480&HEIGHT=1160&FORMAT=image/jpeg)
 - [Cádizin vanhakaupunki, cadiz-walk.jpg, 1 480 × 976](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-6.3117,36.5230,-6.2836,36.5379&WIDTH=1480&HEIGHT=976&FORMAT=image/jpeg)
+
+## Jávean majoitus- ja saapumiskartta, 27.12.2026
+
+[Jávea, javea-ign.jpg, 1 280 × 1 292](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=0.150,38.749,0.216,38.801&WIDTH=1280&HEIGHT=1292&FORMAT=image/jpeg) © IGN / Sistema Cartográfico Nacional, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). IGNBaseTodo, WMS 1.1.1, EPSG:4326. Karttapalvelun palauttama JPEG on tallennettu sellaisenaan. Espanjaoppaan valittavat merkit, apuviivat ja mittakaava näkyvät kuvan päällä. Rajaus on 0,150–0,216 °E ja 38,749–38,801 °N.
