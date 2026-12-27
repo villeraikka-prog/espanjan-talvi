@@ -40,5 +40,12 @@ export function budgetSummary(j){
   if(c.meal!=null||c.shop!=null)rows.push(["Ruoka",(Number(c.meal||0)+Number(c.shop||0))*j.days]);
   if(!rows.length)return "";
   const total=rows.reduce((sum,[,n])=>sum+n,0);
-  return [j.budget.example||j.week?.estimate?"Sisältää esimerkkihintoja":"",...rows.map(([k,n])=>k+" · "+euros(n)),(j.budget.partial?"Täytetyt kulut":"Yhteensä")+" · "+euros(total),c.paid?"Jo maksettu · "+euros(c.paid):""].filter(Boolean).join("\n");
+  const limit=j.budget.limit;
+  const before=j.budget.before??Math.max(0,(c.flight||0)+(c.stay||0)-(c.paid||0));
+  const local=total-(c.paid||0)-before;
+  const breakdown=!j.budget.partial&&local>=0&&Number.isSafeInteger(before)&&before>=0
+    ? ["Vielä ennen lähtöä · "+euros(before),"Matkan aikana · "+euros(local)] : [];
+  if(!j.budget.partial&&Number.isSafeInteger(limit)&&limit>=0)
+    breakdown.push((limit>=total?"Budjetista jää · ":"Yli budjetin · ")+euros(Math.abs(limit-total)));
+  return [j.budget.example||j.week?.estimate?"Sisältää esimerkkihintoja":"",...rows.map(([k,n])=>k+" · "+euros(n)),(j.budget.partial?"Täytetyt kulut":"Yhteensä")+" · "+euros(total),c.paid?"Jo maksettu · "+euros(c.paid):"",...breakdown].filter(Boolean).join("\n");
 }

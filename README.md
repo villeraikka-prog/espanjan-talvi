@@ -10,6 +10,8 @@ Jos muokkaat ruokakoria tai päiväbudjettia, päivitä ensin `scripts/generate-
 
 Tammi-, helmi-, maalis- ja toukokuun oppaiden esimerkkiviikot löytyvät tiedostoista `scripts/week-plan.mjs` ja `scripts/week-costs.mjs`. Esimerkkisummat ovat euroina tiedostossa `public/assets/week-examples.mjs`. Taulukko ja lomabudjetti laskevat samalla `holiday`-funktiolla sentteinä. Esimerkkilinkissä välitetään vain kohde ja valmiin vaihtoehdon tunnus.
 
+Lomabudjetin maksuerittelyn ja kohdevertailun logiikka on tiedostossa `public/assets/holiday-comparison.mjs`. Budjettiraja ja ennen lähtöä vielä maksettava summa tallentuvat sentteinä vain valitun kohteen mukana. Vertailukohde on väliaikainen. Päivitä tulosten kohdekohtaiset kumppanilinkit sivulla `public/budjetti/index.html`, tarkista kohderajaukset tiedostosta `public/assets/holiday.mjs` ja aja `node scripts/check-partners.mjs --write`.
+
 ## Rakenne
 
 - `public/` — julkaistava sivusto: HTML-sivut, CSS, paikalliset kuvat, favicon, selainpuolen budjettilaskuri, `robots.txt` ja `sitemap.xml`.

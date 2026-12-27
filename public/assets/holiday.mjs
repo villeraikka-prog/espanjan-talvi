@@ -4,9 +4,11 @@ import {readJourney,writeJourney,changedJourney} from "./journey.mjs";
 import { trips } from "./trip-data.mjs";
 import { hotelSearch } from "./hotel-search.mjs";
 import { staySearch } from "./stay-search.mjs";
-import { cents } from "./airport-routes.mjs";
+import { payments, balance, amount, setupComparison } from "./holiday-comparison.mjs";
+import { routes } from "./airport-routes.mjs";
 
 export const examples={
+  solo:{flight:250,stay:420,transfer:40,shop:10,meal:15,visit:25,car:0,other:0,paid:670},
   pair:{flight:450,stay:630,transfer:60,shop:15,meal:30,visit:45,car:0,other:0,paid:1080},
   family:{flight:800,stay:840,transfer:100,shop:30,meal:50,visit:100,car:0,other:0,paid:1640}
 };
@@ -23,42 +25,64 @@ export function holiday(days, adults, children, costs) {
 if (typeof document!=="undefined") {
   const root=document.getElementById("lomabudjetti");
   const el=id=>document.getElementById("loma-"+id);
-  const inputs=[...root.querySelectorAll("input[inputmode=decimal]")];
+  const inputs=Object.keys(examples.pair).map(el);
   const money=n=>(n/100).toLocaleString("fi-FI",{style:"currency",currency:"EUR"});
   const city=el("city");
   const dest=new URLSearchParams(location.search).get("kohde")||readJourney()?.city;
-  for(const d of [...trips].sort((a,b)=>a.name.localeCompare(b.name,"fi"))) city.add(new Option(d.name,d.id,false,d.id===dest));
+  const alternate=el("alt");
+  for(const d of [...trips].sort((a,b)=>a.name.localeCompare(b.name,"fi"))){
+    city.add(new Option(d.name,d.id,false,d.id===dest));
+    alternate.add(new Option(d.name,d.id));
+  }
+  const tripOrigin=Number(readJourney()?.origin);
+  const flights={
+    malaga:["malaga","fuengirola"],
+    alicante:["alicante","torrevieja","benidorm","orihuela-costa","guardamar-del-segura","denia","javea-xabia","calp","los-alcazares","san-pedro-del-pinatar","la-manga-del-mar-menor"],
+    valencia:["valencia"],
+    almeria:["almeria","roquetas-de-mar","almerimar"]
+  };
+  const searches=document.getElementById("matkahaut");
   function offers(){
     const id=city.value;
     const links=el("offers");
     links.replaceChildren();
     showPrices(el("prices"),id,false);
-    for(const [i,ids] of [["0",["malaga","fuengirola","torremolinos","benalmadena","marbella","nerja"]],["1",["alicante","torrevieja","benidorm","guardamar-del-segura","denia","javea"]],["2",["fuengirola"]],["3",["torrevieja"]]]){
-      const a=root.querySelector('a[href*="eo_loma_'+i+'"]');
-      if(a)a.hidden=!!id&&!ids.includes(id)||Number(i)<2&&Number(readJourney()?.origin)>1;
+    const name=trips.find(d=>d.id===id)?.name;
+    el("offer-title").textContent=name?name+" · Tarkista matkan hinnat":"Tarkista hinnat omille päivillesi";
+    el("offer-hint").textContent=name?"Haut avautuvat uuteen välilehteen. Valitse omat päivät ja matkustajat ja syötä loppuhinnat laskuriin. Mainoslinkkien kautta tehdyistä varauksista voimme saada palkkion.":"Valitse ensin lomakohde laskurista.";
+    el("searches").hidden=!name;
+    for(const a of searches.querySelectorAll("a[data-place]")){
+      const key=a.dataset.place;
+      a.hidden=a.closest("#loma-flights")?tripOrigin>1||!flights[key].includes(id):key!==id;
     }
-    const airport=root.querySelector('a[href*="#kuljetusvertailu"]');
-    if(airport)airport.href="/espanja-ilman-autoa/"+(id?"?reitti="+id:"")+"#kuljetusvertailu";
-    if(!id) return;
+    el("flights").hidden=!el("flights").querySelector("a:not([hidden])");
+    if(!name)return;
+    const airport=el("route");
+    const route=Object.hasOwn(routes,id);
+    airport.href=route?"/espanja-ilman-autoa/?reitti="+id+"#kuljetusvertailu":"/espanja-ilman-autoa/?kohde="+id+"#autottomuustesti";
+    airport.textContent=route?"Laske kenttämatkat meno–paluu ↗":"Laske viikon liikkumiskulut ↗";
+    el("guide").href="/kohteet/"+id+"/"+(["malaga","alicante","cartagena"].includes(id)?"#paivaohjelma":"");
+    el("guide").textContent=name+" · Nähtävyydet ja retket ↗";
+    el("visit-hint").textContent=id==="alicante"?"Linnaan pääsee maksutta. Opastus ja hissi ovat erillisiä kuluja.":"Tarkista aukiolo ja lasten alennukset ennen ostoa.";
     function link(url,text,ad=false){
       const a=document.createElement("a");
       a.href=url;
-      a.textContent=text+" ↗";
+      a.textContent=text+" ↗";
       a.target="_blank";
       a.rel=ad?"sponsored noopener noreferrer":"noopener";
       links.append(a);
     }
-    const place=trips.find(d=>d.id===id);
-    const rent=document.createElement("p");
-    rent.textContent="Pitkä vuokra-aika · "+place.rentArea+" · "+place.rent.toLocaleString("fi-FI")+" €/m²/kk (Idealista, syyskuu 2026). Lomamajoitukseen tarvitset oman tarjouksen.";
-    links.append(rent);
-    link("/kohteet/"+id+"/#"+id+"-sources-title","Vuokratiedon lähde");
     link("/kohteet/"+id+"/#majoitusalueet","Vertaa majoitusalueita");
-    if(["malaga","alicante","cartagena"].includes(id)) link("/kohteet/"+id+"/#paivaohjelma","Valitse kävelyreitti ja laske pääsyliput");
     for(const [brand,item] of [["Expedia",hotelSearch(id,"eo-loma-"+id)],["Interhome",staySearch(id,"loma-"+id)]]) {
       if(item) link(item.href,"Mainoslinkki · "+brand+" · "+item.label,true);
     }
   }
+  searches.hidden=false;
+  const comparison=setupComparison(el,holiday,update);
+  const optional=field=>amount(field.value);
+  const costsFromFields=()=>Object.fromEntries(inputs.map(f=>[f.id.slice(5),optional(f)]));
+  const quoteLinks=[...searches.querySelectorAll("[data-quote]")];
+  let valid=false;
   function update(){
     const own=el("days").value==="own";
     el("custom").parentElement.hidden=!own;
@@ -66,49 +90,70 @@ if (typeof document!=="undefined") {
     const bad=own && (!/^\d{1,2}$/.test(el("custom").value)||days<1||days>90);
     el("custom").setAttribute("aria-invalid",String(bad));
     let message=bad?"Anna kestoksi 1–90 kokonaista päivää.":"";
-    const costs={};
-    for(const field of inputs){
-      const raw=field.value.trim();
-      const n=raw?cents(raw):0;
-      field.setAttribute("aria-invalid",String(n===null));
-      if(n===null && !message) message="Tarkista "+field.labels[0].textContent.toLowerCase()+". Kirjoita 0–99 999,99 ilman valuuttamerkkiä.";
-      costs[field.id.slice(5)]=n;
+    const raw=costsFromFields();
+    for(const a of quoteLinks){
+      const value=raw[a.dataset.quote];
+      a.textContent=value==null?"Lisää hinta laskuriin ↑":"Laskurissa "+money(value)+" · Muokkaa ↑";
     }
+    for(const field of [...inputs,el("limit"),el("before")]){
+      const invalid=!!field.value.trim() && optional(field)===null;
+      field.setAttribute("aria-invalid",String(invalid));
+      if(invalid && !message) message="Tarkista kenttä ”"+field.labels[0].textContent.trim()+"”. Anna 0–99 999,99 ilman valuuttamerkkiä.";
+    }
+    const adults=Number(el("adults").value),children=Number(el("children").value);
+    const limit=optional(el("limit"));
+    const partial=inputs.some(f=>!f.value.trim()&&f!==el("paid"));
+    const costs=Object.fromEntries(Object.entries(raw).map(([k,v])=>[k,v??0]));
     el("numbers").hidden=!!message;
     if(!message){
-      const a=Number(el("adults").value), c=Number(el("children").value);
-      const result=holiday(days,a,c,costs);
-      el("summary").textContent=days+" pv · "+(a+c)+(a+c===1?" matkustaja":" matkustajaa");
+      const result=holiday(days,adults,children,costs);
+      const schedule=payments(result.total,costs.paid,costs.flight,costs.stay,optional(el("before")));
+      el("summary").textContent=(city.value?city.selectedOptions[0].textContent+" · ":"")+days+" pv · "+(adults+children)+" hlö";
       for(const key of ["total","food","person","left"]) el(key).textContent=result[key]<0?"—":money(result[key]);
-      el("paid").setAttribute("aria-invalid",String(result.left<0));
-      if(result.left<0) message="Jo maksettu summa ylittää kulut. Lisää myös etukäteen maksamasi hinnat kuluihin.";
-      else if(inputs.some(f=>f.id!=="loma-paid" && !f.value.trim())) message="Vain täytetyt kulut ovat mukana. Merkitse 0, jos kulua ei ole.";
+      el("done").textContent=money(costs.paid);
+      el("due").textContent=schedule?money(schedule.due):"—";
+      el("local").textContent=schedule?money(schedule.local):"—";
+      el("daily").textContent=schedule?"Matkalla keskimäärin "+money(Math.round(schedule.local/days))+" päivässä koko seurueelle.":"";
+      el("balance").hidden=limit===null;
+      el("balance").textContent=balance(result.total,limit,partial);
+      el("balance").classList.toggle("over",limit!==null && result.total>limit);
+      if(!schedule){
+        el(result.left<0?"paid":"before").setAttribute("aria-invalid","true");
+        message=result.left<0?"Jo maksettu summa ylittää kulut. Lisää myös etukäteen maksamasi hinnat kuluihin.":"Ennen lähtöä maksettava summa ylittää jäljellä olevat kulut.";
+      }
     }
-    el("quick").textContent=el("numbers").hidden?"Tarkista luvut":"Yhteensä "+el("total").textContent;
-    el("notice").textContent=message;
+    valid=!message;
+    el("quick").textContent=!valid?"Tarkista luvut":"Yhteensä "+el("total").textContent;
+    el("notice").textContent=message||(partial?"Mukana ovat vain täytetyt kulut. Merkitse 0, jos kulua ei ole.":"");
+    comparison.render({days,adults,children,limit,costs:raw,valid});
   }
-  function fill(family) {
-    status.textContent="";el("verified").checked=false;
-    const empty=family===null;
+  function fill(type){
+    status.textContent="";
+    el("verified").checked=false;
+    const empty=type==="reset";
     el("days").value="7";
     el("custom").value="";
-    el("adults").value="2";
-    el("children").value=family?"2":"0";
-    const amounts=family?examples.family:examples.pair;
-    for(const field of inputs) field.value=empty?"":amounts[field.id.slice(5)];
+    el("adults").value=type==="solo"?"1":"2";
+    el("children").value=type==="family"?"2":"0";
+    el("before").value="";
+    for(const field of inputs)field.value=empty?"":examples[type][field.id.slice(5)];
     el("sample").hidden=empty;
+    importedWeek=false;
+    comparison.reset();
+    if(empty)el("limit").value="";
     update();
   }
-  root.addEventListener("input",update);
-  city.addEventListener("change",offers);
+  el("app").addEventListener("input",update);
+  city.addEventListener("change",()=>{importedWeek=false;offers();update()});
   root.querySelectorAll("[data-holiday]").forEach(b=>b.onclick=()=>{
-    if(inputs.some(f=>f.value.trim()) && !confirm("Korvataanko lomabudjetin luvut?")) return;
-    fill(b.dataset.holiday==="reset"?null:b.dataset.holiday==="family");
-    el("days").focus({preventScroll:true});
+    if((inputs.some(f=>f.value.trim())||comparison.hasOther()||el("before").value||(b.dataset.holiday==="reset"&&el("limit").value)) && !confirm("Korvataanko laskurin ja mahdollisen vertailukohteen luvut?"))return;
+    fill(b.dataset.holiday);
+    city.focus({preventScroll:true});
     el("app").scrollIntoView({block:"start"});
   });
   offers();
   const plan=readJourney();
+  let importedWeek=false;
   const status=el("plan-note");
   function loadPlan(j){
     const same=city.value===j.city;
@@ -117,30 +162,37 @@ if (typeof document!=="undefined") {
     el("days").value=[3,7,10,14].includes(j.days)?String(j.days):"own";
     el("custom").value=j.days;
     if(!same||!j.budget)return;
+    importedWeek=!!j.week;
     for(const field of inputs){
       const n=j.budget.costs[field.id.slice(5)];
       field.value=n==null?"":(n/100).toFixed(2).replace(".",",");
+    }
+    for(const key of ["limit","before"]){
+      const amount=j.budget[key];
+      if(Number.isSafeInteger(amount)&&amount>=0&&amount<=9999999)el(key).value=(amount/100).toFixed(2).replace(".",",");
     }
     el("sample").hidden=!j.budget.example;
     status.textContent=j.week?"Viikkotestistä tuotu "+(j.week.mode==="foot"?"autoton viikko. Kenttämatkat, paikallisliput, retkimatkat ja taksit ovat jo liikkumiskuluissa.":"vuokra-auto kaikkine kuluineen. Kenttämatkoihin on merkitty 0 €. ")+(j.week.estimate?" Mukana voi olla esimerkkihintoja.":""):"Oma matka · Tarkista aiemmin tallennetut hinnat.";
   }
   el("save-plan").onclick=()=>{
     update();
-    if(!city.value||el("numbers").hidden||el("paid").getAttribute("aria-invalid")==="true"){
-      el("plan-saved").textContent="Valitse kohde ja korjaa mahdolliset virheet.";return;
+    if(!city.value||!valid||!inputs.some(f=>f.id!=="loma-paid"&&f.value.trim())){
+      el("plan-saved").textContent="Valitse kohde, täytä kulut ja tarkista mahdolliset virheet.";return;
     }
     const j=readJourney();
     const next=changedJourney(j,city.value,+el("adults").value,+el("children").value,Number(el("days").value==="own"?el("custom").value:el("days").value));
-    const costs=Object.fromEntries(inputs.map(f=>[f.id.slice(5),f.value.trim()?cents(f.value):null]));
-    if(el("verified").checked||!el("sample").hidden)next.week=null;
-    next.budget={costs,partial:inputs.some(f=>!f.value.trim()&&f.id!=="loma-paid"),example:!el("verified").checked&&(!el("sample").hidden||!!next.week?.estimate||!!j?.budget?.example)};
+    const costs=costsFromFields();
+    if(!importedWeek||el("verified").checked||!el("sample").hidden)next.week=null;
+    next.budget={costs,limit:optional(el("limit")),before:optional(el("before")),partial:inputs.some(f=>!f.value.trim()&&f.id!=="loma-paid"),example:!el("verified").checked&&(!el("sample").hidden||!!next.week?.estimate)};
     if(writeJourney(next))location.assign("/minne-espanjaan/#oma-matka");
     else el("plan-saved").textContent="Selain esti tallennuksen.";
   };
-  root.addEventListener("input",e=>{
-    if(["loma-city","loma-adults","loma-children","loma-days","loma-custom"].includes(e.target.id)&&inputs.some(f=>f.value.trim()))status.textContent="Hinnat eivät päivity automaattisesti.";
-    if(e.target!==el("verified")&&status.textContent)status.textContent="Tarkista summat koko seurueelle. Kohteen tai seurueen vaihto ei muuta syötettyjä hintoja.";
-    if(e.target!==el("verified"))el("verified").checked=false;
+  el("app").addEventListener("input",e=>{
+    const changed=["loma-city","loma-adults","loma-children","loma-days","loma-custom"].includes(e.target.id);
+    if(changed||["loma-transfer","loma-car"].includes(e.target.id))importedWeek=false;
+    if(changed && inputs.some(f=>f.value.trim()))status.textContent="Tarkista hinnat koko seurueelle. Vain ruokakulut muuttuvat matkan keston mukaan.";
+    if(e.target!==el("verified") && e.target!==el("limit"))el("verified").checked=false;
+    if(["loma-days","loma-custom","loma-adults","loma-children"].includes(e.target.id))comparison.invalidate();
   });
   const params=new URLSearchParams(location.search);
   const preset=params.get("esimerkki");
@@ -154,11 +206,11 @@ if (typeof document!=="undefined") {
     el("sample").hidden=false;
     status.textContent=week.name+" · 6 yötä. Vaihda hinnat omiin tarjouksiisi. Aiempi matkasuunnitelma säilyy, kunnes tallennat uuden.";
   }else if(preset==="perhe"){
-    if(!inputs.some(f=>f.value.trim()))fill(true);
+    if(!inputs.some(f=>f.value.trim()))fill("family");
   }else if(plan)loadPlan(plan);
 
   update();
   el("app").hidden=false;
   el("examples").hidden=false;
-  if(location.hash==="#lomabudjetti") root.scrollIntoView();
+  if(["#lomabudjetti","#matkahaut","#lomavertailu","#lomatulos"].includes(location.hash))document.getElementById(location.hash.slice(1)).scrollIntoView();
 }

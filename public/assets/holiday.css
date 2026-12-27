@@ -37,3 +37,108 @@
  .loma-entry :is(input,select,summary,a) {scroll-margin-top:5rem}
 }
 @media(max-width:800px) and (min-height:480px){.loma-skip{position:sticky;top:.3rem}}
+
+/* Short trips: the calculator has one editable plan and a separate comparison. */
+#lomabudjetti :is(input,select,a,button,summary):focus-visible {outline:3px solid #c27124;outline-offset:3px}
+#lomabudjetti :is(input,select,button,summary) {scroll-margin-top:6rem}
+#lomabudjetti :is(p,label,a,summary) {line-height:1.5}
+#lomabudjetti :is(.loma-entry,.loma-result,#matkahaut,#lomavertailu) {overflow-wrap:anywhere}
+#lomabudjetti :is(#loma-app,#lomavertailu,#matkahaut,#lomatulos) {scroll-margin-top:5.5rem}
+#loma-examples {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+#loma-examples button {display:grid;text-align:left;gap:.3rem;min-width:0;padding:1rem 1.15rem;border-color:#bfcec1;background:#f2f6ef;color:#164a43}
+#loma-examples button:hover {border-color:#217264;background:#e2eee7}
+#loma-examples button strong {color:#123d3a;font:500 clamp(1.55rem,3vw,2.1rem)/1.15 Georgia,serif}
+#loma-examples button small {font-weight:500;line-height:1.4}
+#loma-examples button span::after {content:"↘";float:right;padding-left:.25rem}
+#loma-app {gap:clamp(1rem,2.5vw,2rem)}
+#loma-app .loma-row {margin:.95rem 0}
+#loma-app .loma-main {grid-template-columns:1.2fr 1fr}
+#loma-app .loma-party {grid-template-columns:1.35fr 1fr 1fr}
+#loma-plan-note:empty,#loma-notice:empty {display:none}
+#loma-app .loma-entry>h3:first-of-type {margin-top:0}
+#loma-app .loma-entry p {margin:.6rem 0}
+#loma-app .loma-result {background:linear-gradient(155deg,#144d47,#103a36);position:static}
+#loma-app .loma-result h3 {margin:.8rem 0 .45rem;font-size:1.16rem;color:#ffe1ab}
+#loma-app .loma-result dl {margin:.5rem 0;font-size:1rem;line-height:1.4}
+#loma-app .loma-result dl>div {padding:.6rem 0;align-items:baseline}
+#loma-app .loma-result dd {font-variant-numeric:tabular-nums}
+#loma-app .loma-result dl:last-of-type div:last-child {font-weight:700}
+#loma-app .loma-result p {margin:.6rem 0}
+#loma-app .loma-result .loma-check {color:white;display:flex;align-items:center;min-height:44px;font-weight:650;text-underline-offset:.2rem}
+#loma-balance {background:#d6f1dc;color:#124334;padding:.7rem .8rem;border-radius:.65rem;font-weight:650}
+#loma-balance.over {background:#ffe5c0;color:#6b300b}
+#loma-app .journey-save {margin:.8rem 0 1rem;padding:1rem}
+#loma-app .journey-save label {display:flex;align-items:flex-start;gap:.6rem;color:#143e40;cursor:pointer;font-size:.95rem}
+#loma-app .journey-save input {width:1.2rem;height:1.2rem;flex:none;margin:.1rem 0;accent-color:#e1ae65}
+#loma-app .journey-save button {width:100%;margin:0}
+#lomabudjetti #loma-save-plan:hover {background:#0b3731}
+#loma-app [data-holiday="reset"] {background:transparent;color:#fff;border-color:#bcd8cf;font-size:.93rem}
+#lomabudjetti #matkahaut,#lomabudjetti #lomavertailu {margin:1.4rem 0;padding:clamp(1rem,2.5vw,1.6rem);border:1px solid #c4d6c9;border-radius:1rem;background:#fff}
+#matkahaut h4,#lomavertailu h4 {margin:0 0 .6rem;color:#133f3d;line-height:1.25;font:600 1.1rem/1.3 system-ui}
+#lomabudjetti #loma-offer-title {font-size:clamp(1.35rem,2.5vw,1.8rem);margin:.35rem 0}
+#matkahaut p {margin:.45rem 0;max-width:75ch}
+#matkahaut>a {display:inline-flex;align-items:center;min-height:44px}
+.loma-search-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1.15rem;margin:1rem 0}
+.loma-search-grid>div {display:flex;flex-direction:column;border-top:3px solid #c59460;padding-top:.85rem;min-width:0}
+.loma-search-grid .loma-links {margin-top:auto}
+#matkahaut .loma-links a {background:#f1f6ef;color:#13534a;min-height:44px;font-size:.98rem}
+#matkahaut .loma-links a[rel~=sponsored] {background:#fff8eb;color:#174c45}
+#lomabudjetti #matkahaut details {margin-bottom:0;border-bottom:0}
+#lomabudjetti #lomavertailu {background:#f3f6ee;border-top:4px solid var(--ochre)}
+#lomabudjetti #lomavertailu summary {font:600 clamp(1.22rem,2.6vw,1.55rem)/1.35 Georgia,serif;padding:.4rem 0}
+.loma-other,.loma-tools {display:flex;align-items:end;flex-wrap:wrap;gap:.75rem 1rem;margin:1rem 0}
+.loma-other label {display:grid;gap:.4rem;font-weight:650;min-width:0}
+.loma-other a {display:flex;align-items:center;min-height:46px}
+#lomavertailu :is(select,input) {display:block;min-width:0;width:100%;min-height:46px;color:#153f40;font:400 1rem system-ui;background:white;border:1px solid #769e91;padding:.5rem;border-radius:.55rem;box-sizing:border-box}
+#lomavertailu [aria-invalid=true] {border:2px solid #982b0b;background:#ffefe2}
+#lomavertailu #loma-copy {background:#15584e;color:white}
+#lomavertailu #loma-copy:hover {background:#103f3b}
+.loma-compare-layout {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(1rem,2vw,2rem);align-items:start}
+#lomavertailu table {width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font:inherit;font-size:1rem;line-height:1.35;font-variant-numeric:tabular-nums}
+#lomavertailu :is(th,td) {text-align:right;padding:.45rem .35rem;border-bottom:1px solid #c5d5cd;vertical-align:middle;white-space:normal;color:inherit;background:transparent}
+#lomavertailu th:first-child {text-align:left;padding-left:0;width:32%}
+#lomavertailu :is(td,th):last-child {padding-right:0;width:37%}
+#lomavertailu tbody th {font-weight:550}
+#lomavertailu input {text-align:right}
+#lomavertailu .loma-diff {padding:1.2rem;background:white;border-radius:1rem;border:1px solid #c5d5cd}
+#lomavertailu .loma-diff p {white-space:pre-line;margin:.75rem 0}
+#lomavertailu .loma-diff strong {display:block;background:#e4f0e5;border-radius:.55rem;padding:.9rem;line-height:1.5}
+@media(min-width:801px) and (min-height:1090px){#loma-app .loma-result {position:sticky;top:5rem}}
+@media(max-width:800px){
+  .loma-compare-layout {grid-template-columns:minmax(0,1fr)}
+  main:has(#loma-quick) .guide-index {position:relative;top:0}
+  #loma-examples {gap:.6rem}
+  #loma-examples button {padding:.75rem}
+  #loma-app .loma-skip {top:.4rem}
+}
+@media(max-width:550px){
+  #loma-examples {grid-template-columns:1fr}
+  #loma-examples button {grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.05rem .3rem}
+  #loma-examples button strong {grid-column:2;grid-row:1/3;font-size:1.4rem}
+  #loma-examples button span::after {content:none}
+  #loma-app .loma-main {grid-template-columns:minmax(0,1fr)}
+  #loma-app .loma-party {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #loma-app .loma-party label:first-child:has(+label[hidden]) {grid-column:1/-1}
+  #lomavertailu table {font-size:.92rem}
+  #lomavertailu :is(th,td) {padding:.4rem .2rem}
+  #lomavertailu .loma-tools button,.loma-other label {width:100%}
+  #lomavertailu input {padding:.4rem .2rem}
+}
+.loma-jumps {display:flex;flex-wrap:wrap;gap:0 1.1rem}
+.loma-jumps a,#matkahaut .loma-quote {display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-underline-offset:.2em;color:#11594f}
+#matkahaut .loma-quote {font-size:.96rem}
+#matkahaut .loma-links a {text-wrap:pretty}
+#loma-app .loma-result button[data-holiday=reset] {margin-top:.35rem}
+#loma-app .loma-result button[data-holiday=reset]:hover {background:#1b5b51}
+#lomavertailu th {hyphens:auto}
+#lomavertailu thead th {text-wrap:balance}
+@media(min-width:801px) and (max-width:1020px) {
+  #loma-app .loma-party {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #loma-app .loma-party label:first-child:has(+label[hidden]) {grid-column:1/-1}
+}
+@media(max-width:380px) {
+  #lomabudjetti #lomavertailu {padding:.75rem}
+  #lomavertailu table {font-size:.875rem}
+  #lomavertailu th:first-child {width:33%}
+  #lomavertailu :is(td,th):last-child {width:35%}
+}

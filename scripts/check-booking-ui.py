@@ -33,11 +33,11 @@ def check(page, base):
     page.goto(base + "/budjetti/?kohde=fuengirola#lomabudjetti", wait_until="domcontentloaded")
     page.locator('[data-holiday="pair"]').click()
     assert "".join(page.locator("#loma-total").inner_text().split()) == "1500,00€"
-    page.locator("#lomabudjetti summary").last.click()
+    page.locator("#matkahaut summary").click()
     for city, flight, ticket in [("fuengirola", 0, 2), ("torrevieja", 1, 3)]:
         page.locator("#loma-city").select_option(city)
         ads = page.locator("#lomabudjetti a[rel~=sponsored]:visible").all()
-        assert len(ads) == 5, (city, len(ads))
+        assert len(ads) == 6, (city, len(ads))
         hits.clear()
         for ad in ads:
             # The document listener runs first. Block navigation and all off-site requests.
@@ -49,13 +49,37 @@ def check(page, base):
         page.wait_for_function("() => document.readyState === 'complete'")
         assert set(hits) == {"/budjetti/|" + key for key in [
             "Kiwi.com|eo_loma_" + str(flight), "Tiqets|eo_loma_" + str(ticket),
-            "Interhome|lomamajoitus", "Expedia|lomamajoitus", "EconomyBookings|eo_car_budget"
+            "Kiwitaxi|eo_cost_ride_"+city, "Interhome|lomamajoitus", "Expedia|lomamajoitus", "EconomyBookings|eo_car_budget"
         ]}, hits
-        assert len(hits) == 5
+        assert len(hits) == 6
         for ad in page.locator("#loma-offers a[rel~=sponsored]").all():
             params = parse_qs(urlsplit(ad.get_attribute("href")).query)
             assert city in (params.get("r") or params.get("sid"))[0]
-    print("Budget, visible offers and local measurement OK", page.viewport_size, flush=True)
+    def field(name):
+        return page.locator("#loma-" + name)
+
+    def price(name):
+        return "".join(field(name).inner_text().split())
+
+    field("limit").fill("1 600,00")
+    field("paid").fill("450")
+    assert price("due") == "630,00€" and price("local") == "420,00€"
+    field("before").fill("250")
+    assert price("local") == "800,00€"
+    page.locator('.loma-check[href="#lomavertailu"]').click()
+    field("alt").select_option("fuengirola")
+    field("copy").click()
+    assert "yhtä paljon" in field("difference").inner_text()
+    page.locator("#compare-stay").fill("750")
+    assert "120,00" in price("difference")
+    field("swap").click()
+    assert field("city").input_value() == "fuengirola"
+    assert price("done") == "0,00€" and price("total") == "1620,00€"
+    assert "Ylibudjetin20,00€" in price("balance")
+    field("swap").click()
+    assert price("local") == "800,00€"
+    assert price("total") == "1500,00€"
+    print("Budget, comparison, visible offers and local measurement OK", page.viewport_size, flush=True)
 
 
 if __name__ == "__main__":

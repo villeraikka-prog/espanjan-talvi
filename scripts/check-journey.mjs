@@ -3,7 +3,8 @@ import {weekCost} from "../public/assets/car-free-week.mjs";
 import {applyWeek,changedJourney,budgetSummary} from "../public/assets/journey.mjs";
 import {fares,usable} from "../public/assets/trip-prices.mjs";
 import {weekExample} from "../public/assets/week-examples.mjs";
-import {holiday} from "../public/assets/holiday.mjs";
+import {payments,balance,amount} from "../public/assets/holiday-comparison.mjs";
+import {holiday,examples} from "../public/assets/holiday.mjs";
 for(const [city,m,totals] of [
   ["malaga",1,[1212,1814]],["fuengirola",2,[2228,2938]],
   ["alicante",3,[1216,1731]],["torrevieja",5,[1325,1803]]
@@ -21,6 +22,22 @@ for(const [city,m,totals] of [
   }
   assert.equal(weekExample(city,"viikko-"+m+"-3"),null);
 }
+assert.equal(amount("1 600,50"),160050);
+assert.equal(amount("10 000"),1000000);
+assert.equal(amount("12 34"),null);
+assert.equal(amount(""),null);
+const solo=Object.fromEntries(Object.entries(examples.solo).map(([k,v])=>[k,v*100]));
+assert.deepEqual(holiday(7,1,0,solo),{total:91000,person:91000,left:24000,food:17500});
+assert.deepEqual(payments(91000,67000,25000,42000),{due:0,local:24000});
+assert.deepEqual(payments(91000,25000,25000,42000,0),{due:0,local:66000});
+assert.deepEqual(payments(91000,25000,25000,42000),{due:42000,local:24000});
+assert.deepEqual(payments(91000,80000,25000,42000),{due:0,local:11000});
+assert.equal(payments(91000,90000,0,0,1001),null);
+assert.equal(payments(91000,91001,0,0),null);
+assert.equal(balance(91000,91000,false),"Tasan budjetissa");
+assert.match(balance(91000,90999,false),/Yli budjetin 0,01/);
+assert.match(balance(91000,100000,true),/tarkentuu/);
+assert.match(budgetSummary({days:7,budget:{costs:solo,limit:100000,before:1000}}),/Matkan aikana · 230,00/);
 const week=weekCost(4,["walk","local","first","walk","next","local","walk"].map(kind=>({kind,price:kind==="local"?300:1000})),{airport:4000,taxi:1800,rent:17500,fuel:3000,park:2000,extra:0});
 const j=applyWeek(null,"fuengirola",4,2,week,"foot",true);
 assert.deepEqual(j.budget.costs,{transfer:16200,car:0});

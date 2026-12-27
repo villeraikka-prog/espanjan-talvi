@@ -263,3 +263,7 @@ Rantojen lähteet (Comunitat Valenciana) on linkitetty kunkin rannan kohdalta sc
 - AEMETin päivittäisten ylimpien lämpötilojen keskiarvot 1981–2010, [Tenerife Sur](https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=C429I) ja [Málaga Aeropuerto](https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=6155A). Teneriffa on erillinen vertailukohta tammi- ja helmikuun oppaissa.
 - [Centre Pompidou Málaga](https://centrepompidou-malaga.eu/visita/), [Bioparc Fuengirola, 2026](https://bioparcfuengirola.es/en/entradas/), [Santa Bárbaran linna](https://castillodesantabarbara.com/preguntas-frecuentes/), [hissi](https://castillodesantabarbara.com/informacion-del-castillo/) ja [Salinas de Torrevieja](https://www.visitasalinasdetorrevieja.com/es/tren-turistico/). Tarkista retkitiedot ja hinnat uudelleen kauden vaihtuessa.
 - Viikkobudjetit ovat toimituksen laskuesimerkkejä. Lento-, majoitus- ja ruokasummat eivät ole hintahavaintoja. Koko seurueen luvut ovat tiedostossa `public/assets/week-examples.mjs`.
+
+## Lomabudjetti 27.12.2026
+
+Viikon esimerkit yksin, kahdelle ja perheelle ovat laskuharjoituksia. Ennen lähtöä maksettaviksi oletetaan lennot ja majoitus, ja jo maksettu osuus vähennetään ensin niistä. Käyttäjä voi korvata oletuksen jäljellä olevalla ennakkomaksulla. Hakuja varten lisättiin 20 Espanjaoppaan Travelpayouts-linkkiä (12 Kiwitaxi-reittiä, 6 Tiqets-kohdetta ja 2 Kiwi.com-lentohakua). Laskuri ei hae hintoja kumppaneilta.
