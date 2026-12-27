@@ -133,15 +133,15 @@ export default {
     "Kiwi.com"
   ],
   "/kohteet/murcia/": [
-    "Kiwitaxi",
-    "Tiqets",
+    "Radical Storage",
     "Expedia",
-    "Radical Storage"
+    "Kiwitaxi",
+    "Tiqets"
   ],
   "/kohteet/cadiz/": [
-    "Tiqets",
+    "Radical Storage",
     "Expedia",
-    "Radical Storage"
+    "Tiqets"
   ],
   "/kohteet/huelva/": [
     "Expedia",
@@ -465,13 +465,13 @@ export const events = {
   "/kohteet/valencia/|Radical Storage|eo_nord": ["laukkusäilytys","Jos huone ei ole vielä valmis"],
   "/kohteet/valencia/|Tiqets|paiva_valencia": ["nähtävyys","Kokeita ja arkkitehtuuria"],
   "/kohteet/valencia/|Kiwi.com|eo_c_valencia_vlcair": ["lento","Aamuksi vai illaksi Valenciaan?"],
-  "/kohteet/murcia/|Kiwitaxi|eo_murcia": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
-  "/kohteet/murcia/|Tiqets|eo_zoomurcia": ["nähtävyys","Lisäpäivä lasten kanssa"],
-  "/kohteet/murcia/|Expedia|eo-murcia": ["hotelli","Segurajoen varsi ja Malecón"],
   "/kohteet/murcia/|Radical Storage|eo_b_murcia_mur": ["laukkusäilytys","Ilman laukkuja vanhaankaupunkiin"],
-  "/kohteet/cadiz/|Tiqets|eo_buscadiz": ["nähtävyys","Cádiz bussin kyydissä"],
-  "/kohteet/cadiz/|Expedia|eo-cadiz": ["hotelli","Playa de la Victoria"],
+  "/kohteet/murcia/|Expedia|eo-murcia": ["hotelli","Segurajoen varsi ja Malecón"],
+  "/kohteet/murcia/|Kiwitaxi|eo_murcia": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
+  "/kohteet/murcia/|Tiqets|eo_zoomurcia": ["nähtävyys","Toinen päivä lasten kanssa"],
   "/kohteet/cadiz/|Radical Storage|eo_b_cadiz_cad": ["laukkusäilytys","Vielä kierros ennen junan lähtöä"],
+  "/kohteet/cadiz/|Expedia|eo-cadiz": ["hotelli","Playa de la Victoria"],
+  "/kohteet/cadiz/|Tiqets|eo_buscadiz": ["nähtävyys","Jos kävelyä kertyy liikaa"],
   "/kohteet/huelva/|Expedia|eo-huelva": ["hotelli","Paseo de la Rían suunta"],
   "/kohteet/huelva/|Auto Europe|eo_b_huelva_esp": ["auto","Retkipäivä Huelvan ulkopuolella"],
   "/talvehtiminen-espanjassa/|Campcation|link": ["leirintä","Talvehtiminen matkailuautolla"],

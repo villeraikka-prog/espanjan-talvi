@@ -10,7 +10,7 @@ const transfers = {
   "los-alcazares":["los_alcazares","Los Alcázaresiin","Syötä määränpääksi hotellin katuosoite. Tarkista, sisältyvätkö mahdolliset turvaistuimet koko seurueen hintaan."],
   "san-pedro-del-pinatar":["san_pedro_del_pinatar","San Pedro del Pinatariin","Jos yövyt Lo Pagánissa, tarkista, että tarjous kattaa matkan rantaan asti."],
   "la-manga-del-mar-menor":["la_manga","La Mangaan","Tarkista majoituksen kilometrimerkki. Niemen alkuun laskettu hinta ei välttämättä päde pohjoiskärkeen."],
-  murcia:["murcia","Murciaan","Tarkista ensin suoran bussin aikataulu. Tämä kyyti lähtee Alicanten lentoasemalta, ei Corverasta."],
+  murcia:["murcia","Murciaan","<a href='https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html'>Suora bussi</a> Alicanten kentältä Murciaan kestää noin 55 minuuttia. Vertaa kyytiä, jos viimeinen bussi on jo lähtenyt. Haku alkaa Alicantesta (ALC), ei Corverasta (RMU)."],
   torrevieja:["torre","Torreviejaan",'Jos <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/#kuljetuslaskuri">lentoasemabussi</a> ei sovi lentoaikaasi, vertaa ennakkotilauksen hintaa koko seurueelle.'],
   alicante:["via","Alicanten keskustaan",'Jos kävelymatka C6-pysäkiltä on pitkä, vertaa bussilippujen yhteishintaa suoraan kyytiin. Haku päättyy keskustaan. Syötä majapaikan tarkka osoite, jos jatkat San Juaniin.']
 };
@@ -22,14 +22,14 @@ function add(path, before, heading, advice, ...ids) {
   offers.set(key,list);
 }
 for (const [city,[id,to,advice]] of Object.entries(transfers)) {
-  add("kohteet/"+city, city==="alicante"?"tekemista":city==="los-alcazares"?"matkan-hinta":"hyvat-ja-huonot-puolet", "Suoraan Alicanten lentoasemalta", advice, [id,"Katso kyydin hinta "+to]);
+  add("kohteet/"+city, city==="murcia"?"liikkuminen":city==="alicante"?"tekemista":city==="los-alcazares"?"matkan-hinta":"hyvat-ja-huonot-puolet", "Suoraan Alicanten lentoasemalta", advice, [id,"Katso kyydin hinta "+to]);
 }
 const bag = (path,anchor,id,place,advice) => add(path,anchor,"Jos huone ei ole vielä valmis", advice, [id,"Tarkista laukkusäilytys "+place]);
 bag("kohteet/alicante","vuodenajat","alc","Alicanten rautatieaseman lähellä","Kysy ensin, voiko laukun jättää majoitukseen. Jos jatkat junalla, tarkista säilytyspaikan osoite ja viimeinen noutoaika.");
 bag("kohteet/malaga","vuodenajat","zam","María Zambranon lähellä","Jos jatkat junalla muualle, voit kiertää keskustan ilman matkalaukkuja. Vertaa aseman lähistön säilytystä hotellin tarjoamaan palveluun.");
 bag("kohteet/valencia","vuodenajat","nord","València Nordin lähellä","Katso lipusta, lähteekö junasi Nordin vai Joaquín Sorollan asemalta. Varaa aikaa myös laukkujen noutoon.");
-add("kohteet/cadiz","majoitusalueet","Cádiz bussin kyydissä","Jos kävelymatkat tuntuvat pitkiltä, katso kiertoajelun reitti ennen varausta. Vanhankaupungin kapeilla kujilla liikut edelleen jalan.",["buscadiz","Katso Cádizin kiertoajelun pysäkit ja liput"]);
-add("kohteet/murcia","majoitusalueet","Lisäpäivä lasten kanssa","Jos jätät vanhankaupungin toiselle päivälle, tarkista Terra Naturan aukiolo ja lipputyyppi omalle päivällesi. Vesipuistolla on oma kautensa.",["zoomurcia","Vertaa Terra Natura Murcian lippuja"]);
+add("kohteet/cadiz","matkan-hinta","Jos kävelyä kertyy liikaa","Kiertoajelubussilla näet myös vanhankaupungin ulkopuolisia alueita. Vertaa pysäkkejä oman reittisi alkuun ja loppuun. Vanhankaupungin kujilla kuljet edelleen jalan.",["buscadiz","Katso Cádizin kiertoajelun pysäkit ja liput"]);
+add("kohteet/murcia","matkan-hinta","Toinen päivä lasten kanssa","Varaa Terra Naturan eläinpuistoon oma retkipäivä. Tarkista ennen ostoa, mitä lippuun kuuluu ja onko vesipuisto avoinna.",["zoomurcia","Vertaa Terra Natura Murcian lippuja"]);
 const guide = (slug,...args)=>add("artikkelit/"+slug,...args);
 guide("espanja-tammikuussa","uinti","Jos haluat laittaa itse ruokaa Málagassa","Vertaa kuuden yön vuokraa hotellin kokonaishintaan. Tarkista erikseen siivousmaksu ja se, pääsetkö kauppaan kävellen.","malaga");
 for (const [slug,anchor,id,heading,advice,label,stay] of [

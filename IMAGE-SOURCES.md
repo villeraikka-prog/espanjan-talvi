@@ -255,3 +255,10 @@ Karttapohjat © IGN / Sistema Cartográfico Nacional, [CC BY 4.0](https://creati
 ## Vera Pueblo ja Vera Playa · 27.12.2026
 
 [Aluekartta, vera-ign.jpg](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-1.8980,37.1810,-1.7740,37.2665&WIDTH=1240&HEIGHT=1074&FORMAT=image/jpeg) © IGN / Sistema Cartográfico Nacional, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). IGNBaseTodo, WMS 1.1.1, EPSG:4326. Alkuperäinen JPEG (1 240 × 1 074). Suomenkieliset aluemerkinnät ovat erillisiä linkkejä kartan päällä.
+
+## Murcia ja Cádiz · 27.12.2026
+
+Kävelykartat © IGN / Sistema Cartográfico Nacional, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). IGNBaseTodo, WMS 1.1.1, EPSG:4326. Karttapalvelun alkuperäisten JPEG-kuvien päällä näkyvät kohdenumerot ovat Espanjaoppaan omia HTML-linkkejä.
+
+- [Murcian keskusta, murcia-walk.jpg, 1 480 × 1 160](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-1.1400,37.9791,-1.1254,37.9881&WIDTH=1480&HEIGHT=1160&FORMAT=image/jpeg)
+- [Cádizin vanhakaupunki, cadiz-walk.jpg, 1 480 × 976](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-6.3117,36.5230,-6.2836,36.5379&WIDTH=1480&HEIGHT=976&FORMAT=image/jpeg)

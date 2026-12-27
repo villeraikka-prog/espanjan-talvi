@@ -237,7 +237,7 @@ export const seasonalTravelArticles = [
       },
       {
         id: "helteet", heading: "Minne jos helle väsyttää?",
-        html: `<p><a href="/kohteet/cadiz/?kuukausi=6">Cádizissa</a> päivän ylin on keskimäärin 25,3 °C. Sisämaassa <a href="/kohteet/murcia/?kuukausi=6">Murciassa</a> vastaava luku on 31 °C. Jos haaveilet kävelylomasta, ero kannattaa ottaa huomioon jo kohdetta valitessa.</p>
+        html: `<p><a href="/kohteet/cadiz/?kuukausi=6">Cádizissa</a> päivän ylin on keskimäärin 25,3 °C. Sisämaassa <a href="/kohteet/murcia/?kuukausi=6">Murciassa</a> vastaava luku on 31 °C. Jos helle väsyttää, lähde <a href="/kohteet/cadiz/#cadiz-paivassa">Cádizissa rannan suuntaan</a>. <a href="/kohteet/murcia/#murcia-paivassa">Murcian vanhankaupungin kierros</a> kannattaa aloittaa aamulla.</p>
         <p>Málagassa käy Alcazabassa aamulla ja jätä museot iltapäivään. Tarkista <a href="/kohteet/malaga/#linnoitukset">linnoitusten reitit ja liput</a>. Jos voit matkustaa jo <a href="/artikkelit/espanja-toukokuussa/">toukokuussa</a>, päivät ovat keskimäärin lähes neljä astetta viileämpiä.</p>`
       },
     ],

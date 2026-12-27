@@ -182,17 +182,17 @@ const guides = {
     }
   ],
   "/kohteet/murcia/": [
-    "liikkuminen",
+    "hyvat-ja-huonot-puolet",
     "Ilman laukkuja vanhaankaupunkiin",
-    "Jos saavut junalla, katso, sopiiko Artillerían alue kävelyreitillesi. Tarkista erityisesti, saatko laukut ulos ennen paluujunaa.",
+    "Jos saavut Murcia del Carmenin asemalle ennen huoneen luovutusta, kysy ensin hotellin säilytyksestä. Artillerían säilytyspiste on junamatkailijalle vaihtoehto. Tarkista noutoaika.",
     {
       "eo_b_murcia_mur": "Laukkusäilytys Artillerían alueella"
     }
   ],
   "/kohteet/cadiz/": [
-    "matkan-hinta",
+    "hyvat-ja-huonot-puolet",
     "Vielä kierros ennen junan lähtöä",
-    "Jos palaat vanhastakaupungista asemalle, jätä laukut matkan varrelle. Tarkista kävelymatka säilytyspisteestä laiturille.",
+    "Kysy ensin hotellilta, voitko jättää laukut lähtöpäiväksi. Jos jatkat junalla, vertaa aseman lähellä olevan säilytyspisteen aukioloa paluujunasi lähtöön.",
     {
       "eo_b_cadiz_cad": "Laukkusäilytys Cádizin aseman lähellä"
     }

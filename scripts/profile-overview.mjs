@@ -49,7 +49,7 @@ export function overview(record, map, assessments, first) {
   if(!airport)throw new Error(name);
   const rating=k=>assessments.find(a=>a.categoryId===k).score.toLocaleString("fi-FI");
   const visit=visits[id]||id+"-highlights-title";
-  const chart=id==="los-alcazares"?"#rannat-kartalla":id==="fuengirola"?"#fuengirola-kartta":map||"/kohteet/#kartta";
+  const chart=["murcia","cadiz"].includes(id)?"#kaupunkikartta":id==="los-alcazares"?"#rannat-kartalla":id==="fuengirola"?"#fuengirola-kartta":map||"/kohteet/#kartta";
   if (!rides[id]) throw new Error("Missing local travel note for " + id);
   const lagoon = ["los-alcazares","san-pedro-del-pinatar","la-manga-del-mar-menor"].includes(id);
   return `<div class="month-strip">
@@ -80,6 +80,8 @@ export function costs(id) {
 }
 // Keep the first three jumps visible on phones. Retain the other options in the contents menu.
 const localShortcuts = {
+  murcia:["paivan-liput","Pääsyliput"],
+  cadiz:["paivan-liput","Pääsyliput"],
   vera: ["rantabussi","Bussimatkat"],
   "javea-xabia": ["lentokentalta","Kentältä perille"],
   cartagena: ["cartagena-paivassa", "Paluu laivalle"],

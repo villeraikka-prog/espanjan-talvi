@@ -1,0 +1,150 @@
+"""Local and live Murcia and Cádiz smoke tests. Intercept measurement and all partner navigation."""
+from pathlib import Path
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from threading import Thread
+from playwright.sync_api import sync_playwright
+import os,sys,json,subprocess
+root=Path(__file__).resolve().parents[1]
+class Site(SimpleHTTPRequestHandler):
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,directory=str(root/"public"),**kwargs)
+    def log_message(self,*args): pass
+live="--live" in sys.argv
+snap=os.environ.get("WALK_SNAP")
+keys=json.loads(subprocess.check_output(["node","--input-type=module","-e",'import {events} from "./scripts/click-pages.mjs"; console.log(JSON.stringify(Object.keys(events)))']))
+def test(br,base,city,width,js=True):
+    path=f"/kohteet/{city}/"
+    murcia=city=="murcia"
+    expected=[k for k in keys if k.startswith(path+"|")]
+    mobile=width<760
+    c=br.new_context(has_touch=mobile,is_mobile=mobile,java_script_enabled=js,reduced_motion="reduce",viewport={"width":width,"height":864})
+    p=c.new_page();p.set_default_timeout(24000);p.set_default_navigation_timeout(75000);errors=[];hits=[];seen=[]
+    def intercept(route):
+        req=route.request
+        if '/mittaus/' in req.url:
+            assert req.method=='POST' and 'referer' not in req.headers
+            (hits if req.url.endswith('linkki') else seen).append(req.post_data)
+            return route.fulfill(status=204)
+        if req.url.startswith(base+'/') and not req.url.startswith(base+'/cdn-cgi/'):
+            return route.continue_()
+        return route.abort()
+    c.route('**/*',intercept)
+    p.on('pageerror',lambda e: errors.append(str(e)))
+    p.on('response',lambda r: errors.append((r.status,r.url)) if r.status>=400 else None)
+    a=p.goto(base+path,wait_until='domcontentloaded')
+    assert a.status==200;print(city,width,"loaded",flush=True);p.wait_for_load_state("networkidle",timeout=55000)
+    L=p.locator
+    assert L("h1").count()==1 and 'nähtävyydet kartalla' in p.title()
+    def size():
+        assert not errors,errors
+        assert p.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),(width,p.url)
+    def shot(target,label):
+        if snap and js and width in (320,390,768,1366):
+            L(target).first.evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
+            p.wait_for_timeout(145)
+            p.screenshot(path=f"{snap}-{city}-{width}-{label}.png")
+    size()
+    assert L("main a[rel~=sponsored]").count()==len(expected)==(4 if murcia else 3)
+    assert L(".cw-stops details").count()==5
+    L(".profile-actions a[href='#"+city+"-paivassa']").click()
+    L(".cw-img img").scroll_into_view_if_needed()
+    L(".cw-img img").evaluate("e=>e.decode()")
+    assert L(".cw-img img").evaluate("e=>e.naturalWidth===1480")
+    shot("#kaupunkikartta","map")
+    if not js:
+        assert L(".cw-stops details:visible").count()==5 and L(".cw-plans p:visible").count()==2
+        assert L(".cw-directions a:visible").count()==(2 if murcia else 3)
+        assert L(".cw-calc").is_hidden() and L(".cw-switch").is_hidden()
+        L(".cw-stops summary").last.click()
+        assert L(".cw-stops details").last.evaluate("e=>e.open")
+        size()
+        c.close();print("No JS OK",city,flush=True);return
+    assert p.evaluate("""() => {
+        const box=document.querySelector('.cw-frame').getBoundingClientRect();
+        const pins=Array.from(document.querySelectorAll('.cw-pin'),p=>p.getBoundingClientRect());
+        return pins.every((a,i)=>a.left>=box.left && a.right<=box.right && a.top>=box.top && a.bottom<=box.bottom &&
+          a.width>=44 && a.height>=44 && pins.slice(i+1).every(b=>
+          b.bottom<=a.top || b.top>=a.bottom || b.left>=a.right || b.right<=a.left))
+    }"""),(city,width,"touch targets")
+    steps=L(".cw-stops details")
+    pins=L(".cw-pin")
+    def activate(a):
+        if mobile: a.tap()
+        else: a.press("Space" if a.get_attribute("type")=="checkbox" else "Enter")
+    for i in [1,2,4,0,3]:
+        activate(pins.nth(i))
+        assert L(".cw-stops details[open]").count()==1
+        assert steps.nth(i).evaluate("e=>e.open") and pins.nth(i).get_attribute("aria-current")=="step"
+        assert p.url.endswith(f"#{city}-piste-{i+1}")
+    activate(steps.nth(3).locator("summary"))
+    assert not L(".cw-stops details[open]").count()
+    activate(steps.nth(3).locator("summary"))
+    assert steps.nth(3).evaluate("e=>e.open")
+    buttons=L(".cw-switch button")
+    def check_route(full):
+        assert buttons.nth(int(full)).get_attribute("aria-pressed")=="true"
+        assert L(".cw-pin:visible").count()==L(".cw-stops details:visible").count()==(5 if full else (3 if murcia else 4))
+        assert L(".cw-directions a:visible").count()==(1 if murcia and not full else 2)
+        assert ("Tavira" in L(".cw-directions a:visible").first.get_attribute("href"))==(not murcia and full)
+        size()
+    def total(n,price):
+        assert L("#cw-total").text_content()==f"{n} × {price} € = {n*price} €",L("#cw-total").text_content()
+    check_route(True)
+    total(1,6 if murcia else 8)
+    activate(buttons.first)
+    check_route(False)
+    assert p.url.endswith("#kaupunkikartta")
+    if murcia: activate(L("#cw-casino"))
+    total(1,0)
+    L("#cw-people").select_option("6")
+    L("#cw-church").select_option("8" if murcia else "12")
+    total(6,8 if murcia else 12)
+    assert p.evaluate("""() => {
+        const people=document.querySelector('#cw-people'), church=document.querySelector('#cw-church');
+        const output=document.querySelector('#cw-total');
+        for (const n of [1,2,3,4,5,6]) {
+          people.value=n; people.dispatchEvent(new Event('change'));
+          for (const price of Array.from(church.options,opt=>Number(opt.value))) {
+            church.value=price; church.dispatchEvent(new Event('change'));
+            if(output.textContent!==n+' × '+price+' € = '+n*price+' €') return false;
+          }
+        }
+        return true;
+    }""")
+    if murcia:
+        activate(L("#cw-casino"))
+        assert "kuuden tunnin" in L("#cw-advice").text_content()
+    activate(buttons.last)
+    check_route(True)
+    total(6,14 if murcia else 20)
+    assert L(".cw-calc a[href^='/budjetti/']").get_attribute("href")=="/budjetti/?kohde="+city+"#lomabudjetti"
+    shot("#paivan-liput","tickets")
+    if width in (390,1366):
+        activate(buttons.first)
+        p.goto(base+path+"#"+city+"-piste-4",wait_until="networkidle")
+        p.wait_for_function("document.querySelectorAll('.cw-stops details')[3].open")
+        check_route(True)
+        p.reload(wait_until="networkidle")
+        assert steps.nth(3).evaluate("e=>e.open")
+        # Never open an affiliate network. The browser requests are intercepted above.
+        p.evaluate("for (let t of ['click','auxclick']) window.addEventListener(t,e=>e.preventDefault())")
+        for a in L("main a[rel~=sponsored]").all():
+            a.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+            p.wait_for_timeout(1250)
+            if mobile:a.tap()
+            else:a.press("Enter")
+        p.wait_for_timeout(350)
+        assert sorted(hits)==sorted(expected) and set(seen)==set(expected),(hits,seen,expected)
+    size()
+    print(city,width,"OK",len(hits),"opens",len(set(seen)),"offers viewed",flush=True)
+    c.close()
+with ThreadingHTTPServer(("127.0.0.1",0),Site) as srv,sync_playwright() as pw:
+    Thread(target=srv.serve_forever,daemon=True).start()
+    base="https://espanjaopas.fi" if live else "http://127.0.0.1:"+str(srv.server_port)
+    br=pw.chromium.launch(channel='chrome',headless=True,args=['--disable-background-networking'])
+    for width in [390,320,1366,768,1024,360,430]:
+        for city in ("cadiz","murcia"): test(br,base,city,width)
+    for city in ("cadiz","murcia"): test(br,base,city,360,False)
+    srv.shutdown()
+    print("All checks passed on",base,flush=True)
+    br.close()

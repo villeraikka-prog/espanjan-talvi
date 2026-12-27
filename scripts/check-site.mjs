@@ -177,6 +177,26 @@ for (const id of ["aguilas","puerto-de-mazarron"]) {
     for (const key of ["origin","waypoints","destination"]) assert.match(url.searchParams.get(key),/^37[.]\d+,-1[.]\d+$/);
   }
 }
+// City walks must work as a guide even before the optional module runs.
+for (const [city,partnerCount,priceUrls] of [
+  ["murcia",4,["https://catedralmurcia.org/visita/","https://realcasinomurcia.com/visitas/"]],
+  ["cadiz",3,["https://catedraldecadiz.com/horarios-visita-turistica/","https://torretavira.com/reservas"]],
+]){
+  const page=readFileSync(path.join(publicRoot,"kohteet",city,"index.html"),"utf8");
+  for (const asset of ["city-walk.css","city-walk.mjs",city+"-walk.jpg"])
+    assert.ok(page.includes('"/assets/'+asset+'"'),city+" needs "+asset);
+  for(const anchor of ["kaupunkikartta","paivan-liput","cw-people","cw-church","cw-total"]){
+    assert.ok(page.includes('id="'+anchor+'"'),city+" needs "+anchor);
+  }
+  for(const url of priceUrls) assert.ok(page.includes('href="'+url+'"'),city+" needs "+url);
+  assert.equal((page.match(/class="cw-pin"/g)||[]).length,5);
+  for(let n=1;n<=5;n++){
+    const step=city+"-piste-"+n;
+    assert.ok(page.includes('href="#'+step+'"') && page.includes('<details id="'+step+'"'),step);
+  }
+  assert.equal((page.match(/<a [^>]*rel="[^"]*sponsored[^"]*"/g)||[]).length,partnerCount,city);
+}
+
 // Vera, Baraza line 2. Compare the selected stops with the example runs in both directions.
 const veraTimes = [[0,55],[16,40],[18,37],[20,35],[25,30],[35,25],[45,15],[60,0]];
 assert.deepEqual(veraStops.map(stop=>stop.slice(1)),veraTimes);
@@ -198,7 +218,7 @@ for (const [city, anchor, walksExpected, pinsExpected] of [
   ["malaga", "linnoitukset", 2, 0],
   ["torrevieja", "suolajarvi", 1, 2],
   ["murcia", "murcia-paivassa", 3, 0],
-  ["cadiz", "cadiz-paivassa", 2, 0],
+  ["cadiz", "cadiz-paivassa", 3, 0],
   ["almerimar", "satamakavely", 2, 0],
   ["vera", "vera-playa", 1, 0],
 ]) {
@@ -1352,7 +1372,7 @@ for (const record of DESTINATION_RECORDS) {
     } else {
       assert.ok(ratingSection.includes(assessment.publicDescription), `Published profile is missing the approved traveler-facing copy: ${record.id}/${assessment.categoryId}`);
       assert.ok(ratingCard.includes("Tarkistettu "), `Category card must retain its checked date: ${record.id}/${assessment.categoryId}`);
-      for (const source of assessment.sources) assert.ok(ratingCard.includes(`href="${source}"`), `Category card must retain its own source link: ${record.id}/${assessment.categoryId}`);
+      for (const source of assessment.sources) assert.ok(ratingCard.includes(`href="${source.replaceAll("&", "&amp;")}"`), `Category card must retain its own source link: ${record.id}/${assessment.categoryId}`);
       if (assessment.scope === DESTINATION_ASSESSMENT_METHOD.sharedScope) {
         assert.ok(!ratingCard.includes(DESTINATION_ASSESSMENT_METHOD.sharedScope), `Shared scope must not repeat inside each category card: ${record.id}/${assessment.categoryId}`);
       } else {

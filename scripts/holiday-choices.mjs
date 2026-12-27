@@ -256,8 +256,8 @@ const areas = {
     ["La Fossa","Valitse kallion toinen puoli, jos haluat aamuisin tälle rannalle. Päivittäinen käynti vanhassakaupungissa vie enemmän aikaa.","la-fossa"],
   ],
   murcia:[
-    ["Katedraalin ympäristö","Katedraalin lähellä voit poiketa huoneeseen lepäämään ennen illallista Plaza de las Floresilla. Jos yöunet häiriintyvät helposti, pyydä huonetta sisäpihan puolelta.","https://www.turismodemurcia.es/es/que-ver-visitar"],
-    ["Segurajoen varsi ja Malecón","Jos haluat aamulenkille heti ovelta, etsi majoitusta Puente Viejon ja Malecónin puutarhan väliltä. Tarkista kartasta, kummalla puolella jokea majoitus on.","https://www.turismodemurcia.es/es/paseo-del-malecon"],
+    ["Katedraalin ympäristö","Katedraalin lähellä voit poiketa huoneeseen lepäämään ennen illallista Plaza de las Floresilla. Jos yöunet häiriintyvät helposti, pyydä huonetta sisäpihan puolelta.","https://www.turismoregiondemurcia.es/es/monumento/catedral-de-murcia-327/"],
+    ["Segurajoen varsi ja Malecón","Jos haluat aamulenkille heti ovelta, etsi majoitusta Puente Viejon ja Malecónin puutarhan väliltä. Tarkista kartasta, kummalla puolella jokea majoitus on.","https://www.turismoregiondemurcia.es/es/lugar_de_interes/paseo-del-malecon-5120/"],
   ],
   cadiz:[
     ["La Viña ja La Caleta","La Viñassa pääset illalliselta kävellen majapaikkaan ja aamulla La Caletaan uimaan. Jos saavut junalla isojen laukkujen kanssa, katso etukäteen, kuinka pitkä matka asemalta on ovelle.","https://turismo.cadiz.es/es/visitas-y-paseos-por-la-ciudad"],

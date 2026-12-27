@@ -60,7 +60,7 @@ const adviceByCity = new Map([
     "Jos saavut myöhään, sovi avainten nouto ja anna kuljettajalle hotellin katuosoite sataman nimen sijaan.",
   ]],
   ["cadiz", [
-    "Lisää La Viñan hotellihintaan pysäköinti ja vertaa summaa La Victorian majoituksiin.",
+    "Haku kattaa koko Cádizin. Jos haluat kävellä illalla La Caletaan, etsi hotelleja La Viñasta. Pitkän hiekkarannan löydät Playa de la Victorian varrelta.",
   ]],
   ["valencia", [
     "Vertaa saman viikon hintoja El Cabanyalissa ja Ciutat Vellassa. Lisää arvioon matkat rannalle tai keskustaan.",
