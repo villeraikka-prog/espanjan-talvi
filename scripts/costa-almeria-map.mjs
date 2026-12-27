@@ -158,6 +158,7 @@ export const almeriaArticle = {
     { id: "paluu", heading: "Riittääkö vaihtoaika sunnuntaina?",
       html: `<p>Valitse ensin se bussi, jolla ehdit lennolle. Katso sen jälkeen, millä vuorolla pääset asunnolta vaihtopaikalle. Almerimarissa tarkistettavia välejä on kolme: satamasta El Ejidoon, sieltä Almeríaan ja asemalta kentälle.</p>
       <p>Seutubussien taulukoissa <strong>L–V</strong> tarkoittaa maanantaista perjantaihin, <strong>S–D–F</strong> lauantaita, sunnuntaita ja pyhäpäiviä. <strong>L–D</strong> tarkoittaa jokaista viikonpäivää. Tarkista myös päiväkohtaiset poikkeukset.</p>
+      <p>Valitsetko talviasuntoa? Katso kävelymatkat kauppaan ja rannalle <a href="/kohteet/almeria/#aluekartta">Almerían aluekartalta</a> tai <a href="/kohteet/almerimar/#aluekartta">Almerimarin sataman ympäriltä</a>.</p>
       <p>Matkalla Vera Playaan? <a href="/kohteet/vera/#majoitusalueet">Vertaa keskustaa ja Veran ranta-alueita kartalla</a>. <a href="/kohteet/vera/#rantabussi">Katso linjan 2 matka-ajat pysäkkien välillä</a> ja tarkista <a href="${baraza[0]}">oman matkasi vuorot Barazalta</a>.</p>
       <p class="small-note">Reittitiedot tarkistettu 13.12.2026. Kartan merkit näyttävät alueet ja vaihtopaikat likimääräisesti. Tarkista lähtölaituri paikan päällä.</p>` },
     { id: "majoitus", heading: "Mistä kannattaa vuokrata asunto ilman autoa?",

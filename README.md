@@ -195,3 +195,9 @@ node scripts/channel-report.mjs 2026-11-22 2026-12-19 ../gscG.json ../d1G.json .
 Tiedosto `scripts/javea-map.mjs` tuottaa majoitusalueet, bussiaseman, kahdeksan kenttäkyydin maamerkkiä ja kävelyreitit. `scripts/holiday-choices.mjs` lisää aluekuvaukset ja nykyisen majoitushaun. Pisteiden paikat lasketaan IGN-kartan rajauksesta. Nimet ja numerot sijoitetaan erikseen, jotta niihin voi osua puhelimella. `public/assets/javea-map.mjs` vaihtaa näkymää ja säilyttää valinnan ankkurissa. Alueiden vanhat linkit `#alue-1`–`#alue-3` toimivat edelleen. Ilman JavaScriptiä reitit näkyvät luettelona.
 
 Aja `python scripts/check-javea.py` ja `python scripts/check-javea.py --webkit`. Lisää `--live` tarkistaaksesi tuotannon. Testi estää ulkoiset siirtymät ja mittauspyynnöt. Tarkista lähteiden muutokset erityisesti ennen kenttäpysäkkien, kävelymatkojen tai lippuhinnan päivittämistä.
+
+## Almería ja Almerimar
+
+Reittien lähteet ja mittaustapa ovat tiedostossa SOURCES.md. `scripts/lei-neighborhoods.mjs` piirtää reitit IGN-kartoille tiedostosta `scripts/lei-routes.mjs`. `scripts/lei.mjs` kokoaa kenttäyhteydet. Kaikki reittilinkit ja vertailun ohjeet toimivat ilman JavaScriptiä. Kartan valinnat ja laskurit toimivat selaimessa, hintoja ei lähetetä palvelimelle.
+
+Aja `python scripts/check-lei.py` ja `python scripts/check-lei.py --webkit`. Lisää `--live` tuotannon tarkistukseen. Selainkokeet estävät ulkoiset siirtymät ja sieppaavat mittauspyynnöt paikallisesti.

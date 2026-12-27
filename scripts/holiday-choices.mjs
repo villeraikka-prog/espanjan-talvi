@@ -2,6 +2,7 @@ import { alcazaresLocator } from "./costa-calida-map.mjs";
 import { areaWalks, routeHelp, waterGuide } from "./area-walks.mjs";
 import { hotelChoice } from "./expedia-links.mjs";
 import { javeaMap } from "./javea-map.mjs";
+import { winterLodging } from "./lei-neighborhoods.mjs";
 // Each comparison answers a distinct travel decision. The climate renderer uses the same
 // station and rent series as the destination pages. A regional comparison shows examples.
 export const marMenorPairRoute = "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/#valitse-tukikohta";
@@ -278,6 +279,7 @@ const winters = {
   valencia:"Kokeile kahta reittiä, aamulla rannalle ja illalla takaisin vanhastakaupungista. Jos käyt rannalla vain viikonloppuna, keskustan puolelta voi kertyä vähemmän matkoja.",
 };
 export function lodging(id, escape) {
+  if (id==="almeria" || id==="almerimar") return winterLodging(id, areas[id], hotelChoice(id), localMap);
   if(id==="javea-xabia")return javeaMap(areas[id],hotelChoice(id));
   if (!areas[id]) {
     if (!winters[id]) throw new Error("Missing lodging advice for " + id);
@@ -286,8 +288,8 @@ export function lodging(id, escape) {
   const marMenor = marMenorStayProfiles[id];
   const heading = marMenor ? (id === "los-alcazares" ? "Majoitus Los Alcázaresissa: keskusta vai Los Narejos?" : "Majoitus San Pedro del Pinatarissa: keskusta vai Lo Pagán?") : "Missä kannattaa majoittua?";
   return `${id==="los-alcazares"?alcazaresLocator():""}<section class="destination-profile-section" aria-labelledby="majoitusalueet">
-    <div class="section-heading"><h2 id="majoitusalueet">${id === "benidorm" ? "Missä majoittua Benidormissa – Levante vai Poniente?" : heading}</h2>${marMenor || ["almeria","almerimar","cartagena"].includes(id) ? routeHelp : ""}</div>
-    <div class="stay-areas"${marMenor || ["almeria","almerimar","cartagena"].includes(id) ? ` data-places="${id}"` : ""}>${areas[id].map(([title,copy,ref],index)=>{
+    <div class="section-heading"><h2 id="majoitusalueet">${id === "benidorm" ? "Missä majoittua Benidormissa – Levante vai Poniente?" : heading}</h2>${marMenor || id==="cartagena" ? routeHelp : ""}</div>
+    <div class="stay-areas"${marMenor || id==="cartagena" ? ` data-places="${id}"` : ""}>${areas[id].map(([title,copy,ref],index)=>{
       const local = !ref.startsWith("https:");
       const href = local ? localMap(id,ref) : ref;
       const route = marMenorWalks[ref];

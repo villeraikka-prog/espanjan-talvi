@@ -266,3 +266,10 @@ Kävelykartat © IGN / Sistema Cartográfico Nacional, [CC BY 4.0](https://creat
 ## Jávean majoitus- ja saapumiskartta, 27.12.2026
 
 [Jávea, javea-ign.jpg, 1 280 × 1 292](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=0.150,38.749,0.216,38.801&WIDTH=1280&HEIGHT=1292&FORMAT=image/jpeg) © IGN / Sistema Cartográfico Nacional, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). IGNBaseTodo, WMS 1.1.1, EPSG:4326. Karttapalvelun palauttama JPEG on tallennettu sellaisenaan. Espanjaoppaan valittavat merkit, apuviivat ja mittakaava näkyvät kuvan päällä. Rajaus on 0,150–0,216 °E ja 38,749–38,801 °N.
+
+## Almerían ja Almerimarin aluekartat, 27.12.2026
+
+- [Almería, almeria-ign.jpg, 1 480 × 1 110](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-2.478,36.820,-2.433,36.847&WIDTH=1480&HEIGHT=1110&FORMAT=image/jpeg)
+- [Almerimar, almerimar-ign.jpg, 1 480 × 1 036](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-2.812,36.686,-2.771,36.709&WIDTH=1480&HEIGHT=1036&FORMAT=image/jpeg)
+
+Karttapohjat © IGN / Sistema Cartográfico Nacional, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). IGNBaseTodo, WMS 1.1.1, EPSG:4326. JPEG-tiedostot on tallennettu sellaisinaan. Espanjaopas näyttää numeroidut alueet ja kävelyreitit kartan päällä. Reitit © [OpenStreetMapin tekijät](https://www.openstreetmap.org/copyright). Katso reititys ja esimerkkipisteet tiedostosta SOURCES.md.

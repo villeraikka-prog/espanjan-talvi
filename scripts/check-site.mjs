@@ -579,7 +579,14 @@ for (const route of expectedPublishedProfileRoutes) {
   assert.ok(page.includes('class="place-rail"') && page.includes('for="quick-month"'), route);
   const city = route.split("/")[2];
   if (!interactiveStays.has(city)) continue;
-  assert.ok(page.includes('data-places="'), route);
+  if (city==="almeria" || city==="almerimar") {
+    assert.ok(page.includes(`data-lei-areas="${city}"`),route);
+    assert.equal(page.match(/data-route="/g)?.length,9,route);
+    for(const id of ["aluekartta","alue-1","alue-2","alue-3","talvikulut","lentokentat"]) {
+      assert.equal(page.split(`id="${id}"`).length,2,route);
+    }
+    assert.ok(page.includes(`/assets/${city}-ign.jpg`) && page.includes("openstreetmap.org/copyright"),route);
+  } else assert.ok(page.includes('data-places="'), route);
   assert.equal(page.match(/class="mar-menor-walks"/g)?.length, 3, route);
   for (const [, href] of page.matchAll(/href="(https:\/\/www.google.com\/maps\/dir\/[^"]+)"/g)) {
     const params = new URL(href.replaceAll("&amp;", "&")).searchParams;

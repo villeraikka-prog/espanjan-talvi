@@ -1,15 +1,5 @@
 // Landmarks are examples, not measured routes from a particular rental.
 const areas = {
-  almeria: [
-    ["Catedral de Almería", "Mercado Central", "Estación Intermodal", "Playa del Zapillo"],
-    ["Playa del Zapillo", "Mercado Central", "Estación Intermodal", "Catedral de Almería"],
-    ["Estación Intermodal", "Mercado Central", "Playa del Zapillo", "Catedral de Almería"],
-  ],
-  almerimar: [
-    ["Puerto Deportivo de Almerimar", "Mercadona", "Playa de Poniente", "Playa de Levante"],
-    ["Playa de Poniente", "Mercadona", "Puerto Deportivo de Almerimar"],
-    ["Playa de Levante", "Mercadona", "Puerto Deportivo de Almerimar"],
-  ],
   cartagena: [
     ["Plaza de San Francisco", "Estación de Autobuses", "Museo del Teatro Romano"],
     ["Monumento a los Héroes de Cavite", "Estación de Autobuses", "Plaza de San Francisco"],
@@ -26,7 +16,7 @@ const areas = {
     ["Playa Serena", "Plaza de Colón", "Mercadona Urbanización"],
   ],
 };
-const towns = { almeria:"Almería", almerimar:"Almerimar, El Ejido", cartagena:"Cartagena, Murcia", manga:"La Manga del Mar Menor", roquetas:"Roquetas de Mar" };
+const towns = { cartagena:"Cartagena, Murcia", manga:"La Manga del Mar Menor", roquetas:"Roquetas de Mar" };
 
 export function areaWalks(id, index) {
   if (!areas[id]) return "";
