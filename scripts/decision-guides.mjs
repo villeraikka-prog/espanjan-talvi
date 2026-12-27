@@ -92,7 +92,7 @@ function monthContent(g) {
   const next = g.next === 5 ? link("/artikkelit/espanja-toukokuussa/","Espanja toukokuussa") : toGuide(months[g.next-1]);
   return `<section class="guide-block" id="saa"><h2>${g.question}</h2><p>${g.answer}</p>
     ${climate(g.ids,g.month,"month","Luvut kuvaavat pitkän ajan keskiarvoja. Oman matkan sää voi poiketa niistä.")}</section>
-    ${[2,3].includes(g.month)?'<p><a href="/artikkelit/hiihtoloma-espanjassa/">Hiihtoloma Espanjassa 2027 lasten kanssa</a> · Tarkista lomaviikko, vertaile kolmea kohdetta ja kysy hotellilta altaan lämmityksestä espanjaksi.</p>':""}${week(g.month)}${renderMonthWindow(g.month)}
+    ${[2,3].includes(g.month)?'<p><a href="/artikkelit/hiihtoloma-espanjassa/">Hiihtoloma Espanjassa 2027 lasten kanssa</a> · Tarkista lomaviikko, vertaile kolmea kohdetta ja kysy hotellilta altaan lämmityksestä espanjaksi.</p>':""}${g.month>=3 ? renderMonthWindow(g.month)+week(g.month) : week(g.month)+renderMonthWindow(g.month)}
     <section class="guide-block" id="matkavinkit"><h2>Kolme tapaa viettää loma</h2>
     <div class="month-ideas">${g.plans.map(([title,copy,url,label,route,routeLabel])=>`<article><h3>${title}</h3><p>${copy}</p>${link(url,label)}${route ? `<p>${link(route,routeLabel)}</p>` : ""}</article>`).join("")}</div></section>
 ${g.month===4 ? `    <section class="guide-block april-dates" id="paasiainen">
@@ -102,7 +102,7 @@ ${g.month===4 ? `    <section class="guide-block april-dates" id="paasiainen">
       <p>Huhtikuun iso juhla Sevillassa on <a href="https://visitasevilla.es/fiestas-de-sevilla/">Feria de Abril 13.–18.4.2027</a>. Jos suunnittelet rauhallista kaupunkilomaa, vertaa majoituksen hintoja ja saatavuutta myös juhlaa edeltävälle tai seuraavalle viikolle.</p>
     </section>
 ` : ""}    <section class="decision-story" id="uinti"><div><h2>Voiko meressä uida?</h2><p>${g.swim}</p>
-    ${link(`/meriveden-lampotila-espanjassa/#haku-${g.month}`,"Vertaa 24 kohteen merivettä")}</div>
+    ${link(`/meriveden-lampotila-espanjassa/#haku-${g.month}`,g.month>=3?"Vertaa meriveden lämpöä eri rannoilla":"Vertaa 24 kohteen merivettä")}</div>
     <aside><h3>Entä jos loma siirtyy?</h3><p>${g.nextText}</p>${next}</aside></section>
     <nav class="season-next" aria-label="Suunnittele matkaa">${months.filter(m=>m!==g && m.month!==g.next).map(toGuide).join("")}<a href="/artikkelit/milloin-espanjaan/#saakalenteri?kohde=kaikki&amp;kk=${g.month}">Vertaa koko vuotta omilla säätoiveilla</a><a href="/artikkelit/milloin-espanjaan/#lampimimmat">Lämpimimmät kohteet kuukausittain</a>
     ${g.month === 4 ? link("/artikkelit/espanja-syyskuussa/","Entä uintiloma syyskuussa?") : link(`/talvehtiminen-espanjassa/?kuukausi=${g.month}#talvivertailu`,"Vertaa 24 talvikohdetta")}</nav>`;
@@ -114,7 +114,7 @@ export function decisionPages(env) {
     const route = routeFor(g);
     const photo = guidePhoto(route, photos.get(g.ids?.[0] ?? g.sides[0][0]));
     const breadcrumb = [["Etusivu","/"],["Oppaat","/artikkelit/"],[g.name,route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
-    const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.sides?g.summary:seasonDescriptions[g.month],route,breadcrumb,mapStyles:lei(g)?leiStyle+'<script type="module" src="/assets/lei.mjs"></script>':twoTowns(g)?'<link rel="stylesheet" href="/assets/two-towns.css">':!g.sides ? '<link rel="stylesheet" href="/assets/month-wishes.css">' : ""});
+    const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.sides?g.summary:seasonDescriptions[g.month],route,breadcrumb,mapStyles:lei(g)?leiStyle+'<script type="module" src="/assets/lei.mjs"></script>':twoTowns(g)?'<link rel="stylesheet" href="/assets/two-towns.css">':!g.sides ? '<link rel="stylesheet" href="/assets/month-wishes.css">'+(g.month>=3?'<link rel="stylesheet" href="/assets/spring.css">':"") : ""});
     const places = g.sides?.map(([id,,,,,region])=>[id,region || get(id).name]);
     const tools = lei(g) ? [["lomavalinta","Valitse kohde"],["matkahinta","Laske hinta"]]
       : g.walkPlanner ? [["rantamatka","Laske kävelymatka"]]
@@ -122,7 +122,7 @@ export function decisionPages(env) {
     const pairActions = [...tools,["vertailu",twoTowns(g)?"Valitse matkakuukausi":"Sää ja vuokrat"],...(!tools.length ? [["arki","Arki perillä"]] : []),["kartat","Kartat"]];
     const sections = g.sides
       ? [...places.map(([id,name])=>["opas-"+id,name]),...tools,["vertailu","Sää ja vuokrat"],["arki","Arki perillä"],["kartat","Kartat"]]
-      : [["kohdetoive","Valitse kohde"],["saa","Sää ja merivesi"],...(g.month<=3?[["lomaviikko","Viikon ohjelma"],["viikon-hinta","Viikon hinta"]]:[]),["matka-aika","Vertaa kuukausia"],["matkavinkit","Matkavinkit"],g.month===4?["paasiainen","Pääsiäinen 2027"]:["uinti","Uiminen"]];
+      : [["kohdetoive","Valitse kohde"],["saa","Sää ja merivesi"],...(g.month>=3?[["matka-aika","Maalis–kesäkuu"],["lammitetty-allas","Lämmitetty allas"]]:[]),["lomaviikko","Viikon ohjelma"],["viikon-hinta","Viikon hinta"],...(g.month<3?[["matka-aika","Vertaa kuukausia"]]:[]),["matkavinkit","Matkavinkit"],g.month===4?["paasiainen","Pääsiäinen 2027"]:["uinti","Uiminen"]];
     const heading = `<header class="${g.sides?"decision-head pair-head":"page-heading"}"><p class="eyebrow">${g.topic||"Matka-aika"} · Manner-Espanja</p><h1>${g.name}</h1>
       ${g.sides ? pairIntro(g.slug,places)+guideActions(pairActions.slice(0,3)) : `<p class="lede">${g.lead}</p>${monthActions(g.month)}`}</header>`;
     return [g.slug,`${head}

@@ -279,6 +279,8 @@ export default {
     "BikesBooking"
   ],
   "/artikkelit/espanja-huhtikuussa/": [
+    "Kiwi.com",
+    "Expedia",
     "Tiqets",
     "Interhome",
     "WeGoTrip"
@@ -290,6 +292,8 @@ export default {
     "Interhome"
   ],
   "/artikkelit/espanja-kesakuussa/": [
+    "Kiwi.com",
+    "Expedia",
     "Tiqets",
     "Interhome"
   ],
@@ -655,6 +659,11 @@ export const events = {
   "/artikkelit/espanja-maaliskuussa/|BikesBooking|eo_a_espanjamaal_alc": ["pyörä tai skootteri","Pyöräpäivä Alicantessa"],
   "/artikkelit/espanja-maaliskuussa/|Tiqets|eo_mar": ["nähtävyys","Tuulisena päivänä Valenciaan"],
   "/artikkelit/espanja-maaliskuussa/|Expedia|e-espanja-maaliskuussa-valencia": ["hotelli","Tuulisena päivänä Valenciaan"],
+  "/artikkelit/espanja-huhtikuussa/|internal|kentta": ["kuljetus","lomaviikko"],
+  "/artikkelit/espanja-huhtikuussa/|internal|alue": ["majoitus","lomaviikko"],
+  "/artikkelit/espanja-huhtikuussa/|internal|retki": ["matkavinkki","lomaviikko"],
+  "/artikkelit/espanja-huhtikuussa/|Kiwi.com|eo_week_4": ["lento","Tarkista hinnat omille matkapäivillesi"],
+  "/artikkelit/espanja-huhtikuussa/|Expedia|eo-week-4": ["hotelli","Tarkista hinnat omille matkapäivillesi"],
   "/artikkelit/espanja-huhtikuussa/|Tiqets|eo_apr": ["nähtävyys","Kevätpäivä Fuengirolassa"],
   "/artikkelit/espanja-huhtikuussa/|Interhome|e-espanja-huhtikuussa-fuengirola": ["loma-asunto","Kevätpäivä Fuengirolassa"],
   "/artikkelit/espanja-huhtikuussa/|WeGoTrip|eo_a_espanjahuht_audiov": ["äänikierros","Pääsiäisen kaupunkipäivä Valenciassa"],
@@ -662,10 +671,15 @@ export const events = {
   "/artikkelit/malagan-lentokentalta-fuengirolaan/|Kiwi.com|eo_c_malaganlentokent_agpair": ["lento","Jos paluulentoa ei ole vielä varattu"],
   "/artikkelit/malagan-lentokentalta-fuengirolaan/|Tiqets|eo_fue": ["nähtävyys","Ensimmäinen retki junalta"],
   "/artikkelit/malagan-lentokentalta-fuengirolaan/|Interhome|e-malagan-lentokentalta-f-fuengirola": ["loma-asunto","Ensimmäinen retki junalta"],
+  "/artikkelit/espanja-kesakuussa/|internal|kentta": ["kuljetus","lomaviikko"],
+  "/artikkelit/espanja-kesakuussa/|internal|alue": ["majoitus","lomaviikko"],
+  "/artikkelit/espanja-kesakuussa/|internal|retki": ["matkavinkki","lomaviikko"],
+  "/artikkelit/espanja-kesakuussa/|Kiwi.com|eo_week_6": ["lento","Tarkista hinnat omille matkapäivillesi"],
+  "/artikkelit/espanja-kesakuussa/|Expedia|eo-week-6": ["hotelli","Tarkista hinnat omille matkapäivillesi"],
   "/artikkelit/espanja-kesakuussa/|Tiqets|eo_a_espanjakesa_aqua": ["nähtävyys","Vesipuisto vai akvaario?"],
   "/artikkelit/espanja-kesakuussa/|Tiqets|eo_a_espanjakesa_eo_may": ["nähtävyys","Vesipuisto vai akvaario?"],
-  "/artikkelit/espanja-kesakuussa/|Tiqets|eo_jun": ["nähtävyys","Retki Benidormiin ennen iltapäivän hellettä"],
-  "/artikkelit/espanja-kesakuussa/|Interhome|e-espanja-kesakuussa-benidorm": ["loma-asunto","Retki Benidormiin ennen iltapäivän hellettä"],
+  "/artikkelit/espanja-kesakuussa/|Tiqets|eo_jun": ["nähtävyys","Puistopäivä Benidormissa"],
+  "/artikkelit/espanja-kesakuussa/|Interhome|e-espanja-kesakuussa-benidorm": ["loma-asunto","Puistopäivä Benidormissa"],
   "/artikkelit/alicanten-lentokentalta-keskustaan/|Kiwitaxi|alc_c6_keskusta": ["kenttäkyyti","Kannattaako ottaa taksi keskustaan?"],
   "/artikkelit/alicanten-lentokentalta-keskustaan/|Radical Storage|eo_c6": ["laukkusäilytys","Laukut talteen ennen junaa"],
   "/artikkelit/alicanten-lentokentalta-keskustaan/|BikesBooking|eo_b_alicantenle_alc": ["pyörä tai skootteri","Keskustasta rannalle pyörällä"],

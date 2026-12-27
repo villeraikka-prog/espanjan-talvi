@@ -7,7 +7,8 @@ import {payments,balance,amount} from "../public/assets/holiday-comparison.mjs";
 import {holiday,examples} from "../public/assets/holiday.mjs";
 for(const [city,m,totals] of [
   ["malaga",1,[1212,1814]],["fuengirola",2,[2228,2938]],
-  ["alicante",3,[1216,1731]],["torrevieja",5,[1325,1803]]
+  ["alicante",3,[1216,1731]],["fuengirola",4,[1335,1691]],
+  ["torrevieja",5,[1325,1803]],["benidorm",6,[1435,1859]]
 ]){
   for(const [index,total] of totals.entries()){
     const key="viikko-"+m+"-"+(index+1);

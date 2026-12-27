@@ -19,6 +19,14 @@ const outings = {
     '<a href="https://castillodesantabarbara.com/preguntas-frecuentes/">Santa Bárbaran linnaan</a> pääsee maksutta. <a href="https://castillodesantabarbara.com/informacion-del-castillo/">Nousu hissillä</a> maksaa tavallisesti 2,70 € aikuiselta. Jos nousette hissillä ja palaatte jalan, kahden aikuisen kulu on 5,40 €. Opastuksen voi ostaa erikseen.',
     extraLinks.eo_a_espanjamaal_castle, "Santa Bárbaran opastukset"
   ],
+  4: [
+    "Sunnuntaina museoon maksutta",
+    '<a href="https://carmenthyssenmalaga.org/horarios-tarifas-ubicacion">Carmen Thyssenin taidemuseon</a> tavallinen lippu maksaa 12 € aikuiselta. Sunnuntaisin klo 16 alkaen sisään pääsee maksutta. Sunnuntaikäynti säästää kahdelta 24 €. Molemmissa esimerkeissä junamatkat sisältyvät liikkumiskuluihin.'
+  ],
+  6: [
+    "Mitä Altean retki lisää budjettiin?",
+    'Olemme varanneet hotelliviikon budjetista 20 € kahden hengen junaretkeen. Katso <a href="https://www.tramalacant.es/es/consulta-estaciones/">yhteys Alteaan</a> ja tarkista lipun hinta ennen lähtöä. Jos vietät päivän mieluummin <a href="https://www.comunitatvalenciana.com/es/alacant-alicante/benidorm/playas/playa-poniente-benidorm">Ponienten rannalla</a>, voit vähentää 20 € liikkumiskuluista.'
+  ],
   5: [
     "Tunti Torreviejan suolajärvellä",
     '<a href="https://www.visitasalinasdetorrevieja.com/es/tren-turistico/">Suola-alueen kiertoajelu</a> maksaa kahdelta aikuiselta 20 €. Tarkista toukokuun lähdöt ja reitti Calle Portalicosin sisäänkäynnille. Jos jätät kierroksen väliin, lähde kävelylle <a href="/kohteet/guardamar-del-segura/#torreviejasta">Guardamarin dyyneille</a>. Laske bussiliput mukaan liikkumiskuluihin.'

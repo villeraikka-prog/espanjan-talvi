@@ -33,7 +33,7 @@ export function monthWindow(place, month) {
   };
 }
 
-if (typeof document !== "undefined") {
+if (typeof document !== "undefined" && !document.querySelector("[data-spring]")) {
   const box = document.querySelector("[data-month-window]");
   const limit = box.querySelector("#mw-limit");
   const select = box.querySelector("select");

@@ -344,7 +344,7 @@ export const months = [
       ["Kävelypäivä Murciassa","Aloita katedraalilta ja jatka Seguran varteen. Jos lomasi toinen puolikas kuluu rannalla, vertaa yöpymistä Los Alcázaresissa ja Lo Pagánissa. Sisämaan lukema ei lupaa samaa lämpöä rannalle.","/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/","Valitse tukikohta Mar Menorilta","/kohteet/murcia/#murcia-paivassa","Murcia 3 tai 6 tunnissa"],
       ["Kevätilta Almeríassa","Almerían lentoasemalla yön alin on maaliskuussa keskimäärin 10,6 °C ja sadetta kertyy 16 mm. Tee pitkä kävely päivällä ja etsi illallispaikka läheltä asuntoa.","/artikkelit/roquetas-de-mar-vai-almerimar/","Vertaa kahta rantalomakohdetta"],
     ],
-    swim:"Vertailun merivesi on maaliskuussa keskimäärin 14,1–15,6 °C. Jos viihdyt vedessä vasta 20 asteessa, valitse lämmitetty allas tai siirrä uintilomaa myöhemmäksi.",
+    swim:"Vertailun merivesi on maaliskuussa keskimäärin 14,1–15,6 °C. Jos viihdyt vedessä vasta 20 asteessa, <a href=\"#lammitetty-allas\">tarkista altaan lämmitys</a> tai siirrä uintilomaa myöhemmäksi.",
     nextText:"Huhtikuussa Málagan seudulla päivän ylin nousee keskimäärin 21,4 asteeseen. Meri lämpenee maaliskuusta alle asteen.",next:4,
   },
   {
@@ -360,7 +360,7 @@ export const months = [
       ["Rantapäivä Alicantessa","Postiguetin rannalta pääset kävellen vanhaankaupunkiin. Jos merituuli viilentää iltapäivää, vaihda rantapyyhe kävelykenkiin ja jatka Santa Bárbaran linnalle.","/kohteet/alicante/#santa-barbara","Näin pääset linnalle"],
       ["Junalla Aurinkorannikolla","Málagassa ja Fuengirolassa huhtikuun säälukemat perustuvat samaan lentoaseman sääasemaan. Valitse tukikohdaksi Málaga museoiden takia tai Fuengirola, jos haluat aloittaa aamun rantakävelyllä.","/artikkelit/aurinkorannikko-ilman-autoa/#c1","C1-junan asemat ja rantakohteet"],
     ],
-    swim:"Huhtikuussa meriveden keskilämpötila on vertailun 24 kohteen edustalla 15,5–16,6 °C. Lämpimintä vesi on Cádizin edustalla. Matalan lahden tai yksittäisen uimarannan lämpötila voi poiketa merialueen keskiarvosta.",
+    swim:"Huhtikuussa meriveden keskilämpötila on vertailumme rannikolla 15,5–16,6 °C. Lämpimintä vesi on Cádizin edustalla. Matalan lahden tai yksittäisen uimarannan lämpötila voi poiketa merialueen keskiarvosta.",
     nextText:"Jos 18-asteinen vesi riittää, toukokuu voi jo sopia Alicantessa. Siellä meriveden keskiarvo on silloin 18,4 °C. Málagassa se jää 17,6 asteeseen.",next:5,
   },
 ];

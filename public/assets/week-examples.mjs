@@ -13,6 +13,14 @@ export const weeks = {
     ["Linna ja ranta", 75, 24, 14, 40, 0],
     ["Hotelli ja opastus", 115, 12, 56, 55, 50]
   ]},
+  4: { city:"fuengirola", children:0, flights:500, options:[
+    ["Oma keittiö", 85, 26, 14, 45, 0],
+    ["Hotelli ja museo", 110, 14, 52, 45, 24]
+  ]},
+  6: { city:"benidorm", children:0, flights:520, options:[
+    ["Rantaviikko", 95, 28, 12, 65, 0],
+    ["Hotelli ja retki", 125, 12, 60, 85, 0]
+  ]},
   5: { city:"torrevieja", children:0, flights:480, options:[
     ["Rantaviikko", 85, 26, 14, 55, 0],
     ["Retki ja ravintolat", 115, 16, 58, 95, 20]
@@ -20,7 +28,7 @@ export const weeks = {
 };
 
 export function weekExample(city, key) {
-  const match=/^viikko-(1|2|3|5)-([12])$/.exec(key);
+  const match=/^viikko-([1-6])-([12])$/.exec(key);
   if(!match) return null;
   const w=weeks[match[1]];
   if(w.city!==city) return null;

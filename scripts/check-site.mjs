@@ -2261,7 +2261,7 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
       assert.ok(cells.includes(`/kohteet/${id}/?kuukausi=${month}#majoitusalueet`));
     }
   }
-  for (const [month, slug, initial] of [[1,"tammi","alicante"],[2,"helmi","fuengirola"],[3,"maalis","malaga"],[4,"huhti","alicante"],[5,"touko","torrevieja"],[9,"syys","alicante"]]) {
+  for (const [month, slug, initial] of [[1,"tammi","alicante"],[2,"helmi","fuengirola"],[3,"maalis","malaga"],[4,"huhti","alicante"],[5,"touko","torrevieja"],[6,"kesa","alicante"],[9,"syys","alicante"]]) {
     const page = staticHtml("/artikkelit/espanja-" + slug + "kuussa/");
     assert.ok(page.includes(`href="/minne-espanjaan/?kuukausi=${month}#valitsin"`));
     const panel = page.split(`data-month-window="${month}"`)[1].split("</section>")[0];
@@ -2270,6 +2270,17 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
     const rows = [...panel.matchAll(/<td>([\d,]+) (?:°C|mm)<\/td>/g)].map(m=>Number(m[1].replace(",",".")));
     const year = trips.find(d=>d.id===initial).year;
     assert.deepEqual(rows,[0,1,2,3].flatMap(metric=>[(month+10)%12,month-1,month].map(i=>year[i][metric])));
+    if (month>=3 && month<=6) {
+      assert.equal(page.split('id="viikon-hinta"').length,2);
+      assert.equal(page.match(/esimerkki=viikko-\d-[12]/g)?.length,2);
+      assert.ok(panel.includes('id="lammitetty-allas"') && panel.includes('id="spring-day"'));
+      assert.ok(panel.includes("#saakalenteri?kohde="+initial));
+      for (const other of ["maalis","huhti","touko","kesa"].filter(m=>m!==slug)) {
+        assert.ok(panel.includes('href="/artikkelit/espanja-'+other+'kuussa/"'));
+      }
+      const degrees = [...panel.matchAll(/<td class="sp-(?:air|sea)">([\d,]+) °C<\/td>/g)].map(m=>Number(m[1].replace(",",".")));
+      assert.deepEqual(degrees,year.slice(2,6).flatMap(([day,,sea])=>[day,sea]));
+    }
   }
   const april = staticHtml("/artikkelit/espanja-huhtikuussa/");
   assert.ok(april.includes(swimStart(town("alicante"),20)));

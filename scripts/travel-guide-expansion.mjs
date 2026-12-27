@@ -164,10 +164,10 @@ export const seasonalTravelArticles = [
   {
     slug: "espanja-toukokuussa",
     title: "Espanja toukokuussa",
-    pageTitle: "Espanja toukokuussa – sää, merivesi ja rantaloma",
+    pageTitle: "Espanja toukokuussa – sää, merivesi ja Torreviejan rannat",
     description: "Torreviejassa päivän ylin on toukokuussa noin 24 °C ja merivesi 18 °C. Vertaa Alicanten, Málagan ja Valencian säätä ja katso, mitä kesäkuussa muuttuu.",
     topic: "Matka-aika",
-    lede: "Toukokuussa Alicantessa ja Torreviejassa päivän ylin on keskimäärin 24 °C ja merivesi noin 18 °C. Tyynenä päivänä rannalla tarkenee jo hyvin. Jos toivot vähintään 20-asteista uimavettä, Costa Blancalla kannattaa harkita kesäkuuta.",
+    lede: "Torreviejassa päivän ylin on toukokuussa keskimäärin 23,8 °C ja merivesi 18,3 °C. Jos nautit rantapäivästä myös ilman pitkiä uintiretkiä, toukokuu sopii hyvin. Kesäkuussa meri on jo runsaat kolme astetta lämpimämpi.",
     jumps: [
       ["toukokuu-saataulukko", "Vertaa toukokuun säätä"],
       ["torrevieja-toukokuussa", "Torrevieja toukokuussa"],
@@ -183,7 +183,7 @@ export const seasonalTravelArticles = [
       {
         id: "torrevieja-toukokuussa",
         heading: "Torrevieja toukokuussa: sää ja merivesi",
-        html: `<p>Torreviejan seudulla päivän ylin on keskimäärin <strong>23,8 °C</strong>, yön alin <strong>13,9 °C</strong> ja merivesi noin <strong>18 °C</strong>. Sadetta kertyy toukokuussa keskimäärin 28 mm. Ilmaluvut tulevat <a href="https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=8019">Alicante–Elchen lentoasemalta</a>, joten niitä kannattaa lukea alueen vertailulukuina. Katso oman rantapäiväsi olot <a href="https://www.aemet.es/es/eltiempo/prediccion/playas">AEMETin rantaennusteesta</a>.</p>
+        html: `<p>Torreviejan seudulla päivän ylin on keskimäärin <strong>23,8 °C</strong>, yön alin <strong>13,9 °C</strong> ja merivesi noin <strong>18 °C</strong>. Sadetta kertyy toukokuussa keskimäärin 28 mm. Ilman lämpötila ja sademäärä mitataan <a href="https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=8019">Alicante–Elchen lentoasemalla</a>, joten luvut kuvaavat seudun säätä. Katso oman rantapäiväsi olot <a href="https://www.aemet.es/es/eltiempo/prediccion/playas">AEMETin rantaennusteesta</a>.</p>
         <p>Valitse <strong>Playa del Cura</strong>, jos haluat kävellä rannalta keskustaan illalliselle. <strong>La Mata</strong> sopii pitkään rantakävelyyn. Tuuliselle päivälle käy esimerkiksi <a href="https://turismo.torrevieja.es/es/poi/museo-del-mar-y-la-sal">meri- ja suolamuseo</a>. <a href="/artikkelit/torrevieja-majoitusalueet/">Vertaa Torreviejan majoitusalueita kartalla</a>.</p>
         <p><a class="profile-link" href="/kohteet/torrevieja/?kuukausi=5&amp;vertaa=9#kuukausivertailu">Vertaa Torreviejan touko- ja syyskuuta</a></p>`,
       },
@@ -200,7 +200,7 @@ export const seasonalTravelArticles = [
       {
         id: "ranta-ja-merivesi",
         heading: "Voiko Espanjassa uida toukokuussa?",
-        html: `<p>Voi, jos noin 18-asteinen vesi tuntuu sinusta sopivalta. Näiden neljän kohteen merivesi pyöristyy toukokuussa samaan lämpötilaan, joten valitse ensisijaisesti rannan sijainnin ja muun ohjelman perusteella. Jos haluat uida joka päivä, tarkista, onko majoituksen allas lämmitetty, tai <a href="/artikkelit/espanja-syyskuussa/#syyskuu-saataulukko">vertaa samoja kohteita syyskuussa</a>.</p>`,
+        html: `<p>Voi, jos noin 18-asteinen vesi tuntuu sinusta sopivalta. Alicantessa meriveden keskiarvo on 18,4 °C ja Málagassa 17,6 °C. Tuuli voi vaikuttaa rantapäivään enemmän kuin vajaan asteen ero vedessä. Jos haluat uida joka päivä, <a href="#lammitetty-allas">kysy hotellilta altaan lämmityksestä</a> tai <a href="/artikkelit/espanja-syyskuussa/#syyskuu-saataulukko">vertaa samoja kohteita syyskuussa</a>.</p>`,
       },
       {
         id: "viikonloppu",
@@ -215,7 +215,7 @@ export const seasonalTravelArticles = [
     pageTitle: "Espanja kesäkuussa – sää, merivesi ja parhaat rannat",
     description: "Missä Espanjassa tarkenee uida kesäkuussa? Vertaa Alicanten, Torreviejan, Málagan ja Valencian säätä ja katso, miten juhannus näkyy Alicantessa.",
     topic: "Alkukesä Manner-Espanjassa",
-    lede: "Kesäkuussa päivän ylin lämpötila on sekä Alicantessa että Málagassa keskimäärin 28 astetta. Eron huomaa uidessa. Alicanten edustalla meri on noin 22-asteista ja Málagan edustalla noin 20-asteista.",
+    lede: "Kesäkuussa päivän ylin on Alicantessa ja Málagassa keskimäärin 28 °C. Jos toivot vähintään 20-asteista uimavettä, valitse mieluummin Alicante. Siellä meriveden keskiarvo on 21,8 °C, Málagassa 19,8 °C.",
     jumps: [["kesakuu-saataulukko","Sää ja merivesi"],["rantapaiva","Rannan valinta"],["juhannus","Juhannus Alicantessa"]],
     quickGuide: {
       compareMonths: true,

@@ -2,6 +2,8 @@ import { activity, weekCosts } from "./week-costs.mjs";
 import { hotelSearch } from "../public/assets/hotel-search.mjs";
 
 const flights = {
+  "4": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_week_4&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Fmalaga-spain%2F",
+  "6": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_week_6&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Falicante-spain%2F",
   "2": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_week_2&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Fmalaga-spain%2F",
   "5": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_week_5&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Falicante-spain%2F",
   "1": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_week_1&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Fmalaga-spain%2F",
@@ -45,6 +47,18 @@ const plans = {
     route:["alicanten-lentokentalta-keskustaan","C6-bussilla Alicanten keskustaan"],
     area:"Missä yöpyä Alicantessa?", outing:["/artikkelit/alicante-ilman-autoa/","Alicante ilman autoa"]
   },
+  4: {
+    city:"fuengirola", heading:"Huhtikuun viikko Fuengirolassa", airport:"Málagaan",
+    intro:"Jos haluat sekä rantapäiviä että retken Málagaan, etsi majoitusta Los Bolichesin aseman ja meren välistä. Pääset aamulla kävellen rannalle ja junalla museoon, jos sää vaihtuu.",
+    days:[
+      ["1–2","Los Bolichesista satamaan","Jätä laukut majoitukseen ja kävele rantakatua kohti satamaa. Jos mereltä tuulee, palaa sisäkatuja pitkin. Varaa ensimmäinen tyyni iltapäivä rannalle."],
+      ["3–4","Junalla Málagaan","Jää C1-junasta Málaga Centro Alamedassa. Yhdistä kävely vanhassakaupungissa ja käynti Carmen Thyssenin museossa. Jätä seuraava aamu vapaaksi."],
+      ["5–7","Keskustasta Sohailin linnalle","Kävele rantakatua joen suulle. Rannan yläpuolella näkyy <a href=\"https://mapas.fuengirola.es/es/patrimonio/resource/r/castillo-sohail\">Sohailin linna</a>. Tarkista viimeisenä iltana, millä junalla ehdit paluulennolle."]
+    ],
+    tip:"Fuengirolan edustalla meri on huhtikuussa keskimäärin 16,2-asteista. Jos haluat uida joka aamu, pyydä hotellilta kirjallinen vahvistus altaan lämmityksestä omalle viikollesi.",
+    route:["malagan-lentokentalta-fuengirolaan","C1-junalla kentältä Fuengirolaan"],
+    area:"Fuengirolan majoitusalueet", outing:["/artikkelit/aurinkorannikko-ilman-autoa/#c1","Katso junan pysäkit"]
+  },
   5: {
     city:"torrevieja", heading:"Viikko Torreviejassa toukokuussa", airport:"Alicanteen",
     intro:"Jos viihdyt rannalla myös ilman uintia, varaa useampi päivä La Mataan. Keskustasta taas pääset helposti kävellen sekä ravintoloihin että Playa del Curalle.",
@@ -56,7 +70,19 @@ const plans = {
     tip:"Jos lämmin uimavesi ratkaisee, vertaa myös kesäkuuta ennen varausta. Tarkista erikseen, milloin majoituksen allas avataan ja onko se lämmitetty.",
     route:["alicanten-lentokentalta-torreviejaan","Laske bussin ja taksin hinta"],
     area:"Torreviejan rannat ja majoitus", outing:["/artikkelit/espanja-kesakuussa/","Vertaa kesäkuun uimavesiä"]
-  }
+  },
+  6: {
+    city:"benidorm", heading:"Kesäkuun rantaviikko Benidormissa", airport:"Alicanteen",
+    intro:"Jos haluat käydä kahdella eri rannalla saman päivän aikana, etsi majoitusta vanhankaupungin tuntumasta. Levante ja Poniente jäävät sen eri puolille.",
+    days:[
+      ["1–2","Aamu Levantella","Lähde uimaan ennen päivän kuuminta aikaa. Kokeile ensimmäisenä päivänä, miten nopeasti pääset rannalta takaisin huoneeseen lepäämään."],
+      ["3–4","Mal Pas vai Poniente?","Käy katsomassa pientä Mal Pasin poukamaa. Jos kaipaat tilaa pitkälle rantakävelylle, jatka Ponienten puolelle. Säästä seuraava ilta vanhankaupungin kujille."],
+      ["5–7","Aamupäivä Alteassa","Ota Benidormista <a href=\"https://www.tramalacant.es/wp-content/themes/metrovalencia/images/planos/plano-zonal-tramalicante.pdf\">L9-juna Alteaan (linjakartta, PDF)</a>. Jos aiot kävellä ylös vanhaankaupunkiin, lähde aikaisin. Palaa seuraavana päivänä suosikkirannallesi ja tarkista lentokenttäbussin lähtöpysäkki."]
+    ],
+    tip:"Benidormin meriveden keskiarvo on kesäkuussa 21,7 °C. Jos olet lähdössä aivan kuun alussa, vilkaise myös toukokuun lukemaa ennen kuin päätät, tarvitsetko lämmitettyä allasta.",
+    route:["alicanten-lentokentalta-benidormiin","Alicanten kentältä Benidormiin"],
+    area:"Levante vai Poniente?", outing:["/artikkelit/costa-blanca/","Costa Blancan retkikohteet"]
+  },
 };
 
 export function week(month) {
@@ -73,7 +99,7 @@ export function week(month) {
     <nav aria-label="Suunnittele lomaviikko">${next("kentta","/artikkelit/"+p.route[0]+"/",p.route[1])}${next("alue","/kohteet/"+p.city+"/?kuukausi="+month+"#majoitusalueet",p.area)}${next("retki",...p.outing)}</nav>
     ${weekCosts(month,p.city)}
     <div class="trip-booking week-prices"><h3>Tarkista hinnat omille matkapäivillesi</h3>
-    <p>${({1:"Vertaa keskustan hotelleja kuudeksi yöksi. Jos lento saapuu myöhään, tarkista myös viimeinen C1-juna.",2:"Ilmoita lasten iät ja tarkista, mahtuuko koko perhe samaan huoneeseen. Muista lisätä ruumaan menevät laukut lentojen hintaan.",3:"Vertaa Alicanten hotelleja kävelyreitin varrelta. Lisää lentohintaan tarvitsemasi matkatavarat.",5:"Vertaa touko- ja kesäkuun hintoja yhtä pitkälle matkalle. Lisää Alicanten lentoasemalta bussimatkat Torreviejaan ja takaisin."})[month]}</p>
+    <p>${({1:"Vertaa keskustan hotelleja kuudeksi yöksi. Jos lento saapuu myöhään, tarkista myös viimeinen C1-juna.",2:"Ilmoita lasten iät ja tarkista, mahtuuko koko perhe samaan huoneeseen. Muista lisätä ruumaan menevät laukut lentojen hintaan.",3:"Vertaa Alicanten hotelleja kävelyreitin varrelta. Lisää lentohintaan tarvitsemasi matkatavarat.",4:"Katso kuuden yön kokonaishinta ja tarkista, kuuluuko lämmitetyn altaan käyttö huoneen hintaan.",6:"Vertaa Levanten ja Ponienten hotelleja samoille öille. Tarkista myös kävelymatka kenttäbussin pysäkiltä.",5:"Vertaa touko- ja kesäkuun hintoja yhtä pitkälle matkalle. Lisää Alicanten lentoasemalta bussimatkat Torreviejaan ja takaisin."})[month]}</p>
     <div>${ad(flights[month],"Kiwi.com","Lennot Helsingistä "+p.airport)}${ad(hotel.href,"Expedia",hotel.label)}${activity(month,ad)}</div><p class="week-more"><a href="/budjetti/?kohde=${p.city}#lomabudjetti">Laske oma lomabudjetti →</a><a href="/espanja-ilman-autoa/?kohde=${p.city}#autottomuustesti">Kannattaako auto vuokrata viikoksi?</a></p></div>
   </section>`;
 }

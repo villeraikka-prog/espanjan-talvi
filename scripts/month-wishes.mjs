@@ -48,9 +48,9 @@ export const seasonDescriptions={
   1:"Missä Espanjassa on lämmintä tammikuussa? Vertaa Alicanten ja Málagan säätä Teneriffaan ja katso kaksi esimerkkibudjettia Málagan viikolle.",
   2:"Fuengirolassa helmikuun merivesi on noin 15 °C. Vertaa Manner-Espanjan ja Teneriffan päivälämpöä ja laske perheen hiihtoloman hinta.",
   3:"Murciassa ja Huelvassa maaliskuun päivät yltävät keskimäärin 20 asteeseen. Vertaa rannikon säätä ja katso, mitä viikko Alicantessa maksaisi.",
-  4:"Vertaa Manner-Espanjan huhtikuun säätä ja meriveden lämpöä. Valitse oma uintilämpötilasi ja katso, milloin meri lämpenee sinulle sopivaksi.",
+  4:"Huhtikuussa Málagan seudulla on päivisin noin 21 °C, meressä 16 °C. Vertaa kevään uintikelejä ja laske, mitä viikko Fuengirolassa maksaisi kahdelle.",
   5:"Millainen on Espanjan sää toukokuussa? Torreviejassa päivän ylin on noin 24 °C ja merivesi 18 °C. Vertaa rantoja ja laske viikon hinta kahdelle.",
-  6:"Missä Manner-Espanjassa tarkenee uida kesäkuussa? Vertaa rantojen merivettä ja katso, miten juhannus näkyy Alicantessa.",
+  6:"Alicanten edustalla meri on kesäkuussa keskimäärin 21,8 °C ja Málagan edustalla 19,8 °C. Vertaa rantoja ja laske viikon hinta Benidormissa.",
   9:"Missä Manner-Espanjan rannoilla meri on syyskuussa lämpimin? Vertaa päivälämpöä, öitä ja sadetta ja katso, miten sää muuttuu lokakuussa."
 };
 function pickPanel(month){
@@ -100,7 +100,7 @@ const questions = {
   3:["Missä maaliskuussa on jo 20 astetta?",null,"#lomaviikko","Kävelyloma Alicantessa"],
   4:["Missä merivesi on lämpimintä huhtikuussa?","Cádizin edustalla meri on vertailun lämpimin. Jos uit mieluiten vähintään 20-asteisessa vedessä, tarkista, milloin raja ylittyy omassa kohteessasi.","#matka-aika","Valitse oma uintilämpötilasi"],
   5:["Missä toukokuussa tarkenee rannalla?",null,"#lomaviikko","Viikko Torreviejassa"],
-  6:["Missä kesäkuussa on lämmin uimavesi?","Alicanten edustalla meriveden keskiarvo ylittää 20 astetta. Málagassa päivät ovat lähes yhtä lämpimiä, mutta merivesi on viileämpää.","#matka-aika","Vertaa kesäkuuta heinäkuuhun"],
+  6:["Missä kesäkuussa on lämmin uimavesi?","Alicanten edustalla meriveden keskiarvo ylittää 20 astetta. Málagassa päivät ovat lähes yhtä lämpimiä, mutta merivesi on viileämpää.","#matka-aika","Vertaa rantaloman ajankohtia"],
   9:["Missä meri on vielä lämmin syyskuussa?","Costa Blancalla merivesi on lämmintä vielä syyskuussa. Jos matkasi osuu kuun vaihteeseen, katso myös lokakuun keskiarvot.","#matka-aika","Syyskuu vai lokakuu?"]
 };
 export function extremes(month) {
@@ -156,7 +156,7 @@ function monthAnswer(month) {
     <p class="season-scope">Manner-Espanja · vertailun korkeimmat keskiarvot</p>
     <dl>${row("Päivän ylin",air,warm.join(" ja "))}${row("Merivesi",sea,beaches.map(d=>d.name).join(", "))}</dl>
     ${holidays[month]?`${canaries(month)}${monthChoices(month)}
-    <div class="season-shortcuts"><a href="${url}">${cta} →</a><a href="#viikon-hinta">Viikon hinta →</a></div>`:`<p>${advice} <a href="${url}">${cta} →</a></p>`}
+    <div class="season-shortcuts"><a href="${url}">${cta} →</a><a href="#viikon-hinta">Viikon hinta →</a></div>`:month===4 || month===6 ? `<p>${advice}</p><div class="season-shortcuts"><a href="${url}">${cta} →</a><a href="#viikon-hinta">Viikon hinta →</a></div>` : `<p>${advice} <a href="${url}">${cta} →</a></p>`}
     <details class="season-basis"><summary>Miten luvut on valittu?</summary>
     <p>Vertasimme ${count} sääaseman mittauksia ja ${coastCount} rannikkokohteen meriveden lämpötiloja. Ilman lämpötila on päivän ylimpien lukemien keskiarvo. Yksi asema voi edustaa useita kohteita. Murcian asema on sisämaassa.</p>
     <p>Merivesi kuvaa avomerta, myös Mar Menorin kohdalla. ${month<=2?"Kohdevalitsin kattaa vain Manner-Espanjan. Teneriffan ja Málagan lämpötilat ovat AEMETin kaudelta 1981–2010. Tarkistettu 27.12.2026.":"Kanariansaaret ja Baleaarit jäävät vertailun ulkopuolelle."} Oman lomaviikon sää voi poiketa keskiarvosta.</p>

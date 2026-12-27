@@ -541,30 +541,34 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   const compareId = {"alicanten-lentokentalta-torreviejaan":"torrevieja","malagan-lentokentalta-fuengirolaan":"fuengirola"}[slug];
   if (compareId) articleSections.push({id:"muut-kyydit",heading:"Entä jos vuokraat auton?",html:`<p>Jos auto on tarpeen myös perillä, ota vertailuun mukaan noudon ja pysäköinnin kulut. Tarkista <a href="/artikkelit/autonvuokraus-espanjassa/">vuokran kokonaishinta ja vakuus</a>. Miten summa vertautuu bussin tai junan meno-paluulippuihin?</p><a href="#ehdinko">Tarkista vaihtoaika</a>`});
   const annual = slug === "milloin-espanjaan";
-  if (slug === "espanja-toukokuussa") {
-    jumps = [...jumps, ["lomaviikko","Viikon ohjelma"]];
-    articleSections.splice(articleSections.findIndex(s=>s.id==="kaupunkiloma"),0,{id:"lomaviikko",heading:"Viikko Torreviejassa toukokuussa"});
+  const guideMonth = quickGuide?.climateComparison?.month;
+  const spring = [5,6].includes(guideMonth);
+  if (spring) {
+    const may = guideMonth===5;
+    const insertAt = articleSections.findIndex(s=>s.id===(may?"kaupunkiloma":"juhannus"));
+    assert.ok(insertAt>=0);
+    articleSections.splice(insertAt,0,{id:"lomaviikko",heading:may?"Viikko Torreviejassa toukokuussa":"Kesäkuun rantaviikko Benidormissa"});
   }
-  const articleHtml = articleSections.map(s=>s.id==="lomaviikko" ? week(5) : renderTravelSection(s)).join("\n        ");
+  const articleHtml = articleSections.map(s=>s.id==="lomaviikko" ? week(guideMonth) : renderTravelSection(s)).join("\n        ");
   const firstSection = quickGuide?.climateComparison
     ? { ...quickGuide, html: renderSeasonalClimate(quickGuide.climateComparison, destinationsById, stations) }
     : quickGuide;
   const shift = quickGuide?.compareMonths ? renderMonthWindow(quickGuide.climateComparison.month) : "";
   const outlineSections = firstSection ? [firstSection, ...articleSections] : articleSections;
   if (annual) outlineSections.unshift(weatherCalendar,warmYear);
-  if (shift) outlineSections.splice(1,0,{id:"matka-aika",heading:"Vertaa kolmea kuukautta"});
+  if (shift) outlineSections.splice(1,0,{id:"matka-aika",heading:spring?"Maalis–kesäkuu":"Vertaa kolmea kuukautta"});
   const outline = outlineSections.map(({ id, heading }) => `<li><a href="#${id}">${escapeHtml(heading)}</a></li>`).join("");
   const airport = slug.includes("-lentokentalta-");
   const intro = shift || airport;
   const guideLinks = [
     ...(shift ? [["kohdetoive","Valitse kohde"]] : []),
-    ...(slug==="espanja-toukokuussa" ? [["lomaviikko","Viikon ohjelma"],["viikon-hinta","Viikon hinta"]] : []),
+    ...(spring ? [["lammitetty-allas","Lämmitetty allas"],["lomaviikko","Viikon ohjelma"],["viikon-hinta","Viikon hinta"]] : []),
     ...outlineSections.map(({id,heading})=>[id,escapeHtml(heading)]),
     ...(jumps || []).map(([id,label])=>[id,escapeHtml(label)])
   ];
   const jumpLinks = shift ? monthActions(quickGuide.climateComparison.month) : airport ? airportActions(slug,doorId) : slug==="costa-blanca-vai-aurinkorannikko" ? guideActions([["tukikohta","Valitse lomapaikka"],["liikenne","Liikkuminen"],["budjetti","Hinnat"]]) : jumps ? `<nav class="may-guide-jumps" aria-label="Oppaan pikavalinnat">${jumps.map(([id, label]) => `<a class="profile-link" href="#${escapeHtml(id)}">${escapeHtml(label)}</a>`).join("")}</nav>` : "";
   const transfer = quickGuide?.id === "kuljetuslaskuri";
-  const mapStyles = (airport ? '<link rel="stylesheet" href="/assets/airport-board.css">' : '') + (doorId ? '<link rel="stylesheet" href="/assets/airport-compare.css">' : "") + (shift ? '<link rel="stylesheet" href="/assets/month-wishes.css">' : annual ? '<link rel="stylesheet" href="/assets/warm-year.css">' : transfer ? '<link rel="stylesheet" href="/assets/transfer.css">' : mapSection ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "");
+  const mapStyles = (airport ? '<link rel="stylesheet" href="/assets/airport-board.css">' : '') + (doorId ? '<link rel="stylesheet" href="/assets/airport-compare.css">' : "") + (shift ? '<link rel="stylesheet" href="/assets/month-wishes.css">'+(spring?'<link rel="stylesheet" href="/assets/spring.css">':"") : annual ? '<link rel="stylesheet" href="/assets/warm-year.css">' : transfer ? '<link rel="stylesheet" href="/assets/transfer.css">' : mapSection ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "");
   const mapScript = (doorId ? '<script type="module" src="/assets/airport-clock.mjs"></script>' : "") + (annual ? '<script type="module" src="/assets/weather-calendar.mjs"></script>' : transfer ? '<script type="module" src="/assets/transfer.mjs"></script>' : mapSection ? '\n    <script type="module" src="/assets/costa-blanca-map.mjs"></script>' : "");
   return `${renderHead({ photo, title: `${pageTitle} | Espanjaopas`, description:shift?seasonDescriptions[quickGuide.climateComparison.month]:description, route, breadcrumb, mapStyles })}
   <body>

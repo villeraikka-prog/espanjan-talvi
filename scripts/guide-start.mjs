@@ -7,7 +7,7 @@ export function guideActions(items) {
 }
 
 export function monthActions(month) {
-  return guideActions([["kohdetoive","Valitse kohde"],[weather[month] || "saa","Sää ja merivesi"],["matka-aika","Vertaa kuukausia"]]);
+  return guideActions([["kohdetoive","Valitse kohde"],[weather[month] || "saa","Sää ja merivesi"],["matka-aika",month>=3 && month<=6?"Maalis–kesäkuu":"Vertaa kuukausia"]]);
 }
 
 export function airportActions(slug, doorId) {
