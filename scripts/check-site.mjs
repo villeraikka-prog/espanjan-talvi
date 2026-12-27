@@ -10,6 +10,7 @@ import "./check-guide-photos.mjs";
 import { hotelSearch } from "../public/assets/hotel-search.mjs";
 import { staySearch } from "../public/assets/stay-search.mjs";
 import { trips } from "../public/assets/trip-data.mjs";
+import { ride, stops as veraStops } from "../public/assets/vera-line.mjs";
 import { rankDestinations } from "../public/assets/recommend.mjs";
 import { renderTripData } from "./generate-destination-pages.mjs";
 import { quote, validTransfer } from "../public/assets/offers.mjs";
@@ -176,6 +177,23 @@ for (const id of ["aguilas","puerto-de-mazarron"]) {
     for (const key of ["origin","waypoints","destination"]) assert.match(url.searchParams.get(key),/^37[.]\d+,-1[.]\d+$/);
   }
 }
+// Vera, Baraza line 2. Compare the selected stops with the example runs in both directions.
+const veraTimes = [[0,55],[16,40],[18,37],[20,35],[25,30],[35,25],[45,15],[60,0]];
+assert.deepEqual(veraStops.map(stop=>stop.slice(1)),veraTimes);
+for(const [i,[start,back]] of veraTimes.entries()){
+  assert.equal(ride(i,i),null);
+  for(let j=i+1;j<veraTimes.length;j++){
+    const [later,earlier]=veraTimes[j];
+    assert.deepEqual(ride(i,j),[later-start,back-earlier]);
+    assert.deepEqual(ride(j,i),[back-earlier,later-start]);
+  }
+}
+const veraGuideHtml = readFileSync(path.join(publicRoot,"kohteet/vera/index.html"),"utf8");
+for(const anchor of ["alue-1","alue-2","alue-3","alue-4","vera-playa","vera-pueblo","rantabussi","majoitusalueet","saapuminen"]){
+  assert.ok(veraGuideHtml.includes(`id="${anchor}"`),anchor);
+}
+assert.equal((veraGuideHtml.match(/class="vera-area"/g)||[]).length,4);
+assert.ok(veraGuideHtml.includes("Cala Marqués")&&veraGuideHtml.includes("14.9.–31.12.2026"));
 for (const [city, anchor, walksExpected, pinsExpected] of [
   ["malaga", "linnoitukset", 2, 0],
   ["torrevieja", "suolajarvi", 1, 2],

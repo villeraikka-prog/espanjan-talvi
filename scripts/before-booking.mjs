@@ -210,9 +210,9 @@ export const bookingNotes = {
   "vera": {
     alternative: "Jos haluat yhdistää rantahotellin ja kävelyretket Punta Entinasin suuntaan, harkitse Roquetas de Marin Playa Serenaa.",
     tips: [
-      "Paikannimi. Vera Pueblo on sisämaassa. Rantalomalle etsi Vera Playaa.",
-      "El Playazo. Tarkista rantakäytävän sijainti ja naturistialueen rajat kartalta.",
-      "Linja-autoasema. Tarkista jatkoyhteys Vera Pueblosta rannikon pysäkille."
+      "Osoite. Katso kartalta, onko asunto rannalla vai Vera Pueblon keskustassa.",
+      "Rantareitti. Tarkista, missä on lähin portti ulos loma-asuntoalueelta.",
+      "Paluumatka. Varmista, että ehdit illallisen jälkeen vielä takaisin omalle pysäkillesi."
     ],
     label: "Veran ranta-alueet", url: "https://www.vera.es/turismo/index.php?page=playas&subpage=index"
   }

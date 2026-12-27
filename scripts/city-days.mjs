@@ -1,3 +1,5 @@
+import { veraGuide } from "./vera.mjs";
+
 function walk(city, stops) {
   const points = stops.map(place => place + ", " + city + ", España");
   const params = new URLSearchParams({
@@ -49,39 +51,7 @@ export const cityDays = {
       <p class="small-note">Reittitiedot tarkistettu 16.12.2026. <a href="/meriveden-lampotila-espanjassa/#haku-almerimar">Almerimarin merivesi kuukausittain</a></p>
     </section>`,
   },
-  vera: {
-    title: "Vera Playa vai Vera Pueblo? Rannat ja bussit | Espanjaopas",
-    description: "Missä Vera Playan naturistiranta sijaitsee? Vertaa kolmea rantaa ja katso, kuinka kauan bussimatka Vera Pueblosta rannikolle kestää.",
-    introduction: "Vera Pueblossa majoitut sisämaassa vanhan keskustan aukioiden lähellä. Jos haluat kävellä aamulla uimaan, etsi asuntoa Vera Playasta. Rannikolla valintaa helpottaa lähimmän rannan nimi.",
-    links: '<a class="profile-link" href="#vera-playa">Vera Playan rannat</a><a href="#rantabussi">Bussi rannalle</a>',
-    html: `<section class="destination-profile-section city-days" id="vera-playa">
-      <p class="eyebrow">Vera Playa pohjoisesta etelään</p>
-      <h2>Mikä Vera Playan rannoista sopii sinulle?</h2>
-      <p>Veran naturistiranta sijaitsee <strong>El Playazon pohjoisosassa</strong>. Jos haluat uida uimapuvussa, suuntaa El Playazon eteläosaan, Puerto Reyhin tai Las Marinasiin. Jos varaat loma-asunnon, tarkista myös oman taloyhtiösi uima-altaan käytännöt.</p>
-      <dl class="vera-coast">
-        <div><dt>El Playazo</dt><dd>Yli kaksi kilometriä hiekkarantaa. Tarkista, mihin kohtaan rantaa asunnolta pääsee kävellen. Pelkkä nimi El Playazo ei vielä kerro, kummassa päässä olet.</dd></div>
-        <div><dt>Puerto Rey</dt><dd>Rauhallinen vaihtoehto, jos haluat viettää päivän uimalla ja lukemalla. Bussipysäkki löytyy aikataulusta samalla nimellä kuin ranta.</dd></div>
-        <div><dt>Las Marinas-Bolaga</dt><dd>Valitse eteläisin ranta, jos haluat kävellä rantapromenadilla Garruchan suuntaan. Toisessa päässä rantaa maisema vaihtuu Antasjoen suistoksi.</dd></div>
-      </dl>
-      <p class="small-note">Veran kunnan oppaat · <a href="https://www.vera.es/turismo/index.php?page=playas&amp;subpage=index">Rannat ja rantakamerat</a> · <a href="https://www.vera.es/turismo/index.php?page=vivelo&amp;subpage=naturismo">Naturistialueen sijainti</a></p>
-      <h3 id="rantabussi">Vera Pueblosta rannalle bussilla</h3>
-      <p>Valitse Barazan linja 2 Mojácar Playan suuntaan. Aikataulun lähtöpaikka <strong>Vera</strong> tarkoittaa sisämaan keskustaa. <strong>Pueblo Laguna</strong> on eri pysäkki rannikolla.</p>
-      <div class="vera-bus"><table>
-        <caption>Matka Verasta rannikon pysäkeille</caption>
-        <thead><tr><th scope="col">Pysäkki</th><th scope="col">Menomatka</th></tr></thead>
-        <tbody>${[["Rotonda Vera Natura",16],["Parque Acuático Vera",18],["Puerto Rey",20],["Pueblo Laguna",25]].map(([place,time])=>`<tr><th scope="row">${place}</th><td>${time} min</td></tr>`).join("")}</tbody>
-      </table></div>
-      <p class="small-note"><a href="https://autocaresbaraza.com/">Tarkista matkapäiväsi vuorot Barazalta</a>. Matka-ajat perustuvat <a href="https://autocaresbaraza.com/wp-content/uploads/2026/07/linea2.pdf">14.9.–31.12.2026 voimassa olevaan aikatauluun (PDF)</a>. Kävely pysäkiltä rannalle tulee lisäksi.</p>
-      <details><summary>Miten pääsen takaisin keskustaan?</summary>
-        <p>Etsi paluumatkalle suunta <em>Vuelta → Vera</em>. Esimerkiksi Puerto Reystä matka Veran keskustaan kestää noin 20 minuuttia. Jos jatkat kaukobussilla, jätä vaihtoon aikaa.</p>
-        <p><a href="/artikkelit/costa-de-almeria-ilman-autoa/#kartta-vera-pueblo">Veran linja-autoasema kartalla</a></p>
-      </details>
-      <details><summary>Kävely Vera Pueblon aukioilla</summary>
-        <p>Aloita Plaza Mayorilta, jonka suihkulähdettä varjostavat vanhat viikunapuut. Aukion laidalla näet Encarnaciónin kirkon ja kaupungintalon. Jatka Plaza de la Verjalle ja päätä kävely Plaza del Mercadolle. Aukion suihkulähteessä on kaupan jumalan Merkuriuksen patsas.</p>
-        <p><a href="${walk("Vera, Almería", ["Plaza Mayor", "Plaza de la Verja", "Plaza del Mercado"])}">Avaa kävely Google Mapsissa ↗</a> · <a href="https://www.vera.es/turismo/index.php?page=rutas&amp;subpage=plazas">Kaupungin koko aukiokierros</a></p>
-      </details>
-    </section>`,
-  },
+  vera: veraGuide(walk),
   murcia: {
     title: "Murcia – nähtävyydet ja kävelyreitti 3 tai 6 tunniksi | Espanjaopas",
     description: "Mitä nähdä Murciassa päivässä? Kävele katedraalilta Real Casinolle ja tapaksille, jatka Seguran varteen ja katso bussit Cartagenasta ja La Mangasta.",

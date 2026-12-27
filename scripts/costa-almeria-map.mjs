@@ -158,7 +158,7 @@ export const almeriaArticle = {
     { id: "paluu", heading: "Riittääkö vaihtoaika sunnuntaina?",
       html: `<p>Valitse ensin se bussi, jolla ehdit lennolle. Katso sen jälkeen, millä vuorolla pääset asunnolta vaihtopaikalle. Almerimarissa tarkistettavia välejä on kolme: satamasta El Ejidoon, sieltä Almeríaan ja asemalta kentälle.</p>
       <p>Seutubussien taulukoissa <strong>L–V</strong> tarkoittaa maanantaista perjantaihin, <strong>S–D–F</strong> lauantaita, sunnuntaita ja pyhäpäiviä. <strong>L–D</strong> tarkoittaa jokaista viikonpäivää. Tarkista myös päiväkohtaiset poikkeukset.</p>
-      <p>Vertaa <a href="/kohteet/vera/#vera-playa">Vera Playan rantoja ja matka-aikoja keskustasta</a>. Verassa <a href="https://autocaresbaraza.com/wp-content/uploads/2026/07/linea2.pdf">Barazan linjan 2 aikataulu (PDF)</a> on voimassa 14.9.–31.12.2026. Hae muille matkapäiville vuorot <a href="${baraza[0]}">liikennöitsijän sivuilta</a>.</p>
+      <p>Matkalla Vera Playaan? <a href="/kohteet/vera/#majoitusalueet">Vertaa keskustaa ja Veran ranta-alueita kartalla</a>. <a href="/kohteet/vera/#rantabussi">Katso linjan 2 matka-ajat pysäkkien välillä</a> ja tarkista <a href="${baraza[0]}">oman matkasi vuorot Barazalta</a>.</p>
       <p class="small-note">Reittitiedot tarkistettu 13.12.2026. Kartan merkit näyttävät alueet ja vaihtopaikat likimääräisesti. Tarkista lähtölaituri paikan päällä.</p>` },
     { id: "majoitus", heading: "Mistä kannattaa vuokrata asunto ilman autoa?",
       html: `<p>Viikon rantalomalla rantaan vievä kävelytie voi ratkaista valinnan. Kuukauden oleskelulla kannattaa miettiä myös kauppamatkoja. Pääsetkö takaisin ruokakassien kanssa, jos bussi ei enää kulje?</p>

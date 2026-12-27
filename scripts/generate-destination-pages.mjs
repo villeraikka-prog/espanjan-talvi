@@ -296,7 +296,7 @@ function renderHead({ title, description, canonical, breadcrumb, image, monthCom
     <meta property="og:title" content="${escapeHtml(title)}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:url" content="${canonical}">
-    <link rel="stylesheet" href="/assets/site.css">${monthAssets}${dayPlan==="alicante"?'<link rel="stylesheet" href="/assets/alicante.css"><script type="module" src="/assets/alicante.mjs"></script>':""}${canonical.endsWith("/kohteet/javea-xabia/")?'<link rel="stylesheet" href="/assets/javea.css">':""}${/\/kohteet\/(almeria|almerimar)\/$/.test(canonical)?leiStyle:""}${dayPlan==="fuengirola"?'<link rel="stylesheet" href="/assets/fue.css"><script type="module" src="/assets/fue.mjs"></script>':""}${extraRoutes[dayPlan]?'<link rel="stylesheet" href="/assets/day-cost.css">':""}${dayPlan ? '<link rel="stylesheet" href="/assets/outing.css"><script type="module" src="/assets/outing.mjs"></script>' : ""}${canonical === canonicalOrigin + "/kohteet/" ? '<link rel="stylesheet" href="/assets/directory-atlas.css"><link rel="stylesheet" href="/assets/holiday-guide.css">' : ""}
+    <link rel="stylesheet" href="/assets/site.css">${monthAssets}${canonical.endsWith("/kohteet/vera/")?'<link rel="stylesheet" href="/assets/vera.css"><script type="module" src="/assets/vera.mjs"></script>':""}${dayPlan==="alicante"?'<link rel="stylesheet" href="/assets/alicante.css"><script type="module" src="/assets/alicante.mjs"></script>':""}${canonical.endsWith("/kohteet/javea-xabia/")?'<link rel="stylesheet" href="/assets/javea.css">':""}${/\/kohteet\/(almeria|almerimar)\/$/.test(canonical)?leiStyle:""}${dayPlan==="fuengirola"?'<link rel="stylesheet" href="/assets/fue.css"><script type="module" src="/assets/fue.mjs"></script>':""}${extraRoutes[dayPlan]?'<link rel="stylesheet" href="/assets/day-cost.css">':""}${dayPlan ? '<link rel="stylesheet" href="/assets/outing.css"><script type="module" src="/assets/outing.mjs"></script>' : ""}${canonical === canonicalOrigin + "/kohteet/" ? '<link rel="stylesheet" href="/assets/directory-atlas.css"><link rel="stylesheet" href="/assets/holiday-guide.css">' : ""}
     <script type="application/ld+json">${ld}</script>
     <script defer src="/assets/site.js"></script>
     <!-- Cloudflare Web Analytics -->
@@ -665,7 +665,7 @@ function renderProfile(record) {
   const description = plan ? plan.description : record.id === "almeria"
     ? "Katso Almerían nähtävyydet päivässä, retki Cabo de Gataan bussilla ja talven sää. Vertaa vanhaakaupunkia ja El Zapillon rantaa ilman autoa."
     : stayProfile?.description ?? page.description;
-  const heading = record.id === "javea-xabia" ? "Jávea eli Xàbia Espanjan Costa Blancalla" : record.id === "almeria" ? "Almería talvella" : record.id === "alicante" ? "Alicante, Espanja" : record.name;
+  const heading = record.id === "javea-xabia" ? "Jávea eli Xàbia Espanjan Costa Blancalla" : record.id === "almeria" ? "Almería talvella" : record.id === "alicante" ? "Alicante, Espanja" : record.id === "vera" ? "Vera Playa vai Vera Pueblo?" : record.name;
   const map = travelNotes[record.id].map;
   const areaLinks = record.id === "alicante"
     ? '<ul class="area-links"><li>Ensimmäinen viikonloppu? <a href="#majoitus-1">Keskusta</a></li><li>Uimaan kesken kaupunkipäivän? <a href="#majoitus-2">Postiguet</a></li><li>Loma rannalla? <a href="#majoitus-3">Playa de San Juan</a></li></ul>'
@@ -691,7 +691,7 @@ function renderProfile(record) {
     <main id="sisalto" class="article-shell article-shell-wide destination-profile-page">
       ${renderBreadcrumbs([{ name: "Etusivu", href: "/" }, { name: "Kohteet", href: "/kohteet/" }, { name: record.region.name, href: regionAnchor }], record.name)}
       <div id="yleiskuva" class="destination-profile-hero page-hero">
-        <header class="page-heading destination-profile-heading"><p class="eyebrow">${record.id==="javea-xabia"?"Alicanten maakunta · Marina Alta":escapeHtml(record.region.name)+" · "+escapeHtml(record.placeType)}</p><h1>${escapeHtml(heading)}${record.id === "cartagena" ? ", Espanja" : ""}</h1><p class="lede">${escapeHtml(leads[record.id] ?? winterBase ?? stayProfile?.introduction ?? page.introduction)}</p>
+        <header class="page-heading destination-profile-heading"><p class="eyebrow">${record.id==="javea-xabia"?"Alicanten maakunta · Marina Alta":record.id==="vera"?"Costa de Almería · Espanja":escapeHtml(record.region.name)+" · "+escapeHtml(record.placeType)}</p><h1>${escapeHtml(heading)}${record.id === "cartagena" ? ", Espanja" : ""}</h1><p class="lede">${escapeHtml(leads[record.id] ?? winterBase ?? stayProfile?.introduction ?? page.introduction)}</p>
           ${actions(record.id,plan ? '<a href="#paivaohjelma">Suunnittele päivä</a>' + (extraRoutes[record.id]?'<a href="#paivan-hinta">Päivän hinta</a>':"") + (dayGuide?.links ?? "") : record.id==="almeria"?'<a class="profile-link" href="#kaupunkipaiva">Nähtävyydet ja päiväretket</a>':dayGuide?.links,map,areaLinks + (winterBase ? `<a href="${winterBaseGuide}">Vertaa alueita ilman autoa</a>` : ""))}</header>
         ${renderImage(record.image, { eager: true })}
       </div>

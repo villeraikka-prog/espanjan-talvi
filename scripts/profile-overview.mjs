@@ -80,6 +80,7 @@ export function costs(id) {
 }
 // Keep the first three jumps visible on phones. Retain the other options in the contents menu.
 const localShortcuts = {
+  vera: ["rantabussi","Bussimatkat"],
   "javea-xabia": ["lentokentalta","Kentältä perille"],
   cartagena: ["cartagena-paivassa", "Paluu laivalle"],
   alicante: ["majoitusalueet", "Alueet kartalla"],

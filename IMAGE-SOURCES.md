@@ -251,3 +251,7 @@ Karttapohjat © IGN / Sistema Cartográfico Nacional, [CC BY 4.0](https://creati
 - [Yleiskartta, alicante-wms.jpg](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-0.5000,38.3260,-0.3900,38.3860&WIDTH=1400&HEIGHT=976&FORMAT=image/jpeg)
 - [Keskusta ja Postiguet, alicante-city.jpg](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-0.494,38.3385,-0.470,38.3516&WIDTH=1400&HEIGHT=976&FORMAT=image/jpeg)
 - [Playa de San Juan, alicante-san.jpg](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-0.4210,38.3635,-0.3970,38.3766&WIDTH=1400&HEIGHT=976&FORMAT=image/jpeg)
+
+## Vera Pueblo ja Vera Playa · 27.12.2026
+
+[Aluekartta, vera-ign.jpg](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-1.8980,37.1810,-1.7740,37.2665&WIDTH=1240&HEIGHT=1074&FORMAT=image/jpeg) © IGN / Sistema Cartográfico Nacional, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). IGNBaseTodo, WMS 1.1.1, EPSG:4326. Alkuperäinen JPEG (1 240 × 1 074). Suomenkieliset aluemerkinnät ovat erillisiä linkkejä kartan päällä.

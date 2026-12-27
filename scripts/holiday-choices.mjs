@@ -226,10 +226,6 @@ const areas = {
     ["Levante ja Las Delicias","Jos teet monta bussiretkeä, katso ensin Paseo de la Estaciónin ja rannan väliset korttelit. Sieltä pääset asemalle käymättä vanhankaupungin kautta.","levante-las-delicias"],
     ["La Colonia","Etsi asuntoa lahden itäpäästä, jos käyt usein keskusaukiolla. Mitä pidemmälle länteen Paseo de la Constituciónia seuraat, sitä pidempi on paluumatka keskustasta.","la-colonia"],
   ],
-  vera:[
-    ["Vera Pueblo","Jos aiot tehdä bussiretkiä Almeríaan tai Cartagenaan, vertaa matkaa asunnolta linja-autoasemalle. Plaza Mayorin ympärillä asut keskellä vanhaakaupunkia.","pueblo"],
-    ["Vera Playa","Ilman autoa tärkeintä on, että asunnolta pääsee kävellen lähikauppaan, bussipysäkille ja rannalle. Tarkista myös, mistä pääset ulos loma-asuntoalueelta.","playa"],
-  ],
   benidorm:[
     ["Vanhakaupunki","Lyhyellä lomalla saat molemmat rannat, tapasbaarit ja sataman kävelymatkan päähän. Jos portaat hankaloittavat kulkua, etsi huone sataman puolelta ja tarkista reitti vastaanottoon.","vanhakaupunki"],
     ["Levante","Länsipäästä pääset iltaisin nopeasti vanhaankaupunkiin. Idässä Rincón de Loix sopii myös Serra Geladan poluille lähtevälle. Jos nukut kevyesti, kysy, avautuuko makuuhuone baarikadulle vai sisäpihalle.","levante"],

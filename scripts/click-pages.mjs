@@ -116,7 +116,8 @@ export default {
   ],
   "/kohteet/vera/": [
     "Expedia",
-    "Kiwitaxi"
+    "Kiwitaxi",
+    "EconomyBookings"
   ],
   "/kohteet/malaga/": [
     "Expedia",
@@ -448,8 +449,9 @@ export const events = {
   "/kohteet/almerimar/|Kiwi.com|eo_lei_fly_port": ["lento","Miten Almerimariin pääsee Suomesta?"],
   "/kohteet/almerimar/|EconomyBookings|eo_lei_car_port": ["auto","Miten Almerimariin pääsee Suomesta?"],
   "/kohteet/almerimar/|Kiwitaxi|eo_c_almerimar_mar": ["kenttäkyyti","Kyyti suoraan venesatamaan"],
-  "/kohteet/vera/|Expedia|eo-vera": ["hotelli","Vera Playa"],
-  "/kohteet/vera/|Kiwitaxi|eo_c_vera_lei": ["kenttäkyyti","Veraan vai Vera Playalle?"],
+  "/kohteet/vera/|Expedia|eo-vera": ["hotelli","Hotellit Verassa"],
+  "/kohteet/vera/|Kiwitaxi|eo_c_vera_lei": ["kenttäkyyti","Kyyti vai vuokra-auto Almerían kentältä?"],
+  "/kohteet/vera/|EconomyBookings|eo_vera_car_lei": ["auto","Kyyti vai vuokra-auto Almerían kentältä?"],
   "/kohteet/malaga/|Expedia|eo-malaga": ["hotelli","Hotelli vai loma-asunto?"],
   "/kohteet/malaga/|Interhome|kohde-malaga": ["loma-asunto","Hotelli vai loma-asunto?"],
   "/kohteet/malaga/|Tiqets|malaga_picasso": ["nähtävyys","Mitä tehdä 2–3 päivässä?"],

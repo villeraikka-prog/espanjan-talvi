@@ -8,6 +8,7 @@ const brands = {
   "radicalstorage.com": "Radical Storage",
   "www.autoeurope.eu": "Auto Europe",
   "kiwitaxi.com": "Kiwitaxi",
+  "www.economybookings.com": "EconomyBookings",
   "www.kiwi.com": "Kiwi.com"
 };
 
@@ -286,11 +287,12 @@ const guides = {
     }
   ],
   "/kohteet/vera/": [
-    "matkan-hinta",
-    "Veraan vai Vera Playalle?",
-    "Valitse määränpää majoituksen osoitteen mukaan. Tarkista erityisesti, että tarjous ulottuu rannikolle asti, jos yövyt Vera Playalla.",
+    "vera-highlights-title",
+    "Kyyti vai vuokra-auto Almerían kentältä?",
+    "Anna kyytihakuun majoituksen osoite. Jos yövyt rannikolla, varmista, että hinta kattaa matkan Vera Playalle asti. Autonvuokrauslinkki avaa Almerían lentoaseman (LEI) haun.",
     {
-      "eo_c_vera_lei": "Kyytihaku Almerían lentoasemalta"
+      "eo_c_vera_lei": "Kenttäkyyti Almeríasta majoitukseen",
+      "eo_vera_car_lei": "Vuokra-auto Almerían lentoasemalta"
     }
   ],
   "/kohteet/puerto-de-mazarron/": [

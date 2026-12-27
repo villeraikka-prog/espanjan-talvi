@@ -44,6 +44,7 @@ export const extraLinks = {
   "eo_c_roquetasdemar_roqu": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_c_roquetasdemar_roqu&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Falmeria-airport-roquetas-de-mar",
   "eo_c_almerimar_mar": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_c_almerimar_mar&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fes%2Fspain%2Falmeria-airport-almerimar",
   "eo_c_vera_lei": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_c_vera_lei&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Falmeria-airport",
+  "eo_vera_car_lei": "https://tp.media/r?campaign_id=10&marker=770258&p=2018&sub_id=eo_vera_car_lei&trs=617588&u=https%3A%2F%2Fwww.economybookings.com%2Fcar-rental%2Feurope%2Fspain-mainland%2Falmeria%2Flei",
   "eo_c_puertodemazarron_maz": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_c_puertodemazarron_maz&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Fpuerto-de-mazarron",
   "eo_c_aguilas_cor": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_c_aguilas_cor&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Fcorvera-airport-murcia",
   "eo_c_guardamardelsegu_alcair": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_c_guardamardelsegu_alcair&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Falicante-spain%2F",
