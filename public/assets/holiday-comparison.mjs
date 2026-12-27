@@ -52,7 +52,7 @@ export function setupComparison(el, holiday, refresh) {
     for(const {input} of rows) input.value="";
     other={paid:"",before:"",sample:false,verified:false};
   };
-  let previous="";
+  let previous=second.value;
   box.addEventListener("input",e=>{
     if(e.target!==second){
       other.verified=false;

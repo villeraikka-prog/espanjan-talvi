@@ -45,6 +45,117 @@
  .atlas-bar button {font-size:.9rem}
  .atlas-bar h2 {font-size:1.22rem}
 }
+
+/* The directory keeps the map at hand and uses the same teal and sand as the town guides. */
+.destination-directory-page [hidden]{display:none!important}
+.destination-directory-page .destination-directory-heading{
+  display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(16px,3vw,42px);
+  padding:clamp(18px,2.4vw,36px);border:0;
+}
+.directory-lead .lede{max-width:52ch;margin:.75rem 0 0}
+.destination-directory-heading h1{max-width:19ch;text-wrap:balance;line-height:1.04}
+.directory-quick-links{gap:.5rem}
+.directory-quick-links a{justify-content:center;text-align:center;padding:.5rem .85rem}
+.directory-quick-links a:first-child{color:#103d40;background:var(--sun);border-color:var(--sun)}
+.directory-quick-links a:first-child:hover{background:#ffe5af}
+.directory-cover{margin:0;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.directory-cover picture{position:relative;display:block;flex:1;min-height:220px}
+.directory-cover picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:.9rem}
+.directory-cover figcaption,.directory-cover figcaption a{color:#e2f0ec;font-size:.81rem}
+.destination-directory-heading .directory-cover summary{cursor:pointer;padding:.65rem 0;color:#e2f0ec;font-size:.85rem}
+.destination-directory-heading .directory-cover figcaption :is(p,a){color:#e2f0ec}
+.directory-cover figcaption p{max-width:65ch;color:inherit;overflow-wrap:anywhere}
+.atlas-menu .atlas-area-name{margin:0;line-height:1.35}
+.atlas-area-name small{display:block;color:#46605b;font-size:.9rem;font-weight:450;margin-top:.18rem}
+.atlas-menu [data-coast]{padding:.66rem .25rem}
+.destination-directory-page a[data-pair]{display:flex;align-items:center;min-height:44px;font-weight:700;color:#12534e;text-underline-offset:.2em}
+.atlas-menu a[data-pair]{color:#8f4127}
+.atlas-regions a{display:flex;align-items:center;min-height:44px;font-weight:650}
+.atlas-regions .coast-city{font-size:.92rem;font-weight:650;margin:.35rem 0;color:var(--ink-soft)}
+.atlas-regions article p:not([class]){margin:.5rem 0 1.15rem}
+.atlas-regions article .small-note{line-height:1.55}
+.atlas-regions article .small-note a{display:inline}
+.destination-directory-page .destination-directory-card__body>p:not(.eyebrow):not(.destination-directory-type){font-size:.98rem;line-height:1.5;margin-bottom:.65rem}
+.destination-directory-card__body a[data-pair]{margin-top:auto}
+.destination-directory-page .destination-directory-card__body{padding:.75rem 1rem .25rem}
+.destination-directory-page .destination-directory-card>button{margin:.45rem 1rem 1rem}
+.destination-directory-page .destination-directory-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr))}
+.destination-directory-page .destination-directory-grid:has(>article:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair{margin:1.8rem 0;scroll-margin-top:1.5rem;padding:clamp(16px,2.35vw,32px);border:1px solid #c6d9cd;border-radius:1.35rem;background:#fffdf8;color:var(--ink);outline-offset:3px}
+.pair h2{margin:0;font:500 clamp(1.7rem,3vw,2.45rem)/1.13 Georgia,serif;text-wrap:balance}
+.pair>p{margin:.65rem 0 1.2rem;max-width:72ch;line-height:1.55}
+.pair-form{display:grid;grid-template-columns:1fr 1fr .8fr;gap:1rem;background:#e8f1ec;padding:1rem 1.15rem;border-radius:.85rem}
+.pair-form label{display:grid;gap:.3rem;min-width:0;font-size:.94rem;font-weight:650}
+.pair-form select{min-width:0;width:100%;color:#133e38;background:#fff;font:inherit;font-size:1rem;border-radius:.55rem;border:1px solid #80a497;min-height:46px;padding:.55rem}
+.pair-columns,.pair-searches{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(1rem,3vw,2.8rem);margin-top:1.45rem}
+.pair-columns>*{min-width:0}
+.pair table{border-collapse:separate;border-spacing:0;width:100%;min-width:0;table-layout:fixed;margin:0;text-align:center;color:#103f3b;font-variant-numeric:tabular-nums}
+.pair caption{font-size:1.08rem;font-weight:700;color:var(--ink);padding:0 0 .65rem;text-align:left}
+.pair :is(td,th){border:0;border-bottom:1px solid #d5e0d9;background:none;color:inherit;text-align:center;font-size:1rem;padding:.7rem .45rem;line-height:1.35;overflow-wrap:normal;word-break:normal;white-space:normal}
+.pair tbody td{font-weight:680}
+.pair th:first-child{text-align:left;width:32%}
+.pair thead th{background:#133f40;color:white;vertical-align:middle}
+.pair thead th:first-child{border-top-left-radius:.65rem}
+.pair thead th:last-child{border-top-right-radius:.65rem}
+.pair thead a{color:inherit;display:flex;align-items:center;justify-content:center;min-height:36px}
+.pair a{text-underline-offset:.2em}
+.pair tbody tr:nth-child(2n+1){background:#eff5f1}
+.pair :is(tbody th,#pair-note,.pair-about){font-size:.94rem}
+.pair-tips{display:flex;flex-direction:column;gap:1rem}
+.pair-info h3{margin:0;font:500 clamp(1.28rem,2.1vw,1.7rem)/1.2 Georgia,serif}
+.pair-info p{margin:.45rem 0 .2rem;line-height:1.55}
+.pair-info+.pair-info{padding-top:1rem;border-top:1px solid var(--line)}
+.pair-info a,#pair-story,#pair-sources a,.pair-about li a{display:flex;align-items:center;width:fit-content;min-height:42px;font-weight:650}
+#pair-story{color:#8b3e22}
+.pair-actions,.pair-actions a{display:flex;align-items:center;justify-content:center;gap:.65rem}
+.pair-actions{flex-wrap:wrap;margin:1.2rem 0 1rem}
+.pair-actions a{min-height:48px;flex:1 1 232px;text-align:center;text-decoration:none;padding:.6rem 1rem;border:1px solid #527f76;border-radius:.7rem;color:#104542;font-weight:700}
+.pair-actions #pair-budget{background:#124d49;color:white;border-color:#124d49}
+.pair :is(summary,a):hover{text-decoration:underline}
+.pair summary{font-weight:650;cursor:pointer;min-height:44px;padding:.8rem 0}
+.pair-about{margin:.25rem 0}
+.pair-about p,.pair-about ul{margin:.25rem 0 .6rem}
+.pair-about ul{padding-left:1rem;columns:2;column-gap:2rem}
+.pair-about li{break-inside:avoid}
+#pair-stays{padding:.2rem 1rem;border-radius:.85rem;background:#f8edda}
+#pair-stays p{margin:0 0 .8rem;max-width:76ch}
+.pair-searches{grid-template-columns:1fr 1fr;gap:.8rem;margin:.5rem 0 1rem}
+.pair-searches a{display:block;color:#114c47;background:#fffdf8;border:1px solid #dedacc;border-radius:.75rem;padding:.85rem;font-weight:700;text-decoration:none}
+.pair-searches a+a{margin-top:.65rem}
+.pair-searches small{display:block;font-weight:500;color:#61492f}
+.pair :focus-visible,.directory-cover :focus-visible{outline:3px solid #b25932;outline-offset:3px}
+@media(max-width:980px){
+  .destination-directory-page .destination-directory-heading{grid-template-columns:1.2fr 1fr}
+  .directory-quick-links{display:grid;grid-template-columns:repeat(2,1fr)}
+  .pair-columns{grid-template-columns:1fr}
+  .pair-tips{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .pair-info+.pair-info{border:0;padding:0}
+  #pair-story{grid-column:1/-1}
+}
+@media(max-width:740px){
+  .destination-directory-page .destination-directory-heading{display:block;padding:1rem}
+  .directory-cover{display:none}
+  .directory-quick-links a{padding:.42rem .25rem}
+  .pair-form{grid-template-columns:1fr;gap:.55rem;padding:.8rem}
+  .pair-form label{grid-template-columns:38% minmax(0,1fr);align-items:center}
+  .pair-searches{grid-template-columns:1fr}
+  .pair :is(td,th){padding:.55rem .2rem;font-size:.94rem}
+  .pair tbody th{font-size:.9rem}
+  .pair th:first-child{width:29%}
+  .pair-about ul{columns:1}
+}
+@media(max-width:560px){
+  .pair-tips{display:block}
+  .pair-info+.pair-info{padding-top:.75rem;border-top:1px solid var(--line);margin-top:.7rem}
+  .pair-actions{margin-top:.75rem}
+  .destination-directory-page .destination-directory-grid:has(>article:nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:425px){
+  .pair-form label{grid-template-columns:minmax(0,1fr);gap:.1rem}
+  .pair{margin-inline:-.35rem;padding:14px}
+  .pair thead th{font-size:clamp(.81rem,3.8vw,.94rem)}
+  .pair th:first-child{width:29%}
+}
 @media(max-width:680px){
  .atlas-tips>div,.atlas-regions {grid-template-columns:1fr}
  .destination-directory-page .destination-directory-heading {padding:1rem}

@@ -8,6 +8,12 @@ const suggestion = document.getElementById("directory-suggestion");
 const cards = [...document.querySelectorAll("[data-destination-card]")];
 const groups = [...document.querySelectorAll("[data-destination-group]")];
 
+const searchNames = {
+  "javea-xabia":"xabia javea", "la-manga-del-mar-menor":"mar menor la manga",
+  "los-alcazares":"mar menor", "san-pedro-del-pinatar":"mar menor lo pagan",
+  "vera":"vera playa vera pueblo", "orihuela-costa":"la zenia",
+};
+
 function normalize(value) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLocaleLowerCase("fi")
     .replace(/\balikante\b/g, "alicante").replace(/[-/ ]+/g, " ");
@@ -21,8 +27,9 @@ if (controls && search && status && cards.length) {
     let visibleCount = 0;
     for (const card of cards) {
       const { name, region: area } = card.dataset;
-      const aliases = /^(Los Alcázares|San Pedro del Pinatar|La Manga)/.test(name) ? "mar menor" : "";
-      const matchesName = normalize(`${name} ${aliases}`).includes(term);
+      const aliases=searchNames[card.dataset.savePlace] || (/^(Los Alcázares|San Pedro del Pinatar|La Manga)/.test(name) ? "mar menor" : "");
+      const coast=area==="costa-del-sol"?"aurinkorannikko":"";
+      const matchesName = [name,aliases,area||"",coast].some(label=>normalize(label).includes(term));
       card.hidden = !matchesName || (region !== "all" && area !== region);
       if (!card.hidden) visibleCount++;
     }
@@ -36,7 +43,7 @@ if (controls && search && status && cards.length) {
     reset.hidden = !term && region === "all";
     status.textContent = visibleCount ? `Näytetään ${countText(visibleCount)}.` : "Ei osumia.";
     suggestion.hidden = visibleCount > 0;
-    suggestion.textContent = region === "all" ? "Kokeile lyhyempää nimeä, esimerkiksi Ali." : "Poista aluerajaus tai kokeile toista nimeä.";
+    suggestion.textContent = region === "all" ? "Kokeile toista nimeä, esimerkiksi Alicante tai Mar Menor." : "Poista aluerajaus tai kokeile toista nimeä.";
     if (!visibleCount && /^ali/.test(term)) {
       const link = document.createElement("a");
       link.href = "/kohteet/alicante/";
@@ -62,6 +69,19 @@ if (controls && search && status && cards.length) {
 const atlas = document.getElementById("kartta");
 // The car-free guide shares the directory search but has no atlas.
 if (atlas && regionFilter) {
+  // Keep jumps from the region list reachable even after a previous filter.
+  function showLinkedGroup(){
+    const target=location.hash.slice(1);
+    if(!target.startsWith("region-"))return;
+    const group=document.getElementById(target);
+    if(!group?.matches("[data-destination-group]")||!group.hidden)return;
+    search.value="";
+    regionFilter.value="all";
+    regionFilter.dispatchEvent(new Event("change"));
+    group.scrollIntoView();
+  }
+  window.addEventListener("hashchange",showLinkedGroup);
+  window.addEventListener("pageshow",showLinkedGroup);
   const views = [...atlas.querySelectorAll("[data-view]")];
   function showMap(id) {
     const active = views.find(v => v.dataset.view === id) || views[0];

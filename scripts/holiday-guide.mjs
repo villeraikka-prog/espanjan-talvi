@@ -55,8 +55,8 @@ function hotel(id){
 export function holidayGuide(){
   return `<section class="picks" id="lomatoiveet" aria-labelledby="pick-title">
   <p class="eyebrow">Kahdeksan tapaa lomailla</p>
-  <h2 id="pick-title">Espanjan parhaat lomakohteet eri matkailijoille</h2>
-  <p>Millaisen päivän haluaisit viettää Espanjassa? Valitse matkan pääasia ja vertaa kolmea siihen sopivaa kohdetta.</p>
+  <h2 id="pick-title">Minne Espanjaan lomalle?</h2>
+  <p>Valitse lomatyyppi. Saat kolme kohdevinkkiä sekä käytännön neuvot rannan, majoituksen ja liikkumisen valintaan.</p>
   <nav aria-label="Loman pääasia">${themes.map(([id,title])=>`<a href="#loma-${id}">${title}</a>`).join("")}</nav>
   <div class="pick-settings" hidden>
     <label for="pick-month">Matkakuukausi<select id="pick-month">${months.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("")}</select></label>
@@ -69,7 +69,7 @@ export function holidayGuide(){
   <h3>${heading}</h3><p>${tip}</p>
   <div class="pick-grid">${rows.map(([key,label,why,but])=>`<article data-pick="${key}">
     <h4><a href="${profile(key)}">${places.get(key).name} →</a></h4>
-    <strong>${label}</strong><p>${why}</p><p class="pick-but"><b>Huomioi</b> · ${but}</p>
+    <strong>${label}</strong><p>${why}</p><p class="pick-but">${but}</p>
     <div class="pick-weather" hidden></div>
     <div class="pick-links"><a href="#kartta" hidden>Kartta</a><a href="/budjetti/?kohde=${key}${id==="perhe"?"&amp;esimerkki=perhe":""}#${id==="talvi"?"budget-form":"lomabudjetti"}">Laske budjetti</a></div>
   </article>`).join("")}</div></section>`).join("")}

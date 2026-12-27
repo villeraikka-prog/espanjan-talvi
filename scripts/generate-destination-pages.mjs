@@ -11,6 +11,7 @@ import { leiPages, leiStyle } from "./lei.mjs";
 import { fueGuide } from "./fuengirola.mjs";
 import { railMap, fuengirolaTips, benidormGuide } from "./coastal-stays.mjs";
 import { atlas, coastChoices } from "./directory-atlas.mjs";
+import { directoryPair, shortcut } from "./directory-pair.mjs";
 import { roquetas } from "./roquetas.mjs";
 import { cityDays } from "./city-days.mjs";
 import { westernCalida } from "./western-calida.mjs";
@@ -344,7 +345,7 @@ function renderCatalogCard(destination) {
     : `<p class="destination-profile-status">Profiilia ei ole vielä julkaistu.</p>`;
   return `<article class="destination-directory-card" data-destination-card data-save-place="${destination.id}" data-name="${escapeHtml(destination.name)}" data-region="${escapeHtml(destination.regionId)}">
     <figure class="destination-directory-photo"><picture class="responsive-picture">${renderModernImageSources(destination.image.srcset, sizes)}<img src="${escapeHtml(destination.image.src)}" srcset="${escapeHtml(destination.image.srcset)}" sizes="${sizes}" alt="${escapeHtml(destination.image.alt)}" width="${destination.image.width}" height="${destination.image.height}" loading="lazy" decoding="async"></picture><figcaption><details><summary>Kuvan lähde ja lisenssi</summary><p>${escapeHtml(credit.display)} · <a href="${escapeHtml(credit.sourceUrl)}" rel="noopener">kuvan lähdesivu</a>.${licenseText}${modification}</p></details></figcaption></figure>
-    <div class="destination-directory-card__body"><p class="eyebrow">${escapeHtml(destination.regionName)}</p><h3>${profileLink}</h3><p class="destination-directory-type">${escapeHtml(destination.placeType)}</p><p>${escapeHtml(travelNotes[destination.id].day)}</p></div>
+    <div class="destination-directory-card__body"><p class="eyebrow">${escapeHtml(destination.regionName)}</p><h3>${profileLink}</h3><p class="destination-directory-type">${escapeHtml(destination.placeType)}</p><p>${escapeHtml(travelNotes[destination.id].day)}</p>${shortcut(destination.id,travelNotes[destination.id].alternative)}</div>
   </article>`;
 }
 
@@ -355,18 +356,28 @@ function renderDirectory(groups) {
     { name: "Etusivu", url: `${canonicalOrigin}/` },
     { name: "Kohteet", url: canonical },
   ];
-  const description = "Katso 24 Espanjan lomakohdetta kartalla. Löydä sopiva ranta tai kaupunki lasten kanssa, ilman autoa tai talveksi. Vertaa säätä, budjettia ja majoitusta.";
-  return `${renderHead({ title: "Espanjan lomakohteet kartalla – 24 kohdetta | Espanjaopas", description, canonical, breadcrumb, image: groups[0].destinations[0].image })}
+  const description = "Minne Espanjaan lomalle? Katso kartalta 24 Manner-Espanjan kohdetta. Vertaa kahden kohteen säätä, rantoja ja liikkumista sekä laske loman hinta.";
+  const cover=groups.flatMap(g=>g.destinations).find(d=>d.id==="javea-xabia").image;
+  return `${renderHead({ title: "Espanjan lomakohteet kartalla – vertaa 24 kohdetta | Espanjaopas", description, canonical, breadcrumb, image: cover })}
   <body>
     ${renderHeader("/kohteet/")}
     <main id="sisalto" class="article-shell article-shell-wide destination-directory-page">
       ${renderBreadcrumbs([{ name: "Etusivu", href: "/" }], "Kohteet")}
-      <header class="destination-directory-heading"><p class="eyebrow">24 kohdetta Manner-Espanjassa</p><h1>Espanjan lomakohteet kartalla</h1><p class="lede">Valitse kartalta rannikko tai etsi matkakuukauteesi sopiva kohde. Näet myös, missä pärjäät ilman autoa ja mikä ranta sopii lasten kanssa matkustavalle.</p><div class="directory-quick-links"><a href="#lomatoiveet">Valitse lomatyyppi</a><a href="#kartta">Kartta</a><a href="#kohdelista">Hae kohdetta</a><a href="#rannikot">Vertaa rannikoita</a><a href="/#comparison-app">Vertaa kohteita</a></div></header>
+      <header class="destination-directory-heading">
+        <div class="directory-lead">
+          <p class="eyebrow">${publishedCount} kohdetta Manner-Espanjassa</p>
+          <h1>Espanjan lomakohteet kartalla</h1>
+          <p class="lede">Rantaviikko Alicantessa vai kaupunkiloma Málagassa? Valitse kartalta rannikko tai vertaa kahta kohdetta omalle matkakuukaudellesi.</p>
+          <nav class="directory-quick-links" aria-label="Lomakohteiden haku ja vertailu"><a href="#kohdepari">Vertaa kahta</a><a href="#kohdelista">Hae nimellä</a><a href="#rannikot">Rannikot</a><a href="#lomatoiveet">Lomatyypit</a></nav>
+        </div>
+        ${renderImage(cover,{className:"directory-cover",eager:false})}
+      </header>
       ${atlas(groups)}
+      ${directoryPair(groups)}
       ${coastChoices(groups)}
       <section id="kohdelista" aria-labelledby="list-title"><h2 id="list-title">Matkakohteet alueittain</h2>
       <div class="destination-directory-filters" id="destination-directory-controls" hidden>
-        <label for="destination-search">Hae kohdetta<input id="destination-search" type="search" autocomplete="off" placeholder="Esim. Torrevieja"></label>
+        <label for="destination-search">Hae kohdetta<input id="destination-search" type="search" autocomplete="off" placeholder="Esim. Málaga tai Mar Menor"></label>
         <label for="destination-region-filter">Rajaa alueen mukaan<select id="destination-region-filter"><option value="all">Kaikki alueet</option>${groups.map((group) => `<option value="${escapeHtml(group.id)}">${escapeHtml(group.name)}</option>`).join("")}</select></label>
         <button type="button" class="reset-filter" id="clear-directory" hidden>Näytä kaikki</button>
         <p id="destination-directory-status" role="status" aria-live="polite">Näytetään kaikki 24 kohdetta.</p>
@@ -379,6 +390,7 @@ function renderDirectory(groups) {
     ${renderFooter()}
     <script type="module" src="/assets/destination-directory.mjs"></script>
     <script type="module" src="/assets/holiday-guide.mjs"></script>
+    <script type="module" src="/assets/directory-pair.mjs"></script>
   </body>
 </html>
 `;

@@ -2,6 +2,8 @@ import {readFileSync,writeFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {extraLinks} from "./extra-links.mjs";
 import {links} from "./partner-urls.mjs";
+import {trips} from "../public/assets/trip-data.mjs";
+import {cityOffers} from "../public/assets/directory-choices.mjs";
 const read = file=>readFileSync(new URL("../"+file,import.meta.url),"utf8").replaceAll("\r","");
 const pages = {"/budjetti/":["Interhome","Expedia"]};
 const events = {};
@@ -22,7 +24,9 @@ const rows = [];
 const subs = new Set();
 const cj = new Set();
 for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanjaopas\.fi([^<]+)<\/loc>/g)) {
-  const html = read("public"+page+"index.html");
+  // Pair searches are built on demand. Check each option with the same rules as static offers.
+  const html = read("public"+page+"index.html") + (page==="/kohteet/"
+    ? "<h3>Kahden lomakohteen majoitus</h3>"+trips.map(t=>cityOffers(t.id)).join("") : "");
   for (const [,key] of html.matchAll(/<a data-next="([^"]+)"/g)) {
     register(page,"internal",key,"lomaviikko", {kentta:"kuljetus",alue:"majoitus",retki:"matkavinkki",kohde:"nähtävyys",dyynit:"päiväretki"}[key]);
   }

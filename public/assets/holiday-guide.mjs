@@ -1,4 +1,5 @@
 import { trips } from "./trip-data.mjs";
+import { trip, changeMonth } from "./trip-state.mjs";
 
 const root=document.querySelector("#lomatoiveet");
 const el=id=>document.getElementById(id);
@@ -9,7 +10,9 @@ const coast=el("atlas-month"), stays=el("pick-stays"), compare=el("pick-compare"
 const atlas=el("kartta");
 const places=new Map(trips.map(t=>[t.id,t]));
 const degrees=n=>n.toFixed(1).replace(".",",")+" °C";
-let topic=sections[0], fixedMonth=false;
+// Keep the user's choice across all three comparisons. A themed default is only a suggestion.
+let topic=sections[0], fixedMonth=!!trip.month;
+if(fixedMonth)month.value=String(trip.month);
 function refresh(){
   const m=Number(month.value);
   if(coast.value!==month.value){
@@ -35,7 +38,7 @@ function refresh(){
   }
   const status=el("pick-status");
   status.textContent=month.selectedOptions[0].textContent+" · "+(ids.length
-    ? ids.length+" / 3 kohdetta sopii valintaasi"
+    ? ids.length===3?"Kaikki kolme kohdetta sopivat valintaasi.":ids.length===1?"Yksi kolmesta kohteesta sopii valintaasi.":"Kaksi kolmesta kohteesta sopii valintaasi."
     : "Yksikään näistä kolmesta ei täytä toiveitasi. Poista rajaukset tai hae kaikista 24 kohteesta.");
   compare.hidden=!ids.length;
   compare.href=ids.length===1?"/kohteet/"+ids[0]+"/?kuukausi="+m+"#kuukausivertailu":"/?kuukausi="+m+"&kohteet="+ids.join(",")+"#comparison-results";
@@ -111,9 +114,9 @@ for(const card of root.querySelectorAll("[data-pick]")){
     atlas.scrollIntoView();
   });
 }
-month.addEventListener("change",()=>{fixedMonth=true;refresh()});
+month.addEventListener("change",()=>{fixedMonth=true;changeMonth(month.value);refresh()});
 coast.addEventListener("change",()=>{
-  if(coast.value!==month.value){fixedMonth=true;month.value=coast.value;refresh()}
+  if(coast.value!==month.value){fixedMonth=true;month.value=coast.value;changeMonth(month.value);refresh()}
 });
 for(const input of [walk,air])input.addEventListener("change",refresh);
 el("pick-clear").addEventListener("click",()=>{air.value="0";walk.checked=false;refresh()});

@@ -78,6 +78,8 @@ if (typeof document!=="undefined") {
     }
   }
   searches.hidden=false;
+  const otherCity=new URLSearchParams(location.search).get("verrokki");
+  if (city.value && city.value!==otherCity && trips.some(t=>t.id===otherCity)) alternate.value=otherCity;
   const comparison=setupComparison(el,holiday,update);
   const optional=field=>amount(field.value);
   const costsFromFields=()=>Object.fromEntries(inputs.map(f=>[f.id.slice(5),optional(f)]));
