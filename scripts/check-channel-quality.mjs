@@ -15,4 +15,24 @@ assert.equal(sample.days[0].ids.size,1);
 assert.equal(run([hit],[],[]).links[0].per100,null);
 assert.equal(run([],undefined,[redirect]).links[0].per100,null);
 assert.throws(()=>run([],[],[{...redirect,traffic_source:1}]));
-console.log("Daily totals, reporting windows, unknown denominators, project and bot filters OK");
+// Co-occurrence by day and placement is not a user-level match.
+const test=run([hit],[],[
+  {...redirect,created_at_hour:0},{...redirect,created_at_hour:"0"},
+  {...redirect,date:"2026-12-26"},{...redirect,sub_id:"unknown"},
+  {...redirect,is_bot:null},{...redirect,is_bot:""},{...redirect,is_bot:"1"},
+]);
+assert.equal(test.sharedSlots,1);
+assert.equal(test.days[0].shared,2);
+assert.equal(test.days[0].unmapped,1);
+assert.equal(test.days[0].unknown,2);
+assert.equal(test.days[0].bots,1);
+assert.equal(test.days[0].hours.get(0),2);
+assert.equal(test.days[1].onlyNetwork,1);
+assert.equal(run([{...hit,page:"/other/"}],[],[redirect]).days[0].onlyNetwork,1);
+assert.equal(run([],[],[{...redirect,date:"2026-12-20"}]).days[0].onlyNetwork,0);
+const ambiguous=quality("2026-12-21",day,[hit],[],[redirect],{
+  ...events,["/other/|"+partner+"|"+placement]:["kenttäkyyti","Saapuminen"]
+});
+assert.equal(ambiguous.days[0].unmapped,1);
+assert.equal(ambiguous.links[0].redirects,0);
+console.log("Daily totals, dates, source overlap, missing and ambiguous IDs, opt-outs and bot filters OK");

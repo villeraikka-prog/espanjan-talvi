@@ -1,8 +1,8 @@
+import { routeBoard } from "./airport-board.mjs";
 import { early, party } from "./ride-plan.mjs";
 import { routes } from "../public/assets/airport-routes.mjs";
 
 export const compareLink = id => `<a class="profile-link" href="/espanja-ilman-autoa/?reitti=${id}#kuljetusvertailu">Vertaa meno-paluun hintoja →</a>`;
-export const routeLink = id => `<a href="/artikkelit/${routes[id][2]}/">${routes[id][1]} · ${routes[id][3]}</a>`;
 
 const rides = {
   "fuengirola": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_door_fuengirola&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Ftaxi-from-malaga-airport-to-fuengirola",
@@ -13,6 +13,8 @@ const rides = {
 };
 const labels = {torrevieja:"Torreviejaan",fuengirola:"Fuengirolaan",calp:"Calpiin",marbella:"Marbellaan",benidorm:"Benidormiin"};
 const stops = {
+  alicante:["perilla","Katso C6:n lähtö lentoasemalta ja jätä aikaa siirtymiseen pysäkille. Jos jatkat ratikalla, tarkista myös viimeinen vuoro Lucerosilta.","/artikkelit/alicante-ilman-autoa/","Jatkoyhteydet Alicantessa"],
+  malaga:["perilla","Valitse Renfen haussa Aeropuerto ja Málaga Centro Alameda. Jos viimeinen juna on jo lähtenyt, tarkista vielä Express-bussi.","https://www.aena.es/en/malaga-costa-del-sol/getting-there/bus.html","Express-bussi lentoasemalta"],
   torrevieja:["bussilla","L40 vie Torreviejan linja-autoasemalle. Jos jatkat La Mataan, tarkista myös illan viimeinen paikallisbussi. Laske odotus mukaan matkaan asemalta.","/artikkelit/torrevieja-majoitusalueet/#asemalta","Bussiasemalta eri rannoille"],
   fuengirola:["liput","Los Bolichesiin mennessäsi katso saapumisaika Los Bolichesin asemalle. Jos jäät pois Torreblancassa, tarkista myös kävelyreitin korkeuserot.","/kohteet/fuengirola/#majoitusalueet","Asemat ja majoitusalueet"],
   benidorm:["perilla","Tarkista, päättyykö valitsemasi matka linja-autoasemalle vai Avenida de Europalle. Käytä laskussa juuri lipussa näkyvän pysäkin saapumisaikaa.","/kohteet/benidorm/#majoitusalueet","Levanten ja Ponienten majoitusalueet"],
@@ -48,10 +50,10 @@ function timing(id) {
 
 export function doorSection(id) {
   const [,tip,href,label]=stops[id];
-  return {id:"ehdinko",heading:id==="fuengirola"?"Ehdinkö viimeiseen C1-junaan?":"Ehdinkö viimeiseen bussiin "+labels[id]+"?",
+  return {id:"ehdinko",heading:id==="malaga"?"Ehdinkö viimeiseen junaan keskustaan?":id==="alicante"?"Kuinka paljon aikaa jää C6-bussille?":id==="fuengirola"?"Ehdinkö viimeiseen C1-junaan?":"Ehdinkö viimeiseen bussiin "+labels[id]+"?",
     html:`<p>${tip} <a href="${href}">${label}</a>.</p>${timing(id)}
     <p>Jos saavut viimeisen vuoron jälkeen, sovi avainten noudosta etukäteen. Kysy kuljettajalta, kuinka pitkään hän odottaa lennon viivästyessä ja mitä lisäaika maksaa.</p>
-    ${id==="torrevieja" ? '<a href="#kuljetuslaskuri">Laske hinta perille asti →</a>' : id!=="marbella" ? '<a href="#kyytihinta">Vertaa hintoja majoituksen ovelle asti →</a>' : '<a href="#kyyti">Vertaa taksia ja ennakkokyytiä →</a>'}`};
+    ${id==="torrevieja" ? '<a href="#kuljetuslaskuri">Laske hinta perille asti →</a>' : ["benidorm","fuengirola","calp"].includes(id) ? '<a href="#kyytihinta">Vertaa hintoja majoituksen ovelle asti →</a>' : '<a href="#kyyti">Vertaa taksia ja ennakkokyytiä →</a>'}`};
 }
 export function insertDoorSection(sections,id) {
   const index=sections.findIndex(s=>s.id===stops[id][0]);
@@ -112,12 +114,13 @@ export const airportPanel = `<section id="kuljetusvertailu" aria-labelledby="air
           <div id="air-week"></div>
           <button type="button" id="air-reset">Palauta alkuarvot</button>
         </div>
-        <div class="air-offers">${doorRoutes.map(id=>`<div data-ride="${id}" hidden><p>Anna määränpääksi majoituksesi osoite. Tarkista koko seurueen hinta ja syötä se kohtaan ”Taksi, ennakkokyyti ja vuokra-auto”.</p><a href="${rides[id].replaceAll("&","&amp;")}" target="_blank" referrerpolicy="no-referrer" rel="sponsored"><span>Mainoslinkki · Kiwitaxi</span>Katso kyydin hinta ${labels[id]} ↗</a></div>`).join("")}</div>
+        <div class="air-offers">${Object.keys(rides).map(id=>`<div data-ride="${id}" hidden><p>Anna määränpääksi majoituksesi osoite. Tarkista koko seurueen hinta ja syötä se kohtaan ”Taksi, ennakkokyyti ja vuokra-auto”.</p><a href="${rides[id].replaceAll("&","&amp;")}" target="_blank" referrerpolicy="no-referrer" rel="sponsored"><span>Mainoslinkki · Kiwitaxi</span>Katso kyydin hinta ${labels[id]} ↗</a></div>`).join("")}</div>
       </div>
     </div>
     <p class="small-note">Esitäytetyt hinnat ovat esimerkkejä. Tarkista oman vuorosi hinta reittioppaasta tai liikennöitsijältä.</p>
   </div>
   <h3>Reittioppaat ja lippujen hinnat</h3>
-  <nav aria-label="Lentoasemien reittioppaat" class="air-links">${["ALC","AGP"].map(port=>`<div><strong>${port==="ALC"?"Alicanten":"Málagan"} lentoasemalta</strong>${Object.keys(routes).filter(id=>routes[id][0]===port).map(routeLink).join("")}</div>`).join("")}</nav>
+  <p>Seitsemän reitin hinnat voit laskea yllä. Jávean oppaasta löydät erillisen vertailun yhteiskuljetuksesta ja omasta kyydistä.</p>
+  ${routeBoard()}
 </section>
 <script type="module" src="/assets/airport-compare.mjs"></script>`;

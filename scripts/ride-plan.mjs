@@ -41,12 +41,12 @@ export function pricePlan(id) {
 }
 
 export function early(id) {
-  if(!tips[id]) return "";
+  if(!routes[id]) return "";
   return `<details class="ride-plan" id="ride-early" hidden>
     <summary>Aamulento – milloin lähden majoituksesta?</summary>
     <p>Valitse <a href="${routes[id][6]}" target="_blank" rel="noopener">aikataulusta ↗</a> vuoro, jolla ehdit terminaaliin lentoyhtiön suosittelemaan aikaan. Ellei ensimmäinenkään vuoro ehdi, sovi nouto jo edellisenä iltana.</p>
     <div class="ride-grid">
-      <label for="ride-time">${id==="fuengirola"?"Juna":"Bussi"} lähtee<input type="time" id="ride-time"></label>
+      <label for="ride-time">${["fuengirola","malaga"].includes(id)?"Juna":"Bussi"} lähtee<input type="time" id="ride-time"></label>
       <label for="ride-walk">Matka pysäkille (min)<input type="number" min="0" max="720" id="ride-walk"></label>
       <label for="ride-margin">Varaa lisäksi (min)<input type="number" min="0" max="180" id="ride-margin" value="15"></label>
     </div>

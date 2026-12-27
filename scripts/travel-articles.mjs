@@ -91,7 +91,7 @@ export const travelArticles = [
         id: "bussi-lyhyesti",
         heading: "Mistä Torreviejan bussi lähtee?",
         html: `<p>Kun olet saanut matkalaukkusi, seuraa bussien opasteita terminaalin kerrokseen <strong>−2 (Sótano 2)</strong>. Kentän linja-autopysäkit siirtyivät sinne 3.12.2026. Jos vanhassa matkaohjeessa neuvotaan lähtökerrokseen, seuraa kentän uusia opasteita.</p>
-        <p>Katso näytöltä <strong>L40 · Torrevieja</strong> ja lähtölaituri. Bussin kyljessä voi lukea Costa Azul tai Avanza. C6 vie <a href="/kohteet/alicante/">Alicanten keskustaan</a>, joten sillä lähtisit väärään suuntaan.</p>
+        <p>Katso näytöltä <strong>L40 · Torrevieja</strong> ja lähtölaituri. Bussin kyljessä voi lukea Costa Azul tai Avanza. <a href="/artikkelit/alicanten-lentokentalta-keskustaan/">C6-bussi vie Alicanten keskustaan</a>. Torreviejaan lähtiessäsi et tarvitse vaihtoa kaupungissa.</p>
         <p><a href="https://www.aena.es/es/map.html?ca=ALC">Aenan terminaalikartta</a> · <a href="https://torreviejago.com/es/guias/autobus-aeropuerto-alicante-torrevieja/">TorreviejaGon pysäkki- ja aikatauluohje</a></p>`,
       },
       {

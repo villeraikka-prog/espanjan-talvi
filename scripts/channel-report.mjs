@@ -2,7 +2,7 @@
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {events} from "./click-pages.mjs";
-import {quality} from "./channel-quality.mjs";
+import {quality, resolver, cleared} from "./channel-quality.mjs";
 const [from,to,...files]=process.argv.slice(2);
 assert.ok([from,to].every(v=>/^\d{4}-\d\d-\d\d$/.test(v)) && from<=to && files.length>=3,
   "Usage: node scripts/channel-report.mjs FROM TO gsc.json d1.json travelpayouts.json [partners.json]");
@@ -31,19 +31,19 @@ for (const r of (visible||[]).filter(inRange)) {
   page(r.page).seen+=Number(r.hits);
   entry(r.page,r.partner,r.placement).seen+=Number(r.hits);
 }
-const keys=Object.keys(events).map(k=>k.split("|"));
+const resolve=resolver(events);
 for(const r of tp){
-  if(r.date<from||r.date>to||Number(r.is_bot)!==0)continue;
+  if(r.date<from||r.date>to||!cleared(r))continue;
   if (r.traffic_source!=null && Number(r.traffic_source)!==617588) throw Error("Tarkista Travelpayouts-projekti");
-  const matches=keys.filter(([,partner,id])=>id===r.sub_id&&partner!=="internal");
-  const item=page(matches.length===1?matches[0][0]:"Kohdistamatta");
+  const match=resolve(r.sub_id);
+  const item=page(match?match[0]:"Kohdistamatta");
   if(r.type==="redirect"){
     item.network++;
-    if(matches.length===1)entry(...matches[0]).redirects++;
+    if(match)entry(...match).redirects++;
   }
   item.pending+=Math.round(100*Number(r.processing_profit_eur||0));
   item.paid+=Math.round(100*Number(r.paid_profit_eur||0));
-  if(matches.length!==1 || r.type!=="redirect")item.notes.push("TP · "+r.campaign_name_en+" · "+r.sub_id+" · "+r.type);
+  if(!match || r.type!=="redirect")item.notes.push("TP · "+r.campaign_name_en+" · "+r.sub_id+" · "+r.type);
 }
 for(const r of others.filter(inRange)){
   const item=page(r.page||"Kohdistamatta");
@@ -59,22 +59,41 @@ for (const r of placements.values()){
 }
 const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const money=n=>(n/100).toLocaleString("fi-FI",{style:"currency",currency:"EUR"});
-const items=[...rows.values()].sort((a,b)=>b.network-a.network||b.own-a.own||b.views-a.views);
+const items=[...rows.values()].sort((a,b)=>b.own-a.own||b.clicks-a.clicks||b.views-a.views||b.network-a.network);
 const sum=k=>items.reduce((a,r)=>a+r[k],0);
 const own=n=>to<"2026-12-20"?"—":n;
+const totalDay=key=>audit.days.reduce((n,d)=>n+d[key],0);
+const readable=iso=>iso.split("-").reverse().join(".");
+const cards=[
+  ["Linkkinäytöt",hasViews?sum("seen"):"—","Yksi sekunti näkyvissä"],
+  ["Omat avaukset",own(sum("own")),"Kaikki kumppanit"],
+  ["TP-ohjaukset",totalDay("redirects"),"Verkoston botit pois"],
+  ["Käsittelyssä",tp.some(r=>"processing_profit_eur" in r)?money(sum("pending")):"—","Travelpayouts"],
+  ["Maksettu",tp.some(r=>"paid_profit_eur" in r)||others.length?money(sum("paid")):"—","Mukana olevat verkostot"]
+];
+function peak(day){
+  if(!day.hours.size)return "—";
+  const [hour,n]=[...day.hours].sort((a,b)=>b[1]-a[1]||a[0]-b[0])[0];
+  return n+" klo "+String(hour).padStart(2,"0");
+}
 console.log(`<!doctype html><html lang="fi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Espanjaopas · Sisäinen raportti</title>
-<style>body{max-width:1180px;margin:4vw auto;padding:1rem;background:#faf8f2;color:#123e3c;font:16px/1.5 system-ui}h1{font:2rem Georgia}section{overflow:auto}table{width:100%;border-collapse:collapse;background:white}td,th{padding:.75rem;text-align:right;border-bottom:1px solid #cdd}td:first-child,th:first-child{text-align:left}th{background:#123e3c;color:white}a{color:#085957}summary{cursor:pointer}details{font-size:.87rem}input{font:inherit;padding:.45rem;margin-bottom:1rem}th{white-space:nowrap}section{max-height:68vh}thead{position:sticky;top:0}tr.flag{background:#ffefd9}h2{font:1.55rem Georgia;margin-top:1.6em}p{max-width:85ch}</style>
-<p>ESPANJAOPAS · SISÄINEN RAPORTTI</p><h1>Google ja kumppanit · ${from} – ${to}</h1>
-<p>Omat avaukset ${own(sum("own"))} · Verkostoissa ${sum("network")} avausta · TP käsittelyssä ${tp.some(r=>"processing_profit_eur" in r)?money(sum("pending")):"—"} · Maksettu ${money(sum("paid"))} · Mukana Travelpayouts (TP) ilman boteiksi merkittyjä tapahtumia${others.length?" sekä "+esc([...new Set(others.map(r=>r.partner))].join(", ")):""}. Muiden verkostojen myyntiä ei ole mukana. Boteiksi merkittyjä TP-ohjauksia jätettiin pois ${tp.filter(r=>r.date>=from&&r.date<=to&&r.type==="redirect"&&Number(r.is_bot)===1).length}.</p>
+<style>body{max-width:1180px;margin:4vw auto;padding:1rem;background:#faf8f2;color:#123e3c;font:16px/1.5 system-ui}h1{font:2rem Georgia}section{overflow:auto}table{width:100%;border-collapse:collapse;background:white}td,th{padding:.75rem;text-align:right;border-bottom:1px solid #cdd}td:first-child,th:first-child{text-align:left}th{background:#123e3c;color:white}a{color:#085957}summary{cursor:pointer}details{font-size:.87rem}input{font:inherit;padding:.45rem;margin-bottom:1rem}th{white-space:nowrap}section{max-height:68vh}thead{position:sticky;top:0}tr.flag{background:#ffefd9}h2{font:1.55rem Georgia;margin-top:1.6em}p{max-width:85ch}header{color:#fff;background:#123e3c;border-radius:16px;padding:1rem 1.4rem}header h1,header p{margin:.25rem 0}.cards{margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:.6rem}.cards>div{background:white;padding:.9rem;border:1px solid #c9dbd4;border-radius:12px}.cards strong{display:block;font-size:1.55rem;color:#873819}.cards small{display:block}input{max-width:100%;box-sizing:border-box}section{border-radius:8px}td{min-width:5rem}td:first-child{min-width:12rem;overflow-wrap:anywhere}body{max-width:1270px}@media(max-width:600px){body{padding:.75rem}h1{font-size:1.65rem}.cards{grid-template-columns:1fr 1fr}.cards>div{padding:.7rem;overflow-wrap:anywhere}.cards strong{font-size:1.25rem}} </style>
+<header><p>ESPANJAOPAS · SISÄINEN RAPORTTI</p><h1>Google ja kumppanit</h1><p>${readable(from)} – ${readable(to)} · Viimeinen päivä voi olla kesken.</p></header>
+<div class="cards">${cards.map(([name,value,source])=>`<div>${name}<strong>${value}</strong><small>${source}</small></div>`).join("")}</div>
+<p>Mukana Travelpayouts (TP) ${others.length?"ja "+esc([...new Set(others.map(r=>r.partner))].join(", ")):"ilman muiden verkostojen myyntitietoja"}. TP merkitsi ${totalDay("bots")} ohjausta boteiksi. Luokitus puuttui ${totalDay("unknown")} ohjaukselta. Molemmat ryhmät on jätetty ohjausluvun ulkopuolelle.</p>
+<h2>Näkyvätkö samat linkit molemmissa mittauksissa?</h2>
+<p>${to<"2026-12-21"?"Linkkikohtainen erittely ei ollut vielä käytössä.":`Samana päivänä molemmissa lähteissä näkyi <strong>${audit.sharedSlots}</strong> linkin ja päivän yhdistelmää. Sivuston omasta mittauksesta puuttui vastaava avaus <strong>${totalDay("onlyNetwork")}</strong> ohjaukselta.`} Yksilöimättä jäi ${totalDay("unmapped")} ohjausta, joiden tunniste puuttui tai ei vastannut täsmälleen yhtä nykyistä linkkiä.</p>
+<p>Rinnakkaiset luvut eivät kuvaa samoja ihmisiä. Vertailu alkaa 21.12.2026 ja edellyttää samaa päivää, sivua, kumppania ja linkkitunnistetta. Ohjauksia voi syntyä ilman sivuston mittaamaa avausta esimerkiksi linkin automaattisesta tarkistuksesta. Myös selaimen tietosuoja-asetukset ja raportointipäivien rajat vaikuttavat.</p>
 <p>GSC:n sivukohtaiset luvut perustuvat Googlen raportointipäiviin. D1:n omat avaukset alkavat 20.12.2026 UTC ja sijoitteluerittely 21.12.2026. Linkkinäytöt alkavat 26.12.2026 kesken päivän. Näyttö vaatii sekunnin, avaus voi tapahtua nopeammin. Toistuvat avaukset lasketaan erikseen. Viiva tarkoittaa, ettei tietoa ole. Verkostojen avausten ajankohta ja suodatus voivat poiketa omasta mittauksesta. Älä laske niitä yhteen. Avauksia ei voi yhdistää yksittäisiin Google-käynteihin.</p>
 <h2>Päiväkohtainen tarkistus</h2>
-<p>Oranssi rivi tarkoittaa, että Travelpayoutsissa näkyy ohjauksia ja sivuston mittauksessa ei näy yhtään mainoslinkin avausta. Syy voi liittyä esimerkiksi automaatioon, suodattimiin, aikavyöhykkeisiin tai selaimen tietosuoja-asetuksiin. Omat avaukset kattavat kaikki kumppanit. TP-sarakkeissa näkyvät vain Travelpayoutsin tiedot.</p>
-<section tabindex="0"><table><thead><tr><th>Päivä</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>TP-ohjaukset</th><th>TP-tunnisteita</th><th>TP:n botiksi merkitsemät</th></tr></thead>
-<tbody>${audit.days.map(d=>`<tr class="${d.date>="2026-12-21"&&d.redirects&&!d.opens?"flag":""}"><td>${esc(d.date)}</td><td>${visible&&d.date>="2026-12-26"?d.views:"—"}</td><td>${d.date>="2026-12-21"?d.opens:"—"}</td><td>${d.redirects}</td><td>${d.ids.size}</td><td>${d.bots}</td></tr>`).join("")}</tbody></table></section>
+<p>Taulukossa näkyvät päivät, joilta aineistossa on tapahtumia. Oranssilla merkityiltä päiviltä löytyy vähintään yksi verkoston ohjaus ilman vastaavaa omaa avausta. Päivän ja linkin osuma ei yksilöi kävijää. Syy eroon ei selviä näistä luvuista.</p>
+<p>Oranssilla rivillä on vähintään yksi kohdistettu TP-ohjaus ilman vastaavaa omaa avausta. Vilkkain tunti kertoo verkoston ilmoittaman tunnin ja ohjausmäärän, jos tuntitieto on saatavilla. Tyhjät päivät on jätetty pois.</p>
+<section tabindex="0" aria-label="Päivittäiset mittaukset"><table><thead><tr><th>Päivä</th><th>Näytöt</th><th>Omat avaukset</th><th>TP-ohjaukset</th><th>Sama linkki ja päivä</th><th>Vain TP</th><th>Ei kohdistusta</th><th>TP-tunnisteita</th><th>Vilkkain tunti</th><th>TP-botit</th></tr></thead>
+<tbody>${audit.days.map(d=>`<tr class="${d.onlyNetwork?"flag":""}"><td>${esc(d.date)}</td><td>${visible&&d.date>="2026-12-26"?d.views:"—"}</td><td>${d.date>="2026-12-21"?d.opens:"—"}</td><td>${d.redirects}</td><td>${d.date>="2026-12-21"?d.shared:"—"}</td><td>${d.date>="2026-12-21"?d.onlyNetwork:"—"}</td><td>${d.unmapped}</td><td>${d.ids.size}</td><td>${peak(d)}</td><td>${d.bots}</td></tr>`).join("")}</tbody></table></section>
 ${audit.start<=to&&visible?`<h2>Linkit ajalta ${audit.start} – ${to}</h2>
 <p>Avauksia sataa näyttöä kohti lasketaan vasta 27.12.2026 alkaen. Mukana ovat myös nopeat ja toistuvat avaukset. Luku voi ylittää sadan, eikä se kerro yksittäisten kävijöiden osuutta. Jos näyttöjä ei ole, suhdetta ei lasketa. TP-sarakkeiden viiva tarkoittaa, ettei tunnisteelle ole kohdistettu verkoston tapahtumia.</p>
 <section tabindex="0"><table class="searchable"><thead><tr><th>Sivu ja kumppani</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>Avauksia / 100 näyttöä</th><th>TP-ohjaukset</th><th>TP käsittelyssä</th><th>TP maksettu</th></tr></thead>
 <tbody>${audit.links.map(l=>`<tr><td>${esc(l.page)}<br>${esc(l.partner)} · ${esc(l.id)}</td><td>${l.views}</td><td>${l.opens}</td><td>${l.per100===null?"—":l.per100.toLocaleString("fi-FI",{maximumFractionDigits:1})}</td><td>${l.redirects||"—"}</td><td>${l.pending?money(l.pending):"—"}</td><td>${l.paid?money(l.paid):"—"}</td></tr>`).join("")}</tbody></table></section>`:""}
 <h2>Sivut ja Google-haut</h2>
 <label>Suodata sivuja ja linkkejä <input type="search" oninput="for(const row of document.querySelectorAll('.searchable tbody tr'))row.hidden=!row.textContent.toLowerCase().includes(this.value.toLowerCase())"></label>
-<section tabindex="0"><table class="searchable"><thead><tr><th>Sivu ja sijoittelut</th><th>Näytöt</th><th>Klikit</th><th>CTR</th><th>Sija</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>Verkostot</th><th>Maksettu</th></tr></thead><tbody>${items.map(r=>`<tr><td>${/^\/[a-z0-9/-]*$/.test(r.path)?'<a href="https://espanjaopas.fi'+esc(r.path)+'">'+esc(r.path)+'</a>':esc(r.path)}${r.notes.length?'<details><summary>Näytä erittely</summary>'+r.notes.map(esc).join('<br>')+'</details>':''}</td><td>${r.views||"—"}</td><td>${r.views?r.clicks:"—"}</td><td>${r.views?(100*r.clicks/r.views).toFixed(1).replace(".",",")+" %":"—"}</td><td>${r.position??"—"}</td><td>${hasViews?r.seen:"—"}</td><td>${own(r.own)}</td><td>${r.network}</td><td>${money(r.paid)}</td></tr>`).join("")}</tbody></table></section></html>`);
+<section tabindex="0"><table class="searchable"><thead><tr><th>Sivu ja sijoittelut</th><th>Näytöt</th><th>Klikit</th><th>CTR</th><th>Sija</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>Verkosto-ohjaukset</th><th>Maksettu</th></tr></thead><tbody>${items.map(r=>`<tr><td>${/^\/[a-z0-9/-]*$/.test(r.path)?'<a href="https://espanjaopas.fi'+esc(r.path)+'">'+esc(r.path)+'</a>':esc(r.path)}${r.notes.length?'<details><summary>Näytä erittely</summary>'+r.notes.map(esc).join('<br>')+'</details>':''}</td><td>${r.views||"—"}</td><td>${r.views?r.clicks:"—"}</td><td>${r.views?(100*r.clicks/r.views).toFixed(1).replace(".",",")+" %":"—"}</td><td>${r.position??"—"}</td><td>${hasViews?r.seen:"—"}</td><td>${own(r.own)}</td><td>${r.network}</td><td>${money(r.paid)}</td></tr>`).join("")}</tbody></table></section></html>`);

@@ -14,9 +14,9 @@
 .air-picks { padding:1rem; background:var(--air-box); border-radius:12px; margin-top:1.2rem }
 .air-links { grid-template-columns:1fr 1fr; margin-top:1rem }
 .air-links strong { display:block }
-#kuljetusvertailu a,.air-timing a { display:flex; align-items:center; min-height:44px; padding:.45rem 0; line-height:1.4; text-underline-offset:.2em }
+#kuljetusvertailu a:where(:not(.arr a)),.air-timing a { display:flex; align-items:center; min-height:44px; padding:.45rem 0; line-height:1.4; text-underline-offset:.2em }
 :is(#kuljetusvertailu,.air-timing) label { display:block; min-width:0; font-size:.96rem; font-weight:650; line-height:1.4 }
-:is(#kuljetusvertailu,.air-timing) :is(input:not([type=checkbox]),select) {
+:is(#kuljetusvertailu,.air-timing) :is(input:not([type=checkbox],[type=radio]),select) {
   display:block; min-width:0; width:100%; max-width:100%; min-height:48px; margin-top:.4rem;
   padding:.65rem; background:white; color:var(--ink); font:400 1rem/1.35 system-ui;
   border:1px solid #81998a; border-radius:8px; box-sizing:border-box;

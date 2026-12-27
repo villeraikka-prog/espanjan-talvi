@@ -1,3 +1,4 @@
+import { statePrefix, calendarState } from "./calendar-state.mjs";
 import { trips } from "./trip-data.mjs";
 import { limits, format, seasons } from "./weather-match.mjs";
 
@@ -16,13 +17,19 @@ function link(text,href) {
 const fields = Object.keys(limits);
 const controls = document.querySelector(".year-controls");
 const presets = [...controls.querySelectorAll("[data-limits]")];
-const params = new URLSearchParams(location.search);
-for (const key of ["city",...fields]) {
-  const value = params.get(key==="city"?"kohde":key);
-  if ([...el(key).options].some(o=>o.value===value)) el(key).value = value;
+let selected;
+const defaults=new Map(["city",...fields].map(key=>[key,el(key).value]));
+function readSelection(){
+  const raw=location.hash.startsWith(statePrefix) ? location.hash.slice(statePrefix.length) : location.search;
+  const params=calendarState(new URLSearchParams(raw));
+  for (const [key,initial] of defaults) {
+    const value=params.get(key==="city"?"kohde":key);
+    el(key).value=[...el(key).options].some(o=>o.value===value)?value:initial;
+  }
+  el("car").checked=params.get("auto")==="ei";
+  selected=Number(params.get("kk"))-1;
 }
-el("car").checked = params.get("auto")==="ei";
-let selected = Number(params.get("kk"))-1;
+readSelection();
 let year, prefs;
 const all = () => prefs.city==="kaikki";
 const celsius = n => format(n) + " °C";
@@ -181,11 +188,11 @@ for (const b of presets) b.onclick = () => {
 };
 el("share").onclick = async () => {
   const url = new URL(location.pathname,location.origin);
-  url.hash="saakalenteri";
-  url.searchParams.set("kohde",prefs.city);
-  for (const k of fields) url.searchParams.set(k,prefs[k]);
-  if (prefs.car) url.searchParams.set("auto","ei");
-  url.searchParams.set("kk",selected+1);
+  const state=new URLSearchParams({kohde:prefs.city});
+  for (const k of fields) state.set(k,prefs[k]);
+  if (prefs.car) state.set("auto","ei");
+  state.set("kk",selected+1);
+  url.hash=statePrefix+calendarState(state);
   try {
     await navigator.clipboard.writeText(url.href);
     el("message").textContent="Linkki kopioitu.";
@@ -197,4 +204,14 @@ refresh(true);
 window.addEventListener("pageshow",e=>{ if (e.persisted) refresh(true); });
 document.getElementById("weather-tool").hidden=false;
 el("fallback").hidden=true;
-if (location.hash==="#saakalenteri") document.getElementById("saakalenteri").scrollIntoView();
+function scrollToCalendar(){
+  if(location.hash==="#saakalenteri" || location.hash.startsWith(statePrefix))
+    document.getElementById("saakalenteri").scrollIntoView();
+}
+window.addEventListener("hashchange",()=>{
+  if (!location.hash.startsWith(statePrefix))return;
+  readSelection();
+  refresh(true);
+  scrollToCalendar();
+});
+scrollToCalendar();

@@ -10,6 +10,7 @@
     "binding": "ASSETS",
     "run_worker_first": [
       "/meriveden-lampotila-espanjassa/",
+      "/artikkelit/milloin-espanjaan/",
       "/mittaus/linkki",
       "/mittaus/nakyma"
     ]

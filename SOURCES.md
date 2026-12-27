@@ -267,3 +267,9 @@ Rantojen lähteet (Comunitat Valenciana) on linkitetty kunkin rannan kohdalta sc
 ## Lomabudjetti 27.12.2026
 
 Viikon esimerkit yksin, kahdelle ja perheelle ovat laskuharjoituksia. Ennen lähtöä maksettaviksi oletetaan lennot ja majoitus, ja jo maksettu osuus vähennetään ensin niistä. Käyttäjä voi korvata oletuksen jäljellä olevalla ennakkomaksulla. Hakuja varten lisättiin 20 Espanjaoppaan Travelpayouts-linkkiä (12 Kiwitaxi-reittiä, 6 Tiqets-kohdetta ja 2 Kiwi.com-lentohakua). Laskuri ei hae hintoja kumppaneilta.
+
+### Reittivalinta lentoasemalta, 27.12.2026
+
+- [Aena, Alicante](https://www.aena.es/es/alicante-elche-miguel-hernandez/como-llegar/autobus.html), [Alsa](https://www.alsa.es/es/aeropuertos/alicante-elche) ja [Vectalian liput](https://alicante.vectalia.es/bonos-y-tarifas/). C6:n kertahinta tulee yhteisestä hintataulukosta. Calpin matka riippuu vuorosta ja vaihdosta.
+- [Torreviejan L40](https://torreviejago.com/es/guias/autobus-aeropuerto-alicante-torrevieja/) ja [Beniconnect, Jávea](https://www.beniconnect.com/en/shuttle-airport-transfer/alicante-airport-alc/javea/costa-shuttle-connect/). Tunnin ajoaika ei sisällä odotusta kentällä. Torreviejan hinta on esimerkki, Jávean hinta alkaen.
+- [Aena, Málagan lähijuna](https://www.aena.es/en/malaga-costa-del-sol/getting-there/trains.html) ja [Avanza, Marbella](https://malaga.avanzagrupo.com/es/destinos/aeropuerto). Matka-ajat on ilmoitettu perille asemalle. Laskuriin syötetään oman lähdön ajat ja jatkomatka erikseen.

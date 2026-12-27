@@ -1,3 +1,4 @@
+import { calendarPath, calendarState, keys, statePrefix } from "../public/assets/calendar-state.mjs";
 import pages, {events} from "./click-pages.mjs";
 
 async function record(request, env, view = false) {
@@ -48,6 +49,14 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/mittaus/nakyma") return record(request, env, true);
     if (url.pathname === "/mittaus/linkki") return record(request, env);
+    if (url.pathname === calendarPath && ["GET","HEAD"].includes(request.method)) {
+      const state=calendarState(url.searchParams);
+      if (state.size) {
+        for (const key of keys) url.searchParams.delete(key);
+        url.hash=statePrefix+state;
+        return Response.redirect(url.href,301);
+      }
+    }
     if (url.pathname === "/meriveden-lampotila-espanjassa/" && ["GET","HEAD"].includes(request.method)) {
       const params = url.searchParams;
       const month = Number(params.get("kuukausi"));

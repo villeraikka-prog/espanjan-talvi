@@ -301,13 +301,16 @@ for (const [slug, heading] of [
   const articleHtml = readFileSync(path.join(publicRoot, "artikkelit", slug, "index.html"), "utf8");
   const directoryLabel = slug.endsWith("kuussa")
     ? "<strong>"+heading[8].toUpperCase()+heading.slice(9,-3)+"</strong><span>Opas</span>" : heading;
-  assert.ok(articleDirectoryHtml.includes(`<a href="${route}">${directoryLabel}</a>`), `Guide directory must list the new guide: ${route}`);
+  if (slug.includes("-lentokentalta-")) {
+    const label=heading.split(" lentokentältä ")[1];
+    assert.ok(articleDirectoryHtml.includes(`<a href="${route}"><strong>${label}</strong>`),route);
+  } else assert.ok(articleDirectoryHtml.includes(`<a href="${route}">${directoryLabel}</a>`), `Guide directory must list the new guide: ${route}`);
   assert.ok(articleHtml.includes(`<h1>${heading}</h1>`), `New guide must use its editorial title: ${route}`);
   assert.ok(articleHtml.includes('<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>'), `Guide breadcrumbs must link to the directory: ${route}`);
 }
 const yearStrip = articleDirectoryHtml.split('class="guide-year">')[1].split('</div>')[0];
 assert.equal((yearStrip.match(/<a href=/g)||[]).length,12);
-for(const month of [7,8,10,11,12]) assert.ok(yearStrip.includes("?kk="+month+"#saakalenteri"));
+for(const month of [7,8,10,11,12]) assert.ok(yearStrip.includes("#saakalenteri?kk="+month+'"'));
 assert.ok(readFileSync(path.join(publicRoot,"alicante-vai-torrevieja/index.html"),"utf8").includes('href="/?kohteet=alicante,torrevieja#comparison-results"'));
 const coastGuide = readFileSync(path.join(publicRoot, "artikkelit/costa-de-almeria-ilman-autoa/index.html"), "utf8");
 assert.equal((coastGuide.match(/data-map-panel/g) || []).length, 5);
@@ -889,6 +892,7 @@ for (const filePath of pages) {
   assert.ok(description, `Missing meta description: ${route}`);
   assert.equal((html.match(/<link[^>]*rel="canonical"/gi) ?? []).length,1,route);
   assert.ok(!html.includes("/meriveden-lampotila-espanjassa/?"), "Use sea search fragment links: "+route);
+  assert.ok(!html.includes("/artikkelit/milloin-espanjaan/?"), "Use calendar fragment links: "+route);
   assert.ok(canonical, `Missing canonical: ${route}`);
   assert.ok(openGraphUrl, `Missing Open Graph URL: ${route}`);
   assert.ok(html.includes('<html lang="fi">'), `Missing Finnish language declaration: ${route}`);
@@ -918,7 +922,7 @@ for (const filePath of pages) {
 
   const checkLocalUrl = (rawUrl) => {
     if (/^(?:https?:|mailto:|tel:|data:|javascript:)/i.test(rawUrl)) return;
-    const resolved = new URL(rawUrl, `https://local.test${route}`);
+    const resolved = new URL(rawUrl.replaceAll("&amp;","&"), `https://local.test${route}`);
     if (resolved.origin !== "https://local.test") return;
     const pathname = decodeURIComponent(resolved.pathname);
     let targetPath = path.join(publicRoot, pathname.replace(/^\/+/, ""));
@@ -927,7 +931,12 @@ for (const filePath of pages) {
 
     if (resolved.hash && targetPath.endsWith(".html")) {
       const targetHtml = readFileSync(targetPath, "utf8");
-      const id = decodeURIComponent(resolved.hash.slice(1));
+      let id = decodeURIComponent(resolved.hash.slice(1));
+      if (resolved.pathname===calendarPath && resolved.hash.startsWith(statePrefix)){
+        const params=new URLSearchParams(resolved.hash.slice(statePrefix.length));
+        assert.ok(params.size && calendarState(params).size===params.size,rawUrl);
+        id="saakalenteri";
+      }
       assert.ok(targetHtml.includes(`id="${id}"`), `Missing anchor #${id} for ${rawUrl} on ${route}`);
     }
   };
@@ -1030,7 +1039,7 @@ assert.equal(sitemapUrls.length, canonicalRoutes.size, "Sitemap must contain eve
 assert.deepEqual([...sitemapUrls].sort(), [...canonicalRoutes].sort(), "Sitemap URLs must exactly match the indexable pages' canonical URLs");
 const workerSettings = JSON.parse(readFileSync(path.join(publicRoot,"../wrangler.jsonc"),"utf8"));
 assert.equal(workerSettings.workers_dev,false);
-assert.deepEqual(workerSettings.assets.run_worker_first,["/meriveden-lampotila-espanjassa/","/mittaus/linkki","/mittaus/nakyma"]);
+assert.deepEqual(workerSettings.assets.run_worker_first,["/meriveden-lampotila-espanjassa/","/artikkelit/milloin-espanjaan/","/mittaus/linkki","/mittaus/nakyma"]);
 const { default: worker } = await import("./canonical-worker.mjs");
 {
   const log = [];
@@ -1044,6 +1053,18 @@ const { default: worker } = await import("./canonical-worker.mjs");
   assert.equal((await send("/budjetti/?arvo=900|Interhome")).status,400);
   assert.equal((await send("/budjetti/|unknown")).status,400);
   assert.deepEqual(log,[["/budjetti/","Interhome"]]);
+}
+import {calendarPath, calendarState, statePrefix} from "../public/assets/calendar-state.mjs";
+const annualUrl=canonicalOrigin+calendarPath;
+for(const method of ["GET","HEAD"]){
+  for(const [query,end] of [["kohde=aguilas","#saakalenteri?kohde=aguilas"],["kk=12&auto=ei&kohde=vera&air=20&heat=0&utm_medium=opas","?utm_medium=opas#saakalenteri?kohde=vera&air=20&heat=0&auto=ei&kk=12"]]){
+    const response=await worker.fetch(new Request(annualUrl+"?"+query,{method}),{});
+    assert.equal(response.status,301);
+    assert.equal(response.headers.get("location"),annualUrl+end);
+  }
+}
+for(const url of [annualUrl,annualUrl+"?kk=13",annualUrl+"?utm_medium=referral"]){
+  assert.equal(await worker.fetch(new Request(url),{ASSETS:{fetch:req=>req.url}}),url);
 }
 const seaPath = canonicalOrigin + "/meriveden-lampotila-espanjassa/";
 for (const [query,expected] of [["kuukausi=1","#haku-1"],["kohde=aguilas","#haku-aguilas"],["kuukausi=12&kohde=calp&utm_source=opas","?utm_source=opas#haku-12-calp"]]) {
@@ -2368,7 +2389,7 @@ assert.equal(cents(""), null);
 assert.equal(cents("3.456"), null);
 assert.equal(ready("23:40", 45), "00:25 seuraavana päivänä");
 assert.equal(ready("08:15", 15), "08:30");
-assert.match(connection("23:40",45,"00:35",true,"50","15"),/10 min.*01:40 seuraavana/);
+assert.match(connection("23:40",45,"00:35",true,"50","15"),/10 min.*01\.40 seuraavana/);
 assert.match(connection("23:40",45,"00:35",false,"50","15"),/ennen kuin/);
 assert.match(connection("20:00",45,"20:45",false,"",""),/samalla minuutilla/);
 assert.match(connection("20:00",45,"21:00",false,"45",""),/molemmat kestot/);
@@ -2381,10 +2402,24 @@ assert.deepEqual(compareAirport(4,470,500,[4300,4400,null]), [2380,4300,4400,nul
 assert.deepEqual(compareAirport(1,null,0,[2100]), [null,2100]);
 assert.deepEqual(compareAirport(4,1485,300,[],true),[1785]);
 assert.throws(()=>compareAirport(0,200,0,[]));
-for(const [id,[,,slug]] of Object.entries(airportRoutes)) {
+for(const doc of [articleDirectoryHtml,carFreeGuideHtml]){
+  for (const [port,count] of [["ALC",5],["AGP",3]]){
+    const board=doc.split('data-airfield="'+port+'">')[1]?.split("</ul>")[0];
+    assert.equal(board?.match(/<li><a /g)?.length,count,port);
+    assert.equal(doc.split('name="arr-port" value="'+port+'"').length,2);
+  }
+  assert.ok(doc.includes('href="/kohteet/javea-xabia/#lentokentalta"'));
+}
+for(const [id,[port,,slug]] of Object.entries(airportRoutes)) {
   assert.ok(carFreeGuideHtml.includes(`href="/artikkelit/${slug}/"`));
   const html=readFileSync(path.join(publicRoot,"artikkelit",slug,"index.html"),"utf8");
   assert.ok(html.includes(`href="/espanja-ilman-autoa/?reitti=${id}#kuljetusvertailu"`));
+  const other=html.split('<details class="arr arr-other">')[1]?.split("</details>")[0];
+  assert.ok(other?.includes('data-airfield="'+port+'"')&&!other.includes("/"+slug+"/"),slug);
+  assert.equal(other.match(/<li><a /g)?.length,port==="ALC"?4:2);
+  for(const key of ["air-time","air-depart","air-ready",...(id==="torrevieja"?[]:["ride-early","ride-start"])]){
+    assert.equal(html.split('id="'+key+'"').length,2,slug+" "+key);
+  }
   if(["fuengirola","benidorm","calp"].includes(id)){
     for(const key of ["kyytihinta","ride-ticket","ride-onward","ride-quote","ride-early"]){
       assert.equal(html.split('id="'+key+'"').length,2,slug+" "+key);

@@ -18,7 +18,7 @@ export const malagaAirportGuide = {
     id: "reitti-lyhyesti",
     heading: "Oikea juna yhdellä silmäyksellä",
     html: `<ol><li><strong>Lähtö:</strong> seuraa junaopasteita Aeropuerto-asemalle.</li>
-    <li><strong>Suunta:</strong> C1 · Fuengirola. Älä nouse Málaga Centro Alameda -suuntaan.</li>
+    <li><strong>Suunta:</strong> C1 · Fuengirola. Vastakkaiseen suuntaan kulkeva juna vie <a href="/artikkelit/malagan-lentokentalta-keskustaan/">Málagan keskustaan</a>.</li>
     <li><strong>Saapuminen:</strong> valitse asema majoituksen osoitteen mukaan. Laske junamatkan lisäksi odotus ja kävely asemalta.</li></ol>
     <p><a class="profile-link" href="${schedule}">Tarkista vuorot Renfeltä</a></p>`,
   },
@@ -53,6 +53,7 @@ export const malagaAirportGuide = {
       id: "myohaan",
       heading: "Entä jos saavut viimeisen junan jälkeen?",
       html: `<p>Vertaa viimeistä lähtöä aikaan, jolloin pääset terminaalista asemalle. Esimerkiksi jos junaan on laskeutumisen jälkeen vain 25 minuuttia ja ruumalaukut ovat vielä noutamatta, älä laske pelkän junan varaan.</p>
+      <p>Jos jatkat Marbellaan, tarkista ensin <a href="/artikkelit/malagan-lentokentalta-marbellaan/">suora bussi lentoasemalta</a>.</p>
       <p>Katso <a href="${taxi}">Aenan ohjeesta virallinen taksipysäkki</a> tai sovi ennakkokyyti. Kysy kokonaishinta majapaikan osoitteeseen ja kerro etukäteen, jos tarvitset lastenistuimen tai tavallista enemmän tilaa laukuille. Jos majoitus vaatii avainten noudon, tarkista myös, miten se toimii myöhään illalla.</p>${pricePlan("fuengirola")}${agp_c1_ilta}`,
     },
     {

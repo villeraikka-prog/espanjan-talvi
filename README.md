@@ -182,3 +182,10 @@ node scripts/channel-report.mjs 2026-11-22 2026-12-19 ../gscG.json ../d1G.json .
 - Aja raportin rajauksille `node scripts/check-channel-quality.mjs`. Päiväkohtainen erittely näyttää erikseen sivuston avaukset, Travelpayoutsin ohjaukset ja verkoston bottiluokituksen. Oranssi rivi ei yksin osoita bottiliikennettä. Sadan näytön suhdeluku lasketaan vain saman sijoittelun omista avauksista ja näytöistä 27.12.2026 alkaen. Mukana on nopeita ja toistuvia avauksia. Valitse päättynyt raportointijakso.
 - Worker ohittaa esilataukset ja Cloudflaren vahvistamiksi boteiksi merkitsemät pyynnöt, jos tieto on saatavilla. Mittaus ei tallenna laitteen tietoja tai päättele kävijän aitoutta maasta.
 - Alicante-opas käyttää tiedostoja `scripts/alicante-areas.mjs`, `scripts/alicante-day.mjs` ja `scripts/outing-data.mjs`. Aja projektin juuresta `python scripts/check-alicante.py` tai julkaisun jälkeen `python scripts/check-alicante.py --live`. Testi pysäyttää mittauspyynnöt ja ulkoiset siirtymät selaimessa.
+
+### Lentoasemareitit ja mittauksen tarkistus
+
+- `scripts/airport-board.mjs` kokoaa oppaiden ja kuljetusvertailun reitit. Seitsemän reitin laskenta on tiedostossa `public/assets/airport-routes.mjs`. Jávean kahdeksas linkki avaa erillisen vertailun. Tarkista ajat ja hinnat lähteistä, kun päivität oppaita.
+- Aja `python scripts/check-airport-board.py` ja julkaisun jälkeen sama komento valitsimella `--live`. Testi estää ulkoiset siirtymät ja mittauspyynnöt.
+- Sääkalenterin valinnat jaetaan muodossa `#saakalenteri?kohde=aguilas&kk=7`. Worker ohjaa vanhat kyselyt pysyvästi ja jättää muut parametrit osoitteen kyselyosaan. Pidä polku mukana asetuksessa `run_worker_first`.
+- Yksityinen `channel-report.mjs` yhdistää päivän, sivun, kumppanin ja sijoittelun vain, jos Travelpayoutsin tunniste on yksiselitteinen. Valinnainen `created_at_hour` kertoo ohjausten jakaumasta verkoston ajassa. Yhteinen päivä ja linkki eivät osoita, että kyseessä olisi sama käynti. Älä julkaise aineistoja sivustolla.

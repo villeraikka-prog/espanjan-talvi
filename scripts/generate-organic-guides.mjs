@@ -1,3 +1,4 @@
+import { routeBoard, moreRoutes } from "./airport-board.mjs";
 import { monthActions, airportActions, guideActions, guideIndex } from "./guide-start.mjs";
 import { guidePhoto } from "./guide-photos.mjs";
 import { winterPair } from "./winter-pair.mjs";
@@ -265,7 +266,7 @@ function renderCarFreeGuide(destinations, photo) {
       <td role="cell"><span class="route-label">Lentoasemat </span>${renderAirportOptions(destination)}</td>
     </tr>`;
   }).join("");
-  return `${renderHead({ photo, title, description, route, breadcrumb, mapStyles:'<link rel="stylesheet" href="/assets/airport-compare.css"><link rel="stylesheet" href="/assets/car-free-week.css"><script type="module" src="/assets/car-free-week.mjs"></script>' })}
+  return `${renderHead({ photo, title, description, route, breadcrumb, mapStyles:'<link rel="stylesheet" href="/assets/airport-board.css"><link rel="stylesheet" href="/assets/airport-compare.css"><link rel="stylesheet" href="/assets/car-free-week.css"><script type="module" src="/assets/car-free-week.mjs"></script>' })}
 <body class="car-free">
     ${renderHeader(articleDirectoryRoute)}
     <main id="sisalto" class="article-shell article-shell-wide">
@@ -381,14 +382,13 @@ function renderArticleDirectory(photo) {
   const renderLinks = (articles) => articles.map(({ slug, title: name, description: summary }) => `<li><a href="${route}${slug}/">${escapeHtml(name)}</a><p>${escapeHtml(summary)}</p></li>`).join("\n            ");
   const arrivals = travelArticles.filter(a=>a.slug.includes("-lentokentalta-"));
   const mainArticles = travelArticles.filter(a=>!costaBlancaArticles.includes(a) && !arrivals.includes(a) && !/^espanja-.*kuussa$/.test(a.slug));
-  return `${renderHead({ photo, title, description, route, breadcrumb, type: "website" })}
+  return `${renderHead({ photo, title, description, route, breadcrumb, type: "website", mapStyles:'<link rel="stylesheet" href="/assets/airport-board.css">' })}
   <body>
     ${renderHeader(articleDirectoryRoute)}
     <main id="sisalto" class="article-shell article-shell-wide guide-directory">
       ${renderBreadcrumbs("Oppaat")}
       <div class="editorial-hero page-hero"><header class="page-heading"><h1>Espanjan matkaoppaat</h1><p class="lede">Vertaa matkakuukausia ja rannikoita. Katso myös reitit lentoasemalta sekä vinkit päiväretkille ja autottomaan lomaan.</p></header>${renderImage(photo, { eager: true })}</div>
       <div class="prose section-first">
-        <p><a href="/artikkelit/hiihtoloma-espanjassa/">Hiihtoloma Espanjassa 2027 lasten kanssa</a> · Viikot 8–10, perhekohteet ja viikon budjetti</p>
         ${directoryChoices()}
         <section id="matkan-suunnittelu">
           <h2>Matka-aika ja rannikkokohteet</h2>
@@ -400,10 +400,25 @@ function renderArticleDirectory(photo) {
         </section>
         <section id="lentokentat">
           <h2>Lentokentältä perille</h2>
-          <p><a href="/artikkelit/autonvuokraus-espanjassa/">Autonvuokraus Espanjassa</a> · Vertaa kahden tarjouksen hintaa, vakuutta ja omavastuuta.</p>
-          <p>Jatkatko Torreviejasta etelään? <a href="/artikkelit/costa-calida-ilman-autoa/">Costa Cálidan reittioppaasta</a> löydät Cartagenan, La Mangan ja Mar Menorin pysäkit kartalta.</p>
-          <p><a class="profile-link" href="/espanja-ilman-autoa/#kuljetusvertailu">Vertaa bussin, junan ja kyydin hintaa seurueellesi →</a></p>
-          ${["alicanten","malagan"].map(city=>`<h3>${city==="alicanten"?"Alicante (ALC)":"Málaga (AGP)"}</h3><ul class="guide-directory-grid" role="list">${renderLinks(arrivals.filter(a=>a.slug.startsWith(city)))}</ul>`).join("")}
+          <div class="arr-grid">
+            ${routeBoard()}
+            <div class="arr-next">
+              <h3>Paljonko matka maksaa?</h3>
+              <p>Lisää lippujen hintaan myös kyyti pysäkiltä ovelle. Jos palaat aamulennolla, tarkista paluuyhteys erikseen.</p>
+              <a class="profile-link arr-alc" href="/espanja-ilman-autoa/?reitti=alicante#kuljetusvertailu">Vertaa kyytejä Alicantesta →</a>
+              <a class="profile-link arr-agp" href="/espanja-ilman-autoa/?reitti=malaga#kuljetusvertailu">Vertaa kyytejä Málagasta →</a>
+              <h3>Auto koko viikoksi?</h3>
+              <p><a href="/artikkelit/autonvuokraus-espanjassa/">Vertaa kahta vuokratarjousta</a> ja laske, tuleeko auto halvemmaksi koko viikoksi vai vain retkipäiviksi.</p>
+              <div class="arr-south">
+                <h3>Torreviejasta etelään</h3>
+                <p>Jatkatko Cartagenaan tai Mar Menorille? Etsi <a href="/artikkelit/costa-calida-ilman-autoa/">Costa Cálidan kartalta</a> vaihtopaikka ja majoitusta lähin pysäkki.</p>
+              </div>
+              <div class="arr-coast">
+                <h3>Junalla rannalle</h3>
+                <p>Missä kannattaa jäädä pois? <a href="/artikkelit/aurinkorannikko-ilman-autoa/">Aurinkorannikon oppaasta</a> näet, missä asemalta on lyhyt kävelymatka rannalle.</p>
+              </div>
+            </div>
+          </div>
         </section>
         <section id="costa-blanca-oppaat">
           <h2>Costa Blanca</h2>
@@ -417,6 +432,7 @@ function renderArticleDirectory(photo) {
           <ul class="guide-directory-grid" role="list">
             <li><a href="/espanja-ilman-autoa/">Espanja ilman autoa</a><p>Vertaa 24 kohteen käveltävyyttä, joukkoliikennettä ja lentoasemayhteyksiä.</p></li>
             <li><a href="/alicante-vai-torrevieja/">Alicante vai Torrevieja?</a><p>Vertaa kaupunkeja majoitusalueen, rantojen, liikkumisen ja vuodenajan perusteella.</p></li>
+            <li><a href="/elinkustannukset/">Espanjan hintataso</a><p>Vertaa ruokakorin ja ravintolakäyntien hintoja ja arvioi kuukauden menot.</p></li>
             <li><a href="/talvehtiminen-espanjassa/">Talvehtiminen Espanjassa</a><p>Valmistele 1–6 kuukauden oleskelu asunnon hausta käytännön järjestelyihin.</p></li>
           </ul>
           <p><a href="/kohteet/">Katso kaikki 24 lomakohdetta kartalla</a> tai <a href="/kohteet/#rannikot">vertaa neljän rannikon säätä ja vuokria</a>.</p>
@@ -509,7 +525,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   if (relevant) articleSections.push({ id:"jatka-vertailuun", heading:slug==="milloin-espanjaan" ? "Matkaoppaat kuukausittain" : "Vertaa vaihtoehtoja", html:`<ul>${relevant.map(([key,label])=>`<li><a href="/artikkelit/${key}/">${label}</a></li>`).join("")}</ul>${slug === "espanja-toukokuussa" ? "" : '<p><a href="/talvehtiminen-espanjassa/#talvivertailu">Vertaa säätä ja vuokratasoa marraskuusta maaliskuuhun</a></p>'}` });
 
   if (quickGuide?.compareMonths) {
-    articleSections.at(-1).html += `<p><a href="/artikkelit/milloin-espanjaan/?kohde=kaikki&amp;kk=${quickGuide.climateComparison.month}#saakalenteri">Etsi omiin säätoiveisiisi sopivat kuukaudet</a></p>`;
+    articleSections.at(-1).html += `<p><a href="/artikkelit/milloin-espanjaan/#saakalenteri?kohde=kaikki&amp;kk=${quickGuide.climateComparison.month}">Etsi omiin säätoiveisiisi sopivat kuukaudet</a></p>`;
     articleSections.at(-1).html += '<p><a href="/artikkelit/milloin-espanjaan/#lampimimmat">Missä on lämpimintä? Vertaa päivää, yötä ja merivettä koko vuoden ajalta</a>.</p>';
   }
   if (slug === "costa-calida-ilman-autoa") {
@@ -523,7 +539,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   }[slug];
   if (outingCity) articleSections.push({id:"ensimmainen-paiva",heading:"Mitä ehdit tehdä tulopäivänä?",html:`<p>Laske retkeen käytettävissä oleva aika vasta siitä, kun olet vienyt laukut majoitukseen. <a href="/kohteet/${outingCity[0]}/#paivaohjelma">${outingCity[1]} · valitse päiväohjelma ja avaa kartta</a>.</p>`});
   const compareId = {"alicanten-lentokentalta-torreviejaan":"torrevieja","malagan-lentokentalta-fuengirolaan":"fuengirola"}[slug];
-  if (compareId) articleSections.push({id:"muut-kyydit",heading:"Entä jos vuokraat auton?",html:`<p>Jos auto on tarpeen myös perillä, ota vertailuun mukaan noudon ja pysäköinnin kulut. Vertaa vuokraa bussin tai junan meno-paluuhintaan.</p><a href="#ehdinko">Tarkista vaihtoaika</a>`});
+  if (compareId) articleSections.push({id:"muut-kyydit",heading:"Entä jos vuokraat auton?",html:`<p>Jos auto on tarpeen myös perillä, ota vertailuun mukaan noudon ja pysäköinnin kulut. Tarkista <a href="/artikkelit/autonvuokraus-espanjassa/">vuokran kokonaishinta ja vakuus</a>. Miten summa vertautuu bussin tai junan meno-paluulippuihin?</p><a href="#ehdinko">Tarkista vaihtoaika</a>`});
   const annual = slug === "milloin-espanjaan";
   if (slug === "espanja-toukokuussa") {
     jumps = [...jumps, ["lomaviikko","Viikon ohjelma"]];
@@ -548,7 +564,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   ];
   const jumpLinks = shift ? monthActions(quickGuide.climateComparison.month) : airport ? airportActions(slug,doorId) : slug==="costa-blanca-vai-aurinkorannikko" ? guideActions([["tukikohta","Valitse lomapaikka"],["liikenne","Liikkuminen"],["budjetti","Hinnat"]]) : jumps ? `<nav class="may-guide-jumps" aria-label="Oppaan pikavalinnat">${jumps.map(([id, label]) => `<a class="profile-link" href="#${escapeHtml(id)}">${escapeHtml(label)}</a>`).join("")}</nav>` : "";
   const transfer = quickGuide?.id === "kuljetuslaskuri";
-  const mapStyles = (doorId ? '<link rel="stylesheet" href="/assets/airport-compare.css">' : "") + (shift ? '<link rel="stylesheet" href="/assets/month-wishes.css">' : annual ? '<link rel="stylesheet" href="/assets/warm-year.css">' : transfer ? '<link rel="stylesheet" href="/assets/transfer.css">' : mapSection ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "");
+  const mapStyles = (airport ? '<link rel="stylesheet" href="/assets/airport-board.css">' : '') + (doorId ? '<link rel="stylesheet" href="/assets/airport-compare.css">' : "") + (shift ? '<link rel="stylesheet" href="/assets/month-wishes.css">' : annual ? '<link rel="stylesheet" href="/assets/warm-year.css">' : transfer ? '<link rel="stylesheet" href="/assets/transfer.css">' : mapSection ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "");
   const mapScript = (doorId ? '<script type="module" src="/assets/airport-clock.mjs"></script>' : "") + (annual ? '<script type="module" src="/assets/weather-calendar.mjs"></script>' : transfer ? '<script type="module" src="/assets/transfer.mjs"></script>' : mapSection ? '\n    <script type="module" src="/assets/costa-blanca-map.mjs"></script>' : "");
   return `${renderHead({ photo, title: `${pageTitle} | Espanjaopas`, description:shift?seasonDescriptions[quickGuide.climateComparison.month]:description, route, breadcrumb, mapStyles })}
   <body>
@@ -556,7 +572,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs(title, parentLink)}
       <div class="${intro || slug==="costa-blanca-vai-aurinkorannikko" ? "guide-start" : "editorial-hero page-hero"}"><header class="page-heading"><p class="eyebrow">${shift ? "Matka-aika · Manner-Espanja" : escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${jumpLinks}</header>${renderImage(photo, { eager: true })}</div>
-      ${guideIndex(guideLinks)}${shift ? wishes(quickGuide.climateComparison.month) : ""}${annual ? `<div class="article-quick-guide prose">${renderTravelSection(weatherCalendar)}
+      ${guideIndex(guideLinks)}${airport ? moreRoutes(slug) : ""}${shift ? wishes(quickGuide.climateComparison.month) : ""}${annual ? `<div class="article-quick-guide prose">${renderTravelSection(weatherCalendar)}
       ${renderTravelSection(warmYear)}</div>` : ""}${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}${shift}
       <div class="article-layout">
         <article class="prose">

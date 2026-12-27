@@ -1,0 +1,66 @@
+/* Airport transfers, shared by the directory, local guides and fare comparison. */
+.arr{--sea:#104846;--foam:#e6f2ec;--sand:#fffcf6;--ink:#163935;--rust:#8d3c20;margin:1.15rem 0;color:var(--ink);font:1rem/1.45 system-ui,sans-serif;min-width:0}
+.arr :focus-visible,.arr-options input:focus-visible+span{outline:3px solid #aa4822;outline-offset:3px}
+.arr .arr-options{border:0;display:flex;gap:.5rem;margin:0 0 .85rem;padding:0;min-width:0}
+.arr-options legend{font-weight:680;padding:0;margin-bottom:.55rem}
+.arr-options label{position:relative;cursor:pointer;margin:0;display:block}
+.arr-options input{position:absolute;opacity:0;width:1px;height:1px}
+.arr-options label span{display:flex;justify-content:center;align-items:center;min-height:46px;font-weight:650;font-size:1rem;line-height:1.24;background:var(--sand);color:var(--sea);border:1px solid #70968d;border-radius:.72rem;padding:.65rem 1rem}
+.arr-options input:checked+span{color:white;background:var(--sea);border-color:var(--sea)}
+.arr:has(input[value="ALC"]:checked) [data-airfield="AGP"],.arr:has(input[value="AGP"]:checked) [data-airfield="ALC"]{display:none}
+.arr-port{border-radius:1rem;overflow:hidden;border:1px solid #c1d6cc;background:var(--sand)}
+.arr-port+.arr-port{margin-top:.7rem}
+.arr .arr-caption{margin:0;max-width:none;padding:.85rem 1rem;background:var(--foam);color:var(--sea);font-size:1rem;font-weight:720;display:flex;align-items:center;gap:.55rem;line-height:1.35}
+.arr b{flex:none;white-space:nowrap;display:inline-flex;font:750 .83rem/1 system-ui,sans-serif;letter-spacing:.06em;background:#ffd18b;color:#163935;padding:.38rem .48rem;border-radius:.42rem}
+.arr .arr-caption b{margin-left:auto}
+.arr svg{flex:none}
+.arr .arr-port ul,.arr .arr-port li{display:block;list-style:none;padding:0;margin:0;max-width:none}
+.arr .arr-port li+li{border-top:1px solid #d6e1d9}
+.arr .arr-port a{position:relative;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.18rem 1rem;padding:.82rem 3rem .82rem 1.15rem;text-decoration:none;color:var(--sea);line-height:1.4;background:transparent}
+.arr .arr-port a::after{content:"→";position:absolute;right:1rem;top:50%;transform:translateY(-50%);font:1.25rem/1 system-ui}
+.arr .arr-port a:hover,.arr .arr-port a:focus-visible{background:#fbefd8;outline-offset:-4px}
+.arr .arr-port a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+.arr strong{font:700 1.04rem/1.35 system-ui;color:var(--sea)}
+.arr .arr-facts{font-size:.94rem;font-weight:650;color:var(--rust);font-variant-numeric:tabular-nums}
+.arr .arr-stop{grid-column:1/-1;color:#415b58;font-size:.95rem}
+.arr .arr-note{margin:.65rem 0 .25rem;font-size:.89rem;line-height:1.5;color:#465e5c;max-width:80ch}
+.arr .arr-compare{display:inline-flex;align-items:center;min-height:46px;font-weight:660}
+.arr.arr-other{border:1px solid #bed4c9;border-radius:.8rem;margin:.75rem 0;background:#fffdf8;padding:0}
+.arr-other>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:.7rem;color:var(--sea);list-style:none;font-weight:660;line-height:1.3;padding:.62rem .95rem;font-size:1rem}
+.arr-other>summary::-webkit-details-marker{display:none}
+.arr-other>summary::after{content:"+";font-size:1.3rem;margin-left:auto}
+.arr-other[open]>summary::after{content:"−"}
+.arr-other>nav{padding:.1rem .85rem .75rem}
+.arr-other .arr-caption{display:none}
+.arr-local{max-width:56rem}
+.arr-other,.arr-grid .arr,#kenttareitit{scroll-margin-top:5rem}
+.arr .arr-facts{ text-wrap:pretty }
+@media(max-width:360px){.arr-other>summary{flex-wrap:nowrap}.arr-other>summary b{padding-inline:.36rem}}
+@media(max-width:720px){
+  .arr .arr-port a{grid-template-columns:minmax(0,1fr);padding:.8rem 2rem .8rem .85rem}
+  .arr .arr-port a::after{top:1.38rem;right:.7rem}
+  .arr-options label{flex:1}
+  .arr-options label span{padding:.55rem .25rem;font-size:.93rem}
+  .arr-other>summary{font-size:.94rem;gap:.5rem;padding:.6rem .65rem}
+  .arr-other>nav{padding:0 .4rem .4rem}
+  .arr .arr-caption{padding:.8rem;font-size:.96rem}
+  .arr .arr-stop{font-size:.925rem}
+  .arr .arr-facts{font-size:.92rem}
+}
+@media(forced-colors:active){.arr-options input:checked+span{outline:3px solid Highlight;outline-offset:-4px}}
+.guide-directory .arr-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:start;gap:clamp(1.3rem,3vw,3rem)}
+.arr-grid .arr{margin:0}
+.arr-grid .arr-next{padding:1.35rem 1.5rem;background:#f7ecda;border-radius:1rem}
+.arr-grid .arr-next h3{margin:1rem 0 .45rem;font:500 1.42rem/1.2 Georgia,serif;color:#143e3b}
+.arr-grid .arr-next h3:first-child{margin-top:0}
+.arr-grid .arr-next p{margin:0 0 .6rem;font-size:1rem;line-height:1.55}
+.arr-grid .arr-next .profile-link{display:inline-flex;align-items:center;color:#fff;background:#104846;font-weight:650;font-size:1rem;padding:.7rem 1rem;min-height:46px;border-radius:.72rem}
+.arr-grid .arr-next .profile-link:hover{background:#17625a}
+@media(max-width:980px){.guide-directory .arr-grid{grid-template-columns:1fr;gap:1rem}}
+@media(max-width:480px){.arr-grid .arr-next{padding:1.1rem}}
+.arr-grid .arr-next .arr-agp{display:none}
+.arr-grid:has(input[value="AGP"]:checked) .arr-next .arr-alc{display:none}
+.arr-grid:has(input[value="AGP"]:checked) .arr-next .arr-agp{display:inline-flex}
+.arr-grid .arr-coast,.arr-grid:has(input[value="AGP"]:checked) .arr-south{display:none}
+.arr-grid:has(input[value="AGP"]:checked) .arr-coast{display:block}
+.arr-grid .arr-next>div{margin-top:1rem}

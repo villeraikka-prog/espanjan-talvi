@@ -98,6 +98,8 @@ function calculate() {
 }
 function loadRoute() {
   const id=el("place").value;
+  const port=document.querySelector(`.arr-options input[value="${routes[id][0]}"]`);
+  if(port) port.checked=true;
   const [,,slug,line,price,note,url]=option();
   el("group").checked=false;
   el("ticket").parentElement.firstChild.textContent="Lippu / henkilö (€)";

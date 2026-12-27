@@ -104,7 +104,7 @@ ${g.month===4 ? `    <section class="guide-block april-dates" id="paasiainen">
 ` : ""}    <section class="decision-story" id="uinti"><div><h2>Voiko meressä uida?</h2><p>${g.swim}</p>
     ${link(`/meriveden-lampotila-espanjassa/#haku-${g.month}`,"Vertaa 24 kohteen merivettä")}</div>
     <aside><h3>Entä jos loma siirtyy?</h3><p>${g.nextText}</p>${next}</aside></section>
-    <nav class="season-next" aria-label="Suunnittele matkaa">${months.filter(m=>m!==g && m.month!==g.next).map(toGuide).join("")}<a href="/artikkelit/milloin-espanjaan/?kohde=kaikki&amp;kk=${g.month}#saakalenteri">Vertaa koko vuotta omilla säätoiveilla</a><a href="/artikkelit/milloin-espanjaan/#lampimimmat">Lämpimimmät kohteet kuukausittain</a>
+    <nav class="season-next" aria-label="Suunnittele matkaa">${months.filter(m=>m!==g && m.month!==g.next).map(toGuide).join("")}<a href="/artikkelit/milloin-espanjaan/#saakalenteri?kohde=kaikki&amp;kk=${g.month}">Vertaa koko vuotta omilla säätoiveilla</a><a href="/artikkelit/milloin-espanjaan/#lampimimmat">Lämpimimmät kohteet kuukausittain</a>
     ${g.month === 4 ? link("/artikkelit/espanja-syyskuussa/","Entä uintiloma syyskuussa?") : link(`/talvehtiminen-espanjassa/?kuukausi=${g.month}#talvivertailu`,"Vertaa 24 talvikohdetta")}</nav>`;
 }
 
@@ -143,15 +143,17 @@ export function directoryChoices() {
   const section = (id,title,items) => `<section id="${id}"><h2>${title}</h2><ul class="guide-directory-grid" role="list">
     ${items.map(g=>`<li>${toGuide(g)}<p>${g.teaser}</p></li>`).join("")}
   </ul></section>`;
-  return `<nav class="guide-jumps" aria-label="Opasaiheet"><a href="#kohdevertailut">Kohdevertailut</a><a href="#talvikuukaudet">Kuukaudet</a><a href="#matkan-suunnittelu">Matka ja reitit</a><a href="#costa-blanca-oppaat">Costa Blanca</a><a href="#lisaa-oppaita">Pidempi matka</a></nav>
+  return `<nav class="guide-jumps" aria-label="Opasaiheet"><a href="#kohdevertailut">Kohdevertailut</a><a href="#talvikuukaudet">Kuukaudet</a><a href="#matkan-suunnittelu">Matka ja reitit</a><a href="#lentokentat">Lentokentät</a><a href="#costa-blanca-oppaat">Costa Blanca</a><a href="#lisaa-oppaita">Pidempi matka</a></nav>
   <section id="talvikuukaudet"><h2>Espanja kuukausittain</h2>
     <div class="guide-year">${"Tammi Helmi Maalis Huhti Touko Kesä Heinä Elo Syys Loka Marras Joulu".split(" ").map((start,i)=>{
       const month=i+1;
       const name=start+"kuu";
       const guide=months.find(m=>m.month===month)?.slug || ({5:"espanja-toukokuussa",6:"espanja-kesakuussa",9:"espanja-syyskuussa"})[month];
-      const href=guide?"/artikkelit/"+guide+"/":"/artikkelit/milloin-espanjaan/?kk="+month+"#saakalenteri";
+      const href=guide?"/artikkelit/"+guide+"/":"/artikkelit/milloin-espanjaan/#saakalenteri?kk="+month+"";
       return `<a href="${href}"><strong>${name}</strong><span>${guide?"Opas":"Säävertailu"}</span></a>`;
     }).join("")}</div>
+    <p><a href="/artikkelit/hiihtoloma-espanjassa/">Hiihtoloma Espanjassa 2027 lasten kanssa</a> · Vertaa viikkojen 8–10 ajankohtia ja laske perheen matkabudjetti.</p>
+    <p>Kevään kaupunkilomalle vai uimaan? Katso <a href="/artikkelit/espanja-huhtikuussa/">huhtikuun päivälämpötilat</a> ja <a href="/artikkelit/espanja-kesakuussa/">kesäkuun meriveden lämpötilat</a>.</p>
   </section>
   ${section("kohdevertailut","Kumpi kohde sopii sinulle?",pairs)}`;
 }

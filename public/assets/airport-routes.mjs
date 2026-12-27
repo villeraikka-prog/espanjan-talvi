@@ -42,7 +42,7 @@ export function transferMargin(landing, delay, departure, nextDay) {
 export function connection(landing, delay, departure, nextDay, travel, walk) {
   const atStop=ready(landing,delay);
   if (!atStop) return "Anna laskeutumisaika. Näet arvion siitä, milloin olet pysäkillä tai asemalla.";
-  const prefix="Olet pysäkillä arviolta klo "+atStop+". ";
+  const prefix="Olet pysäkillä arviolta klo "+atStop.replace(":",".")+". ";
   if (!ready(departure,0)) return prefix+"Lisää vuoron lähtöaika, niin näet, paljonko vaihtoaikaa jää.";
   const gap=transferMargin(landing,delay,departure,nextDay);
   if (!nextDay && minutes(departure)<minutes(landing)) return prefix+"Vuoro lähtee ennen kuin lento laskeutuu. Jos lähtö on keskiyön jälkeen, valitse seuraava päivä.";
@@ -54,7 +54,7 @@ export function connection(landing, delay, departure, nextDay, travel, walk) {
     if (!/^[1-9]\d{0,2}$/.test(travel)||!/^\d{1,3}$/.test(walk)) return message+" Anna molemmat kestot kokonaisina minuutteina. Käytä viimeiselle osuudelle tarvittaessa nollaa.";
     const arrival=minutes(departure)+(nextDay?1440:0)+Number(travel)+Number(walk);
     const days=Math.floor(arrival/1440);
-    message+=" Majoituksessa arviolta klo "+ready(departure,(Number(travel)+Number(walk))%1440).slice(0,5)+
+    message+=" Majoituksessa arviolta klo "+ready(departure,(Number(travel)+Number(walk))%1440).slice(0,5).replace(":",".")+
       (days===0?"":days===1?" seuraavana päivänä":" "+days+" päivän kuluttua")+".";
   }
   return message;
