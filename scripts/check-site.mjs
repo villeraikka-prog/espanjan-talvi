@@ -2283,6 +2283,12 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
       assert.deepEqual(degrees,year.slice(2,6).flatMap(([day,,sea])=>[day,sea]));
     }
   }
+  for(const name of ["tammi","helmi"]){
+    const winter=staticHtml("/artikkelit/espanja-"+name+"kuussa/");
+    for(const marker of ['id="talvisaa"','id="talviviikko"','src="/assets/winter-week.mjs"','href="/assets/winter-week.css"','data-next="talviviikko-0"','data-next="talviviikko-1"']){
+      assert.equal(winter.split(marker).length,2,name+" "+marker);
+    }
+  }
   const april = staticHtml("/artikkelit/espanja-huhtikuussa/");
   assert.ok(april.includes(swimStart(town("alicante"),20)));
   assert.match(swimStart(town("malaga"),20),/heinäkuussa/);

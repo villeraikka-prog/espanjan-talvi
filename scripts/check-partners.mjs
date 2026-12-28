@@ -32,7 +32,8 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
   const extra=page==="/talvehtiminen-espanjassa/" ? trips.filter(t=>!winterDefaults.includes(t.id)).map(t=>"<h3>"+t.name+"</h3>"+winterStay(t.id)).join("") : "";
   const placements=html+extra;
   for (const [,key] of html.matchAll(/<a data-next="([^"]+)"/g)) {
-    if(/^javea-budget-(alc|vlc)$/.test(key)) register(page,"internal",key,"Jávean kenttävertailu","lomabudjetti");
+    if(/^talviviikko-[01]$/.test(key)) register(page,"internal",key,"Talviloman viikon hinta","lomabudjetti");
+    else if(/^javea-budget-(alc|vlc)$/.test(key)) register(page,"internal",key,"Jávean kenttävertailu","lomabudjetti");
     else if(key==="talvibudjetti") register(page,"internal",key,"Talvikohteiden vertailu","talvibudjetti");
     else if(key==="ski-pools") register(page,"internal",key,"Fuengirolan hotellit","allasvertailu");
     else if(key==="ski-ride") register(page,"internal",key,"Fuengirolan majoitus","kuljetus");

@@ -128,6 +128,8 @@ ${to>="2026-12-27"?`<h2>Fuengirolan hiihtoloma</h2>
 <section tabindex="0"><table class="searchable"><thead><tr><th>Lähtösivu</th><th>Mihin</th><th>Siirtymät</th></tr></thead>
 <tbody>${familyPaths.map(r=>`<tr><td>${esc(r.path)}</td><td>${esc(r.target)}</td><td>${r.count}</td></tr>`).join("")}</tbody></table></section>`:""}
 <h2>Mittauksen tarkistus</h2>
+<p>Talviloman laskurista lomabudjettiin 28.12.2026 alkaen (sisäiset siirtymät)</p>
+<ul>${["tammi","helmi"].map(m=>`<li>${m==="tammi"?"Tammikuu":"Helmikuu"} · ${[0,1].map(i=>(i?"perhe ":"kaksi aikuista ")+detail.filter(r=>inRange(r)&&r.page==="/artikkelit/espanja-"+m+"kuussa/"&&r.partner==="internal"&&r.placement==="talviviikko-"+i).reduce((n,r)=>n+Number(r.hits),0)).join(" · ")}</li>`).join("")}</ul>
 <p>Jávean kenttävertailusta lomabudjettiin kirjattiin ${budgetMoves} siirtymää. Mittaus alkoi 28.12.2026. Näitä ei lasketa mainoslinkkien avauksiin.</p>
 <details><summary>Oman laskurin ja Travelpayoutsin erot päivän ja linkin mukaan</summary>
 <p>Mukana ovat ajanjakson aikana verkostossa tunnistetut kumppanit. Sama päivä ja tunniste eivät yksilöi kävijää. Aikavyöhyke, estot, linkin kopiointi tai automaattinen liikenne voivat vaikuttaa eroihin.</p>

@@ -45,8 +45,8 @@ import {monthPicks,criteria,priorities} from "../public/assets/month-picks.mjs";
 import {monthNames} from "../public/assets/weather-match.mjs";
 
 export const seasonDescriptions={
-  1:"Missä Espanjassa on lämmintä tammikuussa? Vertaa Alicanten ja Málagan säätä Teneriffaan ja katso kaksi esimerkkibudjettia Málagan viikolle.",
-  2:"Fuengirolassa helmikuun merivesi on noin 15 °C. Vertaa Manner-Espanjan ja Teneriffan päivälämpöä ja laske perheen hiihtoloman hinta.",
+  1:"Missä Espanjassa on lämmintä tammikuussa? Vertaa Málagan ja Teneriffan päiviä, öitä ja sadepäiviä. Laske viikon hinta Málagassa kahdelle tai perheelle.",
+  2:"Espanja helmikuussa – missä on lämpimintä? Vertaa Málagan ja Teneriffan säätä, tarkista Fuengirolan lämmitetyt altaat ja laske hiihtoloman hinta.",
   3:"Murciassa ja Huelvassa maaliskuun päivät yltävät keskimäärin 20 asteeseen. Vertaa rannikon säätä ja katso, mitä viikko Alicantessa maksaisi.",
   4:"Huhtikuussa Málagan seudulla on päivisin noin 21 °C, meressä 16 °C. Vertaa kevään uintikelejä ja laske, mitä viikko Fuengirolassa maksaisi kahdelle.",
   5:"Millainen on Espanjan sää toukokuussa? Torreviejassa päivän ylin on noin 24 °C ja merivesi 18 °C. Vertaa rantoja ja laske viikon hinta kahdelle.",
@@ -146,7 +146,20 @@ function monthChoices(month){
 }
 function canaries(month){
   if(month!==1&&month!==2) return "";
-  return `<p class="island-note"><strong>Entä Kanariansaaret?</strong> Päivän ylin on <a href="https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=C429I">Teneriffan eteläisellä lentoasemalla</a> keskimäärin ${month===1?"21,7":"22"} °C ja <a href="https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=6155A">Málagan lentoasemalla</a> ${month===1?"16,8":"17,7"} °C.</p>`;
+  const jan=month===1;
+  const source="https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=";
+  return `<div class="sun-pair" id="talvisaa">
+    <h3>Málaga vai Etelä-Teneriffa?</h3>
+    <p>${jan?"Suurin ero tuntuu aamulla. Teneriffan etelärannikolla yön alin jää vain pari astetta Málagan päivän ylimmästä.":"Jos vietät hiihtoloman ulkona, Teneriffan etelässä saat keskimäärin neljä astetta lämpimämmät päivät. Málagassa sadetta tulee useampana päivänä."}</p>
+    <table aria-label="Lentoasemien pitkän ajan keskiarvot">
+    <thead><tr><th scope="col">${jan?"Tammikuu":"Helmikuu"}</th><th scope="col">Málaga</th><th scope="col">Teneriffa<br>etelä</th></tr></thead>
+    <tbody><tr><th scope="row">Päivän ylin</th><td>${jan?"16,8":"17,7"} °C</td><td>${jan?"21,7":"22,0"} °C</td></tr>
+    <tr><th scope="row">Yön alin</th><td>${jan?"7,4":"8,2"} °C</td><td>${jan?"15,2":"15,0"} °C</td></tr>
+    <tr><th scope="row">Sadepäiviä</th><td>${jan?"5,8":"4,8"}</td><td>${jan?"1,8":"2,2"}</td></tr></tbody></table>
+    <p class="sun-source">AEMET 1981–2010 · <a href="${source}6155A">Málaga</a> ja <a href="${source}C429I">Teneriffa Sur</a>. Lentoasemien keskiarvot. Sadepäivänä sataa vähintään 1 mm. Yön kylmin hetki voi olla vasta aamulla.</p>
+    <p>${jan?'Málagassa varaa takki illaksi satamaan. Jos haluat uida päivittäin, varmista hotellilta altaan lämpötila ja tammikuun aukiolo ennen varausta.':'Fuengirolassa meri on noin 15-asteinen. Tarkista <a href="/artikkelit/hiihtoloma-espanjassa/#allas">hotellien lämmitetyt altaat ja lasten uintivuorot</a> ennen kuin maksat huoneesta lisää.'}</p>
+    <a href="#talviviikko">Laske viikon hinta kahdelle tai perheelle →</a>
+  </div>`;
 }
 function monthAnswer(month) {
   const {air,warm,sea,beaches,count,coastCount}=extremes(month);
@@ -159,6 +172,6 @@ function monthAnswer(month) {
     <div class="season-shortcuts"><a href="${url}">${cta} →</a><a href="#viikon-hinta">Viikon hinta →</a></div>`:month===4 || month===6 ? `<p>${advice}</p><div class="season-shortcuts"><a href="${url}">${cta} →</a><a href="#viikon-hinta">Viikon hinta →</a></div>` : `<p>${advice} <a href="${url}">${cta} →</a></p>`}
     <details class="season-basis"><summary>Miten luvut on valittu?</summary>
     <p>Vertasimme ${count} sääaseman mittauksia ja ${coastCount} rannikkokohteen meriveden lämpötiloja. Ilman lämpötila on päivän ylimpien lukemien keskiarvo. Yksi asema voi edustaa useita kohteita. Murcian asema on sisämaassa.</p>
-    <p>Merivesi kuvaa avomerta, myös Mar Menorin kohdalla. ${month<=2?"Kohdevalitsin kattaa vain Manner-Espanjan. Teneriffan ja Málagan lämpötilat ovat AEMETin kaudelta 1981–2010. Tarkistettu 27.12.2026.":"Kanariansaaret ja Baleaarit jäävät vertailun ulkopuolelle."} Oman lomaviikon sää voi poiketa keskiarvosta.</p>
+    <p>Merivesi kuvaa avomerta, myös Mar Menorin kohdalla. ${month<=2?"Kohdevalitsin kattaa vain Manner-Espanjan. Teneriffan ja Málagan lämpötilat ovat AEMETin kaudelta 1981–2010. Tarkistettu 28.12.2026.":"Kanariansaaret ja Baleaarit jäävät vertailun ulkopuolelle."} Oman lomaviikon sää voi poiketa keskiarvosta.</p>
     <a href="/artikkelit/milloin-espanjaan/#saakalenteri?kohde=kaikki&amp;kk=${month}">Vuosikalenteri</a> · <a href="/artikkelit/milloin-espanjaan/#lampotiedot">Lähteet ja vertailun rajat</a></details></div>`;
 }

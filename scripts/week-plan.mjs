@@ -10,6 +10,28 @@ const flights = {
   "3": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_week_3&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Falicante-spain%2F"
 };
 
+function winterWeek(month,city){
+  const jan=month===1;
+  const stay=jan?"Málagassa":"Fuengirolassa";
+  return `<div id="talviviikko" class="sun-week">
+    <p class="eyebrow">7 päivää · 6 yötä</p>
+    <h3>Mitä viikko ${stay} maksaa kahdelle tai perheelle?</h3>
+    <p>${jan?"Jos huone omalla keittiöllä maksaa 15 € enemmän yöltä, kuudelta yöltä kertyy 90 € lisää. Säästätkö aamiaisissa ja muissa aterioissa yhtä paljon?":"Jos altaallinen huone maksaa 20 € enemmän yöltä, maksat kuudesta yöstä 120 € lisää. Kolmella uintikerralla se tekee 40 € kerralta koko perheelle."}</p>
+    <div hidden id="sun-edit" data-month="${month}">
+      <p>Vaihda esimerkkisummat omiin hintoihisi. Syötä hinnat koko seurueelle. Ruokaan varattu summa kerrotaan seitsemällä.</p>
+      <div class="sun-cols">${[0,2].map((kids,i)=>`<article>
+        <h4>${kids?"2 aikuista ja 2 lasta":"2 aikuista"}</h4>
+        ${["Meno–paluulennot","Majoitus, 6 yötä","Ruoka päivässä","Kenttämatkat ja paikallisliikenne","Retket ja uintimaksut"].map((label,j)=>`<label for="sun-${i}-${j}">${label} (€)<input id="sun-${i}-${j}" inputmode="decimal" maxlength="8" autocomplete="off"></label>`).join("")}
+        <output aria-live="polite"></output>
+        <a data-next="talviviikko-${i}" href="/budjetti/?kohde=${city}&amp;esimerkki=talviviikko#lomabudjetti">Jatka lomabudjettiin →</a>
+      </article>`).join("")}</div>
+      <p role="status"></p><button type="button">Palauta esimerkkihinnat</button>
+    </div>
+    <p class="sun-source">Lähtöluvut ovat suunnitteluesimerkkejä. Lentohinta henkeä kohti on sama kuin yllä olevan taulukon ensimmäisessä esimerkissä. Perheen majoitukseen on varattu 35 € enemmän yöltä kuin kahdelle. <a href="#talvihaut">Tarkista lennot ja majoitus omille päivillesi.</a></p>
+    <a href="/artikkelit/espanja-${jan?"helmi":"tammi"}kuussa/#talvisaa">${jan?"Katso myös helmikuun":"Vertaa tammikuun"} säätä →</a>
+  </div>`;
+}
+
 const plans = {
   1: {
     city:"malaga", heading:"Viikko Málagassa tammikuussa", airport:"Málagaan",
@@ -97,8 +119,8 @@ export function week(month) {
     <ol>${p.days.map(([range,name,copy])=>`<li><span>Päivät ${range}</span><h3>${name}</h3><p>${copy}</p></li>`).join("")}</ol>
     <div class="week-tip"><strong>Ennen varausta</strong> ${p.tip}</div>
     <nav aria-label="Suunnittele lomaviikko">${next("kentta","/artikkelit/"+p.route[0]+"/",p.route[1])}${next("alue","/kohteet/"+p.city+"/?kuukausi="+month+"#majoitusalueet",p.area)}${next("retki",...p.outing)}</nav>
-    ${weekCosts(month,p.city)}
-    <div class="trip-booking week-prices"><h3>Tarkista hinnat omille matkapäivillesi</h3>
+    ${weekCosts(month,p.city)}${month<=2?winterWeek(month,p.city):""}
+    <div class="trip-booking week-prices"${month<=2?' id="talvihaut" style="scroll-margin-top:6rem"':""}><h3>Tarkista hinnat omille matkapäivillesi</h3>
     <p>${({1:"Vertaa keskustan hotelleja kuudeksi yöksi. Jos lento saapuu myöhään, tarkista myös viimeinen C1-juna.",2:"Ilmoita lasten iät ja tarkista, mahtuuko koko perhe samaan huoneeseen. Muista lisätä ruumaan menevät laukut lentojen hintaan.",3:"Vertaa Alicanten hotelleja kävelyreitin varrelta. Lisää lentohintaan tarvitsemasi matkatavarat.",4:"Katso kuuden yön kokonaishinta ja tarkista, kuuluuko lämmitetyn altaan käyttö huoneen hintaan.",6:"Vertaa Levanten ja Ponienten hotelleja samoille öille. Tarkista myös kävelymatka kenttäbussin pysäkiltä.",5:"Vertaa touko- ja kesäkuun hintoja yhtä pitkälle matkalle. Lisää Alicanten lentoasemalta bussimatkat Torreviejaan ja takaisin."})[month]}</p>
     <div>${ad(flights[month],"Kiwi.com","Lennot Helsingistä "+p.airport)}${ad(hotel.href,"Expedia",hotel.label)}${activity(month,ad)}</div><p class="week-more"><a href="/budjetti/?kohde=${p.city}#lomabudjetti">Laske oma lomabudjetti →</a><a href="/espanja-ilman-autoa/?kohde=${p.city}#autottomuustesti">Kannattaako auto vuokrata viikoksi?</a></p></div>
   </section>`;

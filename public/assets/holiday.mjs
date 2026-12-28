@@ -217,6 +217,24 @@ if (typeof document!=="undefined") {
     status.textContent=caption+" · 6 yötä. Vaihda hinnat omiin tarjouksiisi. Aiempi matkasuunnitelma säilyy, kunnes tallennat uuden.";
   }else if(preset==="perhe"){
     if(!inputs.some(f=>f.value.trim()))fill("family");
+  }else if(preset==="talviviikko"&&["malaga","fuengirola"].includes(city.value)){
+    let q;
+    try{
+      q=JSON.parse(sessionStorage.getItem("eo:winter-week"));
+      sessionStorage.removeItem("eo:winter-week");
+    }catch{}
+    const keys=["flight","stay","meal","transfer","visit"];
+    if(q&&q.city===city.value&&[0,2].includes(q.children)&&Number.isInteger(q.time)&&Date.now()>=q.time&&Date.now()-q.time<600000&&keys.every(k=>Number.isInteger(q[k])&&q[k]>=0&&q[k]<=9999999)){
+      el("days").value="7";
+      el("adults").value="2";
+      el("children").value=q.children;
+      for(const field of inputs){
+        const key=field.id.slice(5);
+        field.value=keys.includes(key)?(q[key]/100).toFixed(2).replace(".",","):"0";
+      }
+      el("sample").hidden=false;
+      status.textContent="Talviloman viikon hinnat siirrettiin. Kaikki ruokakulut ovat ravintolarivillä. Tarkista esimerkkihinnat ennen tallentamista.";
+    }else status.textContent="Hintoja ei saatu siirrettyä. Avaa viikkovertailu uudelleen tai täytä hinnat käsin.";
   }else if(preset==="javea"&&city.value==="javea-xabia"){
     let data;
     try{

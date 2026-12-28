@@ -114,7 +114,7 @@ export function decisionPages(env) {
     const route = routeFor(g);
     const photo = guidePhoto(route, photos.get(g.ids?.[0] ?? g.sides[0][0]));
     const breadcrumb = [["Etusivu","/"],["Oppaat","/artikkelit/"],[g.name,route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
-    const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.sides?g.summary:seasonDescriptions[g.month],route,breadcrumb,mapStyles:lei(g)?leiStyle+'<script type="module" src="/assets/lei.mjs"></script>':twoTowns(g)?'<link rel="stylesheet" href="/assets/two-towns.css">':!g.sides ? '<link rel="stylesheet" href="/assets/month-wishes.css">'+(g.month>=3?'<link rel="stylesheet" href="/assets/spring.css">':"") : ""});
+    const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.sides?g.summary:seasonDescriptions[g.month],route,breadcrumb,mapStyles:lei(g)?leiStyle+'<script type="module" src="/assets/lei.mjs"></script>':twoTowns(g)?'<link rel="stylesheet" href="/assets/two-towns.css">':!g.sides ? '<link rel="stylesheet" href="/assets/month-wishes.css">'+(g.month<=2?'<link rel="stylesheet" href="/assets/winter-week.css"><script type="module" src="/assets/winter-week.mjs"></script>':"")+(g.month>=3?'<link rel="stylesheet" href="/assets/spring.css">':"") : ""});
     const places = g.sides?.map(([id,,,,,region])=>[id,region || get(id).name]);
     const tools = lei(g) ? [["lomavalinta","Valitse kohde"],["matkahinta","Laske hinta"]]
       : g.walkPlanner ? [["rantamatka","Laske kävelymatka"]]
