@@ -2317,7 +2317,7 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
   }
   assert.equal((javea.match(/data-jm-panel="stops"/g)||[]).length,8);
   assert.equal((javea.match(/class="jm-walk"/g)||[]).length,12);
-  assert.equal((javea.match(/rel="sponsored"/g)||[]).length,8);
+  assert.equal((javea.match(/rel="sponsored"/g)||[]).length,10);
   assert.ok(marinaPage.includes('id="mn-days"') && marinaPage.includes('src="/assets/beach-walks.mjs"'));
   for (const [km, total] of [["6.4","19,2"],["2.4","7,2"]]) {
     assert.ok(marinaPage.includes('data-roundtrip="' + km + '"') && marinaPage.includes(total + " km"));

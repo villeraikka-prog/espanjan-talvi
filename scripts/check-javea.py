@@ -44,7 +44,7 @@ def check(br):
     assert p.goto(base+path+"#pysakki-saladar",wait_until='load').status==200
     assert p.locator('[data-jm-panel]:visible').count()==12
     assert p.locator('.jm-walk a:visible').count()==44
-    assert p.locator('a[rel~=sponsored]:visible').count()==8
+    assert p.locator('a[rel~=sponsored]:visible').count()==10
     c.close()
     print('No JS: 12 places, 44 walks and all partners OK',flush=True)
     c,p=context(br)
@@ -52,7 +52,7 @@ def check(br):
     assert p.goto(base+path+"#javea-kartta",wait_until="load").status==200
     L('.jm-on').wait_for()
     L('#ja-form').wait_for()
-    assert L('a[rel~=sponsored]').count()==8
+    assert L('a[rel~=sponsored]').count()==10
     assert L('link[rel=canonical]').get_attribute('href')==base+path
     assert L('h1').count()==1
     assert L('.jm-chart img').evaluate("e=>e.decode().then(()=>e.naturalWidth)") ==1280
@@ -115,29 +115,61 @@ def check(br):
     L('#ja-ride').fill('130.50');assert 'yhtä' in result.inner_text()
     L('#ja-ride').fill('-1');assert 'Tarkista' in result.inner_text()
     L('#ja-form button').tap();p.wait_for_function("document.querySelector('#ja-form output').textContent.includes('59,00')",timeout=3000)
+    L('#jr-copy').tap()
+    assert L('#jr-alc-outCost').input_value()=='59,00'
+    for k,v in [('alc-flight','450'),('alc-backCost','59'),('vlc-flight','390'),('vlc-outCost','90'),('vlc-backCost','88')]:
+        L('#jr-'+k).fill(v)
+    assert 'yhtä' in L('#jr-result').inner_text()
+    L('#jr-vlc-back').select_option(index=1)
+    assert L('#jr-result').is_hidden()
+    L('#jr-vlc-backCost').fill('-1')
+    assert L('#jr-vlc .jr-send').is_hidden()
+    L('#jr-vlc-backCost').fill('85,50')
+    assert '2,50' in L('#jr-result').inner_text()
+    if snap:
+        L('.jr').screenshot(path=snap+'-round.png')
+    L('#jr-vlc .jr-send').tap()
+    L('#loma-app').wait_for(state='visible',timeout=12000)
+    assert L('#loma-route').get_attribute('href').endswith('#javea-menopaluu')
+    assert L('#loma-transfer').input_value()=='175,50'
+    assert L('#loma-flight').input_value()=='390,00'
+    assert not p.evaluate("sessionStorage.getItem('espanjaopas.javea.v1')")
+    assert hits==[path+'|internal|javea-budget-vlc'],hits
+    L('.trip-tools').wait_for(state='attached')
+    p.goto(base+path)
+    L('#jr-controls').wait_for()
+    hits.clear()
+    seen.clear()
     print('calc OK',flush=True)
     p.evaluate("window.addEventListener('click',e=>e.preventDefault())")
     for a in L('a[rel=sponsored]').all():
         a.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})");p.wait_for_timeout(1250);a.tap()
     p.wait_for_timeout(400)
 
-    assert not errors and len(set(hits))==len(hits)==8 and set(seen)==set(hits) and len(seen)==8
+    assert not errors and len(set(hits))==len(hits)==10 and set(seen)==set(hits) and len(seen)==10,(errors,hits,seen)
     L('.ja-ad').first.press('Enter');p.wait_for_timeout(300)
-    assert len(hits)==9 and len(seen)==8
+    assert len(hits)==11 and len(seen)==10
+    if '--chrome' in sys.argv:
+        p.evaluate("window.addEventListener('auxclick',e=>e.preventDefault())")
+        L('.ja-ad').first.click(button='middle')
+        p.wait_for_timeout(400)
+        assert len(hits)==12
+        hits.pop()
     for prop,v in [('globalPrivacyControl','true'),('doNotTrack',"'1'")]:
         pp=c.new_page()
         pp.add_init_script(f'Object.defineProperty(navigator,"{prop}",{{get:()=>{v}}})')
         pp.goto(base+path,wait_until='domcontentloaded')
+        pp.locator('.trip-tools').wait_for(state='attached')
         pp.evaluate("window.addEventListener('click',e=>e.preventDefault())")
         pp.locator('.ja-ad').first.tap();pp.wait_for_timeout(1250)
-        assert len(hits)==9 and len(seen)==8
+        assert len(hits)==11 and len(seen)==10
         pp.close()
     assert not errors,errors
     print('PASS clicks, views, touch, keyboard, GPC, DNT',flush=True)
     c.close()
 
 with sync_playwright() as pw:
-    print('Testing', 'live' if live else 'local', 'WebKit' if webkit else 'Firefox',flush=True)
-    br=(pw.webkit if webkit else pw.firefox).launch(headless=True)
+    print('Testing', 'live' if live else 'local', 'WebKit' if webkit else 'Edge' if '--chrome' in sys.argv else 'Firefox',flush=True)
+    br=pw.chromium.launch(channel='msedge') if '--chrome' in sys.argv else (pw.webkit if webkit else pw.firefox).launch(headless=True)
     try:check(br)
     finally:br.close()

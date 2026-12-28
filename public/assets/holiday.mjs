@@ -39,7 +39,7 @@ if (typeof document!=="undefined") {
   const flights={
     malaga:["malaga","fuengirola"],
     alicante:["alicante","torrevieja","benidorm","orihuela-costa","guardamar-del-segura","denia","javea-xabia","calp","los-alcazares","san-pedro-del-pinatar","la-manga-del-mar-menor"],
-    valencia:["valencia"],
+    valencia:["valencia","javea-xabia"],
     almeria:["almeria","roquetas-de-mar","almerimar"]
   };
   const searches=document.getElementById("matkahaut");
@@ -62,6 +62,10 @@ if (typeof document!=="undefined") {
     const route=Object.hasOwn(routes,id);
     airport.href=route?"/espanja-ilman-autoa/?reitti="+id+"#kuljetusvertailu":"/espanja-ilman-autoa/?kohde="+id+"#autottomuustesti";
     airport.textContent=route?"Laske kenttämatkat meno–paluu ↗":"Laske viikon liikkumiskulut ↗";
+    if(id==="javea-xabia"){
+      airport.href="/kohteet/javea-xabia/#javea-menopaluu";
+      airport.textContent="Vertaa Alicanten ja Valencian kenttämatkoja ↗";
+    }
     el("guide").href="/kohteet/"+id+"/"+(["malaga","alicante","cartagena"].includes(id)?"#paivaohjelma":"");
     el("guide").textContent=name+" · Nähtävyydet ja retket ↗";
     el("visit-hint").textContent=id==="alicante"?"Linnaan pääsee maksutta. Opastus ja hissi ovat erillisiä kuluja.":"Tarkista aukiolo ja lasten alennukset ennen ostoa.";
@@ -213,6 +217,24 @@ if (typeof document!=="undefined") {
     status.textContent=caption+" · 6 yötä. Vaihda hinnat omiin tarjouksiisi. Aiempi matkasuunnitelma säilyy, kunnes tallennat uuden.";
   }else if(preset==="perhe"){
     if(!inputs.some(f=>f.value.trim()))fill("family");
+  }else if(preset==="javea"&&city.value==="javea-xabia"){
+    let data;
+    try{
+      const key="espanjaopas.javea.v1";
+      data=JSON.parse(sessionStorage.getItem(key));
+      sessionStorage.removeItem(key);
+    }catch{}
+    const ok=(x,max)=>Number.isInteger(x)&&x>=0&&x<=max;
+    if(data&&ok(Date.now()-data.time,600000)&&ok(data.adults,12)&&data.adults>0&&ok(data.children,12)&&ok(data.flight,9999999)&&ok(data.transfer,9999999)){
+      el("adults").value=data.adults;
+      el("children").value=data.children;
+      for(const field of inputs){
+        const n=data[field.id.slice(5)];
+        field.value=n==null?"":(n/100).toFixed(2).replace(".",",");
+      }
+      el("sample").hidden=true;
+      status.textContent="Jávean meno–paluulennot ja molemmat kenttämatkat on siirretty. Täytä vielä majoitus ja muut kulut. Aiempi suunnitelma säilyy, kunnes tallennat uuden.";
+    }else status.textContent="Hintoja ei saatu siirrettyä. Avaa vertailu uudelleen tai täytä hinnat käsin.";
   }else if(plan)loadPlan(plan);
 
   update();

@@ -26,8 +26,40 @@ export const plans = `<section class="ja-guide" id="kolme-paivaa"><h2>Kolme päi
 <article><h3>3 · Retki Déniaan</h3><p>Tarkista ensin <a href="https://www.autocarescarrio.es/horarios">Carrión meno- ja paluuvuorot</a>. Jos aikaa on vain muutama tunti, käy <a href="/kohteet/denia/#linna">Dénian linnassa</a> ja syö vanhassakaupungissa.</p></article></div>
 <p><strong>Talvella</strong> vaihtaisin rantapäivän kävelyyn satamasta Arenalille. Reitti vie noin 35 minuuttia yhteen suuntaan. Jos haluat palata ennen pimeää, lähde heti lounaan jälkeen. <a href="/artikkelit/javea-vai-denia/">Vertaa Jáveaa ja Déniaa</a> tai katso <a href="/artikkelit/espanja-toukokuussa/">toukokuun uintikelit</a>.</p></section>`;
 
-export const airports = `<section class="ja-guide" id="lentokentalta" aria-labelledby="ja-air"><p class="eyebrow">Alicante vai Valencia?</p><h2 id="ja-air">Miten pääsen lentokentältä Jáveaan?</h2>
-<p>Jos et vuokraa autoa, aloita Alicanten kenttäkuljetuksen pysäkeistä. Valenciasta tullessa katso ensin, miltä asemalta bussi lähtee. Lisää lentolipun hintaan myös viimeinen matka pysäkiltä asunnolle.</p>
+function journey(code,name){
+  const bus=code==="alc"?"Yhteiskuljetus":"Metro ja bussi";
+  const leg=(id,label)=>`<div class="jr-leg">
+    <label for="jr-${code}-${id}">${label}<select id="jr-${code}-${id}"><option>${bus}</option><option>Yksityiskyyti</option><option>Muu kyyti</option></select></label>
+    <label for="jr-${code}-${id}Cost">Yhteensä (€)<input id="jr-${code}-${id}Cost" maxlength="8" inputmode="decimal" placeholder="Oma hinta"></label>
+  </div>`;
+  return `<article id="jr-${code}"><h4>${name} <small>${code.toUpperCase()}</small></h4>
+    <div hidden data-fields>
+      <label for="jr-${code}-flight">Lennot meno–paluu (€)<input id="jr-${code}-flight" inputmode="decimal" maxlength="8" placeholder="Koko seurue"></label>
+      ${leg("out","Kentältä asuntoon")}${leg("back","Asunnolta kentälle")}
+      <p class="jr-total"></p>
+      <a data-next="javea-budget-${code}" class="jr-send" hidden href="/budjetti/?kohde=javea-xabia&amp;esimerkki=javea#lomabudjetti">Siirrä lomabudjettiin →</a>
+    </div>
+    ${ad("_back"+code,"Kiwitaxi","Jáveasta "+(code==="alc"?"Alicanten":"Valencian")+" lentoasemalle")}
+  </article>`;
+}
+const roundTrip=`<section class="jr" id="javea-menopaluu" aria-labelledby="jr-title">
+<p class="eyebrow">Meno ja paluu</p><h3 id="jr-title">Kumman kentän kautta matka Jáveaan tulee halvemmaksi?</h3>
+<p>Jos kahden hengen meno–paluukyyti Alicantesta maksaa 118&nbsp;€ ja lennot Valenciaan ovat yhteensä 60&nbsp;€ halvemmat, Valencia kannattaa, kun sen kenttämatkat maksavat alle 178&nbsp;€.</p>
+<div hidden id="jr-controls">
+<p>Syötä koko seurueen hinnat matkatavaroineen. Laske mukaan myös matka pysäkiltä ovelle. Merkitse maksuton matka nollalla. Voit palata eri kyydillä kuin tulit.</p>
+<div class="jr-line"><label for="jr-adults">Aikuisia<select id="jr-adults">${Array.from({length:12},(_,i)=>`<option${i===1?" selected":""}>${i+1}</option>`).join("")}</select></label>
+<label for="jr-kids">Lapsia<select id="jr-kids">${Array.from({length:13},(_,i)=>`<option>${i}</option>`).join("")}</select></label></div>
+<button type="button" id="jr-copy">Kopioi menokyydin hinta yllä olevasta laskurista</button>
+<p id="jr-note" role="status"></p></div>
+<div class="jr-grid">${journey("alc","Alicante")}${journey("vlc","Valencia")}</div>
+<p hidden id="jr-result" role="status"></p>
+<p><strong>Aikainen paluu tai myöhäinen saapuminen?</strong> Tarkista ensin, saatko <a href="${shuttleUrl}">yhteiskuljetuksen</a> omalle lennollesi. Valenciassa tarkista sekä metro että <a href="https://www.alsa.es/">bussivuoro</a>. Jos vaihto ei onnistu, vertaa suoraa kyytiä kenttähotelliin ja lisää tarvittaessa yöpyminen lomabudjettiin.</p>
+<h4>Paljonko sijainnista kannattaa maksaa?</h4>
+<p>Jos Arenalissa yö maksaa 10 € enemmän kuin vanhassakaupungissa, kuuden yön ero on 60 €. Jos rantakyyteihin kuluisi neljänä päivänä 15 € päivässä, hintaero katoaa. Satamasta pääset kävellen La Gravan kivirannalle. Jos haluat hiekalle, vertaa myös matkaa Arenaliin.</p>
+<a href="#javea-kartta">Vertaa alueita ja pysäkkejä kartalla</a> · <a href="/artikkelit/javea-vai-denia/">Jávea vai Dénia ilman autoa?</a>
+</section>`;
+export const airports = `<section class="ja-guide" id="lentokentalta" aria-labelledby="ja-air"><p class="eyebrow">Alicante vai Valencia?</p><h2 id="ja-air">Alicanten vai Valencian lentokentältä Jáveaan?</h2>
+<p>Jos et vuokraa autoa, aloita Alicanten kenttäkuljetuksen pysäkeistä. Valenciasta tullessa katso ensin, miltä asemalta bussi lähtee. <a href="#javea-menopaluu">Vertaa lentojen ja kenttämatkojen yhteishintaa</a> molempiin suuntiin.</p>
 <div class="ja-grid ja-air">
 <article><h3>Alicante · ALC</h3><p><a href="${shuttleUrl}">Beniconnectin Costa Connect</a> tarjoaa Jáveassa kahdeksan pysäkkivaihtoehtoa. <a href="#kenttapysakit">Katso pysäkit kartalta</a> ennen varausta. Jos yövyt satamassa, etsi nimellä Rotonda de los Delfines.</p>
 <p>Itse ajomatka kestää noin tunnin. Kentällä voit joutua odottamaan muita matkustajia. Jos tarvitset vielä taksin pysäkiltä, vertaa yhteishintaa suoraan kyytiin ovelle.</p>
@@ -45,6 +77,6 @@ ${ad("_vlc","Kiwitaxi","Kyyti Valencian kentältä majapaikkaan")}</article></di
 <label for="ja-ride">Yksityiskyyti (€)<input id="ja-ride" placeholder="Oma tarjous" inputmode="decimal" maxlength="8"></label>
 <output aria-live="polite" for="ja-n ja-price ja-end ja-ride"></output><button type="reset">Palauta esimerkki</button></form>
 <p class="small-note">Jos tulet Valenciasta, vaihda esimerkkihinnan tilalle metro- ja bussilipun yhteishinta henkeä kohti. Merkitse jatkokyydiksi 0 €, jos kävelette. Syötä yksityiskyydin hinta koko seurueelle. Tarkista, että autoon mahtuvat kaikki matkustajat ja laukut.</p></div>
-<h3>Milloin vuokra-auto kannattaa?</h3><p>Jos asut Arenalissa ja vietät päivät rannalla, auto voi seistä koko viikon. Granadellan ja Portitxolin retkillä siitä on enemmän hyötyä, jos pysäköintitilaa löytyy. <a href="/artikkelit/autonvuokraus-espanjassa/">Laske koko vuokra-ajan kulut ja tarkista vakuus</a>.</p>
+${roundTrip}<h3>Milloin vuokra-auto kannattaa?</h3><p>Jos asut Arenalissa ja vietät päivät rannalla, auto voi seistä koko viikon. Granadellan ja Portitxolin retkillä siitä on enemmän hyötyä, jos pysäköintitilaa löytyy. <a href="/artikkelit/autonvuokraus-espanjassa/">Laske koko vuokra-ajan kulut ja tarkista vakuus</a>.</p>
 <div class="ja-grid ja-air">${ad("_alccar","EconomyBookings","Vuokra-autot Alicanten kentällä")}${ad("_vlccar","EconomyBookings","Vuokra-autot Valencian kentällä")}</div>
 </section><script type="module" src="/assets/javea.mjs"></script>`;

@@ -61,6 +61,7 @@ for(const [key] of Object.entries(events)) {
     .reduce((n,r)=>n+Number(r.hits),0);
   familyPaths.push({path,target,count});
 }
+const budgetMoves=detail.filter(r=>inRange(r)&&r.partner==="internal"&&/^javea-budget-(alc|vlc)$/.test(r.placement)).reduce((n,r)=>n+Number(r.hits),0);
 const hasViews=visible && to>="2026-12-26";
 for (const r of placements.values()){
   const counts=["näytöt "+(hasViews?r.seen:"—"),"omat avaukset "+(to>="2026-12-21"?r.opens:"—")];
@@ -73,6 +74,24 @@ const items=[...rows.values()].sort((a,b)=>b.own-a.own||b.clicks-a.clicks||b.vie
 const sum=k=>items.reduce((a,r)=>a+r[k],0);
 const own=n=>to<"2026-12-20"?"—":n;
 const totalDay=key=>audit.days.reduce((n,d)=>n+d[key],0);
+// Include active links with no events. Historical reports cannot reconstruct past inventories.
+const inventory=Object.keys(events).map(key=>key.split("|")).filter(([,partner])=>partner!=="internal");
+const missing=inventory.filter(([path,partner,id])=>!placements.get([path,partner,id].join("|"))?.seen);
+const daily=new Map();
+for(const r of detail.filter(inRange)){
+  if(r.partner==="internal")continue;
+  const k=[r.day,r.page,r.partner,r.placement].join("|");
+  daily.set(k,(daily.get(k)||0)+Number(r.hits));
+}
+const matches=new Map();
+for(const r of tp){
+  if(r.date<from||r.date>to||r.type!=="redirect"||!cleared(r))continue;
+  const slot=resolve(r.sub_id);
+  if(!slot)continue;
+  const key=[r.date,...slot].join("|");
+  matches.set(key,1+(matches.get(key)||0));
+}
+const comparable=[...new Set([...daily.keys(),...matches.keys()])].filter(k=>k.slice(0,10)>="2026-12-21"&&tp.some(r=>resolve(r.sub_id)?.[1]===k.split("|")[2]));
 const readable=iso=>iso.split("-").reverse().join(".");
 const cards=[
   ["Linkkinäytöt",hasViews?sum("seen"):"—","Yksi sekunti näkyvissä"],
@@ -108,6 +127,13 @@ ${to>="2026-12-27"?`<h2>Fuengirolan hiihtoloma</h2>
 <p>Sivuston sisäiset siirtymät 27.12.2026 illasta alkaen. Mainoslinkkien avaukset ja näytöt on laskettu erikseen. Samalta lukijalta voi tulla useita siirtymiä.</p>
 <section tabindex="0"><table class="searchable"><thead><tr><th>Lähtösivu</th><th>Mihin</th><th>Siirtymät</th></tr></thead>
 <tbody>${familyPaths.map(r=>`<tr><td>${esc(r.path)}</td><td>${esc(r.target)}</td><td>${r.count}</td></tr>`).join("")}</tbody></table></section>`:""}
+<h2>Mittauksen tarkistus</h2>
+<p>Jávean kenttävertailusta lomabudjettiin kirjattiin ${budgetMoves} siirtymää. Mittaus alkoi 28.12.2026. Näitä ei lasketa mainoslinkkien avauksiin.</p>
+<details><summary>Oman laskurin ja Travelpayoutsin erot päivän ja linkin mukaan</summary>
+<p>Mukana ovat ajanjakson aikana verkostossa tunnistetut kumppanit. Sama päivä ja tunniste eivät yksilöi kävijää. Aikavyöhyke, estot, linkin kopiointi tai automaattinen liikenne voivat vaikuttaa eroihin.</p>
+<section tabindex="0"><table><thead><tr><th>Päivä ja sijoittelu</th><th>Omat avaukset</th><th>TP-ohjaukset</th></tr></thead><tbody>${comparable.sort().map(k=>`<tr class="${daily.get(k)!==matches.get(k)?"flag":""}"><td>${esc(k.split("|").join(" · "))}</td><td>${daily.get(k)||0}</td><td>${matches.get(k)||0}</td></tr>`).join("")}</tbody></table></section></details>
+${hasViews?`<details><summary>Kumppanilinkkien mittaustunnisteet ilman kirjattua näyttöä (${missing.length}/${inventory.length})</summary><p>Otos alkaa aikaisintaan 26.12.2026. Budjetin vaihtuvilla tarjouksilla on myös yhteisiä mittaustunnisteita. Listalla voi olla myös jakson jälkeen lisättyjä linkkejä. Tarkista sivun liikenne ennen kuin muutat sijoittelua.</p>
+<ul>${missing.map(([p,b,id])=>`<li>${esc(p)} · ${esc(b)} · ${esc(id)}</li>`).join("")}</ul></details>`:""}
 <h2>Sivut ja Google-haut</h2>
 <label>Suodata sivuja ja linkkejä <input type="search" oninput="for(const row of document.querySelectorAll('.searchable tbody tr'))row.hidden=!row.textContent.toLowerCase().includes(this.value.toLowerCase())"></label>
 <section tabindex="0"><table class="searchable"><thead><tr><th>Sivu ja sijoittelut</th><th>Näytöt</th><th>Klikit</th><th>CTR</th><th>Sija</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>Verkosto-ohjaukset</th><th>Maksettu</th></tr></thead><tbody>${items.map(r=>`<tr><td>${/^\/[a-z0-9/-]*$/.test(r.path)?'<a href="https://espanjaopas.fi'+esc(r.path)+'">'+esc(r.path)+'</a>':esc(r.path)}${r.notes.length?'<details><summary>Näytä erittely</summary>'+r.notes.map(esc).join('<br>')+'</details>':''}</td><td>${r.views||"—"}</td><td>${r.views?r.clicks:"—"}</td><td>${r.views?(100*r.clicks/r.views).toFixed(1).replace(".",",")+" %":"—"}</td><td>${r.position??"—"}</td><td>${hasViews?r.seen:"—"}</td><td>${own(r.own)}</td><td>${r.network}</td><td>${money(r.paid)}</td></tr>`).join("")}</tbody></table></section></html>`);

@@ -28,3 +28,69 @@ form.addEventListener("submit",event=>event.preventDefault());
 form.addEventListener("reset",()=>setTimeout(update,0));
 form.hidden=false;
 update();
+
+const jr=id=>document.getElementById("jr-"+id);
+const codes=["alc","vlc"];
+const storageKey="espanjaopas.javea.v1";
+function quote(code){
+  const values=["flight","outCost","backCost"].map(id=>{
+    const field=jr(code+"-"+id);
+    const n=cents(field);
+    field.setAttribute("aria-invalid",String(n===null && !!field.value.trim()));
+    return n;
+  });
+  const [flight,out,back]=values;
+  if(values.includes(null)||out+back>9999999)return null;
+  return {flight,transfer:out+back,adults:+jr("adults").value,children:+jr("kids").value};
+}
+function compare(){
+  const totals=codes.map(code=>{
+    const card=jr(code),q=quote(code);
+    const cost=q?q.flight+q.transfer:null;
+    card.querySelector(".jr-total").textContent=q?"Lennot ja kyydit "+price(cost):
+      card.querySelector('[aria-invalid=true]')?"Tarkista hinnat. Käytä enintään kahta desimaalia.":
+      [...card.querySelectorAll("input")].every(e=>e.value.trim())?"Kenttämatkat voivat maksaa enintään 99 999,99 €.":"Täytä kaikki kolme hintaa.";
+    card.querySelector(".jr-send").hidden=!q;
+    return cost;
+  });
+  const result=jr("result");
+  result.hidden=totals.includes(null);
+  const diff=totals[0]-totals[1];
+  result.textContent=result.hidden?"":diff===0?"Molemmat reitit maksavat yhtä paljon.":(diff>0?"Valencian":"Alicanten")+" kautta säästät "+price(Math.abs(diff))+" koko seurueelta.";
+}
+jr("controls").hidden=false;
+document.getElementById("javea-menopaluu").addEventListener("input",e=>{
+  jr("note").textContent="";
+  if(e.target.closest(".jr-leg")&&e.target.tagName==="SELECT")e.target.closest(".jr-leg").querySelector("input").value="";
+  if(e.target.matches("#jr-adults,#jr-kids"))jr("note").textContent="Tarkista hinnat uudelle matkustajamäärälle.";
+  compare();
+});
+jr("copy").onclick=()=>{
+  const n=+document.getElementById("ja-n").value;
+  const unit=cents(document.getElementById("ja-price")),extra=cents(document.getElementById("ja-end"));
+  const cost=n*unit+extra;
+  if(unit===null||extra===null||cost>9999999||n!==+jr("adults").value + +jr("kids").value){
+    jr("note").textContent="Tarkista hinnat ja valitse molempiin laskelmiin sama määrä matkustajia.";
+    return;
+  }
+  jr("alc-out").selectedIndex=0;
+  jr("alc-outCost").value=(cost/100).toFixed(2).replace(".",",");
+  jr("note").textContent="Alicanten menokyyti "+price(cost)+". Tarkista paluuhinta erikseen.";
+  compare();
+};
+for(const code of codes){
+  const card=jr(code);
+  card.querySelector("[data-fields]").hidden=false;
+  card.querySelector(".jr-send").addEventListener("click",event=>{
+    const q=quote(code);
+    try{
+      if(!q||event.ctrlKey||event.metaKey||event.shiftKey)throw Error();
+      sessionStorage.setItem(storageKey,JSON.stringify({...q,time:Date.now()}));
+    }catch{
+      event.preventDefault();
+      card.querySelector(".jr-total").textContent="Avaa budjetti samassa välilehdessä. Jos selain estää siirron, kopioi summat käsin.";
+    }
+  });
+}
+window.addEventListener("pageshow",compare);
+compare();
