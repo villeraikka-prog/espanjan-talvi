@@ -106,7 +106,7 @@ def check(br,slug,city,count,totals):
     L('#mw-limit').select_option('18')
     L('#spring-day').select_option('22')
     assert L('.sp-grid .sp-match').count()==2
-    L('.sp-pool summary').tap()
+    L('.sp-pool details:has(.sp-cost) summary').tap()
     L('#sp-basic').fill('620,50')
     L('#sp-heated').fill('710.50')
     out=L('.sp-cost output')

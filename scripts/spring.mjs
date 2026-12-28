@@ -1,3 +1,4 @@
+import { mayWeeks } from "./may.mjs";
 import { springView } from "../public/assets/spring.mjs";
 import { monthNames, format } from "../public/assets/weather-match.mjs";
 
@@ -18,7 +19,7 @@ export function springPanel(month,place,options,adjacent) {
     <header><p class="eyebrow">Maaliskuusta kesäkuuhun · Manner-Espanja</p>
       <h2 id="mw-title">${title}</h2><p>${lead}</p>
     </header>
-    <div class="sp-controls" hidden>
+    ${month===5?mayWeeks:""}<div class="sp-controls" hidden>
       <label for="mw-place">Kohde<select id="mw-place">${options}</select></label>
       <label for="spring-day">Päivän ylin vähintään<select id="spring-day">${opts([18,20,22,24,26,28,30],22)}</select></label>
       <label for="mw-limit">Merivesi vähintään<select id="mw-limit">${opts([16,18,20,22,24,26],20)}</select></label>
@@ -60,7 +61,10 @@ ${adjacent}
     <div class="sp-pool" id="lammitetty-allas">
       <h3>Paljonko lämmitetystä altaasta kannattaa maksaa?</h3>
       <p>Jos majoitusten hintaero on 90 € ja uit kolmena päivänä, maksat altaasta 30 € uintipäivältä. Vertaa samaa huonetyyppiä, aterioita ja peruutusehtoja. Lisää hintaan mahdollinen allasmaksu.</p>
-      <details><summary>Laske hintaero ja kysy hotellilta espanjaksi</summary>
+      ${month===5?`<details><summary>Kaksi hotellia, joissa on lämmitetty allas</summary>
+        <p><a href="https://www.servigroup.com/es/hotel-la-zenia-orihuela-costa/wellness/">La Zenia</a> sijaitsee Torreviejan eteläpuolella Orihuela Costassa ja <a href="https://www.servigroup.com/es/hotel-diplomatic-benidorm/wellness/">Diplomatic</a> Benidormissa. Molemmissa lämmitetty allas kuuluu maksulliseen kylpylään. Alle 13-vuotiaat eivät pääse kylpylään. Tarkista nuorten saattajasäännöt hotellilta.</p>
+        <p>Hotellit tarjoavat omilla sivuillaan vähintään kolmen yön varaukseen yhden maksuttoman käynnin henkeä kohti. Varmista toukokuun aukiolo, ehdot ja lisäkäyntien hinnat ennen varausta.</p>
+      </details>`:""}<details><summary>Laske hintaero ja kysy hotellilta espanjaksi</summary>
         <form class="sp-cost" hidden autocomplete="off">
           <label for="sp-basic">Ilman allasta (€)<input type="text" inputmode="decimal" id="sp-basic" maxlength="10" placeholder="Koko majoitus"></label>
           <label for="sp-heated">Lämmitetty allas (€)<input type="text" inputmode="decimal" id="sp-heated" maxlength="10" placeholder="Koko majoitus"></label>
@@ -72,6 +76,6 @@ ${adjacent}
       </details>
       <a class="sp-price" href="#viikon-hinta">Katso viikon hinta kahdelle ${city} →</a>
     </div>
-    <script type="module" src="/assets/spring.mjs"></script>
+    <script type="module" src="/assets/spring.mjs"></script>${month===5?'<script type="module" src="/assets/may.mjs"></script>':""}
   </section>`;
 }

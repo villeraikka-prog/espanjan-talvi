@@ -49,7 +49,7 @@ export const seasonDescriptions={
   2:"Espanja helmikuussa – missä on lämpimintä? Vertaa Málagan ja Teneriffan säätä, tarkista Fuengirolan lämmitetyt altaat ja laske hiihtoloman hinta.",
   3:"Murciassa ja Huelvassa maaliskuun päivät yltävät keskimäärin 20 asteeseen. Vertaa rannikon säätä ja katso, mitä viikko Alicantessa maksaisi.",
   4:"Huhtikuussa Málagan seudulla on päivisin noin 21 °C, meressä 16 °C. Vertaa kevään uintikelejä ja laske, mitä viikko Fuengirolassa maksaisi kahdelle.",
-  5:"Millainen on Espanjan sää toukokuussa? Torreviejassa päivän ylin on noin 24 °C ja merivesi 18 °C. Vertaa rantoja ja laske viikon hinta kahdelle.",
+  5:"Torreviejassa päivän ylin on toukokuussa noin 24 °C ja meri 18 °C. Vertaa kuun alkua ja loppua sekä Alicanten ja Málagan rantoja. Milloin kannattaa uida?",
   6:"Alicanten edustalla meri on kesäkuussa keskimäärin 21,8 °C ja Málagan edustalla 19,8 °C. Vertaa rantoja ja laske viikon hinta Benidormissa.",
   9:"Missä Manner-Espanjan rannoilla meri on syyskuussa lämpimin? Vertaa päivälämpöä, öitä ja sadetta ja katso, miten sää muuttuu lokakuussa."
 };

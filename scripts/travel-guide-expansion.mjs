@@ -1,3 +1,4 @@
+import { beach } from "./may.mjs";
 import { alc_laukut } from "./travelpayouts-links.mjs";
 import { economyBookingsLink } from "./economybookings-link.mjs";
 import { renderInterhomeLink } from "./interhome-links.mjs";
@@ -164,13 +165,14 @@ export const seasonalTravelArticles = [
   {
     slug: "espanja-toukokuussa",
     title: "Espanja toukokuussa",
-    pageTitle: "Espanja toukokuussa – sää, merivesi ja Torreviejan rannat",
+    pageTitle: "Espanja toukokuussa – sää, merivesi ja rantakauden alku",
     description: "Torreviejassa päivän ylin on toukokuussa noin 24 °C ja merivesi 18 °C. Vertaa Alicanten, Málagan ja Valencian säätä ja katso, mitä kesäkuussa muuttuu.",
     topic: "Matka-aika",
-    lede: "Torreviejassa päivän ylin on toukokuussa keskimäärin 23,8 °C ja merivesi 18,3 °C. Jos nautit rantapäivästä myös ilman pitkiä uintiretkiä, toukokuu sopii hyvin. Kesäkuussa meri on jo runsaat kolme astetta lämpimämpi.",
+    lede: "Torreviejassa päivän ylin on toukokuussa keskimäärin 23,8 °C ja merivesi 18,3 °C. Rantakävelyyn ja kaupunkilomaan sopii jo alkukuu. Auringonottoon valitsisin loppukuun. Jos haluat uida pitkään, kesäkuussa meri on keskimäärin 3,3 astetta lämpimämpi.",
     jumps: [
       ["toukokuu-saataulukko", "Vertaa toukokuun säätä"],
       ["torrevieja-toukokuussa", "Torrevieja toukokuussa"],
+      ["rantakausi", "Toukokuun alku vai loppu?"],
       ["matka-aika", "Touko- vai kesäkuu?"],
     ],
     quickGuide: {
@@ -184,23 +186,23 @@ export const seasonalTravelArticles = [
         id: "torrevieja-toukokuussa",
         heading: "Torrevieja toukokuussa: sää ja merivesi",
         html: `<p>Torreviejan seudulla päivän ylin on keskimäärin <strong>23,8 °C</strong>, yön alin <strong>13,9 °C</strong> ja merivesi noin <strong>18 °C</strong>. Sadetta kertyy toukokuussa keskimäärin 28 mm. Ilman lämpötila ja sademäärä mitataan <a href="https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=8019">Alicante–Elchen lentoasemalla</a>, joten luvut kuvaavat seudun säätä. Katso oman rantapäiväsi olot <a href="https://www.aemet.es/es/eltiempo/prediccion/playas">AEMETin rantaennusteesta</a>.</p>
-        <p>Valitse <strong>Playa del Cura</strong>, jos haluat kävellä rannalta keskustaan illalliselle. <strong>La Mata</strong> sopii pitkään rantakävelyyn. Tuuliselle päivälle käy esimerkiksi <a href="https://turismo.torrevieja.es/es/poi/museo-del-mar-y-la-sal">meri- ja suolamuseo</a>. <a href="/artikkelit/torrevieja-majoitusalueet/">Vertaa Torreviejan majoitusalueita kartalla</a>.</p>
+        <p>Tuuliselle päivälle käy esimerkiksi <a href="https://turismo.torrevieja.es/es/poi/museo-del-mar-y-la-sal">meri- ja suolamuseo</a>. <a href="/artikkelit/torrevieja-majoitusalueet/">Vertaa Torreviejan majoitusalueita kartalla</a>.</p>
         <p><a class="profile-link" href="/kohteet/torrevieja/?kuukausi=5&amp;vertaa=9#kuukausivertailu">Vertaa Torreviejan touko- ja syyskuuta</a></p>`,
       },
       {
         id: "kaupunkiloma",
         heading: "Minne Espanjaan toukokuussa?",
         html: `<ul class="may-trip-choices">
-          <li><strong>Alicante, kun haluat kaupungin ja rannan samalle päivälle.</strong> Majoitu keskustaan, niin pääset vanhastakaupungista kävellen Postiguetille. <a href="/artikkelit/alicante-ilman-autoa/">Suunnittele Alicanten loma ilman autoa</a>.</li>
-          <li><strong>Málaga, kun haluat retkipäivän junalla.</strong> Pidä tukikohta keskustassa, jos haluat yhdistää museot ja retken Fuengirolaan. <a href="/artikkelit/aurinkorannikko-ilman-autoa/#c1">Katso C1-junan asemat</a>.</li>
-          <li><strong>Valencia, kun ranta on yksi osa lomaa.</strong> Varaa aikaa Turian puistoon ja pidä rantapäivä joustavana. <a href="/kohteet/valencia/#majoitusalueet">Vertaa Valencian majoitusalueita</a>.</li>
+          ${beach("torrevieja", 'Jos haluat viettää päivän hiekalla, suuntaa La Mataan. Tuulisena päivänä valitse Playa del Cura ja kävele rantakadulta <a href="/kohteet/torrevieja/">Torreviejan keskustaan</a> lounaalle.')}
+          ${beach("alicante", 'Aloita päivä vanhassakaupungissa ja kävele lounaan jälkeen <a href="https://alicanteturismo.com/playas/playa-del-postiguet/">Postiguetin rannalle</a>. Jos tuulee, jatka satamaan. Katso <a href="/artikkelit/alicante-ilman-autoa/">Alicanten reitit ilman autoa</a>.')}
+          ${beach("malaga", 'Aurinkorannikolla voit yhdistää <a href="/kohteet/malaga/#linnoitukset">Alcazaban</a> ja La Malaguetan rannan samaan päivään. Jos meri tuntuu kylmältä, kävele sataman kautta keskustan museoihin. Fuengirolaan pääset <a href="/artikkelit/aurinkorannikko-ilman-autoa/#c1">C1-junalla</a>.')}
         </ul>
         <p>Jos punnitset Alicanten kaupunkilomaa ja Torreviejan rantapäiviä, <a href="/alicante-vai-torrevieja/">vertaa rantoja ja liikkumista samassa oppaassa</a>.</p>`,
       },
       {
         id: "ranta-ja-merivesi",
         heading: "Voiko Espanjassa uida toukokuussa?",
-        html: `<p>Voi, jos noin 18-asteinen vesi tuntuu sinusta sopivalta. Alicantessa meriveden keskiarvo on 18,4 °C ja Málagassa 17,6 °C. Tuuli voi vaikuttaa rantapäivään enemmän kuin vajaan asteen ero vedessä. Jos haluat uida joka päivä, <a href="#lammitetty-allas">kysy hotellilta altaan lämmityksestä</a> tai <a href="/artikkelit/espanja-syyskuussa/#syyskuu-saataulukko">vertaa samoja kohteita syyskuussa</a>.</p>`,
+        html: `<p>Voi, jos noin 18-asteinen vesi tuntuu sinusta sopivalta. Alicantessa meriveden keskiarvo on 18,4 °C ja Málagassa 17,6 °C. Tuuli voi vaikuttaa rantapäivään enemmän kuin vajaan asteen ero vedessä. Jos haluat uida joka päivä, <a href="#lammitetty-allas">kysy hotellilta altaan lämmityksestä</a> tai <a href="/artikkelit/espanja-kesakuussa/#matka-aika">vertaa kesäkuun uimakohteita</a>. Jos lomasi voi odottaa syksyyn, katso myös <a href="/artikkelit/espanja-syyskuussa/#syyskuu-saataulukko">syyskuun merilämpötilat</a>.</p>`,
       },
       {
         id: "viikonloppu",
@@ -238,7 +240,7 @@ export const seasonalTravelArticles = [
       {
         id: "helteet", heading: "Minne jos helle väsyttää?",
         html: `<p><a href="/kohteet/cadiz/?kuukausi=6">Cádizissa</a> päivän ylin on keskimäärin 25,3 °C. Sisämaassa <a href="/kohteet/murcia/?kuukausi=6">Murciassa</a> vastaava luku on 31 °C. Jos helle väsyttää, lähde <a href="/kohteet/cadiz/#cadiz-paivassa">Cádizissa rannan suuntaan</a>. <a href="/kohteet/murcia/#murcia-paivassa">Murcian vanhankaupungin kierros</a> kannattaa aloittaa aamulla.</p>
-        <p>Málagassa käy Alcazabassa aamulla ja jätä museot iltapäivään. Tarkista <a href="/kohteet/malaga/#linnoitukset">linnoitusten reitit ja liput</a>. Jos voit matkustaa jo <a href="/artikkelit/espanja-toukokuussa/">toukokuussa</a>, päivät ovat keskimäärin lähes neljä astetta viileämpiä.</p>`
+        <p>Málagassa käy Alcazabassa aamulla ja jätä museot iltapäivään. Tarkista <a href="/kohteet/malaga/#linnoitukset">linnoitusten reitit ja liput</a>. Toukokuussa päivät ovat keskimäärin lähes neljä astetta viileämpiä. <a href="/artikkelit/espanja-toukokuussa/#rantakausi">Vertaa toukokuun alkua ja loppua</a>.</p>`
       },
     ],
   },
