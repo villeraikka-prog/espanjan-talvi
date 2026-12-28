@@ -83,12 +83,12 @@ export default {
     "Kiwitaxi"
   ],
   "/kohteet/san-pedro-del-pinatar/": [
-    "Kiwitaxi",
-    "Expedia"
+    "Expedia",
+    "Kiwitaxi"
   ],
   "/kohteet/la-manga-del-mar-menor/": [
-    "Kiwitaxi",
-    "Expedia"
+    "Expedia",
+    "Kiwitaxi"
   ],
   "/kohteet/puerto-de-mazarron/": [
     "Expedia",
@@ -438,11 +438,14 @@ export const events = {
   "/kohteet/cartagena/|Tiqets|cartagena_teatteri": ["nähtävyys","Milloin museot ovat auki?"],
   "/kohteet/cartagena/|Radical Storage|eo_b_cartagena_car": ["laukkusäilytys","Satamakävely ennen junaa"],
   "/kohteet/los-alcazares/|Expedia|eo-los": ["hotelli","Río Nalón"],
-  "/kohteet/los-alcazares/|Kiwitaxi|eo_los_alcazares": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
-  "/kohteet/san-pedro-del-pinatar/|Kiwitaxi|eo_san_pedro_del_pinatar": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
+  "/kohteet/los-alcazares/|Kiwitaxi|eo_los_alcazares": ["kenttäkyyti","Alicanten lentoasemalta ja takaisin"],
+  "/kohteet/los-alcazares/|Kiwitaxi|eo_los_back_alc": ["kenttäkyyti","Alicanten lentoasemalta ja takaisin"],
   "/kohteet/san-pedro-del-pinatar/|Expedia|eo-pinatar": ["hotelli","Las Salinasin suunta"],
-  "/kohteet/la-manga-del-mar-menor/|Kiwitaxi|eo_la_manga": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
+  "/kohteet/san-pedro-del-pinatar/|Kiwitaxi|eo_san_pedro_del_pinatar": ["kenttäkyyti","Alicanten lentoasemalta ja takaisin"],
+  "/kohteet/san-pedro-del-pinatar/|Kiwitaxi|eo_pinatar_back_alc": ["kenttäkyyti","Alicanten lentoasemalta ja takaisin"],
   "/kohteet/la-manga-del-mar-menor/|Expedia|eo-manga": ["hotelli","3 Tomás Maestren satama ↗"],
+  "/kohteet/la-manga-del-mar-menor/|Kiwitaxi|eo_la_manga": ["kenttäkyyti","Alicanten lentoasemalta ja takaisin"],
+  "/kohteet/la-manga-del-mar-menor/|Kiwitaxi|eo_manga_back_alc": ["kenttäkyyti","Alicanten lentoasemalta ja takaisin"],
   "/kohteet/puerto-de-mazarron/|Expedia|eo-puerto": ["hotelli","El Rihuete"],
   "/kohteet/puerto-de-mazarron/|Kiwitaxi|eo_c_puertodemazarron_maz": ["kenttäkyyti","Varmista lähtöpaikka paluupäiväksi"],
   "/kohteet/aguilas/|Expedia|eo-aguilas": ["hotelli","La Colonia"],

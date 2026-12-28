@@ -8,13 +8,13 @@ import { winterLodging } from "./lei-neighborhoods.mjs";
 export const marMenorPairRoute = "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/#valitse-tukikohta";
 export const marMenorStayProfiles = {
   "los-alcazares": {
-    title: "Los Alcázares lomakohteena – rannat ja kartta",
-    description: "Millainen lomakohde Los Alcázares on? Katso rannat kartalla, vertaa vanhaa keskustaa ja Los Narejosia ja selvitä, missä pärjäät ilman autoa.",
+    title: "Los Alcázares – Mar Menorin rannat kartalla",
+    description: "Vanha keskusta vai Los Narejos? Vertaa Los Alcázaresin rantoja, katso kävelymatkat bussipysäkeille ja tarkista uimaveden laatu ennen lomaa.",
     introduction: "Valitse Los Alcázaresin vanha keskusta, jos haluat Manzanaresin rannalle ja kaupungintalon bussipysäkille kävellen. Los Narejos sopii, jos vietät päiväsi pohjoisemmalla rannalla ja iltasi Río Nalónin ravintoloissa.",
   },
   "san-pedro-del-pinatar": {
-    title: "San Pedro del Pinatar – Lo Pagánin mutakylvyt ja rannat",
-    description: "Mistä Lo Pagánin mutakylvyille pääsee? Katso reitti satamasta myllyille, etsi suola-altaat kartalta ja suunnittele bussiretki Torreviejasta.",
+    title: "San Pedro del Pinatar – Lo Pagán kartalla ja mutakylvyt",
+    description: "Katso Lo Pagánin reitti La Punticasta mutakylvyille ja myllyille. Löydä suola-altaat, Mar Menorin rannat ja bussiyhteydet Torreviejasta.",
     introduction: "Lo Pagánin rantakatu vie satamasta mutakylvyille. Sieltä voit jatkaa kävellen kahden vanhan myllyn välistä reittiä Mar Menorin rannalla. Jos haluat nähdä flamingoja, suuntaa Las Salinasin suola-altaille. Keskusta on kätevin tukikohta bussiretkiin.",
   },
 };
@@ -106,8 +106,8 @@ export const pairs = [
       ["san-pedro-del-pinatar","San Pedro del Pinatar: rantaa ja luontoretkiä","Lo Pagánista kävelet Villananitosin rannalle. Las Salinasin luontokeskukseen ja Torre Derribadan rannalle kannattaa tehdä erilliset retket. Jos käyt usein keskustan kaupoissa tai lähdet retkille linja-autoasemalta, katso asuntoja myös keskustasta.","lo-pagan-satama","Lo Pagánin satama"],
     ],
     question:"Mitä pysäkkiä kannattaa etsiä?",
-    story:"Los Alcázaresissa kaupungintalon pysäkki palvelee keskustaa. Los Narejosin suunnalla etsi Avenida de Cartagena. San Pedron linja-autoasema on sisämaassa, ja rannalle tähtäävän kannattaa etsiä vuoroa Lo Pagániin.",
-    tip:'Jos haluat kävellä samana päivänä laguunilta Välimeren rantaan, <a href="/kohteet/la-manga-del-mar-menor/#mar-menor">vertaa myös La Mangan rantoja</a>. Jos suunnittelet retkeä Cartagenaan, tarkista myös kävelymatka majapaikasta linjan 47 pysäkille.',
+    story:"Los Alcázaresin Ayuntamiento-pysäkiltä on noin 500 metriä Manzanaresin rantaan. Lo Pagánin Feria-pysäkiltä on noin 400 metriä Villananitosin rantaan. San Pedro del Pinatarin linja-autoasema on kauempana sisämaassa.",
+    tip:'Jos haluat kävellä samana päivänä laguunilta Välimeren rantaan, <a href="/kohteet/la-manga-del-mar-menor/#mar-menor-kartta">katso La Mangan kolmen kilometrin kierros kartalta</a>. Jos suunnittelet retkeä Cartagenaan, tarkista myös kävelymatka majapaikasta linjan 47 pysäkille.',
     note:"Kummankin ilman lämpötila tulee Murcian asemalta sisämaasta. Meriveden lämpötila on Välimeren puolelta. Se ei kuvaa matalan Mar Menorin uintivettä.",
     route:["costa-calida-ilman-autoa/#kartta-san-pedro-del-pinatar-las-salinas","Etsi luontokeskus ja rannat kartalta"],related:"costa-blanca-vai-costa-calida",
   },
@@ -295,7 +295,7 @@ export function lodging(id, escape) {
       const route = marMenorWalks[ref];
       const walks = route ? `<ul class="mar-menor-walks" aria-label="Kävelyreitit"><li><span>Lähtöpaikka: ${escape(route.origin.split(",")[0])}</span></li>${route.stops.map(([label, place])=>`<li><a href="${escape(walk(route.origin, place))}">${escape(label)}</a></li>`).join("")}</ul>` : "";
       return `<article id="alue-${index+1}"><h3>${title}</h3><p>${copy}</p>${walks || areaWalks(id,index)}<a href="${escape(href)}" aria-label="${title} · ${local ? "näytä kartalla" : "alueen matkailutiedot"}">${local ? "Näytä kartalla →" : "Alueen matkailutiedot ↗"}</a></article>`;
-    }).join("")}</div>${hotelChoice(id)}${marMenor ? `${waterGuide(id)}<p class="small-note">Tarkista vielä oman matkapäiväsi bussivuorot ja kaupan aukioloajat.</p><p><a class="choice-link winter-base-link" href="${marMenorPairRoute}">Vertaa Los Alcázaresia ja San Pedro del Pinataria</a></p><p><a href="/kohteet/la-manga-del-mar-menor/#mar-menor">La Manga – Mar Menorin ja Välimeren rannat kartalla</a></p>` : ""}</section>`;
+    }).join("")}</div>${hotelChoice(id)}${marMenor ? `${waterGuide(id)}<p class="small-note">Tarkista vielä oman matkapäiväsi bussivuorot ja kaupan aukioloajat.</p><p><a class="choice-link winter-base-link" href="${marMenorPairRoute}">Vertaa Los Alcázaresia ja San Pedro del Pinataria</a></p><p><a href="/kohteet/la-manga-del-mar-menor/#la-manga-kartta">La Mangan majoitusalueet kartalla</a></p>` : ""}</section>`;
 }
 
 export const months = [

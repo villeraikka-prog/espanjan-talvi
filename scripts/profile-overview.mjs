@@ -26,9 +26,9 @@ const rides = {
 };
 
 export const leads = {
-  "los-alcazares":"Los Alcázares sopii rauhalliseen rantalomaan ja pitkiin kävelyihin Mar Menorin rannalla. Vanhassa keskustassa olet lähellä Manzanaresin rantaa, Los Narejosissa Río Nalónin ravintoloita.",
-  "san-pedro-del-pinatar":"San Pedro del Pinatarin mutakylvyt löydät Lo Pagánista. Kävele satamasta rantaa pitkin kohti myllyjä. Jos haluat nähdä flamingoja, jatka Las Salinasin suola-altaille.",
-  "la-manga-del-mar-menor":"Mar Menor on laguuni, jonka La Mangan kapea hiekkakannas erottaa Välimerestä. Plaza Bohemian kohdalla voit kävellä rannalta toiselle ja uida samana päivänä molemmilla puolilla.",
+  "los-alcazares":"Los Alcázares on Mar Menorin länsirannalla. Vanhassa keskustassa bussipysäkiltä on puoli kilometriä Manzanaresin rantaan. Jos haluat yöpyä lähellä Río Nalónin ravintoloita, valitse Los Narejos.",
+  "san-pedro-del-pinatar":"San Pedro del Pinatarin keskusta on sisämaassa. Rannalle ja mutakylvyille pääset helpoimmin Lo Pagánista Mar Menorin pohjoisrannalta. Kävele satamasta Villananitosin rantaa pitkin Quintínin myllylle.",
+  "la-manga-del-mar-menor":"Mar Menor on suolainen laguuni Murcian alueella Kaakkois-Espanjassa. La Manga on kapea hiekkakannas laguunin ja Välimeren välissä. Jos haluat kävellä saman päivän aikana kummallekin rannalle, aloita Plaza Bohemialta.",
   cartagena:"Kahdessa tunnissa ehdit satamasta Calle Mayorin lasiparvekkeiden alle ja takaisin. Jos haluat nähdä myös roomalaisen teatterin, varaa kierrokseen vähintään kolme tuntia.",
   almeria:"Katedraalin lähellä asut vanhankaupungin kujien ja kauppahallin tuntumassa. Jos aloitat päiväsi mieluummin rantakävelyllä, katso El Zapillon asuntoja.",
   almerimar:"Almerimarin venesataman länsipuolella Ponienten ranta jatkuu dyyneille. Idässä Levanten rantakatu sopii pitkälle aamulenkille.",
@@ -49,7 +49,7 @@ export function overview(record, map, assessments, first) {
   if(!airport)throw new Error(name);
   const rating=k=>assessments.find(a=>a.categoryId===k).score.toLocaleString("fi-FI");
   const visit=visits[id]||id+"-highlights-title";
-  const chart=["almeria","almerimar"].includes(id)?"#aluekartta":id==="javea-xabia"?"#javea-kartta":["murcia","cadiz"].includes(id)?"#kaupunkikartta":id==="los-alcazares"?"#rannat-kartalla":id==="fuengirola"?"#fuengirola-kartta":map||"/kohteet/#kartta";
+  const chart=id==="la-manga-del-mar-menor"?"#mar-menor-kartta":id==="san-pedro-del-pinatar"?"#nahtavyydet":["almeria","almerimar"].includes(id)?"#aluekartta":id==="javea-xabia"?"#javea-kartta":["murcia","cadiz"].includes(id)?"#kaupunkikartta":id==="los-alcazares"?"#rannat-kartalla":id==="fuengirola"?"#fuengirola-kartta":map||"/kohteet/#kartta";
   if (!rides[id]) throw new Error("Missing local travel note for " + id);
   const lagoon = ["los-alcazares","san-pedro-del-pinatar","la-manga-del-mar-menor"].includes(id);
   return `<div class="month-strip">

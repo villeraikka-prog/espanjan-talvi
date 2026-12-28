@@ -2291,8 +2291,16 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
   assert.match(swimStart(town("malaga"),24),/ei yllä/);
   assert.equal(pairs.length,7);
   const mangaPage = staticHtml("/kohteet/la-manga-del-mar-menor/");
-  assert.equal(mangaPage.match(/data-lm-point/g)?.length, 4);
-  for (const [beach, municipality] of [["CALA DEL PINO",30016],["GALUA",30016],["MISTRAL",30035],["EL ESTACIO",30035]]) {
+  assert.equal(mangaPage.match(/data-lm-point/g)?.length, 10);
+  assert.equal(mangaPage.match(/data-metres="/g)?.length, 5);
+  for (const id of ["los-alcazares","san-pedro-del-pinatar"]) {
+    assert.equal(staticHtml("/kohteet/"+id+"/").match(/data-lm-point/g)?.length,3);
+  }
+  for (const [beach, municipality] of [
+    ["CALA DEL PINO",30016],["GALUA",30016],["MISTRAL",30035],["EL ESTACIO",30035],
+    ["PASEO DE MANZANARES",30902],["LAS PALMERAS",30902],["LOS NAREJOS",30902],
+    ["VILLANANITOS",30036],["LA PUNTICA",30036],["TORRE DERRIBADA",30036]
+  ]) {
     assert.ok(mangaPage.includes(`PLAYA ${beach}</strong><br><a class="lm-nayade"`) &&
       mangaPage.split(`PLAYA ${beach}</strong>`)[1].split("</p>")[0].includes("codMunicipio="+municipality), beach);
   }

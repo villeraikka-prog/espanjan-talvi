@@ -1,0 +1,164 @@
+"""Mar Menor regression. No real partner navigation or production events."""
+from pathlib import Path
+from urllib.parse import urlsplit
+from playwright.sync_api import sync_playwright
+import mimetypes,sys
+
+root=Path(__file__).resolve().parents[1]/"public"
+base="https://espanjaopas.fi"
+live="--live" in sys.argv
+webkit="--webkit" in sys.argv
+
+errors=[];hits=[];seen=[];cache={}
+def handle(route):
+    req=route.request
+    if '/mittaus/' in req.url:
+        assert req.method=='POST' and 'referer' not in req.headers
+        (hits if req.url.endswith('linkki') else seen).append(req.post_data)
+        return route.fulfill(status=204)
+    if not req.url.startswith(base+'/') or '/cdn-cgi/' in req.url:return route.abort()
+    if live:return route.continue_()
+    resource=urlsplit(req.url).path
+    if resource not in cache:
+        f=(root/resource.strip('/')).resolve()
+        if f.is_dir():f=f/'index.html'
+        assert root in f.parents and f.is_file(),f
+        typ='application/javascript' if f.suffix in ('.js','.mjs') else mimetypes.guess_type(f.name)[0]
+        cache[resource]=(f.read_bytes(),typ or 'application/octet-stream')
+    data,typ=cache[resource]
+    return route.fulfill(body=data,content_type=typ)
+
+def context(br,js=True):
+    c=br.new_context(has_touch=True,is_mobile=webkit,java_script_enabled=js,reduced_motion='reduce',viewport={'width':390,'height':844})
+    c.route('**/*',handle)
+    p=c.new_page()
+    p.set_default_timeout(35000)
+    p.set_default_navigation_timeout(85000)
+    p.on('pageerror',lambda e: errors.append(str(e)))
+    p.on('response',lambda r: errors.append((r.status,r.url)) if r.status>=400 else None)
+    return c,p
+
+
+manga,los,pinatar,pair=["/kohteet/la-manga-del-mar-menor/","/kohteet/los-alcazares/","/kohteet/san-pedro-del-pinatar/","/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/"]
+
+def layout(p):
+    for w in [320,360,390,430,768,1024,1440]:
+        p.set_viewport_size(dict(width=w,height=880))
+        bad=p.evaluate("""()=>{
+          const bad=[];
+          if(document.documentElement.scrollWidth>innerWidth)bad.push('page');
+          for(const map of document.querySelectorAll('.mm-map,.lm-map,.lagoon-guide figure>div,.pinatar-map')){
+            const boxes=[];
+            const r=map.getBoundingClientRect();
+            for(const a of map.querySelectorAll('a')){
+              const b=a.getBoundingClientRect();
+              if(b.width<43.9||b.height<43.9||b.left<r.left-.5||b.right>r.right+.5||b.top<r.top-.5||b.bottom>r.bottom+.5||
+                boxes.some(t=>t.right>b.left&&t.left<b.right&&t.bottom>b.top&&t.top<b.bottom))
+                bad.push([a.hash,b.width,b.height,b.left-r.left,b.top-r.top]);
+              boxes.push(b)
+            }
+          }
+          for(const e of document.querySelectorAll('.mm-card,.mm-route,.lm-check,.lm-check select,.mm select,[rel~=sponsored]')){
+            if(e.clientWidth&&e.scrollWidth>e.clientWidth+1)bad.push([e.className,e.textContent.slice(0,40)])
+          }
+          return bad
+        }""")
+        assert not bad,(p.url,w,bad)
+    p.set_viewport_size(dict(width=390,height=844))
+
+def run(br):
+    c,p=context(br,False)
+    p.goto(base+manga)
+    assert p.locator('.mm-card article:visible').count()==5
+    assert p.locator('[data-lm-point]:visible').count()==10
+    assert p.locator('#mm-pace').is_hidden() and p.locator('#lm-beach').is_hidden()
+    c.close()
+    c,p=context(br)
+    L=p.locator
+    def tap(s):
+        a=L(s)
+        a.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+        a.tap(timeout=7500)
+    p.goto(base+manga+"#mar-menor-kartta")
+    # Wait for the shared navigation's dynamic import before navigating away.
+    L('.trip-tools').wait_for(state="attached")
+    L("#mm-pace").wait_for()
+    layout(p)
+    tap('.mm-map [href="#ranta-maestre"]')
+    tap('.mm-return')
+    assert p.url.endswith('#mar-menor-kartta')
+    for key,mins,beach in [('maestre',21,'mistral'),('los-alcazares',7,'manzanares'),
+                            ('narejos',15,'narejos'),('lo-pagan',6,'villananitos'),('bohemia',45,'cala-del-pino')]:
+        tap('.mm-map [href="#ranta-'+key+'"]')
+        assert p.url.endswith('#ranta-'+key)
+        card=L('.mm-card article:visible')
+        assert card.get_attribute("id")=="ranta-"+key
+        assert str(mins)+" min" in card.locator('[data-mm-time]').inner_text()
+        assert 'travelmode=walking' in card.locator('.mm-route a').get_attribute('href')
+        tap('#ranta-'+key+' .mm-next a:first-child')
+        L('#vesi-'+beach).wait_for(state='visible',timeout=6500)
+        assert p.url.endswith('#vesi-'+beach)
+    for speed,mins in [('3','60'),('5','36')]:
+        L('#mm-pace').select_option(speed)
+        assert mins+" min" in L('#ranta-bohemia [data-mm-time]').inner_text()
+    p.goto(base+manga+'#ranta-maestre')
+    L('#ranta-maestre').wait_for()
+    tap('#ranta-maestre .mm-next a:last-child')
+    L('#lm-puerto-tomas-maestre').wait_for()
+    for i,slug in enumerate([manga,los,pinatar,pair]):
+        p.goto(base+slug)
+        L('.trip-tools').wait_for(state="attached")
+        assert L('link[rel=canonical]').get_attribute('href')==base+slug
+        assert L('h1').count()==1
+        if slug==pair:
+            layout(p)
+            tap('main a[href$="#mar-menor-kartta"]')
+            L('#mar-menor-kartta').wait_for()
+            L('.trip-tools').wait_for(state="attached")
+            break
+        L('#lm-beach').wait_for()
+        layout(p)
+        codes=[30016,30016,30035,30035,30902,30902,30902,30036,30036,30036]
+        chosen=codes if not i else codes[4:7] if i==1 else codes[7:]
+        assert L('#lm-beach option').count()==len(chosen)
+        for n,code in enumerate(chosen):
+            L('#lm-beach').select_option(index=n)
+            point=L('[data-lm-point]:visible')
+            assert point.count()==1 and p.url.endswith('#'+point.get_attribute("id"))
+            assert point.locator('.lm-nayade').get_attribute("href").endswith("="+str(code))
+        p.reload()
+        L('.trip-tools').wait_for(state="attached")
+        L('#lm-beach').wait_for()
+        assert L('#lm-beach').input_value()==str(len(chosen)-1)
+        assert L('[data-lm-point]:visible').count()==1
+        if slug==pinatar:
+            tap('.pinatar-map a[href="#myllyt"]')
+            assert p.url.endswith('#myllyt')
+        if slug==los:
+            tap('.lagoon-guide figure a[href="#alue-2"]')
+            L('#alue-2').wait_for()
+        p.evaluate("""window.addEventListener('click',e=>{if(e.target.closest('[rel~=sponsored]'))e.preventDefault()})""")
+        ads=L('[rel~=sponsored]')
+        assert ads.count()==3
+        assert ads.filter(has_text='Kiwitaxi').count()==2
+        hits.clear()
+        for a in ads.all():
+            assert 'Mainoslinkki' in a.inner_text()
+            a.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+            p.wait_for_timeout(1750)
+            a.tap(timeout=6000)
+        p.wait_for_timeout(400)
+        assert len(set(hits))==3 and set(hits)<=set(seen),(hits,seen)
+        if i:
+            tap('.lm-water a[href*="#ranta-"]')
+            L('#ranta-'+('los-alcazares' if i==1 else 'lo-pagan')).wait_for()
+            L('.trip-tools').wait_for(state="attached")
+    assert not errors,errors
+    c.close()
+    print("PASS: 4 pages, 7 widths, map taps, 5 walks, pace, 16 beach choices, deep links, 9 partner placements, no JS")
+
+with sync_playwright() as pw:
+    print("Testing", "live" if live else "local", "WebKit" if webkit else "Chromium" if "--chrome" in sys.argv else "Firefox",flush=True)
+    b=pw.chromium.launch(channel="msedge",headless=True) if "--chrome" in sys.argv else (pw.webkit if webkit else pw.firefox).launch(headless=True)
+    try: run(b)
+    finally:b.close()

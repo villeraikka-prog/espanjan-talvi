@@ -1,5 +1,8 @@
 // Travelpayouts · EspanjaOpas · yksi sub_id sijoitusta kohti.
 export const links = {
+  "eo_manga_back_alc": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_manga_back_alc&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Fla-manga-alicante-airport",
+  "eo_los_back_alc": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_los_back_alc&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Flos-alcazares-alicante-airport",
+  "eo_pinatar_back_alc": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_pinatar_back_alc&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Fsan-pedro-del-pinatar-alicante-airport",
   "eo_javea_vlc": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_javea_vlc&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Fvalencia-airport-javea",
   "eo_javea_vlccar": "https://tp.media/r?campaign_id=10&marker=770258&p=2018&sub_id=eo_javea_vlccar&trs=617588&u=https%3A%2F%2Fwww.economybookings.com%2Fcar-rental%2Feurope%2Fspain-mainland%2Fvalencia%2Fvlc",
   "eo_javea_alccar": "https://tp.media/r?campaign_id=10&marker=770258&p=2018&sub_id=eo_javea_alccar&trs=617588&u=https%3A%2F%2Fwww.economybookings.com%2Fcar-rental%2Feurope%2Fspain-mainland%2Falicante%2Falc",

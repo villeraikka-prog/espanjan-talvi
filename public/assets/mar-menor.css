@@ -1,0 +1,62 @@
+/* Maps and beach search are readable before enhancement and without scripts. */
+.mm,.mm-grid,.mm article[id],.lm-water,[data-lm-point] {scroll-margin-top:6rem}
+.mm [hidden],.lm-check [hidden] {display:none!important}
+.mm {margin:2rem 0;line-height:1.55}
+.mm h2 {margin:0 0 .75rem;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15}
+.mm p {margin:0 0 1rem;max-width:76ch}
+.mm-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(1rem,3vw,2rem)}
+.mm figure {margin:0;min-width:0}
+.mm-map {isolation:isolate;position:relative;display:block;width:100%;aspect-ratio:1;container-type:inline-size;border-radius:1rem;background:#b2d8e6}
+.mm-map>img,.mm-map>svg,.pinatar .pinatar-map svg,.pinatar-map img {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:inherit}
+.mm-map svg,.pinatar .pinatar-map svg {z-index:0}
+.mm-map path,.pinatar-map path {fill:none;stroke:#0c4642;stroke-width:6}
+.mm-map circle,.pinatar-map circle {stroke:white;stroke-width:6;fill:#0c4642}
+.mm-map>a,.mm-map>span {position:absolute;transform:translate(-50%,-50%);white-space:nowrap;z-index:1}
+.mm-map>span {font:italic 600 clamp(.77rem,4cqw,1.35rem) Georgia,serif;color:#124c60;top:53%;left:44%;text-shadow:0 1px 3px white}
+.mm-map>span+span {left:83%;top:56%}
+.mm-map>a {top:var(--y);left:var(--x);min-height:44px;display:grid;place-items:center;line-height:1.15;font-size:clamp(.79rem,4cqw,1rem);text-decoration:none;font-weight:700;color:#0f423f}
+.mm-map>a span {border:2px solid #144743;border-radius:2rem;padding:.54em .7em;background:#fffdf6;box-shadow:0 2px 6px #143d4430}
+.mm-map>a:is(:hover,:focus-visible) span {background:#123f43;color:white}
+.mm-map a[aria-current=true] span {color:white;background:#9c381b;border-color:#fffdf6}
+.mm-map a[aria-current=true]+svg path {stroke:#9c381b;stroke-width:9}
+.mm-map a[aria-current=true]+svg circle {fill:#9c381b;r:20px}
+.mm a:focus-visible {outline:3px solid #123f43;outline-offset:3px}
+.mm figcaption,.pinatar .pinatar-plan figcaption {margin-top:.6rem;font-size:.86rem;line-height:1.45;color:#465b58}
+.mm .mm-card {background:var(--green-light);border-radius:1rem;padding:clamp(1rem,2.2vw,1.65rem)}
+.mm-card .mm-side {color:#18554d;font-size:.9rem;font-weight:700;margin-bottom:.3rem}
+.mm-card article:not([hidden])+article:not([hidden]) {border-top:1px solid #aec5bc;padding-top:1rem}
+.mm-card h3 {font-size:clamp(1.45rem,2.4vw,2rem);line-height:1.15;margin:0 0 .65rem}
+.mm-route {display:grid;gap:.22rem;background:#fffdf7;padding:.9rem 1rem;border-radius:.75rem;font-variant-numeric:tabular-nums}
+.mm-route a {font-weight:650;line-height:1.4;margin-bottom:.25rem}
+.mm-route strong {color:#89381c}
+.mm-route [data-mm-time] {white-space:pre-line}
+.mm-return {display:none}
+.mm-next {display:flex;flex-wrap:wrap;gap:0 1.25rem;margin:.5rem 0;font-weight:650}
+.mm-next a,.lm-check .lm-nayade {display:inline-flex;align-items:center;min-height:44px}
+.mm-card label {display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .85rem;font-size:.95rem;font-weight:600}
+.mm-card select,.lm-check select {min-width:0;max-width:100%;font-size:1rem}
+.mm-card select {flex:1 1 12rem;padding:.45rem;background:white;border:1px solid #58776d;border-radius:.6rem;color:#133f3d;min-height:46px;font-family:inherit}
+.mm details {border-block:1px solid #c9d5d0;margin-top:1rem}
+.mm summary {padding:.78rem 0;cursor:pointer;font-weight:650;color:#174943}
+.lm-shores article a+a {margin-top:.55rem}
+.lm-check [data-lm-point] {margin-bottom:0}
+.lm-check [data-lm-point]:not([hidden])+[data-lm-point]:not([hidden]) {margin-top:1rem}
+.lagoon-guide figure a {min-width:44px;min-height:44px}
+@media print {
+  .mm .mm-card article[hidden],.lm-check [data-lm-point][hidden] {display:block!important;break-inside:avoid}
+  .mm .mm-card label,.lm-check label {display:none}
+}
+.lm-check .lm-nayade {font-weight:700;line-height:1.3}
+.pinatar .pinatar-map {height:auto;aspect-ratio:1200/1350}
+@media (max-width:800px) {
+  .mm-grid,.lm-water .lm-check {grid-template-columns:minmax(0,1fr)}
+  .mm figure,.mm-card,.pinatar .pinatar-plan {width:100%;max-width:34rem;justify-self:center}
+  .mm-card {max-width:none}
+  .mm .mm-next {display:grid;gap:0}
+  .mm-return {display:flex;align-items:center;min-height:44px;margin-top:.6rem;font-weight:600}
+}
+@media (max-width:430px) {
+  .lm-water .lm-check>div {padding:.8rem}
+  .lm-water {padding:.9rem}
+  .mm-next a {line-height:1.25}
+}

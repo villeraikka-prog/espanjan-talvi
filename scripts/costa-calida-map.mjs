@@ -537,9 +537,10 @@ export function alcazaresLocator(){
   }).join("");
   return `<section class="lagoon-guide" id="rannat-kartalla" aria-labelledby="lagoon-title">
     <div><h2 id="lagoon-title">Los Alcázaresin rannat ja palvelut kartalla</h2>
-    <p>Manzanares ja Los Narejos ovat Mar Menorin rannalla. Rantakatu yhdistää ne. Valitse kartalta tai luettelosta lähtöpaikka, niin löydät kävelyreitit rannalle, kauppaan ja bussille.</p>
+    <p>Ayuntamiento-pysäkiltä on noin 500 metriä Manzanaresin rantaan. Siitä voit kävellä rantakatua Las Palmerasin kautta Los Narejosin rannalle. Kävelymatka rannalta toiselle on noin 2,1 km.</p>
+    <p>Valitse kartalta tai luettelosta lähtöpaikka, niin löydät reitit rannalle, kauppaan ja bussille. <a href="/kohteet/la-manga-del-mar-menor/#ranta-los-alcazares">Katso myös kävelyaika pysäkiltä rantaan.</a></p>
     <ol>${points.map(([,label,note],i)=>`<li><a href="#alue-${i+1}">${label}</a> ${note}</li>`).join("")}</ol>
-    <p><a href="/artikkelit/costa-calida-ilman-autoa/#kartta-los-alcazares">Katso pysäkit ja bussiyhteydet</a> · <a href="#uimavesi">Tarkista uimaveden laatu</a></p></div>
+    <p><a href="/artikkelit/costa-calida-ilman-autoa/#kartta-los-alcazares">Katso pysäkit ja bussiyhteydet</a> · <a href="#vesi-manzanares">Manzanaresin uimavesi</a></p></div>
     <figure><div><img src="/assets/costa-calida-map-los-alcazares.webp" alt="${view.alt}" loading="lazy" decoding="async" width="1100" height="1400">${pins}</div>
     <figcaption>Kartta © <a href="https://www.ign.es/wms-inspire/ign-base?service=WMS&amp;request=GetCapabilities">IGN / Sistema Cartográfico Nacional</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Rajaus ja merkit Espanjaopas.</figcaption></figure>
   </section>`;

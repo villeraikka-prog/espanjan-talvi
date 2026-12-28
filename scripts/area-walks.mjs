@@ -28,12 +28,4 @@ export function areaWalks(id, index) {
 
 export const routeHelp = '<p class="walk-help">Kävelyreitit avautuvat Google Mapsissa. Vaihda lähtöpaikaksi majapaikkasi osoite ja tarkista, että reitti alkaa oikealta ovelta.</p>';
 
-export function waterGuide(id) {
-  const los = id === "los-alcazares";
-  const town = los ? "Los Alcázares" : "San Pedro del Pinatar";
-  const points = los ? "Playa Paseo de Manzanares ja Playa Los Narejos" : "Playa Villananitos ja Playa La Puntica";
-  return `<aside class="shore-note" id="uimavesi"><h3>Miten tarkistan Mar Menorin uimaveden laadun?</h3>
-    <p>Avaa <a href="https://www.murciasalud.es/en/web/sanidad-ambiental/aguas-de-bano-y-playas-de-la-region-de-murcia">MurciaSaludin uusin raportti</a> kunnasta <strong>${town}</strong>. Etsi oma rantasi nimellä. Esimerkiksi <span lang="es">${points}</span> ovat eri näytteenottopaikkoja.</p>
-    <p>Katso näytepäivä (<i lang="es">Fecha de muestreo</i>) ja arvio (<i lang="es">Valoración provisional</i>). Vuosiluokitus voi koskea edellistä kesää. Tilanne voi muuttua näytteenoton jälkeen, joten noudata rannan varoituksia ja uimavalvojien ohjeita.</p>
-    <a href="https://canalmarmenor.carm.es/laguna/calidad-de-las-aguas-de-bano/">Murcian aluehallinnon uimavesitiedot</a></aside>`;
-}
+export { beachCheck as waterGuide } from "./menor-water.mjs";

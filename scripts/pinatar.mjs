@@ -3,32 +3,33 @@ const town = "https://www.sanpedrodelpinatar.es/concejalias/turismo";
 const region = "https://www.turismoregiondemurcia.es/es/ruta";
 const locate = name => "https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIComponent(name + ", San Pedro del Pinatar, Murcia, España");
 const points = [
-  ["torreviejasta","Keskusta ja bussiasema",26,14],
-  ["rantakavely","La Puntica",17,71],
-  ["rantakavely","Villananitos",32,54],
-  ["mutakylvyt","Quintín ja mutakylvyt",52,50],
-  ["myllyt","La Calcetera",72,90],
-  ["flamingot","Las Salinasin luontokeskus",53,19],
-  ["valimeri","Torre Derribada",83,36],
+  ["torreviejasta","Keskusta ja bussiasema",16,12,-.78733,37.83718],
+  ["rantakavely","La Puntica",16,64,-.78671,37.81432],
+  ["rantakavely","Villananitos",23,39,-.78412,37.81898],
+  ["mutakylvyt","Quintín ja mutakylvyt",60,43,-.77600,37.82041],
+  ["myllyt","La Calcetera",82,84,-.76107,37.79907],
+  ["flamingot","Las Salinasin luontokeskus",56,17,-.77839,37.83462],
+  ["valimeri","Torre Derribada",80,35,-.75875,37.82713],
 ];
+const promenade = "346,758 351,757 356,757 381,750 380,746 378,713 378,712 378,704 375,703 374,702 373,690 374,681 377,673 377,672 378,670 376,667 377,663 395,646 431,635 463,633 479,633 508,630 526,622 541,624 544,622 545,621 545,621 547,622 548,622 597,706 598,707 672,841 715,918 803,1077 833,1133";
+function pointer([,,left,top,lon,lat]){
+  const x = Math.round((lon+.805)/.063*1200), y = Math.round((37.846-lat)/.056*1350);
+  return `<path d="M${left*12} ${top*13.5}L${x} ${y}"/><circle cx="${x}" cy="${y}" r="13"/>`;
+}
 
 const plan = `<figure class="pinatar-plan">
   <div class="pinatar-map">
-    <svg viewBox="0 0 320 340" preserveAspectRatio="none" aria-hidden="true">
-      <rect width="320" height="340" fill="#aedbdc"/>
-      <path d="M0 0H212L274 141 294 152 283 165 273 161 250 290 237 340H218L222 285 206 233 165 176 105 190 96 217 79 207 38 257 31 340H0Z" fill="#f3e5c7" stroke="#fff9ef" stroke-width="5"/>
-      <path d="M0 98L81 48 93 192M28 0L82 48 174 65 270 146M0 171L82 48 124 0M0 225L80 195 31 142" stroke="#fffdf5" stroke-width="6" fill="none"/>
-      <g stroke="#f8f2d9" stroke-width="3">
-        <path d="M180 63L216 33 268 141 235 146Z" fill="#b5d4ac"/>
-        <path d="M116 174L149 80 192 99 170 166Z M174 166L195 100 258 156 216 199Z" fill="#e1ae99"/>
-        <path d="M181 176L216 203 247 186 230 281 211 229Z" fill="#86bfbe"/>
+    <img src="/assets/lo-pagan-ign.jpg" alt="Lo Pagánin rantakatu kulkee La Punticasta sataman ohi Quintínin myllylle. Sieltä reitti jatkuu suola-altaiden reunaa kaakkoon." width="1200" height="1350" loading="lazy" decoding="async">
+    <svg viewBox="0 0 1200 1350" aria-hidden="true">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="${promenade}" stroke="#fffdf6" stroke-width="23"/>
+        <polyline points="${promenade}" stroke="#ad3817" stroke-width="12"/>
       </g>
-      <path d="M54 241Q66 213 98 184L166 170Q213 225 230 306" fill="none" stroke="#914228" stroke-width="4" stroke-dasharray="6 4"/>
+      ${points.map(pointer).join("")}
     </svg>
-    <span class="pinatar-lagoon">Mar Menor</span><span class="pinatar-sea">Välimeri</span>
     ${points.map(([id,label,x,y],i)=>`<a href="#${id}" aria-label="${i+1}. ${label}" style="left:${x}%;top:${y}%">${i+1}</a>`).join("")}
   </div>
-  <figcaption>Lo Pagánin rantakävely näkyy katkoviivalla. Kaaviokartta ei ole mittakaavassa.</figcaption>
+  <figcaption>Oranssi viiva näyttää kävelyreitin. Kartta © <a href="https://www.ign.es/wms-inspire/ign-base?service=WMS&amp;request=GetCapabilities">IGN / Sistema Cartográfico Nacional</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Rajaus ja merkinnät Espanjaopas. Kävelyreitti © <a href="https://www.openstreetmap.org/copyright">OpenStreetMapin tekijät</a>, <a href="https://routing.openstreetmap.de/">OSRM</a> 28.12.2026.</figcaption>
 </figure>`;
 
 export const pinatar = {
@@ -40,11 +41,12 @@ export const pinatar = {
     </div>
     <div class="pinatar-layout">${plan}
       <nav aria-label="San Pedro del Pinatarin karttakohteet">${points.map(([id,label],i)=>`<a href="#${id}"><b>${i+1}</b>${label}</a>`).join("")}
-        <a href="${map}">Avaa tarkempi pysäkki- ja rantakartta →</a>
+        <a href="${map}">Pysäkit ja rannat kartalla →</a>
       </nav>
     </div>
     <h3 id="rantakavely">La Punticasta Villananitosin rantaa pitkin myllylle</h3>
     <p>Aloita <a href="${map}-playa-la-puntica">La Puntican rannalta</a> ja kävele kohti Lo Pagánin venesatamaa. Sataman jälkeen alkaa Villananitosin hiekkaranta. Seuraa rantaa, kunnes näet valkoisen Quintínin myllyn. Jos tulet bussilla Feria-pysäkille, voit liittyä reitille suoraan satamasta.</p>
+    <p>La Punticasta Quintínin myllylle ja takaisin on noin 3 km. Jos jatkat toiselle myllylle, La Calceteralle, koko edestakainen kävely on noin 8,5 km. Jos aiot uida matkalla, <a href="#vesi-villananitos">katso Villananitosin viimeisin vesinäyte</a>.</p>
     <div class="coast-pair">
       <article id="mutakylvyt"><h3>Missä Lo Pagánin mutakylvyt ovat?</h3>
         <p><a href="${locate("Molino de Quintín")}">Quintínin myllyltä</a> alkaa Paseo de la Mota. Heti reitin alussa vasemmalla näkyvät puiset kulkusillat, joilta pääsee mutakylpyyn. Oikealla on Mar Menor.</p>

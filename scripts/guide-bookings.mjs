@@ -9,7 +9,7 @@ const transfers = {
 
   "los-alcazares":["los_alcazares","Los Alcázaresiin","Syötä määränpääksi hotellin katuosoite. Tarkista, sisältyvätkö mahdolliset turvaistuimet koko seurueen hintaan."],
   "san-pedro-del-pinatar":["san_pedro_del_pinatar","San Pedro del Pinatariin","Jos yövyt Lo Pagánissa, tarkista, että tarjous kattaa matkan rantaan asti."],
-  "la-manga-del-mar-menor":["la_manga","La Mangaan","Tarkista majoituksen kilometrimerkki. Niemen alkuun laskettu hinta ei välttämättä päde pohjoiskärkeen."],
+  "la-manga-del-mar-menor":["la_manga","La Mangaan","Tarkista majoituksen kilometrimerkki. Kannaksen alkuun laskettu hinta ei välttämättä päde pohjoiskärkeen."],
   murcia:["murcia","Murciaan","<a href='https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html'>Suora bussi</a> Alicanten kentältä Murciaan kestää noin 55 minuuttia. Vertaa kyytiä, jos viimeinen bussi on jo lähtenyt. Haku alkaa Alicantesta (ALC), ei Corverasta (RMU)."],
   torrevieja:["torre","Torreviejaan",'Jos <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/#kuljetuslaskuri">lentoasemabussi</a> ei sovi lentoaikaasi, vertaa ennakkotilauksen hintaa koko seurueelle.'],
   alicante:["via","Alicanten keskustaan",'Jos kävelymatka C6-pysäkiltä on pitkä, vertaa bussilippujen yhteishintaa suoraan kyytiin. Haku päättyy keskustaan. Syötä majapaikan tarkka osoite, jos jatkat San Juaniin.']
@@ -21,8 +21,20 @@ function add(path, before, heading, advice, ...ids) {
   list.push({before,heading,advice,ids});
   offers.set(key,list);
 }
+const lagoonReturns = {
+  "la-manga-del-mar-menor":["manga_back_alc","La Mangasta"],
+  "los-alcazares":["los_back_alc","Los Alcázaresista"],
+  "san-pedro-del-pinatar":["pinatar_back_alc","San Pedro del Pinatarista"]
+};
 for (const [city,[id,to,advice]] of Object.entries(transfers)) {
-  add("kohteet/"+city, city==="murcia"?"liikkuminen":city==="alicante"?"tekemista":city==="los-alcazares"?"matkan-hinta":"hyvat-ja-huonot-puolet", "Suoraan Alicanten lentoasemalta", advice, [id,"Katso kyydin hinta "+to]);
+  if (lagoonReturns[city]) {
+    const [back,from] = lagoonReturns[city];
+    add("kohteet/"+city, "matkan-hinta", "Alicanten lentoasemalta ja takaisin",
+      advice+' Tarkista meno- ja paluukyydin hinta erikseen koko seurueelle. <a href="/artikkelit/costa-calida-ilman-autoa/">Vertaa myös bussiyhteyksiä.</a>',
+      [id,"Alicanten lentoasemalta "+to],[back,from+" Alicanten lentoasemalle"]);
+  } else {
+    add("kohteet/"+city, city==="murcia"?"liikkuminen":city==="alicante"?"tekemista":"hyvat-ja-huonot-puolet", "Suoraan Alicanten lentoasemalta", advice, [id,"Katso kyydin hinta "+to]);
+  }
 }
 const bag = (path,anchor,id,place,advice) => add(path,anchor,"Jos huone ei ole vielä valmis", advice, [id,"Tarkista laukkusäilytys "+place]);
 bag("kohteet/alicante","vuodenajat","alc","Alicanten rautatieaseman lähellä","Kysy ensin, voiko laukun jättää majoitukseen. Jos jatkat junalla, tarkista säilytyspaikan osoite ja viimeinen noutoaika.");
