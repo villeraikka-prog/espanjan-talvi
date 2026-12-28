@@ -13,9 +13,10 @@ export const costaBlancaArticles = [
   {
     slug: "costa-blanca",
     title: "Costa Blancan matkaopas",
-    pageTitle: "Costa Blancan matkaopas – missä majoittua ja miten liikkua?",
-    description: "Missä kannattaa yöpyä, jos haluat sekä rannalle että päiväretkille ilman autoa? Vertaa Alicantea, Torreviejaa ja lähikohteita.",
+    pageTitle: "Costa Blancan lomakohteet kartalla – vertaa 8 kohdetta",
+    description: "Alicante, Torrevieja vai Benidorm? Vertaa Costa Blancan rantoja, meriveden lämpöä, majoitusta ja lentokenttämatkoja. Laske loman hinta omilla tarjouksilla.",
     topic: "Costa Blanca",
+    jumps: [["kohdevertailu","Vertaa lomakohteita"],["kartta","Costa Blanca kartalla"],["lentoasemalta","Lentokentältä perille"]],
     lede: "Yhdistä Alicantessa kaupunkiloma, ranta ja ratikkaretket. Valitse Torrevieja, jos haluat viettää päivät rannalla ja kävellä rantareiteillä.",
     quickGuide: {
       id: "mika-kohde",

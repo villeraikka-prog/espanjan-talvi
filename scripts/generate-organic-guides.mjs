@@ -26,6 +26,7 @@ import { AIRPORTS, DESTINATION_AIRPORTS } from "../public/assets/elinkustannukse
 import { normalizeRentalPlaceName } from "../public/assets/rental-index.mjs";
 import { travelGuideSourcesCheckedOn } from "./destination-travel-guides.mjs";
 import { articleDirectoryRoute, travelArticles } from "./travel-articles.mjs";
+import { blanca } from "./blanca.mjs";
 import { renderCostaBlancaMapSection } from "./costa-blanca-map.mjs";
 import { renderCostaCalidaMapSection } from "./costa-calida-map.mjs";
 import { renderCostaDelSolMapSection } from "./costa-del-sol-map.mjs";
@@ -422,7 +423,7 @@ function renderArticleDirectory(photo) {
         </section>
         <section id="costa-blanca-oppaat">
           <h2>Costa Blanca</h2>
-          <p><a href="/artikkelit/costa-blanca/#kartta">Avaa autottoman matkailijan kartta</a>.</p>
+          <p><a href="/artikkelit/costa-blanca/#kohdevertailu">Vertaa kahdeksaa Costa Blancan lomakohdetta</a> tai <a href="/artikkelit/costa-blanca/#kartta">avaa autottoman matkailijan kartta</a>.</p>
           <ul class="guide-directory-grid" role="list">
             ${renderLinks(costaBlancaArticles)}
           </ul>
@@ -568,7 +569,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
   ];
   const jumpLinks = shift ? monthActions(quickGuide.climateComparison.month) : airport ? airportActions(slug,doorId) : slug==="costa-blanca-vai-aurinkorannikko" ? guideActions([["tukikohta","Valitse lomapaikka"],["liikenne","Liikkuminen"],["budjetti","Hinnat"]]) : jumps ? `<nav class="may-guide-jumps" aria-label="Oppaan pikavalinnat">${jumps.map(([id, label]) => `<a class="profile-link" href="#${escapeHtml(id)}">${escapeHtml(label)}</a>`).join("")}</nav>` : "";
   const transfer = quickGuide?.id === "kuljetuslaskuri";
-  const mapStyles = (["torrevieja","fuengirola"].includes(doorId) ? '<link rel="stylesheet" href="/assets/last-mile.css">' : '') + (airport ? '<link rel="stylesheet" href="/assets/airport-board.css">' : '') + (doorId ? '<link rel="stylesheet" href="/assets/airport-compare.css">' : "") + (shift ? '<link rel="stylesheet" href="/assets/month-wishes.css">'+(spring?'<link rel="stylesheet" href="/assets/spring.css">':"")+(guideMonth===5?'<link rel="stylesheet" href="/assets/may.css">':"") : annual ? '<link rel="stylesheet" href="/assets/warm-year.css">' : transfer ? '<link rel="stylesheet" href="/assets/transfer.css">' : mapSection ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "");
+  const mapStyles = (slug==="costa-blanca"?'<link rel="stylesheet" href="/assets/blanca.css">':"") + (["torrevieja","fuengirola"].includes(doorId) ? '<link rel="stylesheet" href="/assets/last-mile.css">' : '') + (airport ? '<link rel="stylesheet" href="/assets/airport-board.css">' : '') + (doorId ? '<link rel="stylesheet" href="/assets/airport-compare.css">' : "") + (shift ? '<link rel="stylesheet" href="/assets/month-wishes.css">'+(spring?'<link rel="stylesheet" href="/assets/spring.css">':"")+(guideMonth===5?'<link rel="stylesheet" href="/assets/may.css">':"") : annual ? '<link rel="stylesheet" href="/assets/warm-year.css">' : transfer ? '<link rel="stylesheet" href="/assets/transfer.css">' : mapSection ? '\n    <link rel="stylesheet" href="/assets/costa-blanca-map.css">' : "");
   const mapScript = (doorId ? '<script type="module" src="/assets/airport-clock.mjs"></script>' : "") + (annual ? '<script type="module" src="/assets/weather-calendar.mjs"></script>' : transfer ? '<script type="module" src="/assets/transfer.mjs"></script>' : mapSection ? '\n    <script type="module" src="/assets/costa-blanca-map.mjs"></script>' : "");
   return `${renderHead({ photo, title: `${pageTitle} | Espanjaopas`, description:shift?seasonDescriptions[quickGuide.climateComparison.month]:description, route, breadcrumb, mapStyles })}
   <body>
@@ -576,7 +577,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs(title, parentLink)}
       <div class="${intro || slug==="costa-blanca-vai-aurinkorannikko" ? "guide-start" : "editorial-hero page-hero"}"><header class="page-heading"><p class="eyebrow">${shift ? "Matka-aika · Manner-Espanja" : escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${jumpLinks}</header>${renderImage(photo, { eager: true })}</div>
-      ${guideIndex(guideLinks)}${airport ? moreRoutes(slug) : ""}${shift ? wishes(quickGuide.climateComparison.month) : ""}${annual ? `<div class="article-quick-guide prose">${renderTravelSection(weatherCalendar)}
+      ${guideIndex(guideLinks)}${slug==="costa-blanca"?blanca():""}${airport ? moreRoutes(slug) : ""}${shift ? wishes(quickGuide.climateComparison.month) : ""}${annual ? `<div class="article-quick-guide prose">${renderTravelSection(weatherCalendar)}
       ${renderTravelSection(warmYear)}</div>` : ""}${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}${shift}
       <div class="article-layout">
         <article class="prose">

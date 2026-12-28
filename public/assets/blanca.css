@@ -1,0 +1,54 @@
+#kohdevertailu {
+  --ink:#133e38; --sea:#096359; --edge:#c4d8d1;
+  margin:2rem auto; color:var(--ink); scroll-margin-top:7rem; line-height:1.55;
+}
+#kohdevertailu [hidden] {display:none!important}
+#kohdevertailu h2 {font-size:clamp(1.45rem,3vw,2rem);line-height:1.18;text-wrap:balance;margin:0 0 1rem}
+.cb-tools {background:var(--ink);color:#fff;padding:clamp(1rem,2.4vw,2rem);border-radius:18px}
+.cb-select {display:flex;gap:.8rem;flex-wrap:wrap}
+.cb-select+.cb-select {margin-top:.8rem}
+#kohdevertailu label {display:grid;min-width:0;gap:.24rem;flex:1 1 11rem;font-weight:650;font-size:.94rem}
+#kohdevertailu :is(select,input) {display:block;box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--edge);background:#fff;color:var(--ink);border-radius:9px;padding:.55rem;font:inherit;font-weight:500;font-size:1rem;min-height:46px}
+#kohdevertailu :is(input,select,button,a,summary):focus-visible {outline:3px solid #e08b36;outline-offset:2px}
+#kohdevertailu input[aria-invalid=true] {border:3px solid #cf5737}
+#cb-money button {color:white;text-decoration:underline;background:none;border:0;padding:0;min-height:44px;font:inherit;cursor:pointer}
+#cb-note {margin:1rem 0;text-wrap:pretty}
+.cb-line {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.cb-ready .cb-line {grid-template-columns:repeat(var(--count),minmax(0,1fr))}
+.cb-line article {display:flex;flex-direction:column;min-width:0;padding:clamp(.9rem,1.8vw,1.35rem);background:#fffdf8;border:1px solid var(--edge);border-radius:16px;overflow-wrap:anywhere}
+.cb-line img {width:100%;height:clamp(106px,12vw,165px);object-fit:cover;border-radius:9px}
+.cb-line h3 {font-size:1.35rem;margin:.75rem 0 0}
+.cb-ready h4 {display:none}
+.cb-line p {margin:.45rem 0 .75rem}
+.cb-line :is(strong,output) {display:block;font-size:1.08rem;font-weight:750;color:var(--sea);margin:.6rem 0}
+.cb-line [data-topic] {margin-bottom:auto}
+.cb-line label {margin-top:.65rem}
+.cb-line nav {display:flex;flex-wrap:wrap;column-gap:1rem;padding:.45rem 0}
+#kohdevertailu a {color:var(--sea);font-weight:650;text-underline-offset:3px}
+.cb-line nav a,.cb-line summary {display:flex;align-items:center;min-height:44px}
+.cb-line summary {border-top:1px solid var(--edge);font-weight:700;cursor:pointer;justify-content:space-between;gap:.4rem}
+.cb-line summary::after {content:"+";font-size:1.3rem}
+.cb-line details[open] summary::after {content:"−"}
+#kohdevertailu a[rel=sponsored] {display:block;padding:.65rem .85rem;background:#e5f2eb;border-radius:9px;margin:.45rem 0;text-decoration:none}
+#kohdevertailu a[rel=sponsored]:hover {background:#d6e9df;text-decoration:underline}
+#kohdevertailu small {display:block;font-weight:500;color:var(--ink)}
+.cb-flight {display:flex;align-items:center;gap:1rem;justify-content:space-between;margin-top:.85rem}
+.cb-flight h3 {margin:.75rem 0 0}
+.cb-flight p {max-width:65ch;margin-top:.25rem}
+#cb-summary {display:none}
+@media(max-width:800px){
+  #kohdevertailu .cb-line {grid-template-columns:minmax(0,1fr)}
+  .cb-line article {display:block}
+  .cb-line img {float:right;width:27%;height:68px;margin:0 0 .5rem .75rem}
+  .cb-line h3 {margin-top:0;font-size:1.21rem}
+  .cb-line nav,.cb-line label {clear:both}
+  .cb-flight {display:block}
+  #cb-summary {display:grid;list-style:none;padding:0;margin:0 0 1rem}
+  #cb-summary li {display:flex;justify-content:space-between;gap:.45rem;padding:.3rem 0;border-bottom:1px solid var(--edge)}
+  #cb-summary b {text-align:right;color:var(--sea)}
+}
+@media(max-width:530px){
+  .cb-select {gap:.55rem}
+  #kohdevertailu .cb-select label {flex-basis:100%}
+  #kohdevertailu .cb-select:first-child label {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);align-items:center;font-size:.86rem}
+}
