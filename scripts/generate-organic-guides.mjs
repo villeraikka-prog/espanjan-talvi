@@ -1,3 +1,4 @@
+import {coastalGuides} from "./coastal-guides.mjs";
 import { routeBoard, moreRoutes } from "./airport-board.mjs";
 import { monthActions, airportActions, guideActions, guideIndex } from "./guide-start.mjs";
 import { guidePhoto } from "./guide-photos.mjs";
@@ -392,6 +393,7 @@ function renderArticleDirectory(photo) {
       <div class="editorial-hero page-hero"><header class="page-heading"><h1>Espanjan matkaoppaat</h1><p class="lede">Vertaa matkakuukausia ja rannikoita. Katso myös reitit lentoasemalta sekä vinkit päiväretkille ja autottomaan lomaan.</p></header>${renderImage(photo, { eager: true })}</div>
       <div class="prose section-first">
         ${directoryChoices()}
+        <section><h2>Päiväretket Costa Blancalla</h2><p><a href="/artikkelit/altea/">Altean vanhakaupunki ja La Rodan ranta</a> · <a href="/artikkelit/villajoyosa/">Villajoyosan värikkäät talot ja suklaamuseo</a></p></section>
         <section id="matkan-suunnittelu">
           <h2>Matka-aika ja rannikkokohteet</h2>
           <ul class="guide-directory-grid" role="list">
@@ -583,7 +585,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
       ${renderTravelSection(warmYear)}</div>` : ""}${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}${shift}
       <div class="article-layout">
         <article class="prose">
-          ${articleHtml}
+          ${articleHtml}${slug==="costa-blanca"?'<section><h2>Kaksi päiväretkeä raitiovaunulla</h2><p><a href="/artikkelit/altea/">Altean vanhakaupunki ja La Rodan ranta</a> · <a href="/artikkelit/villajoyosa/">Villajoyosan värikkäät talot ja suklaamuseo</a></p></section>':""}
         </article>
         <aside class="article-rail guide-rail"><nav aria-label="Oppaan sisältö"><p class="eyebrow">Tässä oppaassa</p><ol>${outline}</ol></nav></aside>
       </div>
@@ -676,6 +678,7 @@ export function renderOrganicGuideOutputs() {
     [path.join(publicRoot,"talvehtiminen-espanjassa","index.html"),winter],
     [path.join(publicRoot,"lomaviikon-saa","index.html"),weekPage({photo:photoById.get("valencia"),renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})],
     [path.join(publicRoot,articleDirectoryRoute,skiSlug,"index.html"),skiPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})],
+    ...coastalGuides({renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin}).map(([slug,html])=>[path.join(publicRoot,articleDirectoryRoute,slug,"index.html"),html]),
     ...decisions.map(([slug,html])=>[path.join(publicRoot,articleDirectoryRoute,slug,"index.html"),html]),
     [path.join(publicRoot, plannerRoute, "index.html"), renderPlanner(photoById)],
     [path.join(publicRoot, seaRoute, "index.html"), renderSeaGuide(destinations, stations, photoById)],

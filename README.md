@@ -1,6 +1,6 @@
 # Espanjaopas
 
-Espanjaopas on suomenkielinen matkaopas, jossa on 24 Manner-Espanjan kohdetta ja 70 indeksoitavaa sivua. Tuotanto on Cloudflaren Workerissa `espanjaopas` osoitteessa [espanjaopas.fi](https://espanjaopas.fi/). Lähdekoodi on [GitHubissa](https://github.com/villeraikka-prog/espanjan-talvi).
+Espanjaopas on suomenkielinen matkaopas, jossa on 24 Manner-Espanjan kohdetta ja 72 indeksoitavaa sivua. Tuotanto on Cloudflaren Workerissa `espanjaopas` osoitteessa [espanjaopas.fi](https://espanjaopas.fi/). Lähdekoodi on [GitHubissa](https://github.com/villeraikka-prog/espanjan-talvi).
 
 ## Lomaviikon sää
 
@@ -93,7 +93,7 @@ Oppaiden sisältöä ylläpidetään tiedostoissa `scripts/travel-articles.mjs` 
 - `/toimitusperiaatteet/` ja `/tietosuoja/` — sivuston rajat, lähteet ja tietosuojakuvaus.
 - `/aluevertailu/` — vanha reitti ohjataan uudelleen etusivulle.
 
-Kaikilla 70 indeksoitavalla sivulla on oma canonical-osoite. `public/sitemap.xml` ja `public/sitemap-google.xml` sisältävät samat osoitteet. `robots.txt` viittaa ensisijaiseen sivukarttaan. Tuotannon osoite on `https://espanjaopas.fi/`.
+Kaikilla 72 indeksoitavalla sivulla on oma canonical-osoite. `public/sitemap.xml` ja `public/sitemap-google.xml` sisältävät samat osoitteet. `robots.txt` viittaa ensisijaiseen sivukarttaan. Tuotannon osoite on `https://espanjaopas.fi/`.
 
 ## Cloudflare ja indeksointi
 

@@ -44,6 +44,15 @@ if (controls && search && status && cards.length) {
     status.textContent = visibleCount ? `Näytetään ${countText(visibleCount)}.` : "Ei osumia.";
     suggestion.hidden = visibleCount > 0;
     suggestion.textContent = region === "all" ? "Kokeile toista nimeä, esimerkiksi Alicante tai Mar Menor." : "Poista aluerajaus tai kokeile toista nimeä.";
+    const outing = /^(altea|villajoyosa|la vila joiosa|vila joiosa|la vila|villajo)$/.exec(term);
+    if (!visibleCount && outing && ["all","costa-blanca"].includes(region)) {
+      const link = document.createElement("a");
+      const altea = term === "altea";
+      link.href = altea ? "/artikkelit/altea/" : "/artikkelit/villajoyosa/";
+      link.textContent = altea ? "Altean vanhakaupunki ja rannat" : "Villajoyosa eli La Vila Joiosa";
+      status.textContent = "Päiväretki Costa Blancalla";
+      suggestion.replaceChildren(link);
+    }
     if (!visibleCount && /^ali/.test(term)) {
       const link = document.createElement("a");
       link.href = "/kohteet/alicante/";

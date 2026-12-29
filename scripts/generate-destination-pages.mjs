@@ -376,6 +376,7 @@ function renderDirectory(groups) {
       ${atlas(groups)}
       ${directoryPair(groups)}
       ${coastChoices(groups)}
+      <section><h2>Päiväretket Alicantesta ja Benidormista</h2><p><a href="/artikkelit/altea/">Altean vanhakaupunki ja La Rodan ranta</a> · <a href="/artikkelit/villajoyosa/">Villajoyosan värikkäät talot ja suklaamuseo</a></p></section>
       <section id="kohdelista" aria-labelledby="list-title"><h2 id="list-title">Matkakohteet alueittain</h2>
       <div class="destination-directory-filters" id="destination-directory-controls" hidden>
         <label for="destination-search">Hae kohdetta<input id="destination-search" type="search" autocomplete="off" placeholder="Esim. Málaga tai Mar Menor"></label>
@@ -687,10 +688,10 @@ function renderProfile(record) {
     ...record.seasonalHighlights.map(({ checkedOn }) => checkedOn),
   ])].sort();
   const planningLinks={
-  "alicante": "<li><a href=\"/artikkelit/alicanten-lentokentalta-keskustaan/\">C6-bussilla Alicanten lentoasemalta keskustaan</a></li><li><a href=\"/lomaviikon-saa/\">Kuinka usein lomaviikolla on lämmintä?</a></li>",
+  "alicante": "<li><a href=\"/artikkelit/altea/\">Altean vanhakaupunki ja La Rodan ranta</a></li><li><a href=\"/artikkelit/villajoyosa/\">Villajoyosan värikkäät talot ja suklaamuseo</a></li><li><a href=\"/artikkelit/alicanten-lentokentalta-keskustaan/\">C6-bussilla Alicanten lentoasemalta keskustaan</a></li><li><a href=\"/lomaviikon-saa/\">Kuinka usein lomaviikolla on lämmintä?</a></li>",
   "malaga": "<li><a href=\"/artikkelit/malagan-lentokentalta-keskustaan/\">Málagan kentältä keskustaan</a></li><li><a href=\"/artikkelit/malagan-lentokentalta-marbellaan/\">Jatkomatka lentoasemalta Marbellaan</a></li><li><a href=\"/lomaviikon-saa/\">Kuinka usein lomaviikolla on lämmintä?</a></li>",
-  "benidorm": "<li><a href=\"/artikkelit/alicanten-lentokentalta-benidormiin/\">Alicanten lentoasemalta Benidormiin</a></li>",
-  "calp": "<li><a href=\"/artikkelit/alicanten-lentokentalta-calpiin/\">Alicanten lentoasemalta Calpiin</a></li>",
+  "benidorm": "<li><a href=\"/artikkelit/altea/\">Altean vanhakaupunki ja La Rodan ranta</a></li><li><a href=\"/artikkelit/villajoyosa/\">Villajoyosan värikkäät talot ja suklaamuseo</a></li><li><a href=\"/artikkelit/alicanten-lentokentalta-benidormiin/\">Alicanten lentoasemalta Benidormiin</a></li>",
+  "calp": "<li><a href=\"/artikkelit/altea/\">Altean vanhakaupunki ja La Rodan ranta</a></li><li><a href=\"/artikkelit/villajoyosa/\">Villajoyosan värikkäät talot ja suklaamuseo</a></li><li><a href=\"/artikkelit/alicanten-lentokentalta-calpiin/\">Alicanten lentoasemalta Calpiin</a></li>",
   "cartagena": "<li><a href=\"/artikkelit/costa-calida-ilman-autoa/\">Retket Costa Cálidalla ilman autoa</a></li>",
   "fuengirola": "<li><a href=\"/artikkelit/hiihtoloma-espanjassa/\">Suunnittele perheen hiihtoloma Espanjassa</a></li>",
   "torrevieja": "<li><a href=\"/artikkelit/espanja-kesakuussa/\">Kesäkuun uimakelit ja matkabudjetti</a></li>",

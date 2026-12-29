@@ -282,3 +282,12 @@ Karttapohjat © IGN / Sistema Cartográfico Nacional, [CC BY 4.0](https://creati
 - [lo-pagan-ign.jpg](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-0.805,37.790,-0.742,37.846&WIDTH=1200&HEIGHT=1350&FORMAT=image/jpeg)
 
 Karttapohjat © IGN / Sistema Cartográfico Nacional, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). IGNBaseTodo, WMS 1.1.1, EPSG:4326. Alkuperäisten JPEG-kuvien päällä näkyvät kohteet ja reittimerkinnät ovat Espanjaoppaan lisäämiä. Kävelyreitti ja matkat © [OpenStreetMapin tekijät](https://www.openstreetmap.org/copyright), ODbL. [OSRM:n kävelyreititys](https://routing.openstreetmap.de/), tarkistettu 28.12.2026. Lähtö- ja päätepisteet ovat tiedostoissa `scripts/menor-coast.mjs` ja `scripts/pinatar.mjs`.
+
+## Altea ja Villajoyosa
+
+Wikimedia Commonsin 500 ja 1280 pikselin JPEG-versiot.
+
+- public/assets/altea-kuja.jpg · diego_cue · https://commons.wikimedia.org/wiki/File:Street_of_Altea_-_Alicante_-_Spain_-_panoramio.jpg · https://creativecommons.org/licenses/by-sa/3.0/
+- public/assets/altea-kupoli.jpg · Nikon63 · https://commons.wikimedia.org/wiki/File:Cúpula_d'Altea.jpg · https://creativecommons.org/licenses/by-sa/4.0/
+- public/assets/vila-julkisivut.jpg · Bic · https://commons.wikimedia.org/wiki/File:Gekleurde_huizen_La_Vila_Joiosa_2.JPG · https://creativecommons.org/licenses/by-sa/4.0/
+- public/assets/vila-muuri.jpg · Bic · https://commons.wikimedia.org/wiki/File:Gekleurde_huizen_La_Vila_Joiosa.JPG · https://creativecommons.org/licenses/by-sa/4.0/

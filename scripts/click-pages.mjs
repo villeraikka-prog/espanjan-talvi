@@ -337,6 +337,14 @@ export default {
   "/lomaviikon-saa/": [
     "Kiwi.com",
     "Expedia"
+  ],
+  "/artikkelit/altea/": [
+    "Expedia",
+    "Kiwi.com"
+  ],
+  "/artikkelit/villajoyosa/": [
+    "Expedia",
+    "Kiwi.com"
   ]
 };
 export const events = {
@@ -785,5 +793,9 @@ export const events = {
   "/lomaviikon-saa/|Expedia|eo-week-malaga": ["hotelli","Málaga"],
   "/lomaviikon-saa/|Expedia|eo-week-murcia": ["hotelli","Murcia"],
   "/lomaviikon-saa/|Kiwi.com|eo_week_vlc": ["lento","Valencia"],
-  "/lomaviikon-saa/|Expedia|eo-week-valencia": ["hotelli","Valencia"]
+  "/lomaviikon-saa/|Expedia|eo-week-valencia": ["hotelli","Valencia"],
+  "/artikkelit/altea/|Expedia|eo-trip-altea": ["hotelli","Rantakatu vai vanhakaupunki?"],
+  "/artikkelit/altea/|Kiwi.com|eo_altea_alc": ["lento","Rantakatu vai vanhakaupunki?"],
+  "/artikkelit/villajoyosa/|Expedia|eo-trip-vila": ["hotelli","Päiväretki vai yö Villajoyosassa?"],
+  "/artikkelit/villajoyosa/|Kiwi.com|eo_vila_alc": ["lento","Päiväretki vai yö Villajoyosassa?"]
 };
