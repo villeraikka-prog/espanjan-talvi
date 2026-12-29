@@ -74,3 +74,8 @@ assert.equal(split([],[]).absent,1);
 assert.equal(split([],[local]).view,1);
 assert.equal(split([local],[local]).open,1);
 assert.equal(split([],[]).bots,1);
+
+const quoteSale={...sale,placement:"eo-tarj-malaga"};
+const quoteEvents={"/budjetti/|Expedia|tarjous":[]};
+assert.equal(partnerRows([quoteSale],quoteEvents)[0].placement,"tarjous");
+assert.throws(()=>partnerRows([quoteSale],calc));

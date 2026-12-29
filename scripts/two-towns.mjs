@@ -68,7 +68,7 @@ export const costs = `<section class="guide-block" id="kulut">
       <a class="pair-back" hidden href="#bill-stay-${i}">Syötä hinnat laskuriin ↑</a>
     </div>`;
   }).join("")}</div>
-  <p><a href="/budjetti/#lomabudjetti">Erittele lomasi päiväbudjetti →</a></p>
+  <p><a href="/budjetti/?kohde=fuengirola&amp;verrokki=torrevieja#tarjousvertailu">Vertaa matkatarjouksia laukkuineen ja kenttäkyyteineen →</a></p>
 </section>`;
 
 export const community = `<h3>Mistä löydän suomenkielistä toimintaa?</h3>

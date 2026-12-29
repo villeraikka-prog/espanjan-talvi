@@ -1,0 +1,56 @@
+#lomabudjetti #tarjousvertailu {
+  scroll-margin-top:6rem;margin:1.4rem 0;padding:clamp(.85rem,2.4vw,1.65rem);
+  border:1px solid #b2cbbf;border-radius:1rem;background:#fff;color:#143e3b;
+  overflow-wrap:anywhere;line-height:1.5;font-variant-numeric:tabular-nums
+}
+.fare [hidden]{display:none!important}
+#tarjousvertailu>summary {font:600 clamp(1.2rem,2.5vw,1.55rem)/1.3 Georgia,serif;min-height:44px;padding:.4rem 0;cursor:pointer}
+.fare-example {border-left:3px solid #bd8846;padding:.25rem .9rem}
+.fare-tools,#fare-actions {display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}
+#tarjousvertailu button,.fare a {
+  display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;
+  padding:.65rem .85rem;font:600 .96rem/1.35 Arial,sans-serif;color:#104e45;background:#fff;
+  border:1px solid #8eafa5;border-radius:.65rem;cursor:pointer
+}
+#tarjousvertailu .fare-tools button:first-child,#tarjousvertailu #fare-actions button {color:white;background:#15584e;border-color:#15584e}
+#tarjousvertailu button:hover,.fare a:hover {box-shadow:0 0 0 2px #b18950}
+.fare-grid,#fare-links {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(.9rem,2vw,1.75rem);align-items:start}
+.fare-row {display:grid;grid-template-columns:1.2fr 1fr 1fr;align-items:center;gap:.6rem;padding:.38rem 0;border-bottom:1px solid #dfe9e3}
+.fare-row>span,.fare-row label {font:600 .98rem/1.35 Arial,sans-serif;min-width:0;hyphens:auto}
+#tarjousvertailu :is(input,select) {width:100%;min-width:0;max-width:100%;min-height:46px;box-sizing:border-box;padding:.48rem;color:#153f40;background:white;border-radius:.55rem;border:1px solid #7d9e93;font:400 1rem Arial,sans-serif}
+#tarjousvertailu input {text-align:right}
+#tarjousvertailu [aria-invalid=true] {border:2px solid #a93f17;background:#fff2e4}
+#fare-cities .fare-row {align-items:end}
+#fare-cities label strong {display:block;margin-bottom:.5rem}
+#fare-cities span {padding-bottom:.8rem}
+:is(#fare-time,#fare-pay) summary {font-weight:700;cursor:pointer;padding:.6rem 0}
+.fare-answer {background:#eff6f0;border-radius:1rem;border-top:4px solid #c29b5f;padding:clamp(.85rem,2vw,1.4rem)}
+.fare-sum {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem .8rem;border-bottom:1px solid #c4d7cc;padding:.6rem 0}
+.fare-sum strong {font-size:1.2rem;white-space:nowrap}
+.fare-win {display:block;font:600 1.32rem/1.3 Georgia,serif;margin:1rem 0}
+#tarjousvertailu .fare-answer p {margin:.65rem 0}
+#fare-actions button {width:100%}
+#fare-actions:empty,#fare-message:empty {display:none}
+.fare small,#fare-note {font-size:.92rem;line-height:1.45}
+#fare-links {grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+#fare-links>div {display:grid;gap:.55rem}
+#fare-links a[rel~=sponsored] {background:#fff8eb;border-color:#d8b886}
+@media(max-width:850px){.fare-grid {grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){
+ #lomabudjetti #tarjousvertailu {padding:.72rem}
+ #fare-cities .fare-row {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #fare-cities span {display:none}
+ .fare-row {gap:.35rem;grid-template-columns:minmax(0,1.15fr) repeat(2,minmax(0,1fr))}
+ .fare-row>span {font-size:.9rem}
+ #tarjousvertailu :is(input,select) {padding:.35rem .2rem}
+ .fare-tools button {flex:1 1 9rem}
+}
+@media(max-width:365px){
+ #fare-prices .fare-row,#fare-payments .fare-row {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fare-row span {grid-column:1/-1}
+}
+
+.fare-jump {display:none!important}
+#fare-result {scroll-margin-top:7rem}
+@media(max-width:850px){.fare a.fare-jump {display:flex!important;margin-top:.7rem}}
+@media(max-width:365px){#fare-hours .fare-row {grid-template-columns:repeat(2,minmax(0,1fr))}}

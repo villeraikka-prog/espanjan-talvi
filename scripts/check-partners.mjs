@@ -23,6 +23,7 @@ function register(page,partner,slot,section,category=categories[partner]) {
 }
 for (const name of pages["/budjetti/"]) register("/budjetti/",name,"budjetti","majoitushaku");
 for (const name of pages["/budjetti/"]) register("/budjetti/",name,"lomamajoitus","Lomamatkan majoitus");
+for (const name of pages["/budjetti/"]) register("/budjetti/",name,"tarjous","Matkatarjousten vertailu");
 const campaigns = {
   Kiwitaxi:["1","kiwitaxi.com"], Tiqets:["89","www.tiqets.com"],
   "Kiwi.com":["111","www.kiwi.com"], BikesBooking:["57","bikesbooking.com"],
@@ -30,7 +31,7 @@ const campaigns = {
   "Auto Europe":["143","www.autoeurope.eu"], WeGoTrip:["150","wegotrip.com"]
 };
 const budgetRefs=new Map();
-for(const placement of ["budjetti","lomamajoitus"]) {
+for(const placement of ["budjetti","lomamajoitus","tarjous"]) {
   for(const {id} of trips) {
     for(const {partner,href} of budgetOffers(id,placement)) {
       const ref=new URL(href).searchParams.get(partner==="Expedia"?"sid":"r");

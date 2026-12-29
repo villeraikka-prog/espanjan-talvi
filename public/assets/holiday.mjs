@@ -1,3 +1,4 @@
+import { mountFares } from "./fares.mjs";
 import { receiveQuote } from "./ski-quote.mjs";
 import { weekExample } from "./week-examples.mjs";
 import {showPrices} from "./trip-prices.mjs";
@@ -293,5 +294,19 @@ if (typeof document!=="undefined") {
   update();
   el("app").hidden=false;
   el("examples").hidden=false;
+  mountFares(city,(id,costs,demo)=>{
+    if((inputs.some(f=>f.value.trim())||el("before").value||comparison.hasOther()) &&
+       !confirm("Korvataanko lomabudjetin kulut, maksut ja päiväbudjettien vertailu? Matkan kesto, matkustajat ja budjettiraja säilyvät."))return;
+    comparison.reset();
+    for(const field of inputs)field.value="";
+    for(const [key,value] of Object.entries(costs))el(key).value=(value/100).toFixed(2).replace(".",",");
+    el("verified").checked=false;
+    el("sample").hidden=!demo;
+    city.value=id;
+    city.dispatchEvent(new Event("change"));
+    status.textContent="Tarjous siirretty. Lennot sisältävät laukut, majoitus siivouksen ja muut kulut peruutuslisän. Tarkista kesto ja matkustajat. Lisää vain puuttuvat kulut.";
+    city.focus({preventScroll:true});
+    el("app").scrollIntoView({block:"start"});
+  });
   if(["#lomabudjetti","#matkahaut","#lomavertailu","#lomatulos"].includes(location.hash))document.getElementById(location.hash.slice(1)).scrollIntoView();
 }

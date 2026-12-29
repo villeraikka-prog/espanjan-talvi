@@ -4,17 +4,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Mitä loma tai talvi Espanjassa maksaa? | Budjettilaskuri</title>
-    <meta name="description" content="Paljonko käyttörahaa tarvitset viikoksi Espanjaan? Laske päiväbudjetti ja majoituksen enimmäishinta tai vertaa talven kuluja Suomessa ja Espanjassa.">
+    <meta name="description" content="Laske Espanjan lomabudjetti tai talven hinta. Vertaa kahta matkatarjousta laukkuineen, siivouksineen ja kenttäkyyteineen. Katso, paljonko jää käyttörahaa.">
     <link rel="canonical" href="https://espanjaopas.fi/budjetti/">
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
     <meta property="og:site_name" content="Espanjaopas">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Mitä loma tai talvi Espanjassa maksaa? | Budjettilaskuri">
-    <meta property="og:description" content="Paljonko käyttörahaa tarvitset viikoksi Espanjaan? Laske päiväbudjetti ja majoituksen enimmäishinta tai vertaa talven kuluja Suomessa ja Espanjassa.">
+    <meta property="og:description" content="Laske Espanjan lomabudjetti tai talven hinta. Vertaa kahta matkatarjousta laukkuineen, siivouksineen ja kenttäkyyteineen. Katso, paljonko jää käyttörahaa.">
     <meta property="og:url" content="https://espanjaopas.fi/budjetti/">
     <link rel="stylesheet" href="/assets/site.css">
     <link rel="stylesheet" href="/assets/budget.css">
     <link rel="stylesheet" href="/assets/holiday.css">
+    <link rel="stylesheet" href="/assets/fares.css">
     <script type="module" src="/assets/holiday.mjs"></script>
     <script type="module" src="/assets/budget.mjs"></script>
     <script defer src="/assets/site.js"></script>
@@ -34,7 +35,7 @@
       <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Budjettilaskuri</p><h1>Mitä loma tai talvi Espanjassa maksaa?</h1><p class="lede">Viikko Espanjassa maksaa esimerkissämme kahdelta 1 500 €. Kun lennot ja hotelli on maksettu, käyttörahaa tarvitaan 420 € eli 30 € päivässä henkeä kohti. Laske oman lomasi hinta tai vertaa talven kuluja Espanjassa ja Suomessa.</p><nav class="loma-nav" aria-label="Valitse laskuri"><a href="#lomabudjetti">Lomamatka ↓</a><a href="#talven-hinta">Talven hinta ↓</a></nav><a href="#budget-form">Suoraan talven budjettilaskuriin ↓</a></header><figure class="destination-profile-photo guide-photo">
       <picture class="responsive-picture"><source type="image/avif" srcset="/assets/opas-kauppahalli-700.avif 700w, /assets/opas-kauppahalli.avif 1400w" sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 46vw, 620px"><source type="image/webp" srcset="/assets/opas-kauppahalli-700.webp 700w, /assets/opas-kauppahalli.webp 1400w" sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 46vw, 620px"><img src="/assets/opas-kauppahalli.jpg" srcset="/assets/opas-kauppahalli-700.jpg 700w, /assets/opas-kauppahalli.jpg 1400w" sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1100px) 46vw, 620px" alt="Asiakkaita ruokakojujen edessä Alicanten kauppahallissa" width="1400" height="933" decoding="async" fetchpriority="high"></picture>
       <figcaption><span class="guide-photo-caption">Mercado Central, Alicante</span><details><summary>Kuvan lähde ja lisenssi</summary><p>Susitao · Mercado de Alicante en 2025 07.jpg · <a href="https://commons.wikimedia.org/wiki/File:Mercado_de_Alicante_en_2025_07.jpg" rel="noopener">kuvan lähdesivu</a>. Lisenssitieto: CC0 (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">lisenssin ehdot</a>). Kuva on rajattu ja pienennetty.</p></details></figcaption>
-    </figure></div><!-- editorial:start --><div class="guide-index"><details><summary>Oppaan sisältö</summary><nav aria-label="Siirry oppaan osioon"><a href="#lomabudjetti">Laske loman hinta</a><a href="#lomavertailu">Vertaa kahta lomakohdetta</a><a href="#matkahaut">Tarkista matkan hinnat</a><a href="#talven-hinta">Talven pika-arvio</a><a href="#esimerkit">Esimerkit</a><a href="#budget-form">Talven budjettilaskuri</a></nav></details><a href="#sisalto">Alkuun ↑</a></div><!-- editorial:end -->
+    </figure></div><!-- editorial:start --><div class="guide-index"><details><summary>Oppaan sisältö</summary><nav aria-label="Siirry oppaan osioon"><a href="#lomabudjetti">Laske loman hinta</a><a href="#tarjousvertailu">Vertaa matkatarjouksia</a><a href="#lomavertailu">Vertaa päiväbudjetteja</a><a href="#matkahaut">Tarkista matkan hinnat</a><a href="#talven-hinta">Talven pika-arvio</a><a href="#esimerkit">Esimerkit</a><a href="#budget-form">Talven budjettilaskuri</a></nav></details><a href="#sisalto">Alkuun ↑</a></div><!-- editorial:end -->
 
 
       <section id="lomabudjetti" aria-labelledby="loma-title">
@@ -78,7 +79,7 @@
             </div>
             <p id="loma-sample" hidden>Muokkaat esimerkkihintoja. Tarkista myös jo maksettu summa.</p>
             <p id="loma-plan-note" role="status"></p>
-            <div class="loma-jumps"><a href="#matkahaut">Tarkista hinnat ↓</a><a href="#lomavertailu">Vertaa kohteita ↓</a></div>
+            <div class="loma-jumps"><a href="#matkahaut">Tarkista hinnat ↓</a><a href="#tarjousvertailu">Vertaa tarjouksia ↓</a><a href="#lomavertailu">Vertaa kohteita ↓</a></div>
             <h3>Koko seurueen kulut euroina</h3>
             <p>Merkitse koko matkan hinnat. Jos ostit pakettimatkan, kirjoita paketin hinta majoitukseen ja 0 muihin pakettiin kuuluviin kohtiin.</p>
             <div class="loma-row"><label for="loma-flight">Meno-paluulennot laukkuineen<input id="loma-flight" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><label for="loma-stay">Majoitus lisämaksuineen<input id="loma-stay" inputmode="decimal" placeholder="0,00" autocomplete="off"></label></div>
@@ -189,6 +190,44 @@
             <div class="loma-links"><a href="/artikkelit/autonvuokraus-espanjassa/#laskuri" target="_blank" rel="noopener">Vertaa vuokra-auton kuluja ↗</a><a href="https://tp.media/r?campaign_id=10&amp;marker=770258&amp;p=2018&amp;sub_id=eo_car_budget&amp;trs=617588&amp;u=https%3A%2F%2Fwww.economybookings.com%2Fcar-rental%2Feurope%2Fspain-mainland" rel="sponsored" target="_blank" referrerpolicy="no-referrer">Mainoslinkki · EconomyBookings · Vertaa vuokra-autoja Manner-Espanjassa</a></div>
           </details>
         </section>
+        <details id="tarjousvertailu" class="fare">
+          <summary>Vertaa kahden matkatarjouksen kokonaishintaa</summary>
+          <p>Halvempi lento voi tulla kalliimmaksi, jos laukut ja kenttäkyydit maksavat enemmän. Vertaa saman seurueen kahta matkaa tai kahta tarjousta samaan kohteeseen.</p>
+          <p class="fare-example">Esimerkki kahdelle. Fuengirolaan lennot ja majoitus maksavat yhteensä 950 € ja Torreviejaan 730 €. Kun mukaan lasketaan laukut, siivous ja liikkuminen, Fuengirola tulee 20 € halvemmaksi.</p>
+          <noscript>Ota JavaScript käyttöön, jos haluat verrata omia tarjouksiasi.</noscript>
+          <div id="fare-app" hidden>
+            <div class="fare-tools"><button type="button" id="fare-demo">Kokeile esimerkkiä</button><button type="button" id="fare-clear">Tyhjennä kentät</button></div>
+            <p id="fare-instructions">Anna koko seurueen hinnat euroina koko matkalta. Valitse kohde, jos haluat nähdä majoitushaut. Merkitse pakettimatkan hinta majoitukseen ja lennoille 0. Lisää vain kulut, jotka eivät sisälly hintaan. Tyhjä lisäkulu on 0 €.</p>
+            <div class="fare-grid">
+              <div>
+                <div id="fare-cities"></div>
+                <div id="fare-prices"></div><a class="fare-jump" href="#fare-result">Katso hintaero ↓</a>
+                <details id="fare-time"><summary>Kannattaako suorasta lennosta maksaa enemmän?</summary>
+                  <p>Anna meno- ja paluulentojen yhteenlaskettu kesto vaihtoineen tunteina. Esimerkiksi 8 tuntia 30 minuuttia on 8,5. Vertailu käyttää koko seurueen hintoja.</p>
+                  <div id="fare-hours"></div>
+                </details>
+                <details id="fare-pay"><summary>Mitä jää maksettavaksi ennen lähtöä?</summary>
+                  <p>Oletuksena maksat lennot, laukut, majoituksen, siivouksen ja peruutuslisän ennen lähtöä. Jos maksuaikataulu poikkeaa tästä, anna ennen lähtöä vielä maksettava summa itse.</p>
+                  <div id="fare-payments"></div>
+                </details>
+              </div>
+              <div class="fare-answer">
+                <p class="eyebrow">Koko seurueen hinta</p>
+                <div role="status" aria-atomic="true" id="fare-result"></div>
+                <div id="fare-actions"></div>
+                <p id="fare-note">Siirrä valitsemasi tarjous lomabudjettiin ja lisää siellä ruoka, retket ja muut vielä puuttuvat kulut.</p>
+              </div>
+            </div>
+            <div class="fare-tools"><button type="button" id="fare-save">Tallenna vertailu</button><button type="button" id="fare-load">Avaa tallennettu</button><button type="button" id="fare-delete">Poista tallenne</button></div>
+            <small>Tallennus säilyttää yhden vertailun vain tässä selaimessa. Vertailu ei muuta tallennettua matkasuunnitelmaa.</small>
+            <p id="fare-message" role="status"></p>
+            <div id="fare-search" hidden>
+              <h3>Tarkista majoitushinnat</h3>
+              <p>Valitse palvelussa samat päivät ja matkustajat. Tarkista loppuhinta veroineen sekä peruutusehdot. Hinnat eivät siirry automaattisesti. Voimme saada mainoslinkin kautta tehdystä varauksesta palkkion.</p>
+              <div id="fare-links"></div>
+            </div>
+          </div>
+        </details>
         <details id="lomavertailu" hidden>
           <summary>Vertaa kahta kohdetta samalla budjetilla</summary>
           <p>Vertailussa käytetään samaa matkustajamäärää, kestoa ja budjettia. Voit kopioida ensimmäisen kohteen hinnat ja muuttaa vain ne kulut, joissa on eroa.</p>
@@ -199,7 +238,7 @@
           <p id="loma-compare-hint" role="status"></p>
           <div id="loma-sheet" hidden>
             <div class="loma-tools"><button type="button" id="loma-copy">Kopioi ensimmäisen kohteen hinnat</button><button type="button" id="loma-swap">Vaihda kohteiden paikat</button></div>
-            <p>Kun vaihdat kohteiden paikat, voit tarkistaa toisen kohteen hinnat ja tallentaa sen. Maksutiedot seuraavat kohdetta. Vertailu säilyy vain tällä sivulla.</p>
+            <p>Kun vaihdat kohteiden paikat, voit tarkistaa toisen kohteen hinnat ja tallentaa sen. Maksutiedot seuraavat kohdetta. Päiväbudjettien vertailu säilyy vain tällä sivulla. <a href="#tarjousvertailu">Matkatarjoukset voit tallentaa erikseen.</a></p>
             <div class="loma-compare-layout">
               <table aria-label="Koko seurueen kulut euroina">
                 <thead><tr><th scope="col">Kulut (€)</th><th scope="col" id="loma-first"></th><th scope="col" id="loma-second"></th></tr></thead>

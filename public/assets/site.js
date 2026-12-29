@@ -51,7 +51,7 @@ function placementKey(link) {
   if (!partner || !page) return;
   const path = new URL(page).pathname;
   const params = new URL(link.href).searchParams;
-  const slot = next || (link.closest("#loma-offers") ? "lomamajoitus" : path === "/budjetti/" && !link.closest("#lomabudjetti") ? "budjetti" :
+  const slot = next || (link.closest("#fare-links") ? "tarjous" : link.closest("#loma-offers") ? "lomamajoitus" : path === "/budjetti/" && !link.closest("#lomabudjetti") ? "budjetti" :
     params.get("sub_id") || params.get("sid") || params.get("r") || "link");
   if (!/^[a-zA-Z0-9._-]{1,90}$/.test(slot)) return;
   return [path,partner,slot].join("|");

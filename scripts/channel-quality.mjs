@@ -2,7 +2,7 @@ import {trips} from "../public/assets/trip-data.mjs";
 import {budgetOffers} from "../public/assets/budget-offers.mjs";
 
 const aliases = new Map();
-for (const placement of ["budjetti","lomamajoitus"]) {
+for (const placement of ["budjetti","lomamajoitus","tarjous"]) {
   for (const {id} of trips) {
     for (const {partner,href} of budgetOffers(id,placement)) {
       const ref = new URL(href).searchParams.get(partner==="Expedia" ? "sid" : "r");

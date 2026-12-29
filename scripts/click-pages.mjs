@@ -355,6 +355,8 @@ export const events = {
   "/budjetti/|Expedia|budjetti": ["hotelli","majoitushaku"],
   "/budjetti/|Interhome|lomamajoitus": ["loma-asunto","Lomamatkan majoitus"],
   "/budjetti/|Expedia|lomamajoitus": ["hotelli","Lomamatkan majoitus"],
+  "/budjetti/|Interhome|tarjous": ["loma-asunto","Matkatarjousten vertailu"],
+  "/budjetti/|Expedia|tarjous": ["hotelli","Matkatarjousten vertailu"],
   "/|Interhome|etusivu-espanja": ["loma-asunto","Kohteet vertailussa"],
   "/kohteet/|Expedia|eo-dir-malaga": ["hotelli","Hotellit valituissa kohteissa"],
   "/kohteet/|Expedia|eo-dir-alicante": ["hotelli","Hotellit valituissa kohteissa"],
