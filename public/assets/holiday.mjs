@@ -217,14 +217,17 @@ if (typeof document!=="undefined") {
     status.textContent=caption+" · 6 yötä. Vaihda hinnat omiin tarjouksiisi. Aiempi matkasuunnitelma säilyy, kunnes tallennat uuden.";
   }else if(preset==="perhe"){
     if(!inputs.some(f=>f.value.trim()))fill("family");
-  }else if(preset==="talviviikko"&&["malaga","fuengirola"].includes(city.value)){
+  }else if((preset==="talviviikko"&&["malaga","fuengirola"].includes(city.value))||
+           (preset==="maaliskuu"&&["alicante","malaga"].includes(city.value))){
+    const march=preset==="maaliskuu";
+    const storageKey=march?"eo:march":"eo:winter-week";
     let q;
     try{
-      q=JSON.parse(sessionStorage.getItem("eo:winter-week"));
-      sessionStorage.removeItem("eo:winter-week");
+      q=JSON.parse(sessionStorage.getItem(storageKey));
+      sessionStorage.removeItem(storageKey);
     }catch{}
     const keys=["flight","stay","meal","transfer","visit"];
-    if(q&&q.city===city.value&&[0,2].includes(q.children)&&Number.isInteger(q.time)&&Date.now()>=q.time&&Date.now()-q.time<600000&&keys.every(k=>Number.isInteger(q[k])&&q[k]>=0&&q[k]<=9999999)){
+    if(q&&q.city===city.value&&(march?[0]:[0,2]).includes(q.children)&&Number.isInteger(q.time)&&Date.now()>=q.time&&Date.now()-q.time<600000&&keys.every(k=>Number.isInteger(q[k])&&q[k]>=0&&q[k]<=9999999)){
       el("days").value="7";
       el("adults").value="2";
       el("children").value=q.children;
@@ -233,7 +236,7 @@ if (typeof document!=="undefined") {
         field.value=keys.includes(key)?(q[key]/100).toFixed(2).replace(".",","):"0";
       }
       el("sample").hidden=false;
-      status.textContent="Talviloman viikon hinnat siirrettiin. Kaikki ruokakulut ovat ravintolarivillä. Tarkista esimerkkihinnat ennen tallentamista.";
+      status.textContent=(march?"Maaliskuun":"Talviloman")+" viikon hinnat siirrettiin. Kaikki ruokakulut ovat ravintolarivillä. Tarkista esimerkkihinnat ennen tallentamista.";
     }else status.textContent="Hintoja ei saatu siirrettyä. Avaa viikkovertailu uudelleen tai täytä hinnat käsin.";
   }else if(preset==="javea"&&city.value==="javea-xabia"){
     let data;

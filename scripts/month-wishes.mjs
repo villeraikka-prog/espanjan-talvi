@@ -47,7 +47,7 @@ import {monthNames} from "../public/assets/weather-match.mjs";
 export const seasonDescriptions={
   1:"Missä Espanjassa on lämmintä tammikuussa? Vertaa Málagan ja Teneriffan päiviä, öitä ja sadepäiviä. Laske viikon hinta Málagassa kahdelle tai perheelle.",
   2:"Espanja helmikuussa – missä on lämpimintä? Vertaa Málagan ja Teneriffan säätä, tarkista Fuengirolan lämmitetyt altaat ja laske hiihtoloman hinta.",
-  3:"Murciassa ja Huelvassa maaliskuun päivät yltävät keskimäärin 20 asteeseen. Vertaa rannikon säätä ja katso, mitä viikko Alicantessa maksaisi.",
+  3:"Missä Espanjassa on maaliskuussa yli 20 astetta? Vertaa kuun alkua ja loppua 25 vuoden säähavainnoista ja laske viikon hinta Alicantessa ja Málagassa.",
   4:"Huhtikuussa Málagan seudulla on päivisin noin 21 °C, meressä 16 °C. Vertaa kevään uintikelejä ja laske, mitä viikko Fuengirolassa maksaisi kahdelle.",
   5:"Torreviejassa päivän ylin on toukokuussa noin 24 °C ja meri 18 °C. Vertaa kuun alkua ja loppua sekä Alicanten ja Málagan rantoja. Milloin kannattaa uida?",
   6:"Alicanten edustalla meri on kesäkuussa keskimäärin 21,8 °C ja Málagan edustalla 19,8 °C. Vertaa rantoja ja laske viikon hinta Benidormissa.",
@@ -97,7 +97,7 @@ export function wishes(month) {
 const questions = {
   1:["Missä tammikuun päivät ovat lämpimimmät?",null,"#lomaviikko","Viikko Málagassa ilman autoa"],
   2:["Missä Espanjassa on lämpimintä helmikuussa?",null,"#lomaviikko","Viikon ohjelma Fuengirolassa"],
-  3:["Missä maaliskuussa on jo 20 astetta?",null,"#lomaviikko","Kävelyloma Alicantessa"],
+  3:["Missä maaliskuussa on jo 20 astetta?",null,"#maaliskuun-lampotilat","Alku- vai loppukuu?"],
   4:["Missä merivesi on lämpimintä huhtikuussa?","Cádizin edustalla meri on vertailun lämpimin. Jos uit mieluiten vähintään 20-asteisessa vedessä, tarkista, milloin raja ylittyy omassa kohteessasi.","#matka-aika","Valitse oma uintilämpötilasi"],
   5:["Missä toukokuussa tarkenee rannalla?",null,"#lomaviikko","Viikko Torreviejassa"],
   6:["Missä kesäkuussa on lämmin uimavesi?","Alicanten edustalla meriveden keskiarvo ylittää 20 astetta. Málagassa päivät ovat lähes yhtä lämpimiä, mutta merivesi on viileämpää.","#matka-aika","Vertaa rantaloman ajankohtia"],

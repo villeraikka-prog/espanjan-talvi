@@ -8,20 +8,44 @@ export function resolver(events) {
   return id=>slots.get(id);
 }
 
+// Normalize the optional CJ / TradeTracker daily export by its unique placement.
+export function partnerRows(rows,events) {
+  const find=resolver(events);
+  const seen=new Set();
+  return rows.map(r=>{
+    if(!["Expedia","Interhome"].includes(r.partner))return r;
+    const slot=find(r.placement);
+    const page=r.page||slot?.[0];
+    const key=[page,r.partner,r.placement].join("|");
+    const id=r.day+"|"+key;
+    if(!events[key]||
+        !/^\d{4}-\d{2}-\d{2}$/.test(r.day)||seen.has(id)||
+        !Number.isSafeInteger(r.openings)||r.openings<0||
+        !Number.isFinite(r.paidEUR)) throw Error("Tarkista majoitusraportin päivä, tunniste ja summat: "+id);
+    seen.add(id);
+    return {...r,page};
+  });
+}
+
 export const cleared = r=>r.is_bot===0 || r.is_bot==="0";
 
 // Aggregate only. A network redirect and a first-party open are not two clicks.
 export function quality(from,to,details,visible,tp,events) {
   const links=new Map(), days=new Map();
   const resolve=resolver(events);
-  const ownDays=new Set();
+  const ownDays=new Map();
+  const viewDays=new Set();
   const counted=new Set();
   for(const r of details){
-    if(r.partner!=="internal" && r.day>=from && r.day<=to)
-      ownDays.add([r.day,r.page,r.partner,r.placement].join("|"));
+    if(r.partner==="internal" || r.day<from || r.day>to)continue;
+    const key=[r.day,r.page,r.partner,r.placement].join("|");
+    ownDays.set(key,(ownDays.get(key)||0)+Number(r.hits));
+  }
+  for(const r of visible||[]){
+    if(Number(r.hits)>0)viewDays.add([r.day,r.page,r.partner,r.placement].join("|"));
   }
   const day=date=>{
-    if (!days.has(date)) days.set(date,{date,opens:0,views:0,redirects:0,bots:0,ids:new Set(),shared:0,onlyNetwork:0,unmapped:0,unknown:0,hours:new Map()});
+    if (!days.has(date)) days.set(date,{date,opens:0,views:0,redirects:0,bots:0,ids:new Set(),shared:0,overlap:0,viewOnly:0,noSignal:0,onlyNetwork:0,unmapped:0,unknown:0,hours:new Map()});
     return days.get(date);
   };
   const entry=(page,partner,id)=>{
@@ -58,8 +82,21 @@ export function quality(from,to,details,visible,tp,events) {
       if (!match) row.unmapped++;
       else if (r.date>="2026-12-21") {
         const key=[r.date,...match].join("|");
-        if (ownDays.has(key)) {row.shared++; counted.add(key);}
-        else row.onlyNetwork++;
+        // Cap the possible overlap at the smaller of the two event counts per slot/day.
+        if (ownDays.has(key)) {
+          row.shared++;
+          counted.add(key);
+          if (ownDays.get(key)>0) {
+            row.overlap++;
+            ownDays.set(key,ownDays.get(key)-1);
+          }
+        } else {
+          row.onlyNetwork++;
+          if(visible && r.date>=start) {
+            if(viewDays.has(key)) row.viewOnly++;
+            else row.noSignal++;
+          }
+        }
       }
     }
     if (!match || r.date<start) continue;

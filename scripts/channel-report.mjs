@@ -2,7 +2,7 @@
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {events} from "./click-pages.mjs";
-import {quality, resolver, cleared} from "./channel-quality.mjs";
+import {quality, resolver, cleared, partnerRows} from "./channel-quality.mjs";
 const [from,to,...files]=process.argv.slice(2);
 assert.ok([from,to].every(v=>/^\d{4}-\d\d-\d\d$/.test(v)) && from<=to && files.length>=3,
   "Usage: node scripts/channel-report.mjs FROM TO gsc.json d1.json travelpayouts.json [partners.json]");
@@ -45,7 +45,8 @@ for(const r of tp){
   item.paid+=Math.round(100*Number(r.paid_profit_eur||0));
   if(!match || r.type!=="redirect")item.notes.push("TP · "+r.campaign_name_en+" · "+r.sub_id+" · "+r.type);
 }
-for(const r of others.filter(inRange)){
+const outside=partnerRows(others.filter(inRange),events);
+for(const r of outside){
   const item=page(r.page||"Kohdistamatta");
   item.network+=Number(r.openings);
   item.paid+=Math.round(100*Number(r.paidEUR));
@@ -114,11 +115,22 @@ console.log(`<!doctype html><html lang="fi"><meta charset="utf-8"><meta name="vi
 <p>${to<"2026-12-21"?"Linkkikohtainen erittely ei ollut vielä käytössä.":`Samana päivänä molemmissa lähteissä näkyi <strong>${audit.sharedSlots}</strong> linkin ja päivän yhdistelmää. Sivuston omasta mittauksesta puuttui vastaava avaus <strong>${totalDay("onlyNetwork")}</strong> ohjaukselta.`} Yksilöimättä jäi ${totalDay("unmapped")} ohjausta, joiden tunniste puuttui tai ei vastannut täsmälleen yhtä nykyistä linkkiä.</p>
 <p>Rinnakkaiset luvut eivät kuvaa samoja ihmisiä. Vertailu alkaa 21.12.2026 ja edellyttää samaa päivää, sivua, kumppania ja linkkitunnistetta. Ohjauksia voi syntyä ilman sivuston mittaamaa avausta esimerkiksi linkin automaattisesta tarkistuksesta. Myös selaimen tietosuoja-asetukset ja raportointipäivien rajat vaikuttavat.</p>
 <p>GSC:n sivukohtaiset luvut perustuvat Googlen raportointipäiviin. D1:n omat avaukset alkavat 20.12.2026 UTC ja sijoitteluerittely 21.12.2026. Linkkinäytöt alkavat 26.12.2026 kesken päivän. Näyttö vaatii sekunnin, avaus voi tapahtua nopeammin. Toistuvat avaukset lasketaan erikseen. Viiva tarkoittaa, ettei tietoa ole. Verkostojen avausten ajankohta ja suodatus voivat poiketa omasta mittauksesta. Älä laske niitä yhteen. Avauksia ei voi yhdistää yksittäisiin Google-käynteihin.</p>
+<h2>Kuinka moni ohjaus voi vastata omaa avausta?</h2>
+<p>Samalle päivälle ja linkille osuvista tapahtumista voidaan yhdistää enintään <strong>${totalDay("overlap")}</strong> ohjausta sivuston avauksiin 21.12.2026 alkaen. Jos yhdellä avauksella on viisi verkoston ohjausta, laskemme tähän vain yhden. Tämä on yläraja, ei vahvistettu kävijämäärä.</p>
+${visible&&audit.start<=to?`<p>Alkaen ${readable(audit.start)} kohdistetuista TP-ohjauksista <strong>${totalDay("noSignal")}</strong> jäi ilman saman päivän avausta ja näyttöä. Lisäksi ${totalDay("viewOnly")} ohjausta osui linkkeihin, joille havaittiin vain näyttö. Ero voi liittyä esimerkiksi linkkien automaattisiin tarkistuksiin, mittauksen estoihin tai aikavyöhykkeisiin.</p>`:""}
+<h2>Majoitushaut</h2>
+<p>CJ:n Expedia ja TradeTrackerin Interhome näkyvät erikseen. Viiva tarkoittaa puuttuvaa verkostoraporttia tai puuttuvaa riviä. Summa kattaa vain tuodut rivit.</p>
+<section tabindex="0"><table><thead><tr><th>Kumppani</th><th>Näytöt</th><th>Omat avaukset</th><th>Verkoston avaukset</th><th>Maksettu</th></tr></thead><tbody>
+${["Expedia","Interhome"].map(name=>{
+  const added=outside.filter(r=>r.partner===name);
+  const ownTotal=source=>source.filter(r=>inRange(r)&&r.partner===name).reduce((sum,r)=>sum+Number(r.hits),0);
+  return `<tr><td>${name}</td><td>${hasViews?ownTotal(visible):"—"}</td><td>${own(ownTotal(clicks))}</td><td>${added.length?added.reduce((n,r)=>n+r.openings,0):"—"}</td><td>${added.length?money(added.reduce((n,r)=>n+Math.round(100*r.paidEUR),0)):"—"}</td></tr>`;
+}).join("")}</tbody></table></section>
 <h2>Päiväkohtainen tarkistus</h2>
 <p>Taulukossa näkyvät päivät, joilta aineistossa on tapahtumia. Oranssilla merkityiltä päiviltä löytyy vähintään yksi verkoston ohjaus ilman vastaavaa omaa avausta. Päivän ja linkin osuma ei yksilöi kävijää. Syy eroon ei selviä näistä luvuista.</p>
 <p>Oranssilla rivillä on vähintään yksi kohdistettu TP-ohjaus ilman vastaavaa omaa avausta. Vilkkain tunti kertoo verkoston ilmoittaman tunnin ja ohjausmäärän, jos tuntitieto on saatavilla. Tyhjät päivät on jätetty pois.</p>
-<section tabindex="0" aria-label="Päivittäiset mittaukset"><table><thead><tr><th>Päivä</th><th>Näytöt</th><th>Omat avaukset</th><th>TP-ohjaukset</th><th>Sama linkki ja päivä</th><th>Vain TP</th><th>Ei kohdistusta</th><th>TP-tunnisteita</th><th>Vilkkain tunti</th><th>TP-botit</th></tr></thead>
-<tbody>${audit.days.map(d=>`<tr class="${d.onlyNetwork?"flag":""}"><td>${esc(d.date)}</td><td>${visible&&d.date>="2026-12-26"?d.views:"—"}</td><td>${d.date>="2026-12-21"?d.opens:"—"}</td><td>${d.redirects}</td><td>${d.date>="2026-12-21"?d.shared:"—"}</td><td>${d.date>="2026-12-21"?d.onlyNetwork:"—"}</td><td>${d.unmapped}</td><td>${d.ids.size}</td><td>${peak(d)}</td><td>${d.bots}</td></tr>`).join("")}</tbody></table></section>
+<section tabindex="0" aria-label="Päivittäiset mittaukset"><table><thead><tr><th>Päivä</th><th>Näytöt</th><th>Omat avaukset</th><th>TP-ohjaukset</th><th>Sama linkki ja päivä</th><th>Vain TP</th><th>Ilman näyttöä ja avausta</th><th>Ei kohdistusta</th><th>TP-tunnisteita</th><th>Vilkkain tunti</th><th>TP-botit</th></tr></thead>
+<tbody>${audit.days.map(d=>`<tr class="${d.onlyNetwork?"flag":""}"><td>${esc(d.date)}</td><td>${visible&&d.date>="2026-12-26"?d.views:"—"}</td><td>${d.date>="2026-12-21"?d.opens:"—"}</td><td>${d.redirects}</td><td>${d.date>="2026-12-21"?d.shared:"—"}</td><td>${d.date>="2026-12-21"?d.onlyNetwork:"—"}</td><td>${visible&&d.date>=audit.start?d.noSignal:"—"}</td><td>${d.unmapped}</td><td>${d.ids.size}</td><td>${peak(d)}</td><td>${d.bots}</td></tr>`).join("")}</tbody></table></section>
 ${audit.start<=to&&visible?`<h2>Linkit ajalta ${audit.start} – ${to}</h2>
 <p>Avauksia sataa näyttöä kohti lasketaan vasta 27.12.2026 alkaen. Mukana ovat myös nopeat ja toistuvat avaukset. Luku voi ylittää sadan, eikä se kerro yksittäisten kävijöiden osuutta. Jos näyttöjä ei ole, suhdetta ei lasketa. TP-sarakkeiden viiva tarkoittaa, ettei tunnisteelle ole kohdistettu verkoston tapahtumia.</p>
 <section tabindex="0"><table class="searchable"><thead><tr><th>Sivu ja kumppani</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>Avauksia / 100 näyttöä</th><th>TP-ohjaukset</th><th>TP käsittelyssä</th><th>TP maksettu</th></tr></thead>
@@ -128,6 +140,7 @@ ${to>="2026-12-27"?`<h2>Fuengirolan hiihtoloma</h2>
 <section tabindex="0"><table class="searchable"><thead><tr><th>Lähtösivu</th><th>Mihin</th><th>Siirtymät</th></tr></thead>
 <tbody>${familyPaths.map(r=>`<tr><td>${esc(r.path)}</td><td>${esc(r.target)}</td><td>${r.count}</td></tr>`).join("")}</tbody></table></section>`:""}
 <h2>Mittauksen tarkistus</h2>
+${to>="2026-12-29"?`<p>Maaliskuun vertailusta lomabudjettiin 29.12.2026 alkaen · ${["alicante","malaga"].map(id=>(id==="alicante"?"Alicante":"Málaga")+" "+detail.filter(r=>inRange(r)&&r.partner==="internal"&&r.placement==="maaliskuu-"+id).reduce((n,r)=>n+Number(r.hits),0)).join(" · ")}. Siirtymiä ei lasketa mainoslinkkien avauksiin.</p>`:""}
 <p>Talviloman laskurista lomabudjettiin 28.12.2026 alkaen (sisäiset siirtymät)</p>
 <ul>${["tammi","helmi"].map(m=>`<li>${m==="tammi"?"Tammikuu":"Helmikuu"} · ${[0,1].map(i=>(i?"perhe ":"kaksi aikuista ")+detail.filter(r=>inRange(r)&&r.page==="/artikkelit/espanja-"+m+"kuussa/"&&r.partner==="internal"&&r.placement==="talviviikko-"+i).reduce((n,r)=>n+Number(r.hits),0)).join(" · ")}</li>`).join("")}</ul>
 <p>Jávean kenttävertailusta lomabudjettiin kirjattiin ${budgetMoves} siirtymää. Mittaus alkoi 28.12.2026. Näitä ei lasketa mainoslinkkien avauksiin.</p>

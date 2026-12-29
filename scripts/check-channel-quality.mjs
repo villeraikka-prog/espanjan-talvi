@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {quality} from "./channel-quality.mjs";
+import {quality,partnerRows} from "./channel-quality.mjs";
 const page="/kohteet/alicante/",partner="Kiwitaxi",placement="eo_via";
 const events={[page+"|"+partner+"|"+placement]:["kenttäkyyti","Saapuminen"]};
 const day="2026-12-27",hit={page,partner,placement,day,hits:1};
@@ -23,6 +23,19 @@ const test=run([hit],[],[
 ]);
 assert.equal(test.sharedSlots,1);
 assert.equal(test.days[0].shared,2);
+assert.equal(test.days[0].overlap,1);
+assert.equal(run([],[],[redirect]).days[0].noSignal,1);
+assert.equal(run([],null,[redirect]).days[0].noSignal,0);
+assert.equal(run([],[hit],[redirect]).days[0].viewOnly,1);
+assert.equal(run([],[{...hit,page:"/else/"}],[redirect]).days[0].noSignal,1);
+assert.equal(run([],[],[{...redirect,date:"2026-12-26"}]).days[0].noSignal,0);
+const rooms={"/a/|Expedia|suite":["hotelli","A"],"/b/|Interhome|house":["loma-asunto","B"]};
+const sale={day,partner:"Expedia",placement:"suite",openings:4,paidEUR:3.4};
+assert.equal(partnerRows([sale],rooms)[0].page,"/a/");
+assert.equal(partnerRows([{...sale,partner:"Interhome",placement:"house"}],rooms)[0].page,"/b/");
+assert.throws(()=>partnerRows([sale,sale],rooms));
+assert.throws(()=>partnerRows([{...sale,page:"/b/"}],rooms));
+assert.throws(()=>partnerRows([{...sale,partner:"Interhome"}],rooms));
 assert.equal(test.days[0].unmapped,1);
 assert.equal(test.days[0].unknown,2);
 assert.equal(test.days[0].bots,1);

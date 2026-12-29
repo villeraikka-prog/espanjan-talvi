@@ -188,6 +188,12 @@ node scripts/check-site.mjs
 
 Etusivun vertailulinkissä `kohteet` sisältää enintään neljä tunnistetta pilkuilla eroteltuina. `kuukausi` on luku 1–12. Käytä valmiissa vertailussa ankkuria `#comparison-results` ja kohteiden valinnassa `#comparison-app`. Kohdeoppaan kahden kuukauden vertailuun voi linkittää esimerkiksi osoitteella `/kohteet/torrevieja/?kuukausi=5&vertaa=9#kuukausivertailu`.
 
+## Maaliskuun vertailu
+
+Aja `python -X utf8 scripts/check-march-climate.py` tarkistaaksesi, vastaavatko neljän NOAA GHCN-Daily -aseman 2002–2026 maaliskuun TMAX-havainnot tiedostoa `scripts/march-stations.json`. Kynnys on aidosti yli 20 °C. Puuttuvat ja laaduntarkastuksessa hylätyt päivät jätetään pois. Tarkista lähteen muutokset ennen tilastojen päivitystä ja vaihda tapahtumavuosi päivämäärineen seuraavan kauden alkaessa.
+
+Aja `python -X utf8 scripts/check-march.py` paikallisesti ja julkaisun jälkeen valitsimella `--live`. Vaihtoehtoina ovat myös `--webkit` ja `--chrome` (Edge). Testi pysäyttää kumppaniliikenteen ja mittaukset. Laskurin hintatiedot kulkevat kertakäyttöisesti saman välilehden istuntomuistissa enintään kymmenen minuutin ajan. Niitä ei lähetetä tapahtumamittaukseen.
+
 ## Kumppaniraportti
 
 Aja paikallisesti PowerShell 7:ssä. Pidä lähtötiedostot ja raportti julkaisuhakemiston ja Gitin ulkopuolella.
@@ -201,6 +207,8 @@ node scripts/channel-report.mjs 2026-11-22 2026-12-19 ../gscG.json ../d1G.json .
 - Hae Travelpayouts vain paikallisen Invoke-Travelpayouts.ps1-apurin Report-toiminnolla EspanjaOpas-projektille. Vie JSON-taulukkoon tapahtumarivit kenttineen `date, campaign_name_en, type, sub_id, is_bot, paid_profit_eur, processing_profit_eur, traffic_source`. Kohdistus perustuu sivuston yksilöllisiin sub_id-tunnuksiin.
 - Muiden verkostojen erillisen JSON-tiedoston voi antaa viimeisenä argumenttina. Rivin kentät ovat `day, page, partner, placement, openings, paidEUR`. Älä tuo samoja tapahtumia kahteen kertaan.
 - Tarkista tunnisteet ja laskureiden toiminta komennoilla `node scripts/check-partners.mjs` ja `node scripts/check-events.mjs`. Jälkimmäinen käyttää muistissa toimivaa testitietokantaa.
+- CJ:n Expedia-riveillä placement on sid ja TradeTrackerin Interhome-riveillä r. Käytä päivää ja tunnistetta kohti yhtä riviä. Anna openings kokonaislukuna ja paidEUR euromääränä. Jos yksilöllinen tunniste vastaa vain yhtä linkkiä, page voidaan jättää pois. Älä kohdista kampanjan kokonaissummaa yksittäiseen linkkiin. Puuttuva raportti merkitään majoitustaulukossa viivalla.
+- Vertailu laskee saman päivän ja sijoittelun mahdollisille osumille ylärajan käyttämällä pienempää avaus- ja ohjausmäärää. Vain TP -ohjaukset eritellään 27.12.2026 alkaen näyttöjen perusteella, kun täydellinen link_views-aineisto on mukana. Puuttuva näyttö ei todista automaattista liikennettä.
 - Aja raportin rajauksille `node scripts/check-channel-quality.mjs`. Päiväkohtainen erittely näyttää erikseen sivuston avaukset, Travelpayoutsin ohjaukset ja verkoston bottiluokituksen. Oranssi rivi ei yksin osoita bottiliikennettä. Sadan näytön suhdeluku lasketaan vain saman sijoittelun omista avauksista ja näytöistä 27.12.2026 alkaen. Mukana on nopeita ja toistuvia avauksia. Valitse päättynyt raportointijakso.
 - Worker ohittaa esilataukset ja Cloudflaren vahvistamiksi boteiksi merkitsemät pyynnöt, jos tieto on saatavilla. Mittaus ei tallenna laitteen tietoja tai päättele kävijän aitoutta maasta.
 - Alicante-opas käyttää tiedostoja `scripts/alicante-areas.mjs`, `scripts/alicante-day.mjs` ja `scripts/outing-data.mjs`. Aja projektin juuresta `python scripts/check-alicante.py` tai julkaisun jälkeen `python scripts/check-alicante.py --live`. Testi pysäyttää mittauspyynnöt ja ulkoiset siirtymät selaimessa.

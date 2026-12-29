@@ -1,0 +1,44 @@
+.mar {
+  color:#133e38; background:#fffdf8; border:1px solid #cbd9ce; border-radius:20px;
+  margin:2rem 0; padding:clamp(1rem,3vw,2rem); line-height:1.55; overflow-wrap:anywhere
+}
+.mar,#maaliskuun-haut {scroll-margin-top:7rem}
+.mar [hidden] {display:none!important}
+.mar h2 {margin:0 0 .75rem; font-size:clamp(1.45rem,3vw,2rem); line-height:1.2; text-wrap:balance}
+.mar p {max-width:76ch; margin:.6rem 0}
+.mar a,.mar summary {color:#075e55;font-weight:700;text-underline-offset:.2em}
+.mar summary,.mar-jump,.mar details a,.mar fieldset a {display:flex;align-items:center;min-height:46px;cursor:pointer}
+.mar summary::before {content:"+";margin-right:.5em}
+.mar details[open] summary::before {content:"−"}
+.mar details {border-block:1px solid #cbd9ce;margin:.85rem 0}
+#maaliskuun-lampotilat table {width:100%;max-width:48rem;min-width:0;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#maaliskuun-lampotilat caption {text-align:left;font-weight:700;white-space:normal;padding:.7rem 0}
+#maaliskuun-lampotilat :is(th,td) {text-align:left;white-space:normal;padding:.6rem .45rem;border-bottom:1px solid #cbd9ce;min-width:0}
+#maaliskuun-lampotilat tr>*:first-child {padding-left:0;width:30%}
+.mar table span {display:block;font-size:.86rem;font-weight:400}
+.mar td i {display:block;background:#dfeae4;border-radius:4px;margin:.25rem 0;height:6px;overflow:hidden}
+.mar td i::before {content:"";display:block;width:var(--pct);height:100%;background:#087667}
+.mar td:last-child i::before {background:#bc5527}
+.mar-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.mar-pair article {min-width:0;background:#edf5ef;border-radius:15px;padding:clamp(.85rem,2vw,1.3rem);display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:0}
+.mar-pair article h3 {margin:0;font-size:1.3rem}
+.mar-pair fieldset {border:0;min-width:0;margin:0;padding:0}
+.mar-pair legend {font-weight:750;padding:.45rem 0}
+.mar-pair label {display:flex;gap:.45rem;align-items:center;justify-content:space-between;margin-bottom:.6rem;font-weight:550;min-height:3.1rem}
+.mar-pair input {font:inherit;font-size:1rem;min-width:0;width:6rem;flex-shrink:0;padding:.45rem;background:white;border-radius:8px;min-height:44px;border:1px solid #779b90}
+.mar-pair input[aria-invalid=true] {border:2px solid #a13217}
+.mar-pair output {display:block;font-weight:750}
+.mar button {min-height:44px;background:white;color:#075e55;border:1px solid #075e55;border-radius:10px;font:inherit;padding:.45rem .8rem;margin-bottom:1rem;cursor:pointer}
+.mar [role=status]:not(:empty) {padding:1rem;background:#133e38;color:white;border-radius:12px;font-weight:700;max-width:none}
+.mar a[rel=sponsored] {display:block;border-radius:9px;padding:.7rem;margin-bottom:.5rem;background:white;text-decoration:none}
+.mar a[rel=sponsored] span {display:block;font-size:.85rem;font-weight:500}
+.mar :focus-visible {outline:3px solid #b54d17;outline-offset:3px}
+@media(max-width:820px) {
+  .mar-pair {grid-template-columns:minmax(0,1fr)}
+  .mar-pair article {display:block}
+}
+@media(max-width:480px) {
+  #maaliskuun-lampotilat :is(th,td) {font-size:.875rem;padding:.45rem .13rem}
+  .mar table span {font-size:.78rem}
+  #maaliskuun-hinta {margin-inline:-.35rem;padding:.65rem}
+}

@@ -102,7 +102,14 @@ if ("IntersectionObserver" in window && !navigator.globalPrivacyControl && navig
   };
   new MutationObserver(records=>{
     for (const change of records) {
-      if (change.type==="attributes") {
+      if (change.type==="attributes" && change.attributeName!=="href" && change.attributeName!=="rel") {
+        // A fast close and reopen may happen before the next intersection callback.
+        for (const link of change.target.querySelectorAll(selector)) {
+          cancel(link);
+          observer.unobserve(link);
+          observer.observe(link);
+        }
+      } else if (change.type==="attributes") {
         cancel(change.target);
         observer.unobserve(change.target);
         observe(change.target);
@@ -120,7 +127,7 @@ if ("IntersectionObserver" in window && !navigator.globalPrivacyControl && navig
         for (const node of change.addedNodes) observe(node);
       }
     }
-  }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["href","rel"]});
+  }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["href","rel","open","hidden"]});
   function restartViews() {
     observer.disconnect();
     for (const link of timers.keys()) cancel(link);

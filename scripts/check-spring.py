@@ -154,6 +154,9 @@ def check(br,slug,city,count,totals):
         other.close()
     print(slug,'budget handoff OK',flush=True)
     hits.clear()
+    if slug=='maalis':
+        for summary in L('.mar-pair summary').all():summary.tap()
+        count+=5
     p.evaluate("window.addEventListener('click',e=>e.preventDefault())")
     for a in L('a[rel~=sponsored]').all():
         a.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
