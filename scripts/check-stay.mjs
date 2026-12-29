@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import { example, compare } from "../public/assets/stay-compare.mjs";
+const price = (night,fee=0,deposit=0)=>[night,0,0,fee,0,deposit];
+assert.equal(example(1,7).flat.total,78200);
+assert.equal(example(1,8).hotel.total,example(1,8).flat.total);
+assert.match(example(1,9).tip,/9 yötä/);
+assert.match(example(0,14).tip,/14 yötä/);
+assert.match(example(2,7).tip,/5 yötä/);
+assert.match(compare(price(1300,500),price(1400),5).tip,/Hotelli.*6 yötä/);
+assert.match(compare(price(10),price(9,90),90).tip,/90 yön/);
+assert.equal(compare(price(101,50,900),price(101,50),3).headline,"Sama hinta");
+assert.equal(compare(price(101,50),price(101,50),3).hotel.total,353);
+console.log("Stay prices, deposits and break-even nights OK");

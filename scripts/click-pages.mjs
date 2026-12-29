@@ -348,6 +348,10 @@ export default {
   "/artikkelit/villajoyosa/": [
     "Expedia",
     "Kiwi.com"
+  ],
+  "/artikkelit/hotelli-vai-loma-asunto-espanjassa/": [
+    "Expedia",
+    "Interhome"
   ]
 };
 export const events = {
@@ -814,5 +818,11 @@ export const events = {
   "/artikkelit/altea/|Expedia|eo-trip-altea": ["hotelli","Rantakatu vai vanhakaupunki?"],
   "/artikkelit/altea/|Kiwi.com|eo_altea_alc": ["lento","Rantakatu vai vanhakaupunki?"],
   "/artikkelit/villajoyosa/|Expedia|eo-trip-vila": ["hotelli","Päiväretki vai yö Villajoyosassa?"],
-  "/artikkelit/villajoyosa/|Kiwi.com|eo_vila_alc": ["lento","Päiväretki vai yö Villajoyosassa?"]
+  "/artikkelit/villajoyosa/|Kiwi.com|eo_vila_alc": ["lento","Päiväretki vai yö Villajoyosassa?"],
+  "/artikkelit/hotelli-vai-loma-asunto-espanjassa/|Expedia|eo-stay-fuengirola": ["hotelli","Fuengirola"],
+  "/artikkelit/hotelli-vai-loma-asunto-espanjassa/|Interhome|eo-stay-fuengirola": ["loma-asunto","Fuengirola"],
+  "/artikkelit/hotelli-vai-loma-asunto-espanjassa/|Expedia|eo-stay-alicante": ["hotelli","Alicante"],
+  "/artikkelit/hotelli-vai-loma-asunto-espanjassa/|Interhome|eo-stay-alicante": ["loma-asunto","Alicante"],
+  "/artikkelit/hotelli-vai-loma-asunto-espanjassa/|Expedia|eo-stay-torrevieja": ["hotelli","Torrevieja"],
+  "/artikkelit/hotelli-vai-loma-asunto-espanjassa/|Interhome|eo-stay-torrevieja": ["loma-asunto","Torrevieja"]
 };

@@ -1,0 +1,52 @@
+.stay {--sea:#105950;--sand:#f8f4eb;--line:#c8d9d4}
+.stay .guide-block {margin-block:2rem;scroll-margin-top:6rem}
+.stay .guide-block p {max-width:76ch;line-height:1.65}
+.stay-pair,.stay-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.stay-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.stay-grid>div,.stay fieldset {background:#fff;border:1px solid var(--line);border-radius:1rem;min-width:0;margin:0;padding:1.2rem}
+.stay-grid h3 {margin:0 0 .6rem}
+.stay-grid>div {display:flex;flex-direction:column;gap:.55rem}
+.stay-grid p {margin:0}
+.stay-grid table {margin:auto 0 .6rem;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.stay-grid :is(th,td) {text-align:right;padding:.45rem .12rem;border-bottom:1px solid var(--line);white-space:nowrap;font-size:.95rem}
+.stay-grid tr>:first-child {text-align:left}
+.stay-grid b {color:var(--sea)}
+.stay-town>a {display:block;border-radius:.7rem;padding:.8rem;background:var(--sand);color:#144f49;font-weight:700;line-height:1.4}
+.stay-town>a:hover {background:#e2f1eb}
+.stay-town small,.stay output small {display:block;font-weight:400;font-size:.88rem}
+#stay-form {margin-block:1.4rem}
+.stay-controls,.stay-buttons {display:flex;gap:.55rem;align-items:end;flex-wrap:wrap}
+.stay-controls {gap:1rem;margin-bottom:1rem;font-weight:650}
+.stay-buttons {margin-top:.35rem}
+.stay-buttons button {cursor:pointer;font:inherit;min-height:46px;color:var(--sea);border:1px solid var(--sea);border-radius:2rem;background:white;padding:.45rem .95rem}
+.stay-buttons button[aria-pressed=true] {background:var(--sea);color:white}
+.stay legend {font-size:1.25rem;font-weight:750;color:var(--sea);padding:0 .4rem}
+.stay fieldset {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;background:var(--sand)}
+.stay label {display:flex;flex-direction:column;justify-content:space-between;font-size:1rem;line-height:1.35;gap:.35rem;font-weight:600}
+.stay input {box-sizing:border-box;width:100%;min-height:46px;border:1px solid #79988f;background:white;color:#153a34;font:inherit;padding:.5rem .75rem;border-radius:.5rem}
+.stay-controls input {width:7rem}
+.stay input[aria-invalid=true] {border:2px solid #a13218}
+.stay output {display:grid;gap:.9rem;border-radius:1rem;margin-top:1rem;padding:1.5rem;background:var(--sea);color:white;line-height:1.5}
+.stay output strong {font-size:clamp(1.3rem,3vw,1.9rem);color:white}
+.stay output b {display:block;color:white}
+.stay output .stay-pair {border-block:1px solid #ffffff55;padding-block:.8rem;font-variant-numeric:tabular-nums}
+@media(max-width:980px){
+  .stay-grid {grid-template-columns:1fr}
+  .stay fieldset {grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .stay-pair {gap:.5rem}
+  .stay fieldset {padding:.6rem;gap:.65rem}
+  .stay legend {font-size:1rem;padding:0 .12rem}
+  .stay fieldset label {font-size:.875rem;min-height:4.55rem;overflow-wrap:anywhere;hyphens:auto}
+  .stay fieldset label:last-child {min-height:5.7rem}
+  .stay input {font-size:1rem;padding:.4rem}
+  .stay-buttons {gap:.3rem}
+  .stay-buttons button {font-size:.875rem;padding:.4rem .55rem}
+  .stay output,.stay-grid>div {padding:.88rem}
+  .stay output small {font-size:.8rem}
+  .stay output .stay-pair {grid-template-columns:1fr}
+}
+.stay .stay-grid table {min-width:0;table-layout:auto}
+.stay .stay-grid table :is(th,td) {min-width:0;width:auto;padding:.45rem .12rem;font-size:.95rem;text-align:right}
+.stay .stay-grid table tr>:first-child {text-align:left}
