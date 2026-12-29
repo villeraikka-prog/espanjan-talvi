@@ -142,3 +142,21 @@
   #lomavertailu th:first-child {width:33%}
   #lomavertailu :is(td,th):last-child {width:35%}
 }
+
+.stay-winter {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.6rem}
+.stay-winter a {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:48px;gap:.3rem;background:#fbf4e6;padding:.65rem .9rem;border-radius:.65rem;color:#164a43;text-underline-offset:.2em}
+.stay-winter a:hover {background:#ffe5ba}
+#talvi-1,#talvi-3,#loma-majoitushaku,#loma-limit,#loma-paid {scroll-margin-top:9rem}
+.stay-nights {display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem;margin:1rem 0}
+.stay-nights label {flex:1 1 9rem}
+#loma-app .stay-nights p {flex:2 1 14rem;margin:0}
+#loma-prepay:disabled {opacity:.65;cursor:default}
+.stay-cap {border-block:1px solid #ffffff50;padding:.7rem 0;margin:.8rem 0;font-variant-numeric:tabular-nums}
+#loma-app .stay-cap h3 {margin-top:0}
+#loma-app .loma-result:has(.stay-cap:not([hidden])) {position:static}
+#loma-majoitushaku .stay-target {background:#fff0d2;padding:.65rem;color:#123d3a;border-radius:.5rem;font-weight:600}
+#loma-app #loma-daily {font-size:1rem;color:#fff4da;line-height:1.55}
+
+.stay-winter {margin-bottom:1.15rem}
+#loma-app .stay-cap #loma-find {margin-top:.65rem;justify-content:center;text-align:center;padding:.5rem .75rem;background:#ffe1ab;color:#133e38;border-radius:.6rem;text-decoration:none}
+#loma-app .stay-cap #loma-find:hover {background:#fff1d6}

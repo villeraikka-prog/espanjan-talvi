@@ -90,6 +90,27 @@ if (typeof document!=="undefined") {
   const costsFromFields=()=>Object.fromEntries(inputs.map(f=>[f.id.slice(5),optional(f)]));
   const quoteLinks=[...searches.querySelectorAll("[data-quote]")];
   let valid=false;
+  function showCeiling(limit,nights,other,missing){
+    const show=limit!==null && other!==null;
+    el("cap").hidden=!show;
+    const available=limit-other;
+    el("target").hidden=el("find").hidden=!show||available<=0;
+    if(!show)return;
+    const price=available<0?"Muut kulut ylittävät budjetin "+money(-available)+"."
+      :"Enintään "+money(available)+" yhteensä"+(nights>0?" · "+money(Math.floor(available/nights))+" / yö ("+nights+" "+(nights===1?"yö":"yötä")+")":"");
+    const note=missing?" Alustava arvio. Täytä vielä muut kulut tai merkitse niihin 0.":"";
+    el("ceiling").textContent=price+note;
+    const name=city.selectedOptions[0]?.textContent;
+    el("target").textContent=name+" · "+price+note;
+    el("find").href=city.value?"#loma-majoitushaku":"#loma-city";
+    el("find").textContent=city.value?name+" · Katso majoitusvaihtoehdot ↓":"Valitse kohde loma-majoitushakua varten ↑";
+  }
+  el("prepay").onclick=()=>{
+    const sum=optional(el("flight"))+optional(el("stay"));
+    el("paid").value=(sum/100).toFixed(2).replace(".",",");
+    el("before").value="";
+    el("paid").dispatchEvent(new Event("input",{bubbles:true}));
+  };
   function update(){
     const own=el("days").value==="own";
     el("custom").parentElement.hidden=!own;
@@ -98,6 +119,14 @@ if (typeof document!=="undefined") {
     el("custom").setAttribute("aria-invalid",String(bad));
     let message=bad?"Anna kestoksi 1–90 kokonaista päivää.":"";
     const raw=costsFromFields();
+    el("prepay").disabled=raw.flight===null||raw.stay===null||raw.flight+raw.stay>9999999;
+    const field=el("nights");
+    field.placeholder=bad?"":String(days-1);
+    const nights=field.value.trim()||field.placeholder;
+    const invalidNights=!/^\d{1,2}$/.test(nights)||Number(nights)>90;
+    field.setAttribute("aria-invalid",String(invalidNights));
+    if(!message&&invalidNights)message="Anna majoituksen kestoksi 0–90 yötä.";
+    let other=null;
     for(const a of quoteLinks){
       const value=raw[a.dataset.quote];
       a.textContent=value==null?"Lisää hinta laskuriin ↑":"Laskurissa "+money(value)+" · Muokkaa ↑";
@@ -114,13 +143,15 @@ if (typeof document!=="undefined") {
     el("numbers").hidden=!!message;
     if(!message){
       const result=holiday(days,adults,children,costs);
+      other=result.total-costs.stay;
       const schedule=payments(result.total,costs.paid,costs.flight,costs.stay,optional(el("before")));
       el("summary").textContent=(city.value?city.selectedOptions[0].textContent+" · ":"")+days+" pv · "+(adults+children)+" hlö";
       for(const key of ["total","food","person","left"]) el(key).textContent=result[key]<0?"—":money(result[key]);
       el("done").textContent=money(costs.paid);
       el("due").textContent=schedule?money(schedule.due):"—";
       el("local").textContent=schedule?money(schedule.local):"—";
-      el("daily").textContent=schedule?"Matkalla keskimäärin "+money(Math.round(schedule.local/days))+" päivässä koko seurueelle.":"";
+      el("daily").textContent=schedule?(partial?"Täytettyjen kulujen perusteella käyttörahaa":"Käyttörahaa")+" päivässä "+money(Math.round(schedule.local/days))+
+        (adults+children>1?" eli "+money(Math.round(schedule.local/(days*(adults+children))))+" henkeä kohti.":"."):"";
       el("balance").hidden=limit===null;
       el("balance").textContent=balance(result.total,limit,partial);
       el("balance").classList.toggle("over",limit!==null && result.total>limit);
@@ -130,6 +161,7 @@ if (typeof document!=="undefined") {
       }
     }
     valid=!message;
+    showCeiling(limit,Number(nights),valid?other:null,Object.entries(raw).some(([k,v])=>k!=="paid"&&k!=="stay"&&v===null));
     el("quick").textContent=!valid?"Tarkista luvut":"Yhteensä "+el("total").textContent;
     el("notice").textContent=message||(partial?"Mukana ovat vain täytetyt kulut. Merkitse 0, jos kulua ei ole.":"");
     comparison.render({days,adults,children,limit,costs:raw,valid});
@@ -140,6 +172,7 @@ if (typeof document!=="undefined") {
     const empty=type==="reset";
     el("days").value="7";
     el("custom").value="";
+    el("nights").value="";
     el("adults").value=type==="solo"?"1":"2";
     el("children").value=type==="family"?"2":"0";
     el("before").value="";
