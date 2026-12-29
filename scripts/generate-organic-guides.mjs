@@ -12,6 +12,7 @@ import { week } from "./week-plan.mjs";
 import { wishes, seasonDescriptions } from "./month-wishes.mjs";
 import { renderMonthWindow } from "./month-window.mjs";
 import {weekPage} from "./week-weather.mjs";
+import { pairs as coastPairs, coastPage } from "./coast-pairs.mjs";
 import { easterPage, easterSlug } from "./easter-guide.mjs";
 import { stayPage, staySlug } from "./stay-guide.mjs";
 import { skiPage, skiSlug } from "./family-week.mjs";
@@ -683,6 +684,7 @@ export function renderOrganicGuideOutputs() {
     [path.join(publicRoot,"lomaviikon-saa","index.html"),weekPage({photo:photoById.get("valencia"),renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})],
     [path.join(publicRoot,articleDirectoryRoute,skiSlug,"index.html"),skiPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})],
     [path.join(publicRoot,articleDirectoryRoute,staySlug,"index.html"),stayPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})],
+    ...coastPairs.map(pair=>[path.join(publicRoot,articleDirectoryRoute,pair.slug,"index.html"),coastPage(pair,{photos:photoById,renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})]),
     [path.join(publicRoot,articleDirectoryRoute,easterSlug,"index.html"),easterPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})],
     ...coastalGuides({renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin}).map(([slug,html])=>[path.join(publicRoot,articleDirectoryRoute,slug,"index.html"),html]),
     ...decisions.map(([slug,html])=>[path.join(publicRoot,articleDirectoryRoute,slug,"index.html"),html]),

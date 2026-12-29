@@ -356,6 +356,14 @@ export default {
   "/artikkelit/paasiainen-espanjassa/": [
     "Expedia",
     "Interhome"
+  ],
+  "/artikkelit/benidorm-vai-torrevieja/": [
+    "Expedia",
+    "Interhome"
+  ],
+  "/artikkelit/malaga-vai-fuengirola/": [
+    "Expedia",
+    "Interhome"
   ]
 };
 export const events = {
@@ -834,5 +842,13 @@ export const events = {
   "/artikkelit/paasiainen-espanjassa/|Expedia|eo-easter-alicante": ["hotelli","Alicante"],
   "/artikkelit/paasiainen-espanjassa/|Interhome|eo-easter-alicante": ["loma-asunto","Alicante"],
   "/artikkelit/paasiainen-espanjassa/|Expedia|eo-easter-murcia": ["hotelli","Murcia"],
-  "/artikkelit/paasiainen-espanjassa/|Expedia|eo-easter-cartagena": ["hotelli","Cartagena"]
+  "/artikkelit/paasiainen-espanjassa/|Expedia|eo-easter-cartagena": ["hotelli","Cartagena"],
+  "/artikkelit/benidorm-vai-torrevieja/|Expedia|eo-coast-benidorm": ["hotelli","Benidorm"],
+  "/artikkelit/benidorm-vai-torrevieja/|Interhome|eo-coast-benidorm": ["loma-asunto","Benidorm"],
+  "/artikkelit/benidorm-vai-torrevieja/|Expedia|eo-coast-torrevieja": ["hotelli","Torrevieja"],
+  "/artikkelit/benidorm-vai-torrevieja/|Interhome|eo-coast-torrevieja": ["loma-asunto","Torrevieja"],
+  "/artikkelit/malaga-vai-fuengirola/|Expedia|eo-coast-malaga": ["hotelli","Málaga"],
+  "/artikkelit/malaga-vai-fuengirola/|Interhome|eo-coast-malaga": ["loma-asunto","Málaga"],
+  "/artikkelit/malaga-vai-fuengirola/|Expedia|eo-coast-fuengirola": ["hotelli","Fuengirola"],
+  "/artikkelit/malaga-vai-fuengirola/|Interhome|eo-coast-fuengirola": ["loma-asunto","Fuengirola"]
 };

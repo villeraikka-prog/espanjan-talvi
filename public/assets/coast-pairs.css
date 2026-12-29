@@ -1,0 +1,38 @@
+.coast {--sea:#10534f;--sand:#fbf4e7}
+.coast .guide-block {margin-block:2rem;scroll-margin-top:6rem}
+.coast .guide-block p {line-height:1.65;max-width:75ch}
+.pair-cols,.pair-days {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.pair-cols>section,.coast fieldset {min-width:0;margin:0;padding:clamp(.85rem,2vw,1.4rem);background:white;border:1px solid #c8d9d4;border-radius:1rem}
+.pair-cols>section {display:flex;flex-direction:column}
+.pair-cols h3 {margin:.3rem 0;font-size:1.45rem}
+.pair-cols p {margin:.55rem 0}
+.pair-cols .eyebrow {color:#893e24}
+.coast .pair-ads {display:grid;gap:.55rem;margin-top:auto;padding-top:1rem}
+.pair-ads a {padding:.72rem .9rem;background:#edf5f2;color:#104e48;text-decoration:none;font-weight:700;border-radius:.72rem}
+.pair-ads a:hover {background:#dcece7;text-decoration:underline}
+.pair-ads small {display:block;font-weight:500;font-size:.88rem}
+.coast fieldset,.pair-days {background:var(--sand)}
+.pair-days {grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));padding:1rem;border-radius:1rem}
+.coast legend {font-size:1.2rem;font-weight:750;color:var(--sea)}
+.coast label {display:grid;gap:.35rem;font-weight:650;line-height:1.4;min-width:0}
+.coast fieldset label+label {margin-top:.7rem}
+.coast :is(input,select) {box-sizing:border-box;width:100%;min-width:0;min-height:46px;color:#143a39;background:white;border-radius:.55rem;border:1px solid #79988f;padding:.5rem;font:inherit;font-size:1rem}
+.coast input[aria-invalid=true] {border:2px solid #a13218}
+.coast .pair-control {display:flex;align-items:end;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin:1rem 0}
+.pair-control button {font:inherit;min-height:46px;background:#fff;border:1px solid var(--sea);border-radius:2rem;padding:.5rem 1rem;color:var(--sea);cursor:pointer}
+.pair-control button:hover {background:#edf5f2}
+.coast output {display:grid;gap:.5rem;padding:1.2rem;background:var(--sea);color:white;border-radius:1rem;margin:1rem 0;line-height:1.5}
+.coast output strong {font-size:1.32rem;color:white}
+@media(max-width:700px){
+ .pair-cols {grid-template-columns:1fr}
+ .coast form .pair-cols,.pair-days {grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+ .coast fieldset,.pair-days {padding:.55rem}
+ .coast legend {font-size:1rem}
+ .coast fieldset label,.pair-days label {font-size:.875rem}
+ .coast fieldset label {min-height:5.7rem;align-content:space-between}
+ .pair-days select {padding:.3rem;font-size:1rem}
+ .pair-control input {max-width:6rem}
+}
+@media(max-width:379px){.pair-days {grid-template-columns:1fr}.pair-days label {display:flex;align-items:center;justify-content:space-between}.pair-days select {width:65%}}
+@media(min-width:701px){.pair-days {grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}}
+@media(min-width:1200px){.pair-days {grid-template-columns:repeat(7,minmax(0,1fr))}}

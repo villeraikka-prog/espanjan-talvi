@@ -691,12 +691,12 @@ function renderProfile(record) {
   ])].sort();
   const planningLinks={
   "alicante": "<li><a href=\"/artikkelit/altea/\">Altean vanhakaupunki ja La Rodan ranta</a></li><li><a href=\"/artikkelit/villajoyosa/\">Villajoyosan värikkäät talot ja suklaamuseo</a></li><li><a href=\"/artikkelit/alicanten-lentokentalta-keskustaan/\">C6-bussilla Alicanten lentoasemalta keskustaan</a></li><li><a href=\"/lomaviikon-saa/\">Kuinka usein lomaviikolla on lämmintä?</a></li>",
-  "malaga": "<li><a href=\"/artikkelit/malagan-lentokentalta-keskustaan/\">Málagan kentältä keskustaan</a></li><li><a href=\"/artikkelit/malagan-lentokentalta-marbellaan/\">Jatkomatka lentoasemalta Marbellaan</a></li><li><a href=\"/lomaviikon-saa/\">Kuinka usein lomaviikolla on lämmintä?</a></li>",
-  "benidorm": "<li><a href=\"/artikkelit/altea/\">Altean vanhakaupunki ja La Rodan ranta</a></li><li><a href=\"/artikkelit/villajoyosa/\">Villajoyosan värikkäät talot ja suklaamuseo</a></li><li><a href=\"/artikkelit/alicanten-lentokentalta-benidormiin/\">Alicanten lentoasemalta Benidormiin</a></li>",
+  "malaga": "<li><a href=\"/artikkelit/malaga-vai-fuengirola/\">Málaga vai Fuengirola?</a></li><li><a href=\"/artikkelit/malagan-lentokentalta-keskustaan/\">Málagan kentältä keskustaan</a></li><li><a href=\"/artikkelit/malagan-lentokentalta-marbellaan/\">Jatkomatka lentoasemalta Marbellaan</a></li><li><a href=\"/lomaviikon-saa/\">Kuinka usein lomaviikolla on lämmintä?</a></li>",
+  "benidorm": "<li><a href=\"/artikkelit/benidorm-vai-torrevieja/\">Benidorm vai Torrevieja?</a></li><li><a href=\"/artikkelit/altea/\">Altean vanhakaupunki ja La Rodan ranta</a></li><li><a href=\"/artikkelit/villajoyosa/\">Villajoyosan värikkäät talot ja suklaamuseo</a></li><li><a href=\"/artikkelit/alicanten-lentokentalta-benidormiin/\">Alicanten lentoasemalta Benidormiin</a></li>",
   "calp": "<li><a href=\"/artikkelit/altea/\">Altean vanhakaupunki ja La Rodan ranta</a></li><li><a href=\"/artikkelit/villajoyosa/\">Villajoyosan värikkäät talot ja suklaamuseo</a></li><li><a href=\"/artikkelit/alicanten-lentokentalta-calpiin/\">Alicanten lentoasemalta Calpiin</a></li>",
   "cartagena": "<li><a href=\"/artikkelit/costa-calida-ilman-autoa/\">Retket Costa Cálidalla ilman autoa</a></li>",
-  "fuengirola": "<li><a href=\"/artikkelit/hiihtoloma-espanjassa/\">Suunnittele perheen hiihtoloma Espanjassa</a></li>",
-  "torrevieja": "<li><a href=\"/artikkelit/espanja-kesakuussa/\">Kesäkuun uimakelit ja matkabudjetti</a></li>",
+  "fuengirola": "<li><a href=\"/artikkelit/malaga-vai-fuengirola/\">Málaga vai Fuengirola?</a></li><li><a href=\"/artikkelit/hiihtoloma-espanjassa/\">Suunnittele perheen hiihtoloma Espanjassa</a></li>",
+  "torrevieja": "<li><a href=\"/artikkelit/benidorm-vai-torrevieja/\">Benidorm vai Torrevieja?</a></li><li><a href=\"/artikkelit/espanja-kesakuussa/\">Kesäkuun uimakelit ja matkabudjetti</a></li>",
   "valencia": "<li><a href=\"/artikkelit/espanja-huhtikuussa/\">Huhtikuun kevätpäivät ja pääsiäinen</a></li><li><a href=\"/lomaviikon-saa/\">Kuinka usein lomaviikolla on lämmintä?</a></li>",
   "javea-xabia": "<li><a href=\"/artikkelit/autonvuokraus-espanjassa/\">Vertaa vuokra-auton kokonaishintaa</a></li>",
   "murcia": "<li><a href=\"/lomaviikon-saa/\">Kuinka usein lomaviikolla on lämmintä?</a></li>"

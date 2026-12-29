@@ -143,6 +143,8 @@ export function decisionPages(env) {
 
 export function directoryChoices() {
   const section = (id,title,items) => `<section id="${id}"><h2>${title}</h2><ul class="guide-directory-grid" role="list">
+    <li><a href="/artikkelit/benidorm-vai-torrevieja/">Benidorm vai Torrevieja?</a><p>Vertaa rantoja ja laske majoituksen ja kenttäkyytien yhteishinta.</p></li>
+    <li><a href="/artikkelit/malaga-vai-fuengirola/">Málaga vai Fuengirola?</a><p>Valitse retkipäivät ja vertaa viikon junamatkoihin kuluvaa aikaa.</p></li>
     ${items.map(g=>`<li>${toGuide(g)}<p>${g.teaser}</p></li>`).join("")}
   </ul></section>`;
   return `<nav class="guide-jumps" aria-label="Opasaiheet"><a href="#kohdevertailut">Kohdevertailut</a><a href="#talvikuukaudet">Kuukaudet</a><a href="#matkan-suunnittelu">Matka ja reitit</a><a href="#lentokentat">Lentokentät</a><a href="#costa-blanca-oppaat">Costa Blanca</a><a href="#lisaa-oppaita">Pidempi matka</a></nav>
