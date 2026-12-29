@@ -333,6 +333,10 @@ export default {
   "/artikkelit/autonvuokraus-espanjassa/": [
     "Auto Europe",
     "EconomyBookings"
+  ],
+  "/lomaviikon-saa/": [
+    "Kiwi.com",
+    "Expedia"
   ]
 };
 export const events = {
@@ -774,5 +778,12 @@ export const events = {
   "/artikkelit/alicanten-lentokentalta-calpiin/|Interhome|e-alicanten-lentokentalta-calp": ["loma-asunto","Millä pysäkillä jäät pois?"],
   "/artikkelit/autonvuokraus-espanjassa/|Auto Europe|eo_rental_alc": ["auto","Hae tarjoukset omille päivillesi"],
   "/artikkelit/autonvuokraus-espanjassa/|Auto Europe|eo_rental_agp": ["auto","Hae tarjoukset omille päivillesi"],
-  "/artikkelit/autonvuokraus-espanjassa/|EconomyBookings|eo_rental_lei": ["auto","Hae tarjoukset omille päivillesi"]
+  "/artikkelit/autonvuokraus-espanjassa/|EconomyBookings|eo_rental_lei": ["auto","Hae tarjoukset omille päivillesi"],
+  "/lomaviikon-saa/|Kiwi.com|eo_week_alc": ["lento","Alicante"],
+  "/lomaviikon-saa/|Expedia|eo-week-alicante": ["hotelli","Alicante"],
+  "/lomaviikon-saa/|Kiwi.com|eo_week_agp": ["lento","Málaga"],
+  "/lomaviikon-saa/|Expedia|eo-week-malaga": ["hotelli","Málaga"],
+  "/lomaviikon-saa/|Expedia|eo-week-murcia": ["hotelli","Murcia"],
+  "/lomaviikon-saa/|Kiwi.com|eo_week_vlc": ["lento","Valencia"],
+  "/lomaviikon-saa/|Expedia|eo-week-valencia": ["hotelli","Valencia"]
 };

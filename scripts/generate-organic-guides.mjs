@@ -10,6 +10,7 @@ import { airportPanel, doorRoute, insertDoorSection } from "./airport-panel.mjs"
 import { week } from "./week-plan.mjs";
 import { wishes, seasonDescriptions } from "./month-wishes.mjs";
 import { renderMonthWindow } from "./month-window.mjs";
+import {weekPage} from "./week-weather.mjs";
 import { skiPage, skiSlug } from "./family-week.mjs";
 import { decisionPages, directoryChoices, winterContent } from "./decision-guides.mjs";
 import { plannerRoute, plannerContent } from "./planner-page.mjs";
@@ -394,6 +395,7 @@ function renderArticleDirectory(photo) {
         <section id="matkan-suunnittelu">
           <h2>Matka-aika ja rannikkokohteet</h2>
           <ul class="guide-directory-grid" role="list">
+            <li><a href="/lomaviikon-saa/">Lomaviikon sää Espanjassa</a><p>Kuinka usein omalle viikollesi on osunut lämpimiä päiviä? Vertaa neljää kaupunkia ja kokeile eri lähtöpäiviä.</p></li>
             <li><a href="/minne-espanjaan/">Minne Espanjaan?</a><p>Valitse matkakuukausi ja omat toiveesi. Katso, mitkä kohteet sopivat sinulle parhaiten.</p></li>
             <li><a href="/meriveden-lampotila-espanjassa/">Meriveden lämpötila Espanjassa</a><p>Valitse kuukausi ja veden vähimmäislämpö tai selaa yhden kohteen uintikautta.</p></li>
             ${renderLinks(mainArticles)}
@@ -577,7 +579,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs(title, parentLink)}
       <div class="${intro || slug==="costa-blanca-vai-aurinkorannikko" ? "guide-start" : "editorial-hero page-hero"}"><header class="page-heading"><p class="eyebrow">${shift ? "Matka-aika · Manner-Espanja" : escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${jumpLinks}</header>${renderImage(photo, { eager: true })}</div>
-      ${guideIndex(guideLinks)}${slug==="costa-blanca"?blanca():""}${airport ? moreRoutes(slug) : ""}${shift ? wishes(quickGuide.climateComparison.month) : ""}${annual ? `<div class="article-quick-guide prose">${renderTravelSection(weatherCalendar)}
+      ${guideIndex(guideLinks)}${annual||shift?'<p class="rail-next"><a href="/lomaviikon-saa/'+(shift?'#kuu-'+quickGuide.climateComparison.month:'')+'">Vertaa lomaviikkosi lämpöä ja sadetta neljässä kaupungissa</a></p>':""}${slug==="costa-blanca"?blanca():""}${airport ? moreRoutes(slug) : ""}${shift ? wishes(quickGuide.climateComparison.month) : ""}${annual ? `<div class="article-quick-guide prose">${renderTravelSection(weatherCalendar)}
       ${renderTravelSection(warmYear)}</div>` : ""}${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}${shift}
       <div class="article-layout">
         <article class="prose">
@@ -672,6 +674,7 @@ export function renderOrganicGuideOutputs() {
   const decisions = decisionPages({photos:photoById, renderImage, renderHead, renderHeader, renderBreadcrumbs, renderFooter, canonicalOrigin, maps:travelMapRenderers});
   return new Map([
     [path.join(publicRoot,"talvehtiminen-espanjassa","index.html"),winter],
+    [path.join(publicRoot,"lomaviikon-saa","index.html"),weekPage({photo:photoById.get("valencia"),renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})],
     [path.join(publicRoot,articleDirectoryRoute,skiSlug,"index.html"),skiPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})],
     ...decisions.map(([slug,html])=>[path.join(publicRoot,articleDirectoryRoute,slug,"index.html"),html]),
     [path.join(publicRoot, plannerRoute, "index.html"), renderPlanner(photoById)],

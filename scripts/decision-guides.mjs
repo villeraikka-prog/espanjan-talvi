@@ -132,7 +132,7 @@ export function decisionPages(env) {
   ${renderHeader("/artikkelit/")}
   <main id="sisalto" class="article-shell article-shell-wide decisions">
     ${renderBreadcrumbs(g.name,'<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>')}
-    ${g.sides ? heading+guideIndex(sections)+pairContent(g,env) : `<div class="guide-start">${heading}${renderImage(photo,{eager:true})}</div>${guideIndex(sections)}${wishes(g.month)}${g.month===3?marchDates():""}${monthContent(g)}`}
+    ${g.sides ? heading+guideIndex(sections)+pairContent(g,env) : `<div class="guide-start">${heading}${renderImage(photo,{eager:true})}</div>${guideIndex(sections)}<p class="rail-next"><a href="/lomaviikon-saa/#kuu-${g.month}">Vertaa oman lomaviikkosi säätä neljässä kaupungissa</a></p>${wishes(g.month)}${g.month===3?marchDates():""}${monthContent(g)}`}
   </main>
   ${renderFooter()}${g.sides?'<script type="module" src="/assets/season.mjs"></script>':""}${twoTowns(g)?'<script type="module" src="/assets/two-towns.mjs"></script>':""}
 </body>
