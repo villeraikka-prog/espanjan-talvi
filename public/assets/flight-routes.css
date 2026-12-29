@@ -1,0 +1,14 @@
+.flight-routes {background:#f1f6ef;color:#143e39;border:1px solid #d5e4d7;border-radius:1rem;margin:1.35rem 0;padding:clamp(.95rem,2.2vw,1.5rem);overflow-wrap:anywhere}
+.flight-routes :is(h2,h3) {margin:0;font:600 clamp(1.25rem,2vw,1.5rem)/1.3 Georgia,serif}
+.flight-routes p {margin:.5rem 0 1rem;line-height:1.5;max-width:70ch}
+.flight-routes>div {display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.flight-routes>div+div {margin-top:.75rem}
+.flight-routes strong {min-width:9rem}
+.flight-routes a {display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;background:white;border:1px solid #adc5b9;border-radius:.65rem;color:#104e45;text-decoration:underline;text-underline-offset:.18em;font:600 .97rem/1.35 Arial,sans-serif;padding:.5rem .85rem}
+.flight-routes a:hover {background:#14584d;color:white}
+@media(max-width:720px){
+ .flight-routes>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .flight-routes strong {grid-column:1/-1}
+ .flight-routes a {padding:.45rem .25rem;font-size:.94rem}
+ .flight-routes>div:last-child a:last-child {grid-column:1/-1}
+}

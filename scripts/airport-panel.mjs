@@ -1,3 +1,4 @@
+import {returnPlan} from "./flight-margin.mjs";
 import { routeBoard } from "./airport-board.mjs";
 import { early, party } from "./ride-plan.mjs";
 import { routes } from "../public/assets/airport-routes.mjs";
@@ -51,7 +52,7 @@ function timing(id) {
 export function doorSection(id) {
   const [,tip,href,label]=stops[id];
   return {id:"ehdinko",heading:id==="malaga"?"Ehdinkö viimeiseen junaan keskustaan?":id==="alicante"?"Kuinka paljon aikaa jää C6-bussille?":id==="fuengirola"?"Ehdinkö viimeiseen C1-junaan?":"Ehdinkö viimeiseen bussiin "+labels[id]+"?",
-    html:`<p>${tip} <a href="${href}">${label}</a>.</p>${timing(id)}${["fuengirola","torrevieja"].includes(id)?`<p class="mile-alert" hidden id="connection-action"><span></span> <a href="${id==="fuengirola"?"#suora-kyyti":"#area-rides"}">Tarkista suora kyyti</a></p>`:""}
+    html:`<p>${tip} <a href="${href}">${label}</a>.</p>${timing(id)}<p class="mile-alert" hidden id="connection-action"><span></span> <a href="${id==="fuengirola"?"#suora-kyyti":id==="torrevieja"?"#area-rides":"#kyyti"}">Tarkista suora kyyti</a></p>
     <p>Jos saavut viimeisen vuoron jälkeen, sovi avainten noudosta etukäteen. Kysy kuljettajalta, kuinka pitkään hän odottaa lennon viivästyessä ja mitä lisäaika maksaa.</p>
     ${id==="torrevieja" ? '<a href="#kuljetuslaskuri">Laske hinta perille asti →</a>' : ["benidorm","fuengirola","calp"].includes(id) ? '<a href="#kyytihinta">Vertaa hintoja majoituksen ovelle asti →</a>' : '<a href="#kyyti">Vertaa taksia ja ennakkokyytiä →</a>'}`};
 }
@@ -63,7 +64,14 @@ export function insertDoorSection(sections,id) {
     sections[i]={...sections[i],html:sections[i].html+compareLink(id)};
   }
   const back=sections.findIndex(s=>s.id==="paluu");
-  if(back>=0) sections[back]={...sections[back],html:sections[back].html+early(id)+(sections[back].returnOffer||"")};
+  if(back>=0){
+    const section=sections[back];
+    const booking=section.returnOffer?`<div id="paluuhaku">${section.returnOffer}</div>`:"";
+    sections[back]={...section,html:section.html+returnPlan(id)+early(id)+booking};
+  }else if(id==="torrevieja"){
+    const i=sections.findIndex(s=>s.id==="paluumatka");
+    sections[i]={...sections[i],html:sections[i].html+returnPlan(id)};
+  }
   sections.splice(index+1,0,doorSection(id));
 }
 const amount = (id,label,value="") => `<label for="air-${id}">${label}<input type="text" inputmode="decimal" id="air-${id}" value="${value}" placeholder="Anna hinta" maxlength="9"></label>`;

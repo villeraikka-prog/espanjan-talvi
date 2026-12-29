@@ -1,3 +1,4 @@
+import {mountMargin} from "./flight-margin.mjs";
 import "./ride-plan.mjs";
 import { connection, transferMargin } from "./airport-routes.mjs";
 const clock=document.querySelector(".air-clock");
@@ -18,3 +19,5 @@ if(clock) {
   clock.hidden=false;
   refreshClock();
 }
+
+mountMargin(document.getElementById("paluulento"));

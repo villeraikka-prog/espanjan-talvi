@@ -6,7 +6,7 @@ const stops = {
   ALC: {
     alicante: ["Alicanten keskustaan","C6-bussi","20–30 min",routes.alicante[4]==null?"":(routes.alicante[4]/100).toFixed(2).replace(".",",")+" €","Jää junaa varten pois rautatieasemalla. Lucerosilla voit vaihtaa ratikkaan."],
     torrevieja: ["Torreviejaan","L40-bussi","noin 1 h","esim. 7 €","Keskustan bussiasemalta jatkat tarvittaessa rannalle."],
-    benidorm: ["Benidormiin","Alsa-bussi","45–50 min","","Vertaa Avenida de Europan pysäkkiä ja linja-autoasemaa."],
+    benidorm: ["Benidormiin","Alsa-bussi","45–55 min","","Vertaa Avenida de Europan pysäkkiä ja linja-autoasemaa."],
     calp: ["Calpiin (Calpe)","Alsa-bussi","Vuoron mukaan","","Katso lipusta, vaihdatko bussia Benidormissa."],
     javea: ["Jáveaan (Xàbia)","Yhteiskuljetus","noin 1 h","alk. 29,50 €","Varaa etukäteen. Lisää odotus kentällä ja matka pysäkiltä ovelle."],
   },

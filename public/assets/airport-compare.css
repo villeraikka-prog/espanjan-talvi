@@ -88,3 +88,9 @@ label.ride-check input { flex:none; width:20px; height:20px; margin:0; accent-co
 .ride-answer strong { font-size:1.13rem; }
 .ride-bags summary, details.ride-plan summary { font-weight:700; color:#145950; padding:.65rem 0; cursor:pointer; line-height:1.5; }
 .ride-party button:focus-visible, .ride-plan :focus-visible { outline:3px solid #ac580d; outline-offset:3px; }
+
+.flight-plan, #paluukyyti, #paluuhaku {scroll-margin-top:6rem}
+.flight-plan .ride-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.flight-plan .ride-answer.tight,#connection-action:not([hidden]) {background:#fff1d7;color:#583819;border-left:4px solid #aa631e;padding:1rem;border-radius:.6rem}
+.flight-plan .ride-grid input {width:100%;box-sizing:border-box;min-width:0}
+#flight-options a,#connection-action a {display:inline-flex;align-items:center;min-height:44px;font-weight:650}

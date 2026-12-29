@@ -20,7 +20,7 @@ export function airportActions(slug, doorId) {
   }
   const train = slug==="malagan-lentokentalta-keskustaan";
   return guideActions([["lahto",train?"Asema ja liput":"Pysäkki ja liput"],
-    doorId?["ehdinko","Viimeinen bussi"]:["perilla",train?"Valitse asema":"Valitse pysäkki"],
+    doorId?["ehdinko",train?"Viimeinen juna":doorId==="alicante"?"Ehdinkö bussiin?":"Viimeinen bussi"]:["perilla",train?"Valitse asema":"Valitse pysäkki"],
     ["paluu","Paluu kentälle"]]);
 }
 

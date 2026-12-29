@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {flightMargin} from "../public/assets/flight-margin.mjs";
+const t=flightMargin;
+assert.equal(t("01:00","120","23:00",true).gap,0);
+assert.equal(t("00:05","120","21:50",true).gap,15);
+assert.equal(t("00:05","120","21:50",false).checkDay,true);
+assert.equal(t("02:00","120","00:00",false).deadline,"klo 00.00");
+assert.equal(t("01:59","120","23:59",true).deadline,"edellisenä päivänä klo 23.59");
+assert.equal(t("13:00","90","",false).gap,null);
+assert.equal(t("13:00","90","11:31",false).gap,-1);
+for(const value of ["","-2","721","1.2","0"])assert.equal(t("13:00",value,"11:00",false),null);
+for(const value of ["","24:00","13:61","abc"])assert.equal(t(value,"90","11:00",false),null);
+console.log("Airport time checks, midnight and invalid entries OK");

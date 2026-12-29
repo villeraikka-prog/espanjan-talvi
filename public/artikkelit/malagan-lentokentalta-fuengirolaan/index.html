@@ -20,7 +20,7 @@
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3417bf6e12fa4f4cb95039eddd2e5af8"}'></script>
     <!-- End Cloudflare Web Analytics -->
-<!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/artikkelit/malagan-lentokentalta-fuengirolaan/#webpage","url":"https://espanjaopas.fi/artikkelit/malagan-lentokentalta-fuengirolaan/","name":"Málagan lentokentältä Fuengirolaan – C1-junan hinta ja asemat","inLanguage":"fi","dateModified":"2026-12-28","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
+<!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/artikkelit/malagan-lentokentalta-fuengirolaan/#webpage","url":"https://espanjaopas.fi/artikkelit/malagan-lentokentalta-fuengirolaan/","name":"Málagan lentokentältä Fuengirolaan – C1-junan hinta ja asemat","inLanguage":"fi","dateModified":"2026-12-29","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
 </head>
   <body>
     <a class="skip-link" href="#sisalto">Siirry sisältöön</a><header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio"><a href="/">Vertaa</a><a href="/kohteet/">Kohteet</a><a href="/artikkelit/" aria-current="page">Oppaat</a><a href="/vuokraus/">Vuokraus</a><a href="/budjetti/">Laske budjetti</a><a href="/elinkustannukset/">Vertaa hintoja</a><a href="/palvelut-ja-linkit/">Palvelut ja linkit</a></nav></header>
@@ -134,7 +134,7 @@
       </div>
       <label for="ride-group" class="ride-check"><input type="checkbox" id="ride-group"> Annan kaikkien lippujen yhteishinnan</label><button type="button" id="rail-child" hidden></button>
       <div class="ride-grid">
-        <label for="ride-onward">Asemalta perille (€)<input id="ride-onward" inputmode="decimal" placeholder="0 jos kävelet"></label>
+        <label for="ride-onward">Pysäkiltä tai asemalta perille (€)<input id="ride-onward" inputmode="decimal" placeholder="0 jos kävelet"></label>
         <label for="ride-quote">Suora kyyti kentältä (€)<input id="ride-quote" inputmode="decimal" placeholder="Valinnainen"></label>
       </div>
       <p>Anna kyytien hinnat koko seurueelle lisämaksuineen. Jos muutat matkustajamäärää, syötä seurueen hinnat uudelleen.</p>
@@ -161,7 +161,19 @@
           <p>Valitse Renfen haussa lähtöpaikaksi majoituksesi lähin asema ja määränpääksi <strong>Aeropuerto</strong>. Paluusuunta on <strong>Málaga Centro Alameda</strong>. Jää pois lentoasemalla, älä jatka Málagan keskustaan asti.</p>
       <p>Jos lentosi lähtee aamulla, tarkista ensin, mihin aikaan lentoyhtiö neuvoo saapumaan kentälle. Laske siitä taaksepäin matka junalta lähtöselvitykseen, junamatka ja kävely majapaikasta asemalle. Jos päivän ensimmäinen juna tulee liian myöhään, sovi kyyti jo edellisiltana.</p>
       <p><a href="#ride-early" id="early-link" hidden>Laske lähtöaika majoituksesta</a></p>
-      <p><a href="/kohteet/fuengirola/">Fuengirolan kohdeopas</a> · <a href="/artikkelit/aurinkorannikko-ilman-autoa/">Aurinkorannikko ilman autoa</a></p><a class="profile-link" href="/espanja-ilman-autoa/?reitti=fuengirola#kuljetusvertailu">Vertaa meno-paluun hintoja →</a><details class="ride-plan" id="ride-early" hidden>
+      <p><a href="/kohteet/fuengirola/">Fuengirolan kohdeopas</a> · <a href="/artikkelit/aurinkorannikko-ilman-autoa/">Aurinkorannikko ilman autoa</a></p><a class="profile-link" href="/espanja-ilman-autoa/?reitti=fuengirola#kuljetusvertailu">Vertaa meno-paluun hintoja →</a><div class="ride-plan flight-plan" id="paluulento" hidden>
+    <h3>Ehdinkö paluulennolle?</h3>
+    <p>Katso C1-junan saapumisaika Aeropuerto-asemalle, vaikka junan pääteasema on Málaga Centro Alameda. <a href="https://horarioscercanias.renfe.com/" target="_blank" rel="noopener">Tarkista aikataulu ↗</a></p>
+    <p>Käytä paikallisia aikoja. Tarkista lentoyhtiöltä, kuinka aikaisin sinun pitää olla kentällä. Laskuri ei seuraa viivästyksiä.</p>
+    <div class="ride-grid">
+      <label for="flight-time">Lennon lähtö · AGP<input type="time" id="flight-time"></label>
+      <label for="flight-lead">Kentällä ennen lentoa (min)<input type="text" inputmode="numeric" id="flight-lead" maxlength="3" placeholder="Lentoyhtiön ohje"></label>
+      <label for="flight-arrival">Kyyti perillä kentällä<input type="time" id="flight-arrival"></label>
+    </div>
+    <label for="flight-previous" class="ride-check"><input type="checkbox" id="flight-previous">Saavun kentälle lentoa edeltävänä päivänä</label>
+    <p class="ride-answer" id="flight-result" role="status" aria-atomic="true"></p>
+    <p id="flight-options" hidden><a href="#paluuhaku">Vertaa myös suoraa kyytiä kentälle ↓</a></p>
+  </div><details class="ride-plan" id="ride-early" hidden>
     <summary>Aamulento – milloin lähden majoituksesta?</summary>
     <p>Valitse <a href="https://horarioscercanias.renfe.com/" target="_blank" rel="noopener">aikataulusta ↗</a> vuoro, jolla ehdit terminaaliin lentoyhtiön suosittelemaan aikaan. Ellei ensimmäinenkään vuoro ehdi, sovi nouto jo edellisenä iltana.</p>
     <div class="ride-grid">
@@ -169,7 +181,7 @@
       <label for="ride-walk">Matka pysäkille (min)<input type="number" min="0" max="720" id="ride-walk"></label>
       <label for="ride-margin">Varaa lisäksi (min)<input type="number" min="0" max="180" id="ride-margin" value="15"></label>
     </div>
-    <p class="ride-answer" id="ride-start" role="status"></p></details><div class="booking-choice"><p>Jos ensimmäinen juna ei ehdi ajoissa, pyydä hinta koko seurueelle. Tarkista noutoaika ja auton koko ennen varausta.</p><a href="https://tp.media/r?campaign_id=1&amp;marker=770258&amp;p=647&amp;sub_id=eo_fue_agp_back&amp;trs=617588&amp;u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Ffuengirola-malaga-airport" rel="sponsored" referrerpolicy="no-referrer"><span>Mainoslinkki · Kiwitaxi</span><u>Tarkista paluukyydin hinta Fuengirolasta Málagan lentoasemalle</u></a></div>
+    <p class="ride-answer" id="ride-start" role="status"></p></details><div id="paluuhaku"><div class="booking-choice"><p>Jos ensimmäinen juna ei ehdi ajoissa, pyydä hinta koko seurueelle. Tarkista noutoaika ja auton koko ennen varausta.</p><a href="https://tp.media/r?campaign_id=1&amp;marker=770258&amp;p=647&amp;sub_id=eo_fue_agp_back&amp;trs=617588&amp;u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Ffuengirola-malaga-airport" rel="sponsored" referrerpolicy="no-referrer"><span>Mainoslinkki · Kiwitaxi</span><u>Tarkista paluukyydin hinta Fuengirolasta Málagan lentoasemalle</u></a></div></div>
         </section>
         <section id="jatka-vertailuun"><h2>Vertaa vaihtoehtoja</h2>
           <ul><li><a href="/artikkelit/fuengirola-vai-torrevieja/">Fuengirola vai Torrevieja ilman autoa?</a></li></ul><p><a href="/talvehtiminen-espanjassa/#talvivertailu">Vertaa säätä ja vuokratasoa marraskuusta maaliskuuhun</a></p>
@@ -186,7 +198,7 @@
       </div>
     </main>
 <!-- editorial:start --><aside class="editor-note" aria-label="Sivun tiedot">
-      <span>Espanjaopas · Sisältö päivitetty <time datetime="2026-12-28">28.12.2026</time></span>
+      <span>Espanjaopas · Sisältö päivitetty <time datetime="2026-12-29">29.12.2026</time></span>
       <a href="/toimitusperiaatteet/#lahteet">Lähteet ja toimitusperiaatteet</a>
       <a href="mailto:nettisaitit@gmail.com?subject=Korjausehdotus%20%C2%B7%20M%C3%A1lagan%20lentokent%C3%A4lt%C3%A4%20Fuengirolaan%20%E2%80%93%20C1-junan%20hinta%20ja%20asemat&amp;body=Sivu%20https%3A%2F%2Fespanjaopas.fi%2Fartikkelit%2Fmalagan-lentokentalta-fuengirolaan%2F%0A%0AKorjattava%20kohta%20ja%20mahdollinen%20l%C3%A4hde%0A">Ilmoita virheestä</a>
     </aside><!-- editorial:end -->
