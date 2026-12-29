@@ -399,7 +399,7 @@ function renderArticleDirectory(photo) {
           <ul class="guide-directory-grid" role="list">
             <li><a href="/lomaviikon-saa/">Lomaviikon sää Espanjassa</a><p>Kuinka usein omalle viikollesi on osunut lämpimiä päiviä? Vertaa neljää kaupunkia ja kokeile eri lähtöpäiviä.</p></li>
             <li><a href="/minne-espanjaan/">Minne Espanjaan?</a><p>Valitse matkakuukausi ja omat toiveesi. Katso, mitkä kohteet sopivat sinulle parhaiten.</p></li>
-            <li><a href="/meriveden-lampotila-espanjassa/">Meriveden lämpötila Espanjassa</a><p>Valitse kuukausi ja veden vähimmäislämpö tai selaa yhden kohteen uintikautta.</p></li>
+            <li><a href="/meriveden-lampotila-espanjassa/">Meriveden lämpötila Espanjassa</a><p>Katso 24 kohteen vuosikalenteri tai <a href="/meriveden-lampotila-espanjassa/#rannat">vertaa kahta uimarantaa</a>.</p></li>
             ${renderLinks(mainArticles)}
           </ul>
         </section>
@@ -629,13 +629,13 @@ function renderSeaGuide(destinations, stations, photoById) {
   const photo = guidePhoto(seaRoute);
   const name = "Meriveden lämpötila Espanjassa";
   const title = "Meriveden lämpötila Espanjassa kuukausittain – 24 kohdetta";
-  const description = "Missä Espanjassa merivesi on lämmintä? Hae kohteita kuukauden ja lämpötilan mukaan tai vertaa 24 kohteen uintikautta vuosikalenterista.";
+  const description = "Vertaa 24 kohteen meriveden lämpötiloja kuukausittain. Valitse kaksi rantaa ja katso, milloin meri on molemmissa tarpeeksi lämmin sinulle.";
   const breadcrumb = [
     { name: "Etusivu", url: canonicalOrigin + "/" },
     { name: "Oppaat", url: canonicalOrigin + articleDirectoryRoute },
     { name, url: canonicalOrigin + seaRoute },
   ];
-  const mapStyles = '\n    <link rel="stylesheet" href="/assets/sea-search.css">';
+  const mapStyles = '\n    <link rel="stylesheet" href="/assets/sea-search.css"><link rel="stylesheet" href="/assets/swim-pair.css">';
   return `${renderHead({ photo, title, description, route: seaRoute, breadcrumb, mapStyles })}
   <body>
     ${renderHeader(articleDirectoryRoute)}
@@ -643,7 +643,7 @@ function renderSeaGuide(destinations, stations, photoById) {
       ${renderBreadcrumbs(name, '<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>')}
       <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Manner-Espanja · rannikko</p><h1>${name}</h1>
         <p class="lede">Syyskuussa meri on Alicanten edustalla keskimäärin noin 25 °C ja Málagan edustalla 22 °C. Vertaa matkakuukausia pitkän ajan keskiarvoilla. Päivän uintisää voi poiketa niistä.</p>
-        <a class="choice-link" href="#kalenteri">Katso koko vuosi taulukosta →</a></header>${renderImage(photo, { eager: true })}</div>
+        <a class="choice-link" href="#rannat">Vertaa kahta rantaa →</a> <a class="choice-link" href="#kalenteri">Katso koko vuosi taulukosta →</a></header>${renderImage(photo, { eager: true })}</div>
       ${seaCalendar(destinations, stations, escapeHtml, photoById)}
     </main>
     ${renderFooter()}

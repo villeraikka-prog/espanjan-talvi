@@ -228,6 +228,9 @@ export default {
     "Auto Europe",
     "Expedia"
   ],
+  "/meriveden-lampotila-espanjassa/": [
+    "Expedia"
+  ],
   "/artikkelit/almeria-vai-almerimar/": [
     "Kiwi.com",
     "EconomyBookings",
@@ -668,6 +671,13 @@ export const events = {
   "/artikkelit/costa-de-almeria-ilman-autoa/|Auto Europe|eo_b_costadealme_esp": ["auto","Jos bussit eivät sovi retkipäivään"],
   "/artikkelit/costa-de-almeria-ilman-autoa/|Expedia|e-costa-de-almeria-ilman--almeria": ["hotelli","Valitse tukikohta bussin mukaan"],
   "/artikkelit/costa-de-almeria-ilman-autoa/|Expedia|e-costa-de-almeria-ilman--roquetas-de-mar": ["hotelli","Valitse tukikohta bussin mukaan"],
+  "/meriveden-lampotila-espanjassa/|Expedia|eo-swim-alicante-0": ["hotelli","Postiguet · Alicante"],
+  "/meriveden-lampotila-espanjassa/|Expedia|eo-swim-malaga-1": ["hotelli","La Malagueta · Málaga"],
+  "/meriveden-lampotila-espanjassa/|Expedia|eo-swim-benidorm-2": ["hotelli","Poniente · Benidorm"],
+  "/meriveden-lampotila-espanjassa/|Expedia|eo-swim-calp-3": ["hotelli","La Fossa · Calp"],
+  "/meriveden-lampotila-espanjassa/|Expedia|eo-swim-javea-xabia-4": ["hotelli","El Arenal · Jávea"],
+  "/meriveden-lampotila-espanjassa/|Expedia|eo-swim-javea-xabia-5": ["hotelli","La Grava · Jávea"],
+  "/meriveden-lampotila-espanjassa/|Expedia|eo-swim-cadiz-6": ["hotelli","La Victoria · Cádiz"],
   "/artikkelit/almeria-vai-almerimar/|Kiwi.com|eo_lei_fly_pair": ["lento","Paljonko auto muuttaa loman hintaa?"],
   "/artikkelit/almeria-vai-almerimar/|EconomyBookings|eo_lei_car_pair": ["auto","Paljonko auto muuttaa loman hintaa?"],
   "/artikkelit/almeria-vai-almerimar/|Kiwitaxi|eo_c_almeriavaialmeri_lei": ["kenttäkyyti","Valitse oikea määränpää"],

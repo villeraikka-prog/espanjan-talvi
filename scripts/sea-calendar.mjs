@@ -1,3 +1,4 @@
+import {swimPair} from "./swim-pair.mjs";
 import { DESTINATION_SEA_TEMPERATURES, DESTINATION_STATIONS, noaaOisstCellUrl } from "../public/assets/area-comparison.mjs";
 import { seaTemperatureForMonth } from "../public/assets/sea-temperature.mjs";
 
@@ -51,6 +52,7 @@ export function seaCalendar(destinations, stations, escapeHtml, photoById) {
         <div id="sea-matches"></div>
         <p class="small-note">Päivälämpö on päivän ylimpien lämpötilojen keskiarvo. Sademäärä kertoo, paljonko koko kuukauden aikana yleensä sataa. Haku käyttää taulukossa näkyviä lukuja.</p>
       </section>
+      ${swimPair()}
       <section id="kalenteri" class="sea-calendar" aria-labelledby="calendar-title">
         <p class="eyebrow">24 kohdetta · 12 kuukautta</p>
         <h2 id="calendar-title">Meriveden lämpötila kuukausittain</h2>
@@ -91,5 +93,6 @@ export function seaCalendar(destinations, stations, escapeHtml, photoById) {
         </ul></nav></aside>
       </div>
       <script type="application/json" id="sea-data">${JSON.stringify({ months, data }).replaceAll("<", "\\u003c")}</script>
-      <script type="module" src="/assets/sea-search.mjs"></script>`;
+      <script type="module" src="/assets/sea-search.mjs"></script>
+      <script type="module" src="/assets/swim-pair.mjs"></script>`;
 }

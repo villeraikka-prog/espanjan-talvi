@@ -555,7 +555,7 @@ function renderMonthComparison(record, stationCoverage) {
   return {first,html:`<article id="kuukausivertailu" class="destination-background-card destination-month-comparison" aria-labelledby="${record.id}-climate-title">
           <h3 id="${record.id}-climate-title">Vertaa kahta matkakuukautta</h3>
           <p><a href="/artikkelit/milloin-espanjaan/#saakalenteri?kohde=${record.id}">Etsi sopiva matkakuukausi säätoiveillasi</a></p>
-          <p><a href="/meriveden-lampotila-espanjassa/#haku-${record.id}">Hae uintikuukaudet meriveden lämpötilan mukaan</a></p>
+          <p><a href="/meriveden-lampotila-espanjassa/#haku-${record.id}">Hae uintikuukaudet meriveden lämpötilan mukaan</a>${["alicante","malaga","calp","javea-xabia","benidorm","cadiz"].includes(record.id)?` · <a href="/meriveden-lampotila-espanjassa/#rannat-${record.id}">Vertaa rantoja ja uimakautta</a>`:""}</p>
           <div class="destination-month-comparison__controls" role="group" aria-label="Vertailtavat kuukaudet">${pickers}</div>
           <table class="destination-month-comparison__table"><caption class="destination-month-comparison__sr-only">Valittujen kuukausien ilmastokeskiarvot</caption><thead><tr><th scope="col">Mittari</th>${headings}</tr></thead><tbody>${comparisonRows}</tbody></table>
           <p class="destination-month-comparison__sr-only" role="status" data-month-status></p>
