@@ -12,6 +12,7 @@ import { week } from "./week-plan.mjs";
 import { wishes, seasonDescriptions } from "./month-wishes.mjs";
 import { renderMonthWindow } from "./month-window.mjs";
 import {weekPage} from "./week-weather.mjs";
+import { easterPage, easterSlug } from "./easter-guide.mjs";
 import { stayPage, staySlug } from "./stay-guide.mjs";
 import { skiPage, skiSlug } from "./family-week.mjs";
 import { decisionPages, directoryChoices, winterContent } from "./decision-guides.mjs";
@@ -398,6 +399,7 @@ function renderArticleDirectory(photo) {
         <section id="matkan-suunnittelu">
           <h2>Matka-aika ja rannikkokohteet</h2>
           <ul class="guide-directory-grid" role="list">
+            <li><a href="/artikkelit/paasiainen-espanjassa/">Pääsiäinen Espanjassa 2027</a><p>Tarkista matkapäivät ja vertaa neljän kaupungin kulkueita sekä majoitusalueita.</p></li>
             <li><a href="/artikkelit/hotelli-vai-loma-asunto-espanjassa/">Hotelli vai loma-asunto Espanjassa?</a><p>Laske, kuinka monen yön jälkeen loma-asunto tulee hotellia halvemmaksi.</p></li>
             <li><a href="/lomaviikon-saa/">Lomaviikon sää Espanjassa</a><p>Kuinka usein omalle viikollesi on osunut lämpimiä päiviä? Vertaa neljää kaupunkia ja kokeile eri lähtöpäiviä.</p></li>
             <li><a href="/minne-espanjaan/">Minne Espanjaan?</a><p>Valitse matkakuukausi ja omat toiveesi. Katso, mitkä kohteet sopivat sinulle parhaiten.</p></li>
@@ -681,6 +683,7 @@ export function renderOrganicGuideOutputs() {
     [path.join(publicRoot,"lomaviikon-saa","index.html"),weekPage({photo:photoById.get("valencia"),renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})],
     [path.join(publicRoot,articleDirectoryRoute,skiSlug,"index.html"),skiPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})],
     [path.join(publicRoot,articleDirectoryRoute,staySlug,"index.html"),stayPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})],
+    [path.join(publicRoot,articleDirectoryRoute,easterSlug,"index.html"),easterPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})],
     ...coastalGuides({renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin}).map(([slug,html])=>[path.join(publicRoot,articleDirectoryRoute,slug,"index.html"),html]),
     ...decisions.map(([slug,html])=>[path.join(publicRoot,articleDirectoryRoute,slug,"index.html"),html]),
     [path.join(publicRoot, plannerRoute, "index.html"), renderPlanner(photoById)],

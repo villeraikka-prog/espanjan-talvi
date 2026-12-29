@@ -352,6 +352,10 @@ export default {
   "/artikkelit/hotelli-vai-loma-asunto-espanjassa/": [
     "Expedia",
     "Interhome"
+  ],
+  "/artikkelit/paasiainen-espanjassa/": [
+    "Expedia",
+    "Interhome"
   ]
 };
 export const events = {
@@ -824,5 +828,11 @@ export const events = {
   "/artikkelit/hotelli-vai-loma-asunto-espanjassa/|Expedia|eo-stay-alicante": ["hotelli","Alicante"],
   "/artikkelit/hotelli-vai-loma-asunto-espanjassa/|Interhome|eo-stay-alicante": ["loma-asunto","Alicante"],
   "/artikkelit/hotelli-vai-loma-asunto-espanjassa/|Expedia|eo-stay-torrevieja": ["hotelli","Torrevieja"],
-  "/artikkelit/hotelli-vai-loma-asunto-espanjassa/|Interhome|eo-stay-torrevieja": ["loma-asunto","Torrevieja"]
+  "/artikkelit/hotelli-vai-loma-asunto-espanjassa/|Interhome|eo-stay-torrevieja": ["loma-asunto","Torrevieja"],
+  "/artikkelit/paasiainen-espanjassa/|Expedia|eo-easter-malaga": ["hotelli","Málaga"],
+  "/artikkelit/paasiainen-espanjassa/|Interhome|eo-easter-malaga": ["loma-asunto","Málaga"],
+  "/artikkelit/paasiainen-espanjassa/|Expedia|eo-easter-alicante": ["hotelli","Alicante"],
+  "/artikkelit/paasiainen-espanjassa/|Interhome|eo-easter-alicante": ["loma-asunto","Alicante"],
+  "/artikkelit/paasiainen-espanjassa/|Expedia|eo-easter-murcia": ["hotelli","Murcia"],
+  "/artikkelit/paasiainen-espanjassa/|Expedia|eo-easter-cartagena": ["hotelli","Cartagena"]
 };

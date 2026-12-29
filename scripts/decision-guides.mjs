@@ -99,7 +99,7 @@ function monthContent(g) {
 ${g.month===4 ? `    <section class="guide-block april-dates" id="paasiainen">
       <p class="eyebrow">Sevilla keväällä 2027</p>
       <h2>Osuuko pääsiäinen huhtikuulle?</h2>
-      <p>Vuonna 2027 pääsiäissunnuntai on jo 28. maaliskuuta. <a href="/artikkelit/espanja-maaliskuussa/#maaliskuun-lampotilat">Katso, kuinka lämmintä maaliskuun lopussa on ollut</a>. Jos haluat nähdä Sevillan pääsiäiskulkueet, ajoita matka <a href="https://visitasevilla.es/la-semana-santa-de-sevilla/">Semana Santan ajalle 21.–28.3.2027</a>.</p>
+      <p><a href="/artikkelit/paasiainen-espanjassa/">Pääsiäinen Espanjassa 2027</a> osuu maaliskuulle. Pääsiäissunnuntai on 28.3. <a href="/artikkelit/espanja-maaliskuussa/#maaliskuun-lampotilat">Katso, kuinka lämmintä maaliskuun lopussa on ollut</a>. Jos haluat nähdä Sevillan pääsiäiskulkueet, ajoita matka <a href="https://visitasevilla.es/la-semana-santa-de-sevilla/">Semana Santan ajalle 21.–28.3.2027</a>.</p>
       <p>Huhtikuun iso juhla Sevillassa on <a href="https://visitasevilla.es/fiestas-de-sevilla/">Feria de Abril 13.–18.4.2027</a>. Jos suunnittelet rauhallista kaupunkilomaa, vertaa majoituksen hintoja ja saatavuutta myös juhlaa edeltävälle tai seuraavalle viikolle.</p>
     </section>
 ` : ""}    <section class="decision-story" id="uinti"><div><h2>Voiko meressä uida?</h2><p>${g.swim}</p>

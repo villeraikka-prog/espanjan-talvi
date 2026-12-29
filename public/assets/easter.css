@@ -1,0 +1,27 @@
+.easter .guide-block {margin-block:2rem;scroll-margin-top:6rem}
+.easter .guide-block p {line-height:1.65;max-width:74ch}
+.easter-grid,.easter-dates {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.easter-grid>section,.easter-dates,#easter-check {border:1px solid #d5ded6;border-radius:1rem;padding:clamp(1rem,2.4vw,1.65rem);background:#fff}
+.easter-grid>section {display:flex;flex-direction:column;min-width:0}
+.easter-grid h3 {margin:.3rem 0;font-size:1.45rem}
+.easter-grid p {margin:.4rem 0}
+.easter .easter-ads {display:grid;gap:.55rem;margin-top:auto;padding-top:1rem}
+.easter-ads a {padding:.72rem .9rem;background:#edf5f2;color:#104e48;text-decoration:none;font-weight:700;border-radius:.72rem}
+.easter-ads a:hover {background:#dcece7;text-decoration:underline}
+.easter-ads small {display:block;font-weight:500;font-size:.88rem}
+.easter .easter-dates {background:#fbf4e7;margin:1rem 0;gap:.65rem 1.5rem}
+.easter-dates div {display:grid;grid-template-columns:5.7rem 1fr;gap:.4rem}
+.easter-dates dt {color:#853e24;font-weight:750}
+.easter-dates dd {margin:0}
+#easter-check {background:#114f4b;color:white}
+#easter-check label {display:grid;gap:.4rem;font-weight:650;color:white;min-width:0}
+#easter-check input {box-sizing:border-box;width:100%;min-width:0;min-height:48px;color:#143a39;background:white;border-radius:.55rem;border:1px solid transparent;padding:.5rem;font:inherit;font-size:1rem}
+#easter-check output {display:block;max-width:72ch;margin-top:1rem;line-height:1.6;color:white}
+.easter-grid .eyebrow {color:#8e4227}
+@media(max-width:720px){
+  .easter-grid,.easter-dates {grid-template-columns:1fr}
+  .easter-dates div {grid-template-columns:4.7rem 1fr}
+}
+#easter-check output strong {display:block;font-size:1.16rem;color:white}
+#easter-check output span {display:block;margin-top:.4rem;padding-left:.8rem;border-left:2px solid #e8c89f}
+.easter-grid>section {scroll-margin-top:6rem}

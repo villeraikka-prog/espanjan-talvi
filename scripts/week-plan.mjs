@@ -108,6 +108,12 @@ const plans = {
   },
 };
 
+const springTips = {
+  3: `<p><strong>Keskiviikkona 24.3.2027</strong> Santa Cruzin kulkue voi hidastaa kävelyä vanhassakaupungissa. Käy kujilla aamulla tai siirrä kävely toiseen päivään. <a href="/artikkelit/paasiainen-espanjassa/#alicante">Missä Alicantessa kannattaa yöpyä kulkueiden aikaan?</a></p>`,
+  4: `<p><strong>Kaksi junaretkeä vai yö Málagassa?</strong> Jos haluat viettää kaupungissa myös illan, vertaa yhtä hotelliyötä koko seurueen edestakaisiin junalippuihin. Yöpymällä säästät illan paluumatkan ja aamun menomatkan. Tarkista ensin, voitko lyhentää Fuengirolan varausta ilman lisämaksua. <a href="/artikkelit/hotelli-vai-loma-asunto-espanjassa/#laskuri">Laske majoitus ja matkat yhdessä</a>.</p>`,
+  5: `<p><strong>Ensimmäinen rantaviikko lasten kanssa.</strong> Jos valitset hotellin uima-altaan takia, kysy erikseen lastenaltaan lämpötilaa. Esimerkiksi 18 euron lisähinta yöltä tekee kuudelta yöltä 108 euroa. Kahdella uintikerralla se on 54 euroa kerralta. <a href="#lammitetty-allas">Laske oman hotellisi hintaero</a> tai <a href="/artikkelit/espanja-huhtikuussa/#lomaviikko">vertaa huhtikuun kaupunkilomaan</a>.</p>`
+};
+
 export function week(month) {
   const p = plans[month];
   if (!p) return "";
@@ -116,7 +122,7 @@ export function week(month) {
   const ad = (url,brand,label)=>`<a href="${url.replaceAll("&","&amp;")}" rel="sponsored"><span>Mainoslinkki · ${brand}</span><u>${label}</u></a>`;
   return `<section class="week-plan" id="lomaviikko" aria-labelledby="week-title">
     <p class="eyebrow">7 päivää ilman autoa</p>
-    <h2 id="week-title">${p.heading}</h2><p>${p.intro}</p>
+    <h2 id="week-title">${p.heading}</h2><p>${p.intro}</p>${springTips[month]||""}
     <ol>${p.days.map(([range,name,copy])=>`<li><span>Päivät ${range}</span><h3>${name}</h3><p>${copy}</p></li>`).join("")}</ol>
     <div class="week-tip"><strong>Ennen varausta</strong> ${p.tip}</div>
     <nav aria-label="Suunnittele lomaviikko">${next("kentta","/artikkelit/"+p.route[0]+"/",p.route[1])}${next("alue","/kohteet/"+p.city+"/?kuukausi="+month+"#majoitusalueet",p.area)}${next("retki",...p.outing)}</nav>

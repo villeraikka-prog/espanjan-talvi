@@ -24,7 +24,7 @@ export function marchDates(){
     </details>
     <h3>Milloin matkustaa maaliskuussa 2027?</h3>
     <p><strong>Valencia 15.–19.3.</strong> Fallas huipentuu näinä päivinä. Jos kaipaat rauhaa, kysy hotellilta lähimmistä juhlateltoista. Äänekkäät <i lang="es">mascletà</i>-esitykset alkavat keskustassa tavallisesti jo 1.3. <a href="https://blog.visitvalencia.com/en/ten-must-sees-during-the-fallas-de-valencia">Katso Visit Valèncian juhlaopas</a>.</p>
-    <p><strong>Pääsiäisviikko 21.–28.3.</strong> Jos varaat hotellin kulkueiden varrelta, selvitä, pääseekö taksi ovelle saapumisiltana. Tarkista myös kävelyreitti pysäkiltä matkalaukun kanssa. Katso <a href="https://www.jerez.es/semana-santa-de-jerez">Semana Santan päivät</a> ja <a href="https://alicanteturismo.com/fiestas/semana-santa-de-alicante/">Alicanten kulkueet</a>. Varmista tarkat reitit lähempänä matkaa.</p>
+    <p><a href="/artikkelit/paasiainen-espanjassa/">Pääsiäinen Espanjassa 2027</a> · 21.–28.3. Tarkista, mitkä kulkuepäivät osuvat matkallesi. Jos varaat hotellin kulkueiden varrelta, selvitä, pääseekö taksi ovelle saapumisiltana. Tarkista myös kävelyreitti pysäkiltä matkalaukun kanssa. Katso <a href="https://www.jerez.es/semana-santa-de-jerez">Semana Santan päivät</a> ja <a href="https://alicanteturismo.com/fiestas/semana-santa-de-alicante/">Alicanten kulkueet</a>. Varmista tarkat reitit lähempänä matkaa.</p>
     <a class="mar-jump" href="#maaliskuun-hinta">Vertaa Alicanten ja Málagan lomaviikkoa ↓</a>
   </section>`;
 }
