@@ -52,8 +52,8 @@ def test(br,base,city,width,js=True):
     assert L(".cw-img img").evaluate("e=>e.naturalWidth===1480")
     shot("#kaupunkikartta","map")
     if not js:
-        assert L(".cw-stops details:visible").count()==5 and L(".cw-plans p:visible").count()==2
-        assert L(".cw-directions a:visible").count()==(2 if murcia else 3)
+        assert L(".cw-stops details:visible").count()==5 and L(".cw-plans p:visible").count()==3
+        assert L(".cw-directions a:visible").count()==(3 if murcia else 4)
         assert L(".cw-calc").is_hidden() and L(".cw-switch").is_hidden()
         L(".cw-stops summary").last.click()
         assert L(".cw-stops details").last.evaluate("e=>e.open")
@@ -82,9 +82,9 @@ def test(br,base,city,width,js=True):
     assert steps.nth(3).evaluate("e=>e.open")
     buttons=L(".cw-switch button")
     def check_route(full):
-        assert buttons.nth(int(full)).get_attribute("aria-pressed")=="true"
-        assert L(".cw-pin:visible").count()==L(".cw-stops details:visible").count()==(5 if full else (3 if murcia else 4))
-        assert L(".cw-directions a:visible").count()==(1 if murcia and not full else 2)
+        assert buttons.nth(2 if full else 0).get_attribute("aria-pressed")=="true"
+        assert L(".cw-pin:visible").count()==L(".cw-stops details:visible").count()==(5 if full else 3)
+        assert L(".cw-directions a:visible").count()==(2 if full else 1)
         assert ("Tavira" in L(".cw-directions a:visible").first.get_attribute("href"))==(not murcia and full)
         size()
     def total(n,price):
@@ -94,7 +94,14 @@ def test(br,base,city,width,js=True):
     activate(buttons.first)
     check_route(False)
     assert p.url.endswith("#kaupunkikartta")
-    if murcia: activate(L("#cw-casino"))
+    total(1,0)
+    assert not L('#cw-church').is_visible() and not L('#cw-extra').is_visible()
+    shot("#kaupunkikartta","free")
+    activate(buttons.nth(1))
+    assert L(".cw-pin:visible").count()==L(".cw-stops details:visible").count()==4
+    assert L(".cw-directions a:visible").count()==2
+    assert L("#cw-extra").is_visible()==murcia
+    if murcia: activate(L("#cw-extra"))
     total(1,0)
     L("#cw-people").select_option("6")
     L("#cw-church").select_option("8" if murcia else "12")
@@ -112,11 +119,17 @@ def test(br,base,city,width,js=True):
         return true;
     }""")
     if murcia:
-        activate(L("#cw-casino"))
+        activate(L("#cw-extra"))
         assert "kuuden tunnin" in L("#cw-advice").text_content()
     activate(buttons.last)
     check_route(True)
-    total(6,14 if murcia else 20)
+    total(6,18 if murcia else 20)
+    activate(L("#cw-extra"))
+    total(6,12)
+    activate(buttons.first)
+    total(6,0)
+    activate(buttons.last)
+    total(6,12)
     assert L(".cw-calc a[href^='/budjetti/']").get_attribute("href")=="/budjetti/?kohde="+city+"#lomabudjetti"
     shot("#paivan-liput","tickets")
     if width in (390,1366):
@@ -125,7 +138,7 @@ def test(br,base,city,width,js=True):
         p.wait_for_function("document.querySelectorAll('.cw-stops details')[3].open")
         check_route(True)
         p.reload(wait_until="networkidle")
-        assert steps.nth(3).evaluate("e=>e.open")
+        p.wait_for_function("document.querySelectorAll('.cw-stops details')[3].open")
         # Never open an affiliate network. The browser requests are intercepted above.
         p.evaluate("for (let t of ['click','auxclick']) window.addEventListener(t,e=>e.preventDefault())")
         for a in L("main a[rel~=sponsored]").all():
@@ -141,8 +154,8 @@ def test(br,base,city,width,js=True):
 with ThreadingHTTPServer(("127.0.0.1",0),Site) as srv,sync_playwright() as pw:
     Thread(target=srv.serve_forever,daemon=True).start()
     base="https://espanjaopas.fi" if live else "http://127.0.0.1:"+str(srv.server_port)
-    br=pw.chromium.launch(channel='chrome',headless=True,args=['--disable-background-networking'])
-    for width in [390,320,1366,768,1024,360,430]:
+    br=pw.webkit.launch() if '--webkit' in sys.argv else pw.chromium.launch(channel='msedge',headless=True,args=['--disable-background-networking'])
+    for width in ([390,1366] if "--short" in sys.argv else [320,390,1366,768,1024,360,430]):
         for city in ("cadiz","murcia"): test(br,base,city,width)
     for city in ("cadiz","murcia"): test(br,base,city,360,False)
     srv.shutdown()

@@ -5,19 +5,20 @@ const pins=[...root.querySelectorAll(".cw-pin")];
 const steps=[...root.querySelectorAll(".cw-stops details")];
 const prices=el("cw-church");
 const people=el("cw-people");
-const casino=el("cw-casino");
-const tower=el("cw-tower");
-let long=true;
+const extraTicket=el("cw-extra");
+let route="long";
 
 function calculate(){
-  const church=Number(prices.value), count=Number(people.value);
-  const extra=casino ? (casino.checked?Number(casino.value):0) : (long?Number(tower.dataset.price):0);
-  if(tower) tower.textContent=long?"Torre Tavira · "+extra+" €":"Ilman tornikäyntiä · 0 €";
+  const church=route==="short"?0:Number(prices.value);
+  const extra=extraTicket.checked&&!extraTicket.parentElement.hidden?Number(extraTicket.value):0;
+  const count=Number(people.value);
   const price=church+extra;
   el("cw-total").textContent=count+" × "+price+" € = "+count*price+" €";
-  el("cw-advice").textContent=casino && !long && church && extra
-    ? "Kahteen sisäkäyntiin kannattaa valita kuuden tunnin kierros."
-    : price ? "Lisää summa lomabudjetin kohtaan ”Nähtävyydet ja retket”." : "Tälle kävelylle et tarvitse pääsylippuja.";
+  let note=price?"Lisää summa lomabudjetin kohtaan ”Nähtävyydet ja retket”.":"Et tarvitse tälle kävelylle pääsylippuja.";
+  if(route==="short")note="Kahden tunnin reitillä katsot nähtävyydet ulkoa. Valitse pidempi reitti, jos haluat käydä sisällä.";
+  if(root.dataset.walk==="murcia" && route==="half" && ((church&&extra)||church===12))
+    note="Varaa tornille tai kahdelle sisäkäynnille aikaa valitsemalla kuuden tunnin reitti.";
+  el("cw-advice").textContent=note;
 }
 
 function select(index){
@@ -28,11 +29,11 @@ function select(index){
   });
 }
 
-function setRoute(extended){
-  long=extended;
-  buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(Boolean(i)===long)));
+function setRoute(mode){
+  route=mode;
+  buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(b.dataset.route===route)));
   for(const item of root.querySelectorAll("[data-version]")){
-    item.hidden=(item.dataset.version==="long")!==long;
+    item.hidden=!item.dataset.version.split(" ").includes(route);
   }
   if(!steps.some(s=>s.open&&!s.hidden))select(0);
   calculate();
@@ -61,16 +62,16 @@ for(const [i,step] of steps.entries()){
   });
 }
 buttons.forEach((button,i)=>button.addEventListener("click",()=>{
-  setRoute(i===1);
+  setRoute(button.dataset.route);
   // A shorter route can remove the point named in the current URL.
   if(steps.some(s=>s.hidden&&s.id===location.hash.slice(1)))
     history.replaceState(history.state,"","#kaupunkikartta");
 }));
-for(const ctrl of [people,prices,casino])ctrl?.addEventListener("change",calculate);
+for(const ctrl of [people,prices,extraTicket])ctrl?.addEventListener("change",calculate);
 function restore(){
   const i=steps.findIndex(s=>s.id===location.hash.slice(1));
   if(i>=0){
-    if(steps[i].hidden)setRoute(true);
+    if(steps[i].hidden)setRoute("long");
     select(i);
     steps[i].scrollIntoView({block:"start",behavior:"instant"});
   }
@@ -78,7 +79,8 @@ function restore(){
 }
 root.querySelector(".cw-switch").hidden=false;
 root.querySelector(".cw-calc").hidden=false;
-setRoute(true);
+setRoute("long");
 select(0);
+restore();
 window.addEventListener("pageshow",restore);
 window.addEventListener("hashchange",restore);

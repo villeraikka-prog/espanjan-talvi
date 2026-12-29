@@ -88,3 +88,11 @@
   .cw-img .cw-pin span{font-size:.95rem;width:34px;height:34px}
   .cw-frame{margin-inline:-.4rem}
 }
+
+.cw-switch:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:min(100%,15rem)}
+.cw-switch button{white-space:nowrap}
+.cw-break{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem;border-block:1px solid #c0d3ca;padding:1.25rem 0}
+.cw .cw-break h3,.cw .cw-access h3{margin:0;color:var(--walk);font:500 1.45rem/1.2 Georgia,serif}
+.cw .cw-break p{margin:.5rem 0 0;font-size:1rem;line-height:1.55}
+#vierailuajat{scroll-margin-top:8rem}
+@media(max-width:720px){.cw-break{grid-template-columns:1fr;gap:1.1rem}}

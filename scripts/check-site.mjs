@@ -189,6 +189,7 @@ for (const [city,partnerCount,priceUrls] of [
     assert.ok(page.includes('id="'+anchor+'"'),city+" needs "+anchor);
   }
   for(const url of priceUrls) assert.ok(page.includes('href="'+url+'"'),city+" needs "+url);
+  for(const mode of ["short","half","long"])assert.ok(page.includes('data-route="'+mode+'"'),city+" needs "+mode);
   assert.equal((page.match(/class="cw-pin"/g)||[]).length,5);
   for(let n=1;n<=5;n++){
     const step=city+"-piste-"+n;
@@ -217,8 +218,8 @@ assert.ok(veraGuideHtml.includes("Cala Marqués")&&veraGuideHtml.includes("14.9.
 for (const [city, anchor, walksExpected, pinsExpected] of [
   ["malaga", "linnoitukset", 2, 0],
   ["torrevieja", "suolajarvi", 1, 2],
-  ["murcia", "murcia-paivassa", 3, 0],
-  ["cadiz", "cadiz-paivassa", 3, 0],
+  ["murcia", "murcia-paivassa", 4, 0],
+  ["cadiz", "cadiz-paivassa", 4, 0],
   ["almerimar", "satamakavely", 2, 0],
   ["vera", "vera-playa", 1, 0],
 ]) {

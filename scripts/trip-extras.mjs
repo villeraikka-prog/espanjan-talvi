@@ -184,7 +184,7 @@ const guides = {
   "/kohteet/murcia/": [
     "hyvat-ja-huonot-puolet",
     "Ilman laukkuja vanhaankaupunkiin",
-    "Jos saavut Murcia del Carmenin asemalle ennen huoneen luovutusta, kysy ensin hotellin säilytyksestä. Artillerían säilytyspiste on junamatkailijalle vaihtoehto. Tarkista noutoaika.",
+    "Jos saavut junalla Murcia del Carmenin asemalle, kysy ensin hotellilta, voitko jättää laukut sinne. Tarkista ennen varausta kävelymatka Artillerían säilytyspisteelle ja viimeinen noutoaika. Rannikolta tulevat bussit saapuvat eri asemalle.",
     {
       "eo_b_murcia_mur": "Laukkusäilytys Artillerían alueella"
     }

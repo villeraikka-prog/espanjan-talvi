@@ -9,9 +9,9 @@ const river = "https://www.turismoregiondemurcia.es/es/lugar_de_interes/paseo-de
 
 const murcia = {
   id:"murcia", name:"Murcia", height:1160,
-  title:"Murcia – nähtävyydet kartalla, 3 tai 6 tuntia | Espanjaopas",
-  description:"Mitä nähdä Murciassa päivässä? Valitse 3 tai 6 tunnin kävelyreitti, vertaa katedraalin ja Real Casinon lippuja ja tarkista bussit Cartagenasta ja La Mangasta.",
-  introduction:"Aloita Murcian katedraalilta ja kävele Real Casinon kautta tapaksille Plaza de las Floresille. Kolmessa tunnissa ehdit hyvin yhteen sisäkohteeseen. Jos sinulla on koko päivä, jatka Segurajoen varrelle.",
+  title:"Murcia – nähtävyydet kartalla ja päiväretki | Espanjaopas",
+  description:"Mitä nähdä Murciassa 2, 3 tai 6 tunnissa? Valitse maksuton kävely tai käy katedraalissa ja Real Casinossa. Katso lippuhinnat ja bussit Cartagenasta.",
+  introduction:"Aloita Murcian katedraalilta ja kävele Real Casinon kautta tapaksille Plaza de las Floresille. Kahdessa tunnissa näet keskustan tärkeimmät aukiot. Kolmessa ehdit myös yhteen sisäkohteeseen. Jos sinulla on koko päivä, jatka Segurajoen varrelle.",
   action:"Reitti ja kartta", extra:'<a href="#rannikolta">Bussit rannikolta</a>',
   heading:"Murcian nähtävyydet kävellen",
   alt:"Katedraali ja Real Casino ovat vanhankaupungin itäosassa. Plaza de las Flores on niistä länteen. Puente Viejo ylittää Segurajoen Malecónin puutarhan itäpuolella.",
@@ -19,23 +19,26 @@ const murcia = {
     ["Katedraali",72,46,"Plaza del Cardenal Belluga","Aukion vastalaidalta näet koko barokkijulkisivun. Jos käyt sisällä, varaa kierrokseen reilu tunti. Museoon ja kellotorniin on omat lippunsa."],
     ["Real Casino",76,29,"Calle Trapería","Kävele katedraalilta Calle Traperíaa pohjoiseen. Real Casino on historiallinen seuratalo. Katso, miten valo siivilöityy lasikaton läpi. Jatka sitten tanssisaliin kattokruunujen alle."],
     ["Plaza de las Flores",47,38,"Lounas vanhassakaupungissa","Kokeile marineraa. Rapean leipärenkaan päällä on perunasalaattia ja sardellifilee. Jos palaat rannikolle iltapäivällä, tästä on hyvä lähteä kohti linja-autoasemaa."],
-    ["Puente Viejo",58,60,"Näköala Segurajoelle","Kävele aukiolta etelään joelle. Vanha kivisilta löytyy kartasta myös nimellä Puente de los Peligros. Palaa sillalta vanhankaupungin puolelle ennen puistokävelyä.",true],
+    ["Puente Viejo",58,60,"Näköala Segurajoelle","Kävele Plaza de las Floresilta Glorieta de Españan kautta joelle. Vanha kivisilta löytyy kartasta myös nimellä Puente de los Peligros. Palaa sillalta vanhankaupungin puolelle ennen puistokävelyä.",true],
     ["Jardín del Malecón",25,62,"Puutarha ja vanha tulvavalli",`Seuraa joen vartta länteen puutarhaan. Sen laidalla kulkeva <a href="${river}">Paseo del Malecón</a> rakennettiin alun perin suojaamaan kaupunkia tulvilta. Käänny takaisin, kun haluat lyhentää lenkkiä.`,true],
   ],
   variants:[
-    ["3 tuntia","Aamupäivä ja tapakset","Aloita katedraalilta. Käy sisällä joko siellä tai Real Casinossa ja jätä viimeinen tunti lounaalle."],
-    ["6 tuntia","Vanhakaupunki ja jokikävely","Varaa aamupäivä katedraalille ja Real Casinolle. Pidä lounastauko Plaza de las Floresilla ja jätä iltapäivään noin kaksi tuntia joelle ja puistoon."],
+    ["2 h","Maksuton kävely","Käytä puoli tuntia Plaza del Cardenal Bellugalla ja saman verran Calle Traperíalla. Katso katedraali ja Real Casino ulkoa. Viimeinen tunti jää vanhankaupungin kujille ja Plaza de las Floresille."],
+    ["3 h","Puoli päivää ja tapakset","Valitse joko katedraali tai Real Casino. Pysähdy lounaalle Plaza de las Floresille ja kävele lopuksi Puente Viejolle katsomaan jokimaisemaa."],
+    ["6 h","Koko päivä ja jokikävely","Varaa aamupäivä katedraalille ja Real Casinolle. Pidä lounastauko Plaza de las Floresilla ja jätä iltapäivään noin kaksi tuntia joelle ja puistoon."],
   ],
   admission:[["Katedraali",6,cathedral],["Real Casino",6,casino]],
-  ticketNote:`Katedraalin ja museon yhteislippu maksaa 8 €. Opastettu tornikäynti on erillinen. Real Casinon lippuun kuuluu ääniopastus. Kysy perhelippua, jos teitä on vähintään kolme.`,
+  ticketNote:`Katedraali ja museo maksavat yhdessä 8 €. Kun mukaan ottaa opastetun tornikäynnin, yhteishinta on 12 €. Real Casinon lippuun sisältyy ääniopastus.`,
   access:`<strong>Jos portaat hankaloittavat kulkua</strong>, jätä katedraalin torni väliin. Real Casinossa pyydä henkilökunnalta apua sivuovella. Keskikäytävälle pääsee pyörätuolilla, mutta osassa saleista on portaita. <a href="https://www.turismoregiondemurcia.es/es/monumento/real-casino-de-murcia-184/">Alueen matkailutoimiston tiedot</a> · <a href="https://www.puedoviajar.es/poi/real-casino-de-murcia.aspx">Sisäänkäynti ja kuvat</a>`,
-  hours:`<a href="${cathedral}">Katedraalin vierailukalenteri</a> kannattaa tarkistaa ensin. Viimeiset vierailijat pääsevät sisään tuntia ennen sulkemista. <a href="${casino}">Real Casinon</a> tavallinen vierailuaika on klo 10.30–19. Elokuussa aikataulu muuttuu ja ovet ovat kiinni sunnuntaisin ja pyhäpäivinä.`,
+  hours:`<a href="${cathedral}">Katedraalin kalenterissa</a> vierailuaika on avoimina päivinä klo 10.45–17. Sisään pääsee viimeistään klo 16. <a href="${casino}">Real Casino</a> on yleensä avoinna päivittäin klo 10.30–19. Sunnuntaisin klo 19–21 käynti on maksuton. Elokuussa on lyhyemmät vierailuajat, ja sunnuntaisin sekä pyhinä ovet ovat kiinni.`,
+  lunch:"Plaza de las Flores on hyvä paikka jakaa muutama tapas. Jos palaat pian bussille, jää tänne. Jos taas ehdit joelle, suuntaa lounaan jälkeen vanhalle sillalle.",
+  free:"Katedraalin julkisivu, Calle Trapería ja Plaza de las Flores ovat reitin varrella. Myös Puente Viejon ja Malecónin puutarhan voi lisätä kävelyyn ilman pääsylippua.",
 };
 
 const cadiz = {
   id:"cadiz", name:"Cádiz", height:976,
   title:"Cádiz – nähtävyydet kartalla ja La Caletan ranta | Espanjaopas",
-  description:"Kävele Cádizin asemalta kauppahallin kautta La Caletan rannalle. Katso Torre Taviran varaus, katedraalin liput ja paluureitti Sevillan junalle.",
+  description:"Cádiz päivässä tai kahdessa tunnissa. Valitse reitti asemalta kauppahallille tai La Caletaan. Katso katedraalin ja Torre Taviran hinnat sekä aukioloajat.",
   introduction:"Cádizin asemalta pääset kävellen katedraalille, kauppahalliin ja La Caletan rannalle. Jos haluat katsella kaupunkia kattojen yläpuolelta, varaa ensin käyntiaika Torre Taviraan.",
   action:"Reitti ja kartta", extra:'<a href="#rannat">Rantojen vertailu</a><a href="#sevillasta">Junalla Sevillasta</a>',
   heading:"Cádizin nähtävyydet asemalta La Caletaan",
@@ -48,24 +51,29 @@ const cadiz = {
     ["La Caleta",21.2,48,"La Viñan kujilta Atlantille","Kulje La Viñan läpi pienelle rannalle Santa Catalinan ja San Sebastiánin linnoitusten väliin. Tarkista kävelyaika takaisin asemalle ennen kuin levität pyyhkeen hiekalle."],
   ],
   variants:[
-    ["Ilman tornia","Kauppahallilta suoraan rannalle","Varaa kävelyyn ja pysähdyksiin noin kolme tuntia. Jos haluat kiertää myös katedraalin sisätilat, lisää aikaa tai jätä rantatauko lyhyeksi."],
-    ["Torre Taviran kautta","Näköala kattojen yli","Varaa kierrokseen noin viisi tuntia. Ajoita kauppahalli aamupäivään ja torni varauksesi mukaan. Jos käyt myös katedraalissa, varaa siihen erikseen aikaa."],
+    ["2 h","Maksuton kierros asemalta","Kävele El Pópulon kautta katedraaliaukiolle ja jatka kauppahallille. Katso katedraali ulkoa. Käänny viimeistään tunnin kuluttua takaisin asemalle, jos olet lähdössä junalla."],
+    ["4 h","Puoli päivää ja rantatauko","Kävele kauppahallilta La Viñaan lounaalle ja jatka La Caletaan. Jätä viimeinen tunti paluuseen asemalle. Jos käyt sisällä katedraalissa, lyhennä rantataukoa."],
+    ["7 h","Koko päivä ja Torre Tavira","Varaa aamupäivä katedraalille ja kauppahallille. Sovita lounas tornin varausaikaan ja jätä iltapäiväksi La Caletan ranta. Palaa asemalle Plaza de San Juan de Diosin kautta."],
   ],
   admission:[["Katedraali",12,cadizCathedral],["Torre Tavira",8,tavira]],
-  ticketNote:`Torre Taviran lippu on mukana, kun valitset reitin tornin kautta. Varaa paikka <a href="${reserve}">tornin omasta varauskalenterista</a>. Katedraalin hinta koskee tavallista matkailijavierailua.`,
+  ticketNote:`Koko päivän reitillä voit valita, nousetko Torre Taviraan vai katsotko tornia kadulta. Varaa paikka <a href="${reserve}">tornin omasta varauskalenterista</a>. Katedraalin hinta koskee tavallista matkailijavierailua.`,
   access:`<strong>Torre Taviraan on 173 porrasta.</strong> <a href="https://torretavira.com/si-al-ascensor">Tornissa ei ole hissiä</a>. Jos nousu ei sovi sinulle, valitse kierros ilman tornia ja tutustu <a href="https://turismo.cadiz.es/es/rutas/accesible">kaupungin esteettömyysoppaaseen</a>. Tarkista erikseen rakennusten sisäänkäynnit ja kulku rantahiekalle.`,
-  hours:`<a href="${tavira}">Torre Tavira</a> on tavallisesti auki loka–huhtikuussa klo 10–18 ja touko–syyskuussa klo 10–20. Viimeinen sisäänpääsy on tuntia ennen sulkemista. <a href="${cadizCathedral}">Katedraalin, sen kellotornin ja museon</a> aukioloajat eroavat toisistaan.`,
+  hours:`<a href="${tavira}">Torre Tavira</a> on tavallisesti auki loka–huhtikuussa klo 10–18 ja touko–syyskuussa klo 10–20. Viimeinen sisäänpääsy on tuntia ennen sulkemista. Torni on kiinni 25.12., 1.1. ja 6.1. <a href="${cadizCathedral}">Katedraali</a> on tavallisesti auki ma–la klo 10–19 ja su klo 13.30–19. Kellotornilla ja museolla on omat aikataulunsa.`,
+  lunch:`Kauppahallin ruokakojut ovat hyvä pysähdys ennen tornikäyntiä. Jos jatkat rannalle tai tulet sunnuntaina, etsi lounaspaikkaa La Viñasta <a href="https://turismo.cadiz.es/es/donde-comer-en-cadiz/la-dorada">Calle Virgen de la Palman</a> varrelta. Sunnuntaiaamuna voit jättää katedraalin sisäkäynnin paluumatkalle.`,
+  free:"Kävele El Pópulon kujilla ja pysähdy katedraaliaukiolle. Jos sinulla on enemmän aikaa, jatka La Viñan läpi La Caletan rannalle. Näihin et tarvitse lippua.",
 };
 
 // Preserve complete routes and prices with scripting disabled.
 function routes(city,walk){
   const directions=(places,label,mode="")=>`<a href="${walk(city.name,places)}"${mode?' data-version="'+mode+'"':""}>${label} ↗</a>`;
   if(city===murcia) return directions(["Plaza del Cardenal Belluga","Real Casino de Murcia","Plaza de las Flores"],"Katedraalilta tapaksille")
+    +directions(["Plaza de las Flores","Glorieta de España","Puente de los Peligros"],"Glorieta de Españan kautta sillalle","half")
     +directions(["Plaza de las Flores","Puente de los Peligros","Jardín del Malecón","Paseo del Malecón"],"Jatka puutarhaan","long");
   const start=["Estación de tren de Cádiz","Catedral de Cádiz","Mercado Central de Abastos"];
-  return directions([...start,"Playa de la Caleta"],"Rannalle ilman tornia","short")
+  return directions([...start,"Plaza de San Juan de Dios","Estación de tren de Cádiz"],"Kauppahallille ja takaisin asemalle","short")
+    +directions([...start,"Playa de la Caleta"],"Rannalle ilman tornia","half")
     +directions([...start,"Torre Tavira","Playa de la Caleta"],"Rannalle tornin kautta","long")
-    +directions(["Playa de la Caleta","Plaza de San Juan de Dios","Estación de tren de Cádiz"],"Takaisin asemalle");
+    +directions(["Playa de la Caleta","Plaza de San Juan de Dios","Estación de tren de Cádiz"],"Rannalta takaisin asemalle","half long");
 }
 
 function tickets(city){
@@ -75,54 +83,61 @@ function tickets(city){
     <div>
       <p class="eyebrow">Pääsyliput</p>
       <h3>Paljonko käynnit maksavat?</h3>
-      <p>Kävelyreitti on maksuton. Hinnat ovat aikuisten normaalihintoja.</p>
+      <p>Kävelyreitti on maksuton. Alla ovat aikuisten normaalihinnat. Ruoka ja matkat eivät sisälly summaan.</p>
       <ul>${city.admission.map(([title,cost,url])=>`<li><a href="${url}">${title} · ${cost} €</a></li>`).join("")}</ul>
       <p>${city.ticketNote}</p>
     </div>
     <div class="cw-calc" hidden>
       <label for="cw-people">Aikuisia<select id="cw-people">${[1,2,3,4,5,6].map(i=>`<option value="${i}">${i}</option>`).join("")}</select></label>
-      <label for="cw-church">Katedraali<select id="cw-church">
+      <label data-version="half long" for="cw-church">Katedraali<select id="cw-church">
         <option value="0">Vain ulkoa · 0 €</option>
         <option value="${first[1]}">Sisään · ${first[1]} €</option>
-        ${tower?"":'<option value="8">Katedraali ja museo · 8 €</option>'}
+        ${tower?"":'<option value="8">Katedraali ja museo · 8 €</option><option value="12">Myös tornikierros · 12 €</option>'}
       </select></label>
-      ${tower?`<p id="cw-tower" data-price="${second[1]}"></p><a href="#kaupunkikartta">Vaihda reittiä ↑</a>`:`<label class="cw-checkbox" for="cw-casino"><input id="cw-casino" type="checkbox" checked value="${second[1]}"> Real Casino · ${second[1]} €</label>`}
+      <label class="cw-checkbox" data-version="${tower?"long":"half long"}" for="cw-extra"><input id="cw-extra" type="checkbox" checked value="${second[1]}"> ${second[0]} · ${second[1]} €</label>
+      <a href="#kaupunkikartta">Vaihda reittiä ↑</a>
       <output id="cw-total" aria-live="polite"></output>
       <p id="cw-advice"></p>
       <a href="/budjetti/?kohde=${city.id}#lomabudjetti">Laske koko loman hinta →</a>
     </div>
   </div>
   <div class="cw-access">
-    <p>${city.access}</p><p>${city.hours}</p>
-    <p class="small-note">Lippujen hinnat ja vierailuajat tarkistettu 27.12.2026. Varmista poikkeusajat sekä lasten ja alennusryhmien hinnat kohteiden omilta sivuilta.</p>
+    <h3 id="vierailuajat">Aukioloajat ja esteettömyys</h3>
+    <p>${city.hours}</p><p>${city.access}</p>
+    <p class="small-note">Lippujen hinnat ja vierailuajat tarkistettu 29.12.2026. Varmista poikkeusajat sekä lasten ja alennusryhmien hinnat kohteiden omilta sivuilta.</p>
   </div>`;
 }
 
 function itinerary(city,walk){
   const {id,stops}=city;
+  const mode=i=>i<3?"":' data-version="'+((city===murcia?i===3:i===4)?"half long":"long")+'"';
   return `<section class="destination-profile-section city-days" id="${id}-paivassa">
     <div class="cw" data-walk="${id}">
       <p class="eyebrow">${city.name} päivässä</p>
       <h2 id="kaupunkikartta">${city.heading}</h2>
       <div class="cw-plans">
-        <div class="cw-switch" hidden role="group" aria-label="Valitse kävelyreitti">${city.variants.map(([name],i)=>`<button type="button" aria-pressed="${i===1}">${name}</button>`).join("")}</div>
-        <div aria-live="polite">${city.variants.map(([name,title,copy],i)=>`<p data-version="${i?"long":"short"}"><strong>${name} · ${title}</strong> ${copy}</p>`).join("")}</div>
+        <div class="cw-switch" hidden role="group" aria-label="Valitse kävelyreitti">${city.variants.map(([name],i)=>`<button type="button" data-route="${["short","half","long"][i]}" aria-pressed="${i===2}">${name}</button>`).join("")}</div>
+        <div aria-live="polite">${city.variants.map(([name,title,copy],i)=>`<p data-version="${["short","half","long"][i]}"><strong>${name} · ${title}</strong> ${copy}</p>`).join("")}</div>
       </div>
       <div class="cw-layout">
         <figure>
           <div class="cw-frame"><div class="cw-img">
             <img src="/assets/${id}-walk.jpg" alt="${city.alt}" width="1480" height="${city.height}" loading="lazy" decoding="async">
-            ${stops.map(([name,x,y,,,long],i)=>`<a href="#${id}-piste-${i+1}" class="cw-pin" style="--x:${x}%;--y:${y}%" aria-label="${i+1}. ${name}"${long?' data-version="long"':""}><span>${i+1}</span></a>`).join("")}
+            ${stops.map(([name,x,y,,,long],i)=>`<a href="#${id}-piste-${i+1}" class="cw-pin" style="--x:${x}%;--y:${y}%" aria-label="${i+1}. ${name}"${mode(i)}><span>${i+1}</span></a>`).join("")}
           </div></div>
           <figcaption>Valitse pysähdys numerosta. Sijainnit ovat suuntaa antavia. Kartta © <a href="https://www.ign.es/wms-inspire/ign-base?service=WMS&amp;request=GetCapabilities">IGN / Sistema Cartográfico Nacional</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
         </figure>
         <div>
-          <div class="cw-stops">${stops.map(([name,,,subtitle,tip,long],i)=>`<details id="${id}-piste-${i+1}"${long?' data-version="long"':""}${i===0?" open":""}>
+          <div class="cw-stops">${stops.map(([name,,,subtitle,tip,long],i)=>`<details id="${id}-piste-${i+1}"${mode(i)}${i===0?" open":""}>
             <summary><b>${i+1}</b>${name}</summary>
             <div><h3>${subtitle}</h3><p>${tip}</p></div>
           </details>`).join("")}</div>
           <nav aria-label="Kävelyohjeet Google Mapsissa" class="cw-directions"><strong>Google Maps</strong>${routes(city,walk)}</nav>
         </div>
+      </div>
+      <div class="cw-break">
+        <div><h3>Mitä näkee ilmaiseksi?</h3><p>${city.free}</p></div>
+        <div><h3>Missä kannattaa syödä?</h3><p>${city.lunch} <a href="/elinkustannukset/#paivabudjetti">Arvioi päivän ruokamenot</a>.</p></div>
       </div>
       ${tickets(city)}
     </div>
@@ -133,12 +148,12 @@ function itinerary(city,walk){
 function fromCoast(walk){
   return `<h2 id="rannikolta">Murciaan Cartagenasta tai La Mangasta</h2>
     <p>Etsi <a href="https://www.interbusmurcia.es/mur-083-cartagena-murcia-la-manga-murcia/">Interbusin MUR-083-aikatauluista</a> lähtöpaikkasi. Cartagenan ja La Mangan vuorot ovat eri taulukoissa. Cabo de Palosista matkustat La Mangan linjalla.</p>
-    <p>Kolmen ja kuuden tunnin kierrokset alkavat katedraalilta. Varaa lisäksi aikaa <a href="${walk("Murcia",["Estación de Autobuses de Murcia","Plaza de las Flores","Plaza del Cardenal Belluga"])}">kävelyyn linja-autoasemalta katedraalille</a> ja paluuseen. Jos bussi lähtee pian lounaan jälkeen, lähde Plaza de las Floresilta suoraan asemalle.</p>
+    <p>Kaikki kierrokset alkavat katedraalilta. Varaa lisäksi aikaa <a href="${walk("Murcia",["Estación de Autobuses de Murcia","Plaza de las Flores","Plaza del Cardenal Belluga"])}">kävelyyn linja-autoasemalta katedraalille</a> ja paluuseen. Jos bussi lähtee pian lounaan jälkeen, lähde Plaza de las Floresilta suoraan asemalle.</p>
     <p><a href="/artikkelit/costa-calida-ilman-autoa/#kartta-cartagena-linja-autoasema">Cartagenan linja-autoasema kartalla</a> · <a href="/kohteet/cartagena/#cartagena-paivassa">Kävelypäivä Cartagenassa</a> · <a href="/kohteet/la-manga-del-mar-menor/#mar-menor">La Mangan rannat</a> · <a href="/artikkelit/espanja-maaliskuussa/">Murcian sää maaliskuussa</a></p>`;
 }
 
 const fromSeville=`<h2 id="sevillasta">Päiväretki Sevillasta junalla</h2>
-    <p>Hae <a href="https://www.renfe.com/es/es/inspirate/rutas/sevilla-cadiz">Renfen junia välille Sevilla Santa Justa – Cádiz</a>. Asema on vanhankaupungin laidalla. Varaa ensin paluujuna, sitten mahdollinen tornikäynti. Laske kierrokseen myös paluukävely La Caletasta asemalle.</p>
+    <p>Hae <a href="https://www.renfe.com/es/es/inspirate/rutas/sevilla-cadiz">Renfen junia välille Sevilla Santa Justa – Cádiz</a>. Asema on vanhankaupungin laidalla. Valitse ensin paluujuna, sitten mahdollinen tornikäynti. Jos junien väliin jää vain pari tuntia, käänny takaisin kauppahallilta. Pidemmillä reiteillä varaa paluuaikaa myös laukkujen noutoon.</p>
     <h3 id="rannat">La Caleta vai Playa de la Victoria?</h3>
     <div class="city-pair">
       <article><span>Uimatauko kaupunkipäivään</span><h3>La Caleta</h3>
@@ -160,7 +175,7 @@ export function cityWalks(walk){
   return Object.fromEntries([murcia,cadiz].map(city=>[city.id,{
     title:city.title, description:city.description, introduction:city.introduction,
     walkHeading:city.name+" – nähtävyydet ja kävelyreitti",
-    links:`<a class="profile-link" href="#${city.id}-paivassa">${city.action}</a><a href="#paivan-liput">Pääsyliput</a>${city.extra}`,
+    links:`<a class="profile-link" href="#${city.id}-paivassa">${city.action}</a><a href="#paivan-liput">Pääsyliput</a><a href="#vierailuajat">Aukioloajat</a>${city.extra}`,
     first:itinerary(city,walk),
   }]));
 }
