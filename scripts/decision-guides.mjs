@@ -120,7 +120,7 @@ export function decisionPages(env) {
     const tools = lei(g) ? [["lomavalinta","Valitse kohde"],["matkahinta","Laske hinta"]]
       : g.walkPlanner ? [["rantamatka","Laske kävelymatka"]]
       : twoTowns(g) ? [["kulut","Vertaa hintoja"]] : [];
-    const pairActions = [...tools,["vertailu",twoTowns(g)?"Valitse matkakuukausi":"Sää ja vuokrat"],...(!tools.length ? [["arki","Arki perillä"]] : []),["kartat","Kartat"]];
+    const pairActions = [...tools,["vertailu",twoTowns(g)?"Kumpi sopii minulle?":"Sää ja vuokrat"],...(!tools.length ? [["arki","Arki perillä"]] : []),["kartat","Kartat"]];
     const sections = g.sides
       ? [...places.map(([id,name])=>["opas-"+id,name]),...tools,["vertailu","Sää ja vuokrat"],["arki","Arki perillä"],["kartat","Kartat"]]
       : [["kohdetoive","Valitse kohde"],["saa","Sää ja merivesi"],...(g.month>=3?[["matka-aika","Maalis–kesäkuu"],["lammitetty-allas","Lämmitetty allas"]]:[]),["lomaviikko","Viikon ohjelma"],["viikon-hinta","Viikon hinta"],...(g.month<3?[["matka-aika","Vertaa kuukausia"]]:[]),["matkavinkit","Matkavinkit"],g.month===4?["paasiainen","Pääsiäinen 2027"]:["uinti","Uiminen"]];

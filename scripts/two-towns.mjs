@@ -1,54 +1,74 @@
 import { hotelSearch } from "../public/assets/hotel-search.mjs";
 import { renderInterhomeLink } from "./interhome-links.mjs";
 
+const flights = [
+  "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_pair_air_agp&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Fmalaga-spain%2F",
+  "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_pair_air_alc&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Falicante-spain%2F"
+];
 const rides = {
   "fuengirola": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_pair_fuengirola&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Ftaxi-from-malaga-airport-to-fuengirola",
   "torrevieja": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_pair_torrevieja&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Falicante-airport-torrevieja"
 };
-const ad = (url,brand,label) => `<a href="${url.replaceAll("&","&amp;")}" rel="sponsored">Mainoslinkki · ${brand} · ${label}</a>`;
+const ad = (url,brand,label) => `<a href="${url.replaceAll("&","&amp;")}" target="_blank" rel="sponsored">Mainoslinkki · ${brand} · ${label}</a>`;
 
 export const chooser = `<div id="town-choice" hidden>
+  <div class="pair-plan">
+    <label for="pair-nights">Öitä (1–180)<input id="pair-nights" inputmode="numeric" value="7"></label>
+    ${["Aikuisia","Lapsia"].map((label,i)=>`<label for="pair-${i}">${label}<select id="pair-${i}">${Array.from({length:13},(_,n)=>n).filter(n=>n||i).map(n=>`<option${n===(i?0:2)?" selected":""}>${n}</option>`).join("")}</select></label>`).join("")}
+    <label for="pair-move">Liikkuminen<select id="pair-move"><option value="">Avoin</option><option value="walk">Ilman autoa</option><option value="car">Autolla</option></select></label>
+    <label for="pair-cap">Majoitusbudjetti koko ajalle (€)<input id="pair-cap" inputmode="decimal" placeholder="Valinnainen"></label>
+  </div>
   <fieldset><legend>Mikä matkalla ratkaisee?</legend>
-  <p>Valitse yksi tai useampi toive. Voit vaihtaa kuukautta yllä.</p>
   <div class="town-chips">${[
-    ["walk","Liikun ilman autoa"],["mild","Haluan lämpöä"],["kids","Matkustan lasten kanssa"],
-    ["rent","Etsin edullista kuukausiasuntoa"],["local","Kaipaan suomenkielisiä palveluja"],
-    ["airport","Haluan helpon lentokenttämatkan"],["sea","Uin meressä"],["trips","Teen päiväretkiä"]
+    ["sea","Haluan lämpimän meren"],["mild","Haluan lämpimiä päiviä"],
+    ["rent","Etsin edullista kuukausiasuntoa"],["trips","Teen retkiä junalla"],
+    ["local","Kaipaan suomenkielistä toimintaa"],["airport","Haluan helpon kenttämatkan"]
   ].map(([id,text])=>`<label for="want-${id}"><input type="checkbox" value="${id}" id="want-${id}">${text}</label>`).join("")}</div></fieldset>
   <div class="town-verdict" role="status" aria-atomic="true"></div>
-  <button type="button" class="trip-action" id="clear-wishes">Tyhjennä toiveet</button>
+  <div class="pair-actions"><a href="#town-bill">Vertaa omia hintoja ↓</a><a href="#pari-haut">Hae tarjoukset ↓</a>
+  <button type="button" class="trip-action" id="clear-wishes">Tyhjennä toiveet</button></div>
   <details class="guide-refs"><summary>Miten suositus syntyy?</summary>
-  <p>Jos liikut ilman autoa tai teet päiväretkiä, junayhteys puoltaa Fuengirolaa. Jos etsit asuntoa kuukaudeksi, edullisempi vuokrataso puoltaa Torreviejaa. Vertaamme ilman ja meriveden lämpötiloja erikseen. Lämpimämpi kohde saa edun, kun eroa on vähintään yksi aste.</p>
-  <p>Jos edut menevät tasan, suosittelemme molempia. Lasten kanssa matkustamisesta, suomenkielisistä palveluista ja kenttämatkoista saat vinkit kumpaankin kaupunkiin. Hintalaskuri vertaa omia tarjouksiasi erikseen.</p></details>
+  <p>Ilman autoa matkustaminen ja junaretket antavat yhdessä enintään yhden edun Fuengirolalle. Kuukausiasuntoa etsivälle Torreviejan alempi vuokrataso on etu vähintään 28 yön matkalla. Omat majoitushinnat lisämaksuineen korvaavat vuokratilaston, kun molemmat tarjoukset ovat tiedossa.</p>
+  <p>Päivän ylimmästä lämpötilasta ja merivedestä saa kummastakin edun, jos ero on vähintään aste. Vertailu käyttää valitsemasi kuukauden keskiarvoja. Muista toiveista saat käytännön vinkkejä. Tasatilanteessa täydellisten hintojen edullisempi vaihtoehto ratkaisee.</p>
+  <p>Jos vain toinen majoitus mahtuu budjettiin, suosittelemme sitä. Jos kumpikin ylittää rajan, kerromme ylitykset. Mainoslinkit eivät vaikuta tulokseen.</p></details>
 </div>`;
 
 const rows = [
-  ["stay","Majoitus koko ajalta"],["fees","Sähkö, siivous ja muut lisät"],
-  ["ride","Kenttäkyydit meno–paluu"],["local","Muut matkat perillä"]
+  ["stay","Majoitus"],["fees","Majoituksen lisämaksut"],
+  ["flight","Meno-paluulennot laukkuineen"],["ride","Kenttämatkat meno–paluu"],
+  ["local","Muu liikkuminen"],["other","Ruoka, retket ja muut menot"]
 ];
 export const costs = `<section class="guide-block" id="kulut">
   <h2>Kumpi tulee halvemmaksi?</h2>
   <p>Hae hinnat samoille päiville ja samalle seurueelle. Katso Los Bolichesissa kävelymatka asemalle ja Playa del Curalla matka linja-autoasemalta ovelle.</p>
+  <div id="town-bill" hidden>
+    <h3>Vertaa kahta tarjousta</h3>
+    <p>Anna hinnat euroina koko seurueelle. Lisää esimerkiksi siivous ja sähkö majoituksen lisämaksuihin. Merkitse 0, jos kulua ei ole tai se sisältyy jo hintaan.</p>
+    <label class="pair-unit" for="pair-unit">Majoituksen hinta<select id="pair-unit"><option value="trip">Koko ajalta</option><option value="night">Yöltä</option></select></label>
+    <p id="pair-context"></p>
+    <div class="town-prices"><span></span><strong>Fuengirola</strong><strong>Torrevieja</strong>
+    ${rows.map(([key,label])=>`<span>${label}</span>${["Fuengirola","Torrevieja"].map((city,i)=>`<label for="bill-${key}-${i}"><span>${city} · ${label} (€)</span><input id="bill-${key}-${i}" inputmode="decimal" placeholder="€" autocomplete="off"></label>`).join("")}`).join("")}</div>
+    <div class="town-verdict" role="status" aria-atomic="true"></div>
+    <div class="pair-actions"><a href="#vertailu">Muuta matkan tietoja ↑</a><a href="#pari-haut">Tarkista hinnat ↓</a></div>
+    <button class="trip-action" id="bill-reset" type="button">Tyhjennä hinnat</button>
+  </div>
+  <h3 id="pari-haut">Tarkista hinnat omille päivillesi</h3>
+  <p>Haut avautuvat uuteen välilehteen. Valitse päivät ja matkustajat hakupalvelussa. Voimme saada mainoslinkkien kautta tehdyistä varauksista palkkion.</p>
   <div class="town-deals">${["fuengirola","torrevieja"].map((id,i)=>{
     const hotel=hotelSearch(id,"eo-pair-"+id);
     const city=i?"Torrevieja":"Fuengirola";
-    return `<div><h3>${city}</h3>
+    return `<div id="pair-${id}"><h3>${city}</h3>
+      <a target="_blank" href="${i?"/artikkelit/torrevieja-majoitusalueet/":"/kohteet/fuengirola/#aluevalitsin"}" class="pair-area">${i?"Torreviejan majoitusalueet":"Fuengirolan aluevalitsin"}</a>
+      ${ad(flights[i],"Kiwi.com",i?"Helsinki–Alicante":"Helsinki–Málaga")}
       ${ad(hotel.href,"Expedia",city+" · hotellit")}
-      ${renderInterhomeLink(id,"talvipari-"+id)}
-      <p><a href="/artikkelit/${i?"alicanten-lentokentalta-torreviejaan":"malagan-lentokentalta-fuengirolaan"}/#ehdinko">${i?"Ehdinkö Alicanten kentältä bussiin?":"Ehdinkö Málagan kentältä junaan?"}</a></p>
-      <a href="/espanja-ilman-autoa/?reitti=${id}#kuljetusvertailu">Laske matka majoitukseen ja takaisin</a>
+      ${renderInterhomeLink(id,"talvipari-"+id).replace('rel="sponsored"','target="_blank" rel="sponsored"')}
+      <p><a target="_blank" href="/artikkelit/${i?"alicanten-lentokentalta-torreviejaan":"malagan-lentokentalta-fuengirolaan"}/#ehdinko">${i?"Ehdinkö Alicanten kentältä bussiin?":"Ehdinkö Málagan kentältä junaan?"}</a></p>
+      <a target="_blank" href="/espanja-ilman-autoa/?reitti=${id}#kuljetusvertailu">Laske matka majoitukseen ja takaisin</a>
       ${ad(rides[id],"Kiwitaxi",i?"Alicanten kenttä – Torrevieja":"Málagan kenttä – Fuengirola")}
+      <a class="pair-back" hidden href="#bill-stay-${i}">Syötä hinnat laskuriin ↑</a>
     </div>`;
   }).join("")}</div>
-  <p><a href="/budjetti/#lomabudjetti">Laske koko loman hinta lentoineen ja ruokineen →</a></p>
-  <div id="town-bill" hidden>
-    <h3>Majoitus ja liikkuminen yhteensä</h3>
-    <p>Kirjoita euroina koko seurueen kulut koko matkalta. Laske myös paluumatka kentälle. Merkitse 0, jos kulu sisältyy hintaan. Tyhjä kenttä jää pois summasta.</p>
-    <div class="town-prices"><span></span><strong>Fuengirola</strong><strong>Torrevieja</strong>
-    ${rows.map(([key,label])=>`<span>${label}</span>${["Fuengirola","Torrevieja"].map((city,i)=>`<label for="bill-${key}-${i}"><span>${city} · ${label} (€)</span><input id="bill-${key}-${i}" inputmode="decimal" placeholder="€" maxlength="8"></label>`).join("")}`).join("")}</div>
-    <div class="town-verdict" role="status" aria-atomic="true"></div>
-    <button class="trip-action" id="bill-reset" type="button">Tyhjennä hinnat</button>
-  </div>
+  <p><a href="/budjetti/#lomabudjetti">Erittele lomasi päiväbudjetti →</a></p>
 </section>`;
 
 export const community = `<h3>Mistä löydän suomenkielistä toimintaa?</h3>

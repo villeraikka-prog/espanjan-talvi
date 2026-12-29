@@ -244,6 +244,7 @@ export default {
     "Expedia"
   ],
   "/artikkelit/fuengirola-vai-torrevieja/": [
+    "Kiwi.com",
     "Expedia",
     "Interhome",
     "Kiwitaxi",
@@ -668,9 +669,11 @@ export const events = {
   "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/|Kiwitaxi|eo_c_losalcazaresvais_cor": ["kenttäkyyti","Alicanten vai Murcian kentältä?"],
   "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/|Expedia|e-los-alcazares-vai-san-p-los-alcazares": ["hotelli","Rantakävely hotellilta"],
   "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/|Expedia|e-los-alcazares-vai-san-p-san-pedro-del-pinatar": ["hotelli","Rantakävely hotellilta"],
+  "/artikkelit/fuengirola-vai-torrevieja/|Kiwi.com|eo_pair_air_agp": ["lento","Fuengirola"],
   "/artikkelit/fuengirola-vai-torrevieja/|Expedia|eo-pair-fuengirola": ["hotelli","Fuengirola"],
   "/artikkelit/fuengirola-vai-torrevieja/|Interhome|talvipari-fuengirola": ["loma-asunto","Fuengirola"],
   "/artikkelit/fuengirola-vai-torrevieja/|Kiwitaxi|eo_pair_fuengirola": ["kenttäkyyti","Fuengirola"],
+  "/artikkelit/fuengirola-vai-torrevieja/|Kiwi.com|eo_pair_air_alc": ["lento","Torrevieja"],
   "/artikkelit/fuengirola-vai-torrevieja/|Expedia|eo-pair-torrevieja": ["hotelli","Torrevieja"],
   "/artikkelit/fuengirola-vai-torrevieja/|Interhome|talvipari-torrevieja": ["loma-asunto","Torrevieja"],
   "/artikkelit/fuengirola-vai-torrevieja/|Kiwitaxi|eo_pair_torrevieja": ["kenttäkyyti","Torrevieja"],

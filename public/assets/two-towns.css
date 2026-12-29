@@ -26,3 +26,31 @@
  .town-prices>strong {font-size:.93rem}
  .town-prices>span:first-child {display:none}
 }
+
+.pair-plan {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.8rem;margin-block:.6rem 1.15rem;background:#edf4ed;padding:1rem;border-radius:1rem}
+#town-choice .pair-plan label,#town-bill .pair-unit {display:grid;grid-column:span 2;align-content:end;gap:.35rem;color:#143e3c;font-weight:650;font-size:1rem;min-width:0}
+#town-choice .pair-plan label:nth-child(n+4){grid-column:span 3}
+.pair-plan :is(select,input),.pair-unit select{font:inherit;font-weight:400;min-width:0;box-sizing:border-box;width:100%;min-height:46px;color:#143e3c;border-radius:.55rem;border:1px solid #768f83;background:white;padding:.5rem}
+#town-choice [aria-invalid=true]{border:2px solid #a4350c}
+#town-bill .pair-unit {max-width:22rem}
+.pair-actions {display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;align-items:center;margin-bottom:.75rem}
+.pair-actions a {display:flex;align-items:center;min-height:44px;font-weight:650}
+#town-choice .pair-actions a:first-child{color:#fff;background:#15554c;padding:.55rem .95rem;text-decoration:none;border-radius:.65rem}
+#town-choice .pair-actions a:first-child:hover{background:#103d37}
+#town-bill,#pari-haut,.town-prices input {scroll-margin-top:8rem}
+#town-choice .town-verdict li,#town-bill .town-verdict li {line-height:1.55;color:white}
+#town-bill .town-verdict li:nth-child(-n+2){font-variant-numeric:tabular-nums}
+.town-deals a[rel]:hover {background:#fff3d9}
+@media(max-width:600px){
+ .pair-plan {padding:.75rem;gap:.65rem}
+ #town-choice .pair-plan label:first-child,#town-choice .pair-plan label:nth-child(n+4){grid-column:1/-1}
+ #town-choice .pair-plan label:nth-child(2),#town-choice .pair-plan label:nth-child(3){grid-column:span 3}
+ .town-verdict{padding:.95rem;overflow-wrap:anywhere}
+ .town-prices>strong{position:sticky;top:4.25rem;background:#eff4ed;padding:.45rem 0;z-index:1}
+}
+
+.town-deals [hidden]{display:none!important}
+.pair-totals {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.65rem;margin-top:.85rem}
+.pair-totals>div {padding:.8rem 1rem;border-radius:.7rem;background:#fff9ec;color:#153f3d;overflow-wrap:anywhere;font-weight:650}
+.pair-totals b {display:block;margin:.2rem 0;font:500 clamp(1.42rem,3vw,2rem)/1.22 Georgia,serif;font-variant-numeric:tabular-nums}
+.pair-totals small {display:block;font-size:.95rem;font-weight:500;color:#315451}

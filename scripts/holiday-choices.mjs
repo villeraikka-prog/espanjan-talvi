@@ -114,14 +114,14 @@ export const pairs = [
   {
     slug:"fuengirola-vai-torrevieja",name:"Fuengirola vai Torrevieja?",title:"Fuengirola vai Torrevieja? Hinnat, sää ja arki ilman autoa",
     teaser:"Vertaa kahta majoitustarjousta ja katso, miten kenttämatkat muuttavat hintaa.",
-    summary:"Torreviejassa vuokrataso on alempi, Fuengirolasta pääsee junalla Málagaan. Vertaa säätä kuukausittain ja laske, kumpi tulee kenttäkyyteineen halvemmaksi.",
+    summary:"Torrevieja vai Fuengirola ilman autoa tai talveksi? Valitse matkakuukausi ja omat toiveesi. Vertaa lentoja, majoitusta ja kenttämatkoja omilla hinnoillasi.",
     topic:"Costa del Sol ja Costa Blanca",month:1,
-    lead:"Torrevieja on edullisempi vuokratasoltaan. Fuengirola sopii paremmin, jos haluat tehdä junalla retkiä Málagaan. Tammikuun päivälämpötiloissa on eroa vain asteen kymmenesosa.",
+    lead:"Valitse Fuengirola, jos haluat tehdä junalla retkiä Málagaan. Torreviejassa vuokrataso on alempi ja meri on kesällä lämpimämpi. Kokeile, kumpi sopii sinun matkaasi ja budjettiisi.",
     sides:[
       ["fuengirola","Kun Málagaan tekee mieli usein","Los Bolichesissa voit etsiä asunnon aseman ja meren välistä. Pitkän päivän jälkeen junalta on mukava kävellä kotiin ilman bussinvaihtoa.","los-boliches-asema","Los Bolichesin asema"],
       ["torrevieja","Kun haluat kävellä keskustasta rannalle","Playa del Cura yhdistää keskustan ja uimarannan. La Mata sopii pidemmälle kävelylle, mutta keskustaan kulkevan bussin aikataulu alkaa merkitä enemmän.","playa-del-cura","Playa del Cura"],
     ],
-    question:"Kumpi tulee halvemmaksi kenttämatkoineen?",
+    question:"Miten sijainti vaikuttaa matkan hintaan?",
     story:"Torreviejan ilmoitusten neliöhinta on tässä aineistossa alempi. Pyydä silti molemmista asunnoista hinta samoille päiville. Lisää sähkö, lämmitys, loppusiivous ja matka lentoasemalta. Laske myös, montako taksimatkaa tarvitset myöhäisinä iltoina.",
     tip:"Jos lähtölento on aikaisin, vertaa Fuengirolan ensimmäistä C1-junaa ja Torreviejan lentokenttäbussia. Lisää varasuunnitelman hinta vain siihen vaihtoehtoon, jossa yhteys ei sovi.",
     note:"Fuengirolan sääasema on Málagan lentoasemalla, Torreviejan Alicante-Elchen lentoasemalla. Sademäärä kertoo kuukauden vesimäärän, ei sadepäivien lukumäärää.",

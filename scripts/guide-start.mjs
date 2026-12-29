@@ -28,7 +28,7 @@ const differences = {
   "javea-vai-denia":["Vietä rantapäivä ja ilta Arenalissa.","Kävele vanhastakaupungista hiekkarannalle."],
   "almeria-vai-almerimar":["Lähde bussiretkelle tai illaksi vanhaankaupunkiin.","Kävele rannalta sataman ravintoloihin."],
   "los-alcazares-vai-san-pedro-del-pinatar":["Kävele rantaa pitkin Los Narejosiin.","Yhdistä Lo Pagánin mutakylvyt ja suola-altaat."],
-  "fuengirola-vai-torrevieja":["Pääset junalla Málagaan ja lentoasemalle.","Vuokrat ovat vertailussa edullisemmat."],
+  "fuengirola-vai-torrevieja":["Pääset junalla Málagaan ja lentoasemalle.","Vuokrataso on alempi ja meri kesällä lämpimämpi."],
   "malaga-vai-alicante":["Kiertele museoissa ja tee retkiä junalla.","Yhdistä kauppahalli, linna ja ranta samaan päivään."],
   "roquetas-de-mar-vai-almerimar":["Jatka Playa Serenalta kohti luonnonsuojelualuetta.","Sataman molemmilla puolilla on uimaranta."],
   "costa-blanca-vai-costa-calida":["Tee Alicantesta päiväretkiä ratikalla.","Valitse Cartagenan satama tai Mar Menorin rannat."]
