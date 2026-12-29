@@ -1,3 +1,4 @@
+import {budgetOffers} from "../public/assets/budget-offers.mjs";
 import {readFileSync,writeFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {extraLinks} from "./extra-links.mjs";
@@ -22,6 +23,24 @@ function register(page,partner,slot,section,category=categories[partner]) {
 }
 for (const name of pages["/budjetti/"]) register("/budjetti/",name,"budjetti","majoitushaku");
 for (const name of pages["/budjetti/"]) register("/budjetti/",name,"lomamajoitus","Lomamatkan majoitus");
+const campaigns = {
+  Kiwitaxi:["1","kiwitaxi.com"], Tiqets:["89","www.tiqets.com"],
+  "Kiwi.com":["111","www.kiwi.com"], BikesBooking:["57","bikesbooking.com"],
+  EconomyBookings:["10","www.economybookings.com"], "Radical Storage":["209","radicalstorage.com"],
+  "Auto Europe":["143","www.autoeurope.eu"], WeGoTrip:["150","wegotrip.com"]
+};
+const budgetRefs=new Map();
+for(const placement of ["budjetti","lomamajoitus"]) {
+  for(const {id} of trips) {
+    for(const {partner,href} of budgetOffers(id,placement)) {
+      const ref=new URL(href).searchParams.get(partner==="Expedia"?"sid":"r");
+      assert.ok(ref && !budgetRefs.has(ref),ref);
+      budgetRefs.set(ref,{placement,partner,href});
+    }
+  }
+}
+const variants=[];
+const tt=new Set();
 const rows = [];
 const subs = new Set();
 const cj = new Set();
@@ -30,7 +49,13 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
   const html = read("public"+page+"index.html") + (page==="/kohteet/"
     ? "<h3>Kahden lomakohteen majoitus</h3>"+trips.map(t=>cityOffers(t.id)).join("") : "");
   const extra=page==="/talvehtiminen-espanjassa/" ? trips.filter(t=>!winterDefaults.includes(t.id)).map(t=>"<h3>"+t.name+"</h3>"+winterStay(t.id)).join("") : "";
-  const placements=html+extra;
+  const budget=page==="/budjetti/" ? [...budgetRefs.values()].map(({href,partner})=>
+    '<a href="'+href+'" rel="sponsored">Mainoslinkki · '+partner+'</a>').join("") : "";
+  const placements=html+extra+budget;
+  for(const [tag] of placements.matchAll(/<a\b[^>]+>/gi)){
+    if(/https:\/\/(?:tp\.media|tc\.tradetracker\.net|addrevenue\.io|www\.(?:jdoqocy|dpbolvw|tkqlhce|kqzyfj|anrdoezrs)\.(?:com|net))\//i.test(tag))
+      assert.match(tag,/\brel="(?:[^"]*\s)?sponsored(?:\s[^"]*)?"/,page);
+  }
   for (const [,key] of html.matchAll(/<a data-next="([^"]+)"/g)) {
     if(/^maaliskuu-(alicante|malaga)$/.test(key)) register(page,"internal",key,"Maaliskuun viikko","lomabudjetti");
     else if(/^talviviikko-[01]$/.test(key)) register(page,"internal",key,"Talviloman viikon hinta","lomabudjetti");
@@ -41,7 +66,7 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
     else if(/^ski-budget-[AB]$/.test(key)) register(page,"internal",key,"Fuengirolan majoitus","lomabudjetti");
     else register(page,"internal",key,"lomaviikko", {kentta:"kuljetus",alue:"majoitus",retki:"matkavinkki",kohde:"nähtävyys",dyynit:"päiväretki"}[key]);
   }
-  for (const match of placements.matchAll(/<a\b([^>]*rel="sponsored"[^>]*)>([\s\S]*?)<\/a>/g)) {
+  for (const match of placements.matchAll(/<a\b([^>]*rel="(?:[^"]*\s)?sponsored(?:\s[^"]*)?"[^>]*)>([\s\S]*?)<\/a>/g)) {
     const [,attrs,content] = match;
     const href = attrs.match(/href="([^"]+)"/)[1].replaceAll("&amp;","&");
     const partner = content.match(/Interhome|Expedia|Tiqets|Kiwitaxi|Radical Storage|EconomyBookings|Campcation|Peruutetut Lennot|Auto Europe|BikesBooking|WeGoTrip|Kiwi\.com/)?.[0];
@@ -73,7 +98,8 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
     } else if (partner==="Interhome") {
       assert.equal(u.hostname,"tc.tradetracker.net");
       assert.deepEqual(["c","m","a"].map(k=>q.get(k)),["9825","12","526550"]);
-      assert.ok(q.get("r"));
+      assert.ok(q.get("r") && !tt.has(q.get("r")),page);
+      tt.add(q.get("r"));
       assert.match(dest,/^https:\/\/www\.interhome\.fi\/search\/[a-z0-9]+$/i);
     } else if (partner==="Peruutetut Lennot" || partner==="Campcation") {
       assert.equal(u.origin+u.pathname,"https://addrevenue.io/t");
@@ -81,11 +107,18 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
     } else {
       assert.equal(u.origin+u.pathname,"https://tp.media/r");
       assert.equal(q.get("marker"),"770258");
-      assert.ok(q.get("campaign_id") && q.get("p") && dest);
+      assert.deepEqual([q.get("campaign_id"),new URL(dest).hostname],campaigns[partner],page);
+      assert.ok(q.get("p") && dest);
       if (partner==="Kiwitaxi") assert.match(dest,/^https:\/\/kiwitaxi\.com\/(en|es)\/spain\/[a-z-]+$/);
       if (partner==="EconomyBookings") assert.match(dest,/^https:\/\/www\.economybookings\.com\/car-rental\/europe\/spain-mainland(\/[a-z-]+|\/alicante\/alc|\/valencia\/vlc|\/almeria\/lei|\/malaga\/agp)?$/);
     }
     const slot = q.get("sub_id") || q.get("sid") || q.get("r") || "link";
+    if(match.index>=html.length+extra.length){
+      const {placement}=budgetRefs.get(slot);
+      const section=events[[page,partner,placement].join("|")][1];
+      variants.push({page,partner,dest,slot,section,placement,category:categories[partner]});
+      continue;
+    }
     const headings = placements.slice(0,match.index).matchAll(/<h[123]\b[^>]*>([\s\S]*?)<\/h[123]>/g);
     const section = [...headings].at(-1)?.[1].replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
     register(page,partner,slot,section);
@@ -97,5 +130,7 @@ const out = "// Generated by scripts/check-partners.mjs --write\nexport default 
   Object.entries(events).map(([key,meta])=>"  "+JSON.stringify(key)+": "+JSON.stringify(meta)).join(",\n")+"\n};\n";
 if (process.argv.includes("--write")) writeFileSync(new URL("./click-pages.mjs",import.meta.url),out);
 else assert.equal(read("scripts/click-pages.mjs"),out,"Rebuild click allowlist");
-if (process.argv.includes("--json")) console.log(JSON.stringify(rows));
-else console.log(rows.length+" sponsored links, "+Object.keys(pages).length+" pages including budget");
+assert.equal(variants.length,budgetRefs.size);
+if (process.argv.includes("--inventory")) console.log(JSON.stringify([...rows,...variants]));
+else if (process.argv.includes("--json")) console.log(JSON.stringify(rows));
+else console.log(rows.length+" sponsored links, "+Object.keys(pages).length+" pages, plus "+variants.length+" calculator variants");

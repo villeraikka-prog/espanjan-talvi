@@ -1,5 +1,4 @@
-import { hotelSearch } from "./hotel-search.mjs";
-import { staySearch } from "./stay-search.mjs";
+import { budgetOffers } from "./budget-offers.mjs";
 import { mountQuick } from "./winter-quick.mjs";
 import { receivePair } from "./winter-handoff.mjs";
 import { mountWinter } from "./winter-cost.mjs";
@@ -112,8 +111,7 @@ if (typeof document !== "undefined") {
       const area = trips.find(d => d.id === city.value);
       const links = byId("stay-links");
       links.replaceChildren();
-      const stay = area && staySearch(area.id, "budjetti-" + area.id);
-      const hotel = area && hotelSearch(area.id,"eo-bud-"+area.id);
+      const offers = area ? budgetOffers(area.id,"budjetti") : [];
       function link(href, label, commercial = false) {
         const a = document.createElement("a");
         a.href = href;
@@ -123,18 +121,23 @@ if (typeof document !== "undefined") {
         links.append(a);
       }
       if (area) link("/kohteet/" + area.id + "/#majoitusalueet", area.name + " – vertaile alueita");
-      if (stay) link(stay.href, "Mainoslinkki · Interhome · " + stay.label, true);
-      if (hotel) link(hotel.href, "Mainoslinkki · Expedia · " + hotel.label, true);
-      byId("stay-note").textContent = hotel && stay
+      for (const {href,partner,label} of offers) link(href, "Mainoslinkki · " + partner + " · " + label, true);
+      byId("stay-note").textContent = offers.length === 2
         ? "Tarkista loma-asunnon saatavuus koko ajalle ja pyydä hinta siivouksineen. Jos käyt katsomassa asuntoa, voit etsiä hotellin ensimmäisiksi öiksi. Haut avautuvat uuteen välilehteen."
-        : hotel
+        : offers.length
         ? "Hotellihaku avautuu uuteen välilehteen. Vertaa ensimmäisiä öitä tai lyhyttä lomaa. Pyydä koko talvesta erillinen kuukausitarjous ennen laskemista."
         : "Pyydä kalustetusta asunnosta kirjallinen hinta koko ajalle. Tarkista erikseen lämmitys, loppusiivous ja vakuus.";
     }
     for (const d of [...trips].sort((a,b) => a.name.localeCompare(b.name, "fi"))) {
       city.add(new Option(d.name, d.id, d === place, d === place));
     }
-    city.onchange = showLinks;
+    city.onchange = () => {
+      const hadQuote = price.value.trim() !== "";
+      price.value = "";
+      price.setCustomValidity("");
+      difference.textContent = hadQuote ? "Kohde vaihtui. Syötä uuden kohteen kuukausivuokra. Laskelman vuokra säilyy, kunnes päivität sen." : "";
+      showLinks();
+    };
     showLinks();
     const prompt = byId("replace-sample");
     const winter = mountWinter(form,amounts);

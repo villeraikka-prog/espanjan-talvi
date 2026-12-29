@@ -25,7 +25,7 @@ function entry(path,partner,id) {
 for(const r of detail.filter(inRange)) if(r.partner!=="internal"){
   const row=entry(r.page,r.partner,r.placement);
   row.opens+=Number(r.hits);
-  row.section=r.section;
+  row.section=r.section || row.section;
 }
 for (const r of (visible||[]).filter(inRange)) {
   page(r.page).seen+=Number(r.hits);
@@ -43,12 +43,17 @@ for(const r of tp){
   }
   item.pending+=Math.round(100*Number(r.processing_profit_eur||0));
   item.paid+=Math.round(100*Number(r.paid_profit_eur||0));
+  if(match && !events[match.join("|")]) item.notes.push("Aiempi linkki · "+r.sub_id);
   if(!match || r.type!=="redirect")item.notes.push("TP · "+r.campaign_name_en+" · "+r.sub_id+" · "+r.type);
 }
 const outside=partnerRows(others.filter(inRange),events);
 for(const r of outside){
   const item=page(r.page||"Kohdistamatta");
   item.network+=Number(r.openings);
+  if(r.page && ["Expedia","Interhome"].includes(r.partner)) {
+    const slot=entry(r.page,r.partner,r.placement);
+    slot.external=(slot.external||0)+r.openings;
+  }
   item.paid+=Math.round(100*Number(r.paidEUR));
   item.notes.push(r.partner+" · "+r.placement+" × "+r.openings);
 }
@@ -66,6 +71,7 @@ const budgetMoves=detail.filter(r=>inRange(r)&&r.partner==="internal"&&/^javea-b
 const hasViews=visible && to>="2026-12-26";
 for (const r of placements.values()){
   const counts=["näytöt "+(hasViews?r.seen:"—"),"omat avaukset "+(to>="2026-12-21"?r.opens:"—")];
+  if(r.external!=null) counts.push((r.partner==="Expedia"?"CJ ":"TradeTracker ")+r.external);
   if(r.redirects || r.id.startsWith("eo_")) counts.push("TP "+r.redirects);
   page(r.path).notes.push(r.partner+" · "+r.section+" ("+r.id+") · "+counts.join(" / "));
 }

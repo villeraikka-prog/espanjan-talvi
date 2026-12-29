@@ -3,8 +3,7 @@ import { weekExample } from "./week-examples.mjs";
 import {showPrices} from "./trip-prices.mjs";
 import {readJourney,writeJourney,changedJourney} from "./journey.mjs";
 import { trips } from "./trip-data.mjs";
-import { hotelSearch } from "./hotel-search.mjs";
-import { staySearch } from "./stay-search.mjs";
+import { budgetOffers } from "./budget-offers.mjs";
 import { payments, balance, amount, setupComparison } from "./holiday-comparison.mjs";
 import { routes } from "./airport-routes.mjs";
 
@@ -78,8 +77,8 @@ if (typeof document!=="undefined") {
       links.append(a);
     }
     link("/kohteet/"+id+"/#majoitusalueet","Vertaa majoitusalueita");
-    for(const [brand,item] of [["Expedia",hotelSearch(id,"eo-loma-"+id)],["Interhome",staySearch(id,"loma-"+id)]]) {
-      if(item) link(item.href,"Mainoslinkki · "+brand+" · "+item.label,true);
+    for(const {partner,href,label} of budgetOffers(id,"lomamajoitus")) {
+      link(href,"Mainoslinkki · "+partner+" · "+label,true);
     }
   }
   searches.hidden=false;

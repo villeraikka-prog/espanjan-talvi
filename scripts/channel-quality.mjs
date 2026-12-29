@@ -1,9 +1,29 @@
+import {trips} from "../public/assets/trip-data.mjs";
+import {budgetOffers} from "../public/assets/budget-offers.mjs";
+
+const aliases = new Map();
+for (const placement of ["budjetti","lomamajoitus"]) {
+  for (const {id} of trips) {
+    for (const {partner,href} of budgetOffers(id,placement)) {
+      const ref = new URL(href).searchParams.get(partner==="Expedia" ? "sid" : "r");
+      aliases.set(partner+"|"+ref,placement);
+    }
+  }
+}
+
 // Compare day + placement, not users. Never assign one redirect to multiple links.
 export function resolver(events) {
   const slots=new Map();
   for(const key of Object.keys(events)) {
     const row=key.split("|");
     if (row[1]!=="internal") slots.set(row[2],slots.has(row[2])?null:row);
+  }
+  // Retired in 8747a5f. Keep historical redirects out of the active worker allowlist.
+  for(const row of [
+    ["/kohteet/almeria/","Kiwitaxi","eo_lei_ride_city"],
+    ["/kohteet/almerimar/","EconomyBookings","eo_lei_car_port"]
+  ]) {
+    if(!slots.has(row[2])) slots.set(row[2],row);
   }
   return id=>slots.get(id);
 }
@@ -12,19 +32,33 @@ export function resolver(events) {
 export function partnerRows(rows,events) {
   const find=resolver(events);
   const seen=new Set();
-  return rows.map(r=>{
-    if(!["Expedia","Interhome"].includes(r.partner))return r;
-    const slot=find(r.placement);
-    const page=r.page||slot?.[0];
-    const key=[page,r.partner,r.placement].join("|");
+  const groups=new Map();
+  const result=[];
+  for(const r of rows){
+    if(!["Expedia","Interhome"].includes(r.partner)){result.push(r);continue;}
+    const alias=aliases.get(r.partner+"|"+r.placement);
+    const placement=alias || r.placement;
+    const page=r.page || (alias ? "/budjetti/" : find(placement)?.[0]);
+    const key=[page,r.partner,placement].join("|");
     const id=r.day+"|"+key;
     if(!events[key]||
-        !/^\d{4}-\d{2}-\d{2}$/.test(r.day)||seen.has(id)||
+        !/^\d{4}-\d{2}-\d{2}$/.test(r.day)||seen.has(id+"|"+r.placement)||
         !Number.isSafeInteger(r.openings)||r.openings<0||
         !Number.isFinite(r.paidEUR)) throw Error("Tarkista majoitusraportin päivä, tunniste ja summat: "+id);
-    seen.add(id);
-    return {...r,page};
-  });
+    seen.add(id+"|"+r.placement);
+    const prior=groups.get(id);
+    if(prior){
+      // Never combine a daily total with its individual destination rows.
+      if(!alias || !prior.detail) throw Error("Päällekkäinen majoitusraportti "+id);
+      prior.row.openings+=r.openings;
+      prior.row.paidEUR=(Math.round(prior.row.paidEUR*100)+Math.round(r.paidEUR*100))/100;
+    } else {
+      const row={...r,page,placement};
+      groups.set(id,{detail:!!alias,row});
+      result.push(row);
+    }
+  }
+  return result;
 }
 
 export const cleared = r=>r.is_bot===0 || r.is_bot==="0";

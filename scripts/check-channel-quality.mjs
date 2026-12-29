@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {quality,partnerRows} from "./channel-quality.mjs";
+import {quality,partnerRows,resolver} from "./channel-quality.mjs";
 const page="/kohteet/alicante/",partner="Kiwitaxi",placement="eo_via";
 const events={[page+"|"+partner+"|"+placement]:["kenttäkyyti","Saapuminen"]};
 const day="2026-12-27",hit={page,partner,placement,day,hits:1};
@@ -49,3 +49,15 @@ const ambiguous=quality("2026-12-21",day,[hit],[],[redirect],{
 assert.equal(ambiguous.days[0].unmapped,1);
 assert.equal(ambiguous.links[0].redirects,0);
 console.log("Daily totals, dates, source overlap, missing and ambiguous IDs, opt-outs and bot filters OK");
+
+const calc={"/budjetti/|Expedia|lomamajoitus":[], "/budjetti/|Interhome|budjetti":[]};
+const one={...sale,placement:"eo-loma-alicante"};
+const two={...sale,placement:"eo-loma-malaga"};
+const total={...sale,page:"/budjetti/",placement:"lomamajoitus",openings:8,paidEUR:6.8};
+assert.deepEqual(partnerRows([one,two],calc),[total]);
+assert.equal(partnerRows([{...sale,partner:"Interhome",placement:"budjetti-malaga"}],calc)[0].placement,"budjetti");
+for(const invalid of [[one,one],[one,total],[total,two],[{...one,page:"/a/"}],[{...one,placement:"eo-loma-fake"}]]) {
+  assert.throws(()=>partnerRows(invalid,calc));
+}
+assert.deepEqual(resolver({})("eo_lei_ride_city"),["/kohteet/almeria/","Kiwitaxi","eo_lei_ride_city"]);
+assert.deepEqual(resolver({})("eo_lei_car_port"),["/kohteet/almerimar/","EconomyBookings","eo_lei_car_port"]);
