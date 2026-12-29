@@ -79,7 +79,10 @@ for(const field of [from,to,el("vera-count")]) field.addEventListener("change",s
 el("vera-swap").addEventListener("click",()=>setTrip(to.selectedIndex,from.selectedIndex));
 el("vera-tool").hidden=false;
 el("vera-reference").open=false;
-showArea(panels[0].id);
+// An async module can start after pageshow on a cold load.
+const initial=panels.find(p=>p.id===location.hash.slice(1));
+if(initial)restore();
+else showArea(panels[0].id);
 showTimes();
 window.addEventListener("hashchange",restore);
 window.addEventListener("pageshow",()=>{showTimes();restore()});

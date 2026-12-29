@@ -121,6 +121,7 @@ def test(br,base,width,js=True):
     if width in (390,1366):
         p.goto(base+path+"#alue-2",wait_until="networkidle")
         p.reload(wait_until="networkidle")
+        L("#alue-2").wait_for(state="visible")
         assert L("#alue-2").is_visible()
         L("#alue-2 a[data-ride]").click()
         chosen(1,0);assert times()==["15 min","16 min"]
