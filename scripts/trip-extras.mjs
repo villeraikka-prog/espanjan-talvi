@@ -289,7 +289,7 @@ const guides = {
   "/kohteet/vera/": [
     "vera-highlights-title",
     "Kyyti vai vuokra-auto Almerían kentältä?",
-    "Anna kyytihakuun majoituksen osoite. Jos yövyt rannikolla, varmista, että hinta kattaa matkan Vera Playalle asti. Autonvuokrauslinkki avaa Almerían lentoaseman (LEI) haun.",
+    "Yhdellä rannalla lomailevalle voi riittää kyyti molempiin suuntiin. Hae hinta majoituksen osoitteella. Jos aiot kiertää rannikkoa, vertaa kyytien yhteishintaa auton vuokraan Almerían lentoasemalta (LEI). Lisää polttoaine, pysäköinti ja mahdolliset lastenistuimet.",
     {
       "eo_c_vera_lei": "Kenttäkyyti Almeríasta majoitukseen",
       "eo_vera_car_lei": "Vuokra-auto Almerían lentoasemalta"

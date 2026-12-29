@@ -8,6 +8,14 @@ const from=el("vera-from"), to=el("vera-to");
 const output=el("vera-result");
 
 function showArea(id) {
+  const hints=[
+    "Etsi hotellin kartalta Plaza Mayor ja tarkista reitti linja-autoasemalle.",
+    "Katso, onko hotelli El Playazon pohjoisosan naturistialueella vai etelämpänä.",
+    "Tarkista kävelyreitti hotellin ovelta Puerto Reyn rannalle ja bussipysäkille.",
+    "Etsi rantakatu ja Pueblo Lagunan pysäkki. Vera Pueblon keskusta on sisämaassa."
+  ];
+  el("vera-locate").hidden=false;
+  el("vera-locate").textContent=el(id).querySelector("h3").textContent+" · "+hints[panels.findIndex(p=>p.id===id)];
   for (const article of panels) article.hidden=article.id!==id;
   for (const a of pins) {
     if (a.dataset.area===id) a.setAttribute("aria-current","true");
@@ -22,6 +30,7 @@ function showTimes(){
   }
   const times=ride(a,b);
   if (!times) {
+    el("vera-hours").textContent="";
     output.textContent="Valitse kaksi eri pysäkkiä.";
     return;
   }
@@ -32,6 +41,9 @@ function showTimes(){
     row.append(stops[start][0]+" → "+stops[end][0],duration);
     return row;
   };
+  const minutes=Number(el("vera-count").value)*(times[0]+times[1]);
+  const duration=[Math.floor(minutes/60)+" h",minutes%60+" min"].filter(t=>!t.startsWith("0 ")).join(" ");
+  el("vera-hours").textContent=duration+" viikossa";
   output.replaceChildren(leg(a,b,times[0]),leg(b,a,times[1]));
   el("vera-direction").textContent=a<b?"Menomatka on aikataulussa Ida, paluu Vuelta.":"Menomatka on aikataulussa Vuelta, paluu Ida.";
 }
@@ -63,7 +75,7 @@ function restore(){
     atlas.scrollIntoView({block:"start",behavior:"instant"});
   }
 }
-for(const field of [from,to]) field.addEventListener("change",showTimes);
+for(const field of [from,to,el("vera-count")]) field.addEventListener("change",showTimes);
 el("vera-swap").addEventListener("click",()=>setTrip(to.selectedIndex,from.selectedIndex));
 el("vera-tool").hidden=false;
 el("vera-reference").open=false;

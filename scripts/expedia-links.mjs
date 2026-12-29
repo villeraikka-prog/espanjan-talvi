@@ -42,7 +42,7 @@ const adviceByCity = new Map([
     "Etsi hotellin sisäänkäynti kartalta. Jos varaat huoneen merinäköalalla, tarkista myös reitti lähimmälle uimarannalle.",
   ]],
   ["vera", [
-    "Hotellihaku kattaa koko Veran. Kartalta valitsemasi alue ei siirry hakuun. Tarkista hotellin sijainti ja kävelyreitti rannalle ennen varausta.",
+    "Haku kattaa koko Veran. Valitsemasi alue ei siirry hakuun.",
   ]],
   ["aguilas", [
     "Jos vietät aamun La Colonian rannalla ja illan Plaza de Españalla, katso hotellilta kävelymatka molempiin. Sataman toisella puolella olet jo Levanten rannalla.",

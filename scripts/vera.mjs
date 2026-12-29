@@ -32,14 +32,22 @@ const beach=(id,label)=>`<a href="https://www.vera.es/turismo/index.php?id=${id}
 export function veraGuide(walk) {
   return {
     title:"Vera Playa vai Vera Pueblo? Rannat ja majoitus kartalla | Espanjaopas",
-    description:"Veran vanhastakaupungista on rannikolle noin 8 km. Vertaa Vera Playan rantoja ja Vera Pueblon majoitusta kartalla. Katso bussimatkat ja lauantaitori.",
-    introduction:"Vera Pueblon vanhastakaupungista on noin kahdeksan kilometriä Vera Playan rannoille. Jos haluat aamulla suoraan uimaan, etsi majoitusta rannan nimellä.",
-    links:'<a class="profile-link" href="#majoitusalueet">Alueet kartalla</a><a href="#vera-playa">Rannat</a><a href="#rantabussi">Bussimatkat</a><a href="#vera-pueblo">Vanhakaupunki ja tori</a>',
+    description:"Vera Pueblo vai Vera Playa ilman autoa? Vertaa keskustaa ja kolmea ranta-aluetta kartalla. Katso naturistiranta, talven palvelut ja bussimatkoihin kuluva aika.",
+    introduction:"Valitse Vera Pueblo, jos haluat kävellä torille ja syödä illalla vanhassakaupungissa. Jos käyt rannalla päivittäin, valitse Vera Playa. Veran keskustasta on rannikolle noin 8 km.",
+    links:'<a class="profile-link" href="#majoitusalueet">Alueet kartalla</a><a href="#vera-playa">Rannat</a><a href="#vera-talvi">Talven palvelut</a><a href="#rantabussi">Bussimatkat</a><a href="#vera-pueblo">Vanhakaupunki ja tori</a>',
     includesLodging:true,
     html:`<section class="destination-profile-section vera-guide" aria-labelledby="majoitusalueet">
       <div class="section-heading"><p class="eyebrow">Majoitus Verassa</p>
         <h2 id="majoitusalueet">Missä päin Veraa kannattaa yöpyä?</h2>
-        <p>Hotellin osoitteessa voi lukea Vera, vaikka se olisi aivan rannalla. Valitse alue ja katso, minne pääset kävellen ja milloin tarvitset bussia.</p>
+        <p>Pelkkä Vera hotellin osoitteessa ei kerro, ollaanko rannalla vai sisämaassa. Katso kartalta, mikä alue sopii matkaasi.</p>
+      </div>
+      <div class="vera-pick">
+        <h3>Missä Verassa pärjää ilman autoa?</h3>
+        <dl>
+          <div><dt>Talveksi keskustaan</dt><dd><a href="#alue-1">Vera Pueblo</a> sopii, jos käyt rannalla vain silloin tällöin. <a href="#vera-talvi">Tarkista talven palvelut</a>.</dd></div>
+          <div><dt>Rannalle ja ruokakauppaan</dt><dd><a href="#alue-2">El Playazo</a> sopii omatoimilomalle. Tarkista kävelymatka Consumille ja se, kummassa päässä rantaa asunto on.</dd></div>
+          <div><dt>Lasten kanssa</dt><dd>Valitse <a href="#alue-3">Puerto Rey</a> rauhalliseen rantapäivään tai <a href="#alue-4">Las Marinas</a>, jos haluat kulkea rattailla rantakatua pitkin.</dd></div>
+        </dl>
       </div>
       <div id="vera-map">
         <figure>
@@ -58,7 +66,8 @@ export function veraGuide(walk) {
               <div><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(point+", Almería, España")}">Avaa Google Mapsissa ↗</a>
                 ${run(a,b,label)}</div>
             </article>`).join("")}</div>
-          <h3 class="vera-hotel">Hotellit Verassa</h3>
+          <h3 class="vera-hotel" id="vera-hotellit">Hotellit Verassa</h3>
+          <p id="vera-locate" hidden></p>
           ${hotelChoice("vera")}
         </div>
       </div>
@@ -86,6 +95,10 @@ export function veraGuide(walk) {
             <button type="button" id="vera-swap" aria-label="Vaihda lähtö- ja määräpysäkit keskenään">⇄</button>
             <label for="vera-to">Määräpysäkki<select id="vera-to">${options(3)}</select></label>
           </div>
+          <div class="vera-week">
+            <label for="vera-count">Edestakaisia matkoja viikossa<select id="vera-count">${[1,2,3,4,5,6,7].map(n=>`<option${n===3?" selected":""}>${n}</option>`).join("")}</select></label>
+            <div><output for="vera-from vera-to vera-count" id="vera-hours"></output><small>Vain aika bussissa. Lisää kävely ja odotus kumpaankin suuntaan.</small></div>
+          </div>
           <div aria-live="polite" aria-atomic="true"><div id="vera-result"></div><p id="vera-direction"></p></div>
         </div>
         <details id="vera-reference" open><summary>Matka-ajat Veran keskustasta ja takaisin</summary>
@@ -96,6 +109,10 @@ export function veraGuide(walk) {
         </details>
         <p><a href="/artikkelit/costa-de-almeria-ilman-autoa/#kartta-vera-pueblo">Veran linja-autoasema kartalla</a> · <a href="https://autocaresbaraza.com/localiza-tu-bus/">Seuraa linjan 2 bussia</a></p>
       </div>
+      <h2 id="vera-talvi">Vera talvella – missä kauppa ja ravintolat ovat lähellä?</h2>
+      <p><strong>Vera Pueblo.</strong> Jos käyt usein ulkona syömässä, etsi asuntoa Plaza Mayorin ympäriltä. Tarkista <a href="https://www.vera.es/turismo/index.php?page=donde_comer">Veran ravintolahakemistosta</a> pari kävelymatkan päässä olevaa paikkaa ja varmista suoraan ravintolasta, minä iltoina keittiö on auki talvella.</p>
+      <p><strong>Vera Playa.</strong> El Playazon <a href="https://www.consum.es/supermercados/vera/">Consum sijaitsee Garrucha–Villaricos-tien varrella</a>. Katso myymälän sivulta myös pyhäpäivien aukioloajat. Kokeile kartalla reittiä asunnon portilta kaupalle. Lyhyt matka rantaan voi tarkoittaa pitkää kävelyä kauppakassien kanssa.</p>
+      <p>Jos aiot asua Verassa useita kuukausia, kysy vuokranantajalta lämmityksestä ja sähkön laskutuksesta. <a href="/budjetti/#talven-hinta">Laske talven kokonaiskulut</a> tai <a href="#vera-hotellit">vertaa majoitusta lyhyelle tutustumismatkalle</a>.</p>
       <h2 id="vera-pueblo">Mitä Vera Pueblossa kannattaa nähdä?</h2>
       <p><strong>Lauantaiaamuna</strong> vanhankaupungin kaduilla on <a href="https://www.vera.es/index.php?page=preguntas_frecuentes">viikkomarkkinat</a>. Aloita Plaza Mayorilta, jonka laidalla ovat kaupungintalo ja Encarnaciónin linnoituskirkko. Jatka Plaza de la Verjalle ja päätä kierros Plaza del Mercadon suihkulähteelle. Sen päällä seisoo kaupan jumala Merkurius.</p>
       <p><a href="${walk("Vera, Almería", ["Plaza Mayor", "Plaza de la Verja", "Plaza del Mercado"])}">Avaa kävelyreitti Google Mapsissa ↗</a> · <a href="https://www.vera.es/turismo/index.php?page=rutas&amp;subpage=plazas">Kaupungin koko aukiokierros</a></p>
@@ -106,8 +123,8 @@ export function veraGuide(walk) {
       </div>
       <h2 id="saapuminen">Almerían lentoasemalta Vera Playaan</h2>
       <p>Ota <a href="/artikkelit/costa-de-almeria-ilman-autoa/#lentokentalta">bussi 30 Almeríaan</a>. Jatka <a href="https://www.busbam.com/horarios/almeria-cartagena-alicante/">BAMin kaukobussilla Vera Puebloon</a> ja vaihda asemalla linjalle 2. Tarkista viimeinen yhteys rannikolle jo ennen lennon varaamista.</p>
-      <p>Jos viihdyt yhdellä rannalla, laske, paljonko kahdesta kenttäkyydistä kertyy hintaa verrattuna viikon vuokra-autoon. Muista auton kuluissa myös polttoaine ja pysäköinti.</p>
-      <p class="small-note">Rannat, reitit ja matka-ajat tarkistettu 27.12.2026. Katso myös <a href="/espanja-ilman-autoa/#autottomuustesti">seitsemän päivän autottomuustesti</a>.</p>
+      <p>Jos yövyt Vera Pueblossa, voit jäädä pois jo linja-autoasemalla. Rannikolle jatkavan kannattaa tarkistaa myös paluupäivän ensimmäinen bussi. Jos se ei ehdi lennolle, pyydä hinta ovelta kentälle.</p>
+      <p class="small-note">Rannat, reitit ja matka-ajat tarkistettu 27.12.2026. Katso myös <a href="/espanja-ilman-autoa/?kohde=vera#autottomuustesti">seitsemän päivän autottomuustesti</a>.</p>
     </section>`,
   };
 }

@@ -47,7 +47,11 @@ def test(br,base,width,js=True):
     L(".profile-actions a[href='#majoitusalueet']").click()
     L("#vera-map img").evaluate("e=>e.decode()")
     assert L("#vera-map img").evaluate("e=>e.naturalWidth===1240")
-    shot("#majoitusalueet","map")
+    shot(".vera-pick","pick")
+    shot("#vera-map","map")
+    assert L(".vera-pick a[href^='#alue-']").count()==4
+    assert L("#vera-talvi").count()==1
+    assert L("a[href*='kohde=vera#autottomuustesti']").count()>=1
     if not js:
         assert L(".vera-area:visible").count()==4 and L("#vera-reference tbody tr:visible").count()==7
         assert L("#vera-tool").is_hidden()
@@ -60,6 +64,9 @@ def test(br,base,width,js=True):
         return box.left>=0 && box.right<=innerWidth && tabs.right<=innerWidth && pins.length===4 && pins.every((b,i)=>b.height>=44 && b.left>=box.left-1 && b.right<=box.right+1 &&
             !pins.some((a,j)=>j<i && a.bottom>b.top && a.top<b.bottom && a.right>b.left && a.left<b.right));
     }"""),(width,"touch targets clipped or overlapping")
+    L(".vera-pick a[href='#alue-3']").click()
+    L("#alue-3").wait_for()
+    assert "Puerto Rey" in L("#vera-locate").inner_text()
     for i in [3,0,1,2]:
         pin=L(".vera-pins a").nth(i)
         if mobile: pin.tap()
@@ -75,6 +82,9 @@ def test(br,base,width,js=True):
         return L("#vera-result strong").all_text_contents()
     def chosen(a,b):
         assert L("#vera-from").input_value()==str(a) and L("#vera-to").input_value()==str(b)
+    assert L("#vera-hours").inner_text()=="2 h 30 min viikossa"
+    L("#vera-count").select_option("6")
+    assert L("#vera-hours").inner_text()=="5 h viikossa"
     chosen(4,0);assert times()==['25 min','25 min']
     L(".vera-trips a[data-ride]").first.click()
     chosen(4,5);assert times()==['10 min','5 min']
@@ -94,6 +104,9 @@ def test(br,base,width,js=True):
           const actual=Array.from(document.querySelectorAll('#vera-result strong'),v=>parseInt(v.textContent));
           const expected=[Math.abs(out[i]-out[j]),Math.abs(back[i]-back[j])];
           if (i>j)expected.reverse();
+          const mins=6*(expected[0]+expected[1]);
+          const label=[Math.floor(mins/60)?Math.floor(mins/60)+' h':'',mins%60?mins%60+' min':''].filter(Boolean).join(' ');
+          if(document.querySelector('#vera-hours').textContent!==label+' viikossa')throw Error('weekly duration');
           if(String(actual)!==String(expected)||!from.options[j].disabled||!to.options[i].disabled)throw Error(i+' to '+j);
           if(document.documentElement.scrollWidth>innerWidth+1)throw Error('Overflow '+i+'-'+j);
         }
@@ -126,8 +139,8 @@ def test(br,base,width,js=True):
 with ThreadingHTTPServer(("127.0.0.1",0),Site) as srv,sync_playwright() as pw:
     Thread(target=srv.serve_forever,daemon=True).start()
     base="https://espanjaopas.fi" if live else "http://127.0.0.1:"+str(srv.server_port)
-    br=pw.chromium.launch(channel='chrome',headless=True,args=['--disable-background-networking'])
-    for width in [390,320,1366,768,1024,360,430]: test(br,base,width)
+    br=pw.webkit.launch() if '--webkit' in sys.argv else pw.chromium.launch(channel='msedge',headless=True,args=['--disable-background-networking'])
+    for width in ([390,320,1366] if "--short" in sys.argv else [390,320,1366,768,1024,360,430]): test(br,base,width)
     test(br,base,360,False)
     srv.shutdown()
     print("All checks passed on",base,flush=True)
