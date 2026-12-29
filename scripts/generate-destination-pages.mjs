@@ -1,3 +1,4 @@
+import {withStayFinder} from "./stay-fit.mjs";
 import {cities as stayCities,stayMap} from "./stay-map.mjs";
 import { cityRoutes } from "./airport-board.mjs";
 import { bookingNotes, beforeBooking } from "./before-booking.mjs";
@@ -753,7 +754,7 @@ export function renderDestinationOutputs() {
     }),
   ];
   for (const record of profileRecords) {
-    outputs.set(path.join(publicRoot, "kohteet", record.slug, "index.html"), renderProfile(record).replace(/^[ \t]+$/gm, ""));
+    outputs.set(path.join(publicRoot, "kohteet", record.slug, "index.html"), withStayFinder(record.id,renderProfile(record)).replace(/^[ \t]+$/gm, ""));
   }
   for (const [file,html] of outputs) outputs.set(file,editorial(html));
   return outputs;

@@ -25,6 +25,8 @@
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3417bf6e12fa4f4cb95039eddd2e5af8"}'></script>
     <!-- End Cloudflare Web Analytics -->
+    <link rel="stylesheet" href="/assets/stay-fit.css">
+    <script type="module" src="/assets/stay-fit.mjs"></script>
 <!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/kohteet/almerimar/#webpage","url":"https://espanjaopas.fi/kohteet/almerimar/","name":"Almerimar talvella – satama, rannat ja matka Suomesta","inLanguage":"fi","dateModified":"2026-12-27","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
 </head>
   <body>
@@ -86,6 +88,20 @@
         </article></div></section></details>
       <section class="destination-profile-section lw" aria-labelledby="majoitusalueet">
     <div class="section-heading"><h2 id="majoitusalueet">Missä majoittua Almerimarissa talvella?</h2></div>
+    <div class="stay-fit" id="aluevertailu">
+      <p>Satamaan kannattaa majoittua, jos hoidat ostokset jalan. Rannan lähellä asuessa tarkista myös paluumatka ravintolasta iltaisin.</p>
+      <div hidden data-fit>
+        <fieldset><legend>Mikä on sinulle tärkeää?</legend>
+          <div class="fit-goals"><label><input type="checkbox" value="0">Ilman autoa</label><label><input type="checkbox" value="1">Ranta lähellä</label><label><input type="checkbox" value="2">Lasten kanssa</label><label><input type="checkbox" value="3">Ravintolat</label><label><input type="checkbox" value="4">Hyvät yhteydet</label><label><input type="checkbox" value="5">Pitkä oleskelu</label><label><input type="checkbox" value="6">Sivussa keskustasta</label></div>
+        </fieldset>
+        <div class="fit-results" hidden>
+          <div class="fit-top"><strong role="status"></strong><button type="button">Tyhjennä</button></div>
+          <div class="fit-cards"><div data-fit-score="2112220"><strong>Puerto de Almerimar</strong><p>Calle del Farolta kävelet kauppaan noin viidessä minuutissa. Tarkista terassien sijainti, jos kaipaat iltaisin hiljaisuutta.</p><a href="#alue-1" aria-label="Katso alueen tiedot · Puerto de Almerimar">Katso alueen tiedot →</a></div><div data-fit-score="1210102"><strong>Playa Poniente</strong><p>Ponienten puolella ranta on lähellä. Calle Pleamarin suunnalta esimerkkimatka sataman ruokakauppaan on noin 1,2 kilometriä.</p><a href="#alue-2" aria-label="Katso alueen tiedot · Playa Poniente">Katso alueen tiedot →</a></div><div data-fit-score="1220002"><strong>Playa Levante</strong><p>Parque Brisamarin lähellä voit yhdistää rannan ja puistokävelyn. Sataman ravintoloihin kertyy kävellen yli kilometri suuntaansa.</p><a href="#alue-3" aria-label="Katso alueen tiedot · Playa Levante">Katso alueen tiedot →</a></div></div>
+          <div class="fit-next"><a href="#aluehaut">Tarkista majoitushinnat ↓</a><a href="#lentokentat">Katso matka kentältä →</a><a href="/budjetti/?kohde=almerimar#lomabudjetti">Laske loman hinta →</a></div>
+          <small>Haku kattaa koko kohteen. Tarkista osoite kartalta. Jos kaipaat rauhaa, kysy myös huoneen sijainnista.</small>
+        </div>
+      </div>
+    </div>
     <p>Satamasta pääset kauppaan ja illalliselle noin viidessä minuutissa. Levanten esimerkkikorttelista matkaa samoihin ravintoloihin kertyy yli kilometri suuntaansa. <a href="#talvikulut">Vertaa asumiskuluja</a>.</p>
     <div id="aluekartta" data-lei-areas="almerimar">
       <div class="lw-switch" hidden role="group" aria-label="Valitse majoitusalue"><button type="button" aria-controls="alue-1"><b>1</b> Satama</button><button type="button" aria-controls="alue-2"><b>2</b> Poniente</button><button type="button" aria-controls="alue-3"><b>3</b> Levante</button></div>
@@ -148,7 +164,7 @@
       </div>
     </div>
     <details><summary>Mistä kävelymatkat on mitattu?</summary><p>Valitsimme jokaiselta alueelta yhden lähtöpisteen. Matka päättyy kohteen lähelle kävelytielle. Esimerkit eivät aina ole lähimpiä palveluita. Aika on laskettu 4 km/h vauhdilla ja pyöristetty ylöspäin viiden minuutin tarkkuuteen. Kartan viiva näyttää reitin pääpiirteet. Vaihda Google Mapsissa lähtöpaikaksi oman majoituksesi osoite.</p><p>Reitit laskettu 27.12.2026. <a href="https://www.alimarket.es/alimentacion/establecimiento/1052080-2026-2573330/coviran-origen-almerimar">Coviránin osoite</a> · <a href="https://turismo.elejido.es/index.php/gastronomia/restaurantes/">Ravintolat</a> · <a href="https://turismo.elejido.es/index.php/puerto-deportivo/">Venesatama</a></p></details>
-    <div class="booking-choice"><p>Katso, mihin satama-altaaseen huoneesta on näkymä ja mille kadulle hotellin ovi avautuu.</p><a href="https://www.kqzyfj.com/click-101957555-16953863?sid=eo-almerimar&amp;url=https%3A%2F%2Fwww.expedia.fi%2FHotel-Search%3Fdestination%3DAlmerimar%252C%2520El%2520Ejido%252C%2520Andalusia%252C%2520Espanja%26regionId%3D6047523" rel="sponsored"><span>Mainoslinkki · Expedia</span><u>Vertaa Almerimarin hotelleja</u></a></div>
+    <div class="booking-choice" id="aluehaut"><p>Katso, mihin satama-altaaseen huoneesta on näkymä ja mille kadulle hotellin ovi avautuu.</p><a href="https://www.kqzyfj.com/click-101957555-16953863?sid=eo-almerimar&amp;url=https%3A%2F%2Fwww.expedia.fi%2FHotel-Search%3Fdestination%3DAlmerimar%252C%2520El%2520Ejido%252C%2520Andalusia%252C%2520Espanja%26regionId%3D6047523" rel="sponsored"><span>Mainoslinkki · Expedia</span><u>Vertaa Almerimarin hotelleja</u></a></div>
   </section><section class="lei lw-cost" id="talvikulut">
     <p class="eyebrow">Talviasunto · Koko seurue</p>
     <h2>Mitä talviasuminen maksaa Almerimarissa?</h2>

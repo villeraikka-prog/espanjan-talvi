@@ -1,12 +1,14 @@
 // Private tool. Inputs are local exports for one reporting period. Never serve them from public/.
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
+import {summary} from "./network-summary.mjs";
 import {events} from "./click-pages.mjs";
 import {quality, resolver, cleared, partnerRows} from "./channel-quality.mjs";
 const [from,to,...files]=process.argv.slice(2);
 assert.ok([from,to].every(v=>/^\d{4}-\d\d-\d\d$/.test(v)) && from<=to && files.length>=3,
-  "Usage: node scripts/channel-report.mjs FROM TO gsc.json d1.json travelpayouts.json [partners.json]");
-const [search,[clicks,detail,visible],tp,others=[]]=files.map(file=>JSON.parse(readFileSync(file,"utf8").replace(/^\uFEFF/,"")));
+  "Usage: node scripts/channel-report.mjs FROM TO gsc.json d1.json travelpayouts.json [partners.json] [campaigns.json]");
+const [search,[clicks,detail,visible],tp,others=[],controls=[]]=files.map(file=>JSON.parse(readFileSync(file,"utf8").replace(/^\uFEFF/,"")));
+const signals=summary(from,to,tp,events,detail,visible,controls);
 const rows=new Map();
 const page=p=>{
   if(!rows.has(p))rows.set(p,{path:p,views:0,clicks:0,position:null,own:0,seen:0,network:0,paid:0,pending:0,notes:[]});
@@ -124,6 +126,29 @@ console.log(`<!doctype html><html lang="fi"><meta charset="utf-8"><meta name="vi
 <h2>Kuinka moni ohjaus voi vastata omaa avausta?</h2>
 <p>Samalle päivälle ja linkille osuvista tapahtumista voidaan yhdistää enintään <strong>${totalDay("overlap")}</strong> ohjausta sivuston avauksiin 21.12.2026 alkaen. Jos yhdellä avauksella on viisi verkoston ohjausta, laskemme tähän vain yhden. Tämä on yläraja, ei vahvistettu kävijämäärä.</p>
 ${visible&&audit.start<=to?`<p>Alkaen ${readable(audit.start)} kohdistetuista TP-ohjauksista <strong>${totalDay("noSignal")}</strong> jäi ilman saman päivän avausta ja näyttöä. Lisäksi ${totalDay("viewOnly")} ohjausta osui linkkeihin, joille havaittiin vain näyttö. Ero voi liittyä esimerkiksi linkkien automaattisiin tarkistuksiin, mittauksen estoihin tai aikavyöhykkeisiin.</p>`:""}
+<h2>Mitä verkostot vahvistavat?</h2>
+<p>Travelpayoutsin ohjaukset saman päivän ja linkin mukaan 27.12.2026 alkaen. Sama tunniste voi esiintyä monta kertaa. Luvut eivät yksilöi matkailijoita tai todista varausta.</p>
+<section tabindex="0"><table><thead><tr><th>Oma avaus</th><th>Vain näyttö</th><th>Ei kumpaakaan</th><th>Ei vertailukelpoinen¹</th><th>Botit¹</th></tr></thead>
+<tbody><tr>${Object.values(signals).map(n=>`<td>${n}</td>`).join("")}</tr></tbody></table></section>
+<p>¹ Koko raporttijakso. Puuttuva tunniste, epäselvä bottiluokitus tai puuttuva näyttöjakso estää vertailun.</p>
+<h3>Kampanjoiden omat raportit</h3>
+<p>Koko sivuston luvut ovat erillisiä tarkistuslukuja. Niitä ei lisätä sivukohtaisiin ohjauksiin. Viiva tarkoittaa puuttuvaa tietoa.</p>
+<section tabindex="0"><table><thead><tr><th>Kumppani</th><th>Uniikit klikkaukset</th><th>Myynnit</th></tr></thead><tbody>
+${["Interhome","Expedia","Campcation","Peruutetut Lennot"].map(name=>{
+  const r=controls.find(c=>c.partner===name);
+  return `<tr><td>${name}</td><td>${r?.unique??"—"}</td><td>${r?.sales??"—"}</td></tr>`;
+}).join("")}</tbody></table></section>
+<h2>Majoitusalueiden vertailu</h2>
+<p>Viiden kohdesivun Google-luvut ja niiden Expedia- ja Interhome-linkit. Näytöt kattavat myös muut saman sivun majoituslinkit. Sivuilla voi käydä muualtakin kuin Googlesta. Valitsimen käyttöönottoa 29.12. edeltävät luvut ovat vertailupohja.</p>
+<section tabindex="0"><table><thead><tr><th>Kohde</th><th>Google-näytöt</th><th>Google-klikit</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>Verkoston avaukset</th><th>Maksettu</th></tr></thead><tbody>
+${Object.entries({"javea-xabia":"Jávea",fuengirola:"Fuengirola",alicante:"Alicante",almeria:"Almería",almerimar:"Almerimar"}).map(([id,name])=>{
+  const path="/kohteet/"+id+"/";
+  const stay=r=>r.page===path && ["Expedia","Interhome"].includes(r.partner) && inRange(r);
+  const ownHits=rows=>rows.filter(stay).reduce((s,r)=>s+Number(r.hits),0);
+  const site=rows.get(path);
+  const imported=outside.filter(stay);
+  return `<tr><td><a href="https://espanjaopas.fi${path}#majoitusalueet">${name}</a></td><td>${site?.views||"—"}</td><td>${site?.views?site.clicks:"—"}</td><td>${hasViews?ownHits(visible):"—"}</td><td>${own(ownHits(detail))}</td><td>${imported.length?imported.reduce((n,r)=>n+r.openings,0):"—"}</td><td>${imported.length?money(imported.reduce((n,r)=>n+Math.round(r.paidEUR*100),0)):"—"}</td></tr>`;
+}).join("")}</tbody></table></section>
 <h2>Majoitushaut</h2>
 <p>CJ:n Expedia ja TradeTrackerin Interhome näkyvät erikseen. Viiva tarkoittaa puuttuvaa verkostoraporttia tai puuttuvaa riviä. Summa kattaa vain tuodut rivit.</p>
 <section tabindex="0"><table><thead><tr><th>Kumppani</th><th>Näytöt</th><th>Omat avaukset</th><th>Verkoston avaukset</th><th>Maksettu</th></tr></thead><tbody>
@@ -157,4 +182,4 @@ ${hasViews?`<details><summary>Kumppanilinkkien mittaustunnisteet ilman kirjattua
 <ul>${missing.map(([p,b,id])=>`<li>${esc(p)} · ${esc(b)} · ${esc(id)}</li>`).join("")}</ul></details>`:""}
 <h2>Sivut ja Google-haut</h2>
 <label>Suodata sivuja ja linkkejä <input type="search" oninput="for(const row of document.querySelectorAll('.searchable tbody tr'))row.hidden=!row.textContent.toLowerCase().includes(this.value.toLowerCase())"></label>
-<section tabindex="0"><table class="searchable"><thead><tr><th>Sivu ja sijoittelut</th><th>Näytöt</th><th>Klikit</th><th>CTR</th><th>Sija</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>Verkosto-ohjaukset</th><th>Maksettu</th></tr></thead><tbody>${items.map(r=>`<tr><td>${/^\/[a-z0-9/-]*$/.test(r.path)?'<a href="https://espanjaopas.fi'+esc(r.path)+'">'+esc(r.path)+'</a>':esc(r.path)}${r.notes.length?'<details><summary>Näytä erittely</summary>'+r.notes.map(esc).join('<br>')+'</details>':''}</td><td>${r.views||"—"}</td><td>${r.views?r.clicks:"—"}</td><td>${r.views?(100*r.clicks/r.views).toFixed(1).replace(".",",")+" %":"—"}</td><td>${r.position??"—"}</td><td>${hasViews?r.seen:"—"}</td><td>${own(r.own)}</td><td>${r.network}</td><td>${money(r.paid)}</td></tr>`).join("")}</tbody></table></section></html>`);
+<section tabindex="0"><table class="searchable"><thead><tr><th>Sivu ja sijoittelut</th><th>Näytöt</th><th>Klikit</th><th>CTR</th><th>Sija</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>Verkosto-ohjaukset</th><th>Maksettu</th></tr></thead><tbody>${items.map(r=>`<tr><td>${/^\/[a-z0-9/-]*$/.test(r.path)?'<a href="https://espanjaopas.fi'+esc(r.path)+'">'+esc(r.path)+'</a>':esc(r.path)}${r.notes.length?'<details><summary>Näytä erittely</summary>'+r.notes.map(esc).join('<br>')+'</details>':''}</td><td>${r.views||"—"}</td><td>${r.views?r.clicks:"—"}</td><td>${r.views?(100*r.clicks/r.views).toFixed(1).replace(".",",")+" %":"—"}</td><td>${r.position??"—"}</td><td>${hasViews?r.seen:"—"}</td><td>${own(r.own)}</td><td>${r.network || "—"}</td><td>${r.paid ? money(r.paid) : "—"}</td></tr>`).join("")}</tbody></table></section></html>`);

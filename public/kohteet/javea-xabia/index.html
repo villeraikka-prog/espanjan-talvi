@@ -25,6 +25,8 @@
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3417bf6e12fa4f4cb95039eddd2e5af8"}'></script>
     <!-- End Cloudflare Web Analytics -->
+    <link rel="stylesheet" href="/assets/stay-fit.css">
+    <script type="module" src="/assets/stay-fit.mjs"></script>
 <!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/kohteet/javea-xabia/#webpage","url":"https://espanjaopas.fi/kohteet/javea-xabia/","name":"Jávea (Xàbia), Espanja – rannat, nähtävyydet ja majoitus","inLanguage":"fi","dateModified":"2026-12-28","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
 </head>
   <body>
@@ -86,6 +88,20 @@
         </article></div></section></details>
       <section class="destination-profile-section jm-section" aria-labelledby="majoitusalueet">
     <div class="section-heading"><h2 id="majoitusalueet">Jávean majoitusalueet kartalla</h2></div>
+    <div class="stay-fit" id="aluevertailu">
+      <p>Missä päin Jáveaa kannattaa yöpyä? Arenalissa pääset heti hiekalle, satamassa iltakävelylle rantakadulle ja vanhassakaupungissa aamuostoksille kauppahalliin.</p>
+      <div hidden data-fit>
+        <fieldset><legend>Mikä on sinulle tärkeää?</legend>
+          <div class="fit-goals"><label><input type="checkbox" value="0">Ilman autoa</label><label><input type="checkbox" value="1">Ranta lähellä</label><label><input type="checkbox" value="2">Lasten kanssa</label><label><input type="checkbox" value="3">Ravintolat</label><label><input type="checkbox" value="4">Hyvät yhteydet</label><label><input type="checkbox" value="5">Pitkä oleskelu</label><label><input type="checkbox" value="6">Sivussa keskustasta</label></div>
+        </fieldset>
+        <div class="fit-results" hidden>
+          <div class="fit-top"><strong role="status"></strong><button type="button">Tyhjennä</button></div>
+          <div class="fit-cards"><div data-fit-score="1002220"><strong>Vanhakaupunki</strong><p>Kauppahalli ja bussiasema helpottavat arkea ilman autoa. Arenalille kävelee noin 50 minuuttia, ja paluumatkalla on ylämäkeä.</p><a href="#alue-1" aria-label="Katso alueen tiedot · Vanhakaupunki">Katso alueen tiedot →</a></div><div data-fit-score="2101211"><strong>Satama ja La Grava</strong><p>Rantakadulla pääset illalliselta suoraan meren äärelle. La Grava on kiviranta, joten hiekkaleikkeihin kannattaa lähteä Arenalille.</p><a href="#alue-2" aria-label="Katso alueen tiedot · Satama ja La Grava">Katso alueen tiedot →</a></div><div data-fit-score="2221000"><strong>Arenal</strong><p>Rantakadun läheltä on helppo palata hiekkarannalta lounaalle tai päiväunille. Tarkista kenttäkyydin pysäkki ennen varausta.</p><a href="#alue-3" aria-label="Katso alueen tiedot · Arenal">Katso alueen tiedot →</a></div></div>
+          <div class="fit-next"><a href="#aluehaut">Tarkista majoitushinnat ↓</a><a href="#kyytivertailu">Katso matka kentältä →</a><a href="/budjetti/?kohde=javea-xabia#lomabudjetti">Laske loman hinta →</a></div>
+          <small>Haku kattaa koko kohteen. Tarkista osoite kartalta. Jos kaipaat rauhaa, kysy myös huoneen sijainnista.</small>
+        </div>
+      </div>
+    </div>
     <p class="jm-intro">Vanhastakaupungista kävelet hiekkarannalle noin 50 minuutissa. Valitse alue kartalta tai etsi Alicanten kenttäkyydin pysäkki.</p>
     <div class="jm" id="javea-kartta">
       <div class="jm-modes" role="group" aria-label="Kartalla näkyvät paikat" hidden>
@@ -177,7 +193,7 @@
       <p>Jatkatko Déniaan tai Calpiin? Katso myös <a href="/artikkelit/costa-blanca/#kartta-javea-xabia">Costa Blancan aluekartta</a>.</p>
       <p>Karttapohja © <a href="https://www.ign.es/wms-inspire/ign-base?service=WMS&amp;request=GetCapabilities">IGN / Sistema Cartográfico Nacional</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Karttamerkit on lisännyt Espanjaopas. Reittitiedot ja osa maamerkeistä © <a href="https://www.openstreetmap.org/copyright">OpenStreetMapin tekijät</a>.</p>
     </details>
-    <aside class="trip-booking stay-pair" aria-labelledby="stay-pair-title">
+    <aside class="trip-booking stay-pair" id="aluehaut" aria-labelledby="stay-pair-title">
           <h3 id="stay-pair-title">Hotelli vai loma-asunto?</h3>
           <p>Molemmat haut kattavat koko Jávean. Avaa majoituspaikan kartta ja vertaa osoitetta valitsemaasi rantaan tai pysäkkiin. Tarkista loma-asunnon loppusiivous ja avainten noutoaika ennen varausta.</p>
           <div><a href="https://www.jdoqocy.com/click-101957555-16953863?sid=eo-javea-xabia&amp;url=https%3A%2F%2Fwww.expedia.fi%2FHotel-Search%3Fdestination%3DJ%25C3%25A1vea%252C%2520Espanja%26regionId%3D55335" rel="sponsored"><span>Mainoslinkki · Expedia</span><u>Vertaa Jávean hotelleja</u></a><a href="https://tc.tradetracker.net/?c=9825&amp;m=12&amp;a=526550&amp;r=kohde-javea-xabia&amp;u=%2Fsearch%2F594b56d5b4c99" rel="sponsored"><span>Mainoslinkki · Interhome</span><u>Jávean loma-asunnot</u></a></div>

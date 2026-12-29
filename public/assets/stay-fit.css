@@ -1,0 +1,30 @@
+.stay-fit,#aluehaut {scroll-margin-top:7rem}
+.stay-fit {margin:1rem 0 1.4rem;padding:clamp(.85rem,2vw,1.4rem);background:#f1f6ef;color:#143e39;border:1px solid #d5e4d7;border-radius:1rem;overflow-wrap:anywhere}
+.stay-fit [hidden] {display:none!important}
+.stay-fit p {margin:0;line-height:1.55;max-width:72ch}
+.stay-fit fieldset {border:0;min-width:0;margin:1rem 0 0;padding:0}
+.stay-fit legend {padding:0;margin-bottom:.6rem;font-weight:700}
+.fit-goals,.fit-top,.fit-next {display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.fit-goals label {cursor:pointer;display:flex;align-items:center;gap:.45rem;padding:.48rem .8rem;border:1px solid #a1bdb0;background:white;min-height:44px;border-radius:2rem;font-size:.95rem;line-height:1.3}
+.fit-goals input {width:1rem;height:1rem;accent-color:#175749;margin:0;flex-shrink:0}
+.fit-goals label:has(:checked) {background:#15584e;color:white;border-color:#15584e}
+.fit-goals label:focus-within {outline:3px solid #a45b14;outline-offset:2px}
+.fit-top {justify-content:space-between;margin:.7rem 0 .4rem}
+.fit-top button,.stay-fit a {display:inline-flex;align-items:center;min-height:44px;color:#10534b;text-decoration:underline;text-underline-offset:.2em;font-size:.96rem;font-weight:650}
+.fit-top button {border:0;background:transparent;cursor:pointer;padding:0 .25rem}
+.fit-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem}
+.fit-cards>div {display:flex;flex-direction:column;background:#fff;border-radius:.75rem;padding:1rem 1rem .5rem;border-top:3px solid #c29957}
+.fit-cards strong {font-size:1.14rem}
+.fit-cards p {margin:.45rem 0;flex:1;font-size:1rem}
+.fit-next {gap:.4rem 1.15rem;margin:.75rem 0 .4rem}
+.fit-next a:first-child {background:#15584e;color:white;padding:.6rem .9rem;border-radius:.6rem;text-decoration:none}
+.stay-fit small {font-size:.9rem;display:block;line-height:1.5}
+@media(max-width:520px){
+ .fit-goals {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fit-goals label {padding:.45rem .5rem;height:100%;border-radius:.7rem;font-size:.9rem}
+ .fit-next a {width:100%;justify-content:center;text-align:center}
+}
+
+.fit-goals label:last-child {grid-column:1/-1}
+.fit-top strong {flex:1 1 11rem}
+.fit-cards a {align-self:flex-start}

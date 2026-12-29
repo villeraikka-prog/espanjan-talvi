@@ -13,7 +13,7 @@ function select(index, focus = false) {
 }
 function fromLocation() {
   const index = byHash(location.hash);
-  if (index >= 0 || location.hash==="#majoitusalueet") {
+  if (index >= 0) {
     select(Math.max(0,index));
     atlas.scrollIntoView({block:"start",behavior:"instant"});
   }

@@ -61,3 +61,16 @@ for(const invalid of [[one,one],[one,total],[total,two],[{...one,page:"/a/"}],[{
 }
 assert.deepEqual(resolver({})("eo_lei_ride_city"),["/kohteet/almeria/","Kiwitaxi","eo_lei_ride_city"]);
 assert.deepEqual(resolver({})("eo_lei_car_port"),["/kohteet/almerimar/","EconomyBookings","eo_lei_car_port"]);
+
+import {summary} from "./network-summary.mjs";
+const control={from:day,to:day,site:"espanjaopas.fi",partner:"Interhome",unique:11,sales:0};
+const controlTest=checks=>summary(day,day,[],events,[],[],checks);
+assert.equal(controlTest([control]).open,0);
+for(const wrong of [[control,control],[{...control,from:"2026-01-01"}],[{...control,sales:-1}],[{...control,site:"example.org"}]]) assert.throws(()=>controlTest(wrong));
+const example={date:"2026-12-28",traffic_source:617588,sub_id:"one",is_bot:0,type:"redirect"};
+const local={day:example.date,page:"/a/",partner:"Kiwitaxi",placement:"one",hits:1};
+const split=(a,b)=>summary(example.date,example.date,[example,{...example,is_bot:1}],{"/a/|Kiwitaxi|one":[]},a,b);
+assert.equal(split([],[]).absent,1);
+assert.equal(split([],[local]).view,1);
+assert.equal(split([local],[local]).open,1);
+assert.equal(split([],[]).bots,1);
