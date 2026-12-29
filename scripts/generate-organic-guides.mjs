@@ -585,7 +585,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
       ${renderTravelSection(warmYear)}</div>` : ""}${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}${shift}
       <div class="article-layout">
         <article class="prose">
-          ${articleHtml}${slug==="costa-blanca"?'<section><h2>Kaksi päiväretkeä raitiovaunulla</h2><p><a href="/artikkelit/altea/">Altean vanhakaupunki ja La Rodan ranta</a> · <a href="/artikkelit/villajoyosa/">Villajoyosan värikkäät talot ja suklaamuseo</a></p></section>':""}
+          ${({"torrevieja-majoitusalueet":'<p><a href="/kohteet/torrevieja/#majoituskartta">Vertaa Playa del Curaa, Los Locosia ja La Mataa kartalla</a></p>',"alicanten-lentokentalta-benidormiin":'<p><a href="/kohteet/benidorm/#majoituskartta">Vertaa Levantea, Ponientea ja vanhaakaupunkia kartalla</a></p>',"malagan-lentokentalta-keskustaan":'<p><a href="/kohteet/malaga/#majoituskartta">Vertaa Málagan majoitusalueita kartalla ennen pysäkin valintaa</a></p>'})[slug]??""}${articleHtml}${slug==="costa-blanca"?'<section><h2>Kaksi päiväretkeä raitiovaunulla</h2><p><a href="/artikkelit/altea/">Altean vanhakaupunki ja La Rodan ranta</a> · <a href="/artikkelit/villajoyosa/">Villajoyosan värikkäät talot ja suklaamuseo</a></p></section>':""}
         </article>
         <aside class="article-rail guide-rail"><nav aria-label="Oppaan sisältö"><p class="eyebrow">Tässä oppaassa</p><ol>${outline}</ol></nav></aside>
       </div>

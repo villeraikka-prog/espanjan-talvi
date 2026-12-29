@@ -103,7 +103,7 @@ export function actions(id, links, map, extras) {
     const duplicate = local.findIndex(a=>a.includes("#majoitusalueet"));
     if (duplicate>=0) local.splice(duplicate,1);
   }
-  const stay = '<a href="#majoitusalueet">Majoitus</a>';
+  const stay = ["torrevieja","malaga"].includes(id)?'<a href="#majoitusalueet">Majoitus kartalla</a>':'<a href="#majoitusalueet">Majoitus</a>';
   const main = id === "los-alcazares" ? '<a href="#rannat-kartalla">Rannat kartalla</a>' : !local.length ? stay : local.shift();
   let second = main.includes("#majoitusalueet") ? (local.shift() ?? '<a href="#liikkuminen">Liikkuminen</a>') : stay;
   const shortcut = localShortcuts[id];

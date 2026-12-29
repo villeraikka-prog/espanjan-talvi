@@ -291,3 +291,11 @@ Wikimedia Commonsin 500 ja 1280 pikselin JPEG-versiot.
 - public/assets/altea-kupoli.jpg · Nikon63 · https://commons.wikimedia.org/wiki/File:Cúpula_d'Altea.jpg · https://creativecommons.org/licenses/by-sa/4.0/
 - public/assets/vila-julkisivut.jpg · Bic · https://commons.wikimedia.org/wiki/File:Gekleurde_huizen_La_Vila_Joiosa_2.JPG · https://creativecommons.org/licenses/by-sa/4.0/
 - public/assets/vila-muuri.jpg · Bic · https://commons.wikimedia.org/wiki/File:Gekleurde_huizen_La_Vila_Joiosa.JPG · https://creativecommons.org/licenses/by-sa/4.0/
+
+## Majoitusalueiden kartat 29.12.2026
+
+© IGN / Sistema Cartográfico Nacional · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). WMS IGNBaseTodo, EPSG:4326. Alkuperäisen JPEG:n päällä näytetään omat esimerkkipaikat ja määränpäät.
+
+- [public/assets/stay-malaga.jpg](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-4.439,36.706,-4.402,36.728&WIDTH=1440&HEIGHT=1066&FORMAT=image/jpeg)
+- [public/assets/stay-torrevieja.jpg](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-0.692,37.969,-0.63,38.031&WIDTH=1200&HEIGHT=1522&FORMAT=image/jpeg)
+- [public/assets/stay-benidorm.jpg](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-0.166,38.524,-0.095,38.562&WIDTH=1500&HEIGHT=1025&FORMAT=image/jpeg)

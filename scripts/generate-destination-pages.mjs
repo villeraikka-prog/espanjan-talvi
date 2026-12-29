@@ -1,3 +1,4 @@
+import {cities as stayCities,stayMap} from "./stay-map.mjs";
 import { cityRoutes } from "./airport-board.mjs";
 import { bookingNotes, beforeBooking } from "./before-booking.mjs";
 import { costs as tripSpend } from "./profile-overview.mjs";
@@ -297,7 +298,7 @@ function renderHead({ title, description, canonical, breadcrumb, image, monthCom
     <meta property="og:title" content="${escapeHtml(title)}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:url" content="${canonical}">
-    <link rel="stylesheet" href="/assets/site.css">${monthAssets}${/\/kohteet\/(la-manga-del-mar-menor|los-alcazares|san-pedro-del-pinatar)\/$/.test(canonical)?'<link rel="stylesheet" href="/assets/mar-menor.css"><script type="module" src="/assets/la-manga.mjs"></script>':""}${/\/kohteet\/(alicante|malaga)\/$/.test(canonical)?'<link rel="stylesheet" href="/assets/airport-board.css">':""}${/\/kohteet\/(murcia|cadiz)\/$/.test(canonical)?'<link rel="stylesheet" href="/assets/city-walk.css"><script type="module" src="/assets/city-walk.mjs"></script>':""}${canonical.endsWith("/kohteet/vera/")?'<link rel="stylesheet" href="/assets/vera.css"><script type="module" src="/assets/vera.mjs"></script>':""}${dayPlan==="alicante"?'<link rel="stylesheet" href="/assets/alicante.css"><script type="module" src="/assets/alicante.mjs"></script>':""}${canonical.endsWith("/kohteet/javea-xabia/")?'<link rel="stylesheet" href="/assets/javea.css">':""}${/\/kohteet\/(almeria|almerimar)\/$/.test(canonical)?leiStyle+'<link rel="stylesheet" href="/assets/lei-stay.css"><script type="module" src="/assets/lei-stay.mjs"></script>':""}${dayPlan==="fuengirola"?'<link rel="stylesheet" href="/assets/fue.css"><script type="module" src="/assets/fue.mjs"></script>':""}${extraRoutes[dayPlan]?'<link rel="stylesheet" href="/assets/day-cost.css">':""}${dayPlan ? '<link rel="stylesheet" href="/assets/outing.css"><script type="module" src="/assets/outing.mjs"></script>' : ""}${canonical === canonicalOrigin + "/kohteet/" ? '<link rel="stylesheet" href="/assets/directory-atlas.css"><link rel="stylesheet" href="/assets/holiday-guide.css">' : ""}
+    <link rel="stylesheet" href="/assets/site.css">${monthAssets}${Object.keys(stayCities).some(id=>canonical.endsWith("/kohteet/"+id+"/"))?'<link rel="stylesheet" href="/assets/stay-map.css"><script type="module" src="/assets/stay-map.mjs"></script>':""}${/\/kohteet\/(la-manga-del-mar-menor|los-alcazares|san-pedro-del-pinatar)\/$/.test(canonical)?'<link rel="stylesheet" href="/assets/mar-menor.css"><script type="module" src="/assets/la-manga.mjs"></script>':""}${/\/kohteet\/(alicante|malaga)\/$/.test(canonical)?'<link rel="stylesheet" href="/assets/airport-board.css">':""}${/\/kohteet\/(murcia|cadiz)\/$/.test(canonical)?'<link rel="stylesheet" href="/assets/city-walk.css"><script type="module" src="/assets/city-walk.mjs"></script>':""}${canonical.endsWith("/kohteet/vera/")?'<link rel="stylesheet" href="/assets/vera.css"><script type="module" src="/assets/vera.mjs"></script>':""}${dayPlan==="alicante"?'<link rel="stylesheet" href="/assets/alicante.css"><script type="module" src="/assets/alicante.mjs"></script>':""}${canonical.endsWith("/kohteet/javea-xabia/")?'<link rel="stylesheet" href="/assets/javea.css">':""}${/\/kohteet\/(almeria|almerimar)\/$/.test(canonical)?leiStyle+'<link rel="stylesheet" href="/assets/lei-stay.css"><script type="module" src="/assets/lei-stay.mjs"></script>':""}${dayPlan==="fuengirola"?'<link rel="stylesheet" href="/assets/fue.css"><script type="module" src="/assets/fue.mjs"></script>':""}${extraRoutes[dayPlan]?'<link rel="stylesheet" href="/assets/day-cost.css">':""}${dayPlan ? '<link rel="stylesheet" href="/assets/outing.css"><script type="module" src="/assets/outing.mjs"></script>' : ""}${canonical === canonicalOrigin + "/kohteet/" ? '<link rel="stylesheet" href="/assets/directory-atlas.css"><link rel="stylesheet" href="/assets/holiday-guide.css">' : ""}
     <script type="application/ld+json">${ld}</script>
     <script defer src="/assets/site.js"></script>
     <!-- Cloudflare Web Analytics -->
@@ -595,7 +596,7 @@ function renderTravelGuide(record, guide) {
     ? '<a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Katso lentoasemabussin pysäkki ja paluumatka</a> tai <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/#kuljetuslaskuri">vertaa kuuden alueen jatkoyhteyksiä ja taksihintoja</a>. '
     : "";
   return `<section class="destination-profile-section" aria-labelledby="majoitusalueet">
-        <div class="section-heading"><h2 id="majoitusalueet">${record.id==="alicante"?"Missä päin Alicantea kannattaa yöpyä?":"Missä kannattaa majoittua?"}</h2></div>
+        <div class="section-heading"><h2 id="majoitusalueet">${stayCities[record.id]?.title || (record.id==="alicante"?"Missä päin Alicantea kannattaa yöpyä?":"Missä kannattaa majoittua?")}</h2></div>${stayMap(record.id)}
         ${record.id==="alicante"?areaGuide:record.id === "fuengirola" ? `<div class="sol-layout">${railMap}<div class="sol-areas">${areas}</div></div>` : `<div class="destination-fit-grid">${areas}</div>`}
         <p class="small-note">${record.id==="alicante"?"Tarkistettu 27.12.2026 · ":""}${renderTravelSources(guide.areaSources)}</p>${record.id === "fuengirola" ? fuengirolaTips : lodging(record.id,escapeHtml)}${hotelChoice(record.id)}
         <h3 id="saapuminen">${record.id==="alicante"?"Alicanten lentokentältä keskustaan ja rannalle":"Lentoasemalta perille"}</h3>
@@ -665,10 +666,10 @@ function renderProfile(record) {
   const title = plan ? plan.title + " | Espanjaopas"
     : record.id === "almeria" ? "Almería talvella – nähtävyydet ja majoitus ilman autoa | Espanjaopas"
     : stayProfile ? `${stayProfile.title} | Espanjaopas` : page.title;
-  const description = plan ? plan.description : record.id === "almeria"
+  const description = stayCities[record.id]?.description ?? (plan ? plan.description : record.id === "almeria"
     ? "Almería talvella ilman autoa. Katso nähtävyydet, sää ja kävelyreitit kartalta. Vertaa kolmen alueen asumiskuluja sekä matkaa Almerían ja Málagan kentiltä."
     : record.id === "almerimar" ? "Missä asua Almerimarissa talvella? Katso kartalta sataman, Ponienten ja Levanten kävelymatkat sekä vertaa asumiskuluja ja kyytejä kahdelta kentältä."
-    : stayProfile?.description ?? page.description;
+    : stayProfile?.description ?? page.description);
   const heading = dayGuide?.walkHeading || (record.id === "javea-xabia" ? "Jávea eli Xàbia Espanjan Costa Blancalla" : record.id === "almeria" ? "Almería talvella" : record.id === "alicante" ? "Alicante, Espanja" : record.id === "vera" ? "Vera Playa vai Vera Pueblo?" : record.name);
   const map = travelNotes[record.id].map;
   const areaLinks = record.id === "alicante"

@@ -1,3 +1,4 @@
+import {stayMap} from "./stay-map.mjs";
 import { alcazaresLocator } from "./costa-calida-map.mjs";
 import { areaWalks, routeHelp, waterGuide } from "./area-walks.mjs";
 import { hotelChoice } from "./expedia-links.mjs";
@@ -289,7 +290,7 @@ export function lodging(id, escape) {
   const heading = marMenor ? (id === "los-alcazares" ? "Majoitus Los Alcázaresissa: keskusta vai Los Narejos?" : "Majoitus San Pedro del Pinatarissa: keskusta vai Lo Pagán?") : "Missä kannattaa majoittua?";
   return `${id==="los-alcazares"?alcazaresLocator():""}<section class="destination-profile-section" aria-labelledby="majoitusalueet">
     <div class="section-heading"><h2 id="majoitusalueet">${id === "benidorm" ? "Missä majoittua Benidormissa – Levante vai Poniente?" : heading}</h2>${marMenor || id==="cartagena" ? routeHelp : ""}</div>
-    <div class="stay-areas"${marMenor || id==="cartagena" ? ` data-places="${id}"` : ""}>${areas[id].map(([title,copy,ref],index)=>{
+    ${id==="benidorm"?stayMap(id):""}<div class="stay-areas"${marMenor || id==="cartagena" ? ` data-places="${id}"` : ""}>${areas[id].map(([title,copy,ref],index)=>{
       const local = !ref.startsWith("https:");
       const href = local ? localMap(id,ref) : ref;
       const route = marMenorWalks[ref];

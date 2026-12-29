@@ -75,7 +75,7 @@ export function hotelChoice(id) {
     if (!locationTips.has(id)) throw Error("Missing stay comparison for "+id);
     return `<aside class="trip-booking stay-pair" aria-labelledby="stay-pair-title">
           <h3 id="stay-pair-title">Hotelli vai loma-asunto?</h3>
-          <p>${locationTips.get(id)}</p>
+          <p>${locationTips.get(id)}</p>${["malaga","torrevieja","benidorm"].includes(id)?`<p>Aluevalinta ei siirry hakuihin. ${id==="malaga"?"Hotellihaku kattaa Málagan ja asuntohaku keskustan.":"Hae valitsemasi alue varauspalvelun kartalta."} Voimme saada varauksesta palkkion.</p>`:""}
           <div>${stayLink(hotel,"Expedia")}${stayLink(stay,"Interhome")}</div>
         </aside>`;
   }
