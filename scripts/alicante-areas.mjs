@@ -45,7 +45,25 @@ export const areaGuide=`<div class="alc-atlas" id="alicante-rannat">
   <nav aria-label="Valitse Alicanten alue kartalta">${choices.map(([name,id])=>`<a href="#${id}" aria-controls="alc-place-${id}">${name}</a>`).join("")}</nav>
   ${choices.map(([,id,base,title,copy],i)=>`<article ${i?`id="${id}"`:""} aria-labelledby="alc-place-${id}">
     ${map(base)}
-    <div><h3 id="alc-place-${id}">${title}</h3>${copy}</div>
+    <div><h3 id="alc-place-${id}">${title}</h3>${copy}${i?'<p class="alc-forward"><a href="#aluehaut">Hae majoitusta Alicantesta ↓</a> <a href="#aluehinta">Vertaa hintoja ↓</a></p>':""}</div>
   </article>`).join("")}
   <p class="small-note">Kartat © <a href="https://www.ign.es/wms-inspire/ign-base?service=WMS&amp;request=GetCapabilities">IGN / Sistema Cartográfico Nacional</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Paikkamerkinnät on lisännyt Espanjaopas.</p>
 </div>`;
+
+const districts=["Keskusta","Postiguet","Playa de San Juan"];
+export const areaBill=`
+<details id="aluehinta" class="alc-bill">
+  <summary>Kannattaako rannasta maksaa enemmän?</summary>
+  <p>Jos Postiguetilla huone maksaa 12 € enemmän yöltä kuin keskustassa, viiden yön lisähinta on 60 €. Jos säästät samalla 40 € matkoissa, maksat rannasta lopulta 4 € lisää yöltä.</p>
+  <div hidden id="alc-quote">
+    <p>Vertaa kahta tarjousta samalle seurueelle ja samoille päiville. Lisää siivous ja muut pakolliset maksut vain, jos ne puuttuvat majoitushinnasta. Arvioi kyydit koko lomalta, myös lentoasemalta ja takaisin. Tyhjä lisäkulu on 0 €.</p>
+    <div class="alc-bar"><label for="alc-nights">Öitä <input id="alc-nights" inputmode="numeric" value="5" autocomplete="off"></label>
+    <button type="button" id="alc-example">Kokeile esimerkkiä</button><button type="button" id="alc-reset">Tyhjennä</button></div>
+    <div class="alc-offers">${["A","B"].map((letter,i)=>`<fieldset><legend>Majoitus ${letter}</legend>
+      <label for="alc-${letter}-area">Alue<select id="alc-${letter}-area">${districts.map((name,j)=>`<option value="${j+1}"${i===j?" selected":""}>${name}</option>`).join("")}</select></label>
+      ${["Hinta / yö","Lisämaksut yhteensä","Kyydit yhteensä"].map((label,j)=>`<label for="alc-${letter}-${j}">${label} (€)<input id="alc-${letter}-${j}" inputmode="decimal" autocomplete="off" placeholder="${j?"0":"€"}"></label>`).join("")}
+    </fieldset>`).join("")}</div>
+    <div role="status" aria-atomic="true" id="alc-answer"></div>
+  </div>
+  <p><a href="/artikkelit/hotelli-vai-loma-asunto-espanjassa/#laskuri">Milloin asunto tulee hotellia halvemmaksi?</a> · <a href="/budjetti/?kohde=alicante#pakettimatka">Vertaa myös pakettimatkan hintaa</a></p>
+</details>`;

@@ -2,8 +2,8 @@
 import { extraRoutes } from "./day-cost.mjs";
 export const days = {
   alicante: {
-    title:"Alicante, Espanja – rannat, majoitus ja nähtävyydet kartalla",
-    description:"Keskusta, Postiguet vai San Juan? Vertaa Alicanten majoitusalueita kartalla, löydä sopiva ranta ja valitse 2, 4 tai 7 tunnin kävelyreitti nähtävyyksille.",
+    title:"Alicante – nähtävyydet, rannat ja majoitus kartalla",
+    description:"Missä Alicantessa kannattaa yöpyä? Vertaa keskustaa, Postiguetia ja Playa de San Juania kartalla, laske majoituksen hinta ja valitse 2, 4 tai 7 tunnin kävelyreitti.",
     heading:"Alicanten nähtävyydet päivässä",
     intro:"Valitse kävelyreitti ja katso, mitä ehdit nähdä neljässä tai seitsemässä tunnissa. Jos aikaa on vähemmän, kierrä rantakatu ja vanhakaupunki.",
     hours:[4,7], city:"Alicante", more:["#santa-barbara","Näin pääset linnaan"],

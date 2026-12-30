@@ -24,7 +24,7 @@ import { laManga } from "./la-manga.mjs";
 import { marinaGuides } from "./marina-alta.mjs";
 import { guardamar } from "./guardamar.mjs";
 import { alicanteDay } from "./alicante-day.mjs";
-import { areaGuide } from "./alicante-areas.mjs";
+import { areaGuide, areaBill } from "./alicante-areas.mjs";
 import { cartagenaDay } from "./cartagena-day.mjs";
 import { winterBaseGuide, winterBaseProfiles } from "./costa-almeria-map.mjs";
 import { lodging, marMenorStayProfiles, relatedForPlace } from "./holiday-choices.mjs";
@@ -601,7 +601,7 @@ function renderTravelGuide(record, guide) {
   return `<section class="destination-profile-section" aria-labelledby="majoitusalueet">
         <div class="section-heading"><h2 id="majoitusalueet">${stayCities[record.id]?.title || (record.id==="alicante"?"Missä päin Alicantea kannattaa yöpyä?":"Missä kannattaa majoittua?")}</h2></div>${stayMap(record.id)}
         ${record.id==="alicante"?areaGuide:record.id === "fuengirola" ? `<div class="sol-layout">${railMap}<div class="sol-areas">${areas}</div></div>` : `<div class="destination-fit-grid">${areas}</div>`}
-        <p class="small-note">${record.id==="alicante"?"Tarkistettu 27.12.2026 · ":""}${renderTravelSources(guide.areaSources)}</p>${record.id === "fuengirola" ? fuengirolaTips : lodging(record.id,escapeHtml)}${hotelChoice(record.id)}
+        <p class="small-note">${record.id==="alicante"?"Tarkistettu 27.12.2026 · ":""}${renderTravelSources(guide.areaSources)}</p>${record.id === "fuengirola" ? fuengirolaTips : lodging(record.id,escapeHtml)}${hotelChoice(record.id)}${record.id==="alicante"?areaBill:""}
         <h3 id="saapuminen">${record.id==="alicante"?"Alicanten lentokentältä keskustaan ja rannalle":"Lentoasemalta perille"}</h3>
         <p>${escapeHtml(guide.arrival)}${fares[record.id]?` <a href="/budjetti/?kohde=${record.id}#lomabudjetti">Katso lippujen hinnat ja laske lomabudjetti</a>.`:""} ${arrivalLink}<a href="/espanja-ilman-autoa/">Vertaa muita kohteita ja yhteyksiä ilman autoa</a>.</p>
         <p class="small-note">${record.id==="alicante"?"Tarkistettu 27.12.2026 · ":""}${renderTravelSources(guide.arrivalSources)}</p>${record.id === "fuengirola" ? fuengirolaRide : ""}

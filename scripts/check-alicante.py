@@ -14,6 +14,9 @@ live="--live" in sys.argv
 path="/kohteet/alicante/"
 snap=os.environ.get("ALC_SNAP")
 expected=json.loads(subprocess.check_output(["node","--input-type=module","-e",'import {events} from "./scripts/click-pages.mjs"; console.log(JSON.stringify(Object.keys(events).filter(k=>k.startsWith("/kohteet/alicante/|"))))']))
+stages={k for k in expected if "|internal|" in k}
+expected=[k for k in expected if k not in stages]
+assert len(expected)==6
 def test(br,base,width,js=True):
     mobile=width<760
     c=br.new_context(has_touch=mobile,is_mobile=mobile,java_script_enabled=js,reduced_motion="reduce",viewport={"width":width,"height":864})
@@ -22,6 +25,9 @@ def test(br,base,width,js=True):
         req=route.request
         if '/mittaus/' in req.url:
             assert req.method=='POST' and 'referer' not in req.headers
+            if "|internal|" in (req.post_data or ""):
+                assert req.post_data in stages
+                return route.fulfill(status=204)
             (hits if req.url.endswith('linkki') else seen).append(req.post_data)
             return route.fulfill(status=204)
         if req.url.startswith(base+'/') and not req.url.startswith(base+'/cdn-cgi/'):
@@ -63,13 +69,35 @@ def test(br,base,width,js=True):
           return labels.some((b,i)=>b.left<m.left-1||b.top<m.top-1||b.right>m.right+1||b.bottom>m.bottom+1||
           labels.some((a,j)=>j<i&&a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top))
         }"""),(width,i,"labels clipped or overlapping")
+    assert L('#aluehaut a[target="_blank"][rel~=noopener][rel~=sponsored]').count()==2
     check_map(0)
+    assert 'Luceros' in L('#alc-hint').inner_text()
     for i in [1,2,3]:
         L('.alc-pin a').nth(i-1).click()
         check_map(i)
+        assert ['Luceros','Puerta del Mar','Avenida de Niza'][i-1] in L('#alc-hint').inner_text()
         top.locator('nav a').first.click()
     top.locator("nav a").last.press("Enter");check_map(3)
     p.evaluate("location.hash='majoitus-2'");p.wait_for_timeout(150);check_map(2)
+    L('.alc-atlas article:visible a[href="#aluehinta"]').click()
+    L('#alc-example').click()
+    def bill():return ''.join(L('#alc-answer').inner_text().split())
+    assert '510,00€' in bill() and '530,00€' in bill() and '4,00€' in bill(),bill()
+    L('#aluehinta').evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
+    size();snapto('price')
+    L('#alc-A-1').fill('20')
+    assert 'yhtäpaljon' in bill()
+    L('#alc-A-1').fill('20,01')
+    assert '0,01€halvempi' in bill() and 'kääntävät' in bill()
+    L('#alc-nights').fill('0')
+    assert '1–365' in bill()
+    L('#alc-nights').fill('7')
+    L('#alc-B-0').fill('-1')
+    assert 'Tarkista' in bill()
+    p.once('dialog',lambda d:d.accept())
+    L('#alc-reset').click()
+    assert 'yöhinnat' in bill()
+    L('#aluehinta summary').click()
     L('.alc-short summary').click();assert L('.alc-short a').is_visible()
     for hours in [0,1]:
         L('.outing-pick').first.locator('button').nth(hours).click()

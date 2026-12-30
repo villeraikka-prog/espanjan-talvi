@@ -5,7 +5,7 @@ import { offer } from "./booking-choice.mjs";
 
 // Expedia Finland FI_HP · CJ for EspanjaOpas. Pair with the existing apartment search where available.
 const locationTips = new Map([
-  ["alicante", "Molemmat haut kattavat Alicanten. Etsi haluamasi alue palvelun kartalta ja tarkista kävelyreitti rannalle. <a href='/artikkelit/hotelli-vai-loma-asunto-espanjassa/#laskuri'>Vertaa hotellin ja loma-asunnon kokonaishintaa</a> siivousmaksuineen."],
+  ["alicante", "<strong id='alc-hint'>Etsi kartalta Luceros, Puerta del Mar tai Avenida de Niza.</strong> Molemmat haut kattavat koko Alicanten. Valitse alue ja päivät varauspalvelussa. Voimme saada varauksesta palkkion."],
   ["benidorm", "Vertaa Levanten ja Ponienten hintoja samalla ateriapaketilla. Jos aiot syödä vanhassakaupungissa, laske mukaan myös kävelymatka illalliselta takaisin."],
   ["calp", "Jos saavut autolla, kysy pysäköinnin viikkohinta sekä hotellilta että huoneiston vuokraajalta."],
   ["denia", "Jos lähdet aamulla lautalle, tarkista matka oikeaan terminaaliin. Les Marinesin rantamajoituksesta voi olla pitkä kävely satamaan."],

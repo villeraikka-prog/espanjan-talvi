@@ -48,7 +48,7 @@ export const travelArticles = [
       {
         id: "kesalla",
         heading: "Kesä · rantaloma ja majoituksen viilennys",
-        html: `<p>Jos matkustat kesä–elokuussa, valitse ensin ranta ja sitten majoitus. <a href="/kohteet/alicante/#majoitusalueet">Alicantessa</a> Postiguet on aivan keskustan vieressä ja San Juan kauempana. Jos matkustat lasten kanssa, katso, löytyykö matkalta varjoa ja pääsettekö helposti takaisin asunnolle keskipäivän helteellä.</p>
+        html: `<p>Jos matkustat kesä–elokuussa, valitse ensin ranta ja sitten majoitus. <a href="/kohteet/alicante/#majoitusalueet">Alicantessa</a> Postiguet on aivan keskustan vieressä ja San Juan kauempana. <a href="/kohteet/alicante/#aluehinta">Laske, paljonko rannan läheisyys maksaa yöltä</a>. Jos matkustat lasten kanssa, katso, löytyykö matkalta varjoa ja pääsettekö helposti takaisin asunnolle keskipäivän helteellä.</p>
         <p>Varmista ennen varausta, että ilmastointi on myös makuutilassa. Sijoita linnakäynti tai pitkä kävely aamuun, jos ennuste lupaa hellettä. Vielä avoimesta kohdevalinnasta kannattaa rajata vaihtoehtoja myös Pohjois-Espanjaan, jos viileämpi sää sopii lomaan paremmin.</p>`,
       },
       {
