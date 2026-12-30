@@ -30,8 +30,8 @@ ${renderBreadcrumbs("Lomaviikon sää",'<a href="/artikkelit/">Oppaat</a><span a
 <div class="editorial-hero page-hero"><header class="page-heading">
 <p class="eyebrow">Manner-Espanja · 2002–2026</p>
 <h1>Millainen sää lomaviikolla on ollut?</h1>
-<p class="lede">Kuinka usein Alicantessa on vähintään neljänä päivänä viikossa 25 astetta tai enemmän? Toukokuun ensimmäisellä viikolla näin kävi 4 vuonna 25:stä ja viimeisellä viikolla 18 vuonna 24:stä.</p>
-<a href="#lomasaavertailu">Vertaa omia matkapäiviä ↓</a></header>${renderImage(photo,{eager:true})}</div>
+<p class="lede">Toivotko viikolta ainakin neljää 25 asteen päivää? Alicantessa tämä toteutui toukokuun ensimmäisellä viikolla 4 vuonna 25:stä ja viimeisellä viikolla 18 vuonna 24:stä.</p>
+<a href="#lomasaavertailu">Tarkista oman viikon säätilastot ↓</a></header>${renderImage(photo,{eager:true})}</div>
 <section id="lomasaavertailu">
 ${months.flatMap((_,i)=>(guides[i+1]?["","-alku","-loppu",...(autumnSlots[i+1]??[]).map(k=>"-"+k)]:[""]).map(suffix=>`<span class="wk-anchor" id="kuu-${i+1}${suffix}" aria-hidden="true"></span>`)).join("")}
 <h2>Missä lämpöä riittää?</h2>

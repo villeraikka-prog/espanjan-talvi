@@ -395,7 +395,14 @@ function renderArticleDirectory(photo) {
     ${renderHeader(articleDirectoryRoute)}
     <main id="sisalto" class="article-shell article-shell-wide guide-directory">
       ${renderBreadcrumbs("Oppaat")}
-      <div class="editorial-hero page-hero"><header class="page-heading"><h1>Espanjan matkaoppaat</h1><p class="lede">Vertaa matkakuukausia ja rannikoita. Katso myös reitit lentoasemalta sekä vinkit päiväretkille ja autottomaan lomaan.</p></header>${renderImage(photo, { eager: true })}</div>
+      <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Matkan suunnittelu</p><h1>Espanjan matkaoppaat</h1><p class="lede">Milloin kannattaa lähteä ja missä pärjää ilman autoa? Vertaa kohteita, etsi reitti lentokentältä ja suunnittele päiväretki.</p>
+        <div class="guide-search" role="search" aria-label="Matkaoppaat" hidden>
+          <label for="guide-query">Hae oppaista</label>
+          <div><input id="guide-query" type="search" placeholder="Esim. Málaga tai lokakuu" aria-controls="guide-hits" autocomplete="off"><button type="button" hidden>Tyhjennä</button></div>
+          <span role="status"></span><ul id="guide-hits"></ul>
+        </div>
+        <script type="module" src="/assets/guide-search.mjs"></script>
+      </header>${renderImage(photo, { eager: true })}</div>
       <div class="prose section-first">
         ${directoryChoices()}
         <section><h2>Päiväretket Costa Blancalla</h2><p><a href="/artikkelit/altea/">Altean vanhakaupunki ja La Rodan ranta</a> · <a href="/artikkelit/villajoyosa/">Villajoyosan värikkäät talot ja suklaamuseo</a></p></section>

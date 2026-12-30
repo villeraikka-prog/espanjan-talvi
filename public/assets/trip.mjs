@@ -49,7 +49,7 @@ if (main && document.querySelector('link[rel="canonical"]')) {
   bar.append(status,home,resume,saved);
   main.querySelector("[data-initial-tools]")?.remove();
   main.prepend(bar, message);
-  const menu=document.querySelector(".comparison-body .site-nav");
+  const menu=document.querySelector(".site-header .site-nav");
   if(menu){
     const small=matchMedia("(max-width:760px)");
     const placeTools=()=>small.matches ? menu.append(bar) : message.before(bar);

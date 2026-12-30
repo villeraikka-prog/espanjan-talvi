@@ -1833,3 +1833,130 @@ main .guide-index ~ .article-layout {padding-top:1.3rem}
   main:has(> .guide-index) [id] {scroll-margin-top:4.25rem}
   main:has(.result-hop, #wk-quick) .guide-index {position:relative;top:0}
 }
+
+/* Coastal photography and reading rhythm */
+@media screen {
+  body {--lagoon:#083c40;--sand:#ffda96;--clay:#99442a}
+  body .site-header .site-nav a {text-underline-offset:.36em}
+  body .breadcrumbs {font-size:.89rem;line-height:1.55}
+  body .breadcrumbs a {text-decoration-color:#8ba39d}
+  body main :is(h1,h2,h3) {text-wrap:balance}
+  body main :is(.lede,.prose p,.section-heading p) {text-wrap:pretty}
+  body main :is(.guide-start,.month-top,.page-hero,.comparison-hero,.directory-lead) h1 {
+    -webkit-hyphens:none;hyphens:none;overflow-wrap:anywhere;letter-spacing:-.032em
+  }
+  body main :is(.guide-start,.month-top,.page-hero,.comparison-hero,.directory-lead) .eyebrow {
+    display:flex;align-items:center;gap:.62rem;font-weight:700;letter-spacing:.015em;line-height:1.4;margin-bottom:.65rem
+  }
+  body main :is(.guide-start,.month-top,.page-hero,.comparison-hero,.directory-lead) .eyebrow::before {
+    content:"";flex:none;width:1.65rem;height:3px;background:currentColor;border-radius:4px
+  }
+  body .page-hero .page-heading,body .comparison-app .comparison-hero__copy {background:none}
+  body main .page-hero .page-heading > a[href^="#"]:not(.profile-link) {
+    display:inline-flex;align-items:center;min-height:46px;padding:.65rem 1rem;margin-top:1rem;
+    color:var(--lagoon);background:var(--sand);font-weight:700;border-radius:.65rem;
+    text-decoration:none;line-height:1.35
+  }
+  body main .page-hero .page-heading > a[href^="#"]:not(.profile-link):hover {background:white;color:var(--lagoon)}
+  body .comparison-app .comparison-hero__image::after {
+    background:linear-gradient(95deg,#062f35 2%,#07373bf5 27%,#083d41c9 40%,#06353a26 66%,transparent 86%)
+  }
+  body .comparison-app .comparison-hero__copy {max-width:100%}
+  body .comparison-app .comparison-hero__lede {max-width:40ch}
+  body .comparison-app .comparison-hero__actions {gap:.8rem;margin-top:1.15rem}
+  body .comparison-app .comparison-views {border-radius:.7rem;padding:3px;gap:2px;background:#fffdf5}
+  body .comparison-app .comparison-view {border-radius:.52rem;border:0;box-shadow:none}
+  body .comparison-app .comparison-view[aria-pressed=true] {background:var(--lagoon);color:white}
+  body .comparison-app .comparison-view:focus-visible {outline-color:var(--clay);outline-offset:-3px}
+  body .comparison-app .comparison-picker {padding:.72rem;border-radius:1rem}
+  body .comparison-app .comparison-picker select {background-color:white;color:var(--lagoon);border-color:#9bb2ab;border-radius:.65rem}
+  body main.guide-directory .guide-year {margin-bottom:1.2rem}
+  body main.guide-directory .guide-jumps {margin-bottom:1rem}
+  body main .page-hero > figure.destination-profile-photo > picture.responsive-picture {border-radius:inherit}
+  body main .guide-year a {min-height:4rem;border-radius:.72rem}
+  body main .guide-directory-grid > li {border-radius:.85rem;line-height:1.55}
+  body main .guide-directory-grid > li > a:first-child {font-size:1.13rem;line-height:1.35;text-underline-offset:.2em}
+  body main .guide-directory-grid > li p {text-wrap:pretty;margin-top:.5rem}
+  body main .guide-directory-grid > li:is(:hover,:focus-within),body main .guide-year a:is(:hover,:focus-visible) {
+    border-color:#61928a;box-shadow:0 4px 14px #143b3712
+  }
+  body main .guide-start .guide-photo img,body main .month-top .guide-photo img {border-radius:1.1rem}
+}
+
+@media screen and (min-width:951px) {
+  body main :is(.editorial-hero,.destination-profile-hero).page-hero:has(>figure.destination-profile-photo) {
+    display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);
+    gap:0;padding:0;align-items:stretch;background:linear-gradient(112deg,#082f36,#105753);
+    border-radius:1.3rem;overflow:clip
+  }
+  body main :is(.editorial-hero,.destination-profile-hero).page-hero:has(>figure.destination-profile-photo) > .page-heading {
+    padding:clamp(1.55rem,2.7vw,2.6rem);align-self:center
+  }
+  body main :is(.editorial-hero,.destination-profile-hero).page-hero > figure.destination-profile-photo {
+    position:relative;display:grid;align-content:stretch;grid-template-rows:minmax(18rem,1fr) auto;
+    margin:0;padding:0;min-width:0;border-radius:0;background:#083c40
+  }
+  body main .page-hero > figure.destination-profile-photo > picture {position:relative;display:block;min-height:0;border-radius:0}
+  body main .page-hero > figure.destination-profile-photo > picture.responsive-picture img {
+    position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0
+  }
+  body main .page-hero > figure.destination-profile-photo figcaption {
+    position:relative;inset:auto;min-width:0;margin:0;padding:.1rem 1rem;background:#083c40;color:#f8f6f0
+  }
+  body main .page-hero > figure.destination-profile-photo figcaption summary {display:list-item;min-height:44px;padding:.65rem 0}
+  body main .guide-directory .editorial-hero.page-hero > figure.destination-profile-photo {grid-template-rows:minmax(14rem,1fr) auto}
+  body main .guide-directory-grid > li {padding:1.2rem}
+}
+@media screen and (max-width:950px) {
+  body .comparison-app .comparison-hero__image::after {background:linear-gradient(95deg,#062f35fa,#06383be0 47%,#0738394f 93%)}
+  body .comparison-app .comparison-picker {padding:.35rem}
+  body main .guide-directory-grid > li {padding:1rem}
+}
+@media screen and (max-width:760px) {
+  body .site-header .site-nav .trip-tools {grid-column:1/-1;display:flex;flex-wrap:wrap;border-top:1px solid var(--line);padding:.6rem 0 0}
+  body .site-header .site-nav .trip-tools a {padding-inline:.6rem}
+  body main .breadcrumbs {margin-block:.75rem 1rem}
+  body .comparison-app .comparison-hero__copy {padding:1.1rem}
+  body .comparison-app .comparison-hero h1 {font-size:clamp(1.75rem,7.8vw,2.3rem)}
+  body main .comparison-hero .eyebrow {font-size:.82rem;margin-bottom:.4rem}
+  body main .comparison-hero .eyebrow::before {width:1rem}
+  body main .guide-directory-grid > li > a:first-child {font-size:1.05rem}
+  body main.guide-directory .guide-jumps {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin-bottom:1.35rem}
+  body main.guide-directory .guide-jumps a {display:flex;align-items:center;justify-content:center;text-align:center;padding:.5rem .3rem;min-height:46px}
+  body main .page-hero .lede {font-size:1.045rem;line-height:1.52}
+  body main .editorial-hero.page-hero {gap:1rem;margin-bottom:1rem}
+}
+
+@media screen {
+  body main .destination-profile-hero.page-hero:has(+.month-strip) {border-bottom-left-radius:0;border-bottom-right-radius:0}
+  body .comparison-app .comparison-view[aria-pressed=false] {background:#fffdf5;color:#264a47}
+  body main .guide-search {margin-top:1.15rem;max-width:34rem}
+  body main .guide-search [hidden],body main .guide-search[hidden] {display:none}
+  .guide-search label {font-size:.94rem;font-weight:650}
+  .guide-search > div {display:flex;align-items:center;margin-top:.32rem;background:white;border-radius:.72rem;padding:.2rem}
+  .guide-search input {width:100%;min-width:0;background:white;color:#163937;border:0;border-radius:.6rem;font-size:1rem;padding:.65rem;min-height:44px}
+  .guide-search input::placeholder {color:#576866}
+  .guide-search button {flex:none;white-space:nowrap;background:#e5efea;border:none;color:#153e40;font-size:.92rem;padding:.45rem;min-height:44px;border-radius:.5rem;cursor:pointer}
+  .guide-search :is(input,button):focus-visible {outline:3px solid #a34a24;outline-offset:-3px}
+  .guide-search [role=status] {display:block;font-size:.93rem;margin-top:.35rem}
+  .guide-search ul {margin:0;padding:0;list-style:none;overflow:auto;max-height:13rem;scroll-padding:.4rem}
+  body main .guide-search li a {display:block;min-height:44px;border-top:1px solid #ffffff47;padding:.6rem .3rem;color:white;line-height:1.45;text-decoration:none}
+  body main .guide-search li a:is(:hover,:focus-visible) {background:#fff2d6;color:#12383a;outline-offset:-3px}
+  body .comparison-app .comparison-hero__image img {object-position:55% center}
+  .coast-credit {font-size:.88rem;color:var(--ink-soft);margin-block:2rem;line-height:1.6}
+  body .comparison-app .comparison-hero .coast-place {
+    position:absolute;bottom:1rem;right:1.2rem;background:#072e33df;color:white;
+    padding:.32rem .8rem;border-radius:.55rem;font-size:.86rem;letter-spacing:.015em
+  }
+  .coast-place a {color:white;text-underline-offset:.2em}
+  .coast-place a:hover {color:#ffda96}
+}
+@media screen and (max-width:1000px) {
+  .comparison-hero .coast-place {display:none}
+}
+@media screen and (max-width:760px) {
+  body .comparison-app .comparison-hero__image img {object-position:40% center}
+  body .comparison-app .comparison-hero__image::after {background:linear-gradient(95deg,#062f35fa,#06383be8 46%,#07383963 92%)}
+  body .comparison-app .comparison-hero h1 {max-width:15ch}
+  body main.guide-directory .editorial-hero .guide-photo img {height:clamp(115px,35vw,180px);object-fit:cover}
+}
