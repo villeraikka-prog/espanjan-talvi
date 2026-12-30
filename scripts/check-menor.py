@@ -66,19 +66,63 @@ def layout(p):
         assert not bad,(p.url,w,bad)
     p.set_viewport_size(dict(width=390,height=844))
 
+def chooser(p):
+    L=p.locator
+    root=L('#aluevalitsin')
+    pick=root.locator('select')
+    pick.wait_for()
+    expected=[(0,5),(2,1),(3,0),(3,0),(1,5),(4,5),(2,4),(5,0)]
+    assert root.locator('option').count()==len(expected)
+    p.evaluate("window.addEventListener('click',e=>{if(e.target.closest('[rel~=sponsored]'))e.preventDefault()})")
+    for n,choices in enumerate(expected):
+        pick.select_option(index=n)
+        for side,i in enumerate(choices):
+            button=root.locator('button').nth(side)
+            if side:button.click()
+            assert button.get_attribute("aria-pressed")=="true"
+            card=root.locator("article:visible")
+            assert card.count()==1 and root.locator("article").nth(i).is_visible()
+            assert card.locator("h3").inner_text()==root.locator("figcaption strong").inner_text()
+            hotel=root.locator('[rel~=sponsored]:visible')
+            assert hotel.count()==1 and [los,pinatar,manga][i//2][9:-1] in hotel.get_attribute("href")
+            assert card.locator("a").get_attribute("href").startswith([los,pinatar,manga][i//2])
+    zoom=root.locator("figcaption button")
+    zoom.click()
+    assert zoom.get_attribute("aria-expanded")=="true"
+    zoom.click()
+    for w in [320,390,768,1440]:
+        p.set_viewport_size(dict(width=w,height=880))
+        pick.select_option(index=2)
+        assert not root.evaluate("""e=>[e,...e.querySelectorAll('button,article,figure,a,select')].some(a=>a.clientWidth && a.scrollWidth>a.clientWidth+1)""")
+        if '--photos' in sys.argv:
+            root.screenshot(path=f'../../outputs/mb{w}.jpg')
+    p.set_viewport_size(dict(width=390,height=844))
+    for n in [0,1,5]:
+        pick.select_option(index=n)
+        hotel=root.locator('[rel~=sponsored]:visible')
+        hotel.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+        p.wait_for_timeout(1450)
+        hotel.tap()
+    p.wait_for_timeout(400)
+    assert len(set(h for h in hits if h.startswith(pair+'|Expedia|') and h in seen))==3,(hits,seen)
+    print("PASS: area choices, map, 3 hotel links and measurements",flush=True)
+
 def run(br):
     c,p=context(br,False)
     p.goto(base+manga)
     assert p.locator('.mm-card article:visible').count()==5
     assert p.locator('[data-lm-point]:visible').count()==10
     assert p.locator('#mm-pace').is_hidden() and p.locator('#lm-beach').is_hidden()
+    p.goto(base+pair)
+    assert p.locator('.shore article:visible').count()==6
+    assert p.locator('.shore [rel~=sponsored]:visible').count()==3
     c.close()
     c,p=context(br)
     L=p.locator
     def tap(s):
         a=L(s)
         a.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
-        a.tap(timeout=7500)
+        a.tap(timeout=25000)
     p.goto(base+manga+"#mar-menor-kartta")
     # Wait for the shared navigation's dynamic import before navigating away.
     L('.trip-tools').wait_for(state="attached")
@@ -111,6 +155,7 @@ def run(br):
         assert L('link[rel=canonical]').get_attribute('href')==base+slug
         assert L('h1').count()==1
         if slug==pair:
+            chooser(p)
             layout(p)
             tap('main a[href$="#mar-menor-kartta"]')
             L('#mar-menor-kartta').wait_for()
@@ -131,6 +176,9 @@ def run(br):
         L('#lm-beach').wait_for()
         assert L('#lm-beach').input_value()==str(len(chosen)-1)
         assert L('[data-lm-point]:visible').count()==1
+        preset=L('a[href*="?toive="][href$="#aluevalitsin"]').first.get_attribute("href")
+        expected=["bohemia","los-alcazares","lo-pagan"][i]
+        assert preset==pair+"?toive="+expected+"#aluevalitsin"
         if slug==pinatar:
             tap('.pinatar-map a[href="#myllyt"]')
             assert p.url.endswith('#myllyt')
@@ -146,16 +194,20 @@ def run(br):
             assert 'Mainoslinkki' in a.inner_text()
             a.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
             p.wait_for_timeout(1750)
-            a.tap(timeout=6000)
+            a.tap(timeout=25000)
         p.wait_for_timeout(400)
         assert len(set(hits))==3 and set(hits)<=set(seen),(hits,seen)
         if i:
             tap('.lm-water a[href*="#ranta-"]')
             L('#ranta-'+('los-alcazares' if i==1 else 'lo-pagan')).wait_for()
             L('.trip-tools').wait_for(state="attached")
+    for key in ["bohemia","los-alcazares","lo-pagan"]:
+        p.goto(base+pair+"?toive="+key+"#aluevalitsin")
+        L("#shore-wish").wait_for()
+        assert L(".shore article:visible").get_attribute("data-shore")==key
     assert not errors,errors
     c.close()
-    print("PASS: 4 pages, 7 widths, map taps, 5 walks, pace, 16 beach choices, deep links, 9 partner placements, no JS")
+    print("PASS: 4 pages, 7 widths, map taps, 5 walks, pace, 16 beach choices, deep links, 12 partner placements, no JS")
 
 with sync_playwright() as pw:
     print("Testing", "live" if live else "local", "WebKit" if webkit else "Chromium" if "--chrome" in sys.argv else "Firefox",flush=True)

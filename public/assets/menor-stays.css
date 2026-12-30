@@ -1,0 +1,46 @@
+.shore{margin-block:2rem;padding:clamp(14px,3vw,34px);border-radius:22px;border:1px solid #c1d9d3;background:linear-gradient(130deg,#e6f4f1,#faf6e9);color:#163736;scroll-margin-top:6rem}
+.shore [hidden]{display:none!important}
+.shore :is(h2,h3,figure,p){margin:0}
+.shore :is(h2,h3,button){hyphens:none;text-wrap:balance}
+.shore p{margin-block:.65rem;line-height:1.55;max-width:68ch}
+.shore .shore-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:1.2rem 0;font-weight:700}
+.shore select,.shore button{font:inherit;color:#134642;background:#fffefa;border:1px solid #789591;min-height:48px;min-width:0;padding:8px 10px;border-radius:12px}
+.shore select{flex:auto;max-width:100%}
+.shore-controls [role=group]{display:grid;grid-template-columns:1fr 1.25fr;gap:6px;flex:auto}
+.shore button{cursor:pointer;line-height:1.25}
+.shore button[aria-pressed=true]{background:#084743;color:white;box-shadow:inset 0 -4px #f4bd63}
+.shore :focus-visible{outline:3px solid #9a4000;outline-offset:3px}
+.shore-grid{display:grid;gap:clamp(14px,2vw,28px);grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);align-items:start}
+.shore-grid>figure[hidden]+div{grid-column:1/-1}
+.shore figure>div{position:relative}
+.shore figure img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:14px}
+.shore figure i{position:absolute;top:var(--my);left:var(--mx);width:20px;height:20px;transform:translate(-50%,-50%);border-radius:50%;background:#a53512;border:3px solid white;box-shadow:0 0 0 2px #76391f,0 0 0 7px #fbb74480}
+.shore figcaption,.shore .shore-foot,.shore-hotels p{font-size:.9rem;line-height:1.5}
+.shore figcaption{margin-top:10px}
+.shore article{padding-block:.6rem}
+.shore article h3{font-size:clamp(1.38rem,3vw,1.8rem);line-height:1.2}
+.shore a{color:#084d49;text-underline-offset:3px;font-weight:700}
+.shore .shore-key{margin-bottom:0;border-top:1px solid #c3d6cc;padding-top:12px}
+.shore-hotels a{display:block;border-radius:12px;background:#ffdb97;color:#183636;padding:12px 16px;text-decoration:none;margin-top:8px;line-height:1.4}
+.shore-hotels small{display:block;font-weight:500}
+.shore-hotels a:hover{text-decoration:underline}
+.shore .shore-foot{max-width:none;margin:1rem 0 0}
+@media(max-width:760px){
+ .shore-grid{grid-template-columns:minmax(0,1fr)}
+ .shore figure{display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center;gap:12px}
+ .shore figcaption{margin:0;font-size:.81rem;overflow-wrap:anywhere}
+ .shore figcaption strong{display:block}
+ .shore .shore-controls{display:grid;grid-template-columns:minmax(0,1fr);font-size:1rem;gap:8px}
+ .shore button{padding-inline:4px;font-size:.91rem}
+ .shore select{padding-inline:5px;width:100%}
+}
+
+.shore-controls button span{display:block;font-size:.81rem;font-weight:400;margin-bottom:3px}
+.shore-controls [role=group]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shore figcaption button{display:none}
+.shore-hotels h3{font-size:1.32rem;margin-top:.35rem}
+@media(max-width:760px){
+ .shore figure.is-large{display:block}
+ .shore .is-large figcaption{margin-top:8px}
+ .shore figcaption button{display:block;font-weight:700;width:100%;margin-top:6px;min-height:44px;padding-inline:4px;overflow-wrap:normal}
+}

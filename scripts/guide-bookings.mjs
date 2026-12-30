@@ -60,7 +60,6 @@ guide("costa-calida-ilman-autoa","lentoasemalta-perille","Päiväksi Cartagenaan
 guide("malaga-vai-alicante","kartat","Málaga myöhäisellä lennolla","Vertaa kävelymatkaa C1-asemalta asuntoon. Jos viimeinen juna on jo lähtenyt, tarkista suoran kyydin hinta.",["agp","Vertaa kyytejä Málagan lentoasemalta"],"malaga");
 guide("espanja-syyskuussa","rantaloma-ilman-autoa","Vaihtoehto sadepäivälle Valenciassa","Akvaariossa liikut myös ulkona rakennusten välillä. Tarkista käyntiaika ja varaa mukaan sadevaate.",["sea","Tarkista Oceanogràficin liput"]);
 for (const [slug,heading,tip,a,b] of [
- ["los-alcazares-vai-san-pedro-del-pinatar","Rantakävely hotellilta","Katso kartalta reitti Los Alcázaresin rantakadulle tai Lo Pagánin mutakylvyille. Tarkista katujen ylitykset ja todellinen kävelymatka.","los-alcazares","san-pedro-del-pinatar"],
  ["roquetas-de-mar-vai-almerimar","Kumpi sopii aamulenkille?","Etsi huone Playa Serenan tai Almerimarin sataman läheltä. Vertaile samoja öitä ja tarkista, sisältyykö aamiainen.","roquetas-de-mar","almerimar"],
  ["javea-vai-denia","Mistä pääsee rannalle jalan?","Etsi asunnot samoille päiville. Tarkista Jáveassa etäisyys Arenalille ja Déniassa, kuinka kaukana satamasta asunto sijaitsee.","javea-xabia","denia"],
  ["costa-blanca-vai-costa-calida","Kaksi rantakohdetta samoille päiville","Vertaa Calpen loma-asunnon kokonaishintaa Los Alcázaresin hotellihuoneeseen. Laske mukaan loppusiivous, ateriat ja matka lentoasemalta.","calp","los-alcazares"]

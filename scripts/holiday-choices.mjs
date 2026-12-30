@@ -9,13 +9,13 @@ import { winterLodging } from "./lei-neighborhoods.mjs";
 export const marMenorPairRoute = "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/#valitse-tukikohta";
 export const marMenorStayProfiles = {
   "los-alcazares": {
-    title: "Los Alcázares – Mar Menorin rannat kartalla",
-    description: "Vanha keskusta vai Los Narejos? Vertaa Los Alcázaresin rantoja, katso kävelymatkat bussipysäkeille ja tarkista uimaveden laatu ennen lomaa.",
+    title: "Los Alcázares – rannat kartalla, keskusta vai Los Narejos?",
+    description: "Missä Los Alcázaresissa kannattaa yöpyä? Katso kävelymatkat rannalle, Río Nalónin ravintoloihin ja bussipysäkeille sekä tarkista uimaveden laatu.",
     introduction: "Valitse Los Alcázaresin vanha keskusta, jos haluat Manzanaresin rannalle ja kaupungintalon bussipysäkille kävellen. Los Narejos sopii, jos vietät päiväsi pohjoisemmalla rannalla ja iltasi Río Nalónin ravintoloissa.",
   },
   "san-pedro-del-pinatar": {
     title: "San Pedro del Pinatar – Lo Pagán kartalla ja mutakylvyt",
-    description: "Katso Lo Pagánin reitti La Punticasta mutakylvyille ja myllyille. Löydä suola-altaat, Mar Menorin rannat ja bussiyhteydet Torreviejasta.",
+    description: "Lo Pagán vai San Pedro del Pinatarin keskusta? Katso rannat, mutakylvyt ja myllyt kartalla. Vertaa kävelymatkoja ja bussiyhteyksiä Torreviejasta.",
     introduction: "Lo Pagánin rantakatu vie satamasta mutakylvyille. Sieltä voit jatkaa kävellen kahden vanhan myllyn välistä reittiä Mar Menorin rannalla. Jos haluat nähdä flamingoja, suuntaa Las Salinasin suola-altaille. Keskusta on kätevin tukikohta bussiretkiin.",
   },
 };
@@ -98,7 +98,7 @@ export const pairs = [
   {
     slug:"los-alcazares-vai-san-pedro-del-pinatar",name:"Los Alcázares vai San Pedro del Pinatar?",title:"Los Alcázares vai San Pedro del Pinatar? Rannat ja majoitus",
     teaser:"Yksi pitkä rantapromenadi vai retkiä suola-altaille ja avomerelle?",
-    summary:"Valitse Los Alcázaresin rantapromenadi tai Lo Pagánin rantakorttelit. Vertaa majoitusalueita, kävelyä kauppaan ja busseja Mar Menorilla.",
+    summary:"Missä Mar Menorilla kannattaa yöpyä? Vertaa kuutta aluetta kartalla. Valitse ranta, ravintolat tai bussiretket ja katso, mistä etsiä majoitusta.",
     topic:"Mar Menor",month:3,
     lead:"Los Alcázaresissa voit kävellä rantaa pitkin vanhasta keskustasta Los Narejosiin. San Pedro del Pinatarin Lo Pagán sopii paremmin, jos haluat käydä myös mutakylvyillä ja Las Salinasin suola-altailla.",
     placeSectionId:"valitse-tukikohta",

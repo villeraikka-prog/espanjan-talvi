@@ -1,3 +1,4 @@
+import {coastFit} from "./menor-stays.mjs";
 import {withStayFinder} from "./stay-fit.mjs";
 import {cities as stayCities,stayMap} from "./stay-map.mjs";
 import { cityRoutes } from "./airport-board.mjs";
@@ -715,7 +716,7 @@ function renderProfile(record) {
         ${renderImage(record.image, { eager: true })}
       </div>
       ${record.id==="javea-xabia"?areaChoices:""}${overview(record,map,scoreRecord.assessments,comparison.first)}${dayGuide?.first ?? ""}
-      <section id="hyvat-ja-huonot-puolet" class="destination-profile-section destination-fit-guidance" aria-labelledby="${record.id}-fit-title"><div class="section-heading"><p class="eyebrow">Kohde lyhyesti</p><h2 id="${record.id}-fit-title">Sopiiko kohde sinulle?</h2></div><div class="destination-fit-grid"><article><h3>Kenelle kohde sopii?</h3><p>${escapeHtml(record.fitGuidance.maySuit)}</p></article><article><h3>Milloin valita toinen kohde?</h3><p>${escapeHtml(bookingNotes[record.id].alternative)}</p>${renderChoice(record)}</article></div>
+      <section id="hyvat-ja-huonot-puolet" class="destination-profile-section destination-fit-guidance" aria-labelledby="${record.id}-fit-title">${coastFit(record.id,renderChoice(record)) || `<div class="section-heading"><p class="eyebrow">Kohde lyhyesti</p><h2 id="${record.id}-fit-title">Sopiiko kohde sinulle?</h2></div><div class="destination-fit-grid"><article><h3>Kenelle kohde sopii?</h3><p>${escapeHtml(record.fitGuidance.maySuit)}</p></article><article><h3>Milloin valita toinen kohde?</h3><p>${escapeHtml(bookingNotes[record.id].alternative)}</p>${renderChoice(record)}</article></div>`}
         ${beforeBooking(record.id,escapeHtml)}</section>
       <details class="guide-fold"><summary>Vertaa kuukausia ja katso vuoden sää</summary>      <section class="destination-profile-section destination-profile-context" aria-labelledby="${record.id}-context-title"><div class="section-heading"><p class="eyebrow">Matka-ajankohta</p><h2 id="${record.id}-context-title">Millainen sää kohteessa on?</h2><p><a href="#kuukausivertailu">Vertaa kahta kuukautta taulukossa</a></p></div><section class="weather-view" data-weather="${record.id}" hidden aria-labelledby="year-title"><h3 id="year-title">Sää ja meri vuoden mittaan</h3></section>
         <div class="destination-background-grid">${comparison.html}${record.id === "torrevieja" ? '\n        <p><a href="/artikkelit/espanja-toukokuussa/#torrevieja-toukokuussa">Torrevieja toukokuussa: sää, uiminen ja rannan valinta</a></p>' : ""}</div></section></details>

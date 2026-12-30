@@ -250,9 +250,9 @@ export default {
     "Expedia"
   ],
   "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/": [
+    "Expedia",
     "Kiwi.com",
-    "Kiwitaxi",
-    "Expedia"
+    "Kiwitaxi"
   ],
   "/artikkelit/fuengirola-vai-torrevieja/": [
     "Kiwi.com",
@@ -762,10 +762,11 @@ export const events = {
   "/artikkelit/javea-vai-denia/|Interhome|e-javea-vai-denia-denia": ["loma-asunto","Mistä pääsee rannalle jalan?"],
   "/artikkelit/javea-vai-denia/|Expedia|h-javea-vai-denia-javea-xabia": ["hotelli","Mistä pääsee rannalle jalan?"],
   "/artikkelit/javea-vai-denia/|Expedia|h-javea-vai-denia-denia": ["hotelli","Mistä pääsee rannalle jalan?"],
+  "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/|Expedia|e-los-alcazares-vai-san-p-los-alcazares": ["hotelli","Hotellit kartalla"],
+  "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/|Expedia|e-los-alcazares-vai-san-p-san-pedro-del-pinatar": ["hotelli","Hotellit kartalla"],
+  "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/|Expedia|e-los-alcazares-vai-san-p-la-manga-del-mar-menor": ["hotelli","Hotellit kartalla"],
   "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/|Kiwi.com|eo_c_losalcazaresvais_flights": ["lento","Alicanten vai Murcian kentältä?"],
   "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/|Kiwitaxi|eo_c_losalcazaresvais_cor": ["kenttäkyyti","Alicanten vai Murcian kentältä?"],
-  "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/|Expedia|e-los-alcazares-vai-san-p-los-alcazares": ["hotelli","Rantakävely hotellilta"],
-  "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/|Expedia|e-los-alcazares-vai-san-p-san-pedro-del-pinatar": ["hotelli","Rantakävely hotellilta"],
   "/artikkelit/fuengirola-vai-torrevieja/|internal|stage-visit": ["vaihe","Vertailusivu näkyvissä"],
   "/artikkelit/fuengirola-vai-torrevieja/|internal|stage-preferences": ["vaihe","Matkatoiveita muokattu"],
   "/artikkelit/fuengirola-vai-torrevieja/|internal|stage-calculator": ["vaihe","Laskuria muokattu"],

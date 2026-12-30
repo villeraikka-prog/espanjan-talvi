@@ -18,9 +18,9 @@ function pin([id, label], index) {
   return `<a href="#lm-${id}" style="left:${left}%;top:${top}%" aria-label="${index+1}. ${label}">${index+1}</a>`;
 }
 export const laManga = {
-  title:"Mar Menor ja La Manga kartalla – rannat ja uimavesi | Espanjaopas",
+  title:"Mar Menor ja La Manga – kartta, rannat ja majoitus | Espanjaopas",
   first:lagoonMap,
-  description:"Missä Mar Menor sijaitsee? Vertaa La Mangaa, Los Alcázaresia ja Lo Pagánia kartalla. Katso kävelyajat rannalle ja etsi oman rannan uimavesiraportti.",
+  description:"La Mangassa voit kävellä laguunilta Välimerelle. Katso rannat kartalla, vertaa Plaza Bohemiaa ja Tomás Maestren satamaa ja tarkista uimaveden laatu.",
   introduction:"Mar Menor on suolainen laguuni Espanjan kaakkoisrannikolla Murcian alueella. La Manga on kapea hiekkakannas, joka erottaa laguunin Välimerestä. Jos haluat kokeilla molempia rantoja kävellen, aloita Plaza Bohemian ympäristöstä.",
   includesLodging:true,
   links:'<a class="profile-link" href="#mar-menor-kartta">Mar Menor kartalla</a><a href="#mar-menor">La Mangan rannat</a><a href="#uimavesi">Uimaveden laatu</a>',
