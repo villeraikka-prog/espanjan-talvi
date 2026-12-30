@@ -99,7 +99,7 @@ export function skiPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,r
         <li><h3>Lasten valinta</h3>Palatkaa viikon mieluisimpaan paikkaan tai valitkaa <a href="/kohteet/alicante/#retki-3">sadepäivän museoreitti</a>. Lyhentäkää kierrosta, jos pakkaaminen on vielä edessä.</li>
         <li><h3>Kotimatka</h3>Jos lennätte illalla, sopikaa laukkujen säilytyksestä. Tarkistakaa C6-bussin lähtöpysäkki ja varatkaa aikaa matkaan tavaroiden kanssa.</li>
       </ol>
-      <p>Matkustatteko muulloin kuin hiihtolomalla? <a href="/kohteet/#loma-perhe">Vertaa perhekohteita eri kuukausina</a>.</p>
+      <p>Jos lähdette vasta pääsiäisenä, <a href="/artikkelit/paasiainen-espanjassa/#rauha">tarkistakaa kulkueiden reitit</a> ennen majoituksen varaamista. <a href="/kohteet/#loma-perhe">Vertaa perhekohteita eri kuukausina</a>.</p>
       <p>Suunnitteletteko lomaa Aurinkorannikolle? Katso myös <a href="/artikkelit/espanja-helmikuussa/#lomaviikko">viikko Fuengirolassa</a> ja <a href="/kohteet/malaga/#paivaohjelma">Málagan lasten kierros</a>.</p>
     </section>
     <section class="guide-block" id="kulut">

@@ -93,9 +93,11 @@ Oppaiden sisältöä ylläpidetään tiedostoissa `scripts/travel-articles.mjs` 
 - `/toimitusperiaatteet/` ja `/tietosuoja/` — sivuston rajat, lähteet ja tietosuojakuvaus.
 - `/aluevertailu/` — vanha reitti ohjataan uudelleen etusivulle.
 
-Kaikilla 72 indeksoitavalla sivulla on oma canonical-osoite. `public/sitemap.xml` ja `public/sitemap-google.xml` sisältävät samat osoitteet. `robots.txt` viittaa ensisijaiseen sivukarttaan. Tuotannon osoite on `https://espanjaopas.fi/`.
+Kaikilla 76 indeksoitavalla sivulla on oma canonical-osoite. `public/sitemap.xml` ja `public/sitemap-google.xml` sisältävät samat osoitteet. `robots.txt` viittaa ensisijaiseen sivukarttaan. Tuotannon osoite on `https://espanjaopas.fi/`.
 
 ## Cloudflare ja indeksointi
+
+Aja ennen julkaisua `python scripts/check-discovery.py` ja julkaisun jälkeen `python scripts/check-discovery.py --live`. Testi käy läpi molemmat sivukartat ja seuraa sivujen sisältölinkkejä ilman JavaScriptiä. Raportin links on linkittävien sivujen määrä ja depth lyhin reitti etusivulta. Työkalujen kyselyparametrit eivät kasvata lukua. Google-indeksoinnin tila tarkistetaan erikseen Search Consolesta.
 
 Julkaise juuren asetuksilla `npx wrangler@4.173.1 deploy --config wrangler.jsonc`. Tuotantoverkkotunnus on kytketty Cloudflaressa. Asetukset estävät workers.dev-rinnakkaisjulkaisun. Merivesihaun vanhat parametrit ohjataan pysyvästi saman sivun ankkureihin. Muut sivut ja tiedostot palvellaan staattisina.
 

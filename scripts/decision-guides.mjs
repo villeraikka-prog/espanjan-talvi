@@ -80,6 +80,8 @@ function pairContent(g,{photos,renderImage,maps}) {
   <p>Jos Los Bolichesin asunto maksaa 50 €/kk enemmän, ero on kolmessa kuukaudessa 150 €. Jos säästät saman verran lentokenttämatkoissa ja iltakyydeissä, valinnan voi tehdä kävelymatkan perusteella. Kyseessä on laskuesimerkki.</p>
   ${community}
   <p><a href="/kohteet/fuengirola/#aluevalitsin">Mikä Fuengirolan alue sopii sinulle?</a></p>
+  <h3>Entä jos haluat tehdä retkiä ilman autoa?</h3>
+  <p>Jos aiot käydä usein Málagassa, <a href="/artikkelit/malaga-vai-fuengirola/">vertaa majoittumista C1-junan kummassakin päässä</a>. Costa Blancalla <a href="/artikkelit/benidorm-vai-torrevieja/">Benidormin ja Torreviejan vertailu</a> auttaa valitsemaan rannan ja arvioimaan paikallisliikenteen kuluja.</p>
   <p><a href="/budjetti/?kohde=fuengirola#budget-form">Laske Fuengirolan kulut</a> · <a href="/budjetti/?kohde=torrevieja#budget-form">Laske Torreviejan kulut</a></p>` : ""}
   <p>${link("/artikkelit/"+g.route[0],g.route[1])}${rail?' · <a href="/artikkelit/aurinkorannikko-ilman-autoa/#c1">C1-junan asemat</a>':""}</p></div>
   <aside><h3>Ennen varausta</h3><p>${g.tip}</p><a href="/vuokraus/#vertailu">Vertaa kahta tarjousta →</a></aside></section>

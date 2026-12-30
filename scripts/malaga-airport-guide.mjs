@@ -41,7 +41,7 @@ export const malagaAirportGuide = {
       heading: "Millä asemalla kannattaa jäädä pois?",
       html: `<p>Valitse kartalta asema, niin näet lipun hinnan ja esimerkin kävelymatkasta. <a href="${routeMap}">Fuengirolan neljä asemaa</a> ovat kentältä tultaessa Carvajal, Torreblanca, Los Boliches ja keskustan pääteasema Fuengirola.</p>
       ${railMap}
-      <p><a href="/kohteet/fuengirola/#rantakartta">Katso Fuengirolan asemat ja rannat kartalla</a>. Jos matkustat lasten kanssa talvella, <a data-next="ski-pools" href="/artikkelit/hiihtoloma-espanjassa/#allas">vertaa neljän hotellin asemia ja uima-altaiden ikärajoja</a>.</p>
+      <p><a href="/kohteet/fuengirola/#rantakartta">Katso Fuengirolan asemat ja rannat kartalla</a>. Jos et ole vielä varannut hotellia, <a href="/artikkelit/malaga-vai-fuengirola/">katso, milloin kannattaa yöpyä Málagassa ja milloin Fuengirolassa</a>. Jos matkustat lasten kanssa talvella, <a data-next="ski-pools" href="/artikkelit/hiihtoloma-espanjassa/#allas">vertaa neljän hotellin asemia ja uima-altaiden ikärajoja</a>.</p>
       ${pricePlan("fuengirola")}<div id="suora-kyyti">${agp_c1_ilta}</div>`,
     },
     {

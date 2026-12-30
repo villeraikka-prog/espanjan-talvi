@@ -139,7 +139,7 @@ export const pairs = [
       ["alicante","Linnalta suoraan rannalle","Käy ensin Santa Bárbaran linnassa. Rinteeltä näet, miten lähellä Postiguet on vanhaakaupunkia. Jos kaipaat pitkää rantapäivää, lähde ratikalla Playa de San Juanille.","postiguet","Postiguet"],
     ],
     question:"Kumpi on helpompi lyhyellä lomalla?",
-    story:"Málagan lentoasemalta keskustaan pääset C1-junalla ja Alicanten lentoasemalta C6-bussilla. Kahden yön matkalla aikaa säästyy, jos hotellilta on lyhyt kävelymatka sekä pysäkille että niihin museoihin, joissa haluat käydä.",
+    story:"<a href='/artikkelit/malagan-lentokentalta-keskustaan/'>Málagan lentoasemalta keskustaan</a> pääset C1-junalla ja <a href='/artikkelit/alicanten-lentokentalta-keskustaan/'>Alicanten lentoasemalta keskustaan</a> C6-bussilla. Kahden yön matkalla aikaa säästyy, jos hotellilta on lyhyt kävelymatka sekä pysäkille että niihin museoihin, joissa haluat käydä.",
     tip:"Varaa sadepäiväksi Málagassa yksi museo ja Alicantessa kauppahalli sekä sisäkohde. Aurinkoisena päivänä voit vaihtaa järjestystä ja aloittaa rannalta.",
     note:"Málagassa mittaukset tehdään lentoasemalla ja Alicantessa kaupungin asemalla. Lähekkäiset päivälämpötilat voivat peittää selvän eron kuukausisateessa.",
     route:["alicante-ilman-autoa/","Näin liikut Alicantessa ilman autoa"],related:"fuengirola-vai-torrevieja",
@@ -325,7 +325,7 @@ export const months = [
     question:"Mihin helmikuun talvilomalla ilman autoa?",
     answer:"Fuengirolassa voit kulkea junalla, Alicanten keskustassa kävellen. Päivän ylimmät lämpötilat ovat lähes samat. Helmikuussa Málagan lentoasemalla sataa keskimäärin 60 mm ja Alicantessa 22 mm. Käytämme lentoaseman tietoja myös Fuengirolan vertailussa. Koko kuukauden sademäärästä ei voi päätellä oman lomaviikon säätä.",
     plans:[
-      ["Viikko junan varrella","Varaa majoitus läheltä Los Bolichesin asemaa. Jätä aurinkoisin päivä rantakävelylle ja matkusta pilvisenä aamuna Málagaan museoihin. Junalla pääset myös lentoasemalle.","/artikkelit/aurinkorannikko-ilman-autoa/#c1","Katso C1-junan asemat"],
+      ["Viikko junan varrella","Varaa majoitus läheltä Los Bolichesin asemaa. Jätä aurinkoisin päivä rantakävelylle ja matkusta pilvisenä aamuna Málagaan museoihin. Junalla pääset myös lentoasemalle.","/artikkelit/aurinkorannikko-ilman-autoa/#c1","Katso C1-junan asemat","/artikkelit/malaga-vai-fuengirola/","Yöpyäkö Málagassa vai Fuengirolassa?"],
       ["Päivä Cartagenassa","Helmikuussa roomalainen teatteri on yleensä maanantaisin kiinni. Jos haluat nähdä myös roomalaiset kylpylät, varaa retkelle kuusi tuntia.","/kohteet/cartagena/#cartagena-paivassa","Cartagenan nähtävyydet kävellen"],
       ["Ranta vai kaupungin puistot?","Valenciassa voit käyttää yhden päivän Turian puistoon ja toisen vanhaankaupunkiin. Jos käyt rannalla vain kerran, harkitse majoitusta El Carmenissa merenrannan sijaan.","/kohteet/valencia/#majoitusalueet","Tutustu Valencian alueisiin"],
     ],

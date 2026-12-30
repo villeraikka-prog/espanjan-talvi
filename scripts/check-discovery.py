@@ -18,17 +18,22 @@ def read(path):
     response=requests.get(base+path,timeout=25,allow_redirects=False)
     assert response.status_code==200,(path,response.status_code)
     assert "noindex" not in response.headers.get("X-Robots-Tag","").lower(),path
+    expected="application/xml" if path.endswith(".xml") else "text/plain" if path.endswith(".txt") else "text/html"
+    assert response.headers.get("Content-Type","").split(";")[0]==expected,path
     return response.content
 
 def page(path):
     doc=BeautifulSoup(read(path),"html.parser")
     assert [a.get("href") for a in doc.select("link[rel~=canonical]")]==[base+path],path
     assert not any("noindex" in meta.get("content","").lower() for meta in doc.select('meta[name=robots],meta[name=googlebot]')),path
-    assert doc.main,path
+    assert doc.main and len(doc.select("h1"))==1,path
+    assert doc.title and doc.title.get_text(strip=True),path
+    assert doc.select_one('meta[name=description][content]'),path
     links=set()
     for a in doc.main.select("a[href]"):
+        if a.find_parent(["template","noscript"]) or not (a.get_text(strip=True) or a.get("aria-label") or a.select_one("img[alt]")):continue
         url=urlsplit(urljoin(base+path,a["href"]))
-        if url.hostname=="espanjaopas.fi" and url.path in paths and url.path!=path and not url.query and "nofollow" not in a.get("rel",[]):
+        if url.scheme=="https" and url.netloc=="espanjaopas.fi" and url.path in paths and url.path!=path and not url.query and "nofollow" not in a.get("rel",[]):
             links.add(url.path)
     return path,links
 
@@ -54,5 +59,14 @@ while todo:
 ski="/artikkelit/hiihtoloma-espanjassa/"
 for path in ["/","/artikkelit/","/artikkelit/espanja-helmikuussa/","/kohteet/fuengirola/","/artikkelit/malagan-lentokentalta-fuengirolaan/"]:
     assert path in parents[ski],path
+# Pages previously unknown or discovered but not indexed, plus the two new comparisons.
+guides=["hiihtoloma-espanjassa","paasiainen-espanjassa","hotelli-vai-loma-asunto-espanjassa",
+        "espanja-huhtikuussa","espanja-kesakuussa","malaga-vai-fuengirola","benidorm-vai-torrevieja",
+        "alicanten-lentokentalta-keskustaan","alicanten-lentokentalta-benidormiin",
+        "alicanten-lentokentalta-calpiin","malagan-lentokentalta-keskustaan","malagan-lentokentalta-marbellaan"]
+for target in ["/lomaviikon-saa/"]+["/artikkelit/"+slug+"/" for slug in guides]:
+    assert depth.get(target)==1,("missing homepage link",target)
+    assert "/artikkelit/" in parents[target],("missing directory link",target)
+    assert len(parents[target]-{"/","/artikkelit/"})>=3,("few contextual sources",target,parents[target])
 assert set(paths)==set(depth),sorted(set(paths)-set(depth))
 print(json.dumps({p:{"links":len(parents[p]),"depth":depth[p],"lastmod":date} for p,date in paths.items()},indent=2))
