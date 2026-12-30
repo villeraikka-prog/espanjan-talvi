@@ -37,6 +37,12 @@ def page(path):
             links.add(url.path)
     return path,links
 
+if "--legacy" in sys.argv:
+    assert live, "Use --legacy with --live"
+    for path in ["/", "/elinkustannukset/", "/kohteet/alicante/", "/artikkelit/espanja-huhtikuussa/", "/sitemap.xml"]:
+        response=requests.get("https://espanjan-talvi.netlify.app"+path,timeout=25,allow_redirects=False)
+        assert response.status_code in (301,308) and response.headers.get("Location")==base+path,(path,response.status_code,response.headers.get("Location"))
+
 xml=read("/sitemap.xml")
 assert xml==read("/sitemap-google.xml")
 assert "Sitemap: "+base+"/sitemap.xml" in read("/robots.txt").decode()
@@ -68,5 +74,14 @@ for target in ["/lomaviikon-saa/"]+["/artikkelit/"+slug+"/" for slug in guides]:
     assert depth.get(target)==1,("missing homepage link",target)
     assert "/artikkelit/" in parents[target],("missing directory link",target)
     assert len(parents[target]-{"/","/artikkelit/"})>=3,("few contextual sources",target,parents[target])
+# Keep planning routes in the article text even if navigation changes.
+for slug, sources in {
+    "paasiainen-espanjassa": ["/kohteet/alicante/", "/kohteet/murcia/"],
+    "espanja-huhtikuussa": ["/kohteet/fuengirola/"],
+    "hotelli-vai-loma-asunto-espanjassa": ["/kohteet/alicante/", "/artikkelit/fuengirola-vai-torrevieja/"],
+    "autonvuokraus-espanjassa": ["/artikkelit/almeria-vai-almerimar/"],
+}.items():
+    target="/artikkelit/"+slug+"/"
+    assert set(sources)<=parents[target],(target,set(sources)-parents[target])
 assert set(paths)==set(depth),sorted(set(paths)-set(depth))
 print(json.dumps({p:{"links":len(parents[p]),"depth":depth[p],"lastmod":date} for p,date in paths.items()},indent=2))

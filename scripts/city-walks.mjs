@@ -145,7 +145,7 @@ function itinerary(city,walk){
     </div>
     ${city===murcia?`<h3 id="koko-paiva">Koko päivä Murciassa aamusta iltaan</h3>
     <p>Aloita klo 10 kahvilla Plaza del Cardenal Bellugalla. Jos katedraali avautuu klo 10.45, käy siellä ensin ja varaa keskipäivä Real Casinolle. Syö klo 14 Plaza de las Floresilla ja kävele iltapäivällä Malecónin puistoon.</p>
-    <p>Jos jäät illaksi, palaa joelta Plaza de Santo Domingolle jäätelölle. Tarkista ennen illallista viimeinen bussi rannikolle. <a href="#paivaretki-vai-yoksi">Vertaa päiväretken ja yhden yön hintaa</a>.</p>`:""}
+    <p>Jos jäät illaksi, palaa joelta Plaza de Santo Domingolle jäätelölle. Tarkista ennen illallista viimeinen bussi rannikolle. Jos haluat nähdä <a href="/artikkelit/paasiainen-espanjassa/#murcia">pitkäperjantain aamukulkueen</a>, jää kaupunkiin yöksi jo kiirastorstaina. <a href="#paivaretki-vai-yoksi">Vertaa päiväretken ja yhden yön hintaa</a>.</p>`:""}
     ${city===murcia?fromCoast(walk):fromSeville}
   </section>`;
 }

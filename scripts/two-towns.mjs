@@ -55,6 +55,7 @@ export const costs = `<section class="guide-block" id="kulut">
   </div>
   ${plan(false)}
   <h3 id="pari-haut">Tarkista hinnat omille päivillesi</h3>
+  <p>Jos asunnosta peritään kiinteä siivousmaksu, laske, <a href="/artikkelit/hotelli-vai-loma-asunto-espanjassa/#laskuri">monenko yön jälkeen asunto tulee hotellia halvemmaksi</a>.</p>
   <p>Haut avautuvat uuteen välilehteen. Valitse päivät ja matkustajat hakupalvelussa. Voimme saada mainoslinkkien kautta tehdyistä varauksista palkkion.</p>
   <div class="town-deals">${["fuengirola","torrevieja"].map((id,i)=>{
     const hotel=hotelSearch(id,"eo-pair-"+id);

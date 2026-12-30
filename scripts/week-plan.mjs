@@ -100,7 +100,7 @@ const plans = {
     days:[
       ["1–2","Aamu Levantella","Lähde uimaan ennen päivän kuuminta aikaa. Kokeile ensimmäisenä päivänä, miten nopeasti pääset rannalta takaisin huoneeseen lepäämään."],
       ["3–4","Mal Pas vai Poniente?","Käy katsomassa pientä Mal Pasin poukamaa. Jos kaipaat tilaa pitkälle rantakävelylle, jatka Ponienten puolelle. Säästä seuraava ilta vanhankaupungin kujille."],
-      ["5–7","Aamupäivä Alteassa","Ota Benidormista <a href=\"https://www.tramalacant.es/wp-content/themes/metrovalencia/images/planos/plano-zonal-tramalicante.pdf\">L9-juna Alteaan (linjakartta, PDF)</a>. Jos aiot kävellä ylös vanhaankaupunkiin, lähde aikaisin. Palaa seuraavana päivänä suosikkirannallesi ja tarkista lentokenttäbussin lähtöpysäkki."]
+      ["5–7","Aamupäivä Alteassa","Ota Benidormista <a href=\"https://www.tramalacant.es/wp-content/themes/metrovalencia/images/planos/plano-zonal-tramalicante.pdf\">L9-juna Alteaan (linjakartta, PDF)</a>. Lähde aikaisin, jos aiot <a href='/artikkelit/altea/#reitti'>kävellä Altean vanhaankaupunkiin</a>. Palaa seuraavana päivänä suosikkirannallesi ja tarkista lentokenttäbussin lähtöpysäkki."]
     ],
     tip:"Benidormin meriveden keskiarvo on kesäkuussa 21,7 °C. Jos olet lähdössä aivan kuun alussa, vilkaise myös toukokuun lukemaa ennen kuin päätät, tarvitsetko lämmitettyä allasta.",
     route:["alicanten-lentokentalta-benidormiin","Alicanten kentältä Benidormiin"],
