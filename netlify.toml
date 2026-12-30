@@ -1,6 +1,3 @@
-# Only the former mirror redirects. Production is served by Cloudflare.
-[[redirects]]
-  from = "https://espanjan-talvi.netlify.app/*"
-  to = "https://espanjaopas.fi/:splat"
-  status = 301
-  force = true
+# The retired mirror must not serve Cloudflare's public/ files or slash rules.
+[build]
+  publish = "legacy"
