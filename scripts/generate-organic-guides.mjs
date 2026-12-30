@@ -141,7 +141,7 @@ function renderHead({ photo, title, description, route, breadcrumb, type = "arti
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${token}"}'></script>
     <!-- End Cloudflare Web Analytics -->
-  </head>`;
+${canonical.endsWith('/artikkelit/torrevieja-majoitusalueet/')?'    <link rel="stylesheet" href="/assets/location-cost.css"><script type="module" src="/assets/location-cost.mjs"></script>\n':""}  </head>`;
 }
 
 function renderHeader(activeHref) {

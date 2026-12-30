@@ -723,7 +723,7 @@ export const events = {
   "/artikkelit/alicante-ilman-autoa/|Radical Storage|alc_laukut": ["laukkusäilytys","Minne laukut ennen sisäänkirjautumista?"],
   "/artikkelit/alicante-ilman-autoa/|Tiqets|eo_a_alicanteilm_castle": ["nähtävyys","Linnalle omin päin vai oppaan kanssa?"],
   "/artikkelit/torrevieja-majoitusalueet/|Tiqets|eo_a_torreviejam_aqua": ["nähtävyys","Vesipuistopäivä lasten kanssa"],
-  "/artikkelit/torrevieja-majoitusalueet/|Interhome|torrevieja-opas": ["loma-asunto","Vertaile kahta majoitusta osoitteen perusteella"],
+  "/artikkelit/torrevieja-majoitusalueet/|Interhome|torrevieja-opas": ["loma-asunto","Vertaa kahta majoitusta"],
   "/artikkelit/torrevieja-majoitusalueet/|Expedia|h-torrevieja-majoitusalue-torrevieja": ["hotelli","Jos viivyt vain muutaman yön"],
   "/artikkelit/espanja-toukokuussa/|internal|kohde": ["nähtävyys","lomaviikko"],
   "/artikkelit/espanja-toukokuussa/|internal|dyynit": ["päiväretki","lomaviikko"],

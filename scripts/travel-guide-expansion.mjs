@@ -1,3 +1,4 @@
+import { locationCost } from "./location-cost.mjs";
 import { beach } from "./may.mjs";
 import { alc_laukut } from "./travelpayouts-links.mjs";
 import { economyBookingsLink } from "./economybookings-link.mjs";
@@ -108,7 +109,7 @@ export const costaBlancaArticles = [
     destinationId: "torrevieja",
     title: "Missä Torreviejassa kannattaa majoittua?",
     pageTitle: "Missä majoittua Torreviejassa? Viisi aluetta ilman autoa",
-    description: "Keskusta, Playa del Cura, Los Locos, La Mata vai Los Náufragos? Vertaa viittä majoitusaluetta, rantareittejä ja matkaa Torreviejan bussiasemalta.",
+    description: "Playa del Cura vai Los Locos, La Mata vai keskusta? Vertaa viittä aluetta ja laske, paljonko majoitus ja kyydit maksavat Torreviejassa ilman autoa.",
     topic: "Costa Blanca",
     lede: "Ensimmäiselle autottomalle lomalle sopivat keskusta ja Playa del Cura. Los Locos ja La Mata sopivat rantapäiviin. La Matasta kannattaa suunnitella matkat keskustaan etukäteen.",
     quickGuide: {
@@ -125,6 +126,7 @@ export const costaBlancaArticles = [
           <tr><th scope="row"><a href="https://www.google.com/maps/search/?api=1&amp;query=Playa+de+La+Mata%2C+Torrevieja">La Mata</a></th><td>Haluat kävellä pitkällä rannalla ja viettää useimmat päivät lähialueella.</td><td>Oma rantasisäänkäynti ja bussi keskustaan.</td></tr>
         </tbody>
       </table></div>
+      <p><a href="#sijaintikulut">Laske, kummassa majoituksessa säästät kyytien jälkeen</a></p>
       <p><a href="/kohteet/guardamar-del-segura/#torreviejasta">Bussilla Guardamarin dyyneille ja rannalle</a> · <a href="/artikkelit/costa-blanca/#kartta-torrevieja">Avaa Torreviejan kartta</a> · <a href="${guideComparisonHref(9, ["torrevieja", "alicante", "guardamar-del-segura"])}">Vertaa Torreviejaa, Alicantea ja Guardamaria syyskuussa</a></p>`,
     },
     sections: [
@@ -155,6 +157,7 @@ export const costaBlancaArticles = [
           <li>Tee toinen reitti bussiasemalta majoitukseen. Jos tarvitset paikallisbussin, tarkista myös sunnuntai tai myöhäinen paluu.</li>
           <li>Jos viikon ohjelmassa on muutakin kuin ranta, tarkista yksi oikea retki ja paluuvuoro. Käytä sitä majoitusten valintaan.</li>
         </ol>
+        ${locationCost(false)}
         <p>Tarvitsetko osoitteita vertailuun? Rajaa haku omille päivillesi ja katso kartalta, mihin kaupunginosaan kukin kohde osuu. ${renderInterhomeLink("torrevieja", "torrevieja-opas")}.</p>
         <p><a href="/kohteet/torrevieja/">Torreviejan kohdeopas</a> · <a href="/kohteet/torrevieja/#suolajarvi">Suolajärvi ja La Matan luontopolut</a> · <a href="/artikkelit/alicante-ilman-autoa/">Alicante ilman autoa</a> · <a href="/artikkelit/costa-blanca/">Costa Blancan matkaopas</a></p>`,
       },

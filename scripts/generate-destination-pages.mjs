@@ -307,7 +307,7 @@ function renderHead({ title, description, canonical, breadcrumb, image, monthCom
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${analyticsToken}"}'></script>
     <!-- End Cloudflare Web Analytics -->
-  </head>`;
+${canonical.endsWith('/kohteet/fuengirola/')?'    <link rel="stylesheet" href="/assets/location-cost.css"><script type="module" src="/assets/location-cost.mjs"></script>\n':""}  </head>`;
 }
 
 function renderHeader(activeHref = "") {

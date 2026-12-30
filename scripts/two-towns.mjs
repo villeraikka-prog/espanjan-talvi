@@ -42,6 +42,7 @@ const rows = [
 export const costs = `<section class="guide-block" id="kulut">
   <h2>Kumpi tulee halvemmaksi?</h2>
   <p>Hae hinnat samoille päiville ja samalle seurueelle. Katso Los Bolichesissa kävelymatka asemalle ja Playa del Curalla matka linja-autoasemalta ovelle.</p>
+  <p>Jos pohdit kahta osoitetta samassa kaupungissa, vertaa ensin <a href="/kohteet/fuengirola/#sijaintikulut">Fuengirolan asemanseutuja</a> tai <a href="/artikkelit/torrevieja-majoitusalueet/#sijaintikulut">Torreviejan ranta-alueita</a>. Merkitse paikalliset kyydit kohtaan ”Muu liikkuminen” ja kenttämatkat omalle rivilleen.</p>
   <div id="town-bill" hidden>
     <h3>Vertaa kahta tarjousta</h3>
     <p>Anna hinnat euroina koko seurueelle. Lisää esimerkiksi siivous ja sähkö majoituksen lisämaksuihin. Merkitse 0, jos kulua ei ole tai se sisältyy jo hintaan.</p>

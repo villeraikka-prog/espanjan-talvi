@@ -76,6 +76,9 @@ def run(br):
       }
     }""")
     assert '1135,00€' in cost() and '1155,00€' in cost() and '283,75€' in cost() and 'Fuengirola' in verdict(),cost()
+    L('#bill-local-0').fill('35')
+    assert '5,00€edullisempi' in cost(),cost()
+    L('#bill-local-0').fill('0')
     L('#bill-flight-0').fill('420')
     assert 'ovatsamat' in cost(),cost()
     L('#bill-flight-0').fill('-1')
@@ -112,7 +115,10 @@ def run(br):
         p.wait_for_timeout(1350)
         a.tap()
     p.wait_for_timeout(450)
-    assert len(hits)==len(set(hits))==10 and set(hits)<=set(seen),(hits,set(hits)-set(seen))
+    stages=[h.split("|")[-1] for h in hits if "|internal|" in h]
+    assert sorted(stages)==["stage-calculator","stage-preferences","stage-visit"],stages
+    ads_clicked=[h for h in hits if "|internal|" not in h]
+    assert len(ads_clicked)==len(set(ads_clicked))==10 and set(ads_clicked)<=set(seen),(ads_clicked,set(ads_clicked)-set(seen))
     assert not errors,errors
     c.close()
     c,p=context(br,False)

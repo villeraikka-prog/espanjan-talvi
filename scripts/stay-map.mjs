@@ -104,6 +104,6 @@ export function stayMap(id){
  <p class="sm-help">Jokaiselta alueelta on valittu yksi lähtöpaikka. Avaa kävelyreitti ja vaihda lähtöpaikaksi oma osoitteesi. Kadut ja korkeuserot voivat pidentää matkaa.</p>
  <div class="sm-nav"><a class="sm-detail" href="#${anchor}-1">Lue alueesta</a><a href="#stay-pair-title">Vertaa majoitushintoja</a></div>
  </div></div>
- <a class="sm-next" href="${city.next[0]}">${city.next[1]} →</a>
+ <a class="sm-next" href="${city.next[0]}">${city.next[1]} →</a>${id==="torrevieja"?'<a class="sm-next" href="/artikkelit/torrevieja-majoitusalueet/#sijaintikulut">Paljonko bussit ja taksit lisäävät majoituksen hintaan? Laske ero →</a>':""}
  </div>`;
 }

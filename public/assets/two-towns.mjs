@@ -123,6 +123,10 @@ function update(){
     costLines.push("Täytä puuttuvat hinnat tai merkitse 0, jos kulua ei ole.");
   }
   if(full||hasStay&&limit!==null)costLines.push(...reasons);
+  if([6,7,8,9].every(i=>values[i]!==null)){
+    const gap=values[6]+values[8]-values[7]-values[9];
+    if(gap)costLines.push((gap>0?"Fuengirolassa":"Torreviejassa")+" kenttämatkat ja paikalliset kyydit maksavat "+money(Math.abs(gap))+" enemmän. Jos muut kulut ovat samat, eron kuittaa "+money(Math.ceil(Math.abs(gap)/n))+" edullisempi yö majoituksen lisämaksuineen.");
+  }
   show(bill,heading,costLines);
   if(hasPrices){
     const cards=document.createElement("div");
