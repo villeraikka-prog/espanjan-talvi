@@ -550,6 +550,8 @@ export const events = {
   "/kohteet/almerimar/|EconomyBookings|eo_winter_port_car_agp": ["auto","Málaga · AGP"],
   "/kohteet/almerimar/|Kiwitaxi|eo_c_almerimar_mar": ["kenttäkyyti","Kyyti suoraan venesatamaan"],
   "/kohteet/vera/|Expedia|eo-vera": ["hotelli","Hotellit Verassa"],
+  "/kohteet/vera/|Expedia|eo-vera-garrucha": ["hotelli","Garrucha"],
+  "/kohteet/vera/|Expedia|eo-vera-mojacar": ["hotelli","Mojácar"],
   "/kohteet/vera/|Kiwitaxi|eo_c_vera_lei": ["kenttäkyyti","Kyyti vai vuokra-auto Almerían kentältä?"],
   "/kohteet/vera/|EconomyBookings|eo_vera_car_lei": ["auto","Kyyti vai vuokra-auto Almerían kentältä?"],
   "/kohteet/malaga/|Expedia|eo-malaga": ["hotelli","Hotelli vai loma-asunto?"],

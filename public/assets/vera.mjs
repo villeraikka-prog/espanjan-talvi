@@ -86,3 +86,39 @@ else showArea(panels[0].id);
 showTimes();
 window.addEventListener("hashchange",restore);
 window.addEventListener("pageshow",()=>{showTimes();restore()});
+
+const bases=[3,5,6];
+const days=bases.map((_,i)=>el("vc-"+i));
+function compareBases(){
+  const answer=el("vc-answer");
+  const counts=days.map(field=>Number(field.value));
+  if(!counts.some(Boolean)){
+    answer.textContent="Valitse vähintään yksi retki- tai lomapäivä.";
+    return;
+  }
+  const totals=bases.map(base=>bases.reduce((sum,target,i)=>{
+    if(base===target)return sum;
+    const [out,back]=ride(base,target);
+    return sum+counts[i]*(out+back);
+  },0));
+  const shortest=Math.min(...totals);
+  answer.replaceChildren();
+  bases.forEach((base,i)=>{
+    const row=document.createElement("div");
+    const time=document.createElement("strong");
+    const mins=totals[i];
+    time.textContent=mins>=60?Math.floor(mins/60)+" h"+(mins%60?" "+mins%60+" min":""):mins+" min";
+    row.append(stops[base][0],time);
+    if(mins===shortest){
+      row.className="vc-best";
+      const label=document.createElement("small");
+      label.textContent="Vähiten bussissa";
+      row.append(label);
+    }
+    answer.append(row);
+  });
+}
+days.forEach(field=>field.addEventListener("change",compareBases));
+window.addEventListener("pageshow",compareBases);
+compareBases();
+el("vc-tool").hidden=false;

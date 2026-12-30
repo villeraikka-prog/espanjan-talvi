@@ -42,7 +42,9 @@ def test(br,base,width,js=True):
             p.wait_for_timeout(145)
             p.screenshot(path=f"{snap}-{width}-{label}.png")
     size()
-    assert L("main a[rel~=sponsored]").count()==len(expected)==3
+    assert L("main a[rel~=sponsored]").count()==len(expected)==5
+    assert L(".vc-stays article").count()==3
+    assert L(".vc-stays a[rel~=sponsored]").count()==2
     assert L(".vera-beaches>li").count()==4
     L(".profile-actions a[href='#majoitusalueet']").click()
     L("#vera-map img").evaluate("e=>e.decode()")
@@ -64,6 +66,26 @@ def test(br,base,width,js=True):
         return box.left>=0 && box.right<=innerWidth && tabs.right<=innerWidth && pins.length===4 && pins.every((b,i)=>b.height>=44 && b.left>=box.left-1 && b.right<=box.right+1 &&
             !pins.some((a,j)=>j<i && a.bottom>b.top && a.top<b.bottom && a.right>b.left && a.left<b.right));
     }"""),(width,"touch targets clipped or overlapping")
+    L('.profile-actions a[href="#vera-vertailu"]').click()
+    shot("#vera-vertailu","coast")
+    shot(".vc-plan","plan")
+    assert L("#vc-answer strong").all_text_contents()==["2 h 20 min","1 h 30 min","2 h 10 min"]
+    assert L("#vc-answer .vc-best").count()==1
+    assert p.evaluate("""() => {
+        const inputs=[0,1,2].map(n=>document.getElementById("vc-"+n));
+        for(let a=0;a<8;a++)for(let b=0;b<8;b++)for(let c=0;c<8;c++){
+          inputs.forEach((f,i)=>f.value=[a,b,c][i]);
+          inputs[0].dispatchEvent(new Event('change'));
+          const sums=[25*b+45*c,25*a+20*c,45*a+20*b];
+          const best=Array.from(document.querySelectorAll('#vc-answer .vc-best'));
+          if(!a&&!b&&!c){if(best.length)return false;continue}
+          const actual=Array.from(document.querySelectorAll('#vc-answer strong')).map(n=>n.textContent);
+          if(actual.length!==3||sums.some((t,i)=>actual[i]!==[t>=60?Math.floor(t/60)+' h':'',t%60||!t?(t%60)+' min':''].filter(Boolean).join(' ')))return false;
+          if(best.length!==sums.filter(t=>t===Math.min(...sums)).length)return false;
+        }
+        return true;
+    }""")
+    size()
     L(".vera-pick a[href='#alue-3']").click()
     L("#alue-3").wait_for()
     assert "Puerto Rey" in L("#vera-locate").inner_text()

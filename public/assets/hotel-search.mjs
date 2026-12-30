@@ -106,6 +106,8 @@ const paired = new Map([
   ["benidorm", ["181363", "Benidorm", "Benidormin"]],
   ["calp", ["6034540", "Calpe", "Calpen"]],
   ["denia", ["6023993", "Dénia", "Dénian"]],
+  ["garrucha", ["6133357", "Garrucha, Andalusia", "Garruchan"]],
+  ["mojacar", ["182349", "Mojácar, Andalusia", "Mojácarin"]],
   ["fuengirola", ["5775", "Fuengirola", "Fuengirolan"]],
   ["guardamar-del-segura", ["6048974", "Guardamar del Segura", "Guardamar del Seguran"]],
   ["javea-xabia", ["55335", "Jávea", "Jávean"]],

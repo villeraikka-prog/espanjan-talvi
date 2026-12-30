@@ -63,6 +63,6 @@ export const roquetas = {
       <a href="https://siu.ctal.es/es/horarios_lineas_tabla.php?linea=19">M-330:n aikataulu molempiin suuntiin ↗</a> · <a href="/artikkelit/costa-de-almeria-ilman-autoa/#kartta-roquetas-de-mar">Urba ja Playa Serena kartalla</a>
       <p class="small-note">Pysäkit ja reittitiedot tarkistettu 16.12.2026. Valitse aikataulusta oma matkapäiväsi.</p>
     </div>
-    <p>Vertaa <a href="/artikkelit/espanja-toukokuussa/#ranta-ja-merivesi">toukokuun uintikelejä</a> tai katso, miten <a href="/kohteet/vera/#majoitusalueet">Veran ranta ja keskusta</a> eroavat toisistaan. Pidempää lomaa varten voit <a href="/budjetti/?kohde=roquetas-de-mar#budget-form">laskea kuukausibudjetin Roquetas de Marissa</a>.</p>
+    <p>Vertaa <a href="/artikkelit/espanja-toukokuussa/#ranta-ja-merivesi">toukokuun uintikelejä</a> tai katso, miten <a href="/kohteet/vera/#majoitusalueet">Veran ranta ja keskusta</a> eroavat toisistaan. Jos haluat tutustua myös itärannikkoon, <a href="/kohteet/vera/#vera-vertailu">vertaa Vera Playaa, Garruchaa ja Mojácarin rantaa</a>. Pidempää lomaa varten voit <a href="/budjetti/?kohde=roquetas-de-mar#budget-form">laskea kuukausibudjetin Roquetas de Marissa</a>.</p>
   </section>`,
 };

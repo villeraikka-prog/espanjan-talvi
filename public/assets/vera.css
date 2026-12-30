@@ -109,3 +109,33 @@
   .vera-pick dl {grid-template-columns:1fr;gap:.8rem}
   .vera-pick dl>div {border-top:1px solid #ffffff40;padding-top:.7rem}
 }
+
+#vera-vertailu,#vera-retket{scroll-margin-top:8rem}
+.vc-stays,.vc-plan fieldset,#vc-answer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.vc-stays article{background:#fffcf6;border:1px solid #d5dfd9;border-radius:1rem;padding:clamp(1rem,2vw,1.5rem);display:flex;flex-direction:column;align-items:flex-start;gap:.65rem}
+.vc-stays article h3,.vc-plan h3{margin:0;font:500 1.65rem/1.2 Georgia,serif}
+.vc-stays article p{margin:0 0 auto;line-height:1.55}
+.vc-stays article a{display:flex;align-items:center;min-height:44px}
+.vc-stays a.vc-hotel{align-self:stretch;flex-direction:column;justify-content:center;align-items:flex-start;background:#dff0e9;padding:.8rem;border-radius:.65rem;color:#124c45;font-weight:650;line-height:1.35;min-height:78px}
+.vc-hotel span{font-size:.85rem;font-weight:500}
+.vc-plan{padding:clamp(1rem,3vw,2rem);background:#143f3c;color:white;border-radius:1rem;margin:1.5rem 0}
+#vera-vertailu .vc-plan :is(h3,p,a,legend,label){color:white}
+.vc-plan fieldset{margin:0;border:0;padding:0;min-width:0}
+.vc-plan legend{font-weight:650;margin-bottom:.75rem}
+.vc-plan label{display:grid;align-content:end;gap:.35rem}
+.vc-plan select{font:inherit;font-size:1rem;color:#143f3c;background:white;border-radius:.55rem;border:1px solid #abc9bb;min-height:46px;padding:.5rem;width:100%}
+#vc-answer{margin:1rem 0;line-height:1.45}
+#vc-answer:not(:has(>div)){display:block}
+#vc-answer>div{background:#ffffff12;border-radius:.75rem;padding:.85rem;display:grid;gap:.28rem}
+#vc-answer strong{font:500 1.65rem/1.15 Georgia,serif;color:inherit}
+#vc-answer .vc-best{background:#ffe5b6;color:#143f3c}
+.vera-air{margin:1rem 0;padding:.85rem 1rem;background:#edf5f1;border-radius:.85rem}
+.vera-air summary{cursor:pointer;min-height:44px;font-weight:650;padding:.55rem 0}
+@media(max-width:850px){
+.vc-stays,.vc-plan fieldset,#vc-answer{grid-template-columns:minmax(0,1fr);gap:.65rem}
+.vc-plan label{grid-template-columns:1fr 5rem;align-items:center}
+#vc-answer>div{grid-template-columns:1fr auto;align-items:center}
+#vc-answer small{grid-column:1/-1}
+#vc-answer strong{font-size:1.25rem}
+.vc-stays a.vc-hotel{min-height:48px}
+}

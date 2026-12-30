@@ -83,7 +83,7 @@ const localShortcuts = {
   almeria: ["lentokentat","Kentältä perille"], almerimar: ["lentokentat","Kentältä perille"],
   murcia:["paivaretki-vai-yoksi","Päiväretki vai yöksi?"],
   cadiz:["paivaretki-vai-yoksi","Päiväretki vai yöksi?"],
-  vera: ["rantabussi","Bussimatkat"],
+  vera: ["vera-vertailu","Garrucha ja Mojácar"],
   "javea-xabia": ["lentokentalta","Kentältä perille"],
   cartagena: ["cartagena-paivassa", "Paluu laivalle"],
   alicante: ["majoitusalueet", "Alueet kartalla"],
