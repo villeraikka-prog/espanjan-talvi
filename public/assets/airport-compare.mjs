@@ -112,9 +112,9 @@ function loadRoute() {
   el("guide").textContent="Pysäkit, liput ja paluumatka →";
   el("schedule").href=url;
   for(const card of form.querySelectorAll("[data-ride]")) card.hidden=card.dataset.ride!==id;
-  for(const key of ["taxi","ride","car",...backInputs,"depart","runtime","walk"]) el(key).value="";
+  for(const key of ["taxi","ride","car",...backInputs,"depart","later","runtime","walk"]) el(key).value="";
   el("last").value=el("back-last").value="0";
-  el("next").checked=false;
+  el("next").checked=el("tomorrow").checked=false;
   refreshClock();
   calculate();
 }

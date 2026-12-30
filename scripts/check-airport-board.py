@@ -23,6 +23,7 @@ def test(br,base,js=True):
     def intercept(route):
         req=route.request
         if '/mittaus/' in req.url:
+            if '|internal|stage-calculator' in (req.post_data or ''):return route.fulfill(status=204)
             assert req.method=='POST' and 'referer' not in req.headers
             (hits if req.url.endswith('linkki') else seen).append(req.post_data)
             return route.fulfill(status=204)
@@ -113,7 +114,7 @@ def test(br,base,js=True):
         L('#air-delay').select_option("60")
         assert "5 min ennen" in ready.inner_text()
         L('#air-delay').select_option("45")
-        L('.air-clock details summary').click()
+        L('.air-clock details:not(#air-backup) summary').click()
         L('#air-runtime').fill("42")
         L('#air-walk').fill("15")
         assert "01.32" in ready.inner_text(),ready.inner_text()

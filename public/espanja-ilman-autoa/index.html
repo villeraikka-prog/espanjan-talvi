@@ -20,7 +20,7 @@
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3417bf6e12fa4f4cb95039eddd2e5af8"}'></script>
     <!-- End Cloudflare Web Analytics -->
-<!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/espanja-ilman-autoa/#webpage","url":"https://espanjaopas.fi/espanja-ilman-autoa/","name":"Espanja ilman autoa – 24 kohdetta ja viikon hintavertailu","inLanguage":"fi","dateModified":"2026-12-27","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
+<!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/espanja-ilman-autoa/#webpage","url":"https://espanjaopas.fi/espanja-ilman-autoa/","name":"Espanja ilman autoa – 24 kohdetta ja viikon hintavertailu","inLanguage":"fi","dateModified":"2026-12-30","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
 </head>
 <body class="car-free">
     <a class="skip-link" href="#sisalto">Siirry sisältöön</a><header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio"><a href="/">Vertaa</a><a href="/kohteet/">Kohteet</a><a href="/artikkelit/" aria-current="page">Oppaat</a><a href="/vuokraus/">Vuokraus</a><a href="/budjetti/">Laske budjetti</a><a href="/elinkustannukset/">Vertaa hintoja</a><a href="/palvelut-ja-linkit/">Palvelut ja linkit</a></nav></header>
@@ -317,7 +317,7 @@
           <div class="air-row"><label for="air-back-taxi">Taksi paluu (€)<input type="text" inputmode="decimal" id="air-back-taxi" value="" placeholder="Anna hinta" maxlength="9"></label><label for="air-back-ride">Ennakkokyyti paluu (€)<input type="text" inputmode="decimal" id="air-back-ride" value="" placeholder="Anna hinta" maxlength="9"></label><label for="air-back-car">Vuokra-auto paluu (€)<input type="text" inputmode="decimal" id="air-back-car" value="" placeholder="Anna hinta" maxlength="9"></label></div>
         </div>
         <details><summary>Ehdinkö viimeiseen vuoroon?</summary><div class="air-timing">
-    <p>Katso lähtö oman matkapäiväsi aikataulusta. Käytä Espanjan paikallista aikaa. Laskuri ei seuraa vuoroja eikä lentojen viiveitä.</p>
+    <p>Katso lähtö oman matkapäiväsi aikataulusta. Käytä lentoaseman paikallista aikaa. Laskuri ei seuraa vuoroja eikä lentojen viiveitä.</p>
     <a id="air-schedule"  target="_blank" rel="noopener">Avaa liikennöitsijän aikataulu ↗</a>
     <div class="air-clock" hidden>
       <div class="air-row">
@@ -334,6 +334,17 @@
         </div>
       </details>
       <p role="status" aria-atomic="true" id="air-ready"></p>
+      <details id="air-backup">
+        <summary>Entä jos lento myöhästyy 30 tai 60 minuuttia?</summary>
+        <p>Lisää seuraava lähtö samalta pysäkiltä tai asemalta. Jos se on vasta keskiyön jälkeen, valitse seuraava päivä.</p>
+        <label for="air-later">Varavuoron lähtö<input type="time" id="air-later" aria-describedby="air-hint"></label>
+        <label for="air-tomorrow" class="air-check"><input id="air-tomorrow" type="checkbox"> Varavuoro lähtee seuraavana päivänä (+1)</label>
+        <table id="air-cases" hidden><caption>Aikaa jäljellä pysäkillä tai asemalla</caption>
+        <thead><tr><th scope="col">Lento</th><th id="air-target" scope="col">Vuoro</th><th id="air-other" scope="col">Varavuoro</th></tr></thead>
+        <tbody><tr><th scope="row">Ajallaan</th><td></td><td></td></tr><tr><th scope="row">+30 min</th><td></td><td></td></tr><tr><th scope="row">+60 min</th><td></td><td></td></tr></tbody></table>
+        <p id="air-hint" role="status"></p><p class="air-help">Alle 15 minuutin vaihto on tiukka. Merkintä +1 tarkoittaa seuraavaa päivää. Arvio olettaa, että matka koneesta pysäkille kestää kaikissa tilanteissa yhtä kauan.</p>
+        <a href="#air-quotes">Lisää taksin tai kyydin hinta</a>
+      </details>
     </div>
   </div></details>
       </div>
@@ -360,7 +371,7 @@
 </section>
 <script type="module" src="/assets/airport-compare.mjs"></script>
 </main><!-- editorial:start --><aside class="editor-note" aria-label="Sivun tiedot">
-      <span>Espanjaopas · Sisältö päivitetty <time datetime="2026-12-27">27.12.2026</time></span>
+      <span>Espanjaopas · Sisältö päivitetty <time datetime="2026-12-30">30.12.2026</time></span>
       <a href="/toimitusperiaatteet/#lahteet">Lähteet ja toimitusperiaatteet</a>
       <a href="mailto:nettisaitit@gmail.com?subject=Korjausehdotus%20%C2%B7%20Espanja%20ilman%20autoa%20%E2%80%93%2024%20kohdetta%20ja%20viikon%20hintavertailu&amp;body=Sivu%20https%3A%2F%2Fespanjaopas.fi%2Fespanja-ilman-autoa%2F%0A%0AKorjattava%20kohta%20ja%20mahdollinen%20l%C3%A4hde%0A">Ilmoita virheestä</a>
     </aside><!-- editorial:end -->

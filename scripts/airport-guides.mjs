@@ -1,3 +1,4 @@
+import {airportPocket} from "./airport-pocket.mjs";
 import { pricePlan } from "./ride-plan.mjs";
 import { routes } from "../public/assets/airport-routes.mjs";
 import { compareLink } from "./airport-panel.mjs";
@@ -16,7 +17,7 @@ const guide = (id,title,ending,description,lede,brief,sections) => {
   return { slug,title,pageTitle:title+" – "+ending,description,lede,
     topic:port==="ALC"?"Alicante–Elche (ALC)":"Málaga–Costa del Sol (AGP)",
     jumps:[["lahto","Lähtö ja liput"],["perilla","Pysäkin valinta"],["kyyti","Taksi ja ennakkokyyti"],["paluu","Paluu kentälle"]],
-    quickGuide:{id:"reitti-lyhyesti",heading:brief[0],html:`<p>${brief[1]}</p>${compareLink(id)}`},
+    quickGuide:{id:"reitti-lyhyesti",heading:brief[0],html:`<p>${brief[1]}</p>${airportPocket(id)}${compareLink(id)}`},
     sections:sections.map(([heading,html],index)=>({
       id:["lahto","perilla","kyyti","paluu"][index],heading,
       html:html+(index===2 ? pricePlan(id)+airportRides[id] : "")

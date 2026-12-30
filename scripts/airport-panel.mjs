@@ -28,7 +28,7 @@ export const doorRoute = slug => doorRoutes.find(id=>routes[id][2]===slug);
 function timing(id) {
   const schedule = id ? routes[id][6].replaceAll("&","&amp;") : "";
   return `<div class="air-timing">
-    <p>Katso lähtö oman matkapäiväsi aikataulusta. Käytä Espanjan paikallista aikaa. Laskuri ei seuraa vuoroja eikä lentojen viiveitä.</p>
+    <p>Katso lähtö oman matkapäiväsi aikataulusta. Käytä lentoaseman paikallista aikaa. Laskuri ei seuraa vuoroja eikä lentojen viiveitä.</p>
     <a id="air-schedule" ${schedule ? `href="${schedule}"` : ""} target="_blank" rel="noopener">Avaa liikennöitsijän aikataulu ↗</a>
     <div class="air-clock" hidden>
       <div class="air-row">
@@ -45,15 +45,36 @@ function timing(id) {
         </div>
       </details>
       <p role="status" aria-atomic="true" id="air-ready"></p>
+      <details id="air-backup">
+        <summary>Entä jos lento myöhästyy 30 tai 60 minuuttia?</summary>
+        <p>Lisää seuraava lähtö samalta pysäkiltä tai asemalta. Jos se on vasta keskiyön jälkeen, valitse seuraava päivä.</p>
+        <label for="air-later">Varavuoron lähtö<input type="time" id="air-later" aria-describedby="air-hint"></label>
+        <label for="air-tomorrow" class="air-check"><input id="air-tomorrow" type="checkbox"> Varavuoro lähtee seuraavana päivänä (+1)</label>
+        <table id="air-cases" hidden><caption>Aikaa jäljellä pysäkillä tai asemalla</caption>
+        <thead><tr><th scope="col">Lento</th><th id="air-target" scope="col">Vuoro</th><th id="air-other" scope="col">Varavuoro</th></tr></thead>
+        <tbody>${["Ajallaan","+30 min","+60 min"].map(t=>`<tr><th scope="row">${t}</th><td></td><td></td></tr>`).join("")}</tbody></table>
+        <p id="air-hint" role="status"></p><p class="air-help">Alle 15 minuutin vaihto on tiukka. Merkintä +1 tarkoittaa seuraavaa päivää. Arvio olettaa, että matka koneesta pysäkille kestää kaikissa tilanteissa yhtä kauan.</p>
+        <a href="${!id?"#air-quotes":id==="fuengirola"?"#suora-kyyti":id==="torrevieja"?"#area-rides":"#kyyti"}">${id?"Vertaa ennakkokyydin hintaa":"Lisää taksin tai kyydin hinta"}</a>
+      </details>
     </div>
   </div>`;
 }
 
+const travelTip = {
+  benidorm:'Jos valitset vielä lomakohdetta, <a href="/artikkelit/benidorm-vai-torrevieja/">vertaa Benidormin ja Torreviejan hintoja kenttämatkoineen</a>.',
+  calp:'Jos vaihdat bussia, tarkista myös <a href="/artikkelit/alicanten-lentokentalta-benidormiin/#perilla">Benidormin pysäkit</a>. Varmista lipusta, lähteekö jatkovuoro samalta pysäkiltä.',
+  alicante:'Jos vaihdat bussiin keskustassa, tarkista ensin, pääsetkö <a href="/artikkelit/costa-blanca/">Costa Blancan kohteeseesi</a> suoraan kentältä.',
+  malaga:'Jos jatkat Fuengirolaan, <a href="/artikkelit/malagan-lentokentalta-fuengirolaan/#jaamispaikka">valitse asema läheltä majoitustasi</a>. Keskustan kautta ei tarvitse kiertää.',
+  marbella:'Jos bussi on jo lähtenyt, vertaa suoraa kyytiä ja yöpymistä <a href="/artikkelit/malagan-lentokentalta-keskustaan/">Málagan keskustassa</a>.',
+  fuengirola:'Jos otat kentältä taksin ja palaat junalla, laske <a href="/espanja-ilman-autoa/?reitti=fuengirola#kuljetusvertailu">meno- ja paluumatkan hinnat</a> erikseen.',
+  torrevieja:'Jos tarvitset taksin myös bussiasemalta, <a href="/artikkelit/torrevieja-majoitusalueet/">vertaa majoitusalueiden sijainteja</a> ennen varausta.'
+};
 export function doorSection(id) {
   const [,tip,href,label]=stops[id];
   return {id:"ehdinko",heading:id==="malaga"?"Ehdinkö viimeiseen junaan keskustaan?":id==="alicante"?"Kuinka paljon aikaa jää C6-bussille?":id==="fuengirola"?"Ehdinkö viimeiseen C1-junaan?":"Ehdinkö viimeiseen bussiin "+labels[id]+"?",
     html:`<p>${tip} <a href="${href}">${label}</a>.</p>${timing(id)}<p class="mile-alert" hidden id="connection-action"><span></span> <a href="${id==="fuengirola"?"#suora-kyyti":id==="torrevieja"?"#area-rides":"#kyyti"}">Tarkista suora kyyti</a></p>
     <p>Jos saavut viimeisen vuoron jälkeen, sovi avainten noudosta etukäteen. Kysy kuljettajalta, kuinka pitkään hän odottaa lennon viivästyessä ja mitä lisäaika maksaa.</p>
+    <p>${travelTip[id]}</p>
     ${id==="torrevieja" ? '<a href="#kuljetuslaskuri">Laske hinta perille asti →</a>' : ["benidorm","fuengirola","calp"].includes(id) ? '<a href="#kyytihinta">Vertaa hintoja majoituksen ovelle asti →</a>' : '<a href="#kyyti">Vertaa taksia ja ennakkokyytiä →</a>'}`};
 }
 export function insertDoorSection(sections,id) {

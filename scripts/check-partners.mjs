@@ -59,7 +59,7 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
     stage("preferences","Aluetoive valittu");
     stage("prices","Siirtymä majoitushakuihin");
   }
-  if(/id="(?:ja-form|pair-tool|stay-form|loma-app)"/.test(html))stage("calculator","Laskuria muokattu");
+  if(/id="(?:ja-form|pair-tool|stay-form|loma-app|air-backup|air-time)"/.test(html))stage("calculator","Laskuria muokattu");
   for(const [tag] of placements.matchAll(/<a\b[^>]+>/gi)){
     if(/https:\/\/(?:tp\.media|tc\.tradetracker\.net|addrevenue\.io|www\.(?:jdoqocy|dpbolvw|tkqlhce|kqzyfj|anrdoezrs)\.(?:com|net))\//i.test(tag))
       assert.match(tag,/\brel="(?:[^"]*\s)?sponsored(?:\s[^"]*)?"/,page);

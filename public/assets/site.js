@@ -77,7 +77,7 @@ document.addEventListener("change",event=>{
   if(event.target.matches('.fit-goals input:checked'))guideAction(event,"preferences");
 });
 document.addEventListener("input",event=>{
-  if(event.target.matches('#ja-form input,#ja-form select,#javea-menopaluu input,#javea-menopaluu select,#pair-tool input,#pair-tool select,#stay-form input,#loma-app input,#loma-app select') && event.target.value!=="")guideAction(event,"calculator");
+  if(event.target.matches('.air-clock input,.air-clock select,#ride-form input,#ride-form select,#fare-inputs input,#fare-inputs select,#ja-form input,#ja-form select,#javea-menopaluu input,#javea-menopaluu select,#pair-tool input,#pair-tool select,#stay-form input,#loma-app input,#loma-app select') && event.target.value!=="")guideAction(event,"calculator");
 });
 function sendCount(endpoint,key,headers={}) {
   fetch(endpoint, {

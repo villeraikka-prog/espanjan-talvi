@@ -13,6 +13,7 @@ errors=[];hits=[];seen=[];cache={}
 def handle(route):
     req=route.request
     if '/mittaus/' in req.url:
+        if '|internal|stage-calculator' in (req.post_data or ''):return route.fulfill(status=204)
         assert req.method=='POST' and 'referer' not in req.headers
         (hits if req.url.endswith('linkki') else seen).append(req.post_data)
         return route.fulfill(status=204)

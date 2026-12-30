@@ -94,3 +94,27 @@ label.ride-check input { flex:none; width:20px; height:20px; margin:0; accent-co
 .flight-plan .ride-answer.tight,#connection-action:not([hidden]) {background:#fff1d7;color:#583819;border-left:4px solid #aa631e;padding:1rem;border-radius:.6rem}
 .flight-plan .ride-grid input {width:100%;box-sizing:border-box;min-width:0}
 #flight-options a,#connection-action a {display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+
+.ap-pocket{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;align-items:center;margin:1rem 0;padding:clamp(.85rem,2vw,1.35rem);border-radius:1rem;color:#153e39;background:#eff6f2;border:1px solid #c5dbd1;overflow-wrap:anywhere}
+.ap-pocket .ap-line{display:block;font:500 clamp(1.45rem,3vw,2rem)/1.14 Georgia,serif;color:#104c46}
+.ap-pocket p{line-height:1.48;margin:.55rem 0}
+.ap-pocket nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.ap-pocket nav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:.65rem .5rem;line-height:1.28;font-size:.98rem;font-weight:650;border-radius:.72rem;border:1px solid #9abad0;background:#fff;color:#154e48;text-underline-offset:.18em}
+.ap-pocket nav a:first-child{grid-column:1/-1;background:#125a51;color:white;border-color:#125a51}
+.ap-pocket nav a:hover{background:#d7eae3;color:#123e39}
+.ap-pocket summary,.ap-more>summary{cursor:pointer;min-height:44px;padding:.7rem 0;font-weight:650;color:#10584e}
+.ap-pocket details p{font-size:.98rem}
+.ap-pocket :focus-visible,.ap-more>summary:focus-visible{outline:3px solid #b25825;outline-offset:3px}
+#air-backup, #air-quotes, #area-rides, #suora-kyyti {scroll-margin-top:6rem}
+#air-backup [hidden]{display:none!important}
+#air-backup label[for=air-later]{max-width:16rem}
+#air-backup #air-later[aria-invalid=true]{border:2px solid #963a24}
+#air-backup #air-cases{width:100%;min-width:0;max-width:36rem;display:table;table-layout:fixed;border-collapse:separate;border-spacing:3px;margin:1rem 0}
+#air-cases caption{text-align:left;font-weight:650;margin-bottom:.6rem}
+#air-cases :is(th,td){text-align:center;vertical-align:middle;border:0;padding:.58rem .14rem;border-radius:.42rem;font:600 .94rem/1.35 system-ui;white-space:normal;color:#143e37;background:#fff}
+#air-cases [data-state=open]{background:#d1eada}
+#air-cases [data-state=tight]{color:#684010;background:#ffedc9}
+#air-cases [data-state=miss]{color:#732a15;background:#f8ddd6}
+#air-hint{font-weight:650}
+@media(max-width:800px){.ap-pocket{grid-template-columns:1fr;gap:.45rem}.ap-pocket nav a{font-size:.94rem}}
+@media(max-width:400px){#air-cases :is(th,td){font-size:.84rem}.ap-pocket nav a{padding:.55rem .24rem;font-size:.9rem}}

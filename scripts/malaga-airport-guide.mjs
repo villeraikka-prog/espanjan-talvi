@@ -1,8 +1,9 @@
+import {airportPocket} from "./airport-pocket.mjs";
 import { railMap } from "./last-mile.mjs";
 import { pricePlan } from "./ride-plan.mjs";
 const schedule = "https://horarioscercanias.renfe.com/";
 const routeMap = "https://www.renfe.com/es/es/cercanias/cercanias-malaga/mapas";
-const fares = "https://www.renfe.com/es/en/cercanias/cercanias-malaga/tarifas/billetes";
+const fares = "https://www.renfe.com/es/en/suburban/cercanias-malaga/tarifas/billetes";
 const airport = "https://www.aena.es/en/malaga-costa-del-sol/getting-there/trains.html";
 const taxi = "https://www.aena.es/en/malaga-costa-del-sol/getting-there/taxi.html";
 
@@ -10,18 +11,15 @@ import { agp_c1_ilta, fueAirportReturn } from "./travelpayouts-links.mjs";
 export const malagaAirportGuide = {
   slug: "malagan-lentokentalta-fuengirolaan",
   title: "Málagan lentokentältä Fuengirolaan",
-  pageTitle: "Málagan lentokentältä Fuengirolaan – C1-junan hinta ja asemat",
-  description: "C1-juna kulkee Málagan kentältä Fuengirolaan noin 34 minuutissa. Kertalippu maksaa arviolta 2,05–2,70 €. Valitse asema kartalta ja vertaa kyydin hintaa.",
+  pageTitle: "Málagan lentokentältä Fuengirolaan – C1-juna ja aikataulu",
+  description: "C1-junalla Málagan lentoasemalta Fuengirolaan noin 34 minuutissa. Katso lipun hinta, Renfen aikataulu ja oikea asema. Ehditkö viimeiseen junaan?",
   topic: "Saapuminen · Málaga–Costa del Sol (AGP)",
-  lede: "Ota Málagan lentokentältä C1-juna kohti Fuengirolaa. Matka pääteasemalle kestää noin 34 minuuttia. Kertalippu maksaa arviolta 2,70 € keskustaan ja Los Bolichesiin tai 2,05 € Torreblancaan ja Carvajaliin.",
+  lede: "Ota Málagan lentokentältä C1-juna kohti Fuengirolaa. Matka pääteasemalle kestää noin 34 minuuttia. Kertalippu maksaa arviolta 2,70 € Fuengirolan keskustaan ja Los Bolichesiin tai 2,05 € Torreblancaan ja Carvajaliin.",
   jumps: [["asemalle", "Näin löydät junalle"], ["liput", "Liput ja aikataulu"], ["jaamispaikka", "Valitse asema"], ["myohaan", "Myöhäinen saapuminen"], ["paluu", "Paluu kentälle"]],
   quickGuide: {
     id: "reitti-lyhyesti",
-    heading: "Oikea juna yhdellä silmäyksellä",
-    html: `<ol><li><strong>Lähtö</strong> · <a href="#asemalle">Seuraa junaopasteita Aeropuerto-asemalle</a>.</li>
-    <li><strong>Suunta</strong> · C1 · Fuengirola. Vastakkaiseen suuntaan kulkeva juna vie <a href="/artikkelit/malagan-lentokentalta-keskustaan/">Málagan keskustaan</a>.</li>
-    <li><strong>Saapuminen</strong> · <a href="#jaamispaikka">Valitse asema kartalta</a> ja <a href="#kyytihinta">laske matkan hinta koko seurueelle</a>.</li></ol>
-    <p><a class="profile-link" href="${schedule}">Tarkista vuorot Renfeltä</a></p>`,
+    heading: "Mistä C1-juna lähtee ja missä jään pois?",
+    html: airportPocket("fuengirola")+`<p>Jos näytöllä lukee <a href="/artikkelit/malagan-lentokentalta-keskustaan/">Málaga Centro Alameda</a>, juna on menossa vastakkaiseen suuntaan. <a href="#asemalle">Näin löydät laiturille</a>.</p>`,
   },
   sections: [
     {
@@ -34,7 +32,8 @@ export const malagaAirportGuide = {
       id: "liput",
       heading: "Näin ostat lipun ja tarkistat aikataulun",
       html: `<p>Avaa <a href="${schedule}">Renfen Cercanías-aikatauluhaku</a>. Valitse alueeksi Málaga, lähtöasemaksi <strong>Aeropuerto</strong> ja määränpääksi oma asemasi. Tarkista vuoro matkapäivälle, etenkin jos saavut illalla tai pyhäpäivänä.</p>
-      <p>Kertalipun saa Renfen mukaan aseman lippuautomaatista tai lipunmyynnistä. <a href="${fares}">Renfen hinnastossa</a> Málagan lähijunien kertalippu maksaa vyöhykkeistä riippuen 1,80–3,60 €. Haarukka kattaa koko verkon. Tarkista oman matkan hinta automaatilta. Renfe tarjoaa myös <a href="https://www.renfe.com/es/es/promociones/pago-sin-contacto-malaga">lähimaksun Cronos-lukijalla</a>.</p>`,
+      <p>Kertalipun saa Renfen mukaan aseman lippuautomaatista tai lipunmyynnistä. <a href="${fares}">Renfen hinnastossa</a> Málagan lähijunien kertalippu maksaa vyöhykkeistä riippuen 1,80–3,60 €. Haarukka kattaa koko verkon. Tarkista oman matkan hinta automaatilta.</p>
+      <p><strong>Maksatko lähimaksulla?</strong> Näytä samaa korttia tai puhelinta Cronos-lukijalle sekä lähtöasemalla että perillä. Jos jätät matkan lopuksi leimaamatta, <a href="${fares}">Renfe voi veloittaa kaikkien vyöhykkeiden hinnan</a>.</p>`,
     },
     {
       id: "jaamispaikka",

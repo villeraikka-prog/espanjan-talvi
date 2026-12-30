@@ -1,3 +1,4 @@
+import {airportPocket} from "./airport-pocket.mjs";
 import { bagRequest } from "./last-mile.mjs";
 import { party, luggage } from "./ride-plan.mjs";
 import { directions, rides, returnPlan } from "./transfer-areas.mjs";
@@ -10,7 +11,7 @@ function result(key,label) {
 export const transferGuide = {
   id: "kuljetuslaskuri",
   heading: "Bussi vai taksi? Laske hinta ovelle asti",
-  html: `${directions}
+  html: `${airportPocket("torrevieja")}${directions}
     <div id="fare-inputs" hidden>
       <h3 id="fare-area"></h3>
       ${party("fare")}

@@ -1,3 +1,4 @@
+import {updateBackup} from "./airport-backup.mjs";
 import {mountMargin} from "./flight-margin.mjs";
 import "./ride-plan.mjs";
 import { connection, transferMargin } from "./airport-routes.mjs";
@@ -6,6 +7,7 @@ const field=id=>document.getElementById("air-"+id);
 export function refreshClock() {
   field("ready").textContent=connection(field("time").value,Number(field("delay").value),field("depart").value,
     field("next").checked,field("runtime").value.trim(),field("walk").value.trim());
+  updateBackup(field);
   const action=document.getElementById("connection-action");
   if(action){
     const land=field("time").value, departure=field("depart").value,next=field("next").checked;
@@ -16,6 +18,10 @@ export function refreshClock() {
 }
 if(clock) {
   clock.addEventListener("input",refreshClock);
+  window.addEventListener("pageshow",refreshClock);
+  document.querySelector('#air-backup a[href="#air-quotes"]')?.addEventListener("click",()=>{
+    field("quotes").open=true;
+  });
   clock.hidden=false;
   refreshClock();
 }
