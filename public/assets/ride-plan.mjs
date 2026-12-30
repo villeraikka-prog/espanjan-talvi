@@ -1,3 +1,4 @@
+import { decision } from "./airport-decision.mjs";
 import { limitText, setupBags } from "./last-mile.mjs";
 import { cents, compare, leaveAt } from "./airport-routes.mjs";
 
@@ -46,6 +47,12 @@ function render() {
     field.setAttribute("aria-invalid",String(!!field.value.trim() && (value===null || (value===0 && key!=="onward"))));
     return value;
   });
+  if(current){
+    const valid=!form.querySelector('[aria-invalid="true"]')&&ticket!==null&&onward!==null;
+    decision({area:current.dataset.station,people,rail:true,
+      price:valid?compare(people,ticket,onward,[],el("group").checked)[0]:null,
+      direct:quote,kind:"Suora kyyti"});
+  }
   delta.textContent="";
   if(limit)limit.hidden=true;
   if(form.querySelector('[aria-invalid="true"]')){

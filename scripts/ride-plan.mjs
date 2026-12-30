@@ -1,4 +1,4 @@
-import { bagRequest } from "./last-mile.mjs";
+import { bagRequest, choicePanel } from "./last-mile.mjs";
 import { routes } from "../public/assets/airport-routes.mjs";
 
 export const party = id => `<div class="ride-party" role="group" aria-label="Valitse matkustajamäärä" data-party="${id}">
@@ -41,7 +41,7 @@ export function pricePlan(id) {
       <p>Anna kyytien hinnat koko seurueelle lisämaksuineen. Jos muutat matkustajamäärää, syötä seurueen hinnat uudelleen.</p>
       <div class="ride-answer" role="status" aria-atomic="true"><strong id="ride-total"></strong><span id="ride-delta"></span></div>${rail?'<p class="mile-limit" id="ride-limit" role="status" hidden></p>':""}
     </div>
-    ${rail?luggage.replace("</details>",bagRequest("Málaga")+"</details>"):luggage}
+    ${rail?luggage.replace("</details>",bagRequest("Málaga")+"</details>"):luggage}${rail?choicePanel(true):""}
   </div>`;
 }
 

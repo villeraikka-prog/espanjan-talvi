@@ -2,7 +2,7 @@
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
-import mimetypes,sys
+import mimetypes,sys,os
 
 root=Path(__file__).resolve().parents[1]/"public"
 base="https://espanjaopas.fi"
@@ -13,7 +13,7 @@ errors=[];hits=[];seen=[];cache={}
 def handle(route):
     req=route.request
     if '/mittaus/' in req.url:
-        if '|internal|stage-calculator' in (req.post_data or ''):return route.fulfill(status=204)
+        if '|internal|stage-' in (req.post_data or ''):return route.fulfill(status=204)
         assert req.method=='POST' and 'referer' not in req.headers
         (hits if req.url.endswith('linkki') else seen).append(req.post_data)
         return route.fulfill(status=204)
@@ -74,6 +74,7 @@ def run(b):
         L("[data-bags]").select_option("3")
         L("[data-seats]").select_option("2")
         L("[data-pram]").check()
+        assert "lastenistuimet" in L("#choice-text").inner_text()
         assert all(t in L("[data-request]").inner_text() for t in ("4 personas","3 maletas grandes","2 sillas infantiles","un carrito de bebé"))
     def connection():
         L("#air-time").fill("23:40")
@@ -81,11 +82,45 @@ def run(b):
         L("#air-delay").select_option("45")
         assert "seuraava päivä" in L("#air-ready").inner_text() and L("#connection-action").is_hidden()
         L("#air-next").check()
+        assert "tiukka" in L("#choice-title").inner_text() or "vaihtoaikaa" in L("#choice-title").inner_text()
         assert "10 min" in L("#air-ready").inner_text() and L("#connection-action").is_visible()
         L("#air-delay").select_option("60")
         assert "5 min ennen" in L("#air-ready").inner_text() and L("#connection-action").is_visible()
         L("#air-delay").select_option("30")
         assert L("#connection-action").is_hidden()
+    def choice(rail):
+        area="Fuengirola" if rail else "Keskusta"
+        prefix="#ride-" if rail else "#fare-"
+        assert area in L("#choice-area").inner_text()
+        assert "lähtöaika" in L("#choice-title").inner_text()
+        L(prefix+"onward").fill("0")
+        L("#air-time").fill("21:30")
+        L("#air-depart").fill("22:30")
+        assert "15 min" in L("#choice-text").inner_text()
+        if not rail:assert "taksaan" in L("#choice-text").inner_text()
+        L(prefix+"quote").fill("4")
+        assert "edullisempi" in L("#choice-title").inner_text()
+        L("#air-depart").fill("22:29")
+        assert "edullisempi" in L("#choice-title").inner_text()
+        L(prefix+"quote").fill("55")
+        assert "vaihtoaikaa" in L("#choice-title").inner_text()
+        L("#air-backup summary").click()
+        L("#air-later").fill("23:10")
+        assert "myöhempi" in L("#choice-title").inner_text()
+        L("#flight-time").fill("07:00")
+        L("#flight-lead").fill("120")
+        L("#flight-arrival").fill("05:05")
+        assert "aikaisempi" in L("#choice-text").inner_text()
+        layout(p)
+        if os.getenv("D_SNAP"):
+            for w in [320,390,1366]:
+                p.set_viewport_size({"width":w,"height":920})
+                panel=L("#kyytivalinta")
+                panel.evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
+                p.wait_for_timeout(200)
+                p.screenshot(path=os.getenv("D_SNAP")+str(w)+str(rail)+".png")
+        p.goto(base+(fue if rail else tor))
+        L(prefix+"people").wait_for()
     def ads(sel,n):
         hits.clear()
         p.evaluate("""window.addEventListener('click',e=>{if(e.target.closest('[rel~=sponsored]'))e.preventDefault()})""")
@@ -100,6 +135,7 @@ def run(b):
     p.goto(base+tor)
     L("#fare-inputs").wait_for()
     layout(p)
+    choice(False)
     assert "46,00€" in compact("#fare-limit")
     L("#fare-people").select_option("4")
     assert "32,00€" in compact("#fare-limit")
@@ -135,6 +171,7 @@ def run(b):
     p.goto(base+fue)
     L("#ride-form").wait_for()
     layout(p)
+    choice(True)
     assert L("#ride-ticket").input_value()=="2,70"
     L("#ride-quote").fill("45")
     assert "39,60€" in compact("#ride-limit")
@@ -166,6 +203,8 @@ def run(b):
     tap('a[href$="#juna-torreblanca"]')
     L("#ride-form").wait_for()
     assert L("#juna-torreblanca").is_visible() and L("#ride-ticket").input_value()=="2,05"
+    p.goto(base+"/kohteet/denia/")
+    ads('a[href*="sub_id=eo_denia"],a[href*="sub_id=eo_den_paluu"]',2)
     assert not errors,errors
     c.close()
     print("PASS: 10 map options, 7 widths, no JS, fares, family, luggage, overnight, link tracking, deep link")

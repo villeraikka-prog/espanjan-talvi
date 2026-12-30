@@ -1,5 +1,6 @@
 // Travelpayouts · EspanjaOpas · yksi sub_id sijoitusta kohti.
 export const links = {
+  "eo_den_paluu": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_den_paluu&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Fdenia-alicante-airport",
   "eo_javea_backalc": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_javea_backalc&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Fjavea-alicante-airport",
   "eo_javea_backvlc": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_javea_backvlc&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Fjavea-valencia-airport",
   "eo_manga_back_alc": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_manga_back_alc&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Fla-manga-alicante-airport",

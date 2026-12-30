@@ -27,7 +27,11 @@ const lagoonReturns = {
   "san-pedro-del-pinatar":["pinatar_back_alc","San Pedro del Pinatarista"]
 };
 for (const [city,[id,to,advice]] of Object.entries(transfers)) {
-  if (lagoonReturns[city]) {
+  if(city==="denia"){
+    add("kohteet/denia","hyvat-ja-huonot-puolet","Alicanten lentoasemalta Déniaan ja takaisin",
+      'Tarkista ensin <a href="https://www.alsa.es/">Alsan bussivuorot</a> molempiin suuntiin. Jos aamun ensimmäinen yhteys ei ehdi lennollesi, voit mennä Déniaan bussilla ja varata auton vain paluumatkalle. Pyydä hinta koko seurueelle majoituksen ovelta asti.',
+      [id,"Alicanten lentoasemalta Déniaan"],["den_paluu","Déniasta Alicanten lentoasemalle"]);
+  } else if (lagoonReturns[city]) {
     const [back,from] = lagoonReturns[city];
     add("kohteet/"+city, "matkan-hinta", "Alicanten lentoasemalta ja takaisin",
       advice+' Tarkista meno- ja paluukyydin hinta erikseen koko seurueelle. <a href="/artikkelit/costa-calida-ilman-autoa/">Vertaa myös bussiyhteyksiä.</a>',
@@ -98,7 +102,7 @@ function partnerLink(input, slug) {
     ({href,label} = stay || hotelSearch(input,ref));
   }
   if (!href || !partner) throw Error(slug);
-  return `<a href="${href.replaceAll("&","&amp;")}" rel="sponsored"><span>Mainoslinkki · ${partner}</span><u>${label}</u></a>`;
+  return `<a href="${href.replaceAll("&","&amp;")}" rel="sponsored"${slug==="denia"&&partner==="Kiwitaxi"?' referrerpolicy="no-referrer"':""}><span>Mainoslinkki · ${partner}</span><u>${label}</u></a>`;
 }
 export function insertOffers(html,path,block) {
   const slug = path.split("/").at(-2);

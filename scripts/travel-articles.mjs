@@ -80,10 +80,10 @@ export const travelArticles = [
   {
     slug: "alicanten-lentokentalta-torreviejaan",
     title: "Alicanten lentokentältä Torreviejaan",
-    pageTitle: "Alicanten lentokentältä Torreviejaan – L40-bussi ja taksi",
-    description: "L40-bussi lähtee kerroksesta −2 ja maksaa noin 7 €. Katso aikataulu, vertaa taksin hintaa ja laske, ehditkö viimeiseen bussiin Torreviejaan.",
+    pageTitle: "Alicanten lentokentältä Torreviejaan – bussin ja taksin hinta",
+    description: "L40-bussi noin 7 €/hlö, taksi keskustaan arviolta 72–79 €. Katso pysäkki ja aikataulu. Laske koko seurueen hinta ovelle asti ja tarkista paluubussi.",
     topic: "Saapuminen · Alicante–Elche (ALC)",
-    lede: "Suora L40-bussi vie Alicanten lentokentältä Torreviejan bussiasemalle noin tunnissa. Lippu maksaa noin 7 € hengeltä. Kenttätaksi keskustaan maksaa arviolta 72 € päivällä ja 79 € yöllä. Jos tarvitset asemalta vielä taksin, lisää sen hinta bussilippuihin.",
+    lede: "L40-bussi lähtee Alicanten lentokentän kerroksesta −2. Matka Torreviejan bussiasemalle kestää noin tunnin ja maksaa arviolta 7 € hengeltä. Kenttätaksi keskustaan maksaa arviolta 72 € päivällä ja 79 € yöllä. Jos tarvitset asemalta vielä taksin, lisää sen hinta bussilippuihin.",
     jumps: [["kuljetuslaskuri","Laske hinta"],["taksi","Taksin hinta"],["bussi-lyhyesti","Bussipysäkki"],["bussilla","Liput ja vuorot"],["paluumatka","Paluubussi"]],
     quickGuide: transferGuide,
     sections: [
@@ -108,7 +108,7 @@ export const travelArticles = [
         id: "asemalta-majoitukseen",
         heading: "Torreviejan bussiasemalta majoitukseen",
         html: `<p>Kaupungin ilmoittama jalankulkijoiden sisäänkäynti on <strong>Calle del Mar 40</strong>. Bussien sisäänajo on Calle Antonio Machadon puolella. <a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Mar+40%2C+Torrevieja">Avaa sisäänkäynti kartalla</a> ja katso <a href="/artikkelit/costa-blanca/#kartta-torrevieja-bussiasema">matka asemalta rannoille</a>. <a href="https://torrevieja.es/es/otros-lugares-interes/estacion-autobuses-torrevieja">Kaupungin asematiedoissa</a> mainitaan myös taksitolppa.</p>
-        <p>Tarkista <a href="https://hola-torrevieja.avanzagrupo.com/hc/es-es/articles/53579882083732-Resumen-de-tarifas-actuales">kaupunkibussin kertahinta Avanzalta</a>. Kertalippu maksoi 1,65 € hinnastossa, joka oli voimassa 21.12.2026 asti. L02 on seutulinja, joten tarkista sen hinta erikseen. <a href="#maaranpaa">Katso kuuden alueen jatkoyhteydet</a>. <a href="/artikkelit/torrevieja-majoitusalueet/">Vertaa Torreviejan majoitusalueita ilman autoa</a>.</p>`,
+        <p>Tarkista <a href="https://hola-torrevieja.avanzagrupo.com/hc/es-es/articles/53579882083732-Resumen-de-tarifas-actuales">kaupunkibussin kertahinta Avanzalta</a>. Kertalippu maksoi 1,65 € hinnastossa, joka oli voimassa 21.12.2026 asti. L02 on seutulinja, joten tarkista sen hinta erikseen. <a href="#maaranpaa">Katso kuuden alueen jatkoyhteydet</a>. <a href="/artikkelit/torrevieja-majoitusalueet/#sijaintikulut">Laske myös loppuloman kyydit eri majoitusalueilla</a>.</p>`,
       },
       {
         id: "taksi",
@@ -121,7 +121,8 @@ export const travelArticles = [
       {
         id: "paluumatka",
         heading: "Paluubussi Torreviejasta Alicanten lentokentälle",
-        html: `<p>Valitse <a href="https://regular.autobusing.com/venta?empresa=costa-azul&amp;locale=es">lippuhaussa</a> lähtöpaikaksi Torrevieja ja määränpääksi lentoasema. Lipun voi ostaa ennakkoon myös Torreviejan bussiasemalta. <a href="#asemalta-majoitukseen">Katso aseman sisäänkäynti</a>.</p>
+        html: `<p>Jos yövyt La Matassa, tarkista ensin, pääsetkö bussiasemalle ennen aamun lentoasemabussia. Laske yhteen taksi asemalle ja L40-liput. Vertaa summaa suoraan noutoon majoituksesta.</p>
+        <p>Valitse <a href="https://regular.autobusing.com/venta?empresa=costa-azul&amp;locale=es">lippuhaussa</a> lähtöpaikaksi Torrevieja ja määränpääksi lentoasema. Lipun voi ostaa ennakkoon myös Torreviejan bussiasemalta. <a href="#asemalta-majoitukseen">Katso aseman sisäänkäynti</a>.</p>
         <p>Vähennä L40:n lähtöajasta matka majoituksesta asemalle sekä vaihtoihin varaamasi aika. <a href="#fare-back" id="back-jump" hidden>Laske lähtöaika majoituksesta</a></p>
         <p><strong>Ehditkö aamulennolle?</strong> Jos sinun pitää olla kentällä klo 7, joulukuun esimerkkiaikataulun ensimmäinen arkibussi klo 6.30 ei ehdi perille ajoissa. Viikonloppuna ensimmäinen lähtö oli vasta klo 7. Tarkista oman vuorosi saapumisaika ja vertaa sitä lentoyhtiön ohjeeseen. Varaa tarvittaessa suora kyyti jo edellisiltana.</p>
         <p><strong>Tarvitsetko kyydin bussiasemalle?</strong> <a href="https://costazul.net/taxi-autobus-aeropuerto/">Costa Azulin Taxi-connect</a> on tarjolla vain kentälle päin, kun ostat bussilipun vähintään 48 tuntia etukäteen. Nouto keskustasta maksaa 10 € ja reuna-alueilta 16 €. Viikonloppuisin, pyhinä ja klo 22–6 hintoihin lisätään 10 %. Varmista noutoalue ja varausvahvistus ennen lähtöä.</p>

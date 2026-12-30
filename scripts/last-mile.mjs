@@ -54,7 +54,7 @@ export const railMap=`<div class="mile-layout" id="c1-asemat">
       <a href="/kohteet/fuengirola/#fue-${id}">Katso alueen kävelyreitit</a>
     </article>`;
   }).join("")}</div></div>
-  <p class="small-note">Kertalippujen arviot perustuvat <a href="${fareMap}">Renfen vyöhykekarttaan (PDF)</a> ja <a href="https://www.renfe.com/es/en/cercanias/cercanias-malaga/tarifas/billetes">hinnastoon</a>. Aeropuerto on vyöhykkeellä 1. Tarkistettu 28.12.2026. Varmista hinta matkustuspäivänä. Kävelymatkat ovat arvioita, eivät esteettömyystietoja.</p>`;
+  <p class="small-note">Kertalippujen arviot perustuvat <a href="${fareMap}">Renfen vyöhykekarttaan (PDF)</a> ja <a href="https://www.renfe.com/es/en/cercanias/cercanias-malaga/tarifas/billetes">hinnastoon</a>. Aeropuerto on vyöhykkeellä 1. Tarkistettu 30.12.2026. Varmista hinta matkustuspäivänä. Kävelymatkat ovat arvioita, eivät esteettömyystietoja.</p>`;
 
 export function bagRequest(city) {
   const count=(label,key,max)=>`<label>${label}<select ${key}>${Array.from({length:max+1},(_,i)=>`<option>${i}</option>`).join("")}</select></label>`;
@@ -66,3 +66,16 @@ export function bagRequest(city) {
     <p lang="es" data-request></p><button type="button" hidden>Kopioi hintapyyntö</button> <span role="status" data-copied></span>
   </div>`;
 }
+export const choicePanel=rail=>`<section class="mile-choice" id="kyytivalinta" hidden aria-labelledby="choice-title">
+  <div role="status" aria-atomic="true">
+    <span id="choice-area"></span>
+    <h3 id="choice-title">Kyyti lentokentältä majoitukseen</h3>
+    <div id="choice-text"></div>
+  </div>
+  <div class="choice-actions">
+    <a href="#ehdinko">Tarkista vaihtoaika</a>
+    <a href="#${rail?"suora-kyyti":"area-rides"}">Vertaa suoraa kyytiä</a>
+    <a href="#paluulento">Suunnittele paluu</a>
+  </div>
+  <small>Arvio perustuu valintoihisi. Alle 15 minuutin vaihtovara on tässä vertailussa tiukka. Tarkista vuoro ja hinta matkapäivälle.</small>
+</section>`;

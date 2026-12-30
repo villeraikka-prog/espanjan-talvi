@@ -1,5 +1,5 @@
 import {airportPocket} from "./airport-pocket.mjs";
-import { bagRequest } from "./last-mile.mjs";
+import { bagRequest, choicePanel } from "./last-mile.mjs";
 import { party, luggage } from "./ride-plan.mjs";
 import { directions, rides, returnPlan } from "./transfer-areas.mjs";
 import { compareTransfer, transferText } from "../public/assets/transfer.mjs";
@@ -35,8 +35,9 @@ export const transferGuide = {
     </div>
     <p class="mile-limit" id="fare-limit" role="status" hidden></p>
     <p id="fare-note" class="fare-sources"></p>
-    <p class="fare-sources">Hintaesimerkit tarkistettu 28.12.2026 · <a href="#bussilla">L40-bussilippu</a> · <a href="#taksi">Taksin ja ennakkokyydin hinnat</a>. Varmista hinta omalle osoitteellesi ennen varausta.</p>
+    <p class="fare-sources">Hintaesimerkit tarkistettu 30.12.2026 · <a href="#bussilla">L40-bussilippu</a> · <a href="#taksi">Taksin ja ennakkokyydin hinnat</a>. Varmista hinta omalle osoitteellesi ennen varausta.</p>
     ${luggage.replace("</details>",bagRequest("Alicante")+"</details>")}
+    ${choicePanel(false)}
     ${rides}
     <p id="fare-times" hidden><a href="#ehdinko">Ehdinkö illan bussiin?</a> · <a href="#fare-back">Laske lähtöaika aamulennolle</a></p>
     ${returnPlan}`,

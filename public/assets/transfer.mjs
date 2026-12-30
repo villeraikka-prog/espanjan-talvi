@@ -1,7 +1,8 @@
+import { decision } from "./airport-decision.mjs";
 import { limitText, setupBags } from "./last-mile.mjs";
 import { leaveAt } from "./airport-routes.mjs";
 export { leaveAt };
-// One-way totals in cents. See the operator links in the guide, reviewed 28 Dec 2026.
+// One-way totals in cents. See the operator links in the guide, reviewed 30 Dec 2026.
 const estimates={
   keskusta:[7200,7900], "la-mata":[6300,7000], "orihuela-costa":[8200,9000]
 };
@@ -56,6 +57,9 @@ if(typeof document!=="undefined"){
       ...Object.fromEntries(inputs.map(key=>[key,field(key).value])),
       group:field("group").checked,night:field("time").value==="night",area
     });
+    const best=result.invalid?{}:bestDirect(result);
+    decision({area:routes.find(r=>!r.hidden).querySelector("h3,h4").textContent,
+      people:field("people").value,rail:false,price:result.bus,direct:best.cost,kind:best.label});
     const limit=field("limit");
     limit.hidden=true;
     if(field("group").checked&&!field("ticket").value.trim()){
