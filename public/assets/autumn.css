@@ -31,3 +31,4 @@
 
 .au-weeks{display:flex;flex-wrap:wrap;gap:0 1.25rem}
 .au-weeks a{display:flex;align-items:center;min-height:44px;font-weight:650}
+.au .decision-head h1{-webkit-hyphens:none;hyphens:none;text-wrap:balance}

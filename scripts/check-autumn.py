@@ -54,7 +54,8 @@ with sync_playwright() as pw:
         assert L('link[rel=canonical]').get_attribute('href')==url
         for width in [320,390,768,1440]:
             p.set_viewport_size({'width':width,'height':844})
-            assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(slug,width)
+            p.evaluate('document.fonts.ready.then(()=>true)')
+            p.wait_for_function('document.documentElement.scrollWidth<=innerWidth',timeout=3000)
             if '--photos' in sys.argv and width in [320,1440]:
                 L('.au-box').screenshot(path=f'../../outputs/au{month}-{width}.jpg')
         p.set_viewport_size({'width':390,'height':844})
