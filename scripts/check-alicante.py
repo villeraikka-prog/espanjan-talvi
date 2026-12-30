@@ -108,6 +108,11 @@ def test(br,base,width,js=True):
             assert L('.outing-map:visible').count()==1
             size()
     if width in (390,1366):
+        # Earlier map and calculator checks may have legitimately exposed both booking links.
+        assert not hits and set(seen)<=set(expected) and len(seen)==len(set(seen)),(hits,seen)
+        p.goto("about:blank")
+        seen.clear()
+        p.goto(base+path,wait_until="networkidle",timeout=75000)
         # Simulated clicks and sub-second exposures must not reach the counter.
         first=L("main a[rel~=sponsored]").first
         first.evaluate("""a=>{
