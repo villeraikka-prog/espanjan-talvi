@@ -54,6 +54,13 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
     '<a href="'+href+'" rel="sponsored">Mainoslinkki · '+partner+'</a>').join("") : "";
   const placements=html+extra+budget;
   const stage=(name,label)=>register(page,"internal","stage-"+name,label,"vaihe");
+  if(page==="/lomaviikon-saa/"){
+    stage("visit","Säävertailu näkyvissä");
+    stage("preferences","Säätoiveita muokattu");
+    stage("calculator","Hintoja syötetty");
+    stage("compared","Kaksi hintaa laskettu");
+    stage("prices","Siirtymä hintahakuihin");
+  }
   if(html.includes('id="matkasuunnitelma"')){
     stage("visit","Vertailusivu näkyvissä");
     stage("preferences","Matkatoiveita muokattu");

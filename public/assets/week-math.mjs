@@ -4,7 +4,7 @@ export const towns={alicante:"Alicante",malaga:"Málaga",murcia:"Murcia",valenci
 export const stamp=(month,date)=>Date.UTC(2027,month-1,date);
 const fmt=t=>new Date(t).getUTCDate()+"."+(new Date(t).getUTCMonth()+1)+".";
 export const period=(time,length)=>fmt(time)+"–"+fmt(time+day*(length-1));
-export function score(data,time,{length,need,low,high,rain}){
+export function score(data,time,{length,need,low,high,rain},years=null){
   const d=new Date(time);
   let count=0,hits=0,days=0;
   for(let y=2002;y<=2026;y++){
@@ -16,6 +16,7 @@ export function score(data,time,{length,need,low,high,rain}){
       if(temperature>=low*10 && temperature<=high*10 && (!rain||data.rain[i]==="0"))good++;
     }
     if(good<0)continue;
+    if(years)years.set(y,good);
     count++; days+=good;
     if(good>=need)hits++;
   }
@@ -35,4 +36,19 @@ export function findDates(data,start,range,settings){
     if(picks.length===3)break;
   }
   return picks;
+}
+
+export function paired(trips,prefs){
+  const years=trips.map(({data,time})=>{
+    const found=new Map();
+    score(data,time,prefs,found);
+    return found;
+  });
+  const shared=[...years[0].keys()].filter(y=>years[1].has(y));
+  if(shared.length<15)return null;
+  return years.map(map=>({
+    count:shared.length,
+    hits:shared.filter(y=>map.get(y)>=prefs.need).length,
+    days:shared.reduce((sum,y)=>sum+map.get(y),0)
+  }));
 }

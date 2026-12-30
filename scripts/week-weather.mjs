@@ -1,4 +1,5 @@
 import {readFileSync} from "node:fs";
+import {staySearch} from "../public/assets/stay-search.mjs";
 import {hotelSearch} from "../public/assets/hotel-search.mjs";
 import {autumnSlots,guides,guideUrl} from "../public/assets/month-weeks.mjs";
 import {towns,score,stamp} from "../public/assets/week-math.mjs";
@@ -18,8 +19,8 @@ const sample=(id,day)=>{
 };
 export function weekPage({photo,renderImage,renderHead,renderHeader,renderBreadcrumbs,renderFooter,canonicalOrigin}){
  const route="/lomaviikon-saa/";
- const title="Espanjan sää lomaviikollasi – vertaa neljää kaupunkia | Espanjaopas";
- const description="Valitse matkapäivät ja vertaa lämpöä ja sadetta Alicantessa, Málagassa, Murciassa ja Valenciassa. Katso 25 vuoden havainnoista, kannattaako lähtöä siirtää.";
+ const title="Espanjan sää lomaviikolla – vertaa säätä ja matkan hintaa | Espanjaopas";
+ const description="Kannattaako lomaa siirtää? Vertaa kahden matkan hintaa, lämpöä ja sadetta Alicantessa, Málagassa, Murciassa ja Valenciassa vuosien 2002–2026 säähavainnoilla.";
  const breadcrumb=[["Etusivu","/"],["Oppaat","/artikkelit/"],["Lomaviikon sää",route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
  const mapStyles='<link rel="stylesheet" href="/assets/week-weather.css"><script type="module" src="/assets/week-weather.mjs"></script>';
  return `${renderHead({photo,route,title,description,breadcrumb,mapStyles})}
@@ -29,9 +30,9 @@ ${renderHeader("/lomaviikon-saa/")}
 ${renderBreadcrumbs("Lomaviikon sää",'<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>')}
 <div class="editorial-hero page-hero"><header class="page-heading">
 <p class="eyebrow">Manner-Espanja · 2002–2026</p>
-<h1>Millainen sää lomaviikolla on ollut?</h1>
+<h1>Lomaviikon sää ja matkan hinta Espanjassa</h1>
 <p class="lede">Toivotko viikolta ainakin neljää 25 asteen päivää? Alicantessa tämä toteutui toukokuun ensimmäisellä viikolla 4 vuonna 25:stä ja viimeisellä viikolla 18 vuonna 24:stä.</p>
-<a href="#lomasaavertailu">Tarkista oman viikon säätilastot ↓</a></header>${renderImage(photo,{eager:true})}</div>
+<a href="#lomasaavertailu">Tarkista oman viikon säätilastot ↓</a> · <a href="#viikon-hinta">Vertaa kahta matkaa ↓</a></header>${renderImage(photo,{eager:true})}</div>
 <section id="lomasaavertailu">
 ${months.flatMap((_,i)=>(guides[i+1]?["","-alku","-loppu",...(autumnSlots[i+1]??[]).map(k=>"-"+k)]:[""]).map(suffix=>`<span class="wk-anchor" id="kuu-${i+1}${suffix}" aria-hidden="true"></span>`)).join("")}
 <h2>Missä lämpöä riittää?</h2>
@@ -56,7 +57,7 @@ ${months.flatMap((_,i)=>(guides[i+1]?["","-alku","-loppu",...(autumnSlots[i+1]??
 <div id="wk-results">
 <p class="eyebrow">Valittu ajankohta</p><h3 id="wk-title" tabindex="-1"></h3>
 <p id="wk-guide" hidden></p><p id="wk-goal"></p><ol id="wk-bars"></ol><p id="wk-status" role="status"></p>
-<a href="#wk-travel">Katso lennot ja majoitukset ↓</a> · <a href="#viikot">Vertaa muita lähtöpäiviä ↓</a> · <a href="#menetelma">Mistä luvut tulevat?</a>
+<a href="#viikon-hinta">Vertaa säätä ja hintaa ↓</a> · <a href="#wk-travel">Katso lennot ja majoitukset ↓</a> · <a href="#viikot">Vertaa muita lähtöpäiviä ↓</a> · <a href="#menetelma">Mistä luvut tulevat?</a>
 </div></div>
 <section id="viikot"><h2>Joustaako lähtöpäiväsi?</h2>
 <p>Näet enintään kolme eri jaksoa. Ne eivät mene päällekkäin. Valitse jakso, niin näet sen kaikissa valitsemissasi kohteissa.</p>
@@ -64,6 +65,28 @@ ${months.flatMap((_,i)=>(guides[i+1]?["","-alku","-loppu",...(autumnSlots[i+1]??
 <label for="wk-range">Haku lähtöpäivän ympäriltä<select id="wk-range"><option value="7">± 7 päivää</option><option value="14" selected>± 14 päivää</option><option value="30">± 30 päivää</option></select></label></div>
 <div id="wk-best" aria-live="polite"></div></section>
 </div></section>
+<section id="viikon-hinta">
+<h2>Kannattaako lomaa siirtää?</h2>
+<p>Jos viikon siirtäminen maksaa 150 € lisää, saatko vastineeksi todennäköisemmin lämpimiä päiviä? Vertaa kahta lähtöä tai kahta kaupunkia samoilla säätoiveilla. Luvut perustuvat menneiden vuosien säähän. Ne eivät ennusta tulevaa lomaa.</p>
+<div id="wk-compare" hidden>
+<p id="wk-rule"></p>
+<div class="wk-presets"><a href="#lomasaavertailu">Muuta ensimmäistä lähtöä ja säätoiveita ↑</a><button type="button" id="wk-same">Sama lähtöpäivä</button><button type="button" id="wk-later">Toinen lähtö viikkoa myöhemmin</button></div>
+<p>Anna euroina koko seurueen hinnat koko matkalta. Laske laukkumaksut lentoihin ja siivous majoitukseen. Merkitse hintaan sisältyvä osuus nollaksi. Tyhjä lisäkulu on 0 €.</p>
+<div class="wk-duo">${["a","b"].map((k,i)=>`<article>
+<h3>${i?"Toinen":"Ensimmäinen"} matka</h3>
+<label for="wk-${k}-city">Kohde<select id="wk-${k}-city">${entries.map(([id,name])=>`<option value="${id}">${name}</option>`).join("")}</select></label>
+${i?`<div class="wk-start"><label for="wk-b-month">Kuukausi<select id="wk-b-month">${months.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("")}</select></label><label for="wk-b-day">Päivä<select id="wk-b-day"></select></label></div>`:'<p>Ensimmäinen lähtöpäivä tulee yllä olevasta säävertailusta.</p>'}
+<div class="wk-facts" id="wk-${k}-weather"></div>
+<a id="wk-${k}-search" href="#wk-travel">Tarkista hinnat ↓</a>
+${["Lennot meno–paluu","Majoitus","Kyydit","Muut kulut"].map((name,j)=>`<label class="wk-price" for="wk-${k}-${j}">${name}<input id="wk-${k}-${j}" inputmode="decimal" autocomplete="off" placeholder="${j<2?"€":"0"}"></label>`).join("")}
+<strong id="wk-${k}-total"></strong></article>`).join("")}</div>
+<div id="wk-verdict" role="status" aria-atomic="true"></div>
+<div class="wk-presets"><button type="button" id="wk-example">Kokeile esimerkkihintoja</button><button type="button" id="wk-reset">Tyhjennä hinnat</button></div>
+<small>Hinnat pysyvät selaimessasi. Kun vaihdat kohdetta, ajankohtaa tai matkan kestoa, tarkista myös hinnat. Vertailu käyttää vain vuosia, joilta molemmista jaksoista on täydet tiedot.</small>
+</div>
+<noscript>Ota JavaScript käyttöön omien hintojen vertailua varten. Alla näet esimerkin toukokuun säästä.</noscript>
+<p><a href="/budjetti/#pakettimatka">Pakettimatka vai omatoimimatka?</a> · <a href="/artikkelit/hotelli-vai-loma-asunto-espanjassa/#laskuri">Vertaa hotellia ja loma-asuntoa</a></p>
+</section>
 <section id="toukokuu"><h2>Toukokuun alku vai loppu Espanjassa?</h2>
 <p>Kuinka usein viikon aikana oli vähintään neljä päivää, joina lämpötila nousi 25 asteeseen tai sen yli? Taulukon luvut eivät muutu yllä olevien valintojen mukana.</p>
 <table><thead><tr><th scope="col">Kohde</th><th scope="col">1.–7.5.</th><th scope="col">25.–31.5.</th></tr></thead><tbody>${entries.map(([id,name])=>`<tr><th scope="row">${name}</th>${sample(id,1)}${sample(id,25)}</tr>`).join("")}</tbody></table>
@@ -71,12 +94,16 @@ ${months.flatMap((_,i)=>(guides[i+1]?["","-alku","-loppu",...(autumnSlots[i+1]??
 <section id="wk-travel"><h2>Suunnittele matka</h2><p id="wk-dates" hidden></p><p>Hae hinnat samoille päiville ja koko seurueelle. Valintasi eivät siirry varauspalveluihin. Mainoslinkit avautuvat uuteen välilehteen. Voimme saada varauksesta palkkion.</p>
 <div class="wk-trips">${entries.map(([id,name])=>{
  const h=hotelSearch(id,"eo-week-"+id);
+ const home=staySearch(id,"week-"+id);
  return `<article id="viikko-${id}"><h3>${name}</h3>
  <a href="/kohteet/${id}/">Tutustu kohteeseen</a>
  <a href="/budjetti/?kohde=${id}#lomabudjetti">Laske matkan hinta</a>
  <a href="/espanja-ilman-autoa/?kohde=${id}#autottomuustesti">Pärjäänkö ilman autoa?</a>
  ${flights[id]?ad(flights[id],"Kiwi.com · Helsinki–"+name):'<a href="/kohteet/murcia/#rannikolta">Bussilla rannikolta Murciaan</a>'}
- ${ad(h.href,"Expedia · "+h.label)}</article>`;
+ ${ad(h.href,"Expedia · "+h.label)}
+${home?ad(home.href,"Interhome · "+home.label):""}
+${id==="alicante"?ad("https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_week_alcride&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Falicante-airport-alicante","Kiwitaxi · Kentältä Alicanten keskustaan"):""}
+ <a href="#viikon-hinta">Takaisin hintavertailuun ↑</a></article>`;
 }).join("")}</div></section>
 <section id="menetelma"><h2>Näin luet tulosta</h2>
 <p>Esimerkiksi 75 % tarkoittaa, että ehto täyttyi 18 vuonna 24:stä. Päivän ylin on vuorokauden korkein mitattu lämpötila. Se ei kerro, kuinka monta tuntia oli lämmintä. Alle millimetrin sade voi tarkoittaa myös lyhyttä sadekuuroa.</p>

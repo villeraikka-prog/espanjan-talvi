@@ -353,7 +353,9 @@ export default {
   ],
   "/lomaviikon-saa/": [
     "Kiwi.com",
-    "Expedia"
+    "Expedia",
+    "Interhome",
+    "Kiwitaxi"
   ],
   "/artikkelit/altea/": [
     "Expedia",
@@ -896,10 +898,18 @@ export const events = {
   "/artikkelit/autonvuokraus-espanjassa/|Auto Europe|eo_rental_alc": ["auto","Hae tarjoukset omille päivillesi"],
   "/artikkelit/autonvuokraus-espanjassa/|Auto Europe|eo_rental_agp": ["auto","Hae tarjoukset omille päivillesi"],
   "/artikkelit/autonvuokraus-espanjassa/|EconomyBookings|eo_rental_lei": ["auto","Hae tarjoukset omille päivillesi"],
+  "/lomaviikon-saa/|internal|stage-visit": ["vaihe","Säävertailu näkyvissä"],
+  "/lomaviikon-saa/|internal|stage-preferences": ["vaihe","Säätoiveita muokattu"],
+  "/lomaviikon-saa/|internal|stage-calculator": ["vaihe","Hintoja syötetty"],
+  "/lomaviikon-saa/|internal|stage-compared": ["vaihe","Kaksi hintaa laskettu"],
+  "/lomaviikon-saa/|internal|stage-prices": ["vaihe","Siirtymä hintahakuihin"],
   "/lomaviikon-saa/|Kiwi.com|eo_week_alc": ["lento","Alicante"],
   "/lomaviikon-saa/|Expedia|eo-week-alicante": ["hotelli","Alicante"],
+  "/lomaviikon-saa/|Interhome|week-alicante": ["loma-asunto","Alicante"],
+  "/lomaviikon-saa/|Kiwitaxi|eo_week_alcride": ["kenttäkyyti","Alicante"],
   "/lomaviikon-saa/|Kiwi.com|eo_week_agp": ["lento","Málaga"],
   "/lomaviikon-saa/|Expedia|eo-week-malaga": ["hotelli","Málaga"],
+  "/lomaviikon-saa/|Interhome|week-malaga": ["loma-asunto","Málaga"],
   "/lomaviikon-saa/|Expedia|eo-week-murcia": ["hotelli","Murcia"],
   "/lomaviikon-saa/|Kiwi.com|eo_week_vlc": ["lento","Valencia"],
   "/lomaviikon-saa/|Expedia|eo-week-valencia": ["hotelli","Valencia"],

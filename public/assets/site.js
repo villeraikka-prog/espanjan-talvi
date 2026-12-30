@@ -79,8 +79,21 @@ document.addEventListener("change",event=>{
 document.addEventListener("input",event=>{
   if(event.target.matches('.air-clock input,.air-clock select,#ride-form input,#ride-form select,#fare-inputs input,#fare-inputs select,#ja-form input,#ja-form select,#javea-menopaluu input,#javea-menopaluu select,#pair-tool input,#pair-tool select,#stay-form input,#loma-app input,#loma-app select') && event.target.value!=="")guideAction(event,"calculator");
 });
+  if(document.querySelector("#wk-tool")){
+    document.addEventListener("change",e=>{
+      if(e.target.matches("#wk-tool select,#wk-compare select,#wk-tool input[type=checkbox]"))guideAction(e,"preferences");
+    });
+    document.addEventListener("input",e=>{
+      if(!e.target.matches("#wk-compare input")||!e.target.value.trim())return;
+      guideAction(e,"calculator");
+      if(document.getElementById("wk-verdict")?.dataset.complete==="true")guideAction(e,"compared");
+    });
+    document.addEventListener("click",e=>{
+      if(e.target.closest('#wk-tool a[href^="#viikko-"],#wk-compare a[href^="#viikko-"],#wk-tool a[href="#wk-travel"]'))guideAction(e,"prices");
+    });
+  }
 // The page, not the selected destination, is the reporting unit.
-if (document.querySelector("#matkasuunnitelma")) {
+if (document.querySelector("#matkasuunnitelma, #wk-tool")) {
   const visit=()=>{
     if (document.visibilityState!=="visible" || navigator.doNotTrack==="1" || navigator.globalPrivacyControl) return;
     const canonical=document.querySelector('link[rel="canonical"]');

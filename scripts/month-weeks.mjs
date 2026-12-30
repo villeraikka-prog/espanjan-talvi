@@ -27,6 +27,6 @@ export function weekPreview(m){
     <p>Esimerkiksi 15/25 tarkoittaa, että tavoite täyttyi 15 vuonna 25:stä. Mukana ovat vain viikot, joilta on kaikki seitsemän mittausta. Málagan luvut ovat lentoasemalta.</p>
     <p><a href="/lomaviikon-saa/#menetelma">NOAA 2002–2026 ja laskutapa</a> · Havainnot eivät ole ennuste.</p>
     <div><a href="/lomaviikon-saa/#kuu-${m}-alku">Valitse alkukuu</a><a href="/lomaviikon-saa/#kuu-${m}-loppu">Valitse loppukuu</a></div>
-    </details><div><a href="/lomaviikon-saa/#kuu-${m}">Vertaa omia matkapäiviä</a><a href="${m===9?"#uimaan":"#viikon-hinta"}">${cta}</a></div>
+    </details><div><a href="/lomaviikon-saa/#kuu-${m}">Vertaa omia matkapäiviä ja hintoja</a><a href="${m===9?"#uimaan":"#viikon-hinta"}">${cta}</a></div>
   </section>`;
 }

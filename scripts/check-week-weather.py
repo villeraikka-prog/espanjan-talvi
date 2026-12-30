@@ -9,11 +9,15 @@ base="https://espanjaopas.fi"
 live="--live" in sys.argv
 webkit="--webkit" in sys.argv
 
-errors=[];hits=[];seen=[];cache={}
+stages=[];errors=[];hits=[];seen=[];cache={}
 def handle(route):
     req=route.request
     if '/mittaus/' in req.url:
         assert req.method=='POST' and 'referer' not in req.headers
+        if '|internal|' in req.post_data:
+            assert req.post_data in {'/lomaviikon-saa/|internal|stage-'+k for k in ['visit','preferences','calculator','compared','prices']}
+            stages.append(req.post_data.split('-')[-1])
+            return route.fulfill(status=204)
         (hits if req.url.endswith('linkki') else seen).append(req.post_data)
         return route.fulfill(status=204)
     if not req.url.startswith(base+'/') or '/cdn-cgi/' in req.url:return route.abort()
@@ -129,26 +133,52 @@ def run(br):
     p.goto(url+'#kuu-5')
     p.reload()
     L('#wk-tool').wait_for()
+    stages.clear()
+    # Real pointer input, since programmatic select changes are not trusted clicks.
+    L('#wk-rain').tap()
+    L('#wk-rain').tap()
+    def result():return ''.join(L('#wk-verdict').inner_text().split())
+    choose('b-month',2)
+    choose('b-day',28)
+    choose('b-city','malaga')
+    L('#wk-same').click()
+    assert L('#wk-b-day').input_value()==L('#wk-day').input_value()
+    L('#wk-later').click()
+    L('#wk-example').click()
+    assert '150,00€' in result() and 'esimerkki' in result(),result()
+    p.once('dialog',lambda d:d.accept())
+    L('#wk-reset').click()
+    for key,n in [('a-0','100'),('a-1','210,20'),('b-0','160'),('b-1','150.20')]:
+        L('#wk-'+key).fill(n)
+    assert 'yhtäpaljon' in result(),result()
+    L('#wk-b-2').fill('-1')
+    assert 'Tarkista' in result()
+    L('#wk-b-2').fill('12,50')
+    assert '12,50€' in result(),result()
+    L('#wk-b-search').click()
+    assert p.url.endswith('#viikko-malaga')
+    p.wait_for_timeout(450)
+    for stage in ['preferences','calculator','compared','prices']:assert stages.count(stage)==1,stages
     for w in [320,360,390,430,768,1024,1440]:
         p.set_viewport_size(dict(width=w,height=864))
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),w
         assert p.evaluate("Array.from(document.querySelectorAll('#wk-tool select')).every(e=>e.getBoundingClientRect().right<=innerWidth+1)")
         if os.getenv('WK_SNAP') and w in [320,390,1440]:
-            for key in ['lomasaavertailu','wk-results','viikot','wk-travel']:
+            for key in ['viikon-hinta','wk-verdict']:
                 L('#'+key).evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
                 p.screenshot(path=os.environ['WK_SNAP']+str(w)+key+'.png')
     print("Filters, ranking, dates and seven widths OK",flush=True)
     p.set_viewport_size(dict(width=390,height=844))
     p.evaluate("window.addEventListener('click',e=>{if(e.target.closest('[rel~=sponsored]'))e.preventDefault()})")
     ads=L('main [rel~=sponsored]').all()
-    assert len(ads)==7
+    assert len(ads)==10
     for a in ads:
         assert 'Mainoslinkki' in a.inner_text()
         a.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
         p.wait_for_timeout(1400)
         a.tap()
     p.wait_for_timeout(500)
-    assert len(hits)==len(set(hits))==7 and set(hits)<=set(seen),(hits,set(hits)-set(seen))
+    assert len(hits)==len(set(hits))==10 and set(hits)<=set(seen),(hits,set(hits)-set(seen))
     assert not errors,errors
     c.close()
     c,p=context(br,False)
@@ -156,7 +186,7 @@ def run(br):
     assert p.locator('#wk-tool').is_hidden() and p.locator('#toukokuu tbody tr:visible').count()==4
     assert not errors,errors
     c.close()
-    print("7 partner events and fallback OK",flush=True)
+    print("10 partner events and fallback OK",flush=True)
 
 with sync_playwright() as pw:
     print('Testing', 'live' if live else 'local', 'WebKit' if webkit else 'Edge' if '--chrome' in sys.argv else 'Firefox',flush=True)

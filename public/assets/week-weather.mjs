@@ -1,5 +1,7 @@
 import {autumnSlots,guides,guideUrl,lastStart} from "./month-weeks.mjs";
-import {towns,stamp,score,findDates,period} from "./week-math.mjs";
+import {amount} from "./holiday-comparison.mjs";
+import {euros} from "./journey.mjs";
+import {paired,towns,stamp,score,findDates,period} from "./week-math.mjs";
 const $=id=>document.getElementById("wk-"+id);
 const value=id=>Number($(id).value);
 const percent=s=>s.ratio===null?"–":Math.round(s.ratio*100)+" %";
@@ -22,11 +24,14 @@ function render(data){
   $("results").hidden=!!error;
   document.getElementById("viikot").hidden=!!error;
   $("dates").hidden=!!error;
-  $("dates").textContent="Vertailun ajankohta "+period(time,length)+" · "+length+" päivää. Tarkista erikseen yöpymisten määrä.";
+
+  $("compare").hidden=!!error;
+  if(error)$("dates").textContent="";
   if(error){
     $("status").textContent="";
     return;
   }
+  compare(data,time,prefs,ids);
   const rows=ids.map(id=>({id,...score(data[id],time,prefs)})).sort((a,b)=>(b.ratio??-1)-(a.ratio??-1));
   $("title").textContent=period(time,length)+" · "+(high===60?"vähintään "+low:low+"–"+high)+" °C";
   const m=value("month");
@@ -43,10 +48,106 @@ function render(data){
   $("best").innerHTML=picks.map(s=>`<button type="button" data-time="${s.time}"><span>${period(s.time,length)}</span><strong>${percent(s)}</strong><small>${s.hits}/${s.count} vuotta</small></button>`).join("")||"Liian vähän havaintoja.";
   $("status").textContent=$("title").textContent+". "+rows.map(s=>towns[s.id]+" "+percent(s)).join(", ")+".";
 }
+let shift=7, demo=false, current;
+function second(time){
+  const date=new Date(time+shift*86400000);
+  $("b-month").value=date.getUTCMonth()+1;
+  options("b-day",new Date(Date.UTC(2027,value("b-month"),0)).getUTCDate(),date.getUTCDate());
+}
+function compare(data,time,prefs,ids){
+  if(shift!==null)second(time);
+  for(const key of ["a","b"]){
+    const select=$(key+"-city");
+    for(const option of select.options)option.disabled=!ids.includes(option.value);
+    if(!ids.includes(select.value))select.value=ids[0];
+  }
+  const trips=["a","b"].map((key,i)=>{
+    const id=$(key+"-city").value;
+    const start=i?stamp(value("b-month"),value("b-day")):time;
+    const link=$(key+"-search");
+    link.href="#viikko-"+id;
+    link.textContent=towns[id]+" · tarkista hinnat ↓";
+    return {key,id,time:start,data:data[id],label:period(start,prefs.length)};
+  });
+  const result=paired(trips,prefs);
+  $("rule").textContent=prefs.length+" päivää · tavoite vähintään "+prefs.need+(prefs.need===1?" päivä":" päivää")+" · päivän ylin "+(prefs.high===60?"vähintään "+prefs.low:prefs.low+"–"+prefs.high)+" °C"+(prefs.rain?" · sadetta alle 1 mm päivässä":"");
+  trips.forEach(({key,label},i)=>{
+    const s=result?.[i];
+    $(key+"-weather").textContent=label+(s?" · keskimäärin "+decimal(s.days/s.count)+" sopivaa päivää. Tavoite täyttyi "+s.hits+"/"+s.count+" vuonna.":" · alle 15 yhteistä havaintovuotta.");
+  });
+  $("dates").textContent=trips.map(t=>towns[t.id]+" "+t.label).join(" / ")+" · "+prefs.length+" päivää. Tarkista yöpymisten määrä erikseen.";
+  current={trips,result};
+  prices();
+}
+function prices(){
+  const {trips,result}=current;
+  let invalid=false;
+  const totals=trips.map(({key})=>{
+    const costs=[0,1,2,3].map(j=>{
+      const f=$(key+"-"+j);
+      const n=f.value.trim()?amount(f.value):j<2?undefined:0;
+      f.setAttribute("aria-invalid",String(n===null));
+      if(n===null)invalid=true;
+      return n;
+    });
+    const sum=costs.every(Number.isInteger)?costs.reduce((x,y)=>x+y):null;
+    $(key+"-total").textContent=sum===null?"Yhteensä –":"Yhteensä "+euros(sum);
+    return sum;
+  });
+  const out=$("verdict");
+  out.dataset.complete=String(!totals.includes(null)&&!demo);
+  const note=demo?"Mukana on esimerkkihintoja. ":"";
+  if(totals.includes(null)){
+    out.textContent=note+(invalid?"Tarkista hinnat. Käytä 0–99 999,99 € ja enintään kahta desimaalia.":"Anna molempien matkojen lento- ja majoitushinnat.");
+    return;
+  }
+  const [a,b]=totals,extra=Math.abs(a-b);
+  const name=i=>i?"Toinen matka":"Ensimmäinen matka";
+  const better=Number(b<a);
+  let answer=extra?name(better)+" on "+euros(extra)+" halvempi. ":"Matkat maksavat yhtä paljon. ";
+  if(!result)answer+="Sään vertailuun ei ole tarpeeksi yhteisiä havaintovuosia.";
+  else{
+    const n=result[0].count,diff=result[1].days-result[0].days;
+    const more=Number(diff>0);
+    // Subtract the same rounded daily averages displayed on the cards.
+    const delta=Math.abs(Number((result[1].days/n).toFixed(1))-Number((result[0].days/n).toFixed(1)));
+    if(!diff)answer+="Sopivia päiviä oli keskimäärin yhtä monta.";
+    else if(delta===0)answer+="Sopivia päiviä oli keskimäärin lähes yhtä monta.";
+    else{
+      answer+=name(more)+" tarjosi keskimäärin "+decimal(delta)+" sopivaa päivää enemmän.";
+      if(extra&&more!==better&&Math.abs(diff)>=n)answer+=" Lisähinta on noin "+euros(Math.round(extra*n/Math.abs(diff)))+" ylimääräistä säätoiveisiin sopivaa päivää kohti.";
+    }
+  }
+  out.replaceChildren();
+  trips.forEach((t,i)=>{
+    const line=document.createElement("div");
+    line.textContent=towns[t.id]+" "+t.label+" · "+euros(totals[i])+(result?" · "+decimal(result[i].days/result[i].count)+" pv":"");
+    out.append(line);
+  });
+  out.append(note+answer);
+}
 async function boot(){
   const response=await fetch("/assets/week-observations.json");
   if(!response.ok)throw Error();
   const data=await response.json();
+  for(const k of ["same","later"])$(k).onclick=()=>{
+    shift=k==="same"?0:7;
+    render(data);
+  };
+  $("compare").addEventListener("change",e=>{
+    if(e.target.tagName!=="SELECT")return;
+    if(e.target===$("b-month"))options("b-day",new Date(Date.UTC(2027,value("b-month"),0)).getUTCDate(),value("b-day"));
+    if(e.target===$("b-month")||e.target===$("b-day"))shift=null;
+    render(data);
+  });
+  $("compare").addEventListener("input",e=>{if(e.target.tagName==="INPUT")prices()});
+  const fields=[...$("compare").querySelectorAll("input")];
+  for(const key of ["example","reset"])$(key).onclick=()=>{
+    if(fields.some(f=>f.value.trim())&&!confirm("Korvataanko molempien matkojen hinnat?"))return;
+    demo=key==="example";
+    fields.forEach((f,i)=>f.value=demo?[380,490,60,120,460,560,60,120][i]:"");
+    prices();
+  };
   function preset(){
     const match=location.hash.match(/^#kuu-(\d{1,2})(?:-(alku|loppu|\d{1,2}-\d\d(?:-sade)?))?$/);
     const m=Number(match?.[1]);
@@ -90,5 +191,6 @@ async function boot(){
   render(data);
   $("tool").hidden=false;
   $("loading").hidden=true;
+  if(location.hash==="#viikon-hinta")document.getElementById("viikon-hinta").scrollIntoView();
 }
 boot().catch(()=>{$("loading").textContent="Havaintoja ei saatu ladattua. Kokeile päivittää sivu tai katso esimerkit alta."});
