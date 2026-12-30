@@ -45,11 +45,48 @@ def run(br):
     c,p=context(br)
     p.on('dialog',lambda dialog:dialog.accept())
     L=p.locator
-    p.goto(base+'/budjetti/#tarjousvertailu')
-    L('#fare-demo').wait_for()
-    L('#fare-demo').click()
     def result():
         return ''.join(L('#fare-result').inner_text().split())
+    p.goto(base+'/budjetti/#pakettimatka')
+    L('#fare-demo').click()
+    assert '1280,00€' in result() and '1320,00€' in result() and '680,00€' in result(),result()
+    assert L('#fare-links a[rel~=sponsored]').count()==2
+    for w in [320,360,390,430,768,1024,1440]:
+        p.set_viewport_size({'width':w,'height':860})
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),w
+        assert L('#fare-app').evaluate("e=>e.scrollWidth<=e.clientWidth+1"),w
+        if os.environ.get('SNAP') and w in [390,1440]:
+            L('#fare-cities').evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
+            p.screenshot(path=os.environ['SNAP']+'pack'+str(w)+'.jpg')
+    p.set_viewport_size({'width':390,'height':844})
+    L('#fare-B-stay').fill('680')
+    assert 'yhtäpaljon' in result()
+    L('#fare-B-stay').fill('679,99')
+    assert '0,01€halvempi' in result()
+    L('#fare-save').click()
+    L('#fare-normal').click()
+    assert L('#fare-A-flight').is_visible()
+    L('#fare-package').click()
+    assert L('#fare-B-stay').input_value()=='679,99'
+    L('#fare-A-stay').fill('600')
+    assert 'Ilmaisella' in result()
+    L('#fare-A-stay').fill('500')
+    assert 'ilmanmajoitustakin' in result()
+    L('#fare-clear').click()
+    L('#fare-load').click()
+    assert L('#fare-A-stay').input_value()=='1280'
+    L('#fare-delete').click()
+    L('#fare-actions button').first.click()
+    assert L('#loma-stay').input_value()=='1280,00'
+    assert L('#loma-flight').input_value()=='0,00'
+    L('.loma-jumps a[href="#tarjousvertailu"]').click()
+    assert L('#fare-A-flight').is_visible()
+    L('.loma-jumps a[href="#pakettimatka"]').click()
+    assert L('#pakettimatka').is_visible()
+    p.goto(base+'/budjetti/#tarjousvertailu')
+    p.reload()
+    L('#fare-demo').wait_for()
+    L('#fare-demo').click()
     assert '1080,00€' in result() and '1100,00€' in result() and '470,00€' in result(),result()
     assert L('#fare-links a[rel~=sponsored]').count()==4
     for w in [320,360,390,430,768,1024,1440]:

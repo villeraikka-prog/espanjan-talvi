@@ -60,7 +60,7 @@ export function easterPage({renderHead,renderHeader,renderImage,renderBreadcrumb
     <section class="guide-block" id="rauha"><h2>Entä jos haluat välttää ruuhkat?</h2>
       <p>Voit yöpyä <a href="/kohteet/fuengirola/">Fuengirolassa</a> lähellä Los Bolichesin asemaa ja käydä Málagassa junalla vain yhtenä päivänä. Myös Fuengirolassa on pääsiäisohjelmaa, joten tarkista oman kadun tilanne. Jos ajankohta joustaa, vertaa samaa huonetta samoilla peruutusehdoilla esimerkiksi 22.–28.3. ja 5.–11.4.</p>
       <h3>Mitä viikko maksaa ilman autoa?</h3>
-      <p>Jos huone maksaa maaliskuussa 145 €/yö ja huhtikuussa 105 €/yö, kuuden yön ero on 240 €. Jos kahden hengen lennot maksavat huhtikuussa yhteensä 160 € enemmän, säästöä jää 80 €. Nämä ovat laskuesimerkkejä. <a href="/budjetti/">Vertaa omien tarjoustesi kokonaishintoja</a>.</p>
+      <p>Jos huone maksaa maaliskuussa 145 €/yö ja huhtikuussa 105 €/yö, kuuden yön ero on 240 €. Jos kahden hengen lennot maksavat huhtikuussa yhteensä 160 € enemmän, säästöä jää 80 €. Nämä ovat laskuesimerkkejä. <a href="/budjetti/#tarjousvertailu">Vertaa kahta lähtöpäivää</a> tai <a href="/budjetti/#pakettimatka">laske, kannattaako pääsiäiseksi varata pakettimatka</a>.</p>
       <ul><li><a href="/artikkelit/espanja-maaliskuussa/#lomaviikko">Maaliskuussa viikko Alicantessa</a> kävellen ja ratikalla.</li>
       <li><a href="/artikkelit/espanja-huhtikuussa/#lomaviikko">Huhtikuussa Fuengirolasta Málagaan</a> lähijunalla.</li>
       <li><a href="/artikkelit/espanja-toukokuussa/#lammitetty-allas">Toukokuussa rannalle</a> – laske, paljonko lämmitetystä altaasta kannattaa maksaa.</li></ul>

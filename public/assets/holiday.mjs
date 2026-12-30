@@ -294,7 +294,7 @@ if (typeof document!=="undefined") {
   update();
   el("app").hidden=false;
   el("examples").hidden=false;
-  mountFares(city,(id,costs,demo)=>{
+  mountFares(city,(id,costs,demo,bundle)=>{
     if((inputs.some(f=>f.value.trim())||el("before").value||comparison.hasOther()) &&
        !confirm("Korvataanko lomabudjetin kulut, maksut ja päiväbudjettien vertailu? Matkan kesto, matkustajat ja budjettiraja säilyvät."))return;
     comparison.reset();
@@ -304,7 +304,7 @@ if (typeof document!=="undefined") {
     el("sample").hidden=!demo;
     city.value=id;
     city.dispatchEvent(new Event("change"));
-    status.textContent="Tarjous siirretty. Lennot sisältävät laukut, majoitus siivouksen ja muut kulut peruutuslisän. Tarkista kesto ja matkustajat. Lisää vain puuttuvat kulut.";
+    status.textContent=bundle?"Paketti on majoituksen kohdalla ja erikseen ostetut laukut lentokuluissa. Tarkista kesto ja matkustajat. Lisää vain paketin ulkopuoliset kulut.":"Tarjous siirretty. Lennot sisältävät laukut, majoitus siivouksen ja muut kulut peruutuslisän. Tarkista kesto ja matkustajat. Lisää vain puuttuvat kulut.";
     city.focus({preventScroll:true});
     el("app").scrollIntoView({block:"start"});
   });

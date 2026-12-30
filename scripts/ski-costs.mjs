@@ -29,6 +29,7 @@ export function skiCosts(offers) {
       <div class="ski-pair">${quoteFields("A")}${quoteFields("B")}</div>
       <p id="ski-error" role="status"></p><p id="ski-difference" aria-live="polite" aria-atomic="true"></p>
       <p class="small-note">Hinnat siirtyvät vain tässä välilehdessä. Aiempi matkasuunnitelma säilyy, kunnes tallennat uuden. <a href="/budjetti/?kohde=fuengirola&amp;esimerkki=viikko-2-2#lomabudjetti">Avaa alkuperäinen esimerkki</a>.</p>
+      <p>Saitko tarjouksen koko perheen hiihtolomasta? <a href="/budjetti/#pakettimatka">Vertaa paketin hintaa itse varattuun matkaan</a>.</p>
     </div>
     <noscript><p>Kun lisäät muihin kuluihin (${euro(extras)}) majoituksen, molemmat kenttämatkat ja uintimaksut, saat viikon hinnan. Avaa laskuri ottamalla JavaScript käyttöön.</p></noscript>
   </section>`;

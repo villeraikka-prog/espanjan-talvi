@@ -36,7 +36,14 @@ export function mountFares(select,apply){
   const el=id=>document.getElementById("fare-"+id);
   const box=document.getElementById("tarjousvertailu");
   const controls=[{},{}];
-  let demo=false;
+  let demo=false, bundle=false;
+  const guide=document.getElementById("pakettimatka");
+  const instructions=el("instructions").textContent;
+  const drafts=new Map();
+  const packageSample=[
+    {city:"fuengirola",flight:"0",stay:"1280"},
+    {city:"fuengirola",flight:"420",stay:"720",bags:"100",airport:"80"}
+  ];
   function node(parent,tag,text){
     const child=document.createElement(tag);
     if(text!=null)child.textContent=text;
@@ -57,7 +64,7 @@ export function mountFares(select,apply){
       if(key==="city"){
         for(const option of select.options)field.add(new Option(option.textContent,option.value));
         field.value=i?document.getElementById("loma-alt").value:select.value;
-        field.addEventListener("change",()=>{search();render()});
+        field.addEventListener("change",()=>{if(bundle)controls[1].city.value=field.value;search();render()});
       }else{
         field.inputMode="decimal";
         field.placeholder=key==="hours"?"h":key==="due"?"Arvio":["flight","stay"].includes(key)?"€":"0";
@@ -87,7 +94,7 @@ export function mountFares(select,apply){
     el("search").hidden=!links.childElementCount;
   }
   const read=()=>controls.map(c=>Object.fromEntries(Object.entries(c).map(([k,f])=>[k,f.value.trim()])));
-  const dirty=()=>read().some(d=>keys.some(k=>d[k]));
+  const dirty=()=>read().some((d,i)=>keys.some(k=>!(bundle&&!i&&k==="flight")&&d[k]));
   const replace=()=>!dirty()||confirm("Korvataanko vertailuun kirjoittamasi hinnat?");
   const message=text=>el("message").textContent=text;
   function fill(data,isDemo=false){
@@ -98,6 +105,38 @@ export function mountFares(select,apply){
     search();
     render();
   }
+  function mode(next){
+    const changed=next!==bundle;
+    if(changed)drafts.set(bundle,{data:read(),demo});
+    bundle=next;
+    guide.hidden=!bundle;
+    el("general").hidden=bundle;
+    el("normal").setAttribute("aria-pressed",String(!bundle));
+    el("package").setAttribute("aria-pressed",String(bundle));
+    el("instructions").textContent=bundle
+      ?"Anna koko seurueen hinnat euroina samalta ajalta. Kirjoita A-sarakkeeseen paketin kokonaishinta ja B-sarakkeeseen lennot ja majoitus erikseen. Lisää vain puuttuvat kulut. Merkitse esimerkiksi erikseen ostettavat aamiaiset muihin lisiin. Tyhjä lisäkulu on 0 €."
+      :instructions;
+    const [a,b]=controls;
+    el("caption").hidden=!bundle;
+    b.city.parentNode.hidden=bundle;
+    a.city.parentNode.parentNode.firstChild.hidden=bundle;
+    a.city.parentNode.querySelector("strong").textContent=bundle?"Yhteinen kohde":"Tarjous A";
+    a.city.setAttribute("aria-label",bundle?"Yhteinen kohde":"Tarjous A, Kohde");
+    a.flight.parentNode.hidden=bundle;
+    a.flight.parentNode.parentNode.firstChild.textContent=bundle?"Lennot (B)":"Meno-paluu";
+    a.stay.parentNode.parentNode.firstChild.textContent=bundle?"Paketti / majoitus":"Majoitus";
+    for(const [i,c] of controls.entries()){
+      for(const [k,label] of Object.entries(fields)){
+        const title=bundle&&!i&&k==="stay"?"Koko paketti":label;
+        c[k].setAttribute("aria-label",(bundle?(i?"B, omatoimimatka":"A, pakettimatka"):"Tarjous "+columns[i])+", "+title+(k==="hours"?"":" (€)"));
+      }
+    }
+    el("search").querySelector("h3").textContent=bundle?"Etsi majoitus omatoimimatkalle":"Tarkista majoitushinnat";
+    if(changed){
+      const draft=drafts.get(bundle);
+      fill(draft?.data??[{city:a.city.value,flight:"0"},{city:a.city.value}],draft?.demo);
+    }
+  }
   function render(){
     message("");
     const data=read(),results=data.map(quote);
@@ -106,7 +145,7 @@ export function mountFares(select,apply){
     actions.replaceChildren();
     el("note").hidden=true;
     if(demo)node(out,"small","Mukana on esimerkkihintoja. Tarkista summat ennen varausta.");
-    const name=i=>columns[i]+(data[i].city?" · "+cityName(data[i].city):"");
+    const name=i=>bundle?(i?"B · Omatoimimatka":"A · Pakettimatka"):columns[i]+(data[i].city?" · "+cityName(data[i].city):"");
     for(const [i,r] of results.entries()){
       for(const k of keys)controls[i][k].setAttribute("aria-invalid",String(r.error===k));
       const line=node(out,"div");
@@ -124,22 +163,26 @@ export function mountFares(select,apply){
       }
     }
     if(results.some(r=>r.total==null)){
-      if(results.some(r=>r.missing))node(out,"p","Täytä molempien tarjousten lennot ja majoitus. Anna 0, jos kulu sisältyy toiseen hintaan.");
+      if(results.some(r=>r.missing))node(out,"p",bundle?"Anna paketin hinta sekä erikseen varattavien lentojen ja majoituksen hinnat.":"Täytä molempien tarjousten lennot ja majoitus. Anna 0, jos kulu sisältyy toiseen hintaan.");
       return;
     }
     const [a,b]=results;
     const diff=Math.abs(a.total-b.total);
     const low=a.total<=b.total?0:1,high=1-low;
-    node(out,"strong",diff?"Tarjous "+columns[low]+" on "+euros(diff)+" halvempi.":"Tarjoukset maksavat yhtä paljon.").className="fare-win";
-    if(a.base!==b.base){
+    node(out,"strong",diff?(bundle?(low?"Omatoimimatka":"Pakettimatka"):"Tarjous "+columns[low])+" on "+euros(diff)+" halvempi.":"Tarjoukset maksavat yhtä paljon.").className="fare-win";
+    if(bundle){
+      const cap=a.total-(b.total-b.room);
+      node(out,"p","Lisäkulut yhteensä · paketti "+euros(a.total-a.base)+", omatoimimatka "+euros(b.total-b.base)+".");
+      node(out,"p",cap<0?"Omatoimimatka maksaisi ilman majoitustakin "+euros(-cap)+" enemmän kuin paketti.":cap===0?"Ilmaisella majoituksella hinnat olisivat tasan.":"Omatoimimatka tulee halvemmaksi, jos majoitus maksaa alle "+euros(cap)+" koko ajalta ja muut kulut pysyvät samoina.").className="fare-limit";
+    }else if(a.base!==b.base){
       const cheap=a.base<b.base?0:1;
       node(out,"p","Pelkillä lento- ja majoitushinnoilla "+columns[cheap]+" on "+euros(Math.abs(a.base-b.base))+" halvempi. "+(cheap!==low&&diff?"Lisäkulut kääntävät järjestyksen.":""));
     }
-    if(diff){
+    if(diff&&!bundle){
       const limit=results[high].room-diff;
       node(out,"p",limit>=0?"Hinnat ovat tasan, jos tarjouksen "+columns[high]+" majoitus maksaa "+euros(limit)+" ennen erillistä siivousmaksua.":"Pelkkä majoituksen hinnan lasku ei riitä tasoittamaan eroa.");
     }
-    if(a.transfer!==b.transfer)node(out,"p","Kuljetuksissa "+columns[a.transfer<b.transfer?0:1]+" säästää "+euros(Math.abs(a.transfer-b.transfer))+". Saman verran voi lisätä majoitukseen, jos muut kulut ovat samat.");
+    if(!bundle&&a.transfer!==b.transfer)node(out,"p","Kuljetuksissa "+columns[a.transfer<b.transfer?0:1]+" säästää "+euros(Math.abs(a.transfer-b.transfer))+". Saman verran voi lisätä majoitukseen, jos muut kulut ovat samat.");
     if(a.hours && b.hours && a.hours!==b.hours){
       const faster=a.hours<b.hours?0:1;
       const extra=results[faster].total-results[1-faster].total;
@@ -156,21 +199,21 @@ export function mountFares(select,apply){
       node(out,"p",columns[i]+" · Ennen lähtöä "+euros(r.due)+(!data[i].due?" (arvio)":"")+", matkalla "+euros(r.local)+".");
       if(!data[i].city)continue;
       if(!r.fits){node(actions,"small",columns[i]+" ylittää lomabudjetin kenttärajan.");continue;}
-      const button=node(actions,"button","Siirrä tarjous "+columns[i]+" lomabudjettiin");
+      const button=node(actions,"button","Siirrä "+(bundle?(i?"omatoimimatka":"pakettimatka"):"tarjous "+columns[i])+" lomabudjettiin");
       button.type="button";
-      button.onclick=()=>apply(data[i].city,r.costs,demo);
+      button.onclick=()=>apply(data[i].city,r.costs,demo,bundle&&i===0);
       el("note").hidden=false;
     }
     if(!actions.childElementCount)node(actions,"small","Valitse kohde, jos haluat siirtää hinnat lomabudjettiin.");
   }
-  el("demo").onclick=()=>{if(replace())fill(sample,true)};
-  el("clear").onclick=()=>{if(replace())fill([{},{}])};
+  el("demo").onclick=()=>{if(replace())fill(bundle?packageSample:sample,true)};
+  el("clear").onclick=()=>{if(replace())fill(bundle?[{flight:"0"},{}]:[{},{}])};
   el("save").onclick=()=>{
     const data=read();
     if(data.some(d=>quote(d).error||quote(d).missing))return message("Täytä molemmat tarjoukset ja tarkista hinnat ennen tallennusta.");
     try{
       if(localStorage.getItem(storeKey)&&!confirm("Korvataanko aiemmin tallennettu tarjousvertailu?"))return;
-      localStorage.setItem(storeKey,JSON.stringify({data,demo}));
+      localStorage.setItem(storeKey,JSON.stringify({data,demo,bundle}));
       message("Tarjousvertailu tallennettu tähän selaimeen.");
     }catch{message("Selain esti tallennuksen.")}
   };
@@ -183,6 +226,8 @@ export function mountFares(select,apply){
         typeof d.city!=="string"||(d.city&&!cityName(d.city))||keys.some(k=>typeof d[k]!=="string")||quote(d).total==null
       ))throw Error();
       if(replace()){
+        if(record.bundle===true&&(record.data[0].flight!=="0"||record.data[0].city!==record.data[1].city))throw Error();
+        choose(record.bundle===true);
         fill(record.data,record.demo===true);
         message("Tallennettu vertailu avattu.");
       }
@@ -200,13 +245,31 @@ export function mountFares(select,apply){
   search();
   render();
   el("app").hidden=false;
+  const bar=box.querySelector(".fare-switch");
+  bar.hidden=false;
+  function show(next){
+    box.open=true;
+    mode(next);
+    box.scrollIntoView({block:"start"});
+  }
+  function choose(next){
+    mode(next);
+    history.replaceState(null,"",next?"#pakettimatka":"#tarjousvertailu");
+  }
+  el("package").onclick=()=>choose(true);
+  el("normal").onclick=()=>choose(false);
   const reveal=()=>{
-    if(location.hash==="#tarjousvertailu"){
-      box.open=true;
-      box.scrollIntoView({block:"start"});
-    }
+    if(["#pakettimatka","#tarjousvertailu"].includes(location.hash))show(location.hash==="#pakettimatka");
   };
-  for(const a of document.querySelectorAll('a[href="#tarjousvertailu"]'))a.addEventListener("click",()=>box.open=true);
+  document.querySelectorAll('a[href="#tarjousvertailu"],a[href="#pakettimatka"]').forEach(a=>a.addEventListener("click",e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    const next=a.hash==="#pakettimatka";
+    if(location.hash!==a.hash)history.pushState(null,"",a.hash);
+    show(next);
+    el(next?"package":"normal").focus({preventScroll:true});
+  }));
   window.addEventListener("hashchange",reveal);
+  mode(false);
   reveal();
 }

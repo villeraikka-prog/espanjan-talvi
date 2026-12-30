@@ -54,3 +54,19 @@
 #fare-result {scroll-margin-top:7rem}
 @media(max-width:850px){.fare a.fare-jump {display:flex!important;margin-top:.7rem}}
 @media(max-width:365px){#fare-hours .fare-row {grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.fare-switch {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem;padding:.3rem;background:#edf3ef;border-radius:.9rem;margin:1rem 0}
+#tarjousvertailu .fare-switch button {padding:.6rem .35rem;border-color:transparent;background:transparent;hyphens:auto}
+#tarjousvertailu .fare-switch [aria-pressed=true] {background:#15584e;color:white}
+#pakettimatka {scroll-margin-top:12rem}
+#pakettimatka h2 {font:600 clamp(1.38rem,3.8vw,2rem)/1.16 Georgia,serif;letter-spacing:-.02em;hyphens:auto}
+#pakettimatka summary {cursor:pointer;padding:.85rem 0;font-weight:bold}
+#pakettimatka a {display:inline;padding:0;border:0;text-decoration:underline;color:#15584e}
+.fare-receipt,.fare-limit {background:#faf4e8;color:#413625;border-left:4px solid #bd8846;padding:.9rem 1rem;border-radius:.2rem .8rem .8rem .2rem}
+#pakettimatka .fare-receipt p {margin:.5rem 0}
+.fare-receipt p:nth-child(-n+3) {display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-bottom:.5rem;border-bottom:1px dashed #cbbd9e}
+.fare-receipt b {white-space:nowrap;font-size:1.12em}
+#fare-cities label:has(+ [hidden]) {grid-column:1/-1}
+#fare-prices label[hidden]+label {grid-column:3}
+#fare-caption {text-align:center;padding:.5rem;background:#15584e;color:white;border-radius:.45rem;margin-top:.7rem;font-weight:bold}
+@media(max-width:365px){#fare-prices label[hidden]+label {grid-column:2}.fare-switch {grid-template-columns:1fr}}
