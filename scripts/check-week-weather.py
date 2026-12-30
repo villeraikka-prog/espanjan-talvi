@@ -39,7 +39,60 @@ def context(br,js=True):
     return c,p
 
 
+def bridges(br):
+    import os
+    c,p=context(br)
+    L=p.locator
+    url=base+'/lomaviikon-saa/'
+    months=[(2,'helmikuussa',18,22),(1,'tammikuussa',18,25),(3,'maaliskuussa',20,25),(4,'huhtikuussa',22,24),(5,'toukokuussa',25,25),(6,'kesakuussa',30,24),(9,'syyskuussa',28,24)]
+    for m,slug,low,last in (months[:1] if '--sample' in sys.argv else months):
+        path='/artikkelit/espanja-'+slug+'/'
+        assert p.goto(base+path).status==200
+        assert L('link[rel=canonical]').get_attribute('href')==base+path
+        assert L('.mw-weeks').count()==1
+        L('a[href="#viikkosaa"]').first.click()
+        p.wait_for_function("()=>document.querySelector('#mw-question').getBoundingClientRect().top<400")
+        assert L('#mw-question').bounding_box()['y']>=45
+        L('.mw-weeks summary').click()
+        expected=L('.mw-weeks tbody tr').evaluate_all("rows=>Object.fromEntries(rows.map(r=>[r.cells[0].textContent,[...r.querySelectorAll('b')].map(b=>b.textContent)]))")
+        assert len(expected)==4
+        for width in ([320,390,768,1440] if m==2 else [390]):
+            p.set_viewport_size(dict(width=width,height=850))
+            assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(m,width)
+            assert L('.mw-weeks table').evaluate("e=>e.getBoundingClientRect().right<=innerWidth"),(m,width)
+            if os.getenv('BM_SNAP') and m==2 and width in (320,1440):
+                L('.mw-weeks').screenshot(path=os.environ['BM_SNAP']+str(width)+'.jpg')
+        links=L('.mw-weeks details div a').evaluate_all("aa=>aa.map(a=>a.href)")
+        assert len(links)==2
+        for i,link in enumerate(links):
+            p.goto(link)
+            L('#wk-tool').wait_for()
+            try:
+                p.wait_for_function("day=>document.getElementById('wk-day').value==day",arg=last if i else 1,timeout=30000)
+            except Exception:
+                print(link,p.url,L('#wk-day').input_value(),L('#wk-month').input_value(),errors,flush=True)
+                raise
+            assert int(L('#wk-low').input_value())==low and int(L('#wk-month').input_value())==m
+            assert L('#wk-guide a').get_attribute('href')==path
+            result=L('#wk-bars li').evaluate_all("rows=>Object.fromEntries(rows.map(r=>[r.querySelector('a').textContent,r.querySelector('span').textContent.split(' ')[0]]))")
+            assert result=={k:v[i] for k,v in expected.items()},result
+        assert L('#wk-dates').inner_text().find(L('#wk-title').inner_text().split(' · ')[0])>=0
+        print('Matched both weeks and all stations',slug,flush=True)
+    L('#wk-length').select_option('14')
+    L('#wk-last').evaluate("b=>b.scrollIntoView({block:'center',behavior:'instant'})")
+    L('#wk-last').click()
+    assert L('#wk-day').input_value()==('15' if '--sample' in sys.argv else '17'),L('#wk-title').inner_text()
+    L('#wk-first').evaluate("b=>b.scrollIntoView({block:'center',behavior:'instant'})")
+    L('#wk-first').click()
+    assert L('#wk-day').input_value()=='1'
+    assert not errors,errors
+    c.close()
+    hits.clear();seen.clear()
+
 def run(br):
+    if '--months' in sys.argv:
+        bridges(br)
+        if '--only' in sys.argv:return
     import os
     url=base+'/lomaviikon-saa/'
     c,p=context(br)

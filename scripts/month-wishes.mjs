@@ -45,8 +45,8 @@ import {monthPicks,criteria,priorities} from "../public/assets/month-picks.mjs";
 import {monthNames} from "../public/assets/weather-match.mjs";
 
 export const seasonDescriptions={
-  1:"Missä Espanjassa on lämmintä tammikuussa? Vertaa Málagan ja Teneriffan päiviä, öitä ja sadepäiviä. Laske viikon hinta Málagassa kahdelle tai perheelle.",
-  2:"Espanja helmikuussa – missä on lämpimintä? Vertaa Málagan ja Teneriffan säätä, tarkista Fuengirolan lämmitetyt altaat ja laske hiihtoloman hinta.",
+  1:"Missä Espanjassa on lämmintä tammikuussa? Vertaa Málagaa ja Teneriffaa, katso kuinka usein rannikolla päästään 18 asteeseen ja laske viikon hinta Málagassa.",
+  2:"Missä Espanjassa on lämmintä helmikuussa? Vertaa kuun alkua ja loppua, tutustu Fuengirolan lämmitettyihin altaisiin ja laske hiihtoloman hinta.",
   3:"Missä Espanjassa on maaliskuussa yli 20 astetta? Vertaa kuun alkua ja loppua 25 vuoden säähavainnoista ja laske viikon hinta Alicantessa ja Málagassa.",
   4:"Huhtikuussa Málagan seudulla on päivisin noin 21 °C, meressä 16 °C. Vertaa kevään uintikelejä ja laske, mitä viikko Fuengirolassa maksaisi kahdelle.",
   5:"Torreviejassa päivän ylin on toukokuussa noin 24 °C ja meri 18 °C. Vertaa kuun alkua ja loppua sekä Alicanten ja Málagan rantoja. Milloin kannattaa uida?",

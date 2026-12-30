@@ -1,3 +1,4 @@
+import {guides,guideUrl,lastStart} from "./month-weeks.mjs";
 import {towns,stamp,score,findDates,period} from "./week-math.mjs";
 const $=id=>document.getElementById("wk-"+id);
 const value=id=>Number($(id).value);
@@ -20,12 +21,17 @@ function render(data){
   $("error").textContent=error;
   $("results").hidden=!!error;
   document.getElementById("viikot").hidden=!!error;
+  $("dates").hidden=!!error;
+  $("dates").textContent="Vertailun ajankohta "+period(time,length)+" · "+length+" päivää. Tarkista erikseen yöpymisten määrä.";
   if(error){
     $("status").textContent="";
     return;
   }
   const rows=ids.map(id=>({id,...score(data[id],time,prefs)})).sort((a,b)=>(b.ratio??-1)-(a.ratio??-1));
   $("title").textContent=period(time,length)+" · "+(high===60?"vähintään "+low:low+"–"+high)+" °C";
+  const m=value("month");
+  $("guide").hidden=!guides[m];
+  $("guide").innerHTML=guides[m]?`<a href="${guideUrl(m)}">${guides[m][0]} · sää, merivesi ja matkavinkit</a>`:"";
   $("goal").textContent="Kuinka monena vuonna "+length+" päivän jaksoon osui vähintään "+need+(need===1?" sopiva päivä":" sopivaa päivää")+(rain?" ja sadetta kertyi näinä päivinä alle millimetri päivässä":"")+"?";
   $("bars").innerHTML=rows.map(s=>`<li><div><a href="#viikko-${s.id}">${towns[s.id]}</a><strong>${percent(s)}</strong></div>
     <div class="wk-track" aria-hidden="true"><i style="width:${100*(s.ratio??0)}%"></i></div>
@@ -41,9 +47,29 @@ async function boot(){
   const response=await fetch("/assets/week-observations.json");
   if(!response.ok)throw Error();
   const data=await response.json();
-  const month=Number(location.hash.match(/^#kuu-(\d{1,2})$/)?.[1]);
-  if(month>=1&&month<=12)$("month").value=month;
+  function preset(){
+    const match=location.hash.match(/^#kuu-(\d{1,2})(?:-(alku|loppu))?$/);
+    const m=Number(match?.[1]);
+    if(!(m>=1&&m<=12))return;
+    $("month").value=m;
+    days();
+    $("day").value=match[2]==="alku"?1:lastStart(m);
+    $("length").value=7;
+    options("need",7,4);
+    $("low").value=guides[m]?.[2]??25;
+    $("high").value=60;
+    $("rain").checked=false;
+    for(const c of checks)c.checked=true;
+    render(data);
+  }
   days();
+  preset();
+  window.addEventListener("hashchange",preset);
+  for(const id of ["first","last"])$(id).addEventListener("click",()=>{
+    $("day").value=id==="first"?1:Math.max(1,lastStart(value("month"))+7-value("length"));
+    render(data);
+    $("title").focus();
+  });
   $("tool").addEventListener("change",e=>{
     if(e.target===$("month"))days();
     if(e.target===$("length"))options("need",value("length"),Math.ceil(value("length")/2));

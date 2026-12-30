@@ -301,7 +301,7 @@ export function lodging(id, escape) {
 
 export const months = [
   {
-    slug:"espanja-tammikuussa", name:"Espanja tammikuussa", title:"Espanja tammikuussa – sää ja lämpimimmät kohteet",
+    slug:"espanja-tammikuussa", name:"Espanja tammikuussa", title:"Espanja tammikuussa – sää, merivesi ja lämpimimmät kohteet",
     teaser:"Leudot yöt, vähäinen sade vai lämpimät päivät? Katso, missä ero tuntuu.",
     summary:"Alicantessa päivän ylin on tammikuussa keskimäärin 17 °C. Vertaa sadetta, yölämpöä ja merivettä sekä suunnittele viikko Málagassa ilman autoa.",
     lead:"Jos haet tammikuussa lämpöä, Alicantessa päivän ylin on keskimäärin 17 °C ja Teneriffan etelässä lähes 22 °C. Alicantessa pääset keskustasta suoraan rannalle kävelemään. Málagassa voit vaihtaa rantapäivän museokierrokseen.",
@@ -317,7 +317,7 @@ export const months = [
     nextText:"Jos toivot lämpimämpää uintivettä, helmikuuhun odottaminen ei auta. Alicanten edustalla meri on helmikuussa hieman tammikuuta viileämpi.", next:2,
   },
   {
-    slug:"espanja-helmikuussa", name:"Espanja helmikuussa", title:"Espanja helmikuussa – sää ja lämpimimmät lomakohteet",
+    slug:"espanja-helmikuussa", name:"Espanja helmikuussa", title:"Espanja helmikuussa – sää, lämpimimmät kohteet ja hiihtoloma",
     teaser:"Vietä talvilomaviikko junan varrella tai tee kävelyretkiä kaupungissa.",
     summary:"Missä helmikuussa on lämpimintä? Vertaa Murcian, Fuengirolan ja Alicanten lämpötiloja, sadetta ja merivettä. Katso viikon hiihtolomaohjelma.",
     lead:"Manner-Espanjan vertailussa lämpimimmät helmikuun päivät ovat Murciassa. Päivän ylin on siellä keskimäärin 18,4 °C. Fuengirolassa hiihtolomaa voi viettää rannalla, mutta meri on vasta 15-asteinen. Teneriffan etelässä päivän ylin on noin 22 °C.",

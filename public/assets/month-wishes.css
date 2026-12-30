@@ -151,3 +151,30 @@ body .mw-panel [data-window-change]{font-size:.96rem;line-height:1.55;border-lef
   .week-costs thead th+th { padding-left:.2rem }
   .week-costs thead th:nth-child(2) { padding-right:.2rem }
 }
+
+.mw-weeks{margin:1.75rem 0;padding:clamp(.95rem,3vw,2rem);background:#eff6f2;color:#123e3d;border:1px solid #c9ded6;border-radius:1.15rem;scroll-margin-top:6rem}
+.mw-weeks h2{margin:0 0 .65rem;font:500 clamp(1.55rem,3vw,2.1rem)/1.16 Georgia,serif;text-wrap:balance}
+.mw-weeks p{margin:.65rem 0;max-width:70ch;line-height:1.55}
+.mw-weeks details{margin:.9rem 0;border-block:1px solid #c2d7cf;padding:0}
+.mw-weeks summary{font-weight:700;cursor:pointer;padding:.9rem 0;color:#12534a}
+.mw-weeks table{display:table;width:100%;max-width:42rem;min-width:0;table-layout:fixed;border-collapse:collapse;font:1rem/1.35 system-ui;color:inherit}
+.mw-weeks caption{text-align:left;padding:.6rem 0;font-weight:600}
+.mw-weeks :is(td,th){background:none;border:0;text-align:center;padding:.5rem .3rem;font-variant-numeric:tabular-nums}
+.mw-weeks th:first-child{text-align:left}
+.mw-weeks td span{display:block;margin:.3rem auto 0;height:.4rem;border-radius:.5rem;background:linear-gradient(to right,#176c62 var(--share),#d2e3dc var(--share));max-width:8rem}
+.mw-weeks details p{font-size:.94rem}
+.mw-weeks div{display:flex;flex-wrap:wrap;gap:.55rem;margin:.75rem 0 0}
+.mw-weeks details div{margin-bottom:1rem}
+.mw-weeks div a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:.62rem .95rem;border-radius:.7rem;border:1px solid #81a99e;color:#104e47;line-height:1.4;font-weight:650;text-underline-offset:3px}
+.mw-weeks>div a:first-child,.mw-weeks div a:hover{background:#11584f;color:white}
+@media(max-width:540px){.mw-weeks div a{width:100%;font-size:.98rem}.mw-weeks :is(th,td){font-size:.88rem;padding:.5rem .08rem}}
+
+.mw-weeks table :is(th,td,caption){font-family:system-ui,sans-serif}
+.mw-weeks summary{scroll-margin-top:6rem}
+@media(min-width:1000px){
+.mw-weeks{display:grid;grid-template-columns: minmax(0, .85fr) minmax(0,1.15fr);gap:0 2rem;align-items:start;grid-template-rows:auto auto 1fr}
+.mw-weeks details{grid-column:2;grid-row:1/4;margin:0;padding:0 0 0 1.5rem;border:0;border-left:1px solid #bdd5cd}
+.mw-weeks summary{padding:.75rem;background:#dcece5;border-radius:.65rem}
+.mw-weeks>div{grid-column:1}
+.mw-weeks details div a{flex:auto;font-size:.95rem}
+}

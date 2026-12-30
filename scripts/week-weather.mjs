@@ -1,5 +1,6 @@
 import {readFileSync} from "node:fs";
 import {hotelSearch} from "../public/assets/hotel-search.mjs";
+import {guides,guideUrl} from "../public/assets/month-weeks.mjs";
 import {towns,score,stamp} from "../public/assets/week-math.mjs";
 const flights={
   "malaga": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_week_agp&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Fmalaga-spain%2F",
@@ -18,7 +19,7 @@ const sample=(id,day)=>{
 export function weekPage({photo,renderImage,renderHead,renderHeader,renderBreadcrumbs,renderFooter,canonicalOrigin}){
  const route="/lomaviikon-saa/";
  const title="Espanjan sää lomaviikollasi – vertaa neljää kaupunkia | Espanjaopas";
- const description="Milloin Espanjassa tarkenee? Vertaa Alicanten, Málagan, Murcian ja Valencian lomaviikkoja vuosien 2002–2026 säähavaintojen perusteella.";
+ const description="Valitse matkapäivät ja vertaa lämpöä ja sadetta Alicantessa, Málagassa, Murciassa ja Valenciassa. Katso 25 vuoden havainnoista, kannattaako lähtöä siirtää.";
  const breadcrumb=[["Etusivu","/"],["Oppaat","/artikkelit/"],["Lomaviikon sää",route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
  const mapStyles='<link rel="stylesheet" href="/assets/week-weather.css"><script type="module" src="/assets/week-weather.mjs"></script>';
  return `${renderHead({photo,route,title,description,breadcrumb,mapStyles})}
@@ -32,11 +33,12 @@ ${renderBreadcrumbs("Lomaviikon sää",'<a href="/artikkelit/">Oppaat</a><span a
 <p class="lede">Kuinka usein Alicantessa on vähintään neljänä päivänä viikossa 25 astetta tai enemmän? Toukokuun ensimmäisellä viikolla näin kävi 4 vuonna 25:stä ja viimeisellä viikolla 18 vuonna 24:stä.</p>
 <a href="#lomasaavertailu">Vertaa omia matkapäiviä ↓</a></header>${renderImage(photo,{eager:true})}</div>
 <section id="lomasaavertailu">
-${months.map((_,i)=>`<span class="wk-anchor" id="kuu-${i+1}" aria-hidden="true"></span>`).join("")}
+${months.flatMap((_,i)=>(guides[i+1]?["","-alku","-loppu"]:[""]).map(suffix=>`<span class="wk-anchor" id="kuu-${i+1}${suffix}" aria-hidden="true"></span>`)).join("")}
 <h2>Missä lämpöä riittää?</h2>
 <p>Valitse matkan alku ja kesto. Vertailu kertoo, kuinka usein sää on vastannut toiveitasi samoina päivinä aiempina vuosina. Se ei ole sääennuste.</p>
 <p id="wk-loading">Vertailu tarvitsee JavaScriptin ja säähavainnot. <a href="#toukokuu">Katso myös toukokuun esimerkki.</a></p>
 <div id="wk-tool" hidden>
+<div class="wk-presets"><button type="button" id="wk-first">Kuun alku</button><button type="button" id="wk-last">Kuun loppu</button><a href="#wk-results">Näytä tulokset ↓</a></div>
 <div class="wk-grid">
 <div class="wk-form">
 <div class="wk-fields">
@@ -53,8 +55,8 @@ ${months.map((_,i)=>`<span class="wk-anchor" id="kuu-${i+1}" aria-hidden="true">
 <p id="wk-error" role="alert"></p>
 <div id="wk-results">
 <p class="eyebrow">Valittu ajankohta</p><h3 id="wk-title" tabindex="-1"></h3>
-<p id="wk-goal"></p><ol id="wk-bars"></ol><p id="wk-status" role="status"></p>
-<a href="#viikot">Vertaa muita lähtöpäiviä ↓</a> · <a href="#menetelma">Mistä luvut tulevat?</a>
+<p id="wk-guide" hidden></p><p id="wk-goal"></p><ol id="wk-bars"></ol><p id="wk-status" role="status"></p>
+<a href="#wk-travel">Katso lennot ja majoitukset ↓</a> · <a href="#viikot">Vertaa muita lähtöpäiviä ↓</a> · <a href="#menetelma">Mistä luvut tulevat?</a>
 </div></div>
 <section id="viikot"><h2>Joustaako lähtöpäiväsi?</h2>
 <p>Näet enintään kolme eri jaksoa. Ne eivät mene päällekkäin. Valitse jakso, niin näet sen kaikissa valitsemissasi kohteissa.</p>
@@ -66,7 +68,7 @@ ${months.map((_,i)=>`<span class="wk-anchor" id="kuu-${i+1}" aria-hidden="true">
 <p>Kuinka usein viikon aikana oli vähintään neljä päivää, joina lämpötila nousi 25 asteeseen tai sen yli? Taulukon luvut eivät muutu yllä olevien valintojen mukana.</p>
 <table><thead><tr><th scope="col">Kohde</th><th scope="col">1.–7.5.</th><th scope="col">25.–31.5.</th></tr></thead><tbody>${entries.map(([id,name])=>`<tr><th scope="row">${name}</th>${sample(id,1)}${sample(id,25)}</tr>`).join("")}</tbody></table>
 <p>Murcia on sisämaassa. Jos haet rantalomaa, katso myös <a href="/meriveden-lampotila-espanjassa/">meriveden lämpötilat</a> ja <a href="/artikkelit/espanja-kesakuussa/">kesäkuun uimakelit</a>.</p></section>
-<section id="wk-travel"><h2>Suunnittele matka</h2><p>Hae hinnat samoille päiville ja koko seurueelle. Valintasi eivät siirry varauspalveluihin. Mainoslinkit avautuvat uuteen välilehteen. Voimme saada varauksesta palkkion.</p>
+<section id="wk-travel"><h2>Suunnittele matka</h2><p id="wk-dates" hidden></p><p>Hae hinnat samoille päiville ja koko seurueelle. Valintasi eivät siirry varauspalveluihin. Mainoslinkit avautuvat uuteen välilehteen. Voimme saada varauksesta palkkion.</p>
 <div class="wk-trips">${entries.map(([id,name])=>{
  const h=hotelSearch(id,"eo-week-"+id);
  return `<article id="viikko-${id}"><h3>${name}</h3>
@@ -83,6 +85,7 @@ ${months.map((_,i)=>`<span class="wk-anchor" id="kuu-${i+1}" aria-hidden="true">
 <p>Aineisto on käsitelty 29.12.2026. Asemien viimeisimmät havaintopäivät vaihtelevat. Málagan havainnot ovat lentoasemalta. Rannikolla sää voi poiketa kaupungin tai lentoaseman säästä.</p>
 <p><a href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily">NOAA NCEI · GHCN-Daily</a> · <a href="https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt">Aineiston kuvaus</a></p>
 <p>${entries.map(([id,name])=>`<a href="https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/${obs[id].id}.dly">${name} (${obs[id].id})</a>`).join(" · ")}</p>
+<nav class="wk-presets" aria-label="Kuukausioppaat">${Object.keys(guides).map(m=>`<a href="${guideUrl(m)}#viikkosaa">${guides[m][0]}</a>`).join("")}</nav>
 <p>Vertaa myös <a href="/artikkelit/milloin-espanjaan/">koko vuoden säätä</a>, <a href="/artikkelit/hiihtoloma-espanjassa/">hiihtolomaviikkoja</a>, <a href="/artikkelit/espanja-huhtikuussa/">huhtikuun lämpötiloja</a> ja <a href="/artikkelit/espanja-toukokuussa/">toukokuun rantakohteita</a>.</p></section>
 </main>${renderFooter()}</body></html>`;
 }
