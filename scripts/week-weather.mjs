@@ -1,6 +1,6 @@
 import {readFileSync} from "node:fs";
 import {hotelSearch} from "../public/assets/hotel-search.mjs";
-import {guides,guideUrl} from "../public/assets/month-weeks.mjs";
+import {autumnSlots,guides,guideUrl} from "../public/assets/month-weeks.mjs";
 import {towns,score,stamp} from "../public/assets/week-math.mjs";
 const flights={
   "malaga": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_week_agp&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Fmalaga-spain%2F",
@@ -33,7 +33,7 @@ ${renderBreadcrumbs("Lomaviikon sää",'<a href="/artikkelit/">Oppaat</a><span a
 <p class="lede">Kuinka usein Alicantessa on vähintään neljänä päivänä viikossa 25 astetta tai enemmän? Toukokuun ensimmäisellä viikolla näin kävi 4 vuonna 25:stä ja viimeisellä viikolla 18 vuonna 24:stä.</p>
 <a href="#lomasaavertailu">Vertaa omia matkapäiviä ↓</a></header>${renderImage(photo,{eager:true})}</div>
 <section id="lomasaavertailu">
-${months.flatMap((_,i)=>(guides[i+1]?["","-alku","-loppu"]:[""]).map(suffix=>`<span class="wk-anchor" id="kuu-${i+1}${suffix}" aria-hidden="true"></span>`)).join("")}
+${months.flatMap((_,i)=>(guides[i+1]?["","-alku","-loppu",...(autumnSlots[i+1]??[]).map(k=>"-"+k)]:[""]).map(suffix=>`<span class="wk-anchor" id="kuu-${i+1}${suffix}" aria-hidden="true"></span>`)).join("")}
 <h2>Missä lämpöä riittää?</h2>
 <p>Valitse matkan alku ja kesto. Vertailu kertoo, kuinka usein sää on vastannut toiveitasi samoina päivinä aiempina vuosina. Se ei ole sääennuste.</p>
 <p id="wk-loading">Vertailu tarvitsee JavaScriptin ja säähavainnot. <a href="#toukokuu">Katso myös toukokuun esimerkki.</a></p>

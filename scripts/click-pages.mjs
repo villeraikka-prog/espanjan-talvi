@@ -364,6 +364,14 @@ export default {
   "/artikkelit/malaga-vai-fuengirola/": [
     "Expedia",
     "Interhome"
+  ],
+  "/artikkelit/espanja-lokakuussa/": [
+    "Expedia",
+    "Interhome"
+  ],
+  "/artikkelit/espanja-marraskuussa/": [
+    "Expedia",
+    "Interhome"
   ]
 };
 export const events = {
@@ -878,5 +886,13 @@ export const events = {
   "/artikkelit/malaga-vai-fuengirola/|Expedia|eo-coast-malaga": ["hotelli","Málaga"],
   "/artikkelit/malaga-vai-fuengirola/|Interhome|eo-coast-malaga": ["loma-asunto","Málaga"],
   "/artikkelit/malaga-vai-fuengirola/|Expedia|eo-coast-fuengirola": ["hotelli","Fuengirola"],
-  "/artikkelit/malaga-vai-fuengirola/|Interhome|eo-coast-fuengirola": ["loma-asunto","Fuengirola"]
+  "/artikkelit/malaga-vai-fuengirola/|Interhome|eo-coast-fuengirola": ["loma-asunto","Fuengirola"],
+  "/artikkelit/espanja-lokakuussa/|Expedia|eo-syksy-10-alicante": ["hotelli","Alicante"],
+  "/artikkelit/espanja-lokakuussa/|Interhome|eo-syksy-10-alicante": ["loma-asunto","Alicante"],
+  "/artikkelit/espanja-lokakuussa/|Expedia|eo-syksy-10-fuengirola": ["hotelli","Fuengirola"],
+  "/artikkelit/espanja-lokakuussa/|Interhome|eo-syksy-10-fuengirola": ["loma-asunto","Fuengirola"],
+  "/artikkelit/espanja-marraskuussa/|Expedia|eo-syksy-11-malaga": ["hotelli","Málaga"],
+  "/artikkelit/espanja-marraskuussa/|Interhome|eo-syksy-11-malaga": ["loma-asunto","Málaga"],
+  "/artikkelit/espanja-marraskuussa/|Expedia|eo-syksy-11-alicante": ["hotelli","Alicante"],
+  "/artikkelit/espanja-marraskuussa/|Interhome|eo-syksy-11-alicante": ["loma-asunto","Alicante"]
 };

@@ -12,6 +12,7 @@ import { week } from "./week-plan.mjs";
 import { weekPreview } from "./month-weeks.mjs";
 import { wishes, seasonDescriptions } from "./month-wishes.mjs";
 import { renderMonthWindow } from "./month-window.mjs";
+import {autumnPage} from "./autumn.mjs";
 import {weekPage} from "./week-weather.mjs";
 import { pairs as coastPairs, coastPage } from "./coast-pairs.mjs";
 import { easterPage, easterSlug } from "./easter-guide.mjs";
@@ -519,7 +520,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     jumps = [...jumps,["ehdinko","Ehdinkö vuoroon?"]];
   }
   const relevant = {
-    "milloin-espanjaan": [["espanja-tammikuussa","Tammikuu · missä on lämpimintä?"],["espanja-helmikuussa","Helmikuu · talviloma ilman autoa"],["espanja-maaliskuussa","Maaliskuu · kevään sää ja uiminen"],["espanja-huhtikuussa","Huhtikuu · rantapäivä vai kaupunkiloma?"],["espanja-toukokuussa","Toukokuu · Torreviejan rannat"],["espanja-kesakuussa","Kesäkuu · uiminen ja juhannus"],["espanja-syyskuussa","Syyskuu · lämmin meri"]],
+    "milloin-espanjaan": [["espanja-tammikuussa","Tammikuu · missä on lämpimintä?"],["espanja-helmikuussa","Helmikuu · talviloma ilman autoa"],["espanja-maaliskuussa","Maaliskuu · kevään sää ja uiminen"],["espanja-huhtikuussa","Huhtikuu · rantapäivä vai kaupunkiloma?"],["espanja-toukokuussa","Toukokuu · Torreviejan rannat"],["espanja-kesakuussa","Kesäkuu · uiminen ja juhannus"],["espanja-syyskuussa","Syyskuu · lämmin meri"],["espanja-lokakuussa","Lokakuu · syyslomaviikot ja uiminen"],["espanja-marraskuussa","Marraskuu · lämpimät kävelypäivät"]],
     "aurinkorannikko-ilman-autoa": [["malagan-lentokentalta-keskustaan","C1-junalla Málagan keskustaan"],["malagan-lentokentalta-marbellaan","Bussilla Marbellaan"],["malagan-lentokentalta-fuengirolaan","Málagan lentokentältä Fuengirolaan"],["malaga-vai-alicante","Málaga vai Alicante?"],["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"]],
     "costa-calida-ilman-autoa": [["los-alcazares-vai-san-pedro-del-pinatar","Los Alcázares vai San Pedro del Pinatar?"],["costa-blanca-vai-costa-calida","Costa Blanca vai Costa Cálida?"]],
     "costa-de-almeria-ilman-autoa": [["almeria-vai-almerimar","Almería vai Almerimar?"],["roquetas-de-mar-vai-almerimar","Roquetas de Mar vai Almerimar?"]],
@@ -529,7 +530,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     "alicanten-lentokentalta-torreviejaan": [["fuengirola-vai-torrevieja","Torrevieja vai Fuengirola? Vertaa matkan kuluja"]],
     "torrevieja-majoitusalueet": [["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"]],
     "costa-blanca-vai-aurinkorannikko": [["fuengirola-vai-torrevieja","Fuengirola vai Torrevieja?"],["malaga-vai-alicante","Málaga vai Alicante?"]],
-    "espanja-syyskuussa":[["espanja-kesakuussa","Kuinka lämmin meri on kesäkuussa?"]],
+    "espanja-syyskuussa":[["espanja-lokakuussa","Vieläkö lokakuussa tarkenee uida?"],["espanja-kesakuussa","Kuinka lämmin meri on kesäkuussa?"]],
     "espanja-kesakuussa":[["espanja-toukokuussa","Toukokuun sää"],["espanja-syyskuussa","Syyskuun uimavedet"]],
     "espanja-toukokuussa":[["espanja-kesakuussa","Kesäkuun sää ja rannat"],["espanja-huhtikuussa","Huhtikuun sää ja uintikelit"],["milloin-espanjaan","Vertaa Espanjan matkakuukausia"],["espanja-syyskuussa","Espanjan sää ja merivesi syyskuussa"]],
   }[slug];
@@ -682,6 +683,7 @@ export function renderOrganicGuideOutputs() {
   const decisions = decisionPages({photos:photoById, renderImage, renderHead, renderHeader, renderBreadcrumbs, renderFooter, canonicalOrigin, maps:travelMapRenderers});
   return new Map([
     [path.join(publicRoot,"talvehtiminen-espanjassa","index.html"),winter],
+    ...[10,11].map(m=>[path.join(publicRoot,articleDirectoryRoute,m===10?"espanja-lokakuussa":"espanja-marraskuussa","index.html"),autumnPage(m,{photos:photoById,renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})]),
     [path.join(publicRoot,"lomaviikon-saa","index.html"),weekPage({photo:photoById.get("valencia"),renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})],
     [path.join(publicRoot,articleDirectoryRoute,skiSlug,"index.html"),skiPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})],
     [path.join(publicRoot,articleDirectoryRoute,staySlug,"index.html"),stayPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,renderFooter,canonicalOrigin})],

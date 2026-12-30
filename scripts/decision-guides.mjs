@@ -155,7 +155,7 @@ export function directoryChoices() {
     <div class="guide-year">${"Tammi Helmi Maalis Huhti Touko Kesä Heinä Elo Syys Loka Marras Joulu".split(" ").map((start,i)=>{
       const month=i+1;
       const name=start+"kuu";
-      const guide=months.find(m=>m.month===month)?.slug || ({5:"espanja-toukokuussa",6:"espanja-kesakuussa",9:"espanja-syyskuussa"})[month];
+      const guide=months.find(m=>m.month===month)?.slug || ({5:"espanja-toukokuussa",6:"espanja-kesakuussa",9:"espanja-syyskuussa",10:"espanja-lokakuussa",11:"espanja-marraskuussa"})[month];
       const href=guide?"/artikkelit/"+guide+"/":"/artikkelit/milloin-espanjaan/#saakalenteri?kk="+month+"";
       return `<a href="${href}"><strong>${name}</strong><span>${guide?"Opas":"Säävertailu"}</span></a>`;
     }).join("")}</div>
@@ -195,7 +195,7 @@ export function winterContent() {
     <p>Vertailun alin vuokraindeksi on Águilasissa (8,3 €/m²/kk). Seuraavana on Roquetas de Mar (9,2 €/m²/kk). Pyydä talviasunnosta erillinen tarjous. Lämmitys, siivous ja päivittäiset matkat voivat muuttaa järjestystä.</p>
     ${climate(trips.map(t=>t.id),1,"winter","Monella kohteella on sama sääasema. Murcian asema on sisämaassa. Mar Menorin luvut kuvaavat Välimeren puolta. Huelvan ja Murcian kohdalla meriluku on lähirannikolta.")}
     <details class="shoulder"><summary>Marraskuu vai joulukuu?</summary><p>Alicantessa päivän ylin laskee marraskuun 20,5 asteesta joulukuun 17,7 asteeseen. Myös meri viilenee 18,9 asteesta 16,3 asteeseen. Málagan lentoasemalla kumpanakin kuukautena sataa keskimäärin 100 mm.</p>
-    <p>Jos pidät pitkistä ulkoilupäivistä, aloita talvi jo marraskuussa. Joulukuun majoitusta valitessa kannattaa kysyä erikseen olohuoneen ja makuuhuoneen lämmityksestä. <a href="/kohteet/alicante/?kuukausi=11&amp;vertaa=12#kuukausivertailu">Vertaa kuukausia Alicantessa</a>.</p></details>
+    <p>Jos pidät pitkistä ulkoilupäivistä, katso ensin <a href="/artikkelit/espanja-marraskuussa/#viikkosaa">marraskuun alku- ja loppukuun kävelysäät</a>. Joulukuun majoitusta valitessa kannattaa kysyä erikseen olohuoneen ja makuuhuoneen lämmityksestä. <a href="/kohteet/alicante/?kuukausi=11&amp;vertaa=12#kuukausivertailu">Vertaa kuukausia Alicantessa</a>.</p></details>
     ${marMenorChoiceContent()}
     <div class="season-next"><a href="/artikkelit/fuengirola-vai-torrevieja/">Fuengirola vai Torrevieja?</a><a href="/artikkelit/costa-blanca-vai-costa-calida/">Costa Blanca vai Costa Cálida?</a><a href="#budjetti">Kuukauden kulut</a></div>
   </section>`;

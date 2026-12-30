@@ -136,7 +136,7 @@ for (const [filePath, expectedHtml] of generatedDestinationOutputs) {
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated destination page is stale: ${path.relative(publicRoot, filePath)}`);
 }
 const generatedOrganicGuideOutputs = renderOrganicGuideOutputs();
-assert.equal(generatedOrganicGuideOutputs.size, 44, "Guide generator must produce 43 guides and their directory");
+assert.equal(generatedOrganicGuideOutputs.size, 46, "Guide generator must produce 45 guides and their directory");
 for (const [filePath, expectedHtml] of generatedOrganicGuideOutputs) {
   assert.ok(existsSync(filePath), `Generated organic guide is missing: ${path.relative(publicRoot, filePath)}`);
   assert.equal(readFileSync(filePath, "utf8").replaceAll("\r\n", "\n"), expectedHtml.replaceAll("\r\n", "\n"), `Generated organic guide is stale: ${path.relative(publicRoot, filePath)}`);
@@ -297,6 +297,8 @@ for (const [slug, heading] of [
   ["espanja-toukokuussa", "Espanja toukokuussa"],
   ["espanja-kesakuussa", "Espanja kesäkuussa"],
   ["espanja-syyskuussa", "Espanja syyskuussa"],
+  ["espanja-lokakuussa", "Espanja lokakuussa"],
+  ["espanja-marraskuussa", "Espanja marraskuussa"],
 ]) {
   const route = `/artikkelit/${slug}/`;
   const articleHtml = readFileSync(path.join(publicRoot, "artikkelit", slug, "index.html"), "utf8");
@@ -311,7 +313,7 @@ for (const [slug, heading] of [
 }
 const yearStrip = articleDirectoryHtml.split('class="guide-year">')[1].split('</div>')[0];
 assert.equal((yearStrip.match(/<a href=/g)||[]).length,12);
-for(const month of [7,8,10,11,12]) assert.ok(yearStrip.includes("#saakalenteri?kk="+month+'"'));
+for(const month of [7,8,12]) assert.ok(yearStrip.includes("#saakalenteri?kk="+month+'"'));
 assert.ok(readFileSync(path.join(publicRoot,"alicante-vai-torrevieja/index.html"),"utf8").includes('href="/?kohteet=alicante,torrevieja#comparison-results"'));
 const coastGuide = readFileSync(path.join(publicRoot, "artikkelit/costa-de-almeria-ilman-autoa/index.html"), "utf8");
 assert.equal((coastGuide.match(/data-map-panel/g) || []).length, 5);
@@ -652,7 +654,7 @@ for (const [filePath, html] of generatedDestinationOutputs) {
   for (const item of breadcrumbData.itemListElement) assert.ok(breadcrumbNav.includes(item.name), `Structured breadcrumb item is not visible: ${item.name}`);
   assert.doesNotMatch(jsonLd, /"@type"\s*:\s*"(?:Article|BlogPosting)"/);
 }
-assert.equal(pages.length, 76, "Check the published page count including the weather tool");
+assert.equal(pages.length, 78, "Check the published page count including the weather tool");
 for (const [route, sub, campaign] of [
   ["artikkelit/alicanten-lentokentalta-keskustaan","alc_c6_keskusta","1"],
   ["artikkelit/malagan-lentokentalta-keskustaan","agp_c1_keskusta","1"],

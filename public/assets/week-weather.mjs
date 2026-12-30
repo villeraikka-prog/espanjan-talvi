@@ -1,4 +1,4 @@
-import {guides,guideUrl,lastStart} from "./month-weeks.mjs";
+import {autumnSlots,guides,guideUrl,lastStart} from "./month-weeks.mjs";
 import {towns,stamp,score,findDates,period} from "./week-math.mjs";
 const $=id=>document.getElementById("wk-"+id);
 const value=id=>Number($(id).value);
@@ -48,17 +48,19 @@ async function boot(){
   if(!response.ok)throw Error();
   const data=await response.json();
   function preset(){
-    const match=location.hash.match(/^#kuu-(\d{1,2})(?:-(alku|loppu))?$/);
+    const match=location.hash.match(/^#kuu-(\d{1,2})(?:-(alku|loppu|\d{1,2}-\d\d(?:-sade)?))?$/);
     const m=Number(match?.[1]);
     if(!(m>=1&&m<=12))return;
+    const slot=autumnSlots[m]?.includes(match[2])?match[2].split("-"):null;
+    if(!slot && match[2]?.includes("-"))return;
     $("month").value=m;
     days();
-    $("day").value=match[2]==="alku"?1:lastStart(m);
+    $("day").value=slot?slot[0]:match[2]==="alku"?1:lastStart(m);
     $("length").value=7;
     options("need",7,4);
-    $("low").value=guides[m]?.[2]??25;
+    $("low").value=slot?slot[1]:(guides[m]?.[2]??25);
     $("high").value=60;
-    $("rain").checked=false;
+    $("rain").checked=slot?.[2]==="sade";
     for(const c of checks)c.checked=true;
     render(data);
   }
