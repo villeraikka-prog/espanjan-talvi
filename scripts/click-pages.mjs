@@ -181,14 +181,18 @@ export default {
   "/artikkelit/alicanten-lentokentalta-torreviejaan/": [
     "Kiwitaxi",
     "EconomyBookings",
+    "Interhome",
+    "Expedia",
     "Peruutetut Lennot"
   ],
   "/artikkelit/costa-blanca-vai-aurinkorannikko/": [
     "Interhome",
     "Kiwi.com",
-    "EconomyBookings"
+    "EconomyBookings",
+    "Expedia"
   ],
   "/artikkelit/aurinkorannikko-ilman-autoa/": [
+    "Expedia",
     "Radical Storage",
     "Tiqets",
     "Interhome"
@@ -207,12 +211,14 @@ export default {
   ],
   "/artikkelit/alicante-ilman-autoa/": [
     "Interhome",
+    "Expedia",
     "Radical Storage",
     "Tiqets"
   ],
   "/artikkelit/torrevieja-majoitusalueet/": [
     "Tiqets",
-    "Interhome"
+    "Interhome",
+    "Expedia"
   ],
   "/artikkelit/espanja-toukokuussa/": [
     "Kiwi.com",
@@ -222,6 +228,7 @@ export default {
   ],
   "/artikkelit/espanja-syyskuussa/": [
     "Tiqets",
+    "Expedia",
     "Interhome"
   ],
   "/artikkelit/costa-de-almeria-ilman-autoa/": [
@@ -234,12 +241,13 @@ export default {
   "/artikkelit/almeria-vai-almerimar/": [
     "Kiwi.com",
     "EconomyBookings",
-    "Kiwitaxi",
-    "Expedia"
+    "Expedia",
+    "Kiwitaxi"
   ],
   "/artikkelit/javea-vai-denia/": [
     "Auto Europe",
-    "Interhome"
+    "Interhome",
+    "Expedia"
   ],
   "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/": [
     "Kiwi.com",
@@ -256,7 +264,8 @@ export default {
   "/artikkelit/malaga-vai-alicante/": [
     "Tiqets",
     "Kiwitaxi",
-    "Interhome"
+    "Interhome",
+    "Expedia"
   ],
   "/artikkelit/roquetas-de-mar-vai-almerimar/": [
     "Kiwitaxi",
@@ -299,7 +308,8 @@ export default {
     "Kiwitaxi",
     "Kiwi.com",
     "Tiqets",
-    "Interhome"
+    "Interhome",
+    "Expedia"
   ],
   "/artikkelit/espanja-kesakuussa/": [
     "Kiwi.com",
@@ -310,17 +320,20 @@ export default {
   "/artikkelit/alicanten-lentokentalta-keskustaan/": [
     "Kiwitaxi",
     "Radical Storage",
+    "Expedia",
     "BikesBooking"
   ],
   "/artikkelit/malagan-lentokentalta-keskustaan/": [
     "Kiwitaxi",
     "Radical Storage",
+    "Expedia",
     "Tiqets"
   ],
   "/artikkelit/alicanten-lentokentalta-benidormiin/": [
     "Kiwitaxi",
     "Tiqets",
     "Interhome",
+    "Expedia",
     "BikesBooking"
   ],
   "/artikkelit/malagan-lentokentalta-marbellaan/": [
@@ -331,7 +344,8 @@ export default {
   "/artikkelit/alicanten-lentokentalta-calpiin/": [
     "BikesBooking",
     "Kiwitaxi",
-    "Interhome"
+    "Interhome",
+    "Expedia"
   ],
   "/artikkelit/autonvuokraus-espanjassa/": [
     "Auto Europe",
@@ -661,12 +675,18 @@ export const events = {
   "/artikkelit/alicanten-lentokentalta-torreviejaan/|Kiwitaxi|eo_alc_from_lazenia": ["kenttäkyyti","Suora kyyti ilman vaihtoa"],
   "/artikkelit/alicanten-lentokentalta-torreviejaan/|Kiwitaxi|eo_alc_from_lamata": ["kenttäkyyti","Suora kyyti ilman vaihtoa"],
   "/artikkelit/alicanten-lentokentalta-torreviejaan/|EconomyBookings|eo_car_alc_bus": ["auto","Paljonko taksi Alicanten lentokentältä Torreviejaan maksaa?"],
+  "/artikkelit/alicanten-lentokentalta-torreviejaan/|Interhome|e-alicanten-lentokentalta-torrevieja": ["loma-asunto","Aikainen lähtö Torreviejasta"],
+  "/artikkelit/alicanten-lentokentalta-torreviejaan/|Expedia|h-alicanten-lentokentalta-torrevieja": ["hotelli","Aikainen lähtö Torreviejasta"],
   "/artikkelit/alicanten-lentokentalta-torreviejaan/|Peruutetut Lennot|link": ["lentokorvaus","Paluubussi Torreviejasta Alicanten lentokentälle"],
   "/artikkelit/costa-blanca-vai-aurinkorannikko/|Interhome|rannikkovertailu-costa-blanca": ["loma-asunto","Rauhallinen viikko kävellen"],
   "/artikkelit/costa-blanca-vai-aurinkorannikko/|Interhome|rannikkovertailu-aurinkorannikko": ["loma-asunto","Rauhallinen viikko kävellen"],
   "/artikkelit/costa-blanca-vai-aurinkorannikko/|Kiwi.com|eo_c_costablancavaiau_alcair": ["lento","Vertaa saman viikon lentoja"],
   "/artikkelit/costa-blanca-vai-aurinkorannikko/|Kiwi.com|eo_c_costablancavaiau_agpair": ["lento","Vertaa saman viikon lentoja"],
   "/artikkelit/costa-blanca-vai-aurinkorannikko/|EconomyBookings|eo_car_coasts": ["auto","Laske koko matkan hinta ennen varausta"],
+  "/artikkelit/costa-blanca-vai-aurinkorannikko/|Expedia|h-costa-blanca-vai-aurink-alicante": ["hotelli","Kaupunkihotelli rannan lähellä"],
+  "/artikkelit/costa-blanca-vai-aurinkorannikko/|Expedia|h-costa-blanca-vai-aurink-malaga": ["hotelli","Kaupunkihotelli rannan lähellä"],
+  "/artikkelit/aurinkorannikko-ilman-autoa/|Expedia|h-aurinkorannikko-ilman-a-malaga": ["hotelli","Yöpaikka C1-radan varrelta"],
+  "/artikkelit/aurinkorannikko-ilman-autoa/|Expedia|h-aurinkorannikko-ilman-a-fuengirola": ["hotelli","Yöpaikka C1-radan varrelta"],
   "/artikkelit/aurinkorannikko-ilman-autoa/|Radical Storage|malaga_zambrano": ["laukkusäilytys","Valitse juna tai bussi ennen lähtöä"],
   "/artikkelit/aurinkorannikko-ilman-autoa/|Tiqets|eo_train": ["nähtävyys","Junalla Málagan museoihin"],
   "/artikkelit/aurinkorannikko-ilman-autoa/|Interhome|aurinkorannikko-opas": ["loma-asunto","Kun valitset tukikohtaa"],
@@ -695,10 +715,12 @@ export const events = {
   "/artikkelit/costa-blanca/|BikesBooking|eo_b_costablanca_bena": ["pyörä tai skootteri","Päiväretki pyörällä"],
   "/artikkelit/costa-blanca/|BikesBooking|eo_b_costablanca_cal": ["pyörä tai skootteri","Päiväretki pyörällä"],
   "/artikkelit/alicante-ilman-autoa/|Interhome|alicante-majoitus-ilman-autoa": ["loma-asunto","Kolme toimivaa majoitusaluetta"],
+  "/artikkelit/alicante-ilman-autoa/|Expedia|h-alicante-ilman-autoa-alicante": ["hotelli","Hotelli ilman taksimatkaa"],
   "/artikkelit/alicante-ilman-autoa/|Radical Storage|alc_laukut": ["laukkusäilytys","Minne laukut ennen sisäänkirjautumista?"],
   "/artikkelit/alicante-ilman-autoa/|Tiqets|eo_a_alicanteilm_castle": ["nähtävyys","Linnalle omin päin vai oppaan kanssa?"],
   "/artikkelit/torrevieja-majoitusalueet/|Tiqets|eo_a_torreviejam_aqua": ["nähtävyys","Vesipuistopäivä lasten kanssa"],
   "/artikkelit/torrevieja-majoitusalueet/|Interhome|torrevieja-opas": ["loma-asunto","Vertaile kahta majoitusta osoitteen perusteella"],
+  "/artikkelit/torrevieja-majoitusalueet/|Expedia|h-torrevieja-majoitusalue-torrevieja": ["hotelli","Jos viivyt vain muutaman yön"],
   "/artikkelit/espanja-toukokuussa/|internal|kohde": ["nähtävyys","lomaviikko"],
   "/artikkelit/espanja-toukokuussa/|internal|dyynit": ["päiväretki","lomaviikko"],
   "/artikkelit/espanja-toukokuussa/|internal|kentta": ["kuljetus","lomaviikko"],
@@ -712,6 +734,7 @@ export const events = {
   "/artikkelit/espanja-toukokuussa/|BikesBooking|eo_a_espanjatouk_agp": ["pyörä tai skootteri","Viikonloppu Málagassa"],
   "/artikkelit/espanja-syyskuussa/|Tiqets|eo_a_espanjasyys_gata": ["nähtävyys","Retkipäivä Almerían rannikolla"],
   "/artikkelit/espanja-syyskuussa/|Tiqets|eo_sea": ["nähtävyys","Vaihtoehto sadepäivälle Valenciassa"],
+  "/artikkelit/espanja-syyskuussa/|Expedia|h-espanja-syyskuussa-valencia": ["hotelli","Vaihtoehto sadepäivälle Valenciassa"],
   "/artikkelit/espanja-syyskuussa/|Interhome|syyskuu-torrevieja-majoitus": ["loma-asunto","Rantaloma ilman autoa"],
   "/artikkelit/costa-de-almeria-ilman-autoa/|Auto Europe|eo_b_costadealme_esp": ["auto","Jos bussit eivät sovi retkipäivään"],
   "/artikkelit/costa-de-almeria-ilman-autoa/|Expedia|e-costa-de-almeria-ilman--almeria": ["hotelli","Valitse tukikohta bussin mukaan"],
@@ -723,19 +746,31 @@ export const events = {
   "/meriveden-lampotila-espanjassa/|Expedia|eo-swim-javea-xabia-4": ["hotelli","El Arenal · Jávea"],
   "/meriveden-lampotila-espanjassa/|Expedia|eo-swim-javea-xabia-5": ["hotelli","La Grava · Jávea"],
   "/meriveden-lampotila-espanjassa/|Expedia|eo-swim-cadiz-6": ["hotelli","La Victoria · Cádiz"],
+  "/artikkelit/almeria-vai-almerimar/|internal|stage-visit": ["vaihe","Vertailusivu näkyvissä"],
+  "/artikkelit/almeria-vai-almerimar/|internal|stage-preferences": ["vaihe","Matkatoiveita muokattu"],
+  "/artikkelit/almeria-vai-almerimar/|internal|stage-calculator": ["vaihe","Laskuria muokattu"],
+  "/artikkelit/almeria-vai-almerimar/|internal|stage-plan": ["vaihe","Kohde valittu"],
+  "/artikkelit/almeria-vai-almerimar/|internal|stage-save": ["vaihe","Lisäys suosikkeihin"],
   "/artikkelit/almeria-vai-almerimar/|Kiwi.com|eo_lei_fly_pair": ["lento","Paljonko auto muuttaa loman hintaa?"],
   "/artikkelit/almeria-vai-almerimar/|EconomyBookings|eo_lei_car_pair": ["auto","Paljonko auto muuttaa loman hintaa?"],
+  "/artikkelit/almeria-vai-almerimar/|Expedia|e-almeria-vai-almerimar-almeria": ["hotelli","Almería · Keskusta"],
+  "/artikkelit/almeria-vai-almerimar/|Expedia|e-almeria-vai-almerimar-almerimar": ["hotelli","Almerimar · Venesatama"],
   "/artikkelit/almeria-vai-almerimar/|Kiwitaxi|eo_c_almeriavaialmeri_lei": ["kenttäkyyti","Valitse oikea määränpää"],
   "/artikkelit/almeria-vai-almerimar/|Kiwitaxi|eo_c_almeriavaialmeri_mar": ["kenttäkyyti","Valitse oikea määränpää"],
-  "/artikkelit/almeria-vai-almerimar/|Expedia|e-almeria-vai-almerimar-almeria": ["hotelli","Etsi huone kävelyreitin varrelta"],
-  "/artikkelit/almeria-vai-almerimar/|Expedia|e-almeria-vai-almerimar-almerimar": ["hotelli","Etsi huone kävelyreitin varrelta"],
   "/artikkelit/javea-vai-denia/|Auto Europe|eo_b_javeavaiden_alccar": ["auto","Autolla rannalta toiselle"],
   "/artikkelit/javea-vai-denia/|Interhome|e-javea-vai-denia-javea-xabia": ["loma-asunto","Mistä pääsee rannalle jalan?"],
   "/artikkelit/javea-vai-denia/|Interhome|e-javea-vai-denia-denia": ["loma-asunto","Mistä pääsee rannalle jalan?"],
+  "/artikkelit/javea-vai-denia/|Expedia|h-javea-vai-denia-javea-xabia": ["hotelli","Mistä pääsee rannalle jalan?"],
+  "/artikkelit/javea-vai-denia/|Expedia|h-javea-vai-denia-denia": ["hotelli","Mistä pääsee rannalle jalan?"],
   "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/|Kiwi.com|eo_c_losalcazaresvais_flights": ["lento","Alicanten vai Murcian kentältä?"],
   "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/|Kiwitaxi|eo_c_losalcazaresvais_cor": ["kenttäkyyti","Alicanten vai Murcian kentältä?"],
   "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/|Expedia|e-los-alcazares-vai-san-p-los-alcazares": ["hotelli","Rantakävely hotellilta"],
   "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/|Expedia|e-los-alcazares-vai-san-p-san-pedro-del-pinatar": ["hotelli","Rantakävely hotellilta"],
+  "/artikkelit/fuengirola-vai-torrevieja/|internal|stage-visit": ["vaihe","Vertailusivu näkyvissä"],
+  "/artikkelit/fuengirola-vai-torrevieja/|internal|stage-preferences": ["vaihe","Matkatoiveita muokattu"],
+  "/artikkelit/fuengirola-vai-torrevieja/|internal|stage-calculator": ["vaihe","Laskuria muokattu"],
+  "/artikkelit/fuengirola-vai-torrevieja/|internal|stage-plan": ["vaihe","Kohde valittu"],
+  "/artikkelit/fuengirola-vai-torrevieja/|internal|stage-save": ["vaihe","Lisäys suosikkeihin"],
   "/artikkelit/fuengirola-vai-torrevieja/|Kiwi.com|eo_pair_air_agp": ["lento","Fuengirola"],
   "/artikkelit/fuengirola-vai-torrevieja/|Expedia|eo-pair-fuengirola": ["hotelli","Fuengirola"],
   "/artikkelit/fuengirola-vai-torrevieja/|Interhome|talvipari-fuengirola": ["loma-asunto","Fuengirola"],
@@ -750,6 +785,8 @@ export const events = {
   "/artikkelit/malaga-vai-alicante/|Tiqets|eo_a_malagavaial_castle": ["nähtävyys","Kumman kaupungin linnoitus kiinnostaa?"],
   "/artikkelit/malaga-vai-alicante/|Kiwitaxi|eo_agp": ["kenttäkyyti","Málaga myöhäisellä lennolla"],
   "/artikkelit/malaga-vai-alicante/|Interhome|e-malaga-vai-alicante-malaga": ["loma-asunto","Málaga myöhäisellä lennolla"],
+  "/artikkelit/malaga-vai-alicante/|Expedia|h-malaga-vai-alicante-malaga": ["hotelli","Málaga myöhäisellä lennolla"],
+  "/artikkelit/malaga-vai-alicante/|Expedia|h-malaga-vai-alicante-alicante": ["hotelli","Málaga myöhäisellä lennolla"],
   "/artikkelit/roquetas-de-mar-vai-almerimar/|Kiwitaxi|eo_c_roquetasdemarvai_roqu": ["kenttäkyyti","Vertaa kyytiä hotellin ovelle"],
   "/artikkelit/roquetas-de-mar-vai-almerimar/|Kiwitaxi|eo_c_roquetasdemarvai_mar": ["kenttäkyyti","Vertaa kyytiä hotellin ovelle"],
   "/artikkelit/roquetas-de-mar-vai-almerimar/|Expedia|e-roquetas-de-mar-vai-alm-roquetas-de-mar": ["hotelli","Kumpi sopii aamulenkille?"],
@@ -815,6 +852,7 @@ export const events = {
   "/artikkelit/malagan-lentokentalta-fuengirolaan/|Kiwitaxi|eo_fue_agp_back": ["kenttäkyyti","Ehdinkö paluulennolle?"],
   "/artikkelit/malagan-lentokentalta-fuengirolaan/|Tiqets|eo_fue": ["nähtävyys","Ensimmäinen retki junalta"],
   "/artikkelit/malagan-lentokentalta-fuengirolaan/|Interhome|e-malagan-lentokentalta-f-fuengirola": ["loma-asunto","Ensimmäinen retki junalta"],
+  "/artikkelit/malagan-lentokentalta-fuengirolaan/|Expedia|h-malagan-lentokentalta-f-fuengirola": ["hotelli","Ensimmäinen retki junalta"],
   "/artikkelit/espanja-kesakuussa/|internal|kentta": ["kuljetus","lomaviikko"],
   "/artikkelit/espanja-kesakuussa/|internal|alue": ["majoitus","lomaviikko"],
   "/artikkelit/espanja-kesakuussa/|internal|retki": ["matkavinkki","lomaviikko"],
@@ -827,17 +865,20 @@ export const events = {
   "/artikkelit/alicanten-lentokentalta-keskustaan/|internal|stage-calculator": ["vaihe","Laskuria muokattu"],
   "/artikkelit/alicanten-lentokentalta-keskustaan/|Kiwitaxi|alc_c6_keskusta": ["kenttäkyyti","Bussi vai suora kyyti majoitukseen?"],
   "/artikkelit/alicanten-lentokentalta-keskustaan/|Radical Storage|eo_c6": ["laukkusäilytys","Laukut talteen ennen junaa"],
+  "/artikkelit/alicanten-lentokentalta-keskustaan/|Expedia|h-alicanten-lentokentalta-alicante": ["hotelli","Laukut talteen ennen junaa"],
   "/artikkelit/alicanten-lentokentalta-keskustaan/|Kiwitaxi|eo_back_alicante": ["kenttäkyyti","Ehdinkö paluulennolle?"],
   "/artikkelit/alicanten-lentokentalta-keskustaan/|BikesBooking|eo_b_alicantenle_alc": ["pyörä tai skootteri","Keskustasta rannalle pyörällä"],
   "/artikkelit/malagan-lentokentalta-keskustaan/|internal|stage-calculator": ["vaihe","Laskuria muokattu"],
   "/artikkelit/malagan-lentokentalta-keskustaan/|Kiwitaxi|agp_c1_keskusta": ["kenttäkyyti","Juna, bussi vai suora kyyti majoitukseen?"],
   "/artikkelit/malagan-lentokentalta-keskustaan/|Radical Storage|eo_c1": ["laukkusäilytys","Pysähdys María Zambranolla"],
+  "/artikkelit/malagan-lentokentalta-keskustaan/|Expedia|h-malagan-lentokentalta-k-malaga": ["hotelli","Pysähdys María Zambranolla"],
   "/artikkelit/malagan-lentokentalta-keskustaan/|Kiwitaxi|eo_back_malaga": ["kenttäkyyti","Ehdinkö paluulennolle?"],
   "/artikkelit/malagan-lentokentalta-keskustaan/|Tiqets|eo_a_malaganlent_fort": ["nähtävyys","Ehditkö vielä Alcazabaan?"],
   "/artikkelit/alicanten-lentokentalta-benidormiin/|internal|stage-calculator": ["vaihe","Laskuria muokattu"],
   "/artikkelit/alicanten-lentokentalta-benidormiin/|Kiwitaxi|alc_ben_opas": ["kenttäkyyti","Bussi vai suora kyyti majoitukseen?"],
   "/artikkelit/alicanten-lentokentalta-benidormiin/|Tiqets|eo_ben": ["nähtävyys","Perhepäivä Benidormissa"],
   "/artikkelit/alicanten-lentokentalta-benidormiin/|Interhome|e-alicanten-lentokentalta-benidorm": ["loma-asunto","Perhepäivä Benidormissa"],
+  "/artikkelit/alicanten-lentokentalta-benidormiin/|Expedia|h-alicanten-lentokentalta-benidorm": ["hotelli","Perhepäivä Benidormissa"],
   "/artikkelit/alicanten-lentokentalta-benidormiin/|Kiwitaxi|eo_back_benidorm": ["kenttäkyyti","Ehdinkö paluulennolle?"],
   "/artikkelit/alicanten-lentokentalta-benidormiin/|BikesBooking|eo_b_alicantenle_bena": ["pyörä tai skootteri","Pyörä perillä Benidormissa"],
   "/artikkelit/malagan-lentokentalta-marbellaan/|internal|stage-calculator": ["vaihe","Laskuria muokattu"],
@@ -849,6 +890,7 @@ export const events = {
   "/artikkelit/alicanten-lentokentalta-calpiin/|BikesBooking|eo_b_alicantenle_cal": ["pyörä tai skootteri","Calpissa ilman vuokra-autoa"],
   "/artikkelit/alicanten-lentokentalta-calpiin/|Kiwitaxi|alc_calp_opas": ["kenttäkyyti","Bussi vai suora kyyti majoitukseen?"],
   "/artikkelit/alicanten-lentokentalta-calpiin/|Interhome|e-alicanten-lentokentalta-calp": ["loma-asunto","Millä pysäkillä jäät pois?"],
+  "/artikkelit/alicanten-lentokentalta-calpiin/|Expedia|h-alicanten-lentokentalta-calp": ["hotelli","Millä pysäkillä jäät pois?"],
   "/artikkelit/alicanten-lentokentalta-calpiin/|Kiwitaxi|eo_back_calp": ["kenttäkyyti","Ehdinkö paluulennolle?"],
   "/artikkelit/autonvuokraus-espanjassa/|Auto Europe|eo_rental_alc": ["auto","Hae tarjoukset omille päivillesi"],
   "/artikkelit/autonvuokraus-espanjassa/|Auto Europe|eo_rental_agp": ["auto","Hae tarjoukset omille päivillesi"],

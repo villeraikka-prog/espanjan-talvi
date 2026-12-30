@@ -1,4 +1,5 @@
 import { hotelSearch } from "../public/assets/hotel-search.mjs";
+import {plan} from "./pair-plan.mjs";
 import { renderInterhomeLink } from "./interhome-links.mjs";
 
 const flights = [
@@ -49,9 +50,10 @@ export const costs = `<section class="guide-block" id="kulut">
     <div class="town-prices"><span></span><strong>Fuengirola</strong><strong>Torrevieja</strong>
     ${rows.map(([key,label])=>`<span>${label}</span>${["Fuengirola","Torrevieja"].map((city,i)=>`<label for="bill-${key}-${i}"><span>${city} · ${label} (€)</span><input id="bill-${key}-${i}" inputmode="decimal" placeholder="€" autocomplete="off"></label>`).join("")}`).join("")}</div>
     <div class="town-verdict" role="status" aria-atomic="true"></div>
-    <div class="pair-actions"><a href="#vertailu">Muuta matkan tietoja ↑</a><a href="#pari-haut">Tarkista hinnat ↓</a></div>
+    <div class="pair-actions"><a href="#vertailu">Muuta matkan tietoja ↑</a><a href="#matkasuunnitelma">Katso majoitus ja matka perille ↓</a></div>
     <button class="trip-action" id="bill-reset" type="button">Tyhjennä hinnat</button>
   </div>
+  ${plan(false)}
   <h3 id="pari-haut">Tarkista hinnat omille päivillesi</h3>
   <p>Haut avautuvat uuteen välilehteen. Valitse päivät ja matkustajat hakupalvelussa. Voimme saada mainoslinkkien kautta tehdyistä varauksista palkkion.</p>
   <div class="town-deals">${["fuengirola","torrevieja"].map((id,i)=>{

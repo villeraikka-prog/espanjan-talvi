@@ -1,6 +1,8 @@
 import { trips } from "./trip-data.mjs";
 import { amount } from "./holiday-comparison.mjs";
 
+import {createPlan} from "./pair-plan.mjs";
+const renderPlan=createPlan();
 const cities=["Fuengirola","Torrevieja"];
 const towns=cities.map(city=>trips.find(t=>t.name===city));
 const month=document.querySelector("#guide-month");
@@ -48,6 +50,7 @@ function update(){
   el("clear-wishes").disabled=!selected.size;
   if(!durationOK||bad){
     const error=!durationOK?"Anna matkan pituudeksi 1–180 yötä.":"Tarkista "+bad.labels[0].textContent.trim()+". Anna 0–99 999,99 ilman valuuttamerkkiä.";
+    renderPlan({context:error});
     for(const box of [choice,bill]) show(box,error,[]);
     return;
   }
@@ -102,6 +105,15 @@ function update(){
       reasons.unshift(...cities.map((city,i)=>city+" · majoitus lisineen "+money(stay[i])+" ("+(fits[i]?"varaa jää ":"ylitys ")+money(Math.abs(limit-stay[i]))+")."));
     }else reasons.unshift("Majoitukseen on varaa keskimäärin "+money(Math.floor(limit/n))+" / yö lisineen. Täytä majoitus ja lisämaksut molemmille.");
   }
+  const family=Number(kids.value)>0 && !selected.has("trips");
+  renderPlan({context:context+"\n",totals:full?sums:null,
+    area:family?"Keskusta":"Los Boliches",
+    tip:family?"Bioparciin pääsee keskustasta kävellen. Tarkista myös kävelymatka rannalle ja hotellin lisävuoteen hinta.":"Los Boliches sopii junaretkille. Tarkista matka ovelta asemalle, etenkin jos lähdet aikaisin lentokentälle.",
+    extra:sums.map((sum,i)=>[
+      full?money(Math.round(sum/people))+" henkilöä kohti.":"",
+      move.value==="car"?"Tarkista, sisältyykö pysäköinti hintaan.":"",
+      limit!==null&&hasStay&&stay[i]>limit?"Majoitus ylittää budjettisi "+money(stay[i]-limit)+".":""
+    ].filter(Boolean).join(" "))});
   show(choice,title,[context,...reasons]);
   const hasPrices=values.some(v=>v!==null);
   const costLines=[];

@@ -82,7 +82,7 @@ export const pairs = [
   {
     slug:"almeria-vai-almerimar", name:"Almería vai Almerimar?", title:"Almería vai Almerimar talvella? Vertaa kuluja ja autoilua",
     teaser:"Vanhankaupungin kujat vai venesataman rauha? Sama sääasema, erilainen arki.",
-    summary:"Valitse Almería tai Almerimar lomatoiveidesi mukaan. Laske, miten vuokra-auto ja kenttäkyydit vaikuttavat loman hintaan. Vertaa säätä ja vuokria.",
+    summary:"Almerían keskusta vai Almerimarin venesatama? Vertaa talven säätä, majoitusalueita ja kenttäkyytejä. Laske, paljonko vuokra-auto muuttaa hintaeroa.",
     topic:"Costa de Almería", month:1,
     lead:"Valitse Almería, jos haluat tehdä retkiä bussilla ja lähteä illalla vanhaankaupunkiin. Almerimar sopii paremmin, jos hyvä päivä alkaa rantakävelyllä ja päättyy satamaan.",
     sides:[
@@ -115,7 +115,7 @@ export const pairs = [
   {
     slug:"fuengirola-vai-torrevieja",name:"Fuengirola vai Torrevieja?",title:"Fuengirola vai Torrevieja? Hinnat, sää ja arki ilman autoa",
     teaser:"Vertaa kahta majoitustarjousta ja katso, miten kenttämatkat muuttavat hintaa.",
-    summary:"Torrevieja vai Fuengirola ilman autoa tai talveksi? Valitse matkakuukausi ja omat toiveesi. Vertaa lentoja, majoitusta ja kenttämatkoja omilla hinnoillasi.",
+    summary:"Torrevieja vai Fuengirola ilman autoa tai talveksi? Vertaa säätä ja majoitusalueita. Laske, paljonko lennoista, hotellista ja kenttämatkoista kertyy yhteensä.",
     topic:"Costa del Sol ja Costa Blanca",month:1,
     lead:"Valitse Fuengirola, jos haluat tehdä junalla retkiä Málagaan. Torreviejassa vuokrataso on alempi ja meri on kesällä lämpimämpi. Kokeile, kumpi sopii sinun matkaasi ja budjettiisi.",
     sides:[

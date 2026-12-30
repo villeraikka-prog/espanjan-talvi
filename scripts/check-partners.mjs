@@ -54,6 +54,13 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
     '<a href="'+href+'" rel="sponsored">Mainoslinkki · '+partner+'</a>').join("") : "";
   const placements=html+extra+budget;
   const stage=(name,label)=>register(page,"internal","stage-"+name,label,"vaihe");
+  if(html.includes('id="matkasuunnitelma"')){
+    stage("visit","Vertailusivu näkyvissä");
+    stage("preferences","Matkatoiveita muokattu");
+    stage("calculator","Laskuria muokattu");
+    stage("plan","Kohde valittu");
+    stage("save","Lisäys suosikkeihin");
+  }
   if(html.includes('id="aluevertailu"') && html.includes('class="fit-goals"')){
     stage("area","Alue valittu");
     stage("preferences","Aluetoive valittu");

@@ -79,6 +79,24 @@ document.addEventListener("change",event=>{
 document.addEventListener("input",event=>{
   if(event.target.matches('.air-clock input,.air-clock select,#ride-form input,#ride-form select,#fare-inputs input,#fare-inputs select,#ja-form input,#ja-form select,#javea-menopaluu input,#javea-menopaluu select,#pair-tool input,#pair-tool select,#stay-form input,#loma-app input,#loma-app select') && event.target.value!=="")guideAction(event,"calculator");
 });
+// The page, not the selected destination, is the reporting unit.
+if (document.querySelector("#matkasuunnitelma")) {
+  const visit=()=>{
+    if (document.visibilityState!=="visible" || navigator.doNotTrack==="1" || navigator.globalPrivacyControl) return;
+    const canonical=document.querySelector('link[rel="canonical"]');
+    if(canonical && firstStage("visit"))sendCount("/mittaus/linkki",new URL(canonical.href).pathname+"|internal|stage-visit");
+  };
+  document.addEventListener("visibilitychange",visit);
+  visit();
+  document.addEventListener("input",event=>{
+    if(event.target.closest("#town-choice,#lei-pick"))guideAction(event,"preferences");
+    if(event.target.closest("#town-bill,#lei-form"))guideAction(event,"calculator");
+  });
+  document.addEventListener("click",event=>{
+    if(event.target.closest(".plan-pick button"))guideAction(event,"plan");
+    if(event.target.closest("#matkasuunnitelma [data-favorite][aria-pressed=false]"))guideAction(event,"save");
+  },true);
+}
 function sendCount(endpoint,key,headers={}) {
   fetch(endpoint, {
     method:"POST", headers, credentials:"omit", keepalive:true, referrerPolicy:"no-referrer",

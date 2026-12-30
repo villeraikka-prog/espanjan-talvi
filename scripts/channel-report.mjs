@@ -1,6 +1,7 @@
 // Private tool. Inputs are local exports for one reporting period. Never serve them from public/.
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
+import {pairMetrics} from "./pair-metrics.mjs";
 import {summary} from "./network-summary.mjs";
 import {events} from "./click-pages.mjs";
 import {quality, resolver, cleared, partnerRows} from "./channel-quality.mjs";
@@ -133,11 +134,12 @@ ${visible&&audit.start<=to?`<p>Alkaen ${readable(audit.start)} kohdistetuista TP
 <p>¹ Koko raporttijakso. Puuttuva tunniste, epäselvä bottiluokitus tai puuttuva näyttöjakso estää vertailun.</p>
 <h3>Kampanjoiden omat raportit</h3>
 <p>Koko sivuston luvut ovat erillisiä tarkistuslukuja. Niitä ei lisätä sivukohtaisiin ohjauksiin. Viiva tarkoittaa puuttuvaa tietoa.</p>
-<section tabindex="0"><table><thead><tr><th>Kumppani</th><th>Uniikit klikkaukset</th><th>Myynnit</th></tr></thead><tbody>
+<section tabindex="0"><table><thead><tr><th>Kumppani</th><th>Klikkaukset</th><th>Uniikit klikkaukset</th><th>Myynnit</th></tr></thead><tbody>
 ${["Interhome","Expedia","Campcation","Peruutetut Lennot"].map(name=>{
   const r=controls.find(c=>c.partner===name);
-  return `<tr><td>${name}</td><td>${r?.unique??"—"}</td><td>${r?.sales??"—"}</td></tr>`;
+  return `<tr><td>${name}</td><td>${r?.clicks??"—"}</td><td>${r?.unique??"—"}</td><td>${r?.sales??"—"}</td></tr>`;
 }).join("")}</tbody></table></section>
+${pairMetrics(from,to,detail,outside)}
 <h2>Majoitusalueiden vertailu</h2>
 <p>Viiden kohdesivun Google-luvut ja niiden Expedia- ja Interhome-linkit. Näytöt kattavat myös muut saman sivun majoituslinkit. Sivuilla voi käydä muualtakin kuin Googlesta. Valitsimen käyttöönottoa 29.12. edeltävät luvut ovat vertailupohja.</p>
 <section tabindex="0"><table><thead><tr><th>Kohde</th><th>Google-näytöt</th><th>Google-klikit</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>Verkoston avaukset</th><th>Maksettu</th></tr></thead><tbody>

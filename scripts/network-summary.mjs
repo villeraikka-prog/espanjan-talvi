@@ -21,7 +21,10 @@ export function summary(from,to,tp,events,detail,visible,controls=[]) {
   for(const row of controls){
     assert.ok(["Interhome","Expedia","Campcation","Peruutetut Lennot"].includes(row.partner) && !names.has(row.partner));
     assert.ok(row.site==="espanjaopas.fi" && row.from===from && row.to===to);
-    assert.ok([row.unique,row.sales].every(n=>Number.isSafeInteger(n)&&n>=0));
+    const count=n=>Number.isSafeInteger(n)&&n>=0;
+    assert.ok((row.unique==null)!==(row.clicks==null));
+    assert.ok(count(row.unique??row.clicks));
+    assert.ok(row.sales==null||count(row.sales));
     names.add(row.partner);
   }
   return result;

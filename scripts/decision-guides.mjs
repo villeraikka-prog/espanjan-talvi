@@ -2,6 +2,7 @@ import { marchDates } from "./march.mjs";
 import { monthActions, guideActions, guideIndex, pairIntro } from "./guide-start.mjs";
 import { guidePhoto } from "./guide-photos.mjs";
 import { chooser, costs, community } from "./two-towns.mjs";
+import {plan} from "./pair-plan.mjs";
 import {leiCompare,leiStyle} from "./lei.mjs";
 const lei=g=>g.slug==="almeria-vai-almerimar";
 const twoTowns = g => g.slug === "fuengirola-vai-torrevieja";
@@ -73,7 +74,7 @@ function pairContent(g,{photos,renderImage,maps}) {
       <div class="place-text"><p class="eyebrow">${region||d.name}</p><h2>${heading}</h2><p>${body}</p>${id==="san-pedro-del-pinatar" ? '<p><a href="/kohteet/san-pedro-del-pinatar/#mutakylvyt">Katso reitti Lo Pagánin mutakylvyille</a></p>' : ""}
       <div class="option-links" data-save-place="${id}">${link(`/kohteet/${id}/#majoitusalueet`,d.name + (g.placeSectionId ? " · Majoitus ja kävelyreitit" : " · Majoitusalueet"))}</div></div></section>`;
   }).join("")}</div>
-  ${lei(g)?leiCompare:""}${g.walkPlanner ?? ""}<section id="vertailu" class="guide-block"><h2>${twoTowns(g)?"Kumpi sopii sinun matkallesi?":"Vertaa säätä ja vuokratasoa"}</h2>
+  ${lei(g)?leiCompare+plan(true):""}${g.walkPlanner ?? ""}<section id="vertailu" class="guide-block"><h2>${twoTowns(g)?"Kumpi sopii sinun matkallesi?":"Vertaa säätä ja vuokratasoa"}</h2>
   ${climate(pairIds(g),g.month,"pair",g.note,twoTowns(g)?chooser:"")}</section>${twoTowns(g)?costs:""}
   <section class="decision-story" id="arki"><div><p class="eyebrow">Arki perillä</p><h2>${g.question}</h2><p>${g.story}</p>${g.slug === "fuengirola-vai-torrevieja" ? `
   <h3>Kuinka paljon aseman läheisyydestä kannattaa maksaa?</h3>
@@ -118,7 +119,7 @@ export function decisionPages(env) {
     const route = routeFor(g);
     const photo = guidePhoto(route, photos.get(g.ids?.[0] ?? g.sides[0][0]));
     const breadcrumb = [["Etusivu","/"],["Oppaat","/artikkelit/"],[g.name,route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
-    const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.sides?g.summary:seasonDescriptions[g.month],route,breadcrumb,mapStyles:lei(g)?leiStyle+'<script type="module" src="/assets/lei.mjs"></script>':twoTowns(g)?'<link rel="stylesheet" href="/assets/two-towns.css">':!g.sides ? '<link rel="stylesheet" href="/assets/month-wishes.css">'+(g.month<=2?'<link rel="stylesheet" href="/assets/winter-week.css"><script type="module" src="/assets/winter-week.mjs"></script>':"")+(g.month===3?'<link rel="stylesheet" href="/assets/march.css">':"")+(g.month>=3?'<link rel="stylesheet" href="/assets/spring.css">':"") : ""});
+    const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.sides?g.summary:seasonDescriptions[g.month],route,breadcrumb,mapStyles:lei(g)?'<link rel="stylesheet" href="/assets/pair-plan.css">'+leiStyle+'<script type="module" src="/assets/lei.mjs"></script>':twoTowns(g)?'<link rel="stylesheet" href="/assets/pair-plan.css"><link rel="stylesheet" href="/assets/two-towns.css">':!g.sides ? '<link rel="stylesheet" href="/assets/month-wishes.css">'+(g.month<=2?'<link rel="stylesheet" href="/assets/winter-week.css"><script type="module" src="/assets/winter-week.mjs"></script>':"")+(g.month===3?'<link rel="stylesheet" href="/assets/march.css">':"")+(g.month>=3?'<link rel="stylesheet" href="/assets/spring.css">':"") : ""});
     const places = g.sides?.map(([id,,,,,region])=>[id,region || get(id).name]);
     const tools = lei(g) ? [["lomavalinta","Valitse kohde"],["matkahinta","Laske hinta"]]
       : g.walkPlanner ? [["rantamatka","Laske kävelymatka"]]
@@ -128,6 +129,7 @@ export function decisionPages(env) {
       ? [...places.map(([id,name])=>["opas-"+id,name]),...tools,["vertailu","Sää ja vuokrat"],["arki","Arki perillä"],["kartat","Kartat"]]
       : [["kohdetoive","Valitse kohde"],["saa","Sää ja merivesi"],...(g.month>=3?[["matka-aika","Maalis–kesäkuu"],["lammitetty-allas","Lämmitetty allas"]]:[]),["lomaviikko","Viikon ohjelma"],["viikon-hinta","Viikon hinta"],...(g.month<3?[["matka-aika","Vertaa kuukausia"]]:[]),["matkavinkit","Matkavinkit"],g.month===4?["paasiainen","Pääsiäinen 2027"]:["uinti","Uiminen"]];
     if(!g.sides && g.month===3)sections.splice(1,0,["maaliskuun-lampotilat","Maaliskuun alku vai loppu?"],["maaliskuun-hinta","Alicante vai Málaga?"]);
+    if(lei(g)||twoTowns(g))sections.splice(sections.findIndex(([key])=>key==="arki"),0,["matkasuunnitelma","Majoitus ja matka perille"]);
     const heading = `<header class="${g.sides?"decision-head pair-head":"page-heading"}"><p class="eyebrow">${g.topic||"Matka-aika"} · Manner-Espanja</p><h1>${g.name}</h1>
       ${g.sides ? pairIntro(g.slug,places)+guideActions(pairActions.slice(0,3)) : `<p class="lede">${g.lead}</p>${monthActions(g.month)}`}</header>`;
     return [g.slug,`${head}

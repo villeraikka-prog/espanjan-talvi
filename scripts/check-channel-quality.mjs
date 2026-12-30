@@ -79,3 +79,8 @@ const quoteSale={...sale,placement:"eo-tarj-malaga"};
 const quoteEvents={"/budjetti/|Expedia|tarjous":[]};
 assert.equal(partnerRows([quoteSale],quoteEvents)[0].placement,"tarjous");
 assert.throws(()=>partnerRows([quoteSale],calc));
+
+const cjTotal={...control,partner:"Expedia",unique:null,clicks:25,sales:null};
+controlTest([cjTotal,control]);
+assert.throws(()=>controlTest([{...cjTotal,unique:25}]));
+assert.throws(()=>controlTest([{...cjTotal,clicks:-1}]));

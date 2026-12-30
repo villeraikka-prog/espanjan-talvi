@@ -1,3 +1,6 @@
+import {createPlan} from "./pair-plan.mjs";
+const renderPlan=createPlan();
+let edited=false;
 const pick=document.querySelector("#lei-pick");
 const form=document.querySelector("#lei-form");
 pick.hidden=form.hidden=false;
@@ -18,6 +21,7 @@ function update(){
     for(const key of ["rate","extra"])form.elements.namedItem(key+i).disabled=none;
   }
   if(!form.checkValidity()){
+    renderPlan({context:"Tarkista laskurin luvut."});
     result.textContent="Täytä kaikki kentät. Käytä vähintään nollaa ja merkitse vuorokaudet kokonaislukuina.";
     return;
   }
@@ -35,12 +39,18 @@ function update(){
     row.textContent=names[i]+" "+euro(total[i])+" · Liikkuminen "+euro(travel)+", josta auto "+euro(auto);
     result.append(row);
   }
+  const beach=pick.querySelector('input[name="lei0"]:checked')?.value==="1";
+  renderPlan({totals:total,context:edited?"Laskurin hinnoilla ·":"Viikon esimerkki ·",
+    area:beach?"El Zapillo":"Keskusta",
+    tip:beach?"El Zapillosta pääset aamulla suoraan rantakadulle. Tarkista paluuyhteys keskustasta illalla.":"Vanhankaupungin lähellä pääset illalliselle kävellen. Jos teet bussiretkiä, vertaa myös aseman lähihotelleja.",
+    extra:total.map((_,i)=>value("days"+i)>0?"Tarkista auton palautusaika ja hotellin pysäköintimaksu.":"Laskelmassa ei ole vuokra-autoa.")});
   const diff=total[0]-total[1];
   const title=document.createElement("strong");
   title.textContent=diff?names[diff>0?1:0]+" on "+euro(Math.abs(diff))+" edullisempi":"Molemmat maksavat yhtä paljon";
   result.prepend(title);
 }
-form.addEventListener("input",update);
-form.addEventListener("reset",()=>setTimeout(update,0));
+pick.addEventListener("change",update);
+form.addEventListener("input",()=>{edited=true;update();});
+form.addEventListener("reset",()=>setTimeout(()=>{edited=false;update();},0));
 form.addEventListener("submit",e=>e.preventDefault());
 update();

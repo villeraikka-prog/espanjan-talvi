@@ -60,7 +60,6 @@ guide("costa-calida-ilman-autoa","lentoasemalta-perille","Päiväksi Cartagenaan
 guide("malaga-vai-alicante","kartat","Málaga myöhäisellä lennolla","Vertaa kävelymatkaa C1-asemalta asuntoon. Jos viimeinen juna on jo lähtenyt, tarkista suoran kyydin hinta.",["agp","Vertaa kyytejä Málagan lentoasemalta"],"malaga");
 guide("espanja-syyskuussa","rantaloma-ilman-autoa","Vaihtoehto sadepäivälle Valenciassa","Akvaariossa liikut myös ulkona rakennusten välillä. Tarkista käyntiaika ja varaa mukaan sadevaate.",["sea","Tarkista Oceanogràficin liput"]);
 for (const [slug,heading,tip,a,b] of [
- ["almeria-vai-almerimar","Etsi huone kävelyreitin varrelta","Vertaa Almerían keskustan hotellia Almerimarin sataman lähellä olevaan majoitukseen. Tarkista talvella myös lähimpien ravintoloiden aukiolo.","almeria","almerimar"],
  ["los-alcazares-vai-san-pedro-del-pinatar","Rantakävely hotellilta","Katso kartalta reitti Los Alcázaresin rantakadulle tai Lo Pagánin mutakylvyille. Tarkista katujen ylitykset ja todellinen kävelymatka.","los-alcazares","san-pedro-del-pinatar"],
  ["roquetas-de-mar-vai-almerimar","Kumpi sopii aamulenkille?","Etsi huone Playa Serenan tai Almerimarin sataman läheltä. Vertaile samoja öitä ja tarkista, sisältyykö aamiainen.","roquetas-de-mar","almerimar"],
  ["javea-vai-denia","Mistä pääsee rannalle jalan?","Etsi asunnot samoille päiville. Tarkista Jáveassa etäisyys Arenalille ja Déniassa, kuinka kaukana satamasta asunto sijaitsee.","javea-xabia","denia"],
@@ -69,6 +68,20 @@ for (const [slug,heading,tip,a,b] of [
 guide("costa-de-almeria-ilman-autoa","jatka-vertailuun","Valitse tukikohta bussin mukaan","Almeríassa tarkista kävelymatka linja-autoasemalle. Roquetasissa etsi ensin paluubussin pysäkki ja rajaa hotellit sen ympäriltä.","almeria","roquetas-de-mar");
 guide("alicanten-lentokentalta-calpiin","paluu","Millä pysäkillä jäät pois?","Tarkista loma-asunnon osoite ennen bussilipun ostoa. Viimeinen osuus voi olla hankala laukkujen kanssa.","calp");
 guide("malagan-lentokentalta-marbellaan","paluu","Majoitus Marbellan seudulla","Rajaa haku Marbellaan. Jos asunto on kaukana linja-autoasemasta, lisää viimeinen taksimatka bussilipun hintaan.","costa-del-sol");
+// Pair a hotel with an apartment or a station only where the city is known.
+const hotelTips = {
+  "alicanten-lentokentalta-keskustaan":["alicante","Jos jäät yöksi, tarkista myös kävelymatka C6-pysäkiltä hotellille."],
+  "malagan-lentokentalta-keskustaan":["malaga","Aamujunaa varten voit myös yöpyä aseman lähellä. Tarkista hotellin sijainti kartalta."],
+  "malagan-lentokentalta-fuengirolaan":["fuengirola","Vertaa keskustan hotellia loma-asuntoon samoilla päivillä."],
+  "alicanten-lentokentalta-calpiin":["calp","Vertaa myös hotellia, jos viivyt vain muutaman yön."],
+  "alicanten-lentokentalta-benidormiin":["benidorm","Jos vertaat asuntoa hotelliin, laske mukaan koko perheen aamiainen."],
+  "espanja-syyskuussa":["valencia","Jos jäät yöksi, tarkista hotellilta sekä matka akvaariolle että yhteys keskustaan."]
+};
+guide("alicanten-lentokentalta-torreviejaan","paluumatka","Aikainen lähtö Torreviejasta","Vertaa hotellin ja loma-asunnon sijaintia linja-autoasemaan. Jos paluubussi lähtee aikaisin, tarkista myös avainten palautus.","torrevieja","hotel:torrevieja");
+guide("torrevieja-majoitusalueet","jatka-vertailuun","Jos viivyt vain muutaman yön","Katso hotellin kartalta matka omalle rannallesi. Vertaa huoneen hintaa asunnon hintaan loppusiivouksineen.","hotel:torrevieja");
+guide("alicante-ilman-autoa","kenttakyyti","Hotelli ilman taksimatkaa","Etsi hotellin lähin C6-pysäkki ja tarkista reitti laukkujen kanssa. Vanhassakaupungissa lyhyeenkin matkaan voi kuulua portaita.","hotel:alicante");
+guide("aurinkorannikko-ilman-autoa","lentoasemalta-perille","Yöpaikka C1-radan varrelta","Tarkista kävelymatka asemalle hotellin kartalta. Jos palaat Málagasta illalla, katso myös päivän viimeinen juna.","hotel:malaga","hotel:fuengirola");
+guide("costa-blanca-vai-aurinkorannikko","jatka-vertailuun","Kaupunkihotelli rannan lähellä","Vertaa ensin samoja öitä Alicantessa ja Málagassa. Tarkista erikseen kävelymatkat rannalle ja keskustaan.","hotel:alicante","hotel:malaga");
 function partnerLink(input, slug) {
   let partner, label, href;
   if (Array.isArray(input)) {
@@ -78,8 +91,10 @@ function partnerLink(input, slug) {
     partner = {"www.tiqets.com":"Tiqets","radicalstorage.com":"Radical Storage","kiwitaxi.com":"Kiwitaxi"}[dest.hostname];
     label = text;
   } else {
-    const ref = "e-"+slug.slice(0,23)+"-"+input;
-    const stay = staySearch(input,ref);
+    const onlyHotel=input.startsWith("hotel:");
+    if(onlyHotel)input=input.slice(6);
+    const ref = (onlyHotel?"h-":"e-")+slug.slice(0,23)+"-"+input;
+    const stay = !onlyHotel && staySearch(input,ref);
     partner = stay ? "Interhome" : "Expedia";
     ({href,label} = stay || hotelSearch(input,ref));
   }
@@ -95,7 +110,11 @@ export function insertOffers(html,path,block) {
   for (const {before,heading,advice,ids} of offers.get(path) || []) {
     const anchor = new RegExp('<section [^>]*(?:id|aria-labelledby)="'+before+'"');
     if (!anchor.test(html)) throw Error(path+" missing "+before);
-    const card = `<aside class="trip-booking"><h2>${heading}</h2><p>${advice}</p><div>${ids.map(input=>partnerLink(input,slug)).join("")}</div></aside>`;
+    const tip=hotelTips[slug];
+    const pair=slug==="javea-vai-denia" || slug==="malaga-vai-alicante";
+    const hotels=pair?(slug==="javea-vai-denia"?["javea-xabia","denia"]:["malaga","alicante"]):tip?[tip[0]]:[];
+    const note=tip?" "+tip[1]:pair?" Jos viivyt vain viikonlopun, vertaa myös hotellien hintoja kummassakin kaupungissa.":"";
+    const card = `<aside class="trip-booking"><h2>${heading}</h2><p>${advice}${note}</p><div>${[...ids,...hotels.map(id=>"hotel:"+id)].map(input=>partnerLink(input,slug)).join("")}</div></aside>`;
     html = html.replace(anchor,match=>block(card)+match);
   }
   return addTripExtras(html,path,block);
