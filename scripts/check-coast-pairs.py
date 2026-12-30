@@ -14,6 +14,7 @@ def handle(route):
     req=route.request
     if '/mittaus/' in req.url:
         assert req.method=='POST' and 'referer' not in req.headers
+        if '|internal|stage-' in (req.post_data or ''):return route.fulfill(status=204)
         (hits if req.url.endswith('linkki') else seen).append(req.post_data)
         return route.fulfill(status=204)
     if not req.url.startswith(base+'/') or '/cdn-cgi/' in req.url:return route.abort()

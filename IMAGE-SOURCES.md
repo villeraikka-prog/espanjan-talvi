@@ -299,3 +299,9 @@ Wikimedia Commonsin 500 ja 1280 pikselin JPEG-versiot.
 - [public/assets/stay-malaga.jpg](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-4.439,36.706,-4.402,36.728&WIDTH=1440&HEIGHT=1066&FORMAT=image/jpeg)
 - [public/assets/stay-torrevieja.jpg](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-0.692,37.969,-0.63,38.031&WIDTH=1200&HEIGHT=1522&FORMAT=image/jpeg)
 - [public/assets/stay-benidorm.jpg](https://www.ign.es/wms-inspire/ign-base?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=IGNBaseTodo&STYLES=&SRS=EPSG:4326&BBOX=-0.166,38.524,-0.095,38.562&WIDTH=1500&HEIGHT=1025&FORMAT=image/jpeg)
+
+- [xabia-arenal.webp](https://commons.wikimedia.org/wiki/File:Arenal-beach-javea4_resize.jpg) · Javeanspain · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · rajaus, pienennys ja WebP-muunnos, sama lisenssi.
+
+- [xabia-grava.webp](https://commons.wikimedia.org/wiki/File:Platja_de_la_Grava_de_nit,_X%C3%A0bia.jpg) · Joanbanjo · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · rajaus, pienennys ja WebP-muunnos, sama lisenssi.
+
+- [xabia-kirkko.webp](https://commons.wikimedia.org/wiki/File:Xabia_Iglesia_de_San_Bartolom%C3%A9_2.jpg) · Txo · [CC0](https://creativecommons.org/publicdomain/zero/1.0/) · rajaus, pienennys ja WebP-muunnos, sama lisenssi.

@@ -10,11 +10,15 @@ path="/kohteet/javea-xabia/"
 live="--live" in sys.argv
 webkit="--webkit" in sys.argv
 snap=os.getenv("JAVEA_SNAP")
-errors=[];hits=[];seen=[];cache={}
+flags=[];stages=[];errors=[];hits=[];seen=[];cache={}
 def handle(route):
     req=route.request
     if '/mittaus/' in req.url:
         assert req.method=='POST' and 'referer' not in req.headers
+        if 'x-guide-view' in req.headers:flags.append(int(req.headers['x-guide-view']))
+        if '|internal|stage-' in (req.post_data or ''):
+            stages.append(req.post_data)
+            return route.fulfill(status=204)
         (hits if req.url.endswith('linkki') else seen).append(req.post_data)
         return route.fulfill(status=204)
     if not req.url.startswith(base+'/') or '/cdn-cgi/' in req.url:return route.abort()
@@ -39,7 +43,38 @@ def context(br,js=True):
     p.on('response',lambda r: errors.append((r.status,r.url)) if r.status>=400 else None)
     return c,p
 
+def choices(br):
+    c,p=context(br)
+    L=p.locator
+    assert p.goto(base+path,wait_until="load").status==200
+    L('#ja-form').wait_for()
+    assert L('link[rel=canonical]').get_attribute('href')==base+path
+    assert 'kartta' in p.title()
+    for w in [320,390,768,1440]:
+        p.set_viewport_size({"width":w,"height":850})
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),w
+        assert L('.jx-options img').evaluate_all("imgs=>imgs.length===3&&imgs.every(i=>i.naturalWidth===720)")
+        if snap and w in (390,1440):L('.jx-options').screenshot(path=snap+str(w)+'.jpg')
+        for n,title in [(1,'Vanhakaupunki'),(3,'Arenal'),(2,'Satama')]:
+            L('.jx-options a[href="#alue-%s"]'%n).click()
+            assert L('#alue-%s'%n).is_visible() and L('#jx-advice').inner_text().startswith(title)
+    L('.fit-goals label').first.click()
+    L('.jx-options a[href="#aluehaut"]').click()
+    L('#aluehaut a[rel~=sponsored]').first.evaluate("a=>a.scrollIntoView({block:'center'})")
+    p.wait_for_timeout(1750)
+    L('#ja-ride').fill('87')
+    L('#ja-end').fill('11')
+    p.wait_for_timeout(350)
+    assert sorted(stages)==sorted(path+'|internal|stage-'+k for k in ['area','preferences','calculator','prices']),stages
+    assert sum(flags)==3 and any(f&2 for f in flags) and any(f&1 for f in flags),flags
+    assert not errors,errors
+    c.close()
+    hits.clear();seen.clear();stages.clear();flags.clear()
+    print('PASS 320–1440, photos, map selection, stay guidance, stages and view flags',flush=True)
+
 def check(br):
+    choices(br)
+    if '--quick' in sys.argv:return
     c,p=context(br,False)
     assert p.goto(base+path+"#pysakki-saladar",wait_until='load').status==200
     assert p.locator('[data-jm-panel]:visible').count()==12
@@ -87,8 +122,11 @@ def check(br):
         L(f'[data-jm-mode="{mode}"]').press('Enter')
         for pin in L('[data-jm-pin]:visible').all():
             key=pin.get_attribute("data-jm-pin")
+            pin.evaluate("a=>a.closest('.jm-chart').scrollIntoView({block:'center',behavior:'instant'})")
             pin.tap()
+            p.wait_for_function("id=>document.getElementById(id).hidden===false",arg=key,timeout=3500)
             selected(key)
+            assert L('#jx-advice').inner_text() not in ('','undefined')
             assert p.url.endswith('#'+key)
             assert active.locator(".jm-walk a").count()==(3 if mode=='areas' else 4)
     select.select_option('pysakki-delfines')

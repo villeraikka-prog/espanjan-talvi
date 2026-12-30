@@ -33,6 +33,20 @@ if(map){
     for(const item of cards)item.hidden=item!==card;
     map.querySelector(".jm-places").hidden=mode!=="areas";
     map.querySelector(".jm-stops").hidden=mode!=="stops";
+    for(const a of document.querySelectorAll('.jx-options a[href^="#alue-"]')){
+      if(a.hash==="#"+region.id)a.setAttribute("aria-current","location");
+      else a.removeAttribute("aria-current");
+    }
+    const advice=document.getElementById("jx-advice");
+    if(advice){
+      advice.hidden=false;
+      advice.textContent=mode==="stops" ? card.querySelector("h3").textContent+" · Tarkista, pääsetkö pysäkiltä perille kävellen myös matkalaukkujen kanssa." : {
+        "javea-bussiasema":"Bussiasema · Sant Bertomeun kirkolle on noin puoli kilometriä. Tarkista erikseen, missä lentokenttäkyytisi pysähtyy.",
+        "alue-1":"Vanhakaupunki · Tarkista paluumatka rannalta. Kirkolle päin kävellessä viimeinen osuus on ylämäkeä.",
+        "alue-2":"Satama · Etsi kartalta Duanes de la Mar ja La Gravan ranta. Arenalin hiekkaranta on noin 2,3 km:n päässä La Gravasta.",
+        "alue-3":"Arenal · Etsi kartalta Platja de l’Arenal. Jos haluat hiekkarannalle, pelkkä maininta merinäköalasta ei kerro kävelymatkaa."
+      }[region.id];
+    }
     status.textContent=card.querySelector("h3").textContent+". "+card.querySelector("p").textContent;
     if(write)history.replaceState(history.state,"","#"+card.id);
   }

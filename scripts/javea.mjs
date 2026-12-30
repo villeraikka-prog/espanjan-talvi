@@ -24,7 +24,16 @@ export const plans = `<section class="ja-guide" id="kolme-paivaa"><h2>Kolme päi
 <div class="ja-grid"><article><h3>1 · Kauppahallilta merelle</h3><p>Seuraa <a href="#nahtavyydet">päiväreittiä</a> vanhastakaupungista satamaan. Jos haluat viettää iltapäivän La Gravalla, ota uima-asu mukaan jo aamulla.</p></article>
 <article><h3>2 · Arenal tai Cala Blanca</h3><p>Vietä aamu hiekkarannalla. Jos lähdet iltapäiväksi Cala Blancaan, selvitä ensin paluureitti. Pienten lasten kanssa voit jäädä koko päiväksi Arenalin rantakadun lähelle.</p></article>
 <article><h3>3 · Retki Déniaan</h3><p>Tarkista ensin <a href="https://www.autocarescarrio.es/horarios">Carrión meno- ja paluuvuorot</a>. Jos aikaa on vain muutama tunti, käy <a href="/kohteet/denia/#linna">Dénian linnassa</a> ja syö vanhassakaupungissa.</p></article></div>
-<p><strong>Talvella</strong> vaihtaisin rantapäivän kävelyyn satamasta Arenalille. Reitti vie noin 35 minuuttia yhteen suuntaan. Jos haluat palata ennen pimeää, lähde heti lounaan jälkeen. <a href="/artikkelit/javea-vai-denia/">Vertaa Jáveaa ja Déniaa</a> tai katso <a href="/artikkelit/espanja-toukokuussa/">toukokuun uintikelit</a>.</p></section>`;
+<p><strong>Talvella</strong> vaihtaisin rantapäivän kävelyyn satamasta Arenalille. Reitti vie noin 35 minuuttia yhteen suuntaan. Jos haluat palata ennen pimeää, lähde heti lounaan jälkeen. <a href="/artikkelit/javea-vai-denia/">Vertaa Jáveaa ja Déniaa</a> tai katso <a href="/artikkelit/espanja-toukokuussa/">toukokuun uintikelit</a>.</p></section>
+<section class="ja-guide" id="viikko"><h2>Viikko Jáveassa ilman autoa</h2>
+<p>Aloita <a href="#kolme-paivaa">kolmen päivän ohjelmasta</a>. Jätä loppuviikkoon tilaa säälle ja pidä viimeinen päivä lähellä majapaikkaa.</p>
+<dl class="jx-days">
+<dt>4. päivä · Rantakävely</dt><dd>Lähde La Gravalta kohti Arenalia aamulla. Edestakaisin matkaa kertyy noin 4,6 km. Jos palaat kävellen, pidä pitkä tauko rantakadulla ennen paluuta.</dd>
+<dt>5. päivä · Eväsretki</dt><dd>Hae eväät kauppahallista sen aukioloaikana ja kävele alamäkeen satamaan. Sateella jää vanhaankaupunkiin lounaalle ja säästä retki seuraavaan aamuun.</dd>
+<dt>6. päivä · Uusi poukama</dt><dd>Jos vietit toisen päivän Arenalilla, käy nyt Cala Blancassa. Kallioranta sopii paremmin maisemien katseluun kuin hiekkaleikkeihin. Jos meri käy kovaa, jää rantakadulle.</dd>
+<dt>7. päivä · Aamu omalla alueella</dt><dd>Selvitä jo illalla, mihin jätät laukut huoneen luovutuksen jälkeen. Jos palaat yhteiskuljetuksella, tarkista lähtöpaikka varauksesta ja kävele reitti pysäkille etukäteen.</dd>
+</dl>
+<nav class="jx-trip" aria-label="Viikon kulut"><a href="/budjetti/?kohde=javea-xabia&amp;esimerkki=javea#lomabudjetti">Laske viikon kulut Jáveassa</a><a href="#lentokentalta">Vertaa kenttäkyytejä</a></nav></section>`;
 
 function journey(code,name){
   const bus=code==="alc"?"Yhteiskuljetus":"Metro ja bussi";
@@ -61,15 +70,16 @@ const roundTrip=`<section class="jr" id="javea-menopaluu" aria-labelledby="jr-ti
 export const airports = `<section class="ja-guide" id="lentokentalta" aria-labelledby="ja-air"><p class="eyebrow">Alicante vai Valencia?</p><h2 id="ja-air">Alicanten vai Valencian lentokentältä Jáveaan?</h2>
 <p>Jos et vuokraa autoa, aloita Alicanten kenttäkuljetuksen pysäkeistä. Valenciasta tullessa katso ensin, miltä asemalta bussi lähtee. <a href="#javea-menopaluu">Vertaa lentojen ja kenttämatkojen yhteishintaa</a> molempiin suuntiin.</p>
 <div class="ja-grid ja-air">
-<article><h3>Alicante · ALC</h3><p><a href="${shuttleUrl}">Beniconnectin Costa Connect</a> tarjoaa Jáveassa kahdeksan pysäkkivaihtoehtoa. <a href="#kenttapysakit">Katso pysäkit kartalta</a> ennen varausta. Jos yövyt satamassa, etsi nimellä Rotonda de los Delfines.</p>
+<article id="jx-alc"><h3>Alicante · ALC</h3><p><a href="${shuttleUrl}">Beniconnectin Costa Connect</a> tarjoaa Jáveassa kahdeksan pysäkkivaihtoehtoa. <a href="#kenttapysakit">Katso pysäkit kartalta</a> ennen varausta. Jos yövyt satamassa, etsi nimellä Rotonda de los Delfines.</p>
 <p>Itse ajomatka kestää noin tunnin. Kentällä voit joutua odottamaan muita matkustajia. Jos tarvitset vielä taksin pysäkiltä, vertaa yhteishintaa suoraan kyytiin ovelle.</p>
 ${ad("","Kiwitaxi","Kyyti Alicanten kentältä majapaikkaan")}</article>
-<article><h3>Valencia · VLC</h3><p><a href="https://www.aena.es/es/valencia/como-llegar/metro.html">Metrolinjat 3 ja 5</a> vievät kentältä kaupunkiin. Tarkista <a href="https://www.alsa.es/es/ruta/valencia-javea">Alsan lipusta</a>, lähteekö bussisi linja-autoasemalta vai AVE-juna-asemalta. Ne ovat eri paikoissa.</p>
+<article id="jx-vlc"><h3>Valencia · VLC</h3><p><a href="https://www.aena.es/es/valencia/como-llegar/metro.html">Metrolinjat 3 ja 5</a> vievät kentältä kaupunkiin. Tarkista <a href="https://www.alsa.es/es/ruta/valencia-javea">Alsan lipusta</a>, lähteekö bussisi linja-autoasemalta vai AVE-juna-asemalta. Ne ovat eri paikoissa.</p>
 <p>Esimerkiksi linja-autoaseman aamuvuorolla matka Jáveaan kestää noin kolme tuntia. Varaa erikseen aikaa kentältä asemalle ja vaihtoon.</p>
 ${ad("_vlc","Kiwitaxi","Kyyti Valencian kentältä majapaikkaan")}</article></div>
 <p class="small-note">Alicanten yhteiskuljetus tarkistettu 27.12.2026. Tarkista oman lentosi jatkoyhteys ennen lippujen ostamista. <a href="#javea-bussiasema">Xàbian bussiasema kartalla</a>.</p>
 <div class="ja-calc" id="kyytivertailu"><h3>Paljonko kyyti maksaa koko seurueelle?</h3>
 <p>Esimerkkihinta Alicantesta on 29,50 € hengeltä eli kahdelta 59 € yhteen suuntaan. Tarkista <a href="${shuttleUrl}">oman lähtösi hinta</a> ja lisää mahdollinen jatkokyyti pysäkiltä ovelle.</p>
+<nav class="jx-trip" aria-label="Etsi tarjous laskuriin"><a href="#jx-alc">Kyydit Alicantesta</a><a href="#jx-vlc">Kyydit Valenciasta</a><a href="#aluehaut">Majoitushaut</a></nav>
 <form hidden id="ja-form" autocomplete="off">
 <label for="ja-n">Matkustajia<select id="ja-n">${Array.from({length:12},(_,i)=>`<option${i===1?" selected":""}>${i+1}</option>`).join("")}</select></label>
 <label for="ja-price">Liput / henkilö (€)<input id="ja-price" value="29,50" inputmode="decimal" maxlength="8"></label>
@@ -80,3 +90,14 @@ ${ad("_vlc","Kiwitaxi","Kyyti Valencian kentältä majapaikkaan")}</article></di
 ${roundTrip}<h3>Milloin vuokra-auto kannattaa?</h3><p>Jos asut Arenalissa ja vietät päivät rannalla, auto voi seistä koko viikon. Granadellan ja Portitxolin retkillä siitä on enemmän hyötyä, jos pysäköintitilaa löytyy. <a href="/artikkelit/autonvuokraus-espanjassa/">Laske koko vuokra-ajan kulut ja tarkista vakuus</a>.</p>
 <div class="ja-grid ja-air">${ad("_alccar","EconomyBookings","Vuokra-autot Alicanten kentällä")}${ad("_vlccar","EconomyBookings","Vuokra-autot Valencian kentällä")}</div>
 </section><script type="module" src="/assets/javea.mjs"></script>`;
+
+export const areaChoices = `<section class="jx-options" aria-labelledby="jx-title">
+<h2 id="jx-title">Missä Jáveassa kannattaa yöpyä?</h2>
+<p>Valitse alue, niin näet kartalta kävelymatkat rannoille ja bussiasemalle.</p>
+<div><a href="#alue-3"><img width="720" height="480" src="/assets/xabia-arenal.webp" alt="Palmuja Arenalin hiekkarannalla"><span><strong>Arenal</strong><b>Hiekkaranta ja rantakatu</b>La Gravan rannalle on noin 35 minuutin kävely.</span></a>
+<a href="#alue-2"><img width="720" height="480" src="/assets/xabia-grava.webp" alt="La Gravan kiviranta iltavalaistuksessa"><span><strong>Satama</strong><b>Uimaan sataman kupeessa</b>La Gravalla on kiviranta. Vanhaankaupunkiin on 2 km, osin ylämäkeä.</span></a>
+<a href="#alue-1"><img width="720" height="480" src="/assets/xabia-kirkko.webp" alt="Sant Bertomeun kirkon kivijulkisivu"><span><strong>Vanhakaupunki</strong><b>Kauppahalli ja kujat</b>Kirkolta kävelee Arenalille noin 50 minuuttia yhteen suuntaan.</span></a>
+</div>
+<nav class="jx-trip" aria-label="Majoituksen suunnittelu"><a href="#aluehaut">Vertaa majoituksia</a><a href="#kenttapysakit">Kenttäkyydin pysäkit</a><a href="#viikko">Viikon ohjelma</a></nav>
+<details><summary>Aluekuvien tekijät</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Arenal-beach-javea4_resize.jpg">Arenal</a> · Javeanspain · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Platja_de_la_Grava_de_nit,_X%C3%A0bia.jpg">Satama</a> · Joanbanjo · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Xabia_Iglesia_de_San_Bartolom%C3%A9_2.jpg">Vanhakaupunki</a> · Txo · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li></ul>Kuvat on rajattu, pienennetty ja muunnettu WebP-muotoon alkuperäisin lisenssein.</details>
+</section>`;

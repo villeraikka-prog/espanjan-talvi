@@ -53,6 +53,13 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
   const budget=page==="/budjetti/" ? [...budgetRefs.values()].map(({href,partner})=>
     '<a href="'+href+'" rel="sponsored">Mainoslinkki · '+partner+'</a>').join("") : "";
   const placements=html+extra+budget;
+  const stage=(name,label)=>register(page,"internal","stage-"+name,label,"vaihe");
+  if(html.includes('id="aluevertailu"') && html.includes('class="fit-goals"')){
+    stage("area","Alue valittu");
+    stage("preferences","Aluetoive valittu");
+    stage("prices","Siirtymä majoitushakuihin");
+  }
+  if(/id="(?:ja-form|pair-tool|stay-form|loma-app)"/.test(html))stage("calculator","Laskuria muokattu");
   for(const [tag] of placements.matchAll(/<a\b[^>]+>/gi)){
     if(/https:\/\/(?:tp\.media|tc\.tradetracker\.net|addrevenue\.io|www\.(?:jdoqocy|dpbolvw|tkqlhce|kqzyfj|anrdoezrs)\.(?:com|net))\//i.test(tag))
       assert.match(tag,/\brel="(?:[^"]*\s)?sponsored(?:\s[^"]*)?"/,page);

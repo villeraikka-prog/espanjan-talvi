@@ -56,9 +56,32 @@ function placementKey(link) {
   if (!/^[a-zA-Z0-9._-]{1,90}$/.test(slot)) return;
   return [path,partner,slot].join("|");
 }
-function sendCount(endpoint,key) {
+// One occurrence per page load. Never send selected areas, prices or dates.
+const guideStages=new Set();
+function firstStage(name) {
+  if(guideStages.has(name))return false;
+  guideStages.add(name);
+  return true;
+}
+function guideAction(event,stage) {
+  if(!event.isTrusted || navigator.doNotTrack==="1" || navigator.globalPrivacyControl)return;
+  const canonical=document.querySelector('link[rel="canonical"]')?.href;
+  if(canonical && firstStage(stage))sendCount("/mittaus/linkki",new URL(canonical).pathname+"|internal|stage-"+stage);
+}
+document.addEventListener("click",event=>{
+  if(event.button!==0)return;
+  if(event.target.closest('.jm a[data-jm-pin^="alue-"],.jx-options a[href^="#alue-"],.fit-cards a[href^="#alue-"],.fit-cards a[href^="#majoitus-"]')) guideAction(event,"area");
+  if(event.target.closest('.jm a[href="#stay-pair-title"],.jx-options a[href="#aluehaut"],.fit-next a[href="#aluehaut"],.jx-trip a[href="#aluehaut"]')) guideAction(event,"prices");
+});
+document.addEventListener("change",event=>{
+  if(event.target.matches('.fit-goals input:checked'))guideAction(event,"preferences");
+});
+document.addEventListener("input",event=>{
+  if(event.target.matches('#ja-form input,#ja-form select,#javea-menopaluu input,#javea-menopaluu select,#pair-tool input,#pair-tool select,#stay-form input,#loma-app input,#loma-app select') && event.target.value!=="")guideAction(event,"calculator");
+});
+function sendCount(endpoint,key,headers={}) {
   fetch(endpoint, {
-    method:"POST", credentials:"omit", keepalive:true, referrerPolicy:"no-referrer",
+    method:"POST", headers, credentials:"omit", keepalive:true, referrerPolicy:"no-referrer",
     body:key
   }).catch(()=>{});
 }
@@ -91,7 +114,11 @@ if ("IntersectionObserver" in window && !navigator.globalPrivacyControl && navig
         if (width<=0 || height<=0 || width*height<rect.width*rect.height/2 ||
             getComputedStyle(link).visibility !== "visible") return;
         seen.add(key);
-        sendCount("/mittaus/nakyma",key);
+        // The same qualified view may also be the first visible offer or stay offer.
+        const first=firstStage("offer");
+        const stay=/[|](Expedia|Interhome)[|]/.test(key) && firstStage("stay");
+        const flags=(first?1:0)+(stay?2:0);
+        sendCount("/mittaus/nakyma",key,flags?{"X-Guide-View":String(flags)}:{});
       },1000));
     }
   },{threshold:.5});

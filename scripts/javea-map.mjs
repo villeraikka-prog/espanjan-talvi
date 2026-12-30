@@ -94,6 +94,7 @@ export function javeaMap(copy,booking){
       <p>Jatkatko Déniaan tai Calpiin? Katso myös <a href="/artikkelit/costa-blanca/#kartta-javea-xabia">Costa Blancan aluekartta</a>.</p>
       <p>Karttapohja © <a href="https://www.ign.es/wms-inspire/ign-base?service=WMS&amp;request=GetCapabilities">IGN / Sistema Cartográfico Nacional</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Karttamerkit on lisännyt Espanjaopas. Reittitiedot ja osa maamerkeistä © <a href="https://www.openstreetmap.org/copyright">OpenStreetMapin tekijät</a>.</p>
     </details>
-    ${booking}
+    ${booking.replace('</h3>','</h3><p hidden id="jx-advice"></p>').replace('Vertaa Jávean hotelleja','Vertaa majoituksia Jáveassa')}
+    <p><a href="/artikkelit/hotelli-vai-loma-asunto-espanjassa/">Laske, tuleeko hotelli vai loma-asunto edullisemmaksi</a></p>
     </section><script type="module" src="/assets/javea-map.mjs"></script>`;
 }

@@ -23,9 +23,18 @@ async function record(request, env, view = false) {
   if (!legacy && !event) return end(400);
   if (view) {
     if (!event || partner === "internal") return end(400);
-    await env.CLICKS.prepare(
+    const impression = env.CLICKS.prepare(
       "INSERT INTO link_views(day,page,partner,placement,hits) VALUES(date('now'),?,?,?,1) ON CONFLICT(day,page,partner,placement) DO UPDATE SET hits=hits+1"
-    ).bind(page,partner,slot).run();
+    ).bind(page,partner,slot);
+    const flags=h.get("X-Guide-View");
+    const statements=[impression];
+    const stage=(name,label)=>statements.push(env.CLICKS.prepare(
+      "INSERT INTO link_events(day,page,partner,placement,category,section,hits) VALUES(date('now'),?,'internal',?,'vaihe',?,1) ON CONFLICT(day,page,partner,placement,category,section) DO UPDATE SET hits=hits+1"
+    ).bind(page,"stage-"+name,label));
+    if(flags==="1"||flags==="3")stage("offer","Mainoslinkki näkyvissä");
+    if((flags==="2"||flags==="3") && ["Expedia","Interhome"].includes(partner))stage("stay","Majoitushaku näkyvissä");
+    if(statements.length>1)await env.CLICKS.batch(statements);
+    else await impression.run();
     return end(204);
   }
   const total = () => env.CLICKS.prepare(
