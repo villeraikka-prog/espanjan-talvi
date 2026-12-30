@@ -567,7 +567,7 @@ export const events = {
   "/kohteet/murcia/|Expedia|eo-murcia": ["hotelli","Segurajoen varsi ja Malecón"],
   "/kohteet/murcia/|Kiwitaxi|eo_murcia": ["kenttäkyyti","Suoraan Alicanten lentoasemalta"],
   "/kohteet/murcia/|Tiqets|eo_zoomurcia": ["nähtävyys","Toinen päivä lasten kanssa"],
-  "/kohteet/cadiz/|Radical Storage|eo_b_cadiz_cad": ["laukkusäilytys","Vielä kierros ennen junan lähtöä"],
+  "/kohteet/cadiz/|Radical Storage|eo_b_cadiz_cad": ["laukkusäilytys","Matkatavarasäilytys Cádizin aseman lähellä"],
   "/kohteet/cadiz/|Expedia|eo-cadiz": ["hotelli","Playa de la Victoria"],
   "/kohteet/cadiz/|Tiqets|eo_buscadiz": ["nähtävyys","Jos kävelyä kertyy liikaa"],
   "/kohteet/huelva/|Expedia|eo-huelva": ["hotelli","Paseo de la Rían suunta"],

@@ -184,15 +184,15 @@ const guides = {
   "/kohteet/murcia/": [
     "hyvat-ja-huonot-puolet",
     "Ilman laukkuja vanhaankaupunkiin",
-    "Jos saavut junalla Murcia del Carmenin asemalle, kysy ensin hotellilta, voitko jättää laukut sinne. Tarkista ennen varausta kävelymatka Artillerían säilytyspisteelle ja viimeinen noutoaika. Rannikolta tulevat bussit saapuvat eri asemalle.",
+    "Jos saavut junalla Murcia del Carmenin asemalle, kysy ensin hotellilta, voitko jättää laukut sinne. Artillerían säilytyspiste toimii liikkeessä. Tarkista noutoaika ja varaa säilytys verkossa. Saat tarkan osoitteen varauksen jälkeen. Rannikolta tulevat bussit saapuvat eri asemalle.",
     {
       "eo_b_murcia_mur": "Laukkusäilytys Artillerían alueella"
     }
   ],
   "/kohteet/cadiz/": [
     "hyvat-ja-huonot-puolet",
-    "Vielä kierros ennen junan lähtöä",
-    "Kysy ensin hotellilta, voitko jättää laukut lähtöpäiväksi. Jos jatkat junalla, vertaa aseman lähellä olevan säilytyspisteen aukioloa paluujunasi lähtöön.",
+    "Matkatavarasäilytys Cádizin aseman lähellä",
+    "Kysy ensin hotellilta, säilyttääkö se laukut lähtöpäivänä. Radical Storagen piste on aseman lähellä sijaitsevassa hotellissa. Varaa paikka verkossa ja tarkista noutoaika. Saat osoitteen varauksen jälkeen. Varaa paluumatkalle aikaa myös laukkujen noutoon.",
     {
       "eo_b_cadiz_cad": "Laukkusäilytys Cádizin aseman lähellä"
     }

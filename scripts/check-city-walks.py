@@ -54,6 +54,7 @@ def test(br,base,city,width,js=True):
     if not js:
         assert L(".cw-stops details:visible").count()==5 and L(".cw-plans p:visible").count()==3
         assert L(".cw-directions a:visible").count()==(3 if murcia else 4)
+        assert L(".night-cost").is_hidden() and L(".night-options article:visible").count()==3
         assert L(".cw-calc").is_hidden() and L(".cw-switch").is_hidden()
         L(".cw-stops summary").last.click()
         assert L(".cw-stops details").last.evaluate("e=>e.open")
@@ -132,6 +133,43 @@ def test(br,base,city,width,js=True):
     total(6,12)
     assert L(".cw-calc a[href^='/budjetti/']").get_attribute("href")=="/budjetti/?kohde="+city+"#lomabudjetti"
     shot("#paivan-liput","tickets")
+    # Retain the selected admissions for both options. All other inputs are party prices.
+    def amount(selector):
+        return "".join(L(selector).inner_text().split()).replace("€","")
+    if width in (320,390,1366):
+        assert amount("#night-amount")=="–"
+        for field,val in [("return","20,50"),("food","30"),("bags","8"),("room","90"),("extra","10")]:
+            L("#trip-"+field).fill(val)
+        assert amount("#day-amount")=="130,50" and amount("#night-amount")=="222,50"
+        assert "92,00" in L("#night-diff").inner_text()
+        if murcia:
+            L("#trip-origin").select_option(index=1)
+            assert L("#trip-return").input_value()=="" and amount("#day-amount")=="–"
+            L("#trip-return").fill("38.20")
+            assert amount("#day-amount")=="148,20"
+            L("#trip-origin").select_option(index=0)
+            assert L("#trip-return").input_value()=="20,50"
+        L("#trip-extra").fill("-1")
+        assert amount("#night-amount")=="–" and L("#trip-extra").get_attribute("aria-invalid")=="true"
+        L("#trip-extra").fill("0")
+        L("#trip-room").fill("8")
+        assert "saman verran" in L("#night-diff").inner_text()
+        L("#trip-room").fill("5")
+        assert "vähemmän" in L("#night-diff").inner_text()
+        L("#trip-room").fill("90")
+        L("#trip-extra").fill("10")
+        activate(buttons.first)
+        assert amount("#day-amount")=="58,50"
+        activate(buttons.last)
+        assert amount("#day-amount")=="130,50"
+        L(".night-rain summary").click()
+        assert L(".night-rain p").first.is_visible()
+        size()
+        if snap:
+            L(".night-cost").screenshot(path=f"{snap}-{city}-{width}-night.jpg")
+        L(".night-link").click()
+        assert p.url.endswith("#majoitusalueet")
+
     if width in (390,1366):
         activate(buttons.first)
         p.goto(base+path+"#"+city+"-piste-4",wait_until="networkidle")

@@ -81,8 +81,8 @@ export function costs(id) {
 // Keep the first three jumps visible on phones. Retain the other options in the contents menu.
 const localShortcuts = {
   almeria: ["lentokentat","Kentältä perille"], almerimar: ["lentokentat","Kentältä perille"],
-  murcia:["paivan-liput","Pääsyliput"],
-  cadiz:["paivan-liput","Pääsyliput"],
+  murcia:["paivaretki-vai-yoksi","Päiväretki vai yöksi?"],
+  cadiz:["paivaretki-vai-yoksi","Päiväretki vai yöksi?"],
   vera: ["rantabussi","Bussimatkat"],
   "javea-xabia": ["lentokentalta","Kentältä perille"],
   cartagena: ["cartagena-paivassa", "Paluu laivalle"],

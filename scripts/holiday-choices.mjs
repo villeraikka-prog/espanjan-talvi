@@ -311,7 +311,7 @@ export const months = [
     plans:[
       ["Kävelyloma Alicantessa","Käy aamulla kauppahallissa ja jätä Santa Bárbaran linnan nousu valoisaan aikaan. Jos viivyt yhden yön, Postiguetin ja vanhankaupungin väli säästää siirtymiä.","/artikkelit/alicante-ilman-autoa/","Alicante kävellen ja ratikalla"],
       ["Kuukausi Almeríassa","Almerían asemalla tammikuun sademäärä on 24 mm ja Málagan asemalla 69 mm. Jos aiot kävellä joka päivä, valitse Almeríassa ensin vanhankaupungin kujien ja rantakadun väliltä.","/artikkelit/almeria-vai-almerimar/","Kaupunki vai venesatama?"],
-      ["Leudot illat Cádizissa","Aloita kauppahallista ja jatka La Viñan kujilta La Caletan rantaan. Jos Atlantilla tuulee, palaa sisäkatuja. Leuto yö ulkona ei kerro, miten hyvin asunto pysyy lämpimänä.","/kohteet/cadiz/#majoitusalueet","Cádizin kaksi majoitusaluetta","/kohteet/cadiz/#cadiz-paivassa","Kävely asemalta La Caletaan"],
+      ["Leudot illat Cádizissa","Aloita kauppahallista ja jatka La Viñan kujilta La Caletan rantaan. Jos Atlantilla tuulee, palaa sisäkatuja. Leuto yö ulkona ei kerro, miten hyvin asunto pysyy lämpimänä.","/kohteet/cadiz/#paivaretki-vai-yoksi","Päiväretki vai kaksi yötä Cádizissa?","/kohteet/cadiz/#cadiz-paivassa","Kävely asemalta La Caletaan"],
     ],
     swim:"Tammikuussa merivesi on vertailun 24 kohteessa keskimäärin 14,3–15,7 °C. Jos haluat uida pitkään ja vesi tuntuu sinusta liian viileältä, varmista ennen varausta, että hotellin allas lämmitetään myös talvella.",
     nextText:"Jos toivot lämpimämpää uintivettä, helmikuuhun odottaminen ei auta. Alicanten edustalla meri on helmikuussa hieman tammikuuta viileämpi.", next:2,
@@ -357,7 +357,7 @@ export const months = [
     question:"Missä Manner-Espanjassa on lämpimintä huhtikuussa?",
     answer:"Vertailun kahdeksasta sääasemasta lämpimin on huhtikuussa sisämaassa Murciassa. Päivän ylin lämpötila on siellä keskimäärin 23,3 °C. Rannikolla Almería ja Málaga ovat päivisin yhtä lämpimiä. Sademäärissä on kuitenkin eroa. Almerían lentoasemalla sataa huhtikuussa keskimäärin 17 mm ja Málagan lentoasemalla 44 mm.",
     plans:[
-      ["Kaupunkiloma Murciassa","Huhtikuussa päivän ja yön lämpötilaero on Murciassa suuri. Yön alin on keskimäärin 9,7 °C. Kävele päivällä Segurajoen varrella ja ota iltaa varten takki mukaan.","/kohteet/murcia/#murcia-paivassa","Murcia kolmessa tai kuudessa tunnissa"],
+      ["Kaupunkiloma Murciassa","Huhtikuussa päivän ja yön lämpötilaero on Murciassa suuri. Yön alin on keskimäärin 9,7 °C. Kävele päivällä Segurajoen varrella ja ota iltaa varten takki mukaan.","/kohteet/murcia/#paivaretki-vai-yoksi","Kannattaako Murciaan jäädä yöksi?"],
       ["Rantapäivä Alicantessa","Postiguetin rannalta pääset kävellen vanhaankaupunkiin. Jos merituuli viilentää iltapäivää, vaihda rantapyyhe kävelykenkiin ja jatka Santa Bárbaran linnalle.","/kohteet/alicante/#santa-barbara","Näin pääset linnalle"],
       ["Junalla Aurinkorannikolla","Málagassa ja Fuengirolassa huhtikuun säälukemat perustuvat samaan lentoaseman sääasemaan. Valitse tukikohdaksi Málaga museoiden takia tai Fuengirola, jos haluat aloittaa aamun rantakävelyllä.","/artikkelit/aurinkorannikko-ilman-autoa/#c1","C1-junan asemat ja rantakohteet"],
     ],

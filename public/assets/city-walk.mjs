@@ -19,6 +19,7 @@ function calculate(){
   if(root.dataset.walk==="murcia" && route==="half" && ((church&&extra)||church===12))
     note="Varaa tornille tai kahdelle sisäkäynnille aikaa valitsemalla kuuden tunnin reitti.";
   el("cw-advice").textContent=note;
+  nightEstimate(count,count*price*100);
 }
 
 function select(index){
@@ -84,3 +85,45 @@ select(0);
 restore();
 window.addEventListener("pageshow",restore);
 window.addEventListener("hashchange",restore);
+
+function nightEstimate(count,tickets){
+  const origin=el("trip-origin");
+  if(!el("night-party"))return;
+  const money=n=>(n/100).toLocaleString("fi-FI",{style:"currency",currency:"EUR"});
+  const inputs=[...document.querySelectorAll(".night-inputs input")];
+  const values=inputs.map(field=>{
+    const v=field.value.trim();
+    const valid=/^\d{1,6}([.,]\d{1,2})?$/.test(v);
+    field.setAttribute("aria-invalid",String(!!v&&!valid));
+    return valid?Math.round(Number(v.replace(",","."))*100):null;
+  });
+  const [travel,food,bags,room,extra]=values;
+  const common=travel===null||food===null?null:travel+food+tickets;
+  const day=common===null||bags===null?null:common+bags;
+  const night=common===null||room===null||extra===null?null:common+room+extra;
+  el("night-party").textContent=(origin?.value??"Sevilla")+" · "+count+(count===1?" aikuinen":" aikuista")+" · pääsyliput "+money(tickets);
+  el("day-amount").textContent=day===null?"–":money(day);
+  el("night-amount").textContent=night===null?"–":money(night);
+  let note=inputs.some(f=>f.getAttribute("aria-invalid")==="true")
+    ?"Tarkista korostettu hinta. Käytä enintään kuutta numeroa ennen pilkkua ja kahta desimaalia, esimerkiksi 12,50."
+    :"Täytä molempien vaihtoehtojen kulut, niin näet hintaeron.";
+  if(day!==null&&night!==null){
+    const delta=night-day;
+    note=delta===0?"Molemmat maksavat saman verran.":"Yöpyminen maksaa "+money(Math.abs(delta))+(delta>0?" enemmän":" vähemmän")+" kuin päiväretki.";
+    if(delta&&count>1)note+=" Ero aikuista kohti on "+money(Math.round(Math.abs(delta)/count))+".";
+  }
+  el("night-diff").textContent=note;
+}
+const estimate=document.querySelector(".night-cost");
+if(estimate){
+  const origin=el("trip-origin");
+  const fares=new Map();
+  const travel=el("trip-return");
+  if(origin)travel.addEventListener("input",()=>fares.set(origin.value,travel.value));
+  origin?.addEventListener("change",()=>{
+    travel.value=fares.get(origin.value)??"";
+    calculate();
+  });
+  estimate.addEventListener("input",e=>{if(e.target!==origin)calculate();});
+  estimate.hidden=false;
+}
