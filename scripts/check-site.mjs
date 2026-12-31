@@ -219,7 +219,7 @@ for (const [city, anchor, walksExpected, pinsExpected] of [
   ["malaga", "linnoitukset", 2, 0],
   ["torrevieja", "suolajarvi", 1, 2],
   ["murcia", "murcia-paivassa", 4, 0],
-  ["cadiz", "cadiz-paivassa", 4, 0],
+  ["cadiz", "cadiz-paivassa", 5, 0],
   ["almerimar", "satamakavely", 2, 0],
   ["vera", "vera-playa", 1, 0],
 ]) {

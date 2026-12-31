@@ -6,11 +6,14 @@ const steps=[...root.querySelectorAll(".cw-stops details")];
 const prices=el("cw-church");
 const people=el("cw-people");
 const extraTicket=el("cw-extra");
+const evening=el("cw-evening");
 let route="long";
 
 function calculate(){
-  const church=route==="short"?0:Number(prices.value);
-  const extra=extraTicket.checked&&!extraTicket.parentElement.hidden?Number(extraTicket.value):0;
+  const church=prices.parentElement.hidden?0:Number(prices.value);
+  const freeSlot=evening&&extraTicket.checked&&!extraTicket.parentElement.hidden;
+  if(evening)evening.parentElement.hidden=!freeSlot;
+  const extra=extraTicket.checked&&!extraTicket.parentElement.hidden&&!evening?.checked?Number(extraTicket.value):0;
   const count=Number(people.value);
   const price=church+extra;
   el("cw-total").textContent=count+" × "+price+" € = "+count*price+" €";
@@ -18,6 +21,8 @@ function calculate(){
   if(route==="short")note="Kahden tunnin reitillä katsot nähtävyydet ulkoa. Valitse pidempi reitti, jos haluat käydä sisällä.";
   if(root.dataset.walk==="murcia" && route==="half" && ((church&&extra)||church===12))
     note="Varaa tornille tai kahdelle sisäkäynnille aikaa valitsemalla kuuden tunnin reitti.";
+  if(route==="three")note=extra?"Varaa Torre Taviran aika ennen junalippujen ostoa. Tällä reitillä katsot katedraalia ulkoa.":"Kävele tornin ohi Plaza de las Floresille. Aikaa jää pidempään lounastaukoon.";
+  if(freeSlot&&evening.checked)note="Real Casino on laskettu maksuttomaksi sunnuntaina klo 19–21. Siirrä käynti iltaan ja tarkista paluubussi. Elokuun sunnuntaisin ovet ovat kiinni.";
   el("cw-advice").textContent=note;
   nightEstimate(count,count*price*100);
 }
@@ -68,7 +73,7 @@ buttons.forEach((button,i)=>button.addEventListener("click",()=>{
   if(steps.some(s=>s.hidden&&s.id===location.hash.slice(1)))
     history.replaceState(history.state,"","#kaupunkikartta");
 }));
-for(const ctrl of [people,prices,extraTicket])ctrl?.addEventListener("change",calculate);
+for(const ctrl of [people,prices,extraTicket,evening])ctrl?.addEventListener("change",calculate);
 function restore(){
   const i=steps.findIndex(s=>s.id===location.hash.slice(1));
   if(i>=0){
@@ -127,3 +132,43 @@ if(estimate){
   estimate.addEventListener("input",e=>{if(e.target!==origin)calculate();});
   estimate.hidden=false;
 }
+
+const duration=el("night-length");
+if(duration){
+  const room=el("trip-room"),extra=el("trip-extra");
+  const quotes=new Map();
+  let active=duration.value;
+  function showDuration(){
+    const label=active==="1"?"1 yö":"2 yötä";
+    el("night-duration").textContent=label+" perillä";
+    room.labels[0].firstChild.textContent="Majoitus yhteensä · "+label;
+  }
+  duration.onchange=()=>{
+    quotes.set(active,[room.value,extra.value]);
+    active=duration.value;
+    [room.value,extra.value]=quotes.get(active)??["",""];
+    showDuration();
+    calculate();
+  };
+  showDuration();
+}
+const clock=el("paluuaika");
+function leave(){
+  const fields=[el("cw-depart"),el("cw-walk"),el("cw-buffer")];
+  const result=el("cw-leave");
+  for(const f of fields)f.setAttribute("aria-invalid",String(!f.validity.valid));
+  if(fields.some(f=>!f.validity.valid)){
+    result.textContent="Anna lähtöaika ja kumpaankin kenttään 0–240 minuuttia.";return;
+  }
+  const [time,walk,buffer]=fields;
+  const [hours,minutes]=time.value.split(":").map(Number);
+  const min=hours*60+minutes-Number(walk.value)-Number(buffer.value);
+  const normalized=(min+1440)%1440;
+  const display=[Math.floor(normalized/60),normalized%60].map(n=>String(n).padStart(2,"0")).join(".");
+  result.textContent="Lähde viimeiseltä pysähdykseltä "+(min<0?"edellisenä päivänä ":"")+"klo "+display+".";
+}
+clock.oninput=leave;
+clock.hidden=false;
+el("cw-clock-link").hidden=false;
+window.addEventListener("pageshow",leave);
+leave();

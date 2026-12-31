@@ -129,3 +129,25 @@
 .night-result :focus-visible{outline-color:#ffdb97}
 @media(max-width:850px){.night-options,.night-cost{grid-template-columns:minmax(0,1fr)}.night-options{gap:10px}}
 @media(max-width:470px){.night-inputs{grid-template-columns:minmax(0,1fr)}.night-cost{gap:14px}.night-inputs label{grid-template-columns:1fr minmax(88px,38%);align-items:center}}
+
+.cw .cw-return,.cw .cw-sunday{padding:clamp(.9rem,2.4vw,1.35rem);border-radius:1rem;margin:1.2rem 0;background:#f9f2e5;scroll-margin-top:6rem}
+.cw .cw-sunday{background:#edf5f1;border-left:4px solid var(--walk)}
+.cw .cw-return h3,.cw .cw-sunday h3{margin:0;color:var(--walk);font:500 1.48rem/1.2 Georgia,serif}
+.cw .cw-return p,.cw .cw-sunday p{font-size:1rem;line-height:1.55;margin:.55rem 0}
+.cw .cw-sunday .eyebrow{font-size:.87rem;margin-top:0}
+.cw .cw-return:not([hidden]){display:grid;grid-template-columns:1fr 1.25fr;gap:1.1rem;align-items:center}
+.cw-clock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.cw-clock label{display:grid;gap:.35rem;font-size:.94rem;font-weight:650;min-width:0;align-content:end}
+.cw-clock input{box-sizing:border-box;font:400 1rem system-ui;min-width:0;width:100%;min-height:46px;color:var(--walk);background:white;border:1px solid #79988f;border-radius:.6rem;padding:.45rem}
+.cw-clock input[aria-invalid=true]{border:2px solid #ae3715}
+.cw-clock output{grid-column:1/-1;background:var(--walk);color:white;padding:.85rem 1rem;border-radius:.7rem;line-height:1.45;font-weight:650}
+.cw[data-walk="cadiz"] .cw-switch:not([hidden]){grid-template-columns:repeat(4,minmax(0,1fr))}
+.cw :is(button,input,summary,select):focus-visible{outline:3px solid #a95026;outline-offset:3px}
+@media(max-width:850px){.cw .cw-return:not([hidden]){grid-template-columns:minmax(0,1fr);gap:.4rem}}
+@media(max-width:520px){.cw-clock{grid-template-columns:repeat(2,minmax(0,1fr))}.cw-clock label:first-child{grid-column:1/-1}.cw[data-walk="cadiz"] .cw-switch:not([hidden]){min-width:0;width:100%}.cw[data-walk="cadiz"] .cw-switch button{padding:.5rem .15rem}}
+
+.cw .cw-jump{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}
+.cw .cw-jump a{display:flex;min-height:44px;align-items:center;justify-content:center;padding:.3rem .85rem;background:#fff;border:1px solid #bdd2ca;color:var(--walk);border-radius:.7rem;font-size:.95rem;font-weight:650;text-decoration:none}
+.cw .cw-jump a:hover{background:#edf5f1;text-decoration:underline}
+.night-cost label[for="night-length"]{margin-bottom:1rem}
+@media(max-width:540px){.cw .cw-jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.cw .cw-jump a{padding:.3rem;font-size:.92rem}.cw .cw-jump a:last-child:nth-child(odd){grid-column:1/-1}}

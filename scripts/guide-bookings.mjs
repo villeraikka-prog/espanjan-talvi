@@ -44,8 +44,8 @@ const bag = (path,anchor,id,place,advice) => add(path,anchor,"Jos huone ei ole v
 bag("kohteet/alicante","vuodenajat","alc","Alicanten rautatieaseman lähellä","Kysy ensin, voiko laukun jättää majoitukseen. Jos jatkat junalla, tarkista säilytyspaikan osoite ja viimeinen noutoaika.");
 bag("kohteet/malaga","vuodenajat","zam","María Zambranon lähellä","Jos jatkat junalla muualle, voit kiertää keskustan ilman matkalaukkuja. Vertaa aseman lähistön säilytystä hotellin tarjoamaan palveluun.");
 bag("kohteet/valencia","vuodenajat","nord","València Nordin lähellä","Katso lipusta, lähteekö junasi Nordin vai Joaquín Sorollan asemalta. Varaa aikaa myös laukkujen noutoon.");
-add("kohteet/cadiz","matkan-hinta","Jos kävelyä kertyy liikaa","Jos haluat nähdä myös Playa de la Victorian, vertaa bussin pysäkkejä kävelyreittiisi. Tarkista ennen erillisen katedraalilipun ostoa, sisältyykö käynti valitsemaasi kiertoajeluun.",["buscadiz","Katso Cádizin kiertoajelun pysäkit ja liput"]);
-add("kohteet/murcia","matkan-hinta","Toinen päivä lasten kanssa","Varaa Terra Naturan eläinpuistoon oma retkipäivä. Tarkista ennen ostoa, mitä lippuun kuuluu ja onko vesipuisto avoinna.",["zoomurcia","Vertaa Terra Natura Murcian lippuja"]);
+add("kohteet/cadiz","hyvat-ja-huonot-puolet","Cádiz kiertoajelulla","Jos jäät yöksi, voit jakaa kiertoajelun kahdelle päivälle 48 tunnin lipulla. Tarkista pysäkit, kävelykierrosten kielet ja lipun voimassaolo. Kolmen tunnin pysähdyksellä kiertäisin vanhankaupungin jalan.",["buscadiz","Katso Cádizin kiertoajelun pysäkit ja liput"]);
+add("kohteet/murcia","hyvat-ja-huonot-puolet","Toinen päivä lasten kanssa","Käytä tulopäivä keskustan kävelyyn ja varaa Terra Naturan eläinpuistoon seuraava päivä. Tarkista ennen ostoa, mitä lippuun kuuluu ja onko vesipuisto avoinna.",["zoomurcia","Vertaa Terra Natura Murcian lippuja"]);
 const guide = (slug,...args)=>add("artikkelit/"+slug,...args);
 guide("espanja-tammikuussa","uinti","Jos haluat laittaa itse ruokaa Málagassa","Vertaa kuuden yön vuokraa hotellin kokonaishintaan. Tarkista erikseen siivousmaksu ja se, pääsetkö kauppaan kävellen.","malaga");
 for (const [slug,anchor,id,heading,advice,label,stay] of [

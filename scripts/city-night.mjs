@@ -10,7 +10,7 @@ const choices={
   ],
   cadiz:[
     ["Päiväretki Sevillasta","Jos ehdit viimeistään aamupäivällä perille, yhdistä kauppahalli ja La Caleta. Varaa Torre Tavira etukäteen vain, jos ehdit sen jälkeen myös noutaa laukut ennen junaa.","sevillasta","Junamatka ja paluu asemalle"],
-    ["Kaksi yötä La Viñassa","Jätä laukut majapaikkaan ja kävele ensimmäisenä iltana La Caletaan. Käytä seuraava aamupäivä vanhaankaupunkiin ja vietä iltapäivä rannalla. Lähtöpäivänä voit palata El Pópulon kautta asemalle.","alue-1","Vanhakaupunki ja La Caleta"],
+    ["Yksi yö La Viñassa","Katso auringonlasku La Caletassa ja jää La Viñaan illalliselle. Varaa Torre Tavira lähtöaamuksi ja sovi hotellin kanssa laukkujen noudosta ennen junaa.","alue-1","Vanhakaupunki ja La Caleta"],
     ["Kaksi yötä Victorian rannalla","Jos haluat uida heti aamusta, yövy Playa de la Victorian lähellä. Käy toisena päivänä keskustassa ja tarkista paluubussi ennen illallista. Asemalta La Caletaan kulkeva kävelyreitti ei jatku Victorialle.","alue-2","Hotellit pitkän rannan lähellä"]
   ]
 };
@@ -23,7 +23,7 @@ export function overnight(id){
   const places=m?["Cartagena","La Manga","Cabo de Palos"]:["Sevilla"];
   const nights=m?"1 yö":"2 yötä";
   return `<section class="night-plan" id="paivaretki-vai-yoksi" aria-labelledby="night-title">
-    <h2 id="night-title">${m?"Kannattaako Murciaan jäädä yöksi?":"Cádiz päivässä vai kaksi yötä perillä?"}</h2>
+    <h2 id="night-title">${m?"Kannattaako Murciaan jäädä yöksi?":"Cádiz päivässä vai yhdeksi tai kahdeksi yöksi?"}</h2>
     <div class="night-options">${choices[id].map(([title,copy,ref,link])=>`<article><h3>${title}</h3><p>${copy}</p><a href="#${ref}">${link} →</a></article>`).join("")}</div>
     ${m?`<details class="night-rain"><summary>Entä jos Murciassa sataa?</summary>
       <p>Aloita Real Casinon lasikaton alta ja jatka Calle Traperíaa katedraalin museoon. Jätä jokikävely väliin. Katedraalin ja museon yhteislippu sekä Real Casino maksavat normaalihinnoin yhteensä 14 € aikuiselta.</p>
@@ -38,6 +38,7 @@ export function overnight(id){
         <p>Syötä koko seurueen hinnat euroina. Merkitse 0, jos kulua ei ole.</p>
         ${m?`<label for="trip-origin">Lähtöpaikka<select id="trip-origin">${places.map(p=>`<option>${p}</option>`).join("")}</select></label>`:'<p>Lähtöpaikka <strong>Sevilla Santa Justa</strong></p>'}
         <p><a href="${m?bus:rail}">${m?"Tarkista Interbusin vuorot":"Tarkista Renfen junat"} ↗</a>${m?' · <a href="https://www.interbus.es/">Hae lipun hinta ↗</a>':""}</p>
+        ${m?"":'<label for="night-length">Majoituksen kesto<select id="night-length"><option value="1">Yksi yö</option><option value="2" selected>Kaksi yötä</option></select></label>'}
         <div class="night-inputs">
           ${field("return","Meno ja paluu")}${field("food","Retkipäivän ateriat")}
           ${field("bags","Laukkusäilytys retkellä")}${field("room","Majoitus yhteensä · "+nights)}
@@ -48,7 +49,7 @@ export function overnight(id){
       <div class="night-result">
         <p id="night-party"></p><a href="#paivan-liput">Muuta aikuisten määrää ja lippuja ↑</a>
         <div role="status" aria-atomic="true">
-          <dl><div><dt>Päiväretki</dt><dd id="day-amount">–</dd></div><div><dt>${nights} perillä</dt><dd id="night-amount">–</dd></div></dl>
+          <dl><div><dt>Päiväretki</dt><dd id="day-amount">–</dd></div><div><dt id="night-duration">${nights} perillä</dt><dd id="night-amount">–</dd></div></dl>
           <p id="night-diff"></p>
         </div>
         <a class="night-link" href="#majoitusalueet">Alueet ja hotellihinnat ↓</a>

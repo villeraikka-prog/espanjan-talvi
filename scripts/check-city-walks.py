@@ -52,8 +52,8 @@ def test(br,base,city,width,js=True):
     assert L(".cw-img img").evaluate("e=>e.naturalWidth===1480")
     shot("#kaupunkikartta","map")
     if not js:
-        assert L(".cw-stops details:visible").count()==5 and L(".cw-plans p:visible").count()==3
-        assert L(".cw-directions a:visible").count()==(3 if murcia else 4)
+        assert L(".cw-stops details:visible").count()==5 and L(".cw-plans p:visible").count()==(3 if murcia else 4)
+        assert L(".cw-directions a:visible").count()==(3 if murcia else 5)
         assert L(".night-cost").is_hidden() and L(".night-options article:visible").count()==3
         assert L(".cw-calc").is_hidden() and L(".cw-switch").is_hidden()
         L(".cw-stops summary").last.click()
@@ -83,7 +83,7 @@ def test(br,base,city,width,js=True):
     assert steps.nth(3).evaluate("e=>e.open")
     buttons=L(".cw-switch button")
     def check_route(full):
-        assert buttons.nth(2 if full else 0).get_attribute("aria-pressed")=="true"
+        assert buttons.nth(-1 if full else 0).get_attribute("aria-pressed")=="true"
         assert L(".cw-pin:visible").count()==L(".cw-stops details:visible").count()==(5 if full else 3)
         assert L(".cw-directions a:visible").count()==(2 if full else 1)
         assert ("Tavira" in L(".cw-directions a:visible").first.get_attribute("href"))==(not murcia and full)
@@ -98,7 +98,12 @@ def test(br,base,city,width,js=True):
     total(1,0)
     assert not L('#cw-church').is_visible() and not L('#cw-extra').is_visible()
     shot("#kaupunkikartta","free")
-    activate(buttons.nth(1))
+    if not murcia:
+        activate(L('[data-route="three"]'))
+        assert L('.cw-pin:visible').count()==4 and L('#cw-church').is_hidden()
+        assert 'Tavira' in L('.cw-directions a:visible').first.get_attribute("href")
+        total(1,8)
+    activate(L('[data-route="half"]'))
     assert L(".cw-pin:visible").count()==L(".cw-stops details:visible").count()==4
     assert L(".cw-directions a:visible").count()==2
     assert L("#cw-extra").is_visible()==murcia
@@ -132,6 +137,20 @@ def test(br,base,city,width,js=True):
     activate(buttons.last)
     total(6,12)
     assert L(".cw-calc a[href^='/budjetti/']").get_attribute("href")=="/budjetti/?kohde="+city+"#lomabudjetti"
+    if murcia:
+        activate(L("#cw-extra"))
+        activate(L("#cw-evening"))
+        total(6,12)
+        activate(L("#cw-evening"))
+        total(6,18)
+        activate(L("#cw-extra"))
+    shot("#paluuaika","return")
+    L("#cw-depart").fill("00:15")
+    L("#cw-walk").fill("25")
+    assert "edellisenä päivänä klo 23.30" in L("#cw-leave").inner_text()
+    L("#cw-buffer").fill("-1")
+    assert "240" in L("#cw-leave").inner_text()
+    L("#cw-buffer").fill("20")
     shot("#paivan-liput","tickets")
     # Retain the selected admissions for both options. All other inputs are party prices.
     def amount(selector):
@@ -142,6 +161,14 @@ def test(br,base,city,width,js=True):
             L("#trip-"+field).fill(val)
         assert amount("#day-amount")=="130,50" and amount("#night-amount")=="222,50"
         assert "92,00" in L("#night-diff").inner_text()
+        if not murcia:
+            L("#night-length").select_option("1")
+            assert amount("#night-amount")=="–"
+            L("#trip-room").fill("68")
+            L("#trip-extra").fill("0")
+            assert amount("#night-amount")=="190,50"
+            L("#night-length").select_option("2")
+            assert amount("#night-amount")=="222,50"
         if murcia:
             L("#trip-origin").select_option(index=1)
             assert L("#trip-return").input_value()=="" and amount("#day-amount")=="–"
