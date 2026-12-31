@@ -23,7 +23,7 @@ function climate(m){
     <p>Päivä ${fmt(day)} °C · Yö ${fmt(night)} °C<br>${oct?"Sadetta "+rain+" mm":"Meri "+fmt(sea)+" °C"}</p></article>`;
   }).join("")}</div>
   <p class="au-note">Päivä ja yö tarkoittavat keskimääräistä ylintä ja alinta lämpötilaa. Sademäärä on koko kuukauden keskiarvo. Lähimmän sääaseman ja avomeren lukemat voivat poiketa yksittäisen rannan oloista. <a href="/artikkelit/milloin-espanjaan/#lampotiedot">AEMETin sääasemat ja vertailukaudet</a> · <a href="/meriveden-lampotila-espanjassa/#aineisto">Meriveden mittaustapa</a></p>
-  <a class="au-link" href="/meriveden-lampotila-espanjassa/#haku-${m}">Vertaa rantoja oman uintirajasi mukaan →</a></section>`;
+  <a class="au-link" href="/meriveden-lampotila-espanjassa/#haku-${m}">Vertaa rantoja oman uintirajasi mukaan →</a>${m===10?'<p><a href="/meriveden-lampotila-espanjassa/#rantakausi">Kuinka pitkälle syksyyn rantakausi jatkuu?</a></p>':""}</section>`;
 }
 function compare(m){
   const oct=m===10;

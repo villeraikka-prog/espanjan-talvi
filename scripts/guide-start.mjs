@@ -54,7 +54,7 @@ const plans = {
   "/vuokraus/": [["vertailu","Vertaa vuokratarjouksia"],["vuokrahinta","Vuokrat kohteittain"],["ennen-varausta","Ennen varausta"],["asunnon-talvi","Asunto talvella"],["kysy","Kysy vuokranantajalta"],["laki","Vuokrasopimus"]],
   "/budjetti/": [["lomabudjetti","Laske loman hinta"],["pakettimatka","Pakettimatka vai omatoimimatka?"],["tarjousvertailu","Vertaa matkatarjouksia"],["lomavertailu","Vertaa päiväbudjetteja"],["matkahaut","Tarkista matkan hinnat"],["talven-hinta","Talven pika-arvio"],["esimerkit","Esimerkit"],["budget-form","Talven budjettilaskuri"]],
   "/artikkelit/hiihtoloma-espanjassa/": [["viikot","Valitse lomaviikko"],["kohteet","Vertaa kolmea kohdetta"],["allas","Fuengirolan hotellien altaat"],["hotelliviikko","Laske Fuengirolan viikon hinta"],["viikko","Viikko Alicantessa"],["kulut","Alicanten esimerkkibudjetti"]],
-  "/meriveden-lampotila-espanjassa/": [["haku","Valitse ranta"],["kalenteri","Vertaa kuukausia"],["uintikausi","Uimakausi"],["aineisto","Tietolähteet"]],
+  "/meriveden-lampotila-espanjassa/": [["rantakausi","Rantakausi"],["haku","Kuukausihaku"],["rannat","Vertaa rantoja"],["kalenteri","Vuositaulukko"],["uintikausi","Kevät vai syksy?"],["aineisto","Tietolähteet"]],
   "/minne-espanjaan/": [["valitsin","Valitse matkatoiveet"],["oma-matka","Oma matka"],["matkatavat","Matkatavat"],["pisteytys","Miten suosittelemme kohteita?"]],
   "/artikkelit/autonvuokraus-espanjassa/": [["laskuri","Vertaa tarjouksia"],["kortti","Kortti ja vakuutus"],["nouto","Nouto kentältä"]]
 };

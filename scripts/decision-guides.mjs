@@ -108,7 +108,7 @@ ${g.month===4 ? `    <section class="guide-block april-dates" id="paasiainen">
       <p>Huhtikuun iso juhla Sevillassa on <a href="https://visitasevilla.es/fiestas-de-sevilla/">Feria de Abril 13.–18.4.2027</a>. Jos suunnittelet rauhallista kaupunkilomaa, vertaa majoituksen hintoja ja saatavuutta myös juhlaa edeltävälle tai seuraavalle viikolle.</p>
     </section>
 ` : ""}    <section class="decision-story" id="uinti"><div><h2>Voiko meressä uida?</h2><p>${g.swim}</p>
-    ${link(`/meriveden-lampotila-espanjassa/#haku-${g.month}`,g.month>=3?"Vertaa meriveden lämpöä eri rannoilla":"Vertaa 24 kohteen merivettä")}</div>
+    ${link(`/meriveden-lampotila-espanjassa/#haku-${g.month}`,g.month>=3?"Vertaa meriveden lämpöä eri rannoilla":"Vertaa 24 kohteen merivettä")}${g.month===4?link("/meriveden-lampotila-espanjassa/#rantakausi","Milloin rantakausi alkaa?"):""}</div>
     <aside><h3>Entä jos loma siirtyy?</h3><p>${g.nextText}</p>${next}</aside></section>
     <nav class="season-next" aria-label="Suunnittele matkaa">${months.filter(m=>m!==g && m.month!==g.next).map(toGuide).join("")}<a href="/artikkelit/milloin-espanjaan/#saakalenteri?kohde=kaikki&amp;kk=${g.month}">Vertaa koko vuotta omilla säätoiveilla</a><a href="/artikkelit/milloin-espanjaan/#lampokuu-${g.month}">Vertaa Kanariansaaria ja Manner-Espanjaa</a>
     ${g.month === 4 ? link("/artikkelit/espanja-syyskuussa/","Entä uintiloma syyskuussa?") : link(`/talvehtiminen-espanjassa/?kuukausi=${g.month}#talvivertailu`,"Vertaa 24 talvikohdetta")}</nav>`;

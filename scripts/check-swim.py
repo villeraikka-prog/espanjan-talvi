@@ -91,14 +91,73 @@ def run(br):
     c.close()
     c,p=context(br,False)
     p.goto(url)
+    assert p.locator('[data-coast]:visible').count()==6
     assert p.locator('#sw-cards article:visible').count()==7 and p.locator('#kalenteri tbody tr').count()==24
     c.close()
     print('Seven links, month sync, same town, empty season, navigation and no-JS OK',flush=True)
 
+def season_check(br):
+    import json
+    c,p=context(br)
+    L=p.locator
+    p.goto(base+'/meriveden-lampotila-espanjassa/#rantakausi')
+    L('#rc-controls').wait_for()
+    data={r['id']:r['year'] for r in json.loads(L('#sea-data').text_content())['data']}
+    assert L('[data-coast]:visible').count()==6
+    L('#rc-area').select_option('all')
+    assert L('[data-coast]:visible').count()==22
+    for sea in (18,20,22,24,26):
+        L('#rc-water').select_option(str(sea))
+        for air in (0,18,20,22,24,26,28,30):
+            L('#rc-air').select_option(str(air))
+            result=L('[data-coast]').evaluate_all("""cards=>cards.map(d=>[d.dataset.coast,
+              [...d.querySelectorAll('.rc-line span')].map(e=>e.className),
+              [...d.querySelectorAll('.rc-year li')].map(e=>e.className)])""")
+            for key,bar,year in result:
+                expected=['rc-0' if s<sea else 'rc-1' if t<air else 'rc-2' for s,t,_ in data[key]]
+                assert bar==year==expected,(key,sea,air)
+    L('#rc-area').select_option('costa-del-sol')
+    assert L('[data-coast]:visible').count()==2
+    assert 'Yksikään' in L('#rc-result').inner_text()
+    L('#rc-area').select_option('costa-calida')
+    L('[data-coast=los-alcazares] summary').click()
+    assert 'laguunissa' in L('[data-coast=los-alcazares]').inner_text()
+    L('#rc-area').select_option('all')
+    L('#rc-water').select_option('22')
+    L('#rc-air').select_option('0')
+    card=L('[data-coast=alicante]')
+    card.locator('summary').focus()
+    p.keyboard.press('Enter')
+    assert card.locator('.rc-period').inner_text()=='Heinä–lokakuu'
+    for width in [320,360,390,430,768,1024,1440]:
+        p.set_viewport_size(dict(width=width,height=864))
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),width
+        assert L('.rc-line span').evaluate_all("els=>els.every(e=>e.scrollWidth<=e.clientWidth+1)")
+    p.set_viewport_size(dict(width=390,height=844))
+    p.evaluate("window.addEventListener('click',e=>{if(e.target.closest('[rel~=sponsored]'))e.preventDefault()})")
+    hits.clear()
+    for a in card.locator('a[rel~=sponsored]').all():
+        a.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+        p.wait_for_timeout(1300)
+        a.tap()
+    p.wait_for_timeout(400)
+    assert len(set(hits))==2 and set(hits)<=set(seen),hits
+    assert all('ranta-alicante' in h for h in hits),hits
+    card.locator('a[href*="majoitusraja"]').click()
+    L('#room-box').wait_for()
+    assert L('#loma-city').input_value()=='alicante'
+    assert not errors,errors
+    c.close()
+    hits.clear()
+    seen.clear()
+    print('22 coasts x 12 months x 40 combinations, 7 widths, keyboard, 2 partner events and budget OK',flush=True)
+
 with sync_playwright() as pw:
     print('Testing', 'live' if live else 'local', 'WebKit' if webkit else 'Edge' if '--chrome' in sys.argv else 'Firefox',flush=True)
     b=pw.chromium.launch(channel="msedge") if "--chrome" in sys.argv else (pw.webkit if webkit else pw.firefox).launch(headless=True)
-    try: run(b)
+    try:
+        season_check(b)
+        run(b)
     except Exception:
         import traceback
         traceback.print_exc()

@@ -1,3 +1,4 @@
+import {beachSeason} from "./beach-season.mjs";
 import {swimPair} from "./swim-pair.mjs";
 import { DESTINATION_SEA_TEMPERATURES, DESTINATION_STATIONS, noaaOisstCellUrl } from "../public/assets/area-comparison.mjs";
 import { seaTemperatureForMonth } from "../public/assets/sea-temperature.mjs";
@@ -33,7 +34,8 @@ export function seaCalendar(destinations, stations, escapeHtml, photoById) {
   const option = (id, name) => `<option value="${id}">${escapeHtml(name)}</option>`;
   const rows = sorted.map(({ id, name, year }) => `<tr><th scope="row"><a href="/kohteet/${id}/#kuukausivertailu">${escapeHtml(name)}</a></th>${year.map(([sea]) =>
     `<td class="sea-tone-${[16, 18, 20, 22, 24].filter(min => sea >= min).length}">${fi(sea)}</td>`).join("")}</tr>`);
-  return `<section class="sea-search" id="haku" aria-labelledby="sea-title" hidden>
+  return `${beachSeason(data,months,regions,photoById,escapeHtml)}
+      <section class="sea-search" id="haku" aria-labelledby="sea-title" hidden>
         ${[...months.map((_,i)=>i+1),...data.map(d=>d.id)].map(key=>`<span hidden id="haku-${key}"></span>`).join("")}
         <p class="eyebrow">Merivesihaku</p>
         <h2 id="sea-title">Missä ja milloin vesi on tarpeeksi lämmintä?</h2>
@@ -68,13 +70,18 @@ export function seaCalendar(destinations, stations, escapeHtml, photoById) {
       <div class="article-layout">
         <article class="prose">
           <section id="uintikausi"><h2>Milloin Espanjassa on lämmintä uida?</h2>
-            <h3>Toukokuu vai syyskuu?</h3>
+            <h3>Toukokuu vai syyskuu uimareissulle?</h3>
             <p>Jos pidät vähintään 22-asteisesta vedestä, valitse Alicantessa mieluummin syyskuu. Meri on siellä <a href="/artikkelit/espanja-toukokuussa/">toukokuussa</a> keskimäärin ${value("alicante", 5)} °C ja <a href="/artikkelit/espanja-syyskuussa/">syyskuussa</a> ${value("alicante", 9)} °C. Meri lämpenee ilmaa hitaammin ja säilyttää kesän lämpöä pitkälle syksyyn. <a href="/artikkelit/espanja-lokakuussa/#saa">Vertaa lokakuun uimavesiä</a>.</p>
             <p>Jos loma osuu alkukesään, <a href="/artikkelit/espanja-kesakuussa/#rantapaiva">vertaa kesäkuun rantoja</a>. <a href="/artikkelit/espanja-huhtikuussa/">Huhtikuun lomalle</a> kannattaa selvittää jo ennen varausta, onko majoituspaikan allas lämmitetty.</p>
+            <h3>Kuinka pitkään rantakausi jatkuu Espanjassa?</h3>
+            <p>Alicantessa toukokuu ja lokakuu tuntuvat päivisin melko samanlaisilta. Päivän ylin on toukokuussa keskimäärin 24,1 °C ja lokakuussa 24,9 °C. Uimarille ero on suurempi. Lokakuussa vesi on vielä ${value("alicante",10)} °C, marraskuussa enää ${value("alicante",11)} °C. <a href="#rantakausi">Kokeile omaa lämpörajaasi</a> ennen kuin valitset matkakuukauden.</p>
             <h3>Onko merivesi lämpimämpää Málagassa vai Torreviejassa?</h3>
             <p>Elokuussa Torreviejan edustalla on keskimäärin ${value("torrevieja", 8)} °C ja Málagan edustalla ${value("malaga", 8)} °C. Lokakuussa vastaavat luvut ovat ${value("torrevieja", 10)} ja ${value("malaga", 10)} °C. <a href="/?kuukausi=10&amp;kohteet=torrevieja,malaga#comparison-results">Vertaa myös lokakuun sateita ja yölämpöä</a>.</p>
             <h3>Voiko Espanjassa uida huhtikuussa?</h3>
             <p>Jos uit mielelläsi viileässä vedessä, vertaa esimerkiksi Alicantea (${value("alicante", 4)} °C) ja Cádizia (${value("cadiz", 4)} °C). Jos toivot vähintään 22-asteista vettä, huhtikuun keskiarvo jää sen alle kaikissa näissä 24 kohteessa.</p>
+            <h3>Miten valitsen hotellin, jos lapsi haluaa uida joka päivä?</h3>
+            <p>Kysy ennen varausta, mikä allas lämmitetään, onko se auki matkapäivinä ja saavatko lapset käyttää sitä. Hotellin lämmitetty allas voi olla sisällä kylpylässä, vaikka kuvissa näkyy iso ulkoallas. Tarkista myös, maksetaanko uinnista erikseen.</p>
+            <p>Jos allashotelli maksaa 20 € enemmän yöltä, kuudelta yöltä lisähintaa kertyy 120 €. Vertaa sitä koko perheen uimahallikäyntien ja matkojen hintaan. <a href="/budjetti/#majoitusraja">Laske, paljonko hotellista voit maksaa</a>.</p>
             <h3>Millainen merivesi on talvella?</h3>
             <p>Helmikuun keskiarvo on Fuengirolassa ${value("fuengirola", 2)} °C ja Valenciassa ${value("valencia", 2)} °C. Jos haluat uida lämpimässä vedessä joka päivä, kysy ennen varausta, lämmitetäänkö majoituspaikan allasta talvella.</p>
           </section>
