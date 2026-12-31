@@ -63,7 +63,7 @@ function showMonth() {
   const month = selected+1;
   const title = all() ? matches.length + (matches.length===1 ? " kohde" : " kohdetta") : rows[0].place.name;
   detail.replaceChildren(node("h3",name+" · "+title));
-  const guide = ["tammi","helmi","maalis","huhti","touko","kesa",null,null,"syys"][selected];
+  const guide = ["tammi","helmi","maalis","huhti","touko","kesa",null,null,"syys","loka","marras"][selected];
   if (guide) detail.append(link("Espanja " + name.toLowerCase() + "ssa →", `/artikkelit/espanja-${guide}kuussa/`));
   const source = el("source");
   source.replaceChildren();
@@ -215,3 +215,33 @@ window.addEventListener("hashchange",()=>{
   scrollToCalendar();
 });
 scrollToCalendar();
+
+// The twelve native disclosures remain usable without scripting.
+const sun=document.getElementById("sun-select");
+if(sun){
+  const cards=[...document.querySelectorAll(".sun-month")];
+  const panel=sun.closest(".sun-panel");
+  function displayMonth(month){
+    sun.value=String(month);
+    cards.forEach((card,i)=>{
+      card.hidden=i!==month-1;
+      card.open=!card.hidden;
+      card.querySelector("summary").hidden=true;
+    });
+  }
+  function followMonth(){
+    const match=/^#lampokuu-([1-9]|1[0-2])$/.exec(location.hash);
+    if(!match)return;
+    displayMonth(Number(match[1]));
+    panel.scrollIntoView({block:"start",behavior:"instant"});
+  }
+  sun.addEventListener("change",()=>{
+    displayMonth(Number(sun.value));
+    history.replaceState(history.state,"","#lampokuu-"+sun.value);
+  });
+  panel.querySelector(".sun-top").hidden=false;
+  displayMonth(Number(sun.value)||1);
+  followMonth();
+  window.addEventListener("hashchange",followMonth);
+  window.addEventListener("pageshow",followMonth);
+}

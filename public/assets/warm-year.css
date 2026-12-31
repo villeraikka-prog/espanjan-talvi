@@ -106,3 +106,35 @@
   .year-fields label { font-size:.81rem }
 }
 @media print { .year-controls,.year-actions,#year-detail button { display:none } }
+
+#kanaria-vai-manner,.sun-month,.sun-panel{scroll-margin-top:6rem}
+#kanaria-vai-manner>p{max-width:76ch}
+.sun-panel{overflow:hidden;background:#fffdf6;border:1px solid #c8d6cf;border-radius:1rem;margin:1.2rem 0}
+.sun-top:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;background:#103f43;color:#fff4d8;padding:1rem 1.25rem}
+.sun-top label{font:500 clamp(1.3rem,2.1vw,1.7rem)/1.15 Georgia,serif;color:inherit}
+.sun-top select{min-height:46px;font:inherit;font-size:1rem;background:#fffaf0;color:#123e40;border-radius:.65rem;border:1px solid #aebdb9;padding:.55rem .85rem}
+.sun-top select:focus-visible{outline:3px solid #ffbc63;outline-offset:3px}
+#sun-results details{padding:0;border:0;border-radius:0;margin:0;background:transparent}
+#sun-results summary,.sun-source summary{padding:.85rem 1rem;cursor:pointer;font-weight:650}
+#sun-results summary[hidden]{display:none}
+.sun-body{padding:clamp(.65rem,2vw,1.25rem)}
+#sun-results .sun-note{margin:0 0 1rem;max-width:76ch;line-height:1.55}
+#sun-results table{table-layout:fixed;border-collapse:collapse;display:table;width:100%;min-width:0;margin:0;font:inherit;line-height:1.35;font-variant-numeric:tabular-nums;color:#143f40}
+#sun-results :is(td,th){border:0;border-bottom:1px solid #d6e0d9;background:transparent;color:inherit;padding:.75rem .45rem;text-align:right;font-size:1rem;white-space:nowrap}
+#sun-results th:first-child{width:39%;text-align:left;white-space:normal;overflow-wrap:normal}
+#sun-results tbody td:nth-child(2){background:#ffebc9;color:#663a15;font-weight:700}
+#sun-results tbody td:nth-child(3){background:#e1f1ef}
+.sun-links{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin-top:.7rem}
+.sun-links a{display:flex;align-items:center;min-height:44px;font-weight:600;line-height:1.35}
+.sun-source{border-block:1px solid #ccdad4;margin-bottom:1.4rem}
+.sun-source p{padding:0 1rem}
+#lampimimmat .warm-tips .booking-choice{margin:1rem 0 0}
+#lampimimmat .warm-tips .booking-choice p{margin:0 0 .45rem}
+@media(max-width:600px){
+ .sun-top:not([hidden]){padding:.95rem}
+ .sun-top select,.sun-links a{width:100%}
+ .sun-links{gap:0}
+ #sun-results :is(td,th){padding:.68rem .1rem;font-size:clamp(.82rem,3.8vw,1rem)}
+ #sun-results th:first-child{width:36%}
+ #sun-results td:last-child{padding-right:0}
+}

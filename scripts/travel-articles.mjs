@@ -17,11 +17,11 @@ export const travelArticles = [
   {
     slug: "milloin-espanjaan",
     title: "Milloin Espanjaan?",
-    pageTitle: "Milloin Espanjaan? Sää ja merivesi kuukausittain",
-    description: "Vertaa 24 kohteen säätä kuukausittain Manner-Espanjassa. Valitse päivälämpö, meriveden lämpötila ja sademäärä ja löydä lomallesi sopivat kuukaudet.",
+    pageTitle: "Milloin Espanjaan? Lämpimimmät lomakohteet kuukausittain",
+    description: "Missä Espanjassa on lämpimintä? Vertaa Teneriffan ja Gran Canarian säätä Manner-Espanjaan. Katso 24 kohteen päivälämpö, yölämpö, merivesi ja sade kuukausittain.",
     topic: "Matka-aika",
-    lede: "Alicantessa touko- ja lokakuun päivät ovat lähes yhtä lämpimiä. Lokakuussa meri on kuitenkin 3,6 astetta lämpimämpi. Vertaa oman lomakohteesi säätä koko vuoden ajalta.",
-    jumps: [["saakalenteri","Etsi sopiva kuukausi"],["lampimimmat","Lämpimimmät kohteet"],["kuukausittain","Vuodenajat"]],
+    lede: "Helmikuussa Manner-Espanjan vertailun lämpimimmät päivät ovat Murciassa ja leudoimmat yöt Cádizissa. Jos matkustat uimaan, vertaa myös kevättä ja syksyä. Alicanten edustalla meri on lokakuussa 3,6 astetta lämpimämpi kuin toukokuussa.",
+    jumps: [["saakalenteri","Etsi sopiva kuukausi"],["lampimimmat","Lämpimimmät kohteet"],["kanaria-vai-manner","Kanaria vai manner?"]],
     quickGuide: {
       id: "kuukausittain",
       heading: "Valitse kuukausi matkan mukaan",

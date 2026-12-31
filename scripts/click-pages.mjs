@@ -176,6 +176,7 @@ export default {
     "Tiqets"
   ],
   "/artikkelit/milloin-espanjaan/": [
+    "Expedia",
     "Kiwi.com"
   ],
   "/artikkelit/alicanten-lentokentalta-torreviejaan/": [
@@ -669,6 +670,8 @@ export const events = {
   "/artikkelit/hiihtoloma-espanjassa/|Kiwi.com|eo_ski_1": ["lento","Vertaa lentoja ja retkiä omille päiville"],
   "/artikkelit/hiihtoloma-espanjassa/|Tiqets|eo_ski_2": ["nähtävyys","Vertaa lentoja ja retkiä omille päiville"],
   "/artikkelit/hiihtoloma-espanjassa/|Tiqets|eo_ski_malaga_paiva_pompidou": ["nähtävyys","Vertaa lentoja ja retkiä omille päiville"],
+  "/artikkelit/milloin-espanjaan/|Expedia|eo-lampo-alicante": ["hotelli","Alicante · ranta ja keskusta"],
+  "/artikkelit/milloin-espanjaan/|Expedia|eo-lampo-cadiz": ["hotelli","Cádiz · vanhakaupunki"],
   "/artikkelit/milloin-espanjaan/|Kiwi.com|eo_c_milloinespanjaan_flights": ["lento","Joustavatko matkapäivät?"],
   "/artikkelit/alicanten-lentokentalta-torreviejaan/|internal|stage-calculator": ["vaihe","Laskuria muokattu"],
   "/artikkelit/alicanten-lentokentalta-torreviejaan/|Kiwitaxi|alc_torrevieja_kyyti": ["kenttäkyyti","Suora kyyti ilman vaihtoa"],

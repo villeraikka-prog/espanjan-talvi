@@ -5,7 +5,7 @@ import { guidePhoto } from "./guide-photos.mjs";
 import { winterPair } from "./winter-pair.mjs";
 import { editorial } from "./editorial.mjs";
 import { weatherCalendar } from "./weather-calendar.mjs";
-import { warmYear } from "./warm-year.mjs";
+import { warmYear, sunny } from "./warm-year.mjs";
 import { weekTest } from "./car-free-week.mjs";
 import { airportPanel, doorRoute, insertDoorSection } from "./airport-panel.mjs";
 import { week } from "./week-plan.mjs";
@@ -545,7 +545,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
 
   if (quickGuide?.compareMonths) {
     articleSections.at(-1).html += `<p><a href="/artikkelit/milloin-espanjaan/#saakalenteri?kohde=kaikki&amp;kk=${quickGuide.climateComparison.month}">Etsi omiin säätoiveisiisi sopivat kuukaudet</a></p>`;
-    articleSections.at(-1).html += '<p><a href="/artikkelit/milloin-espanjaan/#lampimimmat">Missä on lämpimintä? Vertaa päivää, yötä ja merivettä koko vuoden ajalta</a>.</p>';
+    articleSections.at(-1).html += `<p><a href="/artikkelit/milloin-espanjaan/#lampokuu-${quickGuide.climateComparison.month}">Kanariansaaret vai Manner-Espanja? Vertaa lämpöä ja sadetta</a>.</p>`;
   }
   if (slug === "costa-calida-ilman-autoa") {
     articleSections.push({ id: "veraan", heading: "Matka jatkuu Veran suuntaan", html: '<p>Katso <a href="/artikkelit/costa-de-almeria-ilman-autoa/#kartta-vera">Veran kartalta</a>, miten vaihdat Cartagenan suunnasta tulevasta kaukobussista Vera Playan paikallisbussiin.</p>' });
@@ -574,7 +574,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     : quickGuide;
   const shift = quickGuide?.compareMonths ? renderMonthWindow(quickGuide.climateComparison.month) : "";
   const outlineSections = firstSection ? [firstSection, ...articleSections] : articleSections;
-  if (annual) outlineSections.unshift(weatherCalendar,warmYear);
+  if (annual) outlineSections.unshift(sunny,weatherCalendar,warmYear);
   if (shift) outlineSections.splice(1,0,{id:"matka-aika",heading:spring?"Maalis–kesäkuu":"Vertaa kolmea kuukautta"});
   const outline = outlineSections.map(({ id, heading }) => `<li><a href="#${id}">${escapeHtml(heading)}</a></li>`).join("");
   const airport = slug.includes("-lentokentalta-");
@@ -595,7 +595,8 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs(title, parentLink)}
       <div class="${intro || slug==="costa-blanca-vai-aurinkorannikko" ? "guide-start" : "editorial-hero page-hero"}"><header class="page-heading"><p class="eyebrow">${shift ? "Matka-aika · Manner-Espanja" : escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${jumpLinks}</header>${renderImage(photo, { eager: true })}</div>
-      ${guideIndex(guideLinks)}${shift?'<p class="rail-next"><a href="#viikkosaa">Kuun alku vai loppu? Vertaa viikkoja</a></p>':annual?'<p class="rail-next"><a href="/lomaviikon-saa/">Vertaa lomaviikkosi lämpöä ja sadetta neljässä kaupungissa</a></p>':""}${slug==="costa-blanca"?blanca():""}${airport ? moreRoutes(slug) : ""}${shift ? wishes(guideMonth)+weekPreview(guideMonth) : ""}${annual ? `<div class="article-quick-guide prose">${renderTravelSection(weatherCalendar)}
+      ${guideIndex(guideLinks)}${shift?'<p class="rail-next"><a href="#viikkosaa">Kuun alku vai loppu? Vertaa viikkoja</a></p>':annual?'<p class="rail-next"><a href="/lomaviikon-saa/">Vertaa lomaviikkosi lämpöä ja sadetta neljässä kaupungissa</a></p>':""}${slug==="costa-blanca"?blanca():""}${airport ? moreRoutes(slug) : ""}${shift ? wishes(guideMonth)+weekPreview(guideMonth) : ""}${annual ? `<div class="article-quick-guide prose">${renderTravelSection(sunny)}
+      ${renderTravelSection(weatherCalendar)}
       ${renderTravelSection(warmYear)}</div>` : ""}${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}${shift}
       <div class="article-layout">
         <article class="prose">

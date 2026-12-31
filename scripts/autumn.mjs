@@ -93,7 +93,7 @@ export function autumnPage(m,{photos,renderHead,renderImage,renderHeader,renderB
       <nav class="guide-jumps" aria-label="Oppaan sisältö"><a href="#viikkosaa">${oct?"Viikot 42 ja 43":"Ulkoilupäivät"}</a><a href="#saa">Sää ja merivesi</a><a href="#suunnitelma">${oct?"Loma lasten kanssa":"Kanariansaaret vai manner?"}</a><a href="#viikon-hinta">Majoitus</a></nav>
     </header>${renderImage(photo,{eager:true})}</div>
     ${compare(m)}${oct?climate(m)+october:november+climate(m)}${sleep(m)}
-    <nav class="season-next" aria-label="Vertaa matka-aikoja"><a href="${guideUrl(oct?9:10)}">${oct?"Syyskuun uimakelit":"Lokakuun lämpötilat"}</a><a href="${oct?guideUrl(11):"/talvehtiminen-espanjassa/#talvivertailu"}">${oct?"Marraskuun ulkoilupäivät":"Talven kohdevertailu"}</a><a href="/artikkelit/milloin-espanjaan/">Kaikki 12 kuukautta</a></nav>
+    <nav class="season-next" aria-label="Vertaa matka-aikoja"><a href="${guideUrl(oct?9:10)}">${oct?"Syyskuun uimakelit":"Lokakuun lämpötilat"}</a><a href="${oct?guideUrl(11):"/talvehtiminen-espanjassa/#talvivertailu"}">${oct?"Marraskuun ulkoilupäivät":"Talven kohdevertailu"}</a><a href="/artikkelit/milloin-espanjaan/#lampokuu-${oct?10:11}">Kanaria vai manner?</a></nav>
   </main>
   ${renderFooter()}
 </body>
