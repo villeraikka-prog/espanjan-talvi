@@ -6,6 +6,12 @@ Espanjaopas on suomenkielinen matkaopas, jossa on 24 Manner-Espanjan kohdetta ja
 
 Päivitä NOAA:n havaintosarja komennolla `python scripts/week-observations.py`. Tarkista vuosirajat, lähdepäivä ja esimerkkiluvut ennen julkaisua. Aja `node scripts/generate-organic-guides.mjs`, `node scripts/check-week-weather.mjs` ja `python scripts/check-week-weather.py --webkit`. Lisää selaintestiin `--live` tuotannon tarkistusta varten. Testi pysäyttää kumppanilinkkien avaukset ja mittauspyynnöt.
 
+### Kevätloman valinta
+
+Kevätvertailu on sääsivun osio `#kevat`. Kuukausioppaista avataan `#kevat-3` … `#kevat-6`. Käytä samoja säähavaintoja kuin lomaviikon laskurissa. Tarkista toiminta komennoilla `node scripts/check-season.mjs` ja `python scripts/check-season.py --webkit`. Tuotannossa lisää selaintestiin `--live`.
+
+Sisäinen kumppaniraportti näyttää kevätvertailun vaiheet, Travelpayoutsin viisi vilkkainta tuntia ja majoitusverkostojen aineiston saatavuuden. Anna Travelpayoutsin vientiin mukaan `created_at_hour`. Päivän ja tunnisteen täsmäys kertoo enintään mahdollisten vastaavuuksien määrän. CJ:n ja TradeTrackerin viitteet ovat yksilöllisiä vain kumppanin sisällä. Raportti ja sen syötteet säilytetään projektin ulkopuolella.
+
 ## Toimitustiedot
 
 Kun sivun sisältö muuttuu olennaisesti, päivitä sen lastmod tiedostoon `public/sitemap.xml` ja kopioi sama sisältö tiedostoon `public/sitemap-google.xml`. Merkitse lähteen tarkistuspäivä erikseen kyseisen tiedon yhteyteen. Pelkkä sivupohjan muutos ei vaihda sisältöpäivää.

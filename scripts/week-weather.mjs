@@ -1,3 +1,4 @@
+import {springBreak} from "./spring-break.mjs";
 import {readFileSync} from "node:fs";
 import {staySearch} from "../public/assets/stay-search.mjs";
 import {hotelSearch} from "../public/assets/hotel-search.mjs";
@@ -20,7 +21,7 @@ const sample=(id,day)=>{
 export function weekPage({photo,renderImage,renderHead,renderHeader,renderBreadcrumbs,renderFooter,canonicalOrigin}){
  const route="/lomaviikon-saa/";
  const title="Espanjan sää lomaviikolla – vertaa säätä ja matkan hintaa | Espanjaopas";
- const description="Kannattaako lomaa siirtää? Vertaa kahden matkan hintaa, lämpöä ja sadetta Alicantessa, Málagassa, Murciassa ja Valenciassa vuosien 2002–2026 säähavainnoilla.";
+ const description="Milloin Espanjaan keväällä? Vertaa lomaviikkojen lämpöä, sadetta ja omia matkatarjouksiasi Alicantessa, Málagassa, Murciassa ja Valenciassa. Katso myös muut vuodenajat.";
  const breadcrumb=[["Etusivu","/"],["Oppaat","/artikkelit/"],["Lomaviikon sää",route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
  const mapStyles='<link rel="stylesheet" href="/assets/week-weather.css"><script type="module" src="/assets/week-weather.mjs"></script>';
  return `${renderHead({photo,route,title,description,breadcrumb,mapStyles})}
@@ -32,7 +33,7 @@ ${renderBreadcrumbs("Lomaviikon sää",'<a href="/artikkelit/">Oppaat</a><span a
 <p class="eyebrow">Manner-Espanja · 2002–2026</p>
 <h1>Lomaviikon sää ja matkan hinta Espanjassa</h1>
 <p class="lede">Toivotko viikolta ainakin neljää 25 asteen päivää? Alicantessa tämä toteutui toukokuun ensimmäisellä viikolla 4 vuonna 25:stä ja viimeisellä viikolla 18 vuonna 24:stä.</p>
-<a href="#lomasaavertailu">Tarkista oman viikon säätilastot ↓</a> · <a href="#matkasuunnittelija">Matkasuunnittelija ↓</a> · <a href="#viikon-hinta">Vertaa kahta matkaa ↓</a></header>${renderImage(photo,{eager:true})}</div>
+<a href="#lomasaavertailu">Tarkista oman viikon säätilastot ↓</a> · <a href="#kevat">Vertaa kevään lomaviikkoja ↓</a> · <a href="#viikon-hinta">Vertaa kahta matkaa ↓</a></header>${renderImage(photo,{eager:true})}</div>
 <section id="lomasaavertailu">
 ${months.flatMap((_,i)=>(guides[i+1]?["","-alku","-loppu",...(autumnSlots[i+1]??[]).map(k=>"-"+k)]:[""]).map(suffix=>`<span class="wk-anchor" id="kuu-${i+1}${suffix}" aria-hidden="true"></span>`)).join("")}
 <h2>Missä lämpöä riittää?</h2>
@@ -61,7 +62,7 @@ ${months.flatMap((_,i)=>(guides[i+1]?["","-alku","-loppu",...(autumnSlots[i+1]??
 </div></div>
 <section id="matkasuunnittelija">
 <p class="eyebrow">Lomaviikon matkasuunnittelija</p>
-<h2>Minne Espanjaan keväällä?</h2>
+<h2>Mikä kohde sopii lomaviikollesi?</h2>
 <p>Keväällä ilma lämpenee usein ennen merta. Suunnittelija toimii myös muina vuodenaikoina. Valitse yllä lähtöpäivä, matkan kesto ja säätoiveet. Kokeile sitten, kannattaisiko lähteä viikkoa tai kahta myöhemmin.</p>
 <div class="wk-fields">
 <label for="plan-delay">Toinen lähtö<select id="plan-delay"><option value="0">Vain valittu päivä</option><option value="7" selected>Viikkoa myöhemmin</option><option value="14">Kahta viikkoa myöhemmin</option></select></label>
@@ -80,6 +81,7 @@ ${months.flatMap((_,i)=>(guides[i+1]?["","-alku","-loppu",...(autumnSlots[i+1]??
 <label for="wk-range">Haku lähtöpäivän ympäriltä<select id="wk-range"><option value="7">± 7 päivää</option><option value="14" selected>± 14 päivää</option><option value="30">± 30 päivää</option></select></label></div>
 <div id="wk-best" aria-live="polite"></div></section>
 </div></section>
+${springBreak(obs,options)}
 <section id="viikon-hinta">
 <h2>Kannattaako lomaa siirtää?</h2>
 <p>Jos viikon siirtäminen maksaa 150 € lisää, saatko vastineeksi todennäköisemmin lämpimiä päiviä? Vertaa kahta lähtöä tai kahta kaupunkia samoilla säätoiveilla. Luvut perustuvat menneiden vuosien säähän. Ne eivät ennusta tulevaa lomaa.</p>

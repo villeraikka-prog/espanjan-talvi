@@ -1,3 +1,4 @@
+import {evidence} from "./spring-report.mjs";
 import {winterReport} from "./winter-report.mjs";
 // Private tool. Inputs are local exports for one reporting period. Never serve them from public/.
 import {readFileSync} from "node:fs";
@@ -132,6 +133,7 @@ ${to<"2026-12-31"?"<p>Talvilomavertailu ei vielä ollut käytössä tällä jaks
 <h2>Tarkista Travelpayoutsin vilkkaat tunnit</h2>
 <p>Verkoston kellonaika. Vähintään 10 ohjausta ja 5 tunnistetta, alle 10 % täsmää päivä- ja linkkitasolla. Mukana vain verkoston ei-boteiksi merkitsemät rivit. Aikavyöhyke ja mittauksen esto voivat selittää eroja. Lukuja ei vähennetä raporteista.</p>
 <ul>${winter.alerts.map(x=>`<li>${esc(x)}</li>`).join("")||"<li>Ei osumia tai tuntitiedot puuttuvat.</li>"}</ul>
+${to>="2026-12-31"?evidence(outside,from,to,detail,visible,tp):""}
 <h2>Matkasuunnittelija</h2><p>${["preferences","plan","prices","budget","compared"].map((stage,i)=>["Säätoiveita muokattu","Kohde valittu vertailuun","Hintahakuun","Budjettiin","Hintoja verrattu"][i]+" "+(to<"2026-12-31"&&["plan","budget"].includes(stage)?"–":detail.filter(r=>inRange(r)&&r.page==="/lomaviikon-saa/"&&r.partner==="internal"&&r.placement==="stage-"+stage).reduce((n,r)=>n+Number(r.hits),0))).join(" · ")}. Vaiheet lasketaan kerran sivulatausta kohti. Kohdevalinnan ja budjettiin siirtymisen mittaus alkoi 31.12.2026.</p>
 <div class="cards">${cards.map(([name,value,source])=>`<div>${name}<strong>${value}</strong><small>${source}</small></div>`).join("")}</div>
 <p>Mukana Travelpayouts (TP) ${others.length?"ja "+esc([...new Set(others.map(r=>r.partner))].join(", ")):"ilman muiden verkostojen myyntitietoja"}. TP merkitsi ${totalDay("bots")} ohjausta boteiksi. Luokitus puuttui ${totalDay("unknown")} ohjaukselta. Molemmat ryhmät on jätetty ohjausluvun ulkopuolelle.</p>

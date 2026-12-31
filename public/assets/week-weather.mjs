@@ -1,3 +1,4 @@
+import {mountSpring} from "./spring-break.mjs";
 import {plan} from "./week-plan.mjs";
 import {autumnSlots,guides,guideUrl,lastStart} from "./month-weeks.mjs";
 import {amount} from "./holiday-comparison.mjs";
@@ -218,6 +219,8 @@ async function boot(){
   render(data);
   $("tool").hidden=false;
   $("loading").hidden=true;
+  mountSpring(data);
+  if(location.hash==="#kevat")document.getElementById("kevat").scrollIntoView();
   if(location.hash==="#matkasuunnittelija")document.getElementById("matkasuunnittelija").scrollIntoView();
   if(location.hash==="#viikon-hinta")document.getElementById("viikon-hinta").scrollIntoView();
 }

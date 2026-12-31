@@ -67,6 +67,11 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
   }
   if(page==="/lomaviikon-saa/"){
     stage("visit","Säävertailu näkyvissä");
+    stage("season","Kevätviikko valittu");
+    stage("seasonquote","Kevätmatkan hinta syötetty");
+    stage("seasoncompare","Kaksi kevätviikkoa hinnoiteltu");
+    stage("seasonsearch","Kevätvertailusta varaushakuihin");
+    stage("seasonbudget","Kevätvertailusta budjettiin");
     stage("plan","Kohde valittu vertailuun");
     stage("budget","Suunnitelmasta budjettiin");
     stage("preferences","Säätoiveita muokattu");

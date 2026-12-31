@@ -99,3 +99,49 @@
 #plan-cards a{display:flex;align-items:center;min-height:44px;font-weight:650}
 #plan-cards button:hover{background:#21695a}
 #matkasuunnittelija :focus-visible{outline:3px solid #b14c21;outline-offset:3px}
+
+/* Four comparable spring weeks */
+#kevat{border-top:1px solid #aac3bb;padding-top:1.75rem}
+.season-fields,.season-weeks,.season-price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.season-fields label{font:650 .96rem/1.35 system-ui;display:grid;gap:.45rem;align-content:end;min-width:0}
+.season-fields input{width:100%;min-width:0;height:46px;padding:.5rem;border:1px solid #76968f;background:white;color:#103e3b;border-radius:.58rem;font:1rem system-ui}
+.season-fields input[aria-invalid=true]{border:2px solid #b74825}
+.season-weeks{grid-template-columns:repeat(4,minmax(0,1fr))}
+.season-weeks button,#season-static .season-data{display:block;color:var(--ink);background:#fffdfa;border:1px solid #9cbcb2;padding:clamp(.65rem,1.8vw,1.2rem);border-radius:1rem;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+#season-static .season-data{display:grid;cursor:auto}
+.season-data{display:grid;gap:.35rem;font:400 .94rem/1.4 system-ui}
+.season-data strong{font:500 clamp(1.2rem,2vw,1.55rem)/1.2 Georgia,serif}
+.season-data b{margin-top:.45rem}
+.season-data i{height:.42rem;background:linear-gradient(to right,#297868 var(--part),#dce9e4 var(--part));border-radius:1rem;margin-bottom:.3rem}
+.season-weeks button>strong:not(:empty){display:block;font:700 1rem system-ui;margin-top:.6rem}
+.season-weeks button:hover{border-color:var(--leaf);box-shadow:inset 0 0 0 1px var(--leaf)}
+.season-weeks button[aria-pressed=true]{background:var(--ink);color:white}
+.season-weeks button[aria-pressed=true] :is(strong,b){color:#ffe0a4}
+.season-weeks button[aria-pressed=true] i{background:linear-gradient(to right,#ffd48c var(--part),#48706c var(--part))}
+.season-price,.season-price .season-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.season-price{border-radius:1rem;margin-top:1rem;background:#edf4ef;padding:clamp(.85rem,2.4vw,2rem);gap:1.5rem}
+.season-price a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+#season-budget{background:var(--ink);color:white;padding:.65rem 1rem;border-radius:.7rem;text-decoration:none}
+#season-budget:hover{text-decoration:underline}
+#season-total{font-weight:600}
+#kevat :focus-visible{outline:3px solid #b56226;outline-offset:3px}
+#kevat .season-source{font-size:.92rem;color:#41605b}
+@media(max-width:740px){
+ .season-price{grid-template-columns:minmax(0,1fr);gap:.6rem}
+ .season-weeks,.season-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+ #season-tool>.season-fields label:last-child{grid-column:1/-1;grid-template-columns:1fr 6rem;align-items:center}
+ .season-data{font-size:.86rem;gap:.16rem}
+ .season-data b{margin-top:.15rem}
+ .season-data i{margin:.16rem 0}
+ .season-fields label{font-size:.9rem}
+ .season-price a{display:flex;width:fit-content}
+}
+
+#kevat .season-weeks button .season-data{display:grid;grid-template-columns:minmax(0,1fr)}
+#kevat .season-data>*{display:block}
+#season-search{margin-right:1rem}
+#kevat .season-weeks button{align-content:start}
+#kevat .season-data span{font-variant-numeric:tabular-nums}
+#kevat .season-data span:last-child{white-space:nowrap}
+#kevat .season-weeks button>strong:empty{display:none}
+#season-return{font-weight:bold}

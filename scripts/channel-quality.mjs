@@ -30,7 +30,14 @@ export function resolver(events) {
 
 // Normalize the optional CJ / TradeTracker daily export by its unique placement.
 export function partnerRows(rows,events) {
-  const find=resolver(events);
+  // The same reference may be used independently by CJ and TradeTracker.
+  const refs=new Map();
+  for(const key of Object.keys(events)){
+    const [page,partner,slot]=key.split("|");
+    if(!["Expedia","Interhome"].includes(partner))continue;
+    const id=partner+"|"+slot;
+    refs.set(id,refs.has(id)?null:page);
+  }
   const seen=new Set();
   const groups=new Map();
   const result=[];
@@ -38,7 +45,7 @@ export function partnerRows(rows,events) {
     if(!["Expedia","Interhome"].includes(r.partner)){result.push(r);continue;}
     const alias=aliases.get(r.partner+"|"+r.placement);
     const placement=alias || r.placement;
-    const page=r.page || (alias ? "/budjetti/" : find(placement)?.[0]);
+    const page=r.page || (alias ? "/budjetti/" : refs.get(r.partner+"|"+placement));
     const key=[page,r.partner,placement].join("|");
     const id=r.day+"|"+key;
     if(!events[key]||

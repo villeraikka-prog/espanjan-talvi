@@ -83,6 +83,19 @@ document.addEventListener("input",event=>{
 });
   if(document.querySelector("#wk-tool")){
     document.addEventListener("change",e=>{
+      if(e.target.matches("#kevat select,#kevat input[type=checkbox]"))guideAction(e,"season");
+    });
+    document.addEventListener("input",e=>{
+      if(!e.target.matches("#kevat input[inputmode=decimal]")||!e.target.value.trim()||e.target.getAttribute("aria-invalid")==="true")return;
+      guideAction(e,"seasonquote");
+      if(document.getElementById("kevat").dataset.compared==="yes")guideAction(e,"seasoncompare");
+    });
+    document.addEventListener("click",e=>{
+      if(e.target.closest("#kevat [data-month]"))guideAction(e,"season");
+      if(e.target.closest("#season-search"))guideAction(e,"seasonsearch");
+      if(e.target.closest("#season-budget")&&!e.defaultPrevented)guideAction(e,"seasonbudget");
+    });
+    document.addEventListener("change",e=>{
       if(e.target.matches("#wk-tool select,#wk-compare select,#wk-tool input[type=checkbox]"))guideAction(e,"preferences");
     });
     document.addEventListener("input",e=>{
