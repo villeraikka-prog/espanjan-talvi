@@ -206,3 +206,16 @@
 #lomabudjetti #loma-place .choice-photo details{border:0;padding:0;margin:0}
 #lomabudjetti #loma-place .choice-photo summary{padding:.35rem .7rem;width:auto;line-height:1.3}
 #lomabudjetti #loma-place .choice-photo summary:after{content:none}
+
+#lomakori {margin:2rem 0;scroll-margin-top:6rem}
+#lomakori p,#lomakori li {max-width:76ch;line-height:1.55}
+.basket-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;align-items:start;margin:1.3rem 0}
+.basket-grid article {display:flex;flex-direction:column;gap:.7rem;padding:clamp(.9rem,2vw,1.3rem);background:#fffdf7;border:1px solid #d5dccd;border-top:4px solid #238373;border-radius:1rem;font-variant-numeric:tabular-nums}
+#lomakori .basket-grid :is(h3,p,dl,details,dd) {margin:0}
+.basket-grid article>strong {color:#116358;font:600 2rem/1.15 Georgia,serif}
+#lomakori summary {cursor:pointer;padding:.7rem 0;line-height:1.45}
+.basket-grid dl div {display:flex;justify-content:space-between;gap:.5rem;border-top:1px dotted #b8c5bb;padding:.5rem 0;font-size:.94rem}
+.basket-grid dd {font-weight:650;white-space:nowrap}
+#lomakori button {background:#15584e;color:white}
+#lomakori button:hover {background:#103e39}
+@media(min-width:980px){.basket-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

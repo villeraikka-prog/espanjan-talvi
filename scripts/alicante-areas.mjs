@@ -65,5 +65,5 @@ export const areaBill=`
     </fieldset>`).join("")}</div>
     <div role="status" aria-atomic="true" id="alc-answer"></div>
   </div>
-  <p><a href="/artikkelit/hotelli-vai-loma-asunto-espanjassa/#laskuri">Milloin asunto tulee hotellia halvemmaksi?</a> · <a href="/budjetti/?kohde=alicante#pakettimatka">Vertaa myös pakettimatkan hintaa</a></p>
+  <p><a href="/artikkelit/hotelli-vai-loma-asunto-espanjassa/#laskuri">Milloin asunto tulee hotellia halvemmaksi?</a> · <a href="/budjetti/?kohde=alicante#pakettimatka">Vertaa pakettimatkan hintaa</a> · <a href="/budjetti/#lomakori">Mitä viikko Alicantessa maksaa?</a></p>
 </details>`;

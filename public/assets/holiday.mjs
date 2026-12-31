@@ -240,7 +240,7 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
     }
     update();
   });
-  city.addEventListener("change",()=>{room.changeCity();importedWeek=false;offers();update()});
+  city.addEventListener("change",()=>{if(status.querySelector("a"))status.textContent="";room.changeCity();importedWeek=false;offers();update()});
   root.querySelectorAll("[data-holiday]").forEach(b=>b.onclick=()=>{
     if((inputs.some(f=>f.value.trim())||comparison.hasOther()||el("before").value||(b.dataset.holiday==="reset"&&el("limit").value)) && !confirm("Korvataanko laskurin ja mahdollisen vertailukohteen luvut?"))return;
     fill(b.dataset.holiday);
@@ -420,6 +420,31 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
   el("app").hidden=false;
   document.getElementById("room-box").hidden=false;
   el("examples").hidden=false;
+  for(const button of document.querySelectorAll("[data-basket]")){
+    button.hidden=false;
+    button.addEventListener("click",()=>{
+      if((inputs.some(f=>f.value.trim())||el("before").value||el("limit").value||el("label").value||comparison.hasOther()||city.value||el("nights").value||el("days").value!=="7"||el("adults").value!=="2"||el("children").value!=="0") &&
+         !confirm("Korvataanko laskurin matkatiedot, hinnat, maksut, budjettiraja ja päiväbudjettien vertailu Alicanten esimerkillä? Tallennetut tarjoukset säilyvät."))return;
+      // Amounts in cents for the party, food per day as in the main form.
+      const [days,children,flight,stay,shop,meal,transfer,visit]=button.dataset.basket.split(",").map(Number);
+      fill("reset");
+      el("children").value=String(children);
+      if(days===30){
+        el("days").value="own";
+        el("custom").value="30";
+      }
+      for(const [key,value] of Object.entries({flight,stay,shop,meal,transfer,visit,paid:0,car:0,other:0}))
+        el(key).value=(value/100).toFixed(2).replace(".",",");
+      city.value="alicante";
+      city.dispatchEvent(new Event("change"));
+      const search=document.createElement("a");
+      search.href="#matkahaut";
+      search.textContent="Tarkista hinnat omille päivillesi ↓";
+      status.replaceChildren("Alicanten esimerkki. Ruokakulut on jaettu tasan matkapäiville. Merkitse jo maksetut kulut erikseen. ",search);
+      city.focus({preventScroll:true});
+      el("app").scrollIntoView({block:"start"});
+    });
+  }
   mountFares(city,(id,costs,demo,bundle)=>{
     if((inputs.some(f=>f.value.trim())||el("before").value||comparison.hasOther()) &&
        !confirm("Korvataanko lomabudjetin kulut, maksut ja päiväbudjettien vertailu? Matkan kesto, matkustajat ja budjettiraja säilyvät."))return;
@@ -435,5 +460,5 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
     city.focus({preventScroll:true});
     el("app").scrollIntoView({block:"start"});
   });
-  if(["#majoitusraja","#lomabudjetti","#matkahaut","#lomavertailu","#lomatulos"].includes(location.hash))document.getElementById(location.hash.slice(1)).scrollIntoView();
+  if(["#lomakori","#majoitusraja","#lomabudjetti","#matkahaut","#lomavertailu","#lomatulos"].includes(location.hash))document.getElementById(location.hash.slice(1)).scrollIntoView();
 }
