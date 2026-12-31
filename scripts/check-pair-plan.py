@@ -67,6 +67,7 @@ with sync_playwright() as pw:
             p.set_viewport_size(dict(width=w,height=870))
             p.wait_for_timeout(250)
             p.wait_for_function("document.documentElement.scrollWidth<=innerWidth")
+            assert L('.pair-more a').first.bounding_box()['width']>100
             for n in [0,1]:
                 buttons.nth(n).click()
                 assert buttons.nth(n).get_attribute("aria-pressed")=="true"
@@ -85,6 +86,45 @@ with sync_playwright() as pw:
         for stage in ['visit','preferences','calculator','plan','save']:
             assert events.count(path+"|internal|stage-"+stage)==1,events
         assert sum('|Expedia|' in x for x in events)>=2,events
+        # No affiliate traffic or measurement is sent to production.
+        if i:
+            L('#lei-nights').fill("6")
+            L('#lei-party-1').select_option('1')
+            L('[name=common]').fill("350.25")
+            expected=["950,25","1060,25"]
+        else:
+            L("#pair-nights").fill("90")
+            assert L("#pair-transfer").is_disabled()
+            L("#pair-nights").fill("7")
+            L("#pair-unit").select_option("night")
+            for key,nums in dict(stay=[80,90],fees=[10,20],flight=[440,380],ride=[35,80],local=[15,20],other=[210,210]).items():
+                for j,num in enumerate(nums):L(f"#bill-{key}-{j}").fill(str(num))
+            expected=["1270,00","1340,00"]
+        assert L('#pair-transfer').is_enabled()
+        assert ('57,50' if i else '82,85') in L('.pair-threshold:visible strong').inner_text(),L('.pair-threshold:visible strong').inner_text()
+        with p.expect_download() as downloaded:
+            L('#pair-download').click()
+        text=downloaded.value.path().read_text('utf8')
+        for n in expected:assert n in ''.join(text.split()),text
+        L('#pair-transfer').click()
+        p.wait_for_url("**/budjetti/**")
+        L('#loma-sheet').wait_for()
+        assert L('#lomavertailu').evaluate("e=>e.open")
+        assert L('#loma-children').input_value()=="1"
+        assert L('#loma-nights').input_value()==("6" if i else "7")
+        for idx,key in enumerate(['first','second']):
+            assert expected[idx] in ''.join(L('#loma-'+key+'-sum').inner_text().split()),L('#loma-'+key+'-sum').inner_text()
+        assert L('#compare-car').input_value()==('135,00' if i else '0,00')
+        assert L('#loma-meal').input_value()=='0,00'
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert L('#loma-sheet a[href="#loma-majoitushaku"]').count()==1
+        L('#loma-assumption + .loma-tools button').click()
+        assert L('#loma-majoitushaku').evaluate('e=>e===document.activeElement')
+        assert expected[1] in ''.join(L('#loma-total').inner_text().split())
+        assert L('#loma-offers [rel~=sponsored]').count()>=1
+        L('#loma-swap').click()
+        assert expected[0] in ''.join(L('#loma-total').inner_text().split())
+        assert events.count(path+"|internal|stage-pair-budget")==1,events
         print(slug,'OK',flush=True)
     assert not errors,errors[:5]
     c.close()

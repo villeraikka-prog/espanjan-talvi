@@ -121,6 +121,10 @@ export const leiCompare=`<section class="lei" id="lomavalinta">
 <p>Oletko lähdössä koko talveksi? Vertaa ensin asumiskuluja <a href="/kohteet/almeria/#talvikulut">Almerían kolmella alueella</a> tai <a href="/kohteet/almerimar/#talvikulut">satamassa ja rannoilla</a>. Laske myös <a href="/kohteet/almerimar/#lentokentat">Málagan ja Almerían lentojen hinta jatkomatkoineen Almerimariin</a>.</p>
 <p>Vaihda esimerkkihinnat omiin tarjouksiisi. Käytä molemmissa samaa matka-aikaa. Jos haet auton kentältä, poista sen korvaamat kyydit. Lisää päivävuokraan myös vakuutukset.</p>
 <form hidden id="lei-form">
+<div class="lei-party">
+<label for="lei-nights">Öitä<input id="lei-nights" type="number" min="1" max="365" required value="7"></label>
+${["Aikuisia","Lapsia"].map((label,i)=>`<label for="lei-party-${i}">${label}<select id="lei-party-${i}">${Array.from({length:13},(_,n)=>n).filter(n=>n||i).map(n=>`<option${n===(i?0:2)?" selected":""}>${n}</option>`).join("")}</select></label>`).join("")}
+</div><p>Anna hinnat koko seurueelle ja koko ajalta. Öiden ja matkustajien määrä ei muuta tarjousten hintoja.</p>
 <label class="lei-shared">Samat kulut molemmissa, esim. lennot ja ruoka (€)<input type="number" min="0" max="999999" step=".01" required value="0" name="common"></label>
 <div class="lei-grid">${["Almería","Almerimar"].map((name,i)=>`<fieldset><legend>${name}</legend>${inputs.map(([key,label,...vals])=>`<label>${label}${key==="days"?"":" (€)"}<input name="${key+i}" type="number" required min="0" max="${key==="days"?365:999999}" step="${key==="days"?1:".01"}" value="${vals[i]}"></label>`).join("")}</fieldset>`).join("")}</div>
 <div class="lei-result" role="status"></div>

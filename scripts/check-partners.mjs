@@ -73,6 +73,7 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
     stage("calculator","Laskuria muokattu");
     stage("plan","Kohde valittu");
     stage("save","Lisäys suosikkeihin");
+    stage("pair-budget","Budjettisiirtoa painettu");
   }
   if(html.includes('id="aluevertailu"') && html.includes('class="fit-goals"')){
     stage("area","Alue valittu");

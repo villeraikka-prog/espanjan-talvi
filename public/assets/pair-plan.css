@@ -19,3 +19,27 @@
 .booking-plan .plan-price small{font-weight:500}
 .booking-plan [data-save-place]{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;justify-content:space-between}
 @media(max-width:740px){.booking-plan article{grid-template-columns:1fr}.booking-plan .plan-pick button{font-size:.93rem}.booking-plan{margin-block:1.4rem}}
+
+#pair-actions{border-top:1px solid #afcbc2;margin-top:1.35rem;padding-top:1.25rem}
+#pair-actions p{margin:.65rem 0;max-width:70ch;line-height:1.55}
+#pair-actions .pair-buttons,.lei-party{display:flex;flex-wrap:wrap;gap:.65rem}
+#pair-actions button,.lei-party select,.lei-party input,#pair-text{min-width:0;max-width:100%;min-height:46px;color:#143f3c;background:white;border:1px solid #789c94;border-radius:.65rem;font:600 1rem/1.35 system-ui;padding:.65rem .85rem}
+#pair-actions button{cursor:pointer}
+#pair-actions #pair-transfer{background:#104b46;color:white}
+#pair-actions button:disabled{opacity:.6;cursor:not-allowed}
+#pair-actions button:enabled:hover{text-decoration:underline}
+#pair-actions button:focus-visible,.lei-party :focus-visible{outline:3px solid #bd5f25;outline-offset:3px}
+#pair-text{width:100%;box-sizing:border-box}
+.lei .lei-party label{display:grid;gap:.3rem;flex:1 1 7rem;align-content:end;min-width:0}
+.lei-party{margin-bottom:1rem}
+.lei-party :is(select,input){box-sizing:border-box;width:100%}
+
+.booking-plan .pair-more{display:flex;gap:.3rem 1.2rem;flex-wrap:wrap;margin-top:.85rem}
+.booking-plan .pair-more a{font-size:1rem}
+.pair-threshold{border-block:1px solid #dcd7c7;margin:.9rem 0;padding:.85rem 0;line-height:1.45;font-variant-numeric:tabular-nums}
+.pair-threshold strong{display:block;color:#094944;font:500 1.65rem/1.2 Georgia,serif;margin:.3rem 0}
+.pair-threshold small{display:block;font-size:.95rem}
+@media(max-width:600px){
+  #pair-actions button{width:100%}
+  .booking-plan .pair-more{display:grid;grid-template-columns:minmax(0,1fr)}
+}

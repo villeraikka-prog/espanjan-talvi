@@ -1,3 +1,4 @@
+import {makePair} from "./pair-transfer.mjs";
 import { trips } from "./trip-data.mjs";
 import { amount } from "./holiday-comparison.mjs";
 
@@ -106,7 +107,8 @@ function update(){
     }else reasons.unshift("Majoitukseen on varaa keskimäärin "+money(Math.floor(limit/n))+" / yö lisineen. Täytä majoitus ja lisämaksut molemmille.");
   }
   const family=Number(kids.value)>0 && !selected.has("trips");
-  renderPlan({context:context+"\n",totals:full?sums:null,
+  const pair=full?makePair(false,values.map((v,i)=>byNight&&i<2?v*n:v),n,Number(adults.value),Number(kids.value)):null;
+  renderPlan({pair,context:context+"\n",totals:full?sums:null,
     area:family?"Keskusta":"Los Boliches",
     tip:family?"Bioparciin pääsee keskustasta kävellen. Tarkista myös kävelymatka rannalle ja hotellin lisävuoteen hinta.":"Los Boliches sopii junaretkille. Tarkista matka ovelta asemalle, etenkin jos lähdet aikaisin lentokentälle.",
     extra:sums.map((sum,i)=>[

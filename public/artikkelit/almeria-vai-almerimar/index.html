@@ -20,7 +20,7 @@
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3417bf6e12fa4f4cb95039eddd2e5af8"}'></script>
     <!-- End Cloudflare Web Analytics -->
-<!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/artikkelit/almeria-vai-almerimar/#webpage","url":"https://espanjaopas.fi/artikkelit/almeria-vai-almerimar/","name":"Almería vai Almerimar talvella? Vertaa kuluja ja autoilua","inLanguage":"fi","dateModified":"2026-12-30","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
+<!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/artikkelit/almeria-vai-almerimar/#webpage","url":"https://espanjaopas.fi/artikkelit/almeria-vai-almerimar/","name":"Almería vai Almerimar talvella? Vertaa kuluja ja autoilua","inLanguage":"fi","dateModified":"2026-12-31","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
 </head>
 <body>
   <a class="skip-link" href="#sisalto">Siirry sisältöön</a><header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio"><a href="/">Vertaa</a><a href="/kohteet/">Kohteet</a><a href="/artikkelit/" aria-current="page">Oppaat</a><a href="/vuokraus/">Vuokraus</a><a href="/budjetti/">Laske budjetti</a><a href="/elinkustannukset/">Vertaa hintoja</a><a href="/palvelut-ja-linkit/">Palvelut ja linkit</a></nav></header>
@@ -53,6 +53,10 @@
 <p>Oletko lähdössä koko talveksi? Vertaa ensin asumiskuluja <a href="/kohteet/almeria/#talvikulut">Almerían kolmella alueella</a> tai <a href="/kohteet/almerimar/#talvikulut">satamassa ja rannoilla</a>. Laske myös <a href="/kohteet/almerimar/#lentokentat">Málagan ja Almerían lentojen hinta jatkomatkoineen Almerimariin</a>.</p>
 <p>Vaihda esimerkkihinnat omiin tarjouksiisi. Käytä molemmissa samaa matka-aikaa. Jos haet auton kentältä, poista sen korvaamat kyydit. Lisää päivävuokraan myös vakuutukset.</p>
 <form hidden id="lei-form">
+<div class="lei-party">
+<label for="lei-nights">Öitä<input id="lei-nights" type="number" min="1" max="365" required value="7"></label>
+<label for="lei-party-0">Aikuisia<select id="lei-party-0"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label><label for="lei-party-1">Lapsia<select id="lei-party-1"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+</div><p>Anna hinnat koko seurueelle ja koko ajalta. Öiden ja matkustajien määrä ei muuta tarjousten hintoja.</p>
 <label class="lei-shared">Samat kulut molemmissa, esim. lennot ja ruoka (€)<input type="number" min="0" max="999999" step=".01" required value="0" name="common"></label>
 <div class="lei-grid"><fieldset><legend>Almería</legend><label>Majoitus koko ajalta (€)<input name="stay0" type="number" required min="0" max="999999" step=".01" value="560"></label><label>Kenttäkyydit ja muut matkat (€)<input name="ride0" type="number" required min="0" max="999999" step=".01" value="40"></label><label>Vuokrapäivät<input name="days0" type="number" required min="0" max="365" step="1" value="0"></label><label>Autovuokra päivässä (€)<input name="rate0" type="number" required min="0" max="999999" step=".01" value="35"></label><label>Polttoaine ja pysäköinti yhteensä (€)<input name="extra0" type="number" required min="0" max="999999" step=".01" value="0"></label></fieldset><fieldset><legend>Almerimar</legend><label>Majoitus koko ajalta (€)<input name="stay1" type="number" required min="0" max="999999" step=".01" value="455"></label><label>Kenttäkyydit ja muut matkat (€)<input name="ride1" type="number" required min="0" max="999999" step=".01" value="120"></label><label>Vuokrapäivät<input name="days1" type="number" required min="0" max="365" step="1" value="3"></label><label>Autovuokra päivässä (€)<input name="rate1" type="number" required min="0" max="999999" step=".01" value="35"></label><label>Polttoaine ja pysäköinti yhteensä (€)<input name="extra1" type="number" required min="0" max="999999" step=".01" value="30"></label></fieldset></div>
 <div class="lei-result" role="status"></div>
@@ -63,23 +67,35 @@
 <div class="lei-grid"><a class="lei-ad" href="https://tp.media/r?campaign_id=111&amp;marker=770258&amp;p=4136&amp;sub_id=eo_lei_fly_pair&amp;trs=617588&amp;u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Falmeria-spain%2F" target="_blank" rel="sponsored" referrerpolicy="no-referrer"><small>Mainoslinkki · Kiwi.com</small>Lennot Helsingistä Almeríaan ↗</a><a class="lei-ad" href="https://tp.media/r?campaign_id=10&amp;marker=770258&amp;p=2018&amp;sub_id=eo_lei_car_pair&amp;trs=617588&amp;u=https%3A%2F%2Fwww.economybookings.com%2Fcar-rental%2Feurope%2Fspain-mainland%2Falmeria" target="_blank" rel="sponsored" referrerpolicy="no-referrer"><small>Mainoslinkki · EconomyBookings</small>Vuokra-autot Almeríassa ↗</a></div></section><section class="booking-plan" id="matkasuunnitelma">
     <p class="eyebrow">Majoitus ja matka lentokentältä</p>
     <h2>Missä kannattaa yöpyä?</h2>
-    <p>Vertaa keskustan ja venesataman hintoja samoille öille.<span class="plan-edit" hidden> Valitse kohde ja katso, paljonko matka maksaisi laskurin tiedoilla.</span></p>
+    <p>Vertaa keskustan ja venesataman hintoja samoille öille.<span class="plan-edit" hidden> Valitse kohde. Näet, mitä majoitus saa maksaa, jotta matka pysyy toista edullisempana tai yhtä kalliina.</span></p>
     <div hidden class="plan-pick" role="group" aria-label="Näytä kohteen suunnitelma"><button type="button" aria-controls="plan-almeria" aria-pressed="false">Almería</button><button type="button" aria-controls="plan-almerimar" aria-pressed="false">Almerimar</button></div>
     <article id="plan-almeria">
         <div><h3>Almería · <span>Keskusta</span></h3><p>Vanhassakaupungissa pääset illalliselle kävellen. Jos teet useita bussiretkiä, vertaa myös aseman lähellä olevia hotelleja.</p><a href="/kohteet/almeria/#aluekartta">Katso majoitusalueet kartalla</a>
         <h4>Perille ilman autoa</h4><p>Almerían lentoasemalta pääset kaupunkiin bussilla. Tarkista lähin pysäkki ja matka sieltä hotellille.</p><a href="/kohteet/almeria/#lentokentat">Vertaa lentokenttämatkoja</a></div>
-        <div class="plan-next"><p role="status" aria-atomic="true"></p>
+        <div class="plan-next"><p role="status" aria-atomic="true"></p><div class="pair-threshold" hidden></div>
         <a href="#lei-form" class="plan-edit" hidden>Muuta hintoja ↑</a>
-        <p>Valitse päivät ja matkustajat Expediassa. Voimme saada varauksesta palkkion.</p><a class="plan-price" href="https://www.tkqlhce.com/click-101957555-16953863?sid=e-almeria-vai-almerimar-almeria&amp;url=https%3A%2F%2Fwww.expedia.fi%2FHotel-Search%3Fdestination%3DAlmeria%252C%2520Andalusia%252C%2520Espanja%26regionId%3D2045" rel="sponsored noopener" target="_blank" referrerpolicy="no-referrer"><small>Mainoslinkki · Expedia</small>Vertaa Almerían hotelleja ↗</a>
+        <p>Hae hotellia samoille päiville ja koko seurueelle. Voimme saada varauksesta palkkion.</p><a class="plan-price" href="https://www.tkqlhce.com/click-101957555-16953863?sid=e-almeria-vai-almerimar-almeria&amp;url=https%3A%2F%2Fwww.expedia.fi%2FHotel-Search%3Fdestination%3DAlmeria%252C%2520Andalusia%252C%2520Espanja%26regionId%3D2045" rel="sponsored noopener" target="_blank" referrerpolicy="no-referrer"><small>Mainoslinkki · Expedia</small>Vertaa Almerían hotelleja ↗</a>
         <div data-save-place="almeria"><a href="/minne-espanjaan/#oma-matka">Oma matka</a></div></div>
       </article><article id="plan-almerimar">
         <div><h3>Almerimar · <span>Venesatama</span></h3><p>Sataman vieressä pääset kävellen molemmille rannoille. Tarkista talvella, mitkä lähiravintolat ovat auki.</p><a href="/kohteet/almerimar/#aluekartta">Katso majoitusalueet kartalla</a>
         <h4>Perille ilman autoa</h4><p>Almerían lentoasemalta matkaan voi kuulua vaihto El Ejidossa. Vertaa vaihtoaikaa ja suoran kyydin hintaa.</p><a href="/kohteet/almerimar/#lentokentat">Vertaa lentokenttämatkoja</a></div>
-        <div class="plan-next"><p role="status" aria-atomic="true"></p>
+        <div class="plan-next"><p role="status" aria-atomic="true"></p><div class="pair-threshold" hidden></div>
         <a href="#lei-form" class="plan-edit" hidden>Muuta hintoja ↑</a>
-        <p>Valitse päivät ja matkustajat Expediassa. Voimme saada varauksesta palkkion.</p><a class="plan-price" href="https://www.kqzyfj.com/click-101957555-16953863?sid=e-almeria-vai-almerimar-almerimar&amp;url=https%3A%2F%2Fwww.expedia.fi%2FHotel-Search%3Fdestination%3DAlmerimar%252C%2520El%2520Ejido%252C%2520Andalusia%252C%2520Espanja%26regionId%3D6047523" rel="sponsored noopener" target="_blank" referrerpolicy="no-referrer"><small>Mainoslinkki · Expedia</small>Vertaa Almerimarin hotelleja ↗</a>
+        <p>Hae hotellia samoille päiville ja koko seurueelle. Voimme saada varauksesta palkkion.</p><a class="plan-price" href="https://www.kqzyfj.com/click-101957555-16953863?sid=e-almeria-vai-almerimar-almerimar&amp;url=https%3A%2F%2Fwww.expedia.fi%2FHotel-Search%3Fdestination%3DAlmerimar%252C%2520El%2520Ejido%252C%2520Andalusia%252C%2520Espanja%26regionId%3D6047523" rel="sponsored noopener" target="_blank" referrerpolicy="no-referrer"><small>Mainoslinkki · Expedia</small>Vertaa Almerimarin hotelleja ↗</a>
         <div data-save-place="almerimar"><a href="/minne-espanjaan/#oma-matka">Oma matka</a></div></div>
       </article>
+    <div id="pair-actions" hidden>
+      <h3>Vertaa matkojen kokonaishintoja</h3>
+      <p id="pair-hint"></p>
+      <div class="pair-buttons">
+        <button type="button" id="pair-transfer">Vie molemmat matkat budjettiin</button>
+        <button type="button" id="pair-copy">Kopioi vertailu</button>
+        <button type="button" id="pair-download">Tallenna tekstitiedostona</button>
+      </div>
+      <p id="pair-notice" role="status"></p>
+      <textarea hidden id="pair-text" readonly aria-label="Kopioitava hintavertailu" rows="8"></textarea>
+    </div>
+    <nav class="pair-more" aria-label="Muita tapoja vertailla matkan hintaa"><a href="/budjetti/?kohde=almeria&amp;verrokki=almerimar&amp;esimerkki=tyhja#lomavertailu">Avaa kohteet ilman hintoja</a><a href="/budjetti/#majoitusraja">Laske hotellin hintaraja</a><a href="/artikkelit/hotelli-vai-loma-asunto-espanjassa/">Hotelli vai loma-asunto?</a></nav>
   </section><section id="vertailu" class="guide-block"><h2>Vertaa säätä ja vuokratasoa</h2>
   <div class="season-panel" data-season="pair">
     <div class="season-tools" hidden><label for="guide-month">Kuukausi<select id="guide-month"><option value="1" selected>Tammikuu</option><option value="2">Helmikuu</option><option value="3">Maaliskuu</option><option value="4">Huhtikuu</option><option value="5">Toukokuu</option><option value="6">Kesäkuu</option><option value="7">Heinäkuu</option><option value="8">Elokuu</option><option value="9">Syyskuu</option><option value="10">Lokakuu</option><option value="11">Marraskuu</option><option value="12">Joulukuu</option></select></label>
@@ -111,7 +127,7 @@
   <nav class="season-next" aria-label="Lisää vertailuja"><a href="/artikkelit/roquetas-de-mar-vai-almerimar/">Roquetas de Mar vai Almerimar?</a><a href="/artikkelit/#kohdevertailut">Kaikki kohdevertailut</a><a href="/talvehtiminen-espanjassa/#talvivertailu">Talven 24 kohdetta</a><a href="/minne-espanjaan/">Kokeile kohdevalitsinta →</a></nav>
   </main>
 <!-- editorial:start --><aside class="editor-note" aria-label="Sivun tiedot">
-      <span>Espanjaopas · Sisältö päivitetty <time datetime="2026-12-30">30.12.2026</time></span>
+      <span>Espanjaopas · Sisältö päivitetty <time datetime="2026-12-31">31.12.2026</time></span>
       <a href="/toimitusperiaatteet/#lahteet">Lähteet ja toimitusperiaatteet</a>
       <a href="mailto:nettisaitit@gmail.com?subject=Korjausehdotus%20%C2%B7%20Almer%C3%ADa%20vai%20Almerimar%20talvella%3F%20Vertaa%20kuluja%20ja%20autoilua&amp;body=Sivu%20https%3A%2F%2Fespanjaopas.fi%2Fartikkelit%2Falmeria-vai-almerimar%2F%0A%0AKorjattava%20kohta%20ja%20mahdollinen%20l%C3%A4hde%0A">Ilmoita virheestä</a>
     </aside><!-- editorial:end -->

@@ -1,3 +1,4 @@
+import {pairActions} from "./pair-actions.mjs";
 export function createPlan(){
   const root=document.getElementById("matkasuunnitelma");
   if(!root)return ()=>{};
@@ -14,7 +15,9 @@ export function createPlan(){
   root.querySelector(".plan-pick").hidden=false;
   root.querySelectorAll(".plan-edit").forEach(a=>a.hidden=false);
   select(0);
-  return ({totals,context="",area,tip,extra=[]}={})=>{
+  const actions=pairActions(root,money);
+  return ({totals,context="",area,tip,extra=[],pair=null}={})=>{
+    actions(pair,totals,context);
     cards.forEach((card,i)=>{
       const label=card.querySelector("h3 span");
       const intro=card.querySelector("h3 + p");
@@ -25,7 +28,20 @@ export function createPlan(){
         const diff=totals[i]-totals[1-i];
         line=money(totals[i])+" koko seurueelta. "+(diff===0?"Kumpikin matka maksaa saman verran.":diff>0?
           "Tämä vaihtoehto maksaa "+money(diff)+" enemmän.":
-          "Voit käyttää majoitukseen vielä "+money(-diff)+" ennen kuin matkat maksavat yhtä paljon.");
+          "Säästät "+money(-diff)+".");
+      }
+      const threshold=card.querySelector(".pair-threshold");
+      threshold.hidden=!pair||!totals;
+      threshold.replaceChildren();
+      if(pair&&totals){
+        const maxStay=pair.costs[i].stay+totals[1-i]-totals[i];
+        if(maxStay<0)threshold.textContent="Muut kulut ylittävät toisen matkan hinnan jo ilman majoitusta.";
+        else{
+          const figure=document.createElement("strong"),note=document.createElement("small");
+          figure.textContent=money(Math.floor(maxStay/pair.nights))+" / yö";
+          note.textContent="Enintään "+money(maxStay)+" koko ajalta lisämaksuineen. Tällä summalla matkat maksavat yhtä paljon, jos muut kulut eivät muutu.";
+          threshold.append("Majoituksen hintaraja koko seurueelle",figure,note);
+        }
       }
       status.textContent=[context,line,extra[i]].filter(Boolean).join(" ");
     });

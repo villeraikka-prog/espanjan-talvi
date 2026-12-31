@@ -1,3 +1,4 @@
+import {receivePair,asEuros} from "./pair-transfer.mjs";
 import {setupRoom} from "./room-budget.mjs";
 import { mountFares } from "./fares.mjs";
 import { receiveQuote } from "./ski-quote.mjs";
@@ -247,7 +248,27 @@ if (typeof document!=="undefined") {
   const ski=preset==="hiihtoloma"&&params.get("kohde")==="fuengirola";
   const quote=ski?receiveQuote():null;
   const week=quote||weekExample(params.get("kohde"),ski?"viikko-2-2":preset);
-  if(week){
+  if(preset==="pari"){
+    const q=receivePair(city.value,alternate.value);
+    const note=document.createElement("p");
+    note.className="stay-target";
+    el("compare-hint").after(note);
+    if(q){
+      loadPlan({city:city.value,adults:q.adults,children:q.children,days:q.nights+1});
+      el("nights").value=q.nights;
+      for(const field of inputs){
+        field.value=asEuros(q.costs[0][field.id.slice(5)]??0);
+      }
+      comparison.importCosts(q.costs[1]);
+      el("sample").hidden=false;
+      note.textContent="Vertailusta tuodut hinnat voivat olla esimerkkejä. "+(q.cities[0]==="almeria"?
+        "Yhteiset menot, kuten lennot ja ruoka, ovat kohdassa Muut kulut.":
+        "Majoitus sisältää lisämaksut. Kyydeissä ovat mukana paikallismatkat. Ruoka ja retket ovat kohdassa Muut kulut.")+
+        " Vähennä sieltä erikseen kirjaamasi menot. Tarkista myös matkapäivät ja maksut.";
+    }else note.textContent="Hintoja ei saatu siirrettyä. Avaa vertailu uudelleen alkuperäisestä oppaasta tai lisää hinnat käsin.";
+    status.textContent=note.textContent;
+    root.addEventListener("click",e=>{if(e.target.closest("[data-holiday]"))note.remove();});
+  }else if(week){
     el("days").value=String(week.days);
     el("adults").value=String(week.adults);
     el("children").value=String(week.children);
@@ -309,7 +330,7 @@ if (typeof document!=="undefined") {
       loadPlan({city:q.city,days:q.days,adults:q.adults,children:q.children});
       status.textContent="Matkan kesto ja matkustajat siirrettiin säävertailusta. Tarkista yöt ja lisää omat hinnat.";
     }else status.textContent="Tarkista matkan kesto ja matkustajat. Tietoja ei saatu säävertailusta.";
-  }else if(plan)loadPlan(plan);
+  }else if(plan&&preset!=="tyhja")loadPlan(plan);
 
   update();
   el("app").hidden=false;

@@ -1,3 +1,4 @@
+import {asEuros} from "./pair-transfer.mjs";
 import { cents } from "./airport-routes.mjs";
 import { cityName, euros } from "./journey.mjs";
 
@@ -76,7 +77,7 @@ export function setupComparison(el, holiday, refresh) {
     other.sample=true;
     refresh();
   };
-  el("swap").onclick=()=>{
+  function swap(showOffers=false){
     const active={paid:el("paid").value,before:el("before").value,
       sample:!el("sample").hidden,verified:el("verified").checked};
     for(const {key,input} of rows)[el(key).value,input.value]=[input.value,el(key).value];
@@ -89,9 +90,19 @@ export function setupComparison(el, holiday, refresh) {
     other=active;
     el("plan-note").textContent="Kohteet vaihdettu. Tarkista maksutiedot ennen tallennusta.";
     first.dispatchEvent(new Event("change"));
-    first.focus({preventScroll:true});
-    el("app").scrollIntoView({block:"start"});
-  };
+    const target=showOffers?el("majoitushaku"):first;
+    target.focus({preventScroll:true});
+    (showOffers?target:el("app")).scrollIntoView({block:"start"});
+  }
+  el("swap").onclick=()=>swap();
+  const searches=document.createElement("div");
+  searches.className="loma-tools";
+  const stayLink=document.createElement("a"),swapLink=document.createElement("button");
+  stayLink.href="#loma-majoitushaku";
+  swapLink.type="button";
+  swapLink.onclick=()=>swap(true);
+  searches.append(stayLink,swapLink);
+  el("assumption").after(searches);
   const display=()=>{
     if(location.hash==="#lomavertailu"){
       box.open=true;
@@ -113,6 +124,8 @@ export function setupComparison(el, holiday, refresh) {
     el("sheet").hidden=!first.value||!second.value||!!same;
     if(el("sheet").hidden)return;
     const a=cityName(first.value), b=cityName(second.value);
+    stayLink.textContent=a+" · Katso majoitukset";
+    swapLink.textContent="Vaihda kohteiden paikat ja katso majoitukset · "+b;
     el("first").textContent=a;
     el("second").textContent=b;
     el("swap").textContent="Siirrä laskuriin · "+b;
@@ -137,5 +150,10 @@ export function setupComparison(el, holiday, refresh) {
     el("assumption").textContent=other.sample||!el("sample").hidden?
       "Mukana on esimerkkihintoja tai kopioituja summia. Tarkista molempien matkojen hinnat.":"Vertailussa käytetään koko matkan hintaa riippumatta siitä, mitä olet jo maksanut.";
   }
-  return {render,invalidate(){other.verified=false},reset(){clear();second.value=previous="";},hasOther};
+  function importCosts(costs){
+    clear();
+    for(const {key,input} of rows)input.value=asEuros(costs[key]);
+    other.sample=true;
+  }
+  return {render,importCosts,invalidate(){other.verified=false},reset(){clear();second.value=previous="";},hasOther};
 }

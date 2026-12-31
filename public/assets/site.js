@@ -110,6 +110,7 @@ if (document.querySelector("#matkasuunnitelma, #wk-tool")) {
     if(event.target.closest("#town-bill,#lei-form"))guideAction(event,"calculator");
   });
   document.addEventListener("click",event=>{
+    if(event.target.closest("#pair-transfer"))guideAction(event,"pair-budget");
     if(event.target.closest(".plan-pick button"))guideAction(event,"plan");
     if(event.target.closest("#matkasuunnitelma [data-favorite][aria-pressed=false]"))guideAction(event,"save");
   },true);

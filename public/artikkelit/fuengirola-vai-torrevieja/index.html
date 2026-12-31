@@ -20,7 +20,7 @@
     <!-- Cloudflare Web Analytics -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3417bf6e12fa4f4cb95039eddd2e5af8"}'></script>
     <!-- End Cloudflare Web Analytics -->
-<!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/artikkelit/fuengirola-vai-torrevieja/#webpage","url":"https://espanjaopas.fi/artikkelit/fuengirola-vai-torrevieja/","name":"Fuengirola vai Torrevieja? Hinnat, sää ja arki ilman autoa","inLanguage":"fi","dateModified":"2026-12-30","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
+<!-- editorial:start --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://espanjaopas.fi/artikkelit/fuengirola-vai-torrevieja/#webpage","url":"https://espanjaopas.fi/artikkelit/fuengirola-vai-torrevieja/","name":"Fuengirola vai Torrevieja? Hinnat, sää ja arki ilman autoa","inLanguage":"fi","dateModified":"2026-12-31","isPartOf":{"@type":"WebSite","@id":"https://espanjaopas.fi/#website","name":"Espanjaopas","url":"https://espanjaopas.fi/"}}</script><!-- editorial:end -->
 </head>
 <body>
   <a class="skip-link" href="#sisalto">Siirry sisältöön</a><header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio"><a href="/">Vertaa</a><a href="/kohteet/">Kohteet</a><a href="/artikkelit/" aria-current="page">Oppaat</a><a href="/vuokraus/">Vuokraus</a><a href="/budjetti/">Laske budjetti</a><a href="/elinkustannukset/">Vertaa hintoja</a><a href="/palvelut-ja-linkit/">Palvelut ja linkit</a></nav></header>
@@ -89,23 +89,35 @@
   <section class="booking-plan" id="matkasuunnitelma">
     <p class="eyebrow">Majoitus ja matka lentokentältä</p>
     <h2>Missä kannattaa yöpyä?</h2>
-    <p>Katso ensin, pääsetkö rannalle ja asemalle kävellen.<span class="plan-edit" hidden> Valitse kohde ja katso, paljonko matka maksaisi laskurin tiedoilla.</span></p>
+    <p>Katso ensin, pääsetkö rannalle ja asemalle kävellen.<span class="plan-edit" hidden> Valitse kohde. Näet, mitä majoitus saa maksaa, jotta matka pysyy toista edullisempana tai yhtä kalliina.</span></p>
     <div hidden class="plan-pick" role="group" aria-label="Näytä kohteen suunnitelma"><button type="button" aria-controls="plan-fuengirola" aria-pressed="false">Fuengirola</button><button type="button" aria-controls="plan-torrevieja" aria-pressed="false">Torrevieja</button></div>
     <article id="plan-fuengirola">
         <div><h3>Fuengirola · <span>Los Boliches</span></h3><p>Jos käyt junalla Málagassa, mittaa kävelymatka asunnolta Los Bolichesin asemalle. Rantakadulta voi olla asemalle useampi kortteli.</p><a href="/kohteet/fuengirola/#aluevalitsin">Katso majoitusalueet kartalla</a>
         <h4>Perille ilman autoa</h4><p>Málagan kentältä C1-junalla Los Bolichesiin. Tarkista viimeinen juna, jos saavut illalla.</p><a href="/artikkelit/malagan-lentokentalta-fuengirolaan/">Tarkista vuorot ja hinnat</a></div>
-        <div class="plan-next"><p role="status" aria-atomic="true"></p>
+        <div class="plan-next"><p role="status" aria-atomic="true"></p><div class="pair-threshold" hidden></div>
         <a href="#town-bill" class="plan-edit" hidden>Muuta hintoja ↑</a>
         <a class="plan-price" href="#pair-fuengirola">Vertaa hotelleja, asuntoja ja kyytejä ↓</a>
         <div data-save-place="fuengirola"><a href="/minne-espanjaan/#oma-matka">Oma matka</a></div></div>
       </article><article id="plan-torrevieja">
         <div><h3>Torrevieja · <span>Playa del Cura</span></h3><p>Rantalomalla kannattaa etsiä asuntoa rannan ja keskustan väliltä. Tarkista myös kävelyreitti ruokakauppaan.</p><a href="/artikkelit/torrevieja-majoitusalueet/">Katso majoitusalueet kartalla</a>
         <h4>Perille ilman autoa</h4><p>Alicanten kentältä suoralla bussilla Torreviejan linja-autoasemalle. Laske mukaan matka asemalta ovelle.</p><a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Tarkista vuorot ja hinnat</a></div>
-        <div class="plan-next"><p role="status" aria-atomic="true"></p>
+        <div class="plan-next"><p role="status" aria-atomic="true"></p><div class="pair-threshold" hidden></div>
         <a href="#town-bill" class="plan-edit" hidden>Muuta hintoja ↑</a>
         <a class="plan-price" href="#pair-torrevieja">Vertaa hotelleja, asuntoja ja kyytejä ↓</a>
         <div data-save-place="torrevieja"><a href="/minne-espanjaan/#oma-matka">Oma matka</a></div></div>
       </article>
+    <div id="pair-actions" hidden>
+      <h3>Vertaa matkojen kokonaishintoja</h3>
+      <p id="pair-hint"></p>
+      <div class="pair-buttons">
+        <button type="button" id="pair-transfer">Vie molemmat matkat budjettiin</button>
+        <button type="button" id="pair-copy">Kopioi vertailu</button>
+        <button type="button" id="pair-download">Tallenna tekstitiedostona</button>
+      </div>
+      <p id="pair-notice" role="status"></p>
+      <textarea hidden id="pair-text" readonly aria-label="Kopioitava hintavertailu" rows="8"></textarea>
+    </div>
+    <nav class="pair-more" aria-label="Muita tapoja vertailla matkan hintaa"><a href="/budjetti/?kohde=fuengirola&amp;verrokki=torrevieja&amp;esimerkki=tyhja#lomavertailu">Avaa kohteet ilman hintoja</a><a href="/budjetti/#majoitusraja">Laske hotellin hintaraja</a><a href="/artikkelit/hotelli-vai-loma-asunto-espanjassa/">Hotelli vai loma-asunto?</a></nav>
   </section>
   <h3 id="pari-haut">Tarkista hinnat omille päivillesi</h3>
   <p>Jos asunnosta peritään kiinteä siivousmaksu, laske, <a href="/artikkelit/hotelli-vai-loma-asunto-espanjassa/#laskuri">monenko yön jälkeen asunto tulee hotellia halvemmaksi</a>.</p>
@@ -153,7 +165,7 @@
   <nav class="season-next" aria-label="Lisää vertailuja"><a href="/artikkelit/malaga-vai-alicante/">Málaga vai Alicante?</a><a href="/artikkelit/#kohdevertailut">Kaikki kohdevertailut</a><a href="/talvehtiminen-espanjassa/#talvivertailu">Talven 24 kohdetta</a><a href="/minne-espanjaan/">Kokeile kohdevalitsinta →</a></nav>
   </main>
 <!-- editorial:start --><aside class="editor-note" aria-label="Sivun tiedot">
-      <span>Espanjaopas · Sisältö päivitetty <time datetime="2026-12-30">30.12.2026</time></span>
+      <span>Espanjaopas · Sisältö päivitetty <time datetime="2026-12-31">31.12.2026</time></span>
       <a href="/toimitusperiaatteet/#lahteet">Lähteet ja toimitusperiaatteet</a>
       <a href="mailto:nettisaitit@gmail.com?subject=Korjausehdotus%20%C2%B7%20Fuengirola%20vai%20Torrevieja%3F%20Hinnat%2C%20s%C3%A4%C3%A4%20ja%20arki%20ilman%20autoa&amp;body=Sivu%20https%3A%2F%2Fespanjaopas.fi%2Fartikkelit%2Ffuengirola-vai-torrevieja%2F%0A%0AKorjattava%20kohta%20ja%20mahdollinen%20l%C3%A4hde%0A">Ilmoita virheestä</a>
     </aside><!-- editorial:end -->
