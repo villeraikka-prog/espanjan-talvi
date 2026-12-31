@@ -73,6 +73,8 @@ function guideAction(event,stage) {
 }
 document.addEventListener("click",event=>{
   if(event.button!==0)return;
+  if(event.target.closest("#end-send"))guideAction(event,"endbudget");
+  if(event.target.closest("#loppuhinta nav a"))guideAction(event,"endsearch");
   if(event.target.closest("#shore-offer"))guideAction(event,"shoresearch");
   if(event.target.closest("#rt-search"))guideAction(event,"roundsearch");
   if(event.target.closest("#rt-budget"))guideAction(event,"roundbudget");

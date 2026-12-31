@@ -86,7 +86,7 @@ function beachWalks() {
 export const marinaPair = {
   slug:comparison, name:"Jávea vai Dénia?", title:"Jávea vai Dénia? Majoitus, rannat ja loman hinta",
   teaser:"Valitse majoitusalue, vertaa loman hintaa ja laske kävelymatka rannalle.",
-  summary:"Jávea vai Dénia ilman autoa? Vertaa kuutta majoitusaluetta, laske kävelymatkat rannalle ja selvitä, kumpi loma maksaa vähemmän lentoineen ja kyyteineen.",
+  summary:"Jávea vai Dénia ilman autoa? Vertaa kuutta majoitusaluetta, laske kävelymatkat rannalle ja selvitä, kumpi loma maksaa vähemmän lentoineen, kyyteineen ja ruokineen.",
   topic:"Costa Blanca", month:5,
   lead:"Valitse Dénia, jos haluat asua vanhankaupungin lähellä ja kävellä päivittäin hiekkarannalle. Jávean Arenal sopii paremmin, jos vietät illatkin mieluiten rannan äärellä ja käyt keskustassa vain kerran tai pari.",
   sides:[

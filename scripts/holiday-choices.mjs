@@ -82,7 +82,7 @@ export const pairs = [
   {
     slug:"almeria-vai-almerimar", name:"Almería vai Almerimar?", title:"Almería vai Almerimar talvella? Vertaa kuluja ja autoilua",
     teaser:"Vanhankaupungin kujat vai venesataman rauha? Sama sääasema, erilainen arki.",
-    summary:"Almerían keskusta vai Almerimarin venesatama? Vertaa majoituksen ja kyytien hintaa yötä kohti. Laske, paljonko jää varaa vuokra-autoon.",
+    summary:"Almerían keskusta vai Almerimarin venesatama? Vertaa majoituksen ja kyytien hintaa yötä kohti. Laske loman hinta lentoineen ja vuokra-autoineen.",
     topic:"Costa de Almería", month:1,
     lead:"Valitse Almería, jos haluat tehdä retkiä bussilla ja lähteä illalla vanhaankaupunkiin. Almerimar sopii paremmin, jos hyvä päivä alkaa rantakävelyllä ja päättyy satamaan.",
     sides:[
@@ -115,7 +115,7 @@ export const pairs = [
   {
     slug:"fuengirola-vai-torrevieja",name:"Fuengirola vai Torrevieja?",title:"Fuengirola vai Torrevieja? Hinnat, sää ja arki ilman autoa",
     teaser:"Vertaa kahta majoitustarjousta ja katso, miten kenttämatkat muuttavat hintaa.",
-    summary:"Torrevieja vai Fuengirola ilman autoa tai talveksi? Vertaa säätä ja majoitusalueita. Laske, paljonko lennoista, hotellista ja kenttämatkoista kertyy yhteensä.",
+    summary:"Torrevieja vai Fuengirola ilman autoa tai talveksi? Vertaa säätä ja majoitusalueita. Laske loman kokonaishinta ja hotellin hintaraja.",
     topic:"Costa del Sol ja Costa Blanca",month:1,
     lead:"Valitse Fuengirola, jos haluat tehdä junalla retkiä Málagaan. Torreviejassa vuokrataso on alempi ja meri on kesällä lämpimämpi. Kokeile, kumpi sopii sinun matkaasi ja budjettiisi.",
     sides:[
@@ -131,7 +131,7 @@ export const pairs = [
   {
     slug:"malaga-vai-alicante",name:"Málaga vai Alicante?",title:"Málaga vai Alicante viikonlopuksi? Rannat, sää ja nähtävyydet",
     teaser:"Miten mahdutat rantakävelyn ja museot yhteen viikonloppuun?",
-    summary:"Málagassa pääset museosta satamaan, Alicantessa linnalta rannalle. Vertaa kahden yön matkaa ilman autoa ja katso kartalta, missä kannattaa yöpyä.",
+    summary:"Málaga vai Alicante viikonlopuksi? Laske lentojen, hotellin, ruoan ja kyytien hinta kahdelle tai koko perheelle. Vertaa rantoja ja nähtävyyksiä kartalla.",
     topic:"Kaupunkiloma",month:3,
     lead:"Valitse Málaga, kun museot ja retket junalla ovat matkan pääasia. Alicantessa voit mahduttaa kauppahallin, linnan ja Postiguetin rannan samaan päivään.",
     sides:[
