@@ -1094,7 +1094,7 @@ const redirectRules = new Map(redirectsText.split(/\r?\n/)
 for (const url of sitemapUrls) {
   const destination = new URL(url).pathname;
   assert.ok(!redirectRules.has(destination),"Canonical must not redirect: "+destination);
-  for (const from of [destination.slice(0,-1),destination+"index.html"].filter(Boolean)) {
+  for (const from of [destination.slice(0,-1),destination+"index.html",destination!=="/" && destination.slice(0,-1)+".html"].filter(Boolean)) {
     assert.deepEqual(redirectRules.get(from),{destination,code:"301"},from);
   }
 }

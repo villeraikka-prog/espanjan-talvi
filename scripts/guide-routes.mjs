@@ -1,5 +1,14 @@
 // Each link should answer a different question at this point in the guide.
 const choices={
+  "espanja-syyskuussa":["rantaloma-ilman-autoa","Millainen ranta sopii syyskuun lomalle?",
+    ["torrevieja-vai-los-alcazares/#alueet","Välimeri vai Mar Menor?","Vertaa Torreviejan uimarantoja ja Los Alcázaresin matalaa rantavettä."],
+    ["benidorm-vai-torrevieja/#laskuri","Benidorm vai Torrevieja?","Laske Benidormin ja Torreviejan majoitus ja kenttämatkat samalle viikolle."]],
+  "costa-blanca-vai-aurinkorannikko":["budjetti","Mitä hotellin hintaan sisältyy?",
+    ["fuengirola-vai-benidorm/#laskuri","Puolihoito vai ateriat erikseen?","Vertaa Fuengirolan ja Benidormin hotelleja. Laske mukaan vain ne illalliset, joille ehdit retkiltä."],
+    ["autonvuokraus-espanjassa/#laskuri","Auto vain retkipäiviksi?","Jos hotellilla on maksullinen pysäköinti, vertaa koko viikon vuokraa muutaman päivän vuokraan."]],
+  "alicante-ilman-autoa":["ennen-varausta","Yksi päivä ratikalla Alicantesta",
+    ["villajoyosa/#reitti","Villajoyosa ilman vaihtoa","Kävele La Vila Joiosan pysäkiltä värikkäiden talojen lomitse rantaan."],
+    ["altea/#reitti","Alteaan Benidormin kautta","Varaa aikaa vaihtoon ja nousuun vanhankaupungin kirkkoaukiolle."]],
   "espanja-tammikuussa":["lomaviikko","Mihin jäät Málagan lennon jälkeen?",
     ["malaga-vai-fuengirola/#laskuri","Kaupunki vai ranta?","Valitse retkipäivät ja vertaa, kuinka paljon aikaa kuluu junassa."],
     ["malagan-lentokentalta-marbellaan/","Jatkatko Marbellaan?","Tarkista suora bussi ennen kuin varaat majoituksen. C1-juna päättyy Fuengirolaan."]],

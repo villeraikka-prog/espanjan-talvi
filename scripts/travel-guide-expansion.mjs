@@ -159,7 +159,7 @@ export const costaBlancaArticles = [
         </ol>
         ${locationCost(false)}
         <p>Tarvitsetko osoitteita vertailuun? Rajaa haku omille päivillesi ja katso kartalta, mihin kaupunginosaan kukin kohde osuu. ${renderInterhomeLink("torrevieja", "torrevieja-opas")}.</p>
-        <p><a href="/kohteet/torrevieja/">Torreviejan kohdeopas</a> · <a href="/kohteet/torrevieja/#suolajarvi">Suolajärvi ja La Matan luontopolut</a> · <a href="/artikkelit/alicante-ilman-autoa/">Alicante ilman autoa</a> · <a href="/artikkelit/costa-blanca/">Costa Blancan matkaopas</a></p>`,
+        <p><a href="/artikkelit/torrevieja-vai-los-alcazares/#laskuri">Kannattaako lyhyemmästä rantamatkasta maksaa enemmän Torreviejassa tai Los Alcázaresissa?</a> · <a href="/kohteet/torrevieja/">Torreviejan kohdeopas</a> · <a href="/kohteet/torrevieja/#suolajarvi">Suolajärvi ja La Matan luontopolut</a> · <a href="/artikkelit/alicante-ilman-autoa/">Alicante ilman autoa</a> · <a href="/artikkelit/costa-blanca/">Costa Blancan matkaopas</a></p>`,
       },
     ],
   },

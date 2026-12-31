@@ -56,6 +56,14 @@ assert "Sitemap: "+base+"/sitemap.xml" in read("/robots.txt").decode()
 entries=ElementTree.fromstring(xml).findall("{*}url")
 paths={entry.findtext("{*}loc").removeprefix(base):entry.findtext("{*}lastmod") for entry in entries}
 assert len(paths)==len(entries) and all(p.startswith("/") and p.endswith("/") for p in paths)
+def check_alias(path):
+    alias=path[:-1]+".html"
+    response=requests.get(base+alias,allow_redirects=False,timeout=25)
+    assert response.status_code in (301,308) and urljoin(base+alias,response.headers.get("Location",""))==base+path,(alias,response.status_code,response.headers.get("Location"))
+
+if live and "--aliases" in sys.argv:
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        list(pool.map(check_alias,[path for path in paths if path!="/"]))
 with ThreadPoolExecutor(max_workers=5) as pool:
     graph=dict(pool.map(page,paths))
 parents=defaultdict(set)
@@ -83,6 +91,11 @@ for target in ["/lomaviikon-saa/"]+["/artikkelit/"+slug+"/" for slug in guides]:
     assert len(parents[target]-{"/","/artikkelit/"})>=3,("few contextual sources",target,parents[target])
 # Links must be crawlable in the rendered HTML, including on mobile without scripts.
 for slug, targets in {
+    "espanja-syyskuussa":["torrevieja-vai-los-alcazares","benidorm-vai-torrevieja"],
+    "costa-blanca-vai-aurinkorannikko":["fuengirola-vai-benidorm","autonvuokraus-espanjassa"],
+    "alicante-ilman-autoa":["altea","villajoyosa"],
+    "torrevieja-majoitusalueet":["torrevieja-vai-los-alcazares"],
+    "costa-calida-ilman-autoa":["torrevieja-vai-los-alcazares"],
     "espanja-tammikuussa":["malaga-vai-fuengirola","malagan-lentokentalta-marbellaan"],
     "espanja-helmikuussa":["fuengirola-vai-benidorm","alicanten-lentokentalta-benidormiin"],
     "espanja-maaliskuussa":["altea","villajoyosa"],
