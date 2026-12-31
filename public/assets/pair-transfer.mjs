@@ -1,6 +1,6 @@
 // Money is in cents for the whole party. Never encode the costs in a URL.
 const key="eo:pair:v1";
-const pairs=["fuengirola,torrevieja","almeria,almerimar","javea-xabia,denia"];
+const pairs=["fuengirola,torrevieja","almeria,almerimar","javea-xabia,denia","fuengirola,benidorm"];
 const keys=["flight","stay","transfer","shop","meal","visit","car","other"];
 const int=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
 

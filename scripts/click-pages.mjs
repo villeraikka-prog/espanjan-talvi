@@ -266,6 +266,12 @@ export default {
     "Kiwitaxi",
     "Tiqets"
   ],
+  "/artikkelit/fuengirola-vai-benidorm/": [
+    "Expedia",
+    "Interhome",
+    "Kiwi.com",
+    "Kiwitaxi"
+  ],
   "/artikkelit/malaga-vai-alicante/": [
     "Tiqets",
     "Kiwitaxi",
@@ -846,6 +852,17 @@ export const events = {
   "/artikkelit/fuengirola-vai-torrevieja/|Kiwitaxi|eo_pair_torrevieja": ["kenttäkyyti","Torrevieja"],
   "/artikkelit/fuengirola-vai-torrevieja/|Tiqets|eo_a_fuengirolav_eo_fue": ["nähtävyys","Kumpi sopii lasten retkipäivään?"],
   "/artikkelit/fuengirola-vai-torrevieja/|Tiqets|eo_a_fuengirolav_aqua": ["nähtävyys","Kumpi sopii lasten retkipäivään?"],
+  "/artikkelit/fuengirola-vai-benidorm/|internal|stage-visit": ["vaihe","Vertailusivu näkyvissä"],
+  "/artikkelit/fuengirola-vai-benidorm/|internal|stage-pair-budget": ["vaihe","Budjettisiirtoa painettu"],
+  "/artikkelit/fuengirola-vai-benidorm/|internal|stage-calculator": ["vaihe","Laskuria muokattu"],
+  "/artikkelit/fuengirola-vai-benidorm/|Expedia|eo-fb-h-fuengirola": ["hotelli","Los Boliches vai keskusta?"],
+  "/artikkelit/fuengirola-vai-benidorm/|Interhome|eo-fb-e-fuengirola": ["loma-asunto","Los Boliches vai keskusta?"],
+  "/artikkelit/fuengirola-vai-benidorm/|Expedia|eo-fb-h-benidorm": ["hotelli","Levante vai Poniente?"],
+  "/artikkelit/fuengirola-vai-benidorm/|Interhome|eo-fb-e-benidorm": ["loma-asunto","Levante vai Poniente?"],
+  "/artikkelit/fuengirola-vai-benidorm/|Kiwi.com|eo_fb_agp": ["lento","Málagasta Fuengirolaan"],
+  "/artikkelit/fuengirola-vai-benidorm/|Kiwitaxi|eo_fb_fue": ["kenttäkyyti","Málagasta Fuengirolaan"],
+  "/artikkelit/fuengirola-vai-benidorm/|Kiwi.com|eo_fb_alc": ["lento","Alicantesta Benidormiin"],
+  "/artikkelit/fuengirola-vai-benidorm/|Kiwitaxi|eo_fb_ben": ["kenttäkyyti","Alicantesta Benidormiin"],
   "/artikkelit/malaga-vai-alicante/|Tiqets|eo_a_malagavaial_fort": ["nähtävyys","Kumman kaupungin linnoitus kiinnostaa?"],
   "/artikkelit/malaga-vai-alicante/|Tiqets|eo_a_malagavaial_castle": ["nähtävyys","Kumman kaupungin linnoitus kiinnostaa?"],
   "/artikkelit/malaga-vai-alicante/|Kiwitaxi|eo_agp": ["kenttäkyyti","Málaga myöhäisellä lennolla"],

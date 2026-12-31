@@ -1,7 +1,8 @@
+import {beachWeek,beachContent} from "./beach-week.mjs";
 import { hotelSearch } from "../public/assets/hotel-search.mjs";
 import { staySearch } from "../public/assets/stay-search.mjs";
 
-export const pairs=[
+export const pairs=[beachWeek,
   {
     slug:"benidorm-vai-torrevieja",name:"Benidorm vai Torrevieja?",mode:"cost",region:"Costa Blanca",
     title:"Benidorm vai Torrevieja? Rannat ja loman hinta",
@@ -72,9 +73,10 @@ export function coastPage(g,{photos,renderHead,renderHeader,renderImage,renderBr
   const route="/artikkelit/"+g.slug+"/";
   const ids=g.sides.map(s=>s[0]);
   const photo=photos.get(ids[0]);
+  const beach=g===beachWeek;
   const rail=g.mode==="rail";
   const breadcrumb=[["Etusivu","/"],["Oppaat","/artikkelit/"],[g.name,route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
-  return `${renderHead({photo,route,breadcrumb,title:g.title,description:g.description,mapStyles:'<link rel="stylesheet" href="/assets/coast-pairs.css"><script type="module" src="/assets/coast-pairs.mjs"></script>'})}
+  return `${renderHead({photo,route,breadcrumb,title:g.title,description:g.description,mapStyles:beach?'<link rel="stylesheet" href="/assets/coast-pairs.css"><link rel="stylesheet" href="/assets/beach-week.css"><script type="module" src="/assets/beach-week.mjs"></script>':'<link rel="stylesheet" href="/assets/coast-pairs.css"><script type="module" src="/assets/coast-pairs.mjs"></script>'})}
 <body>
   ${renderHeader("/artikkelit/")}
   <main id="sisalto" class="article-shell article-shell-wide decisions coast">
@@ -82,14 +84,14 @@ export function coastPage(g,{photos,renderHead,renderHeader,renderImage,renderBr
     <div class="month-top"><header class="decision-head">
       <p class="eyebrow">${g.region} · Kohdevertailu</p>
       <h1>${g.name}</h1><p class="lede">${g.lead}</p>
-      <nav class="guide-jumps" aria-label="Oppaan sisältö"><a href="#laskuri">${rail?"Suunnittele viikko":"Laske hintaero"}</a><a href="#alueet">Rannat ja majoitus</a><a href="#matkat">${rail?"Yksi vai kaksi hotellia?":"Kenttämatkat"}</a></nav>
+      <nav class="guide-jumps" aria-label="Oppaan sisältö">${beach?'<a href="#alueet">Rannat ja hotellit</a><a href="#laskuri">Laske viikon hinta</a><a href="#talvi">Talvisää</a><a href="#matkat">Kenttämatkat</a>':`<a href="#laskuri">${rail?"Suunnittele viikko":"Laske hintaero"}</a><a href="#alueet">Rannat ja majoitus</a><a href="#matkat">${rail?"Yksi vai kaksi hotellia?":"Kenttämatkat"}</a>`}</nav>
     </header>${renderImage(photo,{eager:true})}</div>
-    <section class="guide-block" id="laskuri">${rail?railTool():priceTool()}</section>
+    ${beach?beachContent(renderImage(photos.get("benidorm"))):`<section class="guide-block" id="laskuri">${rail?railTool():priceTool()}</section>
     <section class="guide-block" id="alueet"><h2>Missä kannattaa yöpyä?</h2>
       <p>Vertaa samoja päiviä ja peruutusehtoja. Haut avautuvat uuteen välilehteen, jossa valitset päivät ja matkustajat. Voimme saada varauksesta palkkion.</p>
       <div class="pair-cols">${g.sides.map(side).join("")}</div>
     </section>
-    <section class="guide-block" id="matkat">${detail(rail)}</section>
+    <section class="guide-block" id="matkat">${detail(rail)}</section>`}
     <nav class="season-next" aria-label="Jatka vertailua"><a href="/?kuukausi=5&amp;kohteet=${ids.join(",")}#comparison-results">Vertaa kohteiden säätä toukokuussa</a><a href="/budjetti/">Laske koko lomabudjetti</a><a href="/artikkelit/fuengirola-vai-torrevieja/">Fuengirola vai Torrevieja?</a></nav>
   </main>
   ${renderFooter()}

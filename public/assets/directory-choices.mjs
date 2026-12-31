@@ -3,6 +3,7 @@ import { hotelSearch } from "./hotel-search.mjs";
 import { staySearch } from "./stay-search.mjs";
 
 export const pairs = [
+  ["fuengirola","benidorm","/artikkelit/fuengirola-vai-benidorm/"],
   ["alicante","torrevieja","/alicante-vai-torrevieja/"],
   ["malaga","alicante","/artikkelit/malaga-vai-alicante/"],
   ["fuengirola","torrevieja","/artikkelit/fuengirola-vai-torrevieja/"],

@@ -123,7 +123,7 @@ if(winter){
   winter.addEventListener("auxclick",click);
 }
 // The page, not the selected destination, is the reporting unit.
-if (document.querySelector("#matkasuunnitelma, #wk-tool, #majoitushinta")) {
+if (document.querySelector("#matkasuunnitelma, #wk-tool, #majoitushinta, .fb-tool")) {
   const visit=()=>{
     if (document.visibilityState!=="visible" || navigator.doNotTrack==="1" || navigator.globalPrivacyControl) return;
     const canonical=document.querySelector('link[rel="canonical"]');
