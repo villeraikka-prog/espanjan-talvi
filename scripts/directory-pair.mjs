@@ -18,11 +18,11 @@ export function directoryPair(groups) {
   ];
   return `<section class="pair" id="kohdepari" aria-labelledby="pair-title" tabindex="-1">
     <h2 id="pair-title">Vertaa kahta lomakohdetta</h2>
-    <p>Missä merivesi on lämpimämpää? Kummassa pärjäät paremmin ilman autoa? Valitse matkakuukausi ja vertaa kohteita rinnakkain.</p>
+    <p>Valitse kaksi kohdetta ja kuukausi. Vertaa säätä, liikkumista ja majoitusalueita.</p>
     <div class="pair-form" hidden>
-      <label for="pair-first">Ensimmäinen kohde<select id="pair-first">${options(initial[0])}</select></label>
-      <label for="pair-second">Toinen kohde<select id="pair-second">${options(initial[1])}</select></label>
-      <label for="pair-month">Matkakuukausi<select id="pair-month">${months.map((m,i)=>`<option value="${i+1}"${i===4?" selected":""}>${m}</option>`).join("")}</select></label>
+      <label for="pair-first">Kohde 1<select id="pair-first">${options(initial[0])}</select></label>
+      <label for="pair-second">Kohde 2<select id="pair-second">${options(initial[1])}</select></label>
+      <label for="pair-month">Kuukausi<select id="pair-month">${months.map((m,i)=>`<option value="${i+1}"${i===4?" selected":""}>${m}</option>`).join("")}</select></label>
     </div>
     <div class="pair-columns">
       <div>
@@ -49,10 +49,10 @@ export function directoryPair(groups) {
     </div>
     <details id="pair-stays" hidden>
       <summary>Vertaa majoitusta molemmissa kohteissa</summary>
-      <p>Syötä molempiin hakuihin samat päivät ja matkustajat. Kirjaa loppuhinnat maksuineen budjettilaskuriin. Haut aukeavat uuteen välilehteen. Voimme saada varauksesta palkkion.</p>
+      <p>Hae samoille päiville ja samalle seurueelle. Lisää loppusiivous, verot ja muut maksut ennen kuin vertaat hintoja. Haut avautuvat uuteen välilehteen. Voimme saada varauksesta palkkion.</p>
       <div class="pair-searches"></div>
     </details>
-    <details class="pair-about"><summary>Seitsemän valmista kohdevertailua</summary>
+    <details class="pair-about"><summary>Valmiit kohdevertailut (${pairs.length})</summary>
       <ul>${pairs.map(([a,b,path])=>`<li><a href="${path}">${towns.get(a).name} vai ${towns.get(b).name}?</a></li>`).join("")}</ul>
     </details>
   </section>`;

@@ -50,11 +50,35 @@ export function setupRoom(update,money){
     el("apply").hidden=true;
     el("title").textContent=!q?"Majoitus":(city?city+" · ":"")+nights+(nights===1?" yö":" yötä")+" · "+units+(units===1?" huone":" huonetta");
     const target=main("target");
+    target.replaceChildren();
+    target.hidden=!city||limit===null;
+    main("place-title").textContent=target.hidden&&city?"Majoitus · "+city:"Majoitus";
+    if(!target.hidden){
+      if(!q||q.cap===null||q.cap===0){
+        target.textContent=city+" · "+(!q?"Tarkista kulut ja öiden määrä ennen hakua.":"Yöhintaan ei jää rahaa. Tarkista matkabudjetti ja muut kulut.");
+      }else{
+        const line=(tag,text)=>{
+          const item=document.createElement(tag);
+          item.textContent=text;
+          target.append(item);
+        };
+        line("span",city+" · "+(missing?"Alustava hintaraja":"Hintaraja")+" · "+nights+(nights===1?" yö":" yötä")+" · "+units+(units===1?" huone":" huonetta"));
+        line("strong",money(q.cap)+(units>1?" / huone / yö":" / yö"));
+        line("span","Majoitus maksuineen enintään "+money(q.available+values.fees)+".");
+        const stay=amount(main("stay").value);
+        if(stay!==null&&!missing){
+          const margin=q.available+values.fees-stay;
+          line("small",margin===0?"Laskurin majoitushinta osuu täsmälleen rajaan.":"Laskurin majoitushinta "+(margin>0?"alittaa":"ylittää")+" rajan "+money(Math.abs(margin))+".");
+        }
+        if(values.fees)line("small","Yöhintarajassa on huomioitu erilliset maksut ("+money(values.fees)+").");
+        if(values.reserve)line("small","Varalle jää "+money(values.reserve)+".");
+        if(missing)line("small","Täytä puuttuvat matkakulut tai merkitse niihin 0.");
+      }
+    }
     if(limit!==null&&(invalid||values.reserve||values.fees||units!==1)){
       const message=!q?"Tarkista majoitusbudjetin tiedot.":q.cap===null?"Budjetti ei riitä valituilla kuluilla.":
         (missing?"Alustava hintaraja":"Hintaraja")+" "+money(q.cap)+" / huone / yö. Majoitus lisämaksuineen enintään "+money(q.available+values.fees)+".";
-      target.textContent=(city?city+" · ":"")+message;
-      target.hidden=!city;
+
       main("ceiling").textContent=message;
       main("find").hidden=!q||q.cap===null||q.cap===0;
     }

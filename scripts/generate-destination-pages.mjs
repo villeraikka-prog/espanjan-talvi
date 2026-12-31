@@ -763,6 +763,14 @@ export function renderDestinationOutputs() {
   return outputs;
 }
 
+function renderCredits(){
+  const credits=getCatalog().flatMap(g=>g.destinations).map(d=>{
+    const {image}=DESTINATION_RECORDS.find(x=>x.id===d.id)??getSourceBackedProfileRecord(d);
+    return [d.id,[image.alt,image.credit]];
+  });
+  return "// Generated alongside trip-data.mjs\nexport const credits="+JSON.stringify(Object.fromEntries(credits),null,2)+";\n";
+}
+
 export function renderTripData() {
   const stations = getClimateStations();
   const records = getCatalog().flatMap(g => g.destinations).map(d => DESTINATION_RECORDS.find(x => x.id === d.id) ?? getSourceBackedProfileRecord(d));
@@ -791,6 +799,7 @@ function run() {
   const checkOnly = process.argv.includes("--check");
   const outputs = renderDestinationOutputs();
   outputs.set(path.join(publicRoot, "assets/trip-data.mjs"), renderTripData());
+  outputs.set(path.join(publicRoot,"assets/choice-credits.mjs"),renderCredits());
   for (const [filePath, html] of outputs) {
     if (checkOnly) {
       let current;

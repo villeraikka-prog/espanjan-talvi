@@ -114,6 +114,7 @@ def run(br):
     room('search').tap()
     assert p.url.endswith('#loma-majoitushaku')
     assert '35,00€' in val('target'),val('target')
+    assert all(v in val('target') for v in ['550,00€','2huonetta','60,00€','90,00€']),val('target')
     assert '35,00€' in val('ceiling')
     for key in ['room-quote','room-search']:
         assert stages.count('/budjetti/|internal|stage-'+key)==1,stages
@@ -146,6 +147,7 @@ def run(br):
     L('[data-quote=stay]').tap()
     fill('stay','690')
     assert '630,00€' in val('target') and '60,00€' in val('balance')
+    assert 'ylittäärajan60,00€' in val('target'),val('target')
     L('[data-holiday=reset]').tap()
     assert not L('#loma-target').is_visible()
     assert not errors,errors

@@ -1979,3 +1979,36 @@ main .guide-index ~ .article-layout {padding-top:1.3rem}
 .destination-profile-heading .travel-answer>div:hover{background:#ffffff0d}
 .destination-profile-heading .travel-answer>div:focus-within{outline-color:#ffdc9b}
 .travel-answer dd{text-wrap:pretty}
+
+/* Keep the current chapter visible in long guides. */
+main .guide-index summary span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main .guide-index details>summary::before,main .guide-index details>summary::after{flex-shrink:0}
+main .guide-index nav a[aria-current=location]{background:#e2f1e9;color:#0b453e;box-shadow:inset 4px 0 #147266;font-weight:700}
+main .guide-index nav{overscroll-behavior:contain}
+@media(min-width:951px) and (min-height:680px){
+ main:has(> .guide-index):not(:has(.result-hop,#wk-quick,.guide-rail))>.guide-index{position:sticky;top:.4rem}
+ main:has(> .guide-index) :is(section[id],h2[id],h3[id]){scroll-margin-top:5rem}
+}
+@media(max-width:480px){
+ main .guide-index details>summary{gap:.65rem;font-size:.92rem}
+ main .guide-index>a{white-space:nowrap}
+}
+main .choice-photo{position:relative;display:block;margin:0 0 .7rem;width:100%;max-width:none;overflow:visible;background:transparent;border:0;padding:0;box-shadow:none}
+main .choice-photo img{display:block;width:100%;height:auto;aspect-ratio:20/9;object-fit:cover;border-radius:.85rem}
+main .choice-photo figcaption{display:block;position:static;margin:0;padding:0;background:none}
+main .choice-photo details{position:static;margin:0;padding:0;border:0;background:none}
+main .choice-photo summary{position:absolute;top:.35rem;right:.35rem;display:flex;align-items:center;min-height:36px;border-radius:1rem;background:#0d3737eb;color:white;font:600 .8rem/1.2 system-ui;cursor:pointer;padding:.4rem .65rem}
+main .choice-photo summary:before{content:"+ ";margin-right:.25rem}
+main .choice-photo details[open] summary:before{content:"− "}
+main .choice-photo details p{font-size:.875rem;line-height:1.55;overflow-wrap:anywhere;margin:.55rem 0;color:#31514b}
+main .choice-photo details a{display:inline;min-height:auto;color:#10534f;text-decoration:underline}
+main .choice-photo :focus-visible{outline:3px solid #d88a26;outline-offset:3px}
+@media(pointer:coarse){main .choice-photo summary{min-height:44px}}
+@media screen{
+ body main :is(#loma-app .loma-result,#majoitusraja .room-result,.night-result,.jd-sum,.fb-sum){
+   background:linear-gradient(145deg,#144e49,#0b3836);border-radius:1rem;color:#fff;font-variant-numeric:tabular-nums
+ }
+ body main :is(#loma-total,#room-rate,#day-amount,#night-amount,#jd-totals strong,#fb-totals strong){
+   color:#ffe0a2;font-family:Georgia,serif;font-weight:500;line-height:1.25;letter-spacing:0;font-variant-numeric:tabular-nums
+ }
+}

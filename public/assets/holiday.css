@@ -178,3 +178,31 @@
 #room-search{display:flex;align-items:center;min-height:46px;font-weight:650;margin-top:.35rem}
 @media(max-width:850px){.room-layout{grid-template-columns:1fr}}
 @media(max-width:560px){.room-fields{grid-template-columns:1fr;gap:.8rem}}
+
+#matkahaut .loma-search-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+#matkahaut .loma-search-grid .loma-links{margin-top:.25rem}
+#matkahaut #loma-majoitushaku>h4{margin-bottom:.75rem}
+#matkahaut #loma-target:not([hidden]){display:grid;gap:.32rem;background:linear-gradient(145deg,#144e49,#0b3836);color:#fff;padding:1rem;border-radius:.95rem;font-size:.96rem;font-weight:500;line-height:1.45;font-variant-numeric:tabular-nums}
+#matkahaut #loma-target strong{color:#ffe0a2;font:500 clamp(1.42rem,3vw,1.8rem)/1.2 Georgia,serif}
+#matkahaut #loma-target small{font-size:.89rem;line-height:1.4;color:#edf7ef}
+#matkahaut #loma-offers a[rel~=sponsored]{display:grid;gap:.2rem;border:1px solid #dbbf90;border-radius:.8rem;padding:.8rem 1rem;text-decoration:none}
+#matkahaut #loma-offers strong{font:650 1.02rem/1.4 system-ui;text-decoration:underline;text-underline-offset:.2em}
+#matkahaut #loma-offers small{font:500 .84rem/1.4 system-ui;color:#664b24}
+#matkahaut #loma-offers a:hover{background:#ffedc9}
+#loma-app .loma-options{margin:.65rem 0;padding:0;border:0;background:none}
+#loma-app .loma-options summary{padding:.75rem 0;font-weight:650;cursor:pointer;min-height:44px}
+#loma-app .loma-options .loma-jumps{margin:0}
+@media(max-width:560px){
+ .page-heading:has(.loma-nav) .loma-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin-bottom:.3rem}
+ .page-heading .loma-nav a{font-size:.94rem;padding:.6rem .25rem;display:grid;align-items:center}
+ .page-heading .loma-nav a:first-child{grid-column:1/-1}
+ .page-heading .loma-nav a[hidden]{display:none}
+ .page-heading .loma-nav:has(#loma-saved-link:not([hidden])) a:first-child{grid-column:auto}
+ #loma-app .loma-entry .loma-main{gap:.65rem}
+ #loma-app .stay-nights{margin:.75rem 0}
+ #loma-app .stay-nights p{font-size:.9rem}
+}
+
+#lomabudjetti #loma-place .choice-photo details{border:0;padding:0;margin:0}
+#lomabudjetti #loma-place .choice-photo summary{padding:.35rem .7rem;width:auto;line-height:1.3}
+#lomabudjetti #loma-place .choice-photo summary:after{content:none}

@@ -274,7 +274,41 @@ for (const [formId, resultId, label] of [
 for (const index of document.querySelectorAll(".guide-index")) {
   const panel = index.querySelector("details");
   const button = panel.querySelector("summary");
+  const entries=[...panel.querySelectorAll('a[href^="#"]')].map(link=>({
+    link,target:document.getElementById(link.hash.slice(1))
+  })).filter(item=>item.target);
+  const title=button.textContent.trim();
+  const label=document.createElement("span");
+  label.textContent=title;
+  button.replaceChildren(label);
+  button.setAttribute("aria-label",title);
+  let frame=0,active=null;
+  function showSection(){
+    frame=0;
+    let next=null,top=-Infinity;
+    for(const entry of entries){
+      if(!entry.target.getClientRects().length)continue;
+      const y=entry.target.getBoundingClientRect().top;
+      if(y<=Math.min(150,innerHeight*.28)&&y>=top){next=entry;top=y}
+    }
+    if(next===active)return;
+    active?.link.removeAttribute("aria-current");
+    active=next;
+    active?.link.setAttribute("aria-current","location");
+    label.textContent=active?.link.textContent.trim()||title;
+    button.setAttribute("aria-label",active?title+" · "+label.textContent:title);
+  }
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(showSection)};
+  window.addEventListener("scroll",schedule,{passive:true});
+  window.addEventListener("resize",schedule);
+  window.addEventListener("pageshow",schedule);
+  document.addEventListener("toggle",schedule,true);
+  showSection();
   panel.addEventListener("toggle", () => {
+    if(panel.open){
+      const nav=panel.querySelector("nav");
+      nav.scrollTop=active?Math.max(0,active.link.offsetTop-nav.clientHeight/2):0;
+    }
     if (panel.open && panel.querySelector("nav").getBoundingClientRect().bottom > innerHeight) {
       index.scrollIntoView({block:"start",behavior:"instant"});
     }

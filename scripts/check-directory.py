@@ -108,7 +108,7 @@ def test(br,base,width,js=True):
               eq(cells[3].textContent,row[3]+' mm');
               eq(new URL($('#pair-weather').href).searchParams.get('kuukausi'),String(m));
             }
-            eq($('.pair-info a').pathname,'/kohteet/'+t.id+'/');
+            eq($('.pair-info > a').pathname,'/kohteet/'+t.id+'/');
             for(const a of document.querySelectorAll('.pair-searches>div:first-child a')){
               eq(a.rel,'sponsored');eq(a.target,'_blank');eq(a.referrerPolicy,'no-referrer');
               eq(a.textContent.includes('Mainoslinkki'),true);ads.add(a.href);

@@ -1,3 +1,4 @@
+import {showPlace} from "./choice-photo.mjs";
 import { trips } from "./trip-data.mjs";
 import { trip, compareLink } from "./trip-state.mjs";
 import { pairs, cityOffers, linkForBudget } from "./directory-choices.mjs";
@@ -18,6 +19,7 @@ function update() {
   const ids=[first.value,second.value];
   const m=Number(month.value);
   const names=ids.map(id=>cities.get(id).name);
+  root.querySelector(".pair-form").classList.toggle("wide-names",names.some(name=>name.length>12));
   const detail=pairs.find(([a,b])=>ids.includes(a)&&ids.includes(b));
   const links=stays.querySelector(".pair-searches");
   // Only render ads for the actual pair. Switching months does not restart view timers.
@@ -25,7 +27,10 @@ function update() {
     links.replaceChildren();
     for(const id of ids){
       const group=document.createElement("div");
+      const title=document.createElement("h3");
+      title.textContent=cities.get(id).name;
       group.innerHTML=cityOffers(id);
+      group.prepend(title);
       links.append(group);
     }
     links.dataset.for=ids.join(",");
@@ -40,10 +45,11 @@ function update() {
     const values=[degrees(day),degrees(night),offCoast.has(id)?"—":degrees(sea),rain+" mm",
       ...["walkability","public-transport"].map(k=>String(t.scores[k]).replace(".",",")+" / 5")];
     root.querySelectorAll("tbody tr").forEach((row,j)=>row.cells[i+1].textContent=values[j]);
+    showPlace(panel,t);
     panel.querySelector("h3").textContent=t.name;
-    panel.querySelector("p").textContent=t.good;
-    panel.querySelector("a").href=profile+"?kuukausi="+m+"#majoitusalueet";
-    panel.querySelector("a").setAttribute("aria-label",t.name+" – katso majoitusalueet");
+    panel.querySelector(":scope > p").textContent=t.good;
+    panel.querySelector(":scope > a").href=profile+"?kuukausi="+m+"#majoitusalueet";
+    panel.querySelector(":scope > a").setAttribute("aria-label",t.name+" – katso majoitusalueet");
     const source=el("pair-sources").children[i];
     source.href=profile+"#"+id+"-sources-title";
     source.textContent=t.name+" · "+t.station+" ("+t.period+")";

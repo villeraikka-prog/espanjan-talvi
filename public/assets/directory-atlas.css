@@ -164,3 +164,25 @@
  .atlas-regions article {padding:.9rem}
  .atlas-compare select {margin:.4rem 0}
 }
+
+#kohdepari .pair-info{min-width:0}
+#kohdepari .pair-info h3{margin:.15rem 0 .35rem}
+#kohdepari .pair-searches h3{font:500 1.35rem/1.3 Georgia,serif;margin:0 0 .55rem}
+#kohdepari .pair-searches>div{min-width:0}
+#kohdepari .pair-searches a{min-height:46px;overflow-wrap:anywhere}
+#kohdepari .pair-searches a:hover{background:#fff5da;border-color:#ad7233}
+#kohdepari .pair-tips .choice-photo img{max-height:12rem}
+@media(max-width:600px){
+ #kohdepari .pair-form:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:.7rem;gap:.6rem}
+ #kohdepari .pair-form label{grid-template-columns:minmax(0,1fr);font-size:.9rem;gap:.22rem}
+ #kohdepari .pair-form label:last-child{grid-column:1/-1;grid-template-columns:1fr 1.5fr;align-items:center}
+ #kohdepari .pair-form select{min-width:0;width:100%;font-size:1rem;min-height:46px;padding-inline:.35rem}
+ #kohdepari .pair-columns{margin-top:.75rem}
+ #kohdepari .pair-info+.pair-info{margin-top:1.1rem;padding-top:1.1rem}
+}
+@media(max-width:365px){#kohdepari .pair-form:not([hidden]){grid-template-columns:minmax(0,1fr)}}
+
+@media(max-width:600px){
+ #kohdepari .pair-form.wide-names:not([hidden]){grid-template-columns:1fr}
+ #kohdepari .pair-form.wide-names label{grid-template-columns:minmax(0,1fr)}
+}

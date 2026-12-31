@@ -1,3 +1,4 @@
+import {showPlace} from "./choice-photo.mjs";
 import {setupQuotes} from "./holiday-quotes.mjs";
 import {receivePair,asEuros} from "./pair-transfer.mjs";
 import {setupRoom} from "./room-budget.mjs";
@@ -58,7 +59,9 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
     const links=el("offers");
     links.replaceChildren();
     showPrices(el("prices"),id,false);
-    const name=trips.find(d=>d.id===id)?.name;
+    const place=trips.find(d=>d.id===id);
+    const name=place?.name;
+    showPlace(el("place"),place);
     const roomSearch=document.getElementById("room-search");
     roomSearch.href=name?"#loma-majoitushaku":"#loma-city";
     roomSearch.textContent=name?name+" · Katso majoitusvaihtoehdot ↓":"Valitse lomakohde majoitushakua varten ↑";
@@ -84,17 +87,22 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
     el("guide").href="/kohteet/"+id+"/"+(["malaga","alicante","cartagena"].includes(id)?"#paivaohjelma":"");
     el("guide").textContent=name+" · Nähtävyydet ja retket ↗";
     el("visit-hint").textContent=id==="alicante"?"Linnaan pääsee maksutta. Opastus ja hissi ovat erillisiä kuluja.":"Tarkista aukiolo ja lasten alennukset ennen ostoa.";
-    function link(url,text,ad=false){
+    function link(url,text,partner){
       const a=document.createElement("a");
       a.href=url;
-      a.textContent=text+" ↗";
+      if(partner){
+        const label=document.createElement("strong"),brand=document.createElement("small");
+        label.textContent=text+" ↗";
+        brand.textContent="Mainoslinkki · "+partner;
+        a.append(label,brand);
+      }else a.textContent=text+" ↗";
       a.target="_blank";
-      a.rel=ad?"sponsored noopener noreferrer":"noopener";
+      a.rel=partner?"sponsored noopener noreferrer":"noopener";
       links.append(a);
     }
     link("/kohteet/"+id+"/#majoitusalueet","Vertaa majoitusalueita");
     for(const {partner,href,label} of budgetOffers(id,"lomamajoitus")) {
-      link(href,"Mainoslinkki · "+partner+" · "+label,true);
+      link(href,label,partner);
     }
   }
   searches.hidden=false;
@@ -123,14 +131,14 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
     const show=limit!==null && other!==null;
     el("cap").hidden=!show;
     const available=limit-other;
-    el("target").hidden=el("find").hidden=!show||available<=0;
+    el("find").hidden=!show||available<=0||nights===0;
     if(!show)return;
     const price=available<0?"Muut kulut ylittävät budjetin "+money(-available)+"."
       :"Enintään "+money(available)+" yhteensä"+(nights>0?" · "+money(Math.floor(available/nights))+" / yö ("+nights+" "+(nights===1?"yö":"yötä")+")":"");
     const note=missing?" Alustava arvio. Täytä vielä muut kulut tai merkitse niihin 0.":"";
     el("ceiling").textContent=price+note;
     const name=city.selectedOptions[0]?.textContent;
-    el("target").textContent=name+" · "+price+note;
+
     el("find").href=city.value?"#loma-majoitushaku":"#loma-city";
     el("find").textContent=city.value?name+" · Katso majoitusvaihtoehdot ↓":"Valitse kohde loma-majoitushakua varten ↑";
   }
