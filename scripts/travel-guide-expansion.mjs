@@ -23,7 +23,7 @@ export const costaBlancaArticles = [
       id: "mika-kohde",
       heading: "Valitse tukikohta loman mukaan",
       html: `<ul>
-          <li><a href="/artikkelit/alicante-ilman-autoa/">Alicante ilman autoa.</a> Keskustasta voit kävellä Postiguetin rannalle ja suunnata Lucerosilta päiväretkelle.</li>
+          <li><a href="/artikkelit/alicante-ilman-autoa/">Alicante ilman autoa.</a> Keskustasta voit kävellä Postiguetin rannalle ja suunnata Lucerosilta päiväretkelle. <a href="/kohteet/alicante/#tekemista">Katso 3, 5 ja 7 päivän ohjelmat.</a></li>
           <li><a href="/artikkelit/torrevieja-majoitusalueet/">Torreviejan majoitusalueet.</a> Valitse keskustan palvelut, Los Locosin rantakorttelit tai La Matan pitkä ranta.</li>
           <li><a href="/kohteet/guardamar-del-segura/">Guardamar del Segura.</a> Valitse <a href="/kohteet/guardamar-del-segura/#dyynit">kävelyreitti dyyneille, satamaan tai luonnonrannalle</a>. <a href="#kartta-guardamar-del-segura">Guardamarin kartta</a></li>
           <li><a href="/kohteet/benidorm/">Benidorm.</a> <a href="/kohteet/benidorm/#majoitusalueet">Vertaa Levanten ja Ponienten rantoja</a> ja valitse, kummalla puolella vanhaakaupunkia haluat yöpyä. <a href="#kartta-benidorm">Benidormin kartta</a></li>
@@ -100,7 +100,7 @@ export const costaBlancaArticles = [
         id: "ennen-varausta",
         heading: "Tarkista majapaikalta kaksi oikeaa matkaa",
         html: `<p>Katso kartalta reitti lentoasemabussilta majoitukseen ja reitti majoituksesta rannalle tai asemalle, jota käyttäisit päivittäin. Tarkista tienylitykset, portaat ja paluuvuoro valitsemallesi päivälle. Keskustassa lyhyestäkin linnareitistä voi tulla työläs helteellä tai rattaiden kanssa.</p>
-        <p><a href="/kohteet/alicante/">Alicanten kohdeprofiili ja kuukausiluvut</a> · <a href="/artikkelit/costa-blanca/">Costa Blancan muut tukikohdat</a> · <a href="/artikkelit/torrevieja-majoitusalueet/">Torreviejan majoitusalueet ilman autoa</a></p>`,
+        <p><a href="/kohteet/alicante/#tekemista">Alicante 3, 5 tai 7 päivässä</a> · <a href="/artikkelit/costa-blanca/">Costa Blancan muut tukikohdat</a> · <a href="/artikkelit/torrevieja-majoitusalueet/">Torreviejan majoitusalueet ilman autoa</a></p>`,
       },
     ],
   },

@@ -82,6 +82,11 @@ function calculate(){
   if(example)line("small","Mukana on esimerkkihintoja.");
   names.forEach((name,i)=>line("span",name+" "+euros(totals[i])));
   line("strong",diff?names[winner]+" on "+euros(diff)+" halvempi.":"Molemmat maksavat yhtä paljon.");
+  const extras=feesA+rideA-feesB-rideB;
+  if(extras){
+    const limit=Math.floor(Math.abs(extras)/nights);
+    line("span",names[Number(extras>0)]+" säästää lisämaksuissa ja kyydeissä "+euros(Math.abs(extras))+". Huone saa maksaa enintään "+euros(limit)+" enemmän yöltä, jotta kokonaiskulut eivät ylitä toista tarjousta.");
+  }
   if(diff&&nights>1)line("span","Ero yöltä on "+(diff/nights<0.5?"alle sentin":euros(Math.round(diff/nights)))+".");
   if((a-b)*(totals[0]-totals[1])<0)line("span","Lisämaksut ja kyydit kääntävät hintajärjestyksen.");
 }
@@ -105,6 +110,35 @@ function openBill(){
     bill.scrollIntoView({block:"start",behavior:"instant"});
   }
 }
-document.querySelectorAll('a[href="#aluehinta"]').forEach(a=>a.addEventListener("click",()=>bill.open=true));
+document.querySelectorAll('a[href="#aluehinta"]:not(#alc-duration)').forEach(a=>a.addEventListener("click",()=>bill.open=true));
 window.addEventListener("hashchange",openBill);
 openBill();
+
+const plans=get("length");
+const duration=get("duration");
+const advice={
+  3:"Valitse Postiguet, jos haluat ehtiä uimaan myös lähtöaamuna. Puerta del Marin tuntumasta pääset kävellen vanhaankaupunkiin ja C6-bussilla kentälle.",
+  5:"Keskustasta pääset sekä San Juaniin että Villajoyosaan ilman vaihtoa. Jos yövyt San Juanissa, tarkista myös yhteys L1-linjalle ennen retkeä.",
+  7:get("base").textContent
+};
+let lengthDays=7;
+function showDays(n){
+  lengthDays=n;
+  for(const b of plans.children)b.setAttribute("aria-pressed",String(Number(b.dataset.length)===n));
+  const rows=document.querySelectorAll(".alc-week li");
+  rows.forEach((row,i)=>row.hidden=i>=n-1&&i<rows.length-1);
+  get("base").textContent=advice[n];
+  duration.textContent="Vertaa majoituksia · "+(n-1)+" yötä";
+}
+for(const button of plans.children)button.onclick=()=>showDays(Number(button.dataset.length));
+plans.hidden=false;
+showDays(7);
+duration.addEventListener("click",event=>{
+  const nights=get("nights");
+  if(nights.value!==String(lengthDays-1)){
+    if((inputs.some(f=>f.value.trim())||nights.value!=="5")&&!confirm("Vaihda vertailuun "+(lengthDays-1)+" yötä? Hinnat säilyvät. Tarkista kyydit ja lisämaksut uudelle kestolle.")){event.preventDefault();return;}
+    nights.value=String(lengthDays-1);
+    calculate();
+  }
+  bill.open=true;
+});

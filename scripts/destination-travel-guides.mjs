@@ -4,7 +4,7 @@ export const travelGuideSourcesCheckedOn = "28.11.2026";
 export const destinationTravelGuides = new Map(Object.entries({
   alicante: {
     title: "Alicante – nähtävyydet, rannat ja majoitus kartalla | Espanjaopas",
-    description: "Missä Alicantessa kannattaa yöpyä? Vertaa keskustaa, Postiguetia ja Playa de San Juania kartalla, laske majoituksen hinta ja valitse 2, 4 tai 7 tunnin kävelyreitti.",
+    description: "Mitä tehdä Alicantessa 3, 5 tai 7 päivässä? Vertaa majoitusalueita kartalla, laske matkojen hinta ja suunnittele rantapäivät ja retket Costa Blancalla ilman autoa.",
     introduction: "Alicantessa voit kävellä vanhastakaupungista uimaan Postiguetille ja nousta saman aamun aikana Santa Bárbaran linnaan. Jos haluat herätä pitkän hiekkarannan vierestä, valitse Playa de San Juan ja käy keskustassa ratikalla.",
     areas: [], // See alicante-areas.mjs for the illustrated guide.
     areaSources: [

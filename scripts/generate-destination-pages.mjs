@@ -25,6 +25,7 @@ import { laManga } from "./la-manga.mjs";
 import { marinaGuides } from "./marina-alta.mjs";
 import { guardamar } from "./guardamar.mjs";
 import { alicanteDay } from "./alicante-day.mjs";
+import { itinerary } from "./alicante-week.mjs";
 import { areaGuide, areaBill } from "./alicante-areas.mjs";
 import { cartagenaDay } from "./cartagena-day.mjs";
 import { winterBaseGuide, winterBaseProfiles } from "./costa-almeria-map.mjs";
@@ -609,9 +610,9 @@ function renderTravelGuide(record, guide) {
         ${cityRoutes(record.id)}
       </section>
       <section class="destination-profile-section" aria-labelledby="tekemista">
-        <div class="section-heading"><h2 id="tekemista">${record.id === "fuengirola" ? "Fuengirolan nähtävyydet ja päiväretket" : "Mitä tehdä 2–3 päivässä?"}</h2></div>
-        <ul class="numbered-list">${days}</ul>${record.id === "fuengirola" ? `<p><a href="https://siu.ctmam.ctan.es/es/movil/horarios_lineas_tabla.php?linea=10">M-122-bussin aikataulu Mijas Puebloon</a> · <a href="/kohteet/malaga/">Málagan nähtävyydet</a></p><p>Jos tulet keväällä, katso <a href="/artikkelit/espanja-huhtikuussa/#lomaviikko">huhtikuun viikko-ohjelma Fuengirolaan</a>. Siinä rantapäivien lomaan mahtuu kaksi junaretkeä Málagaan.</p>` : ""}${record.id === "alicante" ? `
-        <p><a href="#paivaohjelma">Valitse kävelyreitti ja laske päivän hinta</a> · <a href="/artikkelit/alicante-ilman-autoa/#kaksi-paivaa">Suunnittele retket ilman autoa</a> · <a href="https://www.tramalacant.es/ca/consulta-horaris-i-planificador/">Hae TRAMin paluuvuoro</a></p><p>Pääsiäisviikolla <a href="/artikkelit/paasiainen-espanjassa/#alicante">Santa Cruzin kulkue</a> täyttää kapeat kujat. Jos liikut lastenrattaiden kanssa, käy korttelissa jo aamulla.</p>` : ""}
+        <div class="section-heading"><h2 id="tekemista">${record.id === "fuengirola" ? "Fuengirolan nähtävyydet ja päiväretket" : record.id==="alicante" ? "Alicante 3, 5 tai 7 päivässä ilman autoa" : "Mitä tehdä 2–3 päivässä?"}</h2></div>
+        ${record.id==="alicante"?itinerary:`<ul class="numbered-list">${days}</ul>`}${record.id === "fuengirola" ? `<p><a href="https://siu.ctmam.ctan.es/es/movil/horarios_lineas_tabla.php?linea=10">M-122-bussin aikataulu Mijas Puebloon</a> · <a href="/kohteet/malaga/">Málagan nähtävyydet</a></p><p>Jos tulet keväällä, katso <a href="/artikkelit/espanja-huhtikuussa/#lomaviikko">huhtikuun viikko-ohjelma Fuengirolaan</a>. Siinä rantapäivien lomaan mahtuu kaksi junaretkeä Málagaan.</p>` : ""}${record.id === "alicante" ? `
+        <p>Pääsiäisviikolla <a href="/artikkelit/paasiainen-espanjassa/#alicante">Santa Cruzin kulkue</a> täyttää kapeat kujat. Jos liikut lastenrattaiden kanssa, käy korttelissa jo aamulla.</p>` : ""}
         <p class="small-note">${renderTravelSources(guide.daySources)}</p>${record.id === "malaga" ? `
         <p><a href="#linnoitukset">Vertaa Alcazaban ja Gibralfaron lippuja ja kävelyreittejä</a>.</p>
         ${picassoTickets}` : ""}${record.id === "valencia" ? vlc_ocean : record.id === "fuengirola" ? fue_bioparc : ""}

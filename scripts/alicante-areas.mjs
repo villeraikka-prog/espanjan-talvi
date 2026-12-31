@@ -56,7 +56,8 @@ export const areaBill=`
   <summary>Kannattaako rannasta maksaa enemmän?</summary>
   <p>Jos Postiguetilla huone maksaa 12 € enemmän yöltä kuin keskustassa, viiden yön lisähinta on 60 €. Jos säästät samalla 40 € matkoissa, maksat rannasta lopulta 4 € lisää yöltä.</p>
   <div hidden id="alc-quote">
-    <p>Vertaa kahta tarjousta samalle seurueelle ja samoille päiville. Lisää siivous ja muut pakolliset maksut vain, jos ne puuttuvat majoitushinnasta. Arvioi kyydit koko lomalta, myös lentoasemalta ja takaisin. Tyhjä lisäkulu on 0 €.</p>
+    <p>Vertaa kahta tarjousta samalle seurueelle ja samoille päiville. Lisää siivous ja muut pakolliset maksut vain, jos ne puuttuvat majoitushinnasta. Laske kyyteihin kenttämatkat ja kaikki retket koko seurueelta. Tyhjä lisäkulu on 0 €.</p>
+    <p>Jos käyt San Juanista kolmesti keskustassa kahdestaan, tarvitsette 3 × 2 suuntaa × 2 henkeä eli 12 kertalippua. Vertaa hintaa sarjalippuun. <a href="#tekemista">Valitse ensin matkaohjelma</a>.</p>
     <div class="alc-bar"><label for="alc-nights">Öitä <input id="alc-nights" inputmode="numeric" value="5" autocomplete="off"></label>
     <button type="button" id="alc-example">Kokeile esimerkkiä</button><button type="button" id="alc-reset">Tyhjennä</button></div>
     <div class="alc-offers">${["A","B"].map((letter,i)=>`<fieldset><legend>Majoitus ${letter}</legend>
@@ -64,6 +65,7 @@ export const areaBill=`
       ${["Hinta / yö","Lisämaksut yhteensä","Kyydit yhteensä"].map((label,j)=>`<label for="alc-${letter}-${j}">${label} (€)<input id="alc-${letter}-${j}" inputmode="decimal" autocomplete="off" placeholder="${j?"0":"€"}"></label>`).join("")}
     </fieldset>`).join("")}</div>
     <div role="status" aria-atomic="true" id="alc-answer"></div>
+    <p><a href="#aluehaut">Tarkista majoitusten hinnat omille päivillesi</a> · <a href="/budjetti/?kohde=alicante#lomabudjetti">Lisää lennot ja ruoka lomabudjettiin</a></p>
   </div>
   <p><a href="/artikkelit/hotelli-vai-loma-asunto-espanjassa/#laskuri">Milloin asunto tulee hotellia halvemmaksi?</a> · <a href="/budjetti/?kohde=alicante#pakettimatka">Vertaa pakettimatkan hintaa</a> · <a href="/budjetti/#lomakori">Mitä viikko Alicantessa maksaa?</a></p>
 </details>`;
