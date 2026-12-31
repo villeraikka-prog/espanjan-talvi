@@ -43,6 +43,13 @@ if "--legacy" in sys.argv:
         response=requests.get("https://espanjan-talvi.netlify.app"+path,timeout=25,allow_redirects=False)
         assert response.status_code in (301,308) and response.headers.get("Location")==base+path,(path,response.status_code,response.headers.get("Location"))
 
+if live:
+    for old,new in [
+        ("/artikkelit/milloin-espanjaan/?kohde=aguilas","/artikkelit/milloin-espanjaan/#saakalenteri?kohde=aguilas"),
+        ("/meriveden-lampotila-espanjassa/?kuukausi=1","/meriveden-lampotila-espanjassa/#haku-1")
+    ]:
+        response=requests.get(base+old,timeout=25,allow_redirects=False)
+        assert response.status_code==301 and response.headers.get("Location")==base+new,old
 xml=read("/sitemap.xml")
 assert xml==read("/sitemap-google.xml")
 assert "Sitemap: "+base+"/sitemap.xml" in read("/robots.txt").decode()
@@ -74,6 +81,17 @@ for target in ["/lomaviikon-saa/"]+["/artikkelit/"+slug+"/" for slug in guides]:
     assert depth.get(target)==1,("missing homepage link",target)
     assert "/artikkelit/" in parents[target],("missing directory link",target)
     assert len(parents[target]-{"/","/artikkelit/"})>=3,("few contextual sources",target,parents[target])
+# Links must be crawlable in the rendered HTML, including on mobile without scripts.
+for slug, targets in {
+    "espanja-tammikuussa":["malaga-vai-fuengirola","malagan-lentokentalta-marbellaan"],
+    "espanja-helmikuussa":["fuengirola-vai-benidorm","alicanten-lentokentalta-benidormiin"],
+    "espanja-maaliskuussa":["altea","villajoyosa"],
+    "espanja-toukokuussa":["benidorm-vai-torrevieja","javea-vai-denia"],
+    "fuengirola-vai-torrevieja":["autonvuokraus-espanjassa","costa-calida-ilman-autoa"],
+    "malagan-lentokentalta-fuengirolaan":["hotelli-vai-loma-asunto-espanjassa","fuengirola-vai-benidorm"]
+}.items():
+    for target in targets:
+        assert "/artikkelit/"+slug+"/" in parents["/artikkelit/"+target+"/"],(slug,target)
 # Keep planning routes in the article text even if navigation changes.
 for slug, sources in {
     "paasiainen-espanjassa": ["/kohteet/alicante/", "/kohteet/murcia/"],

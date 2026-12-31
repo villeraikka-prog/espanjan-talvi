@@ -15,6 +15,7 @@ import { wishes, seasonDescriptions } from "./month-wishes.mjs";
 import { renderMonthWindow } from "./month-window.mjs";
 import {autumnPage} from "./autumn.mjs";
 import {weekPage} from "./week-weather.mjs";
+import {guideRoutes} from "./guide-routes.mjs";
 import { pairs as coastPairs, coastPage } from "./coast-pairs.mjs";
 import { easterPage, easterSlug } from "./easter-guide.mjs";
 import { stayPage, staySlug } from "./stay-guide.mjs";
@@ -707,7 +708,7 @@ export function renderOrganicGuideOutputs() {
     [path.join(publicRoot, "alicante-vai-torrevieja", "index.html"), renderAlicanteTorreviejaGuide(photoById.get("alicante"))],
     [path.join(publicRoot, articleDirectoryRoute, "index.html"), renderArticleDirectory(guidePhoto(articleDirectoryRoute))],
     ...travelArticles.map((article) => [path.join(publicRoot, articleDirectoryRoute, article.slug, "index.html"), renderTravelArticle(article, destinationsById, stations, guidePhoto(articleDirectoryRoute + article.slug + "/", photoById.get(articleDestination.get(article.slug) || "valencia")))]),
-  ].map(([file,html])=>[file,editorial(html)]));
+  ].map(([file,html])=>[file,guideRoutes(editorial(html))]));
 }
 
 function run() {

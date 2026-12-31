@@ -1,0 +1,10 @@
+.route-options{container-type:inline-size;margin:1.55rem 0;color:#163f39}
+main .route-options h2{margin:0 0 .75rem;font:500 clamp(1.38rem,2.4vw,1.8rem)/1.2 Georgia,serif;text-wrap:balance;color:#143f3c}
+.route-options>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+main .route-options a{display:block;position:relative;padding:1rem 2.45rem 1rem 1rem;border-radius:.9rem;border:1px solid #c0d7cd;background:#edf5f1;color:#104e48;text-decoration:none;overflow-wrap:anywhere}
+main .route-options a::after{content:"→";position:absolute;top:.82rem;right:.9rem;font:600 1.3rem system-ui;color:#91502a}
+main .route-options strong{display:block;font:680 1.03rem/1.35 system-ui}
+main .route-options span{display:block;margin-top:.32rem;color:#334e47;font:400 .97rem/1.5 system-ui}
+main .route-options a:is(:hover,:focus-visible){background:#fff5df;border-color:#a87938}
+main .route-options a:focus-visible{outline:3px solid #a55120;outline-offset:3px}
+@container(max-width:620px){.route-options>div{grid-template-columns:minmax(0,1fr);gap:.55rem}main .route-options a{padding:.85rem 2.1rem .85rem .85rem}}
