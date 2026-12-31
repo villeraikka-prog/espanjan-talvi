@@ -1,3 +1,4 @@
+import {setupRoom} from "./room-budget.mjs";
 import { mountFares } from "./fares.mjs";
 import { receiveQuote } from "./ski-quote.mjs";
 import { weekExample } from "./week-examples.mjs";
@@ -28,6 +29,7 @@ if (typeof document!=="undefined") {
   const el=id=>document.getElementById("loma-"+id);
   const inputs=Object.keys(examples.pair).map(el);
   const money=n=>(n/100).toLocaleString("fi-FI",{style:"currency",currency:"EUR"});
+  const room=setupRoom(update,money);
   const city=el("city");
   const dest=new URLSearchParams(location.search).get("kohde")||readJourney()?.city;
   const alternate=el("alt");
@@ -49,6 +51,9 @@ if (typeof document!=="undefined") {
     links.replaceChildren();
     showPrices(el("prices"),id,false);
     const name=trips.find(d=>d.id===id)?.name;
+    const roomSearch=document.getElementById("room-search");
+    roomSearch.href=name?"#loma-majoitushaku":"#loma-city";
+    roomSearch.textContent=name?name+" · Katso majoitusvaihtoehdot ↓":"Valitse lomakohde majoitushakua varten ↑";
     el("offer-title").textContent=name?name+" · Tarkista matkan hinnat":"Tarkista hinnat omille päivillesi";
     el("offer-hint").textContent=name?"Haut avautuvat uuteen välilehteen. Valitse omat päivät ja matkustajat ja syötä loppuhinnat laskuriin. Mainoslinkkien kautta tehdyistä varauksista voimme saada palkkion.":"Valitse ensin lomakohde laskurista.";
     el("searches").hidden=!name;
@@ -161,12 +166,15 @@ if (typeof document!=="undefined") {
       }
     }
     valid=!message;
-    showCeiling(limit,Number(nights),valid?other:null,Object.entries(raw).some(([k,v])=>k!=="paid"&&k!=="stay"&&v===null));
+    const missing=Object.entries(raw).some(([k,v])=>k!=="paid"&&k!=="stay"&&v===null);
+    showCeiling(limit,Number(nights),valid?other:null,missing);
+    room.render({limit,other:valid?other:null,nights:Number(nights),missing,city:city.value?city.selectedOptions[0].textContent:""});
     el("quick").textContent=!valid?"Tarkista luvut":"Yhteensä "+el("total").textContent;
     el("notice").textContent=message||(partial?"Mukana ovat vain täytetyt kulut. Merkitse 0, jos kulua ei ole.":"");
     comparison.render({days,adults,children,limit,costs:raw,valid});
   }
   function fill(type){
+    room.reset();
     status.textContent="";
     el("verified").checked=false;
     const empty=type==="reset";
@@ -184,7 +192,7 @@ if (typeof document!=="undefined") {
     update();
   }
   el("app").addEventListener("input",update);
-  city.addEventListener("change",()=>{importedWeek=false;offers();update()});
+  city.addEventListener("change",()=>{room.changeCity();importedWeek=false;offers();update()});
   root.querySelectorAll("[data-holiday]").forEach(b=>b.onclick=()=>{
     if((inputs.some(f=>f.value.trim())||comparison.hasOther()||el("before").value||(b.dataset.holiday==="reset"&&el("limit").value)) && !confirm("Korvataanko laskurin ja mahdollisen vertailukohteen luvut?"))return;
     fill(b.dataset.holiday);
@@ -305,6 +313,7 @@ if (typeof document!=="undefined") {
 
   update();
   el("app").hidden=false;
+  document.getElementById("room-box").hidden=false;
   el("examples").hidden=false;
   mountFares(city,(id,costs,demo,bundle)=>{
     if((inputs.some(f=>f.value.trim())||el("before").value||comparison.hasOther()) &&
@@ -320,5 +329,5 @@ if (typeof document!=="undefined") {
     city.focus({preventScroll:true});
     el("app").scrollIntoView({block:"start"});
   });
-  if(["#lomabudjetti","#matkahaut","#lomavertailu","#lomatulos"].includes(location.hash))document.getElementById(location.hash.slice(1)).scrollIntoView();
+  if(["#majoitusraja","#lomabudjetti","#matkahaut","#lomavertailu","#lomatulos"].includes(location.hash))document.getElementById(location.hash.slice(1)).scrollIntoView();
 }

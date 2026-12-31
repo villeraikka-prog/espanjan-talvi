@@ -9,12 +9,14 @@ base="https://espanjaopas.fi"
 live="--live" in sys.argv
 webkit="--webkit" in sys.argv
 
-errors=[];hits=[];seen=[];cache={}
+stages=[];errors=[];hits=[];seen=[];cache={}
 def handle(route):
     req=route.request
     if '/mittaus/' in req.url:
         assert req.method=='POST' and 'referer' not in req.headers
-        if '|internal|stage-' in (req.post_data or ''):return route.fulfill(status=204)
+        if '|internal|stage-' in (req.post_data or ''):
+            stages.append(req.post_data)
+            return route.fulfill(status=204)
         (hits if req.url.endswith('linkki') else seen).append(req.post_data)
         return route.fulfill(status=204)
     if not req.url.startswith(base+'/') or '/cdn-cgi/' in req.url:return route.abort()
@@ -79,6 +81,45 @@ def run(br):
     fill('shop','15')
     fill('stay','630')
     L('#loma-city').select_option('alicante')
+    # Other expenses 870. The old stay amount must not reduce the cap.
+    fill('nights','7')
+    fill('limit','1510')
+    def room(key):return L('#room-'+key)
+    def rate():return ''.join(room('rate').inner_text().split())
+    assert '91,42€' in rate(),rate()
+    room('fees').fill('60')
+    room('reserve').fill('90')
+    assert '70,00€' in rate()
+    room('units').select_option('2')
+    assert '35,00€' in rate()
+    room('price').fill('35,01')
+    assert '0,14' in room('note').inner_text()
+    assert '550,14' in room('cost').inner_text()
+    room('price').fill('-1')
+    assert room('apply').is_hidden()
+    room('mode').select_option('all')
+    assert not room('price').input_value()
+    room('price').fill('490')
+    assert 'täsmälleen' in room('note').inner_text()
+    room('apply').tap()
+    assert L('#loma-stay').input_value()=='550,00'
+    assert val('total')=='1420,00€'
+    assert '35,00€' in rate()
+    fill('nights','0')
+    assert room('apply').is_hidden()
+    fill('nights','7')
+    fill('limit','950')
+    assert 'eiriitä' in rate()
+    fill('limit','1510')
+    room('search').tap()
+    assert p.url.endswith('#loma-majoitushaku')
+    assert '35,00€' in val('target'),val('target')
+    assert '35,00€' in val('ceiling')
+    for key in ['room-quote','room-search']:
+        assert stages.count('/budjetti/|internal|stage-'+key)==1,stages
+    L('[data-holiday="pair"]').tap()
+    assert not room('price').input_value()
+    fill('limit','1500')
     for w in [320,360,390,430,768,1024,1440]:
         p.set_viewport_size(dict(width=w,height=850))
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),w

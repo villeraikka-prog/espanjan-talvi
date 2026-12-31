@@ -54,6 +54,7 @@ export function stayPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,
       ].map((text,i)=>`<div><h3>${samples[i][0]}</h3><p>${text}</p><table aria-label="${samples[i][0]}, hinnat euroina"><thead><tr><th>Öitä</th><th>Hotelli</th><th>Asunto</th></tr></thead><tbody>${[7,14,30].map(n=>row(i,n)).join("")}</tbody></table><b>${example(i,7).tip}</b></div>`).join("")}</div>
     </section>
     <section class="guide-block" id="haut"><h2>Vertaa majoituksia samoille päiville</h2>
+      <p>Jos tiedät jo lentojen hinnan, <a href="/budjetti/#majoitusraja">laske huoneen enimmäishinta</a> ennen hakua. Voit jättää osan matkabudjetista varalle.</p>
       <p>Valitse molemmissa hauissa samat päivät, aikuisten määrä ja lasten iät. Tarkista kartalta osoite. Jos harkitset majoitusta kauempana kentästä, lisää laskelmaan myös <a href="/artikkelit/alicanten-lentokentalta-benidormiin/">kyyti Benidormiin</a> tai <a href="/artikkelit/malagan-lentokentalta-marbellaan/">bussimatka Marbellaan</a> molempiin suuntiin. Esimerkiksi Fuengirolassa aseman lähellä voi säästyä kahdelta taksimatkalta, jos saavut <a href="/artikkelit/malagan-lentokentalta-fuengirolaan/">junalla Málagan lentoasemalta</a>.</p>
       <p>Voimme saada palkkion mainoslinkin kautta tehdystä varauksesta. Laskurin tietoja ei siirretä varauspalveluihin.</p>
       <div class="stay-grid">${offers("fuengirola","Fuengirola")}${offers("alicante","Alicante")}${offers("torrevieja","Torrevieja")}</div>

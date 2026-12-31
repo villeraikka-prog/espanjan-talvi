@@ -629,6 +629,8 @@ export const events = {
   "/elinkustannukset/|Kiwi.com|eo_cost_alc": ["lento","Vertaa kahden lentoreitin hintoja"],
   "/elinkustannukset/|Kiwi.com|eo_cost_agp": ["lento","Vertaa kahden lentoreitin hintoja"],
   "/vuokraus/|Interhome|vuokraus-espanja": ["loma-asunto","Hae kalustettuja loma-asuntoja omille päivillesi"],
+  "/budjetti/|internal|stage-room-quote": ["vaihe","Majoitustarjousta kokeiltu"],
+  "/budjetti/|internal|stage-room-search": ["vaihe","Hintarajasta majoitushakuun"],
   "/budjetti/|internal|stage-calculator": ["vaihe","Laskuria muokattu"],
   "/budjetti/|Kiwi.com|eo_loma_0": ["lento","Tarkista hinnat omille päivillesi"],
   "/budjetti/|Kiwi.com|eo_loma_1": ["lento","Tarkista hinnat omille päivillesi"],

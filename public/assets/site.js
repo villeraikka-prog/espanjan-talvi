@@ -70,6 +70,7 @@ function guideAction(event,stage) {
 }
 document.addEventListener("click",event=>{
   if(event.button!==0)return;
+  if(event.target.closest('#room-search[href="#loma-majoitushaku"]'))guideAction(event,"room-search");
   if(event.target.closest('.jm a[data-jm-pin^="alue-"],.jx-options a[href^="#alue-"],.fit-cards a[href^="#alue-"],.fit-cards a[href^="#majoitus-"]')) guideAction(event,"area");
   if(event.target.closest('.jm a[href="#stay-pair-title"],.jx-options a[href="#aluehaut"],.fit-next a[href="#aluehaut"],.jx-trip a[href="#aluehaut"]')) guideAction(event,"prices");
 });
@@ -77,6 +78,7 @@ document.addEventListener("change",event=>{
   if(event.target.matches('.fit-goals input:checked'))guideAction(event,"preferences");
 });
 document.addEventListener("input",event=>{
+  if(event.target.id==="room-price"&&event.target.value.trim()&&!document.getElementById("room-apply")?.hidden)guideAction(event,"room-quote");
   if(event.target.matches('.air-clock input,.air-clock select,#ride-form input,#ride-form select,#fare-inputs input,#fare-inputs select,#ja-form input,#ja-form select,#javea-menopaluu input,#javea-menopaluu select,#pair-tool input,#pair-tool select,#stay-form input,#loma-app input,#loma-app select') && event.target.value!=="")guideAction(event,"calculator");
 });
   if(document.querySelector("#wk-tool")){

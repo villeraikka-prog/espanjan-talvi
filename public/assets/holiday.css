@@ -160,3 +160,21 @@
 .stay-winter {margin-bottom:1.15rem}
 #loma-app .stay-cap #loma-find {margin-top:.65rem;justify-content:center;text-align:center;padding:.5rem .75rem;background:#ffe1ab;color:#133e38;border-radius:.6rem;text-decoration:none}
 #loma-app .stay-cap #loma-find:hover {background:#fff1d6}
+
+#majoitusraja{margin:2rem 0;padding:clamp(1rem,3vw,2rem);background:#faf4e9;border-radius:1rem;scroll-margin-top:6rem}
+#majoitusraja #room-heading{margin:.25rem 0 .7rem;font:500 clamp(1.6rem,3.8vw,2.2rem)/1.16 Georgia,serif;text-wrap:balance}
+#majoitusraja p{max-width:76ch;line-height:1.55}
+.room-layout,.room-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.room-layout{grid-template-columns:minmax(0,1.35fr) minmax(17rem,1fr)}
+.room-fields{align-items:end}
+.room-fields label{font:650 1rem/1.35 system-ui;min-width:0}
+.room-fields :is(input,select){display:block;font:400 1rem system-ui;box-sizing:border-box;width:100%;margin-top:.45rem;min-height:46px;padding:.55rem;border:1px solid #76968f;background:white;color:#153f40;border-radius:.55rem}
+.room-fields [aria-invalid=true]{border:2px solid #a43519}
+#room-help{margin:0;font-size:.95rem}
+.room-result{padding:1.15rem;border-radius:.9rem;background:#133e38;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#majoitusraja .room-result :is(p,b,span,a){color:#fff}
+#room-rate{display:block;color:#ffdea3;font:500 clamp(1.4rem,3vw,1.9rem)/1.22 Georgia,serif;margin-top:.35rem}
+#room-apply{margin-top:.9rem;width:100%}
+#room-search{display:flex;align-items:center;min-height:46px;font-weight:650;margin-top:.35rem}
+@media(max-width:850px){.room-layout{grid-template-columns:1fr}}
+@media(max-width:560px){.room-fields{grid-template-columns:1fr;gap:.8rem}}
