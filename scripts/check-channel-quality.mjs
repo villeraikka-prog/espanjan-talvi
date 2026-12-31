@@ -84,3 +84,10 @@ const cjTotal={...control,partner:"Expedia",unique:null,clicks:25,sales:null};
 controlTest([cjTotal,control]);
 assert.throws(()=>controlTest([{...cjTotal,unique:25}]));
 assert.throws(()=>controlTest([{...cjTotal,clicks:-1}]));
+
+import {reviewDays} from "./channel-quality.mjs";
+const spike=run([],[],Array.from({length:10},(_,i)=>({...redirect,created_at_hour:0,sub_id:"id"+i})));
+assert.equal(reviewDays(spike,true)[0].peak,10);
+assert.deepEqual(reviewDays(spike,false),[]);
+assert.deepEqual(reviewDays(run([],[],Array(15).fill(redirect)),true),[]);
+assert.deepEqual(reviewDays({...spike,days:[{...spike.days[0],overlap:1}]},true),[]);

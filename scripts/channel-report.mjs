@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {pairMetrics} from "./pair-metrics.mjs";
 import {summary} from "./network-summary.mjs";
 import {events} from "./click-pages.mjs";
-import {quality, resolver, cleared, partnerRows} from "./channel-quality.mjs";
+import {reviewDays,quality, resolver, cleared, partnerRows} from "./channel-quality.mjs";
 const [from,to,...files]=process.argv.slice(2);
 assert.ok([from,to].every(v=>/^\d{4}-\d\d-\d\d$/.test(v)) && from<=to && files.length>=3,
   "Usage: node scripts/channel-report.mjs FROM TO gsc.json d1.json travelpayouts.json [partners.json] [campaigns.json]");
@@ -17,6 +17,7 @@ const page=p=>{
 };
 const inRange=r=>r.day>=from&&r.day<=to;
 const audit=quality(from,to,detail,visible,tp,events);
+const review=reviewDays(audit,Boolean(visible));
 for(const [p,views,clicks,position] of search)Object.assign(page(p),{views,clicks,position});
 for(const r of clicks.filter(inRange)) page(r.page).own+=Number(r.hits);
 const placements=new Map();
@@ -118,6 +119,10 @@ function peak(day){
 console.log(`<!doctype html><html lang="fi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Espanjaopas · Sisäinen raportti</title>
 <style>body{max-width:1180px;margin:4vw auto;padding:1rem;background:#faf8f2;color:#123e3c;font:16px/1.5 system-ui}h1{font:2rem Georgia}section{overflow:auto}table{width:100%;border-collapse:collapse;background:white}td,th{padding:.75rem;text-align:right;border-bottom:1px solid #cdd}td:first-child,th:first-child{text-align:left}th{background:#123e3c;color:white}a{color:#085957}summary{cursor:pointer}details{font-size:.87rem}input{font:inherit;padding:.45rem;margin-bottom:1rem}th{white-space:nowrap}section{max-height:68vh}thead{position:sticky;top:0}tr.flag{background:#ffefd9}h2{font:1.55rem Georgia;margin-top:1.6em}p{max-width:85ch}header{color:#fff;background:#123e3c;border-radius:16px;padding:1rem 1.4rem}header h1,header p{margin:.25rem 0}.cards{margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:.6rem}.cards>div{background:white;padding:.9rem;border:1px solid #c9dbd4;border-radius:12px}.cards strong{display:block;font-size:1.55rem;color:#873819}.cards small{display:block}input{max-width:100%;box-sizing:border-box}section{border-radius:8px}td{min-width:5rem}td:first-child{min-width:12rem;overflow-wrap:anywhere}body{max-width:1270px}@media(max-width:600px){body{padding:.75rem}h1{font-size:1.65rem}.cards{grid-template-columns:1fr 1fr}.cards>div{padding:.7rem;overflow-wrap:anywhere}.cards strong{font-size:1.25rem}} </style>
 <header><p>ESPANJAOPAS · SISÄINEN RAPORTTI</p><h1>Google ja kumppanit</h1><p>${readable(from)} – ${readable(to)} · Viimeinen päivä voi olla kesken.</p></header>
+${review.length?`<h2>Tarkista poikkeavat päivät</h2>
+<p>Vähintään 10 ohjausta vähintään viideltä linkiltä. Alle 10 %:lle löytyy mahdollinen vastine omista avauksista samana päivänä. Tämä on tarkistusraja. Luvut ovat mukana raportissa, eikä niistä voi päätellä kävijöiden määrää.</p>
+<ul>${review.map(d=>`<li>${readable(d.date)} · ${d.total} ohjausta, ${d.links} linkkitunnistetta. ${d.overlap?"Enintään "+d.overlap+" vastaavaa avausta.":"Ei vastaavia avauksia omassa mittauksessa."} Ilman näyttöä ja avausta ${d.silent} kohdistettua ohjausta.${d.peak?" Vilkkaimpana tuntina "+d.peak+" ohjausta.":""}</li>`).join("")}</ul>`:""}
+<h2>Matkasuunnittelija</h2><p>${["preferences","plan","prices","budget","compared"].map((stage,i)=>["Säätoiveita muokattu","Kohde valittu vertailuun","Hintahakuun","Budjettiin","Hintoja verrattu"][i]+" "+(to<"2026-12-31"&&["plan","budget"].includes(stage)?"–":detail.filter(r=>inRange(r)&&r.page==="/lomaviikon-saa/"&&r.partner==="internal"&&r.placement==="stage-"+stage).reduce((n,r)=>n+Number(r.hits),0))).join(" · ")}. Vaiheet lasketaan kerran sivulatausta kohti. Kohdevalinnan ja budjettiin siirtymisen mittaus alkoi 31.12.2026.</p>
 <div class="cards">${cards.map(([name,value,source])=>`<div>${name}<strong>${value}</strong><small>${source}</small></div>`).join("")}</div>
 <p>Mukana Travelpayouts (TP) ${others.length?"ja "+esc([...new Set(others.map(r=>r.partner))].join(", ")):"ilman muiden verkostojen myyntitietoja"}. TP merkitsi ${totalDay("bots")} ohjausta boteiksi. Luokitus puuttui ${totalDay("unknown")} ohjaukselta. Molemmat ryhmät on jätetty ohjausluvun ulkopuolelle.</p>
 <h2>Näkyvätkö samat linkit molemmissa mittauksissa?</h2>

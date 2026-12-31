@@ -15,7 +15,7 @@ def handle(route):
     if '/mittaus/' in req.url:
         assert req.method=='POST' and 'referer' not in req.headers
         if '|internal|' in req.post_data:
-            assert req.post_data in {'/lomaviikon-saa/|internal|stage-'+k for k in ['visit','preferences','calculator','compared','prices']}
+            assert req.post_data in {'/lomaviikon-saa/|internal|stage-'+k for k in ['visit','preferences','calculator','compared','prices','plan','budget']}
             stages.append(req.post_data.split('-')[-1])
             return route.fulfill(status=204)
         (hits if req.url.endswith('linkki') else seen).append(req.post_data)
@@ -179,6 +179,16 @@ def run(br):
         a.tap()
     p.wait_for_timeout(500)
     assert len(hits)==len(set(hits))==10 and set(hits)<=set(seen),(hits,set(hits)-set(seen))
+    # Browser-trusted keyboard and middle-click opens, including repeats.
+    p.evaluate("window.addEventListener('auxclick',e=>e.preventDefault())")
+    ads[0].focus()
+    p.keyboard.press('Enter')
+    ads[0].click(button='middle')
+    p.wait_for_timeout(450)
+    assert len(hits)==12 and hits[-2:]==[hits[0]]*2,hits
+    ads[0].evaluate('a=>a.click()')
+    p.wait_for_timeout(150)
+    assert len(hits)==12
     assert not errors,errors
     c.close()
     c,p=context(br,False)
@@ -188,10 +198,48 @@ def run(br):
     c.close()
     print("10 partner events and fallback OK",flush=True)
 
+def planner(br):
+    c,p=context(br)
+    L=p.locator
+    p.set_default_timeout(12000)
+    p.goto(base+'/lomaviikon-saa/#kuu-3-loppu')
+    L('#plan-cards button').first.wait_for()
+    for width in [320,390,1366]:
+        p.set_viewport_size(dict(width=width,height=850))
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),width
+        assert L('#plan-cards article').count()==3
+    L('#plan-sea').select_option('26')
+    assert 'alle toiveesi' in L('#plan-summary').inner_text()
+    for name in ['malaga','valencia','alicante']:
+        L('#wk-cities input[value='+name+']').uncheck()
+    assert not L('#plan-cards article').count()
+    L('#wk-cities input[value=alicante]').check()
+    L('#plan-delay').select_option('14')
+    L('#plan-cards button').first.click()
+    assert sorted([L('#wk-month').input_value(),L('#wk-b-month').input_value()])==['3','4']
+    assert L('#wk-a-city').input_value()==L('#wk-b-city').input_value()=='alicante'
+    L('#wk-length').select_option('8')
+    L('#plan-adults').select_option('3')
+    L('#plan-children').select_option('2')
+    L('[data-plan-budget]').first.click()
+    p.wait_for_url('**/budjetti/**')
+    L('#loma-app').wait_for()
+    assert L('#loma-custom').input_value()=='8'
+    assert L('#loma-adults').input_value()=='3' and L('#loma-children').input_value()=='2'
+    assert stages.count('plan')==stages.count('budget')==1,stages
+    assert not errors,errors
+    c.close()
+    print("Planner, 320/390/1366, date rollover, sea filter, party, transfer and anonymous stages OK",flush=True)
+    stages.clear()
+    hits.clear()
+    seen.clear()
+
 with sync_playwright() as pw:
     print('Testing', 'live' if live else 'local', 'WebKit' if webkit else 'Edge' if '--chrome' in sys.argv else 'Firefox',flush=True)
     b=pw.chromium.launch(channel="msedge") if "--chrome" in sys.argv else (pw.webkit if webkit else pw.firefox).launch(headless=True)
-    try: run(b)
+    try:
+        planner(b)
+        if "--planner" not in sys.argv: run(b)
     except Exception:
         import traceback
         traceback.print_exc()

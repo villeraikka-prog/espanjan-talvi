@@ -143,3 +143,13 @@ export function quality(from,to,details,visible,tp,events) {
     links:[...links.values()].map(l=>({...l,per100:visible && l.views ? 100*l.opens/l.views : null}))
       .sort((a,b)=>b.opens-a.opens||b.views-a.views||b.redirects-a.redirects)};
 }
+
+// A burst is an investigation prompt, never a bot classification or a deduction.
+export function reviewDays(audit, hasViews) {
+  if (!hasViews) return [];
+  return audit.days.filter(d=>d.date>=audit.start && d.redirects>=10 &&
+    d.ids.size>=5 && d.overlap*10<d.redirects).map(d=>({
+    date:d.date, total:d.redirects, links:d.ids.size, overlap:d.overlap,
+    peak:Math.max(0,...d.hours.values()), silent:d.noSignal
+  }));
+}

@@ -905,6 +905,8 @@ export const events = {
   "/artikkelit/autonvuokraus-espanjassa/|Auto Europe|eo_rental_agp": ["auto","Hae tarjoukset omille päivillesi"],
   "/artikkelit/autonvuokraus-espanjassa/|EconomyBookings|eo_rental_lei": ["auto","Hae tarjoukset omille päivillesi"],
   "/lomaviikon-saa/|internal|stage-visit": ["vaihe","Säävertailu näkyvissä"],
+  "/lomaviikon-saa/|internal|stage-plan": ["vaihe","Kohde valittu vertailuun"],
+  "/lomaviikon-saa/|internal|stage-budget": ["vaihe","Suunnitelmasta budjettiin"],
   "/lomaviikon-saa/|internal|stage-preferences": ["vaihe","Säätoiveita muokattu"],
   "/lomaviikon-saa/|internal|stage-calculator": ["vaihe","Hintoja syötetty"],
   "/lomaviikon-saa/|internal|stage-compared": ["vaihe","Kaksi hintaa laskettu"],

@@ -89,6 +89,8 @@ document.addEventListener("input",event=>{
       if(document.getElementById("wk-verdict")?.dataset.complete==="true")guideAction(e,"compared");
     });
     document.addEventListener("click",e=>{
+      if(e.target.closest("[data-pick-trip]"))guideAction(e,"plan");
+      if(e.target.closest("[data-plan-budget]"))guideAction(e,"budget");
       if(e.target.closest('#wk-tool a[href^="#viikko-"],#wk-compare a[href^="#viikko-"],#wk-tool a[href="#wk-travel"]'))guideAction(e,"prices");
     });
   }

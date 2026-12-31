@@ -289,6 +289,18 @@ if (typeof document!=="undefined") {
       el("sample").hidden=true;
       status.textContent="Jávean meno–paluulennot ja molemmat kenttämatkat on siirretty. Täytä vielä majoitus ja muut kulut. Aiempi suunnitelma säilyy, kunnes tallennat uuden.";
     }else status.textContent="Hintoja ei saatu siirrettyä. Avaa vertailu uudelleen tai täytä hinnat käsin.";
+  }else if(preset==="saamatka"&&city.value){
+    let q;
+    try{
+      q=JSON.parse(sessionStorage.getItem("eo:weather"));
+      sessionStorage.removeItem("eo:weather");
+    }catch{}
+    if(q?.city===city.value&&[q.days,q.adults,q.children,q.time].every(Number.isInteger)&&
+       q.days>=2&&q.days<=21&&q.adults>=1&&q.adults<=12&&q.children>=0&&q.children<=12&&
+       Date.now()>=q.time&&Date.now()-q.time<600000){
+      loadPlan({city:q.city,days:q.days,adults:q.adults,children:q.children});
+      status.textContent="Matkan kesto ja matkustajat siirrettiin säävertailusta. Tarkista yöt ja lisää omat hinnat.";
+    }else status.textContent="Tarkista matkan kesto ja matkustajat. Tietoja ei saatu säävertailusta.";
   }else if(plan)loadPlan(plan);
 
   update();

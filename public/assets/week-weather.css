@@ -87,3 +87,15 @@
 #wk-verdict div{text-wrap:balance;color:#ffe0a4;font:600 1rem/1.5 system-ui}
 #wk-verdict div:last-of-type{margin-bottom:.65rem}
 @media(min-width:741px){.wk-duo{grid-template-rows:auto}.wk-duo article{grid-row:span 10;grid-template-rows:subgrid}}
+
+#matkasuunnittelija{margin:2rem 0;padding:clamp(1rem,3vw,2rem);background:#faf4e9;border-block:1px solid #d6c6ab;border-radius:1.2rem}
+#matkasuunnittelija .wk-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+#plan-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+#plan-cards article{padding:1.2rem;display:flex;flex-direction:column;border-top:4px solid #bf623b;background:#fff;border-radius:.75rem;min-width:0}
+#plan-cards h4{font:inherit;font-weight:750;font-size:1.35rem;margin:0 0 .25rem}
+#plan-cards p{margin:.5rem 0}
+#plan-cards .plan-alt{border-block:1px solid #dedacc;padding:.4rem 0;font-size:.95rem}
+#plan-cards button{margin-top:auto;background:var(--ink);color:white;font:650 1rem system-ui;cursor:pointer;border:none;border-radius:.6rem;min-height:46px;padding:.65rem}
+#plan-cards a{display:flex;align-items:center;min-height:44px;font-weight:650}
+#plan-cards button:hover{background:#21695a}
+#matkasuunnittelija :focus-visible{outline:3px solid #b14c21;outline-offset:3px}

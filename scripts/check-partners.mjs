@@ -56,6 +56,8 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
   const stage=(name,label)=>register(page,"internal","stage-"+name,label,"vaihe");
   if(page==="/lomaviikon-saa/"){
     stage("visit","Säävertailu näkyvissä");
+    stage("plan","Kohde valittu vertailuun");
+    stage("budget","Suunnitelmasta budjettiin");
     stage("preferences","Säätoiveita muokattu");
     stage("calculator","Hintoja syötetty");
     stage("compared","Kaksi hintaa laskettu");

@@ -32,7 +32,7 @@ ${renderBreadcrumbs("Lomaviikon sää",'<a href="/artikkelit/">Oppaat</a><span a
 <p class="eyebrow">Manner-Espanja · 2002–2026</p>
 <h1>Lomaviikon sää ja matkan hinta Espanjassa</h1>
 <p class="lede">Toivotko viikolta ainakin neljää 25 asteen päivää? Alicantessa tämä toteutui toukokuun ensimmäisellä viikolla 4 vuonna 25:stä ja viimeisellä viikolla 18 vuonna 24:stä.</p>
-<a href="#lomasaavertailu">Tarkista oman viikon säätilastot ↓</a> · <a href="#viikon-hinta">Vertaa kahta matkaa ↓</a></header>${renderImage(photo,{eager:true})}</div>
+<a href="#lomasaavertailu">Tarkista oman viikon säätilastot ↓</a> · <a href="#matkasuunnittelija">Matkasuunnittelija ↓</a> · <a href="#viikon-hinta">Vertaa kahta matkaa ↓</a></header>${renderImage(photo,{eager:true})}</div>
 <section id="lomasaavertailu">
 ${months.flatMap((_,i)=>(guides[i+1]?["","-alku","-loppu",...(autumnSlots[i+1]??[]).map(k=>"-"+k)]:[""]).map(suffix=>`<span class="wk-anchor" id="kuu-${i+1}${suffix}" aria-hidden="true"></span>`)).join("")}
 <h2>Missä lämpöä riittää?</h2>
@@ -57,8 +57,23 @@ ${months.flatMap((_,i)=>(guides[i+1]?["","-alku","-loppu",...(autumnSlots[i+1]??
 <div id="wk-results">
 <p class="eyebrow">Valittu ajankohta</p><h3 id="wk-title" tabindex="-1"></h3>
 <p id="wk-guide" hidden></p><p id="wk-goal"></p><ol id="wk-bars"></ol><p id="wk-status" role="status"></p>
-<a href="#viikon-hinta">Vertaa säätä ja hintaa ↓</a> · <a href="#wk-travel">Katso lennot ja majoitukset ↓</a> · <a href="#viikot">Vertaa muita lähtöpäiviä ↓</a> · <a href="#menetelma">Mistä luvut tulevat?</a>
+<a href="#matkasuunnittelija">Valitse kohde ja lähtöpäivä ↓</a> · <a href="#viikon-hinta">Vertaa säätä ja hintaa ↓</a> · <a href="#wk-travel">Katso lennot ja majoitukset ↓</a> · <a href="#viikot">Vertaa muita lähtöpäiviä ↓</a> · <a href="#menetelma">Mistä luvut tulevat?</a>
 </div></div>
+<section id="matkasuunnittelija">
+<p class="eyebrow">Lomaviikon matkasuunnittelija</p>
+<h2>Minne Espanjaan keväällä?</h2>
+<p>Keväällä ilma lämpenee usein ennen merta. Suunnittelija toimii myös muina vuodenaikoina. Valitse yllä lähtöpäivä, matkan kesto ja säätoiveet. Kokeile sitten, kannattaisiko lähteä viikkoa tai kahta myöhemmin.</p>
+<div class="wk-fields">
+<label for="plan-delay">Toinen lähtö<select id="plan-delay"><option value="0">Vain valittu päivä</option><option value="7" selected>Viikkoa myöhemmin</option><option value="14">Kahta viikkoa myöhemmin</option></select></label>
+<label for="plan-sea">Merivesi vähintään<select id="plan-sea"><option value="0">Uinti ei ratkaise</option>${options(16,26,0," °C")}</select></label>
+<label for="plan-adults">Aikuisia<select id="plan-adults">${options(1,12,2)}</select></label>
+<label for="plan-children">Lapsia<select id="plan-children">${options(0,12,0)}</select></label>
+</div>
+<label for="plan-walk" class="wk-check"><input id="plan-walk" type="checkbox" checked> Näytä vinkit ilman autoa liikkuvalle</label>
+<p id="plan-summary" role="status"></p><div id="plan-cards"></div>
+<p>Jos haluat uida, etusijan saavat kohteet, joissa meri on riittävän lämmin. Muuten järjestys riippuu siitä, kuinka usein sää on vastannut toiveitasi. Näet enintään kolme kohdetta. Meriveden luvut ovat kuukausikeskiarvoja. Jos kuukausi vaihtuu, näet molemmat luvut.</p>
+<p><a href="#lomasaavertailu">Muuta säätoiveita</a> · <a href="/meriveden-lampotila-espanjassa/">Vertaa merivettä</a> · <a href="#menetelma">Säähavainnot ja laskutapa</a></p>
+</section>
 <section id="viikot"><h2>Joustaako lähtöpäiväsi?</h2>
 <p>Näet enintään kolme eri jaksoa. Ne eivät mene päällekkäin. Valitse jakso, niin näet sen kaikissa valitsemissasi kohteissa.</p>
 <div class="wk-fields"><label for="wk-place">Kohde<select id="wk-place">${entries.map(([id,name])=>`<option value="${id}">${name}</option>`).join("")}</select></label>

@@ -1,3 +1,4 @@
+import {plan} from "./week-plan.mjs";
 import {autumnSlots,guides,guideUrl,lastStart} from "./month-weeks.mjs";
 import {amount} from "./holiday-comparison.mjs";
 import {euros} from "./journey.mjs";
@@ -22,6 +23,8 @@ function render(data){
   const error=!ids.length?"Valitse vähintään yksi kohde.":high<low?"Yläraja ei voi olla alarajaa pienempi.":"";
   $("error").textContent=error;
   $("results").hidden=!!error;
+  document.getElementById("matkasuunnittelija").hidden=!!error;
+  if(!error)plan(data,ids,time,prefs);
   document.getElementById("viikot").hidden=!!error;
   $("dates").hidden=!!error;
 
@@ -148,6 +151,30 @@ async function boot(){
     fields.forEach((f,i)=>f.value=demo?[380,490,60,120,460,560,60,120][i]:"");
     prices();
   };
+  document.getElementById("plan-cards").addEventListener("click",event=>{
+    const button=event.target.closest("[data-pick-trip]");
+    if(!button)return;
+    if(fields.some(f=>f.value.trim())&&!confirm("Tyhjennetäänkö aiemmat hinnat uutta vertailua varten?"))return;
+    fields.forEach(f=>f.value="");
+    demo=false;
+    const date=new Date(Number(button.dataset.date));
+    const city=button.dataset.pickTrip;
+    const original=stamp(value("month"),value("day"));
+    const same=Number(button.dataset.date)===original;
+    $("a-city").value=city;
+    const delay=Number(document.getElementById("plan-delay").value);
+    $("b-city").value=delay?city:checks.find(c=>c.checked&&c.value!==city)?.value||city;
+    shift=null;
+    const other=new Date(original+(same?delay:0)*86400000);
+    $("b-month").value=other.getUTCMonth()+1;
+    options("b-day",new Date(Date.UTC(2027,value("b-month"),0)).getUTCDate(),other.getUTCDate());
+    $("month").value=date.getUTCMonth()+1;
+    days();
+    $("day").value=date.getUTCDate();
+    render(data);
+    $("a-city").focus({preventScroll:true});
+    document.getElementById("viikon-hinta").scrollIntoView();
+  });
   function preset(){
     const match=location.hash.match(/^#kuu-(\d{1,2})(?:-(alku|loppu|\d{1,2}-\d\d(?:-sade)?))?$/);
     const m=Number(match?.[1]);
@@ -191,6 +218,7 @@ async function boot(){
   render(data);
   $("tool").hidden=false;
   $("loading").hidden=true;
+  if(location.hash==="#matkasuunnittelija")document.getElementById("matkasuunnittelija").scrollIntoView();
   if(location.hash==="#viikon-hinta")document.getElementById("viikon-hinta").scrollIntoView();
 }
 boot().catch(()=>{$("loading").textContent="Havaintoja ei saatu ladattua. Kokeile päivittää sivu tai katso esimerkit alta."});
