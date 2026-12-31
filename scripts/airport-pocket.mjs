@@ -22,7 +22,7 @@ export function airportPocket(id){
     </details></div>
     <nav aria-label="Reitti ja aikataulut">
       <a href="${routes[id][6].replaceAll("&","&amp;")}" target="_blank" rel="noopener">Aikataulut · ${provider} ↗</a>
-      <a href="#${where}">${label}</a><a href="#ehdinko">Ehdinkö vuoroon?</a><a href="#${price}">${id==="torrevieja"?"Taksin hinta":"Kyydin hinta"}</a><a href="#${back}">Takaisin kentälle</a>
+      <a href="#${where}">${label}</a><a href="#ehdinko">Ehdinkö vuoroon?</a><a href="#${price}">${id==="torrevieja"?"Taksin hinta":"Kyydin hinta"}</a><a href="#${back}">Takaisin kentälle</a>${["torrevieja","fuengirola"].includes(id)?'<a href="#meno-paluu">Meno ja paluu · hinnat</a>':""}
     </nav></div>`;
   return ['fuengirola','torrevieja'].includes(id)?html:`<details class="ap-more"><summary>Kentällä · ${line} ja ohjeet espanjaksi</summary>${html}</details>`;
 }

@@ -670,7 +670,7 @@ for (const [route, sub, campaign] of [
   ["kohteet/calp","calp_kyyti","1"],
 ]) {
   const page = readFileSync(path.join(publicRoot, route, "index.html"), "utf8");
-  const offers = [...page.matchAll(/<a href="(https:\/\/tp\.media\/r[^"]+)" rel="sponsored"(?: referrerpolicy="no-referrer")?><span>Mainoslinkki · /g)]
+  const offers = [...page.matchAll(/<a href="(https:\/\/tp\.media\/r[^"]+)" rel="sponsored"(?: target="_blank")?(?: referrerpolicy="no-referrer")?><span>Mainoslinkki · /g)]
     .map(([,url]) => new URL(url.replaceAll("&amp;", "&")).searchParams)
     .filter(params => params.get("sub_id") === sub);
   assert.equal(offers.length, 1, route);

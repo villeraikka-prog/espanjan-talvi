@@ -68,6 +68,7 @@ export const fueGuide = `<section class="fue" id="fuengirola-kartta">
     </div>
     <div class="fue-list">${areas.map(panel).join("")}</div>
   </div>
+  <p><a href="/artikkelit/malagan-lentokentalta-fuengirolaan/#meno-paluu">Junalla hotelliin ja taksilla takaisin? Laske molempien kenttämatkojen hinta</a>.</p>
   <details><summary>Miten matkat on arvioitu?</summary><p>Matkat alkavat aseman lähimmältä kävelytieltä ja päättyvät kohteen tuntumaan. Rannoilla päätepiste on rannan lähellä, ei vesirajassa. Matkat on pyöristetty 50 metrin tarkkuuteen. Portaita, työmaita ja reitin esteettömyyttä ei ole tarkistettu paikan päällä. Google Maps voi ehdottaa eri reittiä.</p></details>
   <small>Kartta © <a href="https://www.ign.es/wms-inspire/ign-base?service=WMS&amp;request=GetCapabilities">IGN / Sistema Cartográfico Nacional</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), rajattu. Reitit © <a href="https://www.openstreetmap.org/copyright">OpenStreetMapin tekijät</a> · <a href="https://routing.openstreetmap.de/">OSRM</a> · 21.12.2026</small>
   <h3>Pyörällä Fuengirolassa</h3><p>Tarkista noutopaikka ja pyörän koko ennen varausta. <a href="${escape(bike)}" rel="sponsored" target="_blank" referrerpolicy="no-referrer">Mainoslinkki · BikesBooking · Pyöränvuokraus Fuengirolassa ↗</a></p>

@@ -296,7 +296,21 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
   const ski=preset==="hiihtoloma"&&params.get("kohde")==="fuengirola";
   const quote=ski?receiveQuote():null;
   const week=quote||weekExample(params.get("kohde"),ski?"viikko-2-2":preset);
-  if(preset==="pari"){
+  if(preset==="kenttamatkat"&&["torrevieja","fuengirola"].includes(city.value)){
+    let q;
+    try{
+      q=JSON.parse(sessionStorage.getItem("eo:airport"));
+      sessionStorage.removeItem("eo:airport");
+    }catch{}
+    if(q?.city===city.value&&Number.isInteger(q.people)&&q.people>0&&q.people<=12&&Number.isInteger(q.children)&&q.children>=0&&q.children<q.people&&
+       Number.isInteger(q.total)&&q.total>0&&q.total<=9999999&&typeof q.car==="boolean"&&
+       Number.isInteger(q.time)&&Date.now()>=q.time&&Date.now()-q.time<600000){
+      el("adults").value=q.people-q.children;
+      el("children").value=q.children;
+      el(q.car?"car":"transfer").value=asEuros(q.total);
+      status.textContent=(q.car?"Vuokra-auton hinta":"Kahden kenttämatkan hinta")+" siirtyi laskuriin ("+q.people+" hlö). Tarkista matkustajien määrä ja lisää muut kulut.";
+    }else status.textContent="Siirto ei onnistunut. Lisää kenttämatkojen hinta käsin.";
+  }else if(preset==="pari"){
     const q=receivePair(city.value,alternate.value);
     const note=document.createElement("p");
     note.className="stay-target";

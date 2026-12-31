@@ -1,3 +1,4 @@
+import {roundTrip} from "./airport-round.mjs";
 import {returnPlan} from "./flight-margin.mjs";
 import { routeBoard } from "./airport-board.mjs";
 import { early, party } from "./ride-plan.mjs";
@@ -66,13 +67,13 @@ const travelTip = {
   alicante:'Jos vaihdat bussiin keskustassa, tarkista ensin, pääsetkö <a href="/artikkelit/costa-blanca/">Costa Blancan kohteeseesi</a> suoraan kentältä.',
   malaga:'Jos jatkat Fuengirolaan, <a href="/artikkelit/malagan-lentokentalta-fuengirolaan/#jaamispaikka">valitse asema läheltä majoitustasi</a>. Keskustan kautta ei tarvitse kiertää.',
   marbella:'Jos bussi on jo lähtenyt, vertaa suoraa kyytiä ja yöpymistä <a href="/artikkelit/malagan-lentokentalta-keskustaan/">Málagan keskustassa</a>.',
-  fuengirola:'Jos otat kentältä taksin ja palaat junalla, laske <a href="/espanja-ilman-autoa/?reitti=fuengirola#kuljetusvertailu">meno- ja paluumatkan hinnat</a> erikseen.',
+  fuengirola:'Jos otat kentältä taksin ja palaat junalla, laske <a href="#meno-paluu">meno- ja paluumatkan hinnat</a> erikseen.',
   torrevieja:'Jos tarvitset taksin myös bussiasemalta, <a href="/artikkelit/torrevieja-majoitusalueet/">vertaa majoitusalueiden sijainteja</a> ennen varausta.'
 };
 export function doorSection(id) {
   const [,tip,href,label]=stops[id];
   return {id:"ehdinko",heading:id==="malaga"?"Ehdinkö viimeiseen junaan keskustaan?":id==="alicante"?"Kuinka paljon aikaa jää C6-bussille?":id==="fuengirola"?"Ehdinkö viimeiseen C1-junaan?":"Ehdinkö viimeiseen bussiin "+labels[id]+"?",
-    html:`<p>${tip} <a href="${href}">${label}</a>.</p>${timing(id)}${["torrevieja","fuengirola"].includes(id)?'<p class="flight-choice" hidden><a href="#kyytivalinta">Katso, miten vaihtoaika ja hinta vaikuttavat kyydin valintaan</a></p>':""}<p class="mile-alert" hidden id="connection-action"><span></span> <a href="${id==="fuengirola"?"#suora-kyyti":id==="torrevieja"?"#area-rides":"#kyyti"}">Tarkista suora kyyti</a></p>
+    html:`<p>${tip} <a href="${href}">${label}</a>.</p>${timing(id)}${["torrevieja","fuengirola"].includes(id)?'<p class="flight-choice" hidden><a href="#kyytivalinta">Katso menomatkan hinta ja vaihtoaika</a> · <a href="#meno-paluu">Vertaa myös paluuta</a></p>':""}<p class="mile-alert" hidden id="connection-action"><span></span> <a href="${id==="fuengirola"?"#suora-kyyti":id==="torrevieja"?"#area-rides":"#kyyti"}">Tarkista suora kyyti</a></p>
     <p>Jos saavut viimeisen vuoron jälkeen, sovi avainten noudosta etukäteen. Kysy kuljettajalta, kuinka pitkään hän odottaa lennon viivästyessä ja mitä lisäaika maksaa.</p>
     <p>${travelTip[id]}</p>
     ${id==="torrevieja" ? '<a href="#kuljetuslaskuri">Laske hinta perille asti →</a>' : ["benidorm","fuengirola","calp"].includes(id) ? '<a href="#kyytihinta">Vertaa hintoja majoituksen ovelle asti →</a>' : '<a href="#kyyti">Vertaa taksia ja ennakkokyytiä →</a>'}`};
@@ -82,7 +83,8 @@ export function insertDoorSection(sections,id) {
   if(index<0) throw Error(id);
   if(id==="torrevieja"||id==="fuengirola"){
     const i=sections.findIndex(s=>s.id===(id==="torrevieja"?"paluumatka":"paluu"));
-    sections[i]={...sections[i],html:sections[i].html+compareLink(id)};
+    sections[i]={...sections[i],html:sections[i].html+'<a class="profile-link" href="#meno-paluu">Vertaa meno- ja paluumatkan hintoja ↓</a>'};
+    sections.splice(i+1,0,roundTrip(id));
   }
   const back=sections.findIndex(s=>s.id==="paluu");
   if(back>=0){

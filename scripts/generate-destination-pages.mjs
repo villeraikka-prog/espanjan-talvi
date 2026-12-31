@@ -597,7 +597,7 @@ function renderTravelGuide(record, guide) {
   const arrivalLink = record.id === "alicante"
     ? '<a href="/artikkelit/alicanten-lentokentalta-keskustaan/">Katso C6-bussin pysäkit, liput ja paluumatka</a>.'
     : record.id === "torrevieja"
-    ? '<a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Katso lentoasemabussin pysäkki ja paluumatka</a> tai <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/#kuljetuslaskuri">vertaa kuuden alueen jatkoyhteyksiä ja taksihintoja</a>. '
+    ? '<a href="/artikkelit/alicanten-lentokentalta-torreviejaan/">Katso lentoasemabussin pysäkki ja paluumatka</a> tai <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/#kuljetuslaskuri">vertaa kuuden alueen jatkoyhteyksiä ja taksihintoja</a>. <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/#meno-paluu">Laske bussin ja taksin yhteishinta mennen tullen</a>. '
     : "";
   return `<section class="destination-profile-section" aria-labelledby="majoitusalueet">
         <div class="section-heading"><h2 id="majoitusalueet">${stayCities[record.id]?.title || (record.id==="alicante"?"Missä päin Alicantea kannattaa yöpyä?":"Missä kannattaa majoittua?")}</h2></div>${stayMap(record.id)}

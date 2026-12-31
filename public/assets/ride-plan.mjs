@@ -48,10 +48,11 @@ function render() {
     return value;
   });
   if(current){
-    const valid=!form.querySelector('[aria-invalid="true"]')&&ticket!==null&&onward!==null;
+    const valid=ticket>0&&onward!==null&&el("quote").getAttribute("aria-invalid")!=="true";
     decision({area:current.dataset.station,people,rail:true,
       price:valid?compare(people,ticket,onward,[],el("group").checked)[0]:null,
-      direct:quote,kind:"Suora kyyti"});
+      tickets:ticket>0?ticket*(el("group").checked?1:people):null,
+      direct:quote>0?quote:null,kind:"Suora kyyti"});
   }
   delta.textContent="";
   if(limit)limit.hidden=true;

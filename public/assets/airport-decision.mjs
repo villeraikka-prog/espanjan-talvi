@@ -1,3 +1,4 @@
+import {renderRound} from "./airport-round.mjs";
 import {margins} from "./airport-backup.mjs";
 import {flightMargin} from "./flight-margin.mjs";
 
@@ -58,6 +59,7 @@ function refresh(){
     lines.push([bags||pram?"Varaa aikaa matkatavaroille ja tarkista auton tavaratila.":"",seats?"Vahvista lastenistuimet ja niiden hinta ennen varausta.":""].filter(Boolean).join(" "));
   }
   const back=flightMargin(value("flight-time"),value("flight-lead"),value("flight-arrival"),checked("flight-previous"));
+  renderRound(selection,gap,back);
   if(back)lines.push("Paluu · terminaalissa viimeistään "+back.deadline+". "+(back.gap==null?"Tarkista ensimmäisen vuoron saapumisaika.":back.checkDay?"Tarkista saapumispäivä.":back.gap<=0?"Valitse aikaisempi lähtö tai sovi nouto etukäteen.":"Varaa "+back.gap+" minuutista aikaa myös kävelyyn lähtöaulaan."));
   const panel=get("kyytivalinta");
   const primary=panel.querySelector(".choice-actions a");
@@ -72,7 +74,7 @@ function refresh(){
 }
 if(typeof document!=="undefined"){
   document.addEventListener("input",e=>{
-    if(e.target.closest(".air-clock, .mile-request, #paluulento"))refresh();
+    if(e.target.closest(".air-clock, .mile-request, #paluulento, #rt-box input"))refresh();
   });
   window.addEventListener("pageshow",refresh);
 }

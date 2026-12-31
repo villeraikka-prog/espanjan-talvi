@@ -39,6 +39,6 @@ export const transferGuide = {
     ${luggage.replace("</details>",bagRequest("Alicante")+"</details>")}
     ${choicePanel(false)}
     ${rides}
-    <p id="fare-times" hidden><a href="#ehdinko">Ehdinkö illan bussiin?</a> · <a href="#fare-back">Laske lähtöaika aamulennolle</a></p>
+    <p id="fare-times" hidden><a href="#ehdinko">Ehdinkö illan bussiin?</a> · <a href="#fare-back">Laske lähtöaika aamulennolle</a> · <a href="#meno-paluu">Lisää paluukyydin hinta</a></p>
     ${returnPlan}`,
 };

@@ -75,7 +75,7 @@ export const choicePanel=rail=>`<section class="mile-choice" id="kyytivalinta" h
   <div class="choice-actions">
     <a href="#ehdinko">Tarkista vaihtoaika</a>
     <a href="#${rail?"suora-kyyti":"area-rides"}">Vertaa suoraa kyytiä</a>
-    <a href="#paluulento">Suunnittele paluu</a>
+    <a href="#meno-paluu">Laske meno ja paluu</a>
   </div>
   <small>Arvio perustuu valintoihisi. Alle 15 minuutin vaihtovara on tässä vertailussa tiukka. Tarkista vuoro ja hinta matkapäivälle.</small>
 </section>`;

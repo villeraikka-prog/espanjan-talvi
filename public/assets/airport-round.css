@@ -1,0 +1,27 @@
+#meno-paluu{scroll-margin-top:6rem}
+#rt-box{--deep:#103f3b;--green:#145b51;margin:1.35rem 0;border-radius:1.2rem;background:#edf4ee;border:1px solid #c1d8ce;color:var(--deep);padding:clamp(.85rem,2vw,1.5rem);container-type:inline-size}
+#rt-box [hidden],#rt-box[hidden]{display:none!important}
+#rt-box .rt-top{display:flex;align-items:center;justify-content:space-between;gap:.45rem 1rem;flex-wrap:wrap;border-bottom:1px solid #bdd3c8;padding-bottom:.75rem}
+#rt-box .rt-top p{margin:0;color:#824322}
+#rt-box h3{margin:.65rem 0 .4rem;color:var(--deep);font:500 clamp(1.25rem,2vw,1.55rem)/1.2 Georgia,serif}
+#rt-box p{font-size:1rem;line-height:1.5;margin:.5rem 0}
+#rt-box a,#rt-box summary{display:flex;width:fit-content;align-items:center;color:var(--green);font:650 .96rem/1.35 system-ui;min-height:44px;text-underline-offset:.18em}
+#rt-box summary{display:list-item;padding:.65rem 0;cursor:pointer}
+#rt-box details{background:none;border:0;border-top:1px solid #b5cfc4;padding:0;margin:.6rem 0}
+#rt-box .rt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:.7rem}
+#rt-box .rt-grid>div{min-width:0}
+#rt-box label{display:grid;gap:.4rem;font:600 .97rem/1.4 system-ui;margin:.75rem 0;min-width:0}
+#rt-box :is(input:not([type=checkbox]),select){width:100%;min-width:0;height:46px;background:#fff;color:var(--deep);padding:.5rem;border:1px solid #73928c;border-radius:.6rem;font:400 1rem system-ui;box-sizing:border-box}
+#rt-box input[aria-invalid=true]{border:2px solid #ad3920}
+#rt-box .rt-check{display:flex;align-items:center;min-height:44px;cursor:pointer}
+#rt-same{width:1.25rem;height:1.25rem;flex:none;accent-color:#10534f}
+#rt-box .rt-summary{background:var(--deep);padding:1rem;border-radius:1rem;margin-top:.75rem;font-variant-numeric:tabular-nums}
+#rt-box .rt-summary h3{color:#ffe0a6;margin:0}
+#rt-box .rt-summary :is(p,div,strong){color:#fff;font-size:.96rem;line-height:1.45}
+#rt-list>div{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;border-top:1px solid #55827a;padding:.7rem 0}
+#rt-list>div:last-child{padding-bottom:0}
+#rt-list strong{white-space:nowrap}
+#rt-box #rt-budget{background:var(--green);color:white;padding:.65rem 1rem;border-radius:.75rem;text-decoration:none}
+#rt-box #rt-budget:hover{text-decoration:underline}
+#rt-box :focus-visible{outline:3px solid #b95824;outline-offset:3px}
+@container(max-width:640px){#rt-box .rt-grid{grid-template-columns:minmax(0,1fr);gap:0}}

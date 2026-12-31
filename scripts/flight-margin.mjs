@@ -36,7 +36,7 @@ export function returnPlan(id){
     <div class="ride-grid">
       <label for="flight-time">Lennon lähtö · ${port}<input type="time" id="flight-time"></label>
       <label for="flight-lead">Kentällä ennen lentoa (min)<input type="text" inputmode="numeric" id="flight-lead" maxlength="3" placeholder="Lentoyhtiön ohje"></label>
-      <label for="flight-arrival">Kyyti perillä kentällä<input type="time" id="flight-arrival"></label>
+      <label for="flight-arrival">${id==="fuengirola"?"Juna":id==="torrevieja"?"Bussi":"Kyyti"} perillä kentällä<input type="time" id="flight-arrival"></label>
     </div>
     <label for="flight-previous" class="ride-check"><input type="checkbox" id="flight-previous">Saavun kentälle lentoa edeltävänä päivänä</label>
     <p class="ride-answer" id="flight-result" role="status" aria-atomic="true"></p>

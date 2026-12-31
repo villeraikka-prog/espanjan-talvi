@@ -11,6 +11,11 @@ export function cents(raw) {
   return match ? Number(match[1])*100+Number((match[2]||"").padEnd(2,"0")) : null;
 }
 
+function directPrices(passengers,quote,night,area){
+  const pickup=quote??(["keskusta","la-mata"].includes(area)?(passengers<=4?6000:7500):null);
+  const taxi=passengers<=4?estimates[area]?.[night?1:0]??null:null;
+  return {pickup,taxi,custom:quote!==undefined};
+}
 export function compareTransfer({people,ticket,onward,quote,night,group=false,area="keskusta"}) {
   const passengers=Number(people);
   const fares={ticket:cents(ticket),onward:cents(onward),quote:quote.trim()?cents(quote):undefined};
@@ -19,8 +24,7 @@ export function compareTransfer({people,ticket,onward,quote,night,group=false,ar
   if(invalid.length)return {invalid};
   const tickets=(group?1:passengers)*fares.ticket;
   const bus=tickets+fares.onward;
-  const pickup=fares.quote??(["keskusta","la-mata"].includes(area)?(passengers<=4?6000:7500):null);
-  const taxi=passengers<=4?estimates[area]?.[night?1:0]??null:null;
+  const {pickup,taxi}=directPrices(passengers,fares.quote,night,area);
   return {tickets,bus,taxi,pickup,custom:fares.quote!==undefined,passengers,difference:pickup===null?null:pickup-bus};
 }
 
@@ -57,9 +61,16 @@ if(typeof document!=="undefined"){
       ...Object.fromEntries(inputs.map(key=>[key,field(key).value])),
       group:field("group").checked,night:field("time").value==="night",area
     });
-    const best=result.invalid?{}:bestDirect(result);
+    // A missing last mile must not erase a separate airport pickup offer.
+    const quote=field("quote").value.trim();
+    const arrival=result.invalid?.every(key=>key==="ticket"||key==="onward")
+      ?directPrices(Number(field("people").value),quote?cents(quote):undefined,field("time").value==="night",area)
+      :result;
+    const best=arrival.invalid?{}:bestDirect(arrival);
+    const ticket=cents(field("ticket").value);
+    const tickets=ticket>0?ticket*(field("group").checked?1:Number(field("people").value)):null;
     decision({area:routes.find(r=>!r.hidden).querySelector("h3,h4").textContent,
-      people:field("people").value,rail:false,price:result.bus,direct:best.cost,kind:best.label});
+      people:field("people").value,rail:false,tickets,price:result.bus,direct:best.cost,kind:best.label});
     const limit=field("limit");
     limit.hidden=true;
     if(field("group").checked&&!field("ticket").value.trim()){

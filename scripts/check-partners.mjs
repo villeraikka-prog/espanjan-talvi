@@ -65,6 +65,11 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
       winterad:"Talvivertailun mainoslinkki avattu", winterbudget:"Talvibudjetti siirretty"
     }))stage(key,label);
   }
+  if(html.includes('id="rt-box"')){
+    stage("round","Meno ja paluu laskettu");
+    stage("roundsearch","Paluukyydin hakuun");
+    stage("roundbudget","Kenttämatkat budjettiin");
+  }
   if(page==="/lomaviikon-saa/"){
     stage("visit","Säävertailu näkyvissä");
     stage("season","Kevätviikko valittu");
