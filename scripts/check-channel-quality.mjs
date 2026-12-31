@@ -99,3 +99,14 @@ assert.equal(wr(sampleHour).alerts.length,1);
 assert.equal(wr(sampleHour,[{day:"2026-12-27",placement:"eo_wm1_1",hits:1}]).alerts.length,0);
 assert.equal(wr(sampleHour.map(r=>({...r,is_bot:1}))).alerts.length,0);
 assert.deepEqual(wr([],["stage-winter","stage-winterad","eo_wm1_1"].map(placement=>({day:"2026-12-30",page:"/artikkelit/espanja-tammikuussa/",partner:placement.startsWith("stage")?"internal":"Expedia",placement,hits:1}))).rows[0],["tammikuu",1,0,0,0,0,1,0,1]);
+
+import {campaignHours} from "./channel-quality.mjs";
+const cluster=["a","b","c","a","b"].map(sub_id=>({...redirect,created_at_hour:0,campaign_name_en:"Demo",sub_id}));
+const locations=Object.fromEntries(["a","b","c"].map(k=>[page+"|"+partner+"|"+k,[]]));
+const buckets=(r=[],h=[])=>campaignHours(day,day,[...cluster,...r],h,[],locations);
+assert.equal(buckets()[0].review,true);
+assert.equal(buckets([],[{...hit,placement:"a"}])[0].noOpen,3);
+assert.equal(buckets([{...cluster[0],sub_id:"unknown"}])[0].review,false);
+assert.equal(buckets([{...cluster[0],is_bot:1},{...cluster[1],created_at_hour:25}])[0].total,5);
+assert.equal(buckets([{...cluster[0],campaign_name_en:"Other"}]).length,2);
+assert.throws(()=>buckets([{...cluster[0],traffic_source:1}]));

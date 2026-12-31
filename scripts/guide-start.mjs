@@ -7,6 +7,7 @@ export function guideActions(items) {
 }
 
 export function monthActions(month) {
+  if(month===5) return guideActions([["kohdetoive","Valitse kohde"],["toukokuu-saataulukko","Sää ja merivesi"],["rantavalinta","Milloin rannalle?"]]);
   if(month===2) return guideActions([["kohdetoive","Valitse kohde"],["saa","Sää ja merivesi"],["lomaviikko","Hiihtoloma lasten kanssa"]]);
   return guideActions([["kohdetoive","Valitse kohde"],[weather[month] || "saa","Sää ja merivesi"],["matka-aika",month>=3 && month<=6?"Maalis–kesäkuu":"Vertaa kuukausia"]]);
 }

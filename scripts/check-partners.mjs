@@ -54,6 +54,10 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
     '<a href="'+href+'" rel="sponsored">Mainoslinkki · '+partner+'</a>').join("") : "";
   const placements=html+extra+budget;
   const stage=(name,label)=>register(page,"internal","stage-"+name,label,"vaihe");
+  if(page==="/artikkelit/espanja-toukokuussa/"){
+    stage("shorechoice","Rantatoiveita muutettu");
+    stage("shoresearch","Rantavertailusta majoitushakuun");
+  }
   if(page==="/budjetti/"){
     stage("room-quote","Majoitustarjousta kokeiltu");
     stage("room-search","Hintarajasta majoitushakuun");

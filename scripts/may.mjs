@@ -1,3 +1,29 @@
+import {shores,modes,compare,degrees} from "../public/assets/shore-choice.mjs";
+export const selector=`<div id="rantavalinta" aria-labelledby="shore-title" role="region">
+<h3 id="shore-title">Milloin rannalle kannattaa lähteä?</h3>
+<div id="shore-controls" hidden>
+<label for="shore-mode">Mikä on tärkeintä?<select id="shore-mode">${Object.entries(modes).map(([id,[label]])=>`<option value="${id}"${id==="swim"?" selected":""}>${label}</option>`).join("")}</select></label>
+<label for="shore-city">Lomakohde<select id="shore-city">${shores.map(t=>`<option value="${t.id}">${t.name}</option>`).join("")}</select></label>
+<label for="shore-flex"><input type="checkbox" id="shore-flex" checked> Myös kesäkuu käy</label>
+<label for="shore-kids"><input type="checkbox" id="shore-kids"> Mukana on lapsia</label>
+</div>
+<p id="shore-rule">${modes.swim[3]}</p>
+<div class="shore-grid">
+<div class="shore-chart">
+<p>Päivän ylin / merivesi · keskiarvot °C</p>
+<div><span>Kohde</span><span>Toukokuu</span><span>Kesäkuu</span></div>
+${shores.map(t=>`<div data-shore="${t.id}"><a href="/kohteet/${t.id}/#kuukausivertailu">${t.name}</a>${compare(t.id,"swim",true).months.map(v=>`<span class="${v.ok?"shore-ok":""}">${degrees(v.day)} / ${degrees(v.sea)}</span>`).join("")}</div>`).join("")}
+<small>Alleviivaus kertoo, milloin lämpörajat täyttyvät. Yksittäisen viikon sää voi poiketa keskiarvosta.</small>
+</div>
+<div class="shore-card" hidden>
+<div role="status" aria-atomic="true"><strong id="shore-result"></strong><p id="shore-note"></p><p id="shore-family"></p></div>
+<a id="shore-offer" href="/budjetti/">Tarkista matkan hinta</a>
+<a id="shore-guide" href="#lomaviikko">Katso viikon ohjelma</a>
+</div>
+</div>
+<noscript>Jos toivot 20-asteista merivettä, valitse kesäkuussa Alicante, Valencia tai Torrevieja. <a href="#lammitetty-allas">Vertaa myös lämmitetyn altaan hintaa.</a></noscript>
+</div>`;
+
 import { trips } from "../public/assets/trip-data.mjs";
 
 // NASA POWER T2M_MAX, 2001–2025. Verify with python scripts/check-may-climate.py.

@@ -63,6 +63,9 @@ function firstStage(name) {
   guideStages.add(name);
   return true;
 }
+document.addEventListener("change",event=>{
+  if(event.target.closest?.("#shore-controls"))guideAction(event,"shorechoice");
+});
 function guideAction(event,stage) {
   if(!event.isTrusted || navigator.doNotTrack==="1" || navigator.globalPrivacyControl)return;
   const canonical=document.querySelector('link[rel="canonical"]')?.href;
@@ -70,6 +73,7 @@ function guideAction(event,stage) {
 }
 document.addEventListener("click",event=>{
   if(event.button!==0)return;
+  if(event.target.closest("#shore-offer"))guideAction(event,"shoresearch");
   if(event.target.closest("#rt-search"))guideAction(event,"roundsearch");
   if(event.target.closest("#rt-budget"))guideAction(event,"roundbudget");
   if(event.target.closest('#room-search[href="#loma-majoitushaku"]'))guideAction(event,"room-search");

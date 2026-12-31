@@ -160,3 +160,37 @@ export function reviewDays(audit, hasViews) {
     peak:Math.max(0,...d.hours.values()), silent:d.noSignal
   }));
 }
+
+// Preserve totals. Flag clusters for review, never infer visits or sales from redirects.
+export function campaignHours(from,to,tp,detail,views,events) {
+  const match=resolver(events), groups=new Map();
+  const counts=rows=>{
+    const totals=new Map();
+    for(const r of rows||[]){
+      const key=[r.day,r.page,r.partner,r.placement].join("|");
+      totals.set(key,(totals.get(key)||0)+Number(r.hits));
+    }
+    return totals;
+  };
+  const opens=counts(detail), seen=counts(views);
+  for(const r of tp){
+    if(r.date<from||r.date>to||r.type!=="redirect"||!cleared(r))continue;
+    if(Number(r.traffic_source)!==617588)throw Error("Väärä Travelpayouts-projekti");
+    const hour=String(r.created_at_hour);
+    if(!/^(?:[01]?\d|2[0-3])$/.test(hour))continue;
+    const campaign=r.campaign_name_en||"Tuntematon";
+    const key=[r.date,hour.padStart(2,"0"),campaign].join("|");
+    if(!groups.has(key))groups.set(key,{date:r.date,hour:Number(hour),campaign,total:0,ids:new Set(),unmapped:0,noOpen:0,noView:0});
+    const g=groups.get(key);
+    g.total++;
+    if(r.sub_id)g.ids.add(r.sub_id);
+    const slot=match(r.sub_id);
+    if(!slot){g.unmapped++;continue;}
+    const dayKey=[r.date,...slot].join("|");
+    if(!opens.get(dayKey))g.noOpen++;
+    if(!seen.get(dayKey))g.noView++;
+  }
+  return [...groups.values()].map(({ids,...g})=>({...g,links:ids.size,
+    review:g.date>="2026-12-21"&&g.total>=5&&ids.size>=3&&g.noOpen===g.total
+  })).sort((a,b)=>Number(b.review)-Number(a.review)||b.total-a.total);
+}

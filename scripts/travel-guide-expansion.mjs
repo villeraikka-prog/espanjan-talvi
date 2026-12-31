@@ -169,7 +169,7 @@ export const seasonalTravelArticles = [
   {
     slug: "espanja-toukokuussa",
     title: "Espanja toukokuussa",
-    pageTitle: "Espanjan sää toukokuussa – lämpötila ja merivesi",
+    pageTitle: "Espanja toukokuussa – missä on lämmintä ja voiko jo uida?",
     description: "Torreviejassa päivän ylin on toukokuussa noin 24 °C ja merivesi 18 °C. Vertaa Alicanten, Málagan ja Valencian säätä ja katso, mitä kesäkuussa muuttuu.",
     topic: "Matka-aika",
     lede: "Alicantessa, Torreviejassa, Málagassa ja Valenciassa päivän ylin lämpötila on toukokuussa keskimäärin 23–24 °C. Meri on vielä viileä. Jos haluat uida pitkään, vertaa Torreviejan toukokuuta kesäkuuhun.",
@@ -244,7 +244,7 @@ export const seasonalTravelArticles = [
       {
         id: "helteet", heading: "Minne jos helle väsyttää?",
         html: `<p><a href="/kohteet/cadiz/?kuukausi=6">Cádizissa</a> päivän ylin on keskimäärin 25,3 °C. Sisämaassa <a href="/kohteet/murcia/?kuukausi=6">Murciassa</a> vastaava luku on 31 °C. Jos helle väsyttää, lähde <a href="/kohteet/cadiz/#cadiz-paivassa">Cádizissa rannan suuntaan</a>. <a href="/kohteet/murcia/#murcia-paivassa">Murcian vanhankaupungin kierros</a> kannattaa aloittaa aamulla.</p>
-        <p>Málagassa käy Alcazabassa aamulla ja jätä museot iltapäivään. Tarkista <a href="/kohteet/malaga/#linnoitukset">linnoitusten reitit ja liput</a>. Toukokuussa päivät ovat keskimäärin lähes neljä astetta viileämpiä. <a href="/artikkelit/espanja-toukokuussa/#rantakausi">Vertaa toukokuun alkua ja loppua</a>.</p>`
+        <p>Málagassa käy Alcazabassa aamulla ja jätä museot iltapäivään. Tarkista <a href="/kohteet/malaga/#linnoitukset">linnoitusten reitit ja liput</a>. Toukokuussa päivät ovat keskimäärin lähes neljä astetta viileämpiä. <a href="/artikkelit/espanja-toukokuussa/#rantakausi">Vertaa toukokuun alkua ja loppua</a> tai <a href="/artikkelit/espanja-toukokuussa/#rantavalinta">valitse rantakohde ilman ja meriveden lämpötilan perusteella</a>.</p>`
       },
     ],
   },

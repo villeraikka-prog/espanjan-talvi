@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import {pairMetrics} from "./pair-metrics.mjs";
 import {summary} from "./network-summary.mjs";
 import {events} from "./click-pages.mjs";
-import {reviewDays,quality, resolver, cleared, partnerRows} from "./channel-quality.mjs";
+import {campaignHours,reviewDays,quality, resolver, cleared, partnerRows} from "./channel-quality.mjs";
 const [from,to,...files]=process.argv.slice(2);
 assert.ok([from,to].every(v=>/^\d{4}-\d\d-\d\d$/.test(v)) && from<=to && files.length>=3,
   "Usage: node scripts/channel-report.mjs FROM TO gsc.json d1.json travelpayouts.json [partners.json] [campaigns.json]");
@@ -20,6 +20,7 @@ const page=p=>{
 };
 const inRange=r=>r.day>=from&&r.day<=to;
 const audit=quality(from,to,detail,visible,tp,events);
+const hours=campaignHours(from,to,tp,detail,visible,events);
 const review=reviewDays(audit,Boolean(visible));
 for(const [p,views,clicks,position] of search)Object.assign(page(p),{views,clicks,position});
 for(const r of clicks.filter(inRange)) page(r.page).own+=Number(r.hits);
@@ -122,6 +123,20 @@ function peak(day){
 console.log(`<!doctype html><html lang="fi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Espanjaopas · Sisäinen raportti</title>
 <style>body{max-width:1180px;margin:4vw auto;padding:1rem;background:#faf8f2;color:#123e3c;font:16px/1.5 system-ui}h1{font:2rem Georgia}section{overflow:auto}table{width:100%;border-collapse:collapse;background:white}td,th{padding:.75rem;text-align:right;border-bottom:1px solid #cdd}td:first-child,th:first-child{text-align:left}th{background:#123e3c;color:white}a{color:#085957}summary{cursor:pointer}details{font-size:.87rem}input{font:inherit;padding:.45rem;margin-bottom:1rem}th{white-space:nowrap}section{max-height:68vh}thead{position:sticky;top:0}tr.flag{background:#ffefd9}h2{font:1.55rem Georgia;margin-top:1.6em}p{max-width:85ch}header{color:#fff;background:#123e3c;border-radius:16px;padding:1rem 1.4rem}header h1,header p{margin:.25rem 0}.cards{margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:.6rem}.cards>div{background:white;padding:.9rem;border:1px solid #c9dbd4;border-radius:12px}.cards strong{display:block;font-size:1.55rem;color:#873819}.cards small{display:block}input{max-width:100%;box-sizing:border-box}section{border-radius:8px}td{min-width:5rem}td:first-child{min-width:12rem;overflow-wrap:anywhere}body{max-width:1270px}@media(max-width:600px){body{padding:.75rem}h1{font-size:1.65rem}.cards{grid-template-columns:1fr 1fr}.cards>div{padding:.7rem;overflow-wrap:anywhere}.cards strong{font-size:1.25rem}} </style>
 <header><p>ESPANJAOPAS · SISÄINEN RAPORTTI</p><h1>Google ja kumppanit</h1><p>${readable(from)} – ${readable(to)} · Viimeinen päivä voi olla kesken.</p></header>
+${to>="2027-01-01"?`<h2>Toukokuun rantavalitsin</h2><p>${["shorechoice","shoresearch"].map((stage,i)=>["Toiveita muutettu","Majoitushakuun siirrytty"][i]+" "+detail.filter(r=>inRange(r)&&r.page==="/artikkelit/espanja-toukokuussa/"&&r.partner==="internal"&&r.placement==="stage-"+stage).reduce((n,r)=>n+Number(r.hits),0)).join(" · ")}. Kumpikin vaihe kirjataan korkeintaan kerran sivulatausta kohti. Majoitushaku avaa oman laskurin. Se ei ole kumppaniklikkaus.</p>`:""}
+<h2>Kampanjoiden vilkkaimmat tunnit</h2>
+<p>Verkoston ilmoittama tunti. Tarkistusraja on vähintään viisi ohjausta kolmesta eri linkistä saman kampanjan sisällä ilman yhtään vastaavaa oman sivun avausta samana päivänä. Kohdistamattomat ohjaukset estävät liputuksen. Ajat voivat erota aikavyöhykkeen vuoksi. Säilytämme kaikki ohjaukset raportissa.</p>
+<section><table><thead><tr><th>Päivä ja tunti</th><th>Kampanja</th><th>Ohjauksia</th><th>Tunnisteita</th><th>Ilman avausta¹</th><th>Ilman näyttöä¹</th><th>Kohdistamatta</th><th>Tarkistus</th></tr></thead><tbody>
+${hours.filter((g,i)=>g.review||i<12).map(g=>`<tr class="${g.review?"flag":""}"><td>${readable(g.date)} klo ${g.hour}</td><td>${esc(g.campaign)}</td><td>${g.total}</td><td>${g.links}</td><td>${g.date>="2026-12-21"?g.noOpen:"—"}</td><td>${visible&&g.date>=audit.start?g.noView:"—"}</td><td>${g.unmapped}</td><td>${g.review?"Tarkista":"—"}</td></tr>`).join("")}</tbody></table></section>
+<p>¹ Saman päivän ja linkin perusteella. Aineistosta ei tunnisteta yksittäistä vierailijaa. Mukana vain ohjaukset, joilla on kellonaika ja verkoston bottilippu 0. Tunnittamatta jäi ${totalDay("redirects")-hours.reduce((n,g)=>n+g.total,0)} ohjausta.</p>
+<h2>Majoituslinkkien avaukset ja tulot</h2>
+<section><table><thead><tr><th>Kumppani</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>Verkoston avaukset</th><th>Maksettu</th></tr></thead><tbody>
+${["Expedia","Interhome"].map(name=>{
+  const count=rows=>rows.filter(r=>inRange(r)&&r.partner===name).reduce((n,r)=>n+Number(r.hits),0);
+  const partner=outside.filter(r=>r.partner===name);
+  return `<tr><td>${name}</td><td>${hasViews?count(visible):"—"}</td><td>${to<"2026-12-21"?"—":count(detail)}</td><td>${partner.length?partner.reduce((n,r)=>n+r.openings,0):"Ei raporttirivejä"}</td><td>${partner.length?money(partner.reduce((n,r)=>n+Math.round(r.paidEUR*100),0)):"—"}</td></tr>`;
+}).join("")}</tbody></table></section>
+<p>Vain tuodut CJ:n ja TradeTrackerin rivit. Avaukset ja maksut voivat koskea eri varauksia. Oman sivun linkkinäytöt alkaen 26.12.2026 ja linkkikohtaiset avaukset alkaen 21.12.2026.</p>
 ${review.length?`<h2>Tarkista poikkeavat päivät</h2>
 <p>Vähintään 10 ohjausta vähintään viideltä linkiltä. Alle 10 %:lle löytyy mahdollinen vastine omista avauksista samana päivänä. Tämä on tarkistusraja. Luvut ovat mukana raportissa, eikä niistä voi päätellä kävijöiden määrää.</p>
 <ul>${review.map(d=>`<li>${readable(d.date)} · ${d.total} ohjausta, ${d.links} linkkitunnistetta. ${d.overlap?"Enintään "+d.overlap+" vastaavaa avausta.":"Ei vastaavia avauksia omassa mittauksessa."} Ilman näyttöä ja avausta ${d.silent} kohdistettua ohjausta.${d.peak?" Vilkkaimpana tuntina "+d.peak+" ohjausta.":""}</li>`).join("")}</ul>`:""}

@@ -1,4 +1,4 @@
-import { mayWeeks } from "./may.mjs";
+import { mayWeeks,selector } from "./may.mjs";
 import { springView } from "../public/assets/spring.mjs";
 import { monthNames, format } from "../public/assets/weather-match.mjs";
 
@@ -19,7 +19,7 @@ export function springPanel(month,place,options,adjacent) {
     <header><p class="eyebrow">Maaliskuusta kesäkuuhun · Manner-Espanja</p>
       <h2 id="mw-title">${title}</h2><p>${lead}</p>
     </header>
-    ${month===5?mayWeeks:""}<div class="sp-controls" hidden>
+    ${month===5?selector+mayWeeks:""}<div class="sp-controls" hidden>
       <label for="mw-place">Kohde<select id="mw-place">${options}</select></label>
       <label for="spring-day">Päivän ylin vähintään<select id="spring-day">${opts([18,20,22,24,26,28,30],22)}</select></label>
       <label for="mw-limit">Merivesi vähintään<select id="mw-limit">${opts([16,18,20,22,24,26],20)}</select></label>

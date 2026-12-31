@@ -873,7 +873,7 @@ for (const filePath of pages) {
     }
     if (html.includes('data-pick-month=')) {
       assert.deepEqual([...actions.matchAll(/href="#([^"]+)"/g)].map(m=>m[1].replace(/^.+-saataulukko$/, "saa")),
-        ["kohdetoive","saa",filePath.includes("espanja-helmikuussa")?"lomaviikko":"matka-aika"], filePath);
+        ["kohdetoive","saa",filePath.includes("espanja-helmikuussa")?"lomaviikko":filePath.includes("espanja-toukokuussa")?"rantavalinta":"matka-aika"], filePath);
     }
     if (filePath.includes('-lentokentalta-')) assert.match(actions, /href="#(paluu|paluumatka)"/, filePath);
   }
@@ -2269,7 +2269,10 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
     const page = staticHtml("/artikkelit/espanja-" + slug + "kuussa/");
     assert.ok(page.includes(`href="/minne-espanjaan/?kuukausi=${month}#valitsin"`));
     const panel = page.split(`data-month-window="${month}"`)[1].split("</section>")[0];
-    assert.equal(panel.split("</select>")[0].match(/<option /g).length, trips.length);
+    assert.equal(panel.split('id="mw-place"')[1].split("</select>")[0].match(/<option /g).length, trips.length);
+    if(month===5){
+      for(const field of ["shore-mode","shore-city"])assert.equal(panel.split('id="'+field+'"')[1].split("</select>")[0].match(/<option /g).length,4);
+    }
     assert.ok(panel.includes(`value="${initial}" selected`));
     const rows = [...panel.matchAll(/<td>([\d,]+) (?:°C|mm)<\/td>/g)].map(m=>Number(m[1].replace(",",".")));
     const year = trips.find(d=>d.id===initial).year;

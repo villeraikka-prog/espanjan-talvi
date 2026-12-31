@@ -752,6 +752,8 @@ export const events = {
   "/artikkelit/torrevieja-majoitusalueet/|Tiqets|eo_a_torreviejam_aqua": ["nähtävyys","Vesipuistopäivä lasten kanssa"],
   "/artikkelit/torrevieja-majoitusalueet/|Interhome|torrevieja-opas": ["loma-asunto","Vertaa kahta majoitusta"],
   "/artikkelit/torrevieja-majoitusalueet/|Expedia|h-torrevieja-majoitusalue-torrevieja": ["hotelli","Jos viivyt vain muutaman yön"],
+  "/artikkelit/espanja-toukokuussa/|internal|stage-shorechoice": ["vaihe","Rantatoiveita muutettu"],
+  "/artikkelit/espanja-toukokuussa/|internal|stage-shoresearch": ["vaihe","Rantavertailusta majoitushakuun"],
   "/artikkelit/espanja-toukokuussa/|internal|kohde": ["nähtävyys","lomaviikko"],
   "/artikkelit/espanja-toukokuussa/|internal|dyynit": ["päiväretki","lomaviikko"],
   "/artikkelit/espanja-toukokuussa/|internal|kentta": ["kuljetus","lomaviikko"],

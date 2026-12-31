@@ -32,3 +32,27 @@
   #rantakausi table { font-size:.82rem }
   #kaupunkiloma .may-trip-choices li { padding:.85rem }
 }
+
+#rantavalinta{scroll-margin-top:6rem;margin:1.2rem 0 2rem;font-variant-numeric:tabular-nums}
+#shore-controls:not([hidden]),.shore-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1rem}
+#shore-controls label{font:600 1rem/1.35 system-ui}
+#shore-controls select{box-sizing:border-box;display:block;width:100%;margin-top:.35rem;border:1px solid #78968a;background:white;border-radius:.6rem;font:inherit;color:#13453f;min-height:46px;padding:.45rem}
+#shore-controls label:has(input){display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:.45rem;min-height:44px;cursor:pointer}
+#shore-controls input{min-height:20px;padding:0;height:20px;width:20px;accent-color:#175c50}
+#rantavalinta #shore-rule{margin:.5rem 0 1rem}
+.shore-chart>div{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;align-items:center;padding:.65rem .2rem;border-top:1px solid #cfddd1;font-size:.94rem}
+.shore-chart span{text-align:center}
+.shore-chart .shore-current{background:#e2f1e7;font-weight:700}
+.shore-chart .shore-ok{text-decoration:underline 2px #187866;text-underline-offset:.25rem}
+.shore-chart small{display:block;margin:.7rem 0;font-size:.9rem}
+.shore-card{background:#faefd8;padding:1.1rem;border-radius:1rem}
+.shore-card strong{display:block;font:600 1.35rem/1.25 Georgia,serif;margin-bottom:.6rem}
+#rantavalinta .shore-card a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;font-weight:650;line-height:1.35}
+#rantavalinta #shore-offer{background:#15584e;color:white;border-radius:.7rem;padding:.45rem;text-decoration:none}
+@media(max-width:1050px){.shore-grid{grid-template-columns:1fr}.shore-card{grid-row:1;margin-bottom:.75rem}}
+@media(max-width:600px){
+ #shore-controls:not([hidden]){grid-template-columns:1fr;gap:.25rem}
+ #rantavalinta{margin-inline:-.4rem}
+ .shore-chart>div{font-size:clamp(.78rem,3.55vw,.94rem);padding-inline:0;grid-template-columns:1fr 1.4fr 1.4fr}
+ .shore-card{padding:.8rem}
+}

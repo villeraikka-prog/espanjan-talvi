@@ -49,7 +49,7 @@ export const seasonDescriptions={
   2:"Minne Espanjaan helmikuussa? Vertaa kuuden kohteen säätä ja lomahintoja. Katso Fuengirolan hiihtolomavinkit ja tarkista lämmitetyt altaat.",
   3:"Missä Espanjassa on maaliskuussa 20 astetta? Vertaa alkukuuta ja loppukuuta, katso meriveden lämpötila ja laske loman hinta kuudessa kohteessa.",
   4:"Huhtikuussa Málagan seudulla on päivisin noin 21 °C, meressä 16 °C. Vertaa kevään uintikelejä ja laske, mitä viikko Fuengirolassa maksaisi kahdelle.",
-  5:"Torreviejassa päivän ylin lämpötila on toukokuussa keskimäärin 24 °C ja meriveden lämpötila 18 °C. Vertaa neljän rannikkokohteen säätä ja sateita.",
+  5:"Torreviejassa päivän ylin lämpötila on toukokuussa keskimäärin 24 °C ja merivesi 18 °C. Vertaa neljän kohteen säätä ja katso, kannattaako odottaa kesäkuuta.",
   6:"Alicanten edustalla meri on kesäkuussa keskimäärin 21,8 °C ja Málagan edustalla 19,8 °C. Vertaa rantoja ja laske viikon hinta Benidormissa.",
   9:"Syyskuussa päivän ylin on sekä Alicantessa että Málagassa noin 28 °C. Meri on Alicantessa noin 25 °C ja Málagassa 22 °C. Vertaa myös sateita ja öitä."
 };
