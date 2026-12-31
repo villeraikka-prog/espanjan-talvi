@@ -309,7 +309,7 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
       }
       comparison.importCosts(q.costs[1]);
       el("sample").hidden=false;
-      note.textContent=q.cities[1]==="benidorm"?"Seitsemän päivän ja kuuden yön vertailu. Ruoka on ravintolakuluissa, retket muissa kuluissa. Tarkista esimerkkihinnat ennen varausta.":q.cities[0]==="javea-xabia"?"Majoitus, lennot, kyydit ja auto siirtyivät vertailusta. Tarkista tyhjiksi jättämäsi kulut ja lisää ruoka ja retket.":"Vertailusta tuodut hinnat voivat olla esimerkkejä. "+(q.cities[0]==="almeria"?
+      note.textContent=q.cities[1]==="los-alcazares"?"Rantavertailusta siirrettiin majoitus ja kenttäkyydit. Tarkista esimerkkihinnat ja lisää lennot, ruoka ja retket.":q.cities[1]==="benidorm"?"Seitsemän päivän ja kuuden yön vertailu. Ruoka on ravintolakuluissa, retket muissa kuluissa. Tarkista esimerkkihinnat ennen varausta.":q.cities[0]==="javea-xabia"?"Majoitus, lennot, kyydit ja auto siirtyivät vertailusta. Tarkista tyhjiksi jättämäsi kulut ja lisää ruoka ja retket.":"Vertailusta tuodut hinnat voivat olla esimerkkejä. "+(q.cities[0]==="almeria"?
         "Yhteiset menot, kuten lennot ja ruoka, ovat kohdassa Muut kulut.":
         "Majoitus sisältää lisämaksut. Kyydeissä ovat mukana paikallismatkat. Ruoka ja retket ovat kohdassa Muut kulut.")+
         " Vähennä sieltä erikseen kirjaamasi menot. Tarkista myös matkapäivät ja maksut.";

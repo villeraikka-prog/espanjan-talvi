@@ -79,7 +79,7 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
     stage("compared","Kaksi hintaa laskettu");
     stage("prices","Siirtymä hintahakuihin");
   }
-  if(html.includes('class="fb-tool"')){
+  if(html.includes('class="fb-tool"')||html.includes('class="shore-tool"')){
     stage("visit","Vertailusivu näkyvissä");
     stage("pair-budget","Budjettisiirtoa painettu");
   }

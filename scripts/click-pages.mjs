@@ -266,6 +266,11 @@ export default {
     "Kiwitaxi",
     "Tiqets"
   ],
+  "/artikkelit/torrevieja-vai-los-alcazares/": [
+    "Expedia",
+    "Interhome",
+    "Kiwitaxi"
+  ],
   "/artikkelit/fuengirola-vai-benidorm/": [
     "Expedia",
     "Interhome",
@@ -852,6 +857,14 @@ export const events = {
   "/artikkelit/fuengirola-vai-torrevieja/|Kiwitaxi|eo_pair_torrevieja": ["kenttäkyyti","Torrevieja"],
   "/artikkelit/fuengirola-vai-torrevieja/|Tiqets|eo_a_fuengirolav_eo_fue": ["nähtävyys","Kumpi sopii lasten retkipäivään?"],
   "/artikkelit/fuengirola-vai-torrevieja/|Tiqets|eo_a_fuengirolav_aqua": ["nähtävyys","Kumpi sopii lasten retkipäivään?"],
+  "/artikkelit/torrevieja-vai-los-alcazares/|internal|stage-visit": ["vaihe","Vertailusivu näkyvissä"],
+  "/artikkelit/torrevieja-vai-los-alcazares/|internal|stage-pair-budget": ["vaihe","Budjettisiirtoa painettu"],
+  "/artikkelit/torrevieja-vai-los-alcazares/|internal|stage-calculator": ["vaihe","Laskuria muokattu"],
+  "/artikkelit/torrevieja-vai-los-alcazares/|Expedia|eo-shore-torrevieja": ["hotelli","Torrevieja"],
+  "/artikkelit/torrevieja-vai-los-alcazares/|Interhome|shore-torre": ["loma-asunto","Torrevieja"],
+  "/artikkelit/torrevieja-vai-los-alcazares/|Kiwitaxi|eo_lag_torre": ["kenttäkyyti","Torrevieja"],
+  "/artikkelit/torrevieja-vai-los-alcazares/|Expedia|eo-shore-los-alcazares": ["hotelli","Los Alcázares"],
+  "/artikkelit/torrevieja-vai-los-alcazares/|Kiwitaxi|eo_lag_los": ["kenttäkyyti","Los Alcázares"],
   "/artikkelit/fuengirola-vai-benidorm/|internal|stage-visit": ["vaihe","Vertailusivu näkyvissä"],
   "/artikkelit/fuengirola-vai-benidorm/|internal|stage-pair-budget": ["vaihe","Budjettisiirtoa painettu"],
   "/artikkelit/fuengirola-vai-benidorm/|internal|stage-calculator": ["vaihe","Laskuria muokattu"],

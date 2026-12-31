@@ -74,7 +74,7 @@ for path in ["/","/artikkelit/","/artikkelit/espanja-helmikuussa/","/kohteet/fue
     assert path in parents[ski],path
 # Pages previously unknown or discovered but not indexed, plus the coastal comparisons.
 guides=["espanja-lokakuussa","espanja-marraskuussa","hiihtoloma-espanjassa","paasiainen-espanjassa","hotelli-vai-loma-asunto-espanjassa",
-        "espanja-huhtikuussa","espanja-kesakuussa","malaga-vai-fuengirola","benidorm-vai-torrevieja","fuengirola-vai-benidorm",
+        "espanja-huhtikuussa","espanja-kesakuussa","malaga-vai-fuengirola","benidorm-vai-torrevieja","fuengirola-vai-benidorm","torrevieja-vai-los-alcazares",
         "alicanten-lentokentalta-keskustaan","alicanten-lentokentalta-benidormiin",
         "alicanten-lentokentalta-calpiin","malagan-lentokentalta-keskustaan","malagan-lentokentalta-marbellaan"]
 for target in ["/lomaviikon-saa/"]+["/artikkelit/"+slug+"/" for slug in guides]:
