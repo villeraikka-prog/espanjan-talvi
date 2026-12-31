@@ -65,7 +65,6 @@ guide("malaga-vai-alicante","kartat","Málaga myöhäisellä lennolla","Vertaa k
 guide("espanja-syyskuussa","rantaloma-ilman-autoa","Vaihtoehto sadepäivälle Valenciassa","Akvaariossa liikut myös ulkona rakennusten välillä. Tarkista käyntiaika ja varaa mukaan sadevaate.",["sea","Tarkista Oceanogràficin liput"]);
 for (const [slug,heading,tip,a,b] of [
  ["roquetas-de-mar-vai-almerimar","Kumpi sopii aamulenkille?","Etsi huone Playa Serenan tai Almerimarin sataman läheltä. Vertaile samoja öitä ja tarkista, sisältyykö aamiainen.","roquetas-de-mar","almerimar"],
- ["javea-vai-denia","Mistä pääsee rannalle jalan?","Etsi asunnot samoille päiville. Tarkista Jáveassa etäisyys Arenalille ja Déniassa, kuinka kaukana satamasta asunto sijaitsee.","javea-xabia","denia"],
  ["costa-blanca-vai-costa-calida","Kaksi rantakohdetta samoille päiville","Vertaa Calpen loma-asunnon kokonaishintaa Los Alcázaresin hotellihuoneeseen. Laske mukaan loppusiivous, ateriat ja matka lentoasemalta.","calp","los-alcazares"]
 ]) guide(slug,"kartat",heading,tip,a,b);
 guide("costa-de-almeria-ilman-autoa","jatka-vertailuun","Valitse tukikohta bussin mukaan","Almeríassa tarkista kävelymatka linja-autoasemalle. Roquetasissa etsi Urbaa ja Almerimarissa venesatamaa. Veran haku kattaa myös sisämaan, joten tarkista rannalle vievä kävelyreitti kartalta.","almeria","roquetas-de-mar","almerimar","vera");
@@ -85,7 +84,7 @@ guide("torrevieja-majoitusalueet","jatka-vertailuun","Jos viivyt vain muutaman y
 guide("alicante-ilman-autoa","kenttakyyti","Hotelli ilman taksimatkaa","Etsi hotellin lähin C6-pysäkki ja tarkista reitti laukkujen kanssa. Vanhassakaupungissa lyhyeenkin matkaan voi kuulua portaita.","hotel:alicante");
 guide("aurinkorannikko-ilman-autoa","lentoasemalta-perille","Yöpaikka C1-radan varrelta","Tarkista kävelymatka asemalle hotellin kartalta. Jos palaat Málagasta illalla, katso myös päivän viimeinen juna.","hotel:malaga","hotel:fuengirola");
 guide("costa-blanca-vai-aurinkorannikko","jatka-vertailuun","Kaupunkihotelli rannan lähellä","Vertaa ensin samoja öitä Alicantessa ja Málagassa. Tarkista erikseen kävelymatkat rannalle ja keskustaan.","hotel:alicante","hotel:malaga");
-function partnerLink(input, slug) {
+export function partnerLink(input, slug) {
   let partner, label, href;
   if (Array.isArray(input)) {
     const [key, text] = input;
@@ -114,8 +113,8 @@ export function insertOffers(html,path,block) {
     const anchor = new RegExp('<section [^>]*(?:id|aria-labelledby)="'+before+'"');
     if (!anchor.test(html)) throw Error(path+" missing "+before);
     const tip=hotelTips[slug];
-    const pair=slug==="javea-vai-denia" || slug==="malaga-vai-alicante";
-    const hotels=pair?(slug==="javea-vai-denia"?["javea-xabia","denia"]:["malaga","alicante"]):tip?[tip[0]]:[];
+    const pair=slug==="malaga-vai-alicante";
+    const hotels=pair?["malaga","alicante"]:tip?[tip[0]]:[];
     const note=tip?" "+tip[1]:pair?" Jos viivyt vain viikonlopun, vertaa myös hotellien hintoja kummassakin kaupungissa.":"";
     const card = `<aside class="trip-booking"><h2>${heading}</h2><p>${advice}${note}</p><div>${[...ids,...hotels.map(id=>"hotel:"+id)].map(input=>partnerLink(input,slug)).join("")}</div></aside>`;
     html = html.replace(anchor,match=>block(card)+match);

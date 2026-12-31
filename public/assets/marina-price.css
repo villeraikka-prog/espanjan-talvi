@@ -1,0 +1,37 @@
+#majoitushinta {--pine:#104f4c;--edge:#b4ccc5;scroll-margin-top:6rem}
+#majoitushinta [hidden]{display:none}
+.jd-grid,.jd-party,.jd-row,#jd-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.jd-place,#jd-calc{background:#f1f7f4;padding:clamp(.85rem,3vw,1.5rem);border-radius:1rem;border:1px solid #d5e4de;min-width:0}
+#majoitushinta h3{margin:0 0 .7rem;font-size:1.35rem}
+.jd-place{display:flex;flex-direction:column;align-items:stretch}
+.jd-place p{flex:1}
+.jd-links{display:grid;gap:.45rem;margin-top:.85rem}
+#majoitushinta .jd-links a{border:1px solid var(--edge);background:white;color:var(--pine);border-radius:.7rem;padding:.7rem;display:block;font-weight:650;font-size:1rem;line-height:1.4;overflow-wrap:anywhere}
+#majoitushinta .jd-links a:hover{background:#fff5da}
+.jd-links span{display:block;font-weight:500;font-size:.81rem}
+#jd-presets{display:flex;gap:.45rem;flex-wrap:wrap}
+#majoitushinta button{min-height:44px;background:white;color:var(--pine);border:1px solid var(--pine);padding:.6rem .9rem;border-radius:1.5rem;font:inherit;font-weight:650;cursor:pointer}
+#majoitushinta button:is(:hover,[aria-pressed=true],#pair-transfer){background:var(--pine);color:white}
+#majoitushinta button:disabled{opacity:.6;cursor:default}
+#majoitushinta :focus-visible{outline:3px solid #af5700;outline-offset:3px}
+#majoitushinta label{font-size:.92rem;font-weight:650;display:block;min-width:0}
+#majoitushinta :is(input,select){display:block;font:inherit;font-size:1rem;color:#153f3d;background:white;border:1px solid #779892;border-radius:.5rem;min-height:46px;padding:.45rem;width:100%;min-width:0}
+#majoitushinta [aria-invalid=true]{border:2px solid #b12411}
+.jd-party{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:1rem}
+.jd-row{gap:.3rem 1rem;margin-top:.7rem}
+.jd-row strong{grid-column:1/-1;font-size:.95rem}
+#majoitushinta .jd-sum{background:var(--pine);padding:1rem;border-radius:.75rem;margin:1rem 0;color:white;overflow-wrap:anywhere}
+#majoitushinta .jd-sum p{color:white;margin:.6rem 0 0}
+#jd-totals{font-size:.9rem}
+#jd-totals strong{display:block;color:#ffdf94;font-size:clamp(1.05rem,3vw,1.55rem)}
+@media(max-width:680px){
+ #jd-places .jd-grid,#jd-routes{grid-template-columns:1fr}
+ .jd-row,.jd-party,#jd-totals{column-gap:.45rem}
+ #jd-calc{margin-inline:-.65rem}
+ #majoitushinta button{font-size:.92rem;padding:.5rem .65rem}
+ #majoitushinta select{padding-inline:.25rem}
+}
+#majoitushinta .jd-field span{display:block;color:var(--pine);font-size:.875rem;margin-bottom:.2rem}
+#majoitushinta .jd-place p,#majoitushinta #jd-note,#majoitushinta #jd-route-tip,#majoitushinta #jd-help{margin-top:.7rem}
+#majoitushinta :is(input,select,button){scroll-margin-top:5rem}
+@media(max-width:480px){#jd-presets{display:grid;grid-template-columns:1fr 1fr}}

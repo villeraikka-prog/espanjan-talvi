@@ -74,6 +74,13 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
     stage("compared","Kaksi hintaa laskettu");
     stage("prices","Siirtymä hintahakuihin");
   }
+  if(html.includes('id="majoitushinta"')){
+    stage("visit","Vertailusivu näkyvissä");
+    stage("preferences","Majoitusalue vaihdettu");
+    stage("calculator","Laskuria muokattu");
+    stage("plan","Matkatoive valittu");
+    stage("pair-budget","Budjettisiirtoa painettu");
+  }
   if(html.includes('id="matkasuunnitelma"')){
     stage("visit","Vertailusivu näkyvissä");
     stage("preferences","Matkatoiveita muokattu");

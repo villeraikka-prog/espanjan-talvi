@@ -1,17 +1,17 @@
 // Money is in cents for the whole party. Never encode the costs in a URL.
 const key="eo:pair:v1";
-const pairs=["fuengirola,torrevieja","almeria,almerimar"];
+const pairs=["fuengirola,torrevieja","almeria,almerimar","javea-xabia,denia"];
 const keys=["flight","stay","transfer","shop","meal","visit","car","other"];
 const int=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
 
-export function makePair(lei,values,nights,adults,children){
+export function makePair(lei,values,nights,adults,children,cities=pairs[Number(lei)].split(",")){
   const costs=[0,1].map(i=>{
     const row={flight:0,stay:0,transfer:0,shop:0,meal:0,visit:0,car:0,other:0};
     if(lei)return {...row,...values[i]};
     return {...row,stay:values[i]+values[2+i],flight:values[4+i],
       transfer:values[6+i]+values[8+i],other:values[10+i]};
   });
-  return {cities:pairs[Number(lei)].split(","),nights,adults,children,costs};
+  return {cities,nights,adults,children,costs};
 }
 export function fits(q){
   return !!q&&Array.isArray(q.cities)&&q.cities.length===2&&pairs.includes(q.cities.join(","))&&

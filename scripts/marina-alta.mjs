@@ -23,7 +23,7 @@ export const marinaGuides = {
     introduction:"Jávea ja Xàbia ovat saman kaupungin espanjan- ja valenciankieliset nimet. Jos haluat hiekkarannalle joka aamu, valitse Arenal. Satamastakin pääset suoraan uimaan, mutta La Gravan rannalla jalkojen alla on pyöreitä kiviä.",
     links:'<a class="profile-link" href="#javea-kartta">Majoitus kartalla</a><a href="#rannat">Vertaa rantoja</a><a href="#kavelymatkat">Kävelymatkat</a><a href="#nahtavyydet">Päivä Jáveassa</a><a href="#kolme-paivaa">3 päivää</a><a href="#viikko">Viikko Jáveassa</a><a href="#kyytivertailu">Laske kyydin hinta</a>',
     html:`<section class="mn-walk" id="kavelymatkat" aria-labelledby="xabia-title">
-      <div><p class="eyebrow">Jávea ilman autoa</p><h2 id="xabia-title">Kauanko rannalle kävelee?</h2>
+      <div><p class="eyebrow">Jávea ilman autoa</p><h2 id="xabia-title">Kauanko rannalle kävelee?</h2><p>Jos tarvitset Arenalille kyydin joka päivä, vertaa viikon kyytejä rannan lähellä olevan asunnon lisähintaan. <a href="/artikkelit/javea-vai-denia/#majoitushinta">Vertaa Jávean ja Dénian majoitus- ja matkakuluja</a>.</p>
       <p>Sant Bertomeun kirkolta on noin kaksi kilometriä satamakaupunginosaan. Vanhakaupunki on noin 55 metriä La Gravan rantaa ylempänä. Helteellä kannattaa käydä vanhassakaupungissa ensin ja kävellä alamäkeen merelle.</p>
       <a href="#javea-bussiasema">Katso kävelymatkat bussiasemalta →</a></div>
       <div><h3>Kävellen yhteen suuntaan</h3><ul>
@@ -48,7 +48,7 @@ export const marinaGuides = {
     introduction:"Jos haluat Déniassa sekä linnaan että uimaan, aloita vanhastakaupungista. Hiekkarantoja löydät sataman pohjoispuolelta Les Marinesista. Etelässä rannikko muuttuu kallioiseksi Marineta Cassianan jälkeen.",
     links:'<a class="profile-link" href="#rannat">Rannat ja bussit</a><a href="#linna">Päivä Déniassa</a>',
     html:`<section class="mn-walk" id="rannat" aria-labelledby="denia-title">
-      <div><p class="eyebrow">Dénian rannat</p><h2 id="denia-title">Les Marines vai Les Rotes?</h2>
+      <div><p class="eyebrow">Dénian rannat</p><h2 id="denia-title">Les Marines vai Les Rotes?</h2><p>Jos löydät edullisen asunnon kaukaa Les Marinesin varrelta, tarkista myös iltabussin aikataulu ennen varausta. <a href="/artikkelit/javea-vai-denia/#majoitushinta">Vertaa Jávean ja Dénian majoitus- ja matkakuluja</a>.</p>
       <p><strong>Hiekkaa ja lyhyt matka keskustaan.</strong> Aloita Punta del Rasetista. Les Marines eli Las Marinas jatkuu pitkälle pohjoiseen. Jos asunto on kauempana, tarkista linjan L3 lähin pysäkki.</p>
       <p><strong>Rantakävely ja kalliopoukamat.</strong> Lähde Marineta Cassianan hiekkarannalta ja jatka Les Rotesin suuntaan. Polulla vuorottelevat asfaltti ja hiekkapohja. Paluuseen sopii linja L4.</p></div>
       <div><h3>Kauppahallilta rantaan</h3><ul>
@@ -84,9 +84,9 @@ function beachWalks() {
 }
 
 export const marinaPair = {
-  slug:comparison, name:"Jávea vai Dénia?", title:"Jávea vai Dénia ilman autoa? Rannat ja kävelymatkat",
-  teaser:"Kuinka pitkä matka vanhastakaupungista on hiekalle? Laske oman lomasi rantakävelyt.",
-  summary:"Vertaa Jáveaa ja Déniaa ilman autoa. Laske rantamatkat, katso majoitusalueet kartalta ja selvitä, miten kaupunkien välillä pääsee bussilla tai patikoiden.",
+  slug:comparison, name:"Jávea vai Dénia?", title:"Jávea vai Dénia? Majoitus, rannat ja loman hinta",
+  teaser:"Valitse majoitusalue, vertaa loman hintaa ja laske kävelymatka rannalle.",
+  summary:"Jávea vai Dénia ilman autoa? Vertaa kuutta majoitusaluetta, laske kävelymatkat rannalle ja selvitä, kumpi loma maksaa vähemmän lentoineen ja kyyteineen.",
   topic:"Costa Blanca", month:5,
   lead:"Valitse Dénia, jos haluat asua vanhankaupungin lähellä ja kävellä päivittäin hiekkarannalle. Jávean Arenal sopii paremmin, jos vietät illatkin mieluiten rannan äärellä ja käyt keskustassa vain kerran tai pari.",
   sides:[

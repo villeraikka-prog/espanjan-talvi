@@ -154,7 +154,7 @@ ${["Interhome","Expedia","Campcation","Peruutetut Lennot"].map(name=>{
   const r=controls.find(c=>c.partner===name);
   return `<tr><td>${name}</td><td>${r?.clicks??"—"}</td><td>${r?.unique??"—"}</td><td>${r?.sales??"—"}</td></tr>`;
 }).join("")}</tbody></table></section>
-${pairMetrics(from,to,detail,outside)}
+${pairMetrics(from,to,detail,outside,visible)}
 <h2>Majoitusalueiden vertailu</h2>
 <p>Viiden kohdesivun Google-luvut ja niiden Expedia- ja Interhome-linkit. Näytöt kattavat myös muut saman sivun majoituslinkit. Sivuilla voi käydä muualtakin kuin Googlesta. Valitsimen käyttöönottoa 29.12. edeltävät luvut ovat vertailupohja.</p>
 <section tabindex="0"><table><thead><tr><th>Kohde</th><th>Google-näytöt</th><th>Google-klikit</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>Verkoston avaukset</th><th>Maksettu</th></tr></thead><tbody>

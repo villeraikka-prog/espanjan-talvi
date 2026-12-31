@@ -261,7 +261,7 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
       }
       comparison.importCosts(q.costs[1]);
       el("sample").hidden=false;
-      note.textContent="Vertailusta tuodut hinnat voivat olla esimerkkejä. "+(q.cities[0]==="almeria"?
+      note.textContent=q.cities[0]==="javea-xabia"?"Majoitus, lennot, kyydit ja auto siirtyivät vertailusta. Tarkista tyhjiksi jättämäsi kulut ja lisää ruoka ja retket.":"Vertailusta tuodut hinnat voivat olla esimerkkejä. "+(q.cities[0]==="almeria"?
         "Yhteiset menot, kuten lennot ja ruoka, ovat kohdassa Muut kulut.":
         "Majoitus sisältää lisämaksut. Kyydeissä ovat mukana paikallismatkat. Ruoka ja retket ovat kohdassa Muut kulut.")+
         " Vähennä sieltä erikseen kirjaamasi menot. Tarkista myös matkapäivät ja maksut.";

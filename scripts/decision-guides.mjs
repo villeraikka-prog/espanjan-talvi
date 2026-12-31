@@ -1,3 +1,4 @@
+import {marinaPrice} from "./marina-price.mjs";
 import {winterChoice} from "./winter-choice.mjs";
 import {coastPair,coastChooser} from "./menor-stays.mjs";
 import { marchDates } from "./march.mjs";
@@ -76,7 +77,7 @@ function pairContent(g,{photos,renderImage,maps}) {
       <div class="place-text"><p class="eyebrow">${region||d.name}</p><h2>${heading}</h2><p>${body}</p>${id==="san-pedro-del-pinatar" ? '<p><a href="/kohteet/san-pedro-del-pinatar/#mutakylvyt">Katso reitti Lo Pagánin mutakylvyille</a></p>' : ""}
       <div class="option-links" data-save-place="${id}">${link(`/kohteet/${id}/#majoitusalueet`,d.name + (g.placeSectionId ? " · Majoitus ja kävelyreitit" : " · Majoitusalueet"))}</div></div></section>`;
   }).join("")}</div>
-  ${g.slug===coastPair?coastChooser:""}${lei(g)?leiCompare+plan(true):""}${g.walkPlanner ?? ""}<section id="vertailu" class="guide-block"><h2>${twoTowns(g)?"Kumpi sopii sinun matkallesi?":"Vertaa säätä ja vuokratasoa"}</h2>
+  ${g.slug===coastPair?coastChooser:""}${lei(g)?leiCompare+plan(true):""}${g.walkPlanner ? marinaPrice+g.walkPlanner : ""}<section id="vertailu" class="guide-block"><h2>${twoTowns(g)?"Kumpi sopii sinun matkallesi?":"Vertaa säätä ja vuokratasoa"}</h2>
   ${climate(pairIds(g),g.month,"pair",g.note,twoTowns(g)?chooser:"")}</section>${twoTowns(g)?costs:""}
   <section class="decision-story" id="arki"><div><p class="eyebrow">Arki perillä</p><h2>${g.question}</h2><p>${g.story}</p>${g.slug === "fuengirola-vai-torrevieja" ? `
   <h3>Kuinka paljon aseman läheisyydestä kannattaa maksaa?</h3>
@@ -121,10 +122,10 @@ export function decisionPages(env) {
     const route = routeFor(g);
     const photo = guidePhoto(route, photos.get(g.ids?.[0] ?? g.sides[0][0]));
     const breadcrumb = [["Etusivu","/"],["Oppaat","/artikkelit/"],[g.name,route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
-    const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.sides?g.summary:seasonDescriptions[g.month],route,breadcrumb,mapStyles:g.slug===coastPair?'<link rel="stylesheet" href="/assets/menor-stays.css">':lei(g)?'<link rel="stylesheet" href="/assets/pair-plan.css">'+leiStyle+'<script type="module" src="/assets/lei.mjs"></script>':twoTowns(g)?'<link rel="stylesheet" href="/assets/pair-plan.css"><link rel="stylesheet" href="/assets/two-towns.css">':!g.sides ? '<link rel="stylesheet" href="/assets/month-wishes.css">'+(g.month<=2?'<link rel="stylesheet" href="/assets/winter-week.css"><script type="module" src="/assets/winter-week.mjs"></script>':"")+(g.month===3?'<link rel="stylesheet" href="/assets/march.css">':"")+(g.month>=3?'<link rel="stylesheet" href="/assets/spring.css">':"") : ""});
+    const head = renderHead({photo,title:g.title+" | Espanjaopas",description:g.sides?g.summary:seasonDescriptions[g.month],route,breadcrumb,mapStyles:g.walkPlanner?'<link rel="stylesheet" href="/assets/marina-price.css"><script type="module" src="/assets/marina-price.mjs"></script>':g.slug===coastPair?'<link rel="stylesheet" href="/assets/menor-stays.css">':lei(g)?'<link rel="stylesheet" href="/assets/pair-plan.css">'+leiStyle+'<script type="module" src="/assets/lei.mjs"></script>':twoTowns(g)?'<link rel="stylesheet" href="/assets/pair-plan.css"><link rel="stylesheet" href="/assets/two-towns.css">':!g.sides ? '<link rel="stylesheet" href="/assets/month-wishes.css">'+(g.month<=2?'<link rel="stylesheet" href="/assets/winter-week.css"><script type="module" src="/assets/winter-week.mjs"></script>':"")+(g.month===3?'<link rel="stylesheet" href="/assets/march.css">':"")+(g.month>=3?'<link rel="stylesheet" href="/assets/spring.css">':"") : ""});
     const places = g.sides?.map(([id,,,,,region])=>[id,region || get(id).name]);
     const tools = g.slug===coastPair?[["aluevalitsin","Valitse majoitusalue"]]:lei(g) ? [["lomavalinta","Valitse kohde"],["matkahinta","Laske hinta"]]
-      : g.walkPlanner ? [["rantamatka","Laske kävelymatka"]]
+      : g.walkPlanner ? [["majoitushinta","Vertaa majoituksia"],["rantamatka","Laske kävelymatka"]]
       : twoTowns(g) ? [["kulut","Vertaa hintoja"]] : [];
     const pairActions = [...tools,["vertailu",twoTowns(g)?"Kumpi sopii minulle?":"Sää ja vuokrat"],...(!tools.length ? [["arki","Arki perillä"]] : []),["kartat","Kartat"]];
     const sections = g.sides
