@@ -1,3 +1,4 @@
+import {setupQuotes} from "./holiday-quotes.mjs";
 import {receivePair,asEuros} from "./pair-transfer.mjs";
 import {setupRoom} from "./room-budget.mjs";
 import { mountFares } from "./fares.mjs";
@@ -14,6 +15,12 @@ export const examples={
   solo:{flight:250,stay:420,transfer:40,shop:10,meal:15,visit:25,car:0,other:0,paid:670},
   pair:{flight:450,stay:630,transfer:60,shop:15,meal:30,visit:45,car:0,other:0,paid:1080},
   family:{flight:800,stay:840,transfer:100,shop:30,meal:50,visit:100,car:0,other:0,paid:1640}
+};
+
+const longer={
+  weekend:{...examples.pair,flight:400,stay:220,transfer:45,visit:40,paid:620},
+  beach:{...examples.pair,stay:1170,transfer:70,visit:80,paid:1620},
+  month:{...examples.pair,stay:1450,transfer:120,meal:20,visit:130,paid:1900}
 };
 
 export function holiday(days, adults, children, costs) {
@@ -63,6 +70,8 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
       a.hidden=a.closest("#loma-flights")?tripOrigin>1||!flights[key].includes(id):key!==id;
     }
     el("flights").hidden=!el("flights").querySelector("a:not([hidden])");
+    el("get-flight").hidden=!name||el("flights").hidden;
+    el("get-stay").hidden=!name;
     if(!name)return;
     const airport=el("route");
     const route=Object.hasOwn(routes,id);
@@ -95,7 +104,21 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
   const optional=field=>amount(field.value);
   const costsFromFields=()=>Object.fromEntries(inputs.map(f=>[f.id.slice(5),optional(f)]));
   const quoteLinks=[...searches.querySelectorAll("[data-quote]")];
-  let valid=false;
+  let valid=false,examplePaid=false;
+  const snapshot=setupQuotes(el,holiday,money,q=>{
+    if((inputs.some(f=>f.value.trim())||comparison.hasOther()||el("limit").value||el("before").value)&&
+      !confirm("Korvataanko laskurin ja päivävertailun luvut? Tallennetut tarjoukset säilyvät."))return;
+    fill("reset");
+    city.value=q.city;
+    loadPlan({...q,budget:q});
+    el("nights").value=q.nights;
+    el("verified").checked=q.verified;
+    examplePaid=q.examplePaid===true;
+    el("label").value=q.name;
+    el("feedback").textContent="";
+    status.textContent="Avattu tarjous · "+q.name+". Muutokset eivät vaikuta tallennettuun tarjoukseen.";
+    offers();update();city.focus({preventScroll:true});el("app").scrollIntoView();
+  });
   function showCeiling(limit,nights,other,missing){
     const show=limit!==null && other!==null;
     el("cap").hidden=!show;
@@ -172,6 +195,8 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
     room.render({limit,other:valid?other:null,nights:Number(nights),missing,city:city.value?city.selectedOptions[0].textContent:""});
     el("quick").textContent=!valid?"Tarkista luvut":"Yhteensä "+el("total").textContent;
     el("notice").textContent=message||(partial?"Mukana ovat vain täytetyt kulut. Merkitse 0, jos kulua ei ole.":"");
+    el("sample").textContent=examplePaid?"Esimerkissä lennot ja majoitus on maksettu. Niiden hinnat päivittävät maksettua summaa, kunnes muutat sitä itse.":"Tarkista myös jo maksettu summa. Mukana voi olla esimerkkihintoja.";
+    snapshot(valid?{examplePaid,days,nights:Number(nights),adults,children,city:city.value,costs:raw,limit,before:optional(el("before")),example:!el("sample").hidden}:null);
     comparison.render({days,adults,children,limit,costs:raw,valid});
   }
   function fill(type){
@@ -179,20 +204,32 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
     status.textContent="";
     el("verified").checked=false;
     const empty=type==="reset";
-    el("days").value="7";
-    el("custom").value="";
+    const days={weekend:3,beach:14,month:30}[type]??7;
+    el("days").value=days===30?"own":String(days);
+    el("custom").value=days===30?"30":"";
+    examplePaid=!empty;
+    el("feedback").textContent=el("label").value="";
     el("nights").value="";
     el("adults").value=type==="solo"?"1":"2";
     el("children").value=type==="family"?"2":"0";
     el("before").value="";
-    for(const field of inputs)field.value=empty?"":examples[type][field.id.slice(5)];
+    for(const field of inputs)field.value=empty?"":(longer[type]??examples[type])[field.id.slice(5)];
     el("sample").hidden=empty;
     importedWeek=false;
     comparison.reset();
     if(empty)el("limit").value="";
     update();
   }
-  el("app").addEventListener("input",update);
+  el("app").addEventListener("input",e=>{
+    if(e.target===el("label"))return;
+    el("feedback").textContent="";
+    if(e.target===el("paid"))examplePaid=false;
+    if(examplePaid && [el("stay"),el("flight")].includes(e.target)){
+      const paid=optional(el("stay"))+optional(el("flight"));
+      el("paid").value=paid<=9999999?asEuros(paid):"";
+    }
+    update();
+  });
   city.addEventListener("change",()=>{room.changeCity();importedWeek=false;offers();update()});
   root.querySelectorAll("[data-holiday]").forEach(b=>b.onclick=()=>{
     if((inputs.some(f=>f.value.trim())||comparison.hasOther()||el("before").value||(b.dataset.holiday==="reset"&&el("limit").value)) && !confirm("Korvataanko laskurin ja mahdollisen vertailukohteen luvut?"))return;
@@ -237,6 +274,7 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
     else el("plan-saved").textContent="Selain esti tallennuksen.";
   };
   el("app").addEventListener("input",e=>{
+    if(e.target===el("label"))return;
     const changed=["loma-city","loma-adults","loma-children","loma-days","loma-custom"].includes(e.target.id);
     if(changed||["loma-transfer","loma-car"].includes(e.target.id))importedWeek=false;
     if(changed && inputs.some(f=>f.value.trim()))status.textContent="Tarkista hinnat koko seurueelle. Vain ruokakulut muuttuvat matkan keston mukaan.";
@@ -353,6 +391,7 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
   mountFares(city,(id,costs,demo,bundle)=>{
     if((inputs.some(f=>f.value.trim())||el("before").value||comparison.hasOther()) &&
        !confirm("Korvataanko lomabudjetin kulut, maksut ja päiväbudjettien vertailu? Matkan kesto, matkustajat ja budjettiraja säilyvät."))return;
+    examplePaid=false;
     comparison.reset();
     for(const field of inputs)field.value="";
     for(const [key,value] of Object.entries(costs))el(key).value=(value/100).toFixed(2).replace(".",",");

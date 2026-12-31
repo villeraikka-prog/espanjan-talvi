@@ -1,0 +1,21 @@
+#omat-tarjoukset,#loma-flights,#loma-majoitushaku,#loma-app,#loma-snapshot{scroll-margin-top:5rem}
+#loma-library{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem;margin-block:1rem}
+#loma-library article,#loma-snapshot{border-radius:1rem;padding:1rem;background:#fffdf6;border:1px solid #d5ccb2;overflow-wrap:anywhere;min-width:0}
+#loma-library article{display:flex;flex-direction:column;align-items:start}
+#loma-library h4{margin:0;font:600 1.15rem/1.35 system-ui}
+#loma-library strong,#loma-breakdown strong{font:500 clamp(1.5rem,4vw,2rem)/1.2 Georgia,serif;color:#12483e}
+#loma-library p,#loma-snapshot p{font-size:.96rem;line-height:1.55;margin:.4rem 0}
+#loma-library small{margin-bottom:1rem;color:#71430d}
+#loma-library article div,#loma-snapshot nav{display:flex;flex-wrap:wrap;gap:.45rem .8rem;margin-top:auto}
+#loma-snapshot{margin:1rem 0}
+#loma-snapshot a:not([hidden]){display:inline-flex;align-items:center;min-height:44px;font-size:.95rem}
+#loma-snapshot details{background:transparent;margin:0;padding:0;border:0;border-top:1px solid #d5ccb2;border-radius:0}
+#loma-snapshot summary{padding:.75rem 0;font-weight:650;cursor:pointer}
+#loma-snapshot button{margin-top:.65rem}
+#loma-feedback:empty{display:none}
+#loma-breakdown{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .75rem;justify-content:space-between}
+#loma-breakdown span{font-weight:700}
+#loma-breakdown p{width:100%}
+#loma-library button,#loma-keep{min-height:44px;padding:.55rem .8rem}
+#loma-examples button:focus-visible,#loma-snapshot :focus-visible,#loma-library :focus-visible{outline:3px solid #984b05;outline-offset:3px}
+#loma-saved-link[hidden],#loma-snapshot [hidden]{display:none}
