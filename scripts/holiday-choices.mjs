@@ -82,7 +82,7 @@ export const pairs = [
   {
     slug:"almeria-vai-almerimar", name:"Almería vai Almerimar?", title:"Almería vai Almerimar talvella? Vertaa kuluja ja autoilua",
     teaser:"Vanhankaupungin kujat vai venesataman rauha? Sama sääasema, erilainen arki.",
-    summary:"Almerían keskusta vai Almerimarin venesatama? Vertaa talven säätä, majoitusalueita ja kenttäkyytejä. Laske, paljonko vuokra-auto muuttaa hintaeroa.",
+    summary:"Almerían keskusta vai Almerimarin venesatama? Vertaa majoituksen ja kyytien hintaa yötä kohti. Laske, paljonko jää varaa vuokra-autoon.",
     topic:"Costa de Almería", month:1,
     lead:"Valitse Almería, jos haluat tehdä retkiä bussilla ja lähteä illalla vanhaankaupunkiin. Almerimar sopii paremmin, jos hyvä päivä alkaa rantakävelyllä ja päättyy satamaan.",
     sides:[

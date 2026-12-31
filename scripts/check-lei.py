@@ -168,5 +168,22 @@ with sync_playwright() as pw:
         assert p.locator('a[href$="#aluekartta"]').count()>=2
         assert not errors,errors
         print("Comparison OK",flush=True)
+        p.goto(base+"/artikkelit/costa-de-almeria-ilman-autoa/")
+        p.locator("#majoitus-ja-matkat").wait_for()
+        assert p.locator("#majoitus-ja-matkat a").count()==2
+        for w in [320,390,768,1366]:
+            p.set_viewport_size(dict(width=w,height=850))
+            assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+        p.evaluate("window.addEventListener('click',e=>e.preventDefault())")
+        for key in ["vera","almerimar"]:
+            link=p.locator('a[rel~=sponsored][href*="e-costa-de-almeria-ilman--'+key+'"]')
+            assert key in link.get_attribute("href").split("url=")[1].lower()
+            link.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+            p.wait_for_timeout(1250)
+            link.click()
+            p.wait_for_timeout(400)
+            assert any("ilman--"+key in s for s in hits),hits
+        assert not errors,errors
+        print("Costa de Almería widths and new hotel events OK",flush=True)
         c.close()
     finally:br.close()

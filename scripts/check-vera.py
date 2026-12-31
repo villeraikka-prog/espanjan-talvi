@@ -69,6 +69,20 @@ def test(br,base,width,js=True):
     L('.profile-actions a[href="#vera-vertailu"]').click()
     shot("#vera-vertailu","coast")
     shot(".vc-plan","plan")
+    L("#vc-prices summary").click()
+    for key,val in zip(["stay-0","stay-1","stay-2","trip"],["500","520","510","5.50"]):
+        L("#vc-"+key).fill(val)
+    assert [s.split(",")[0] for s in L("#vc-cost strong").all_text_contents()]==["522","542","532"]
+    L("#vc-1").select_option("0")
+    assert "511,00" in L("#vc-cost").inner_text()
+    shot("#vc-prices","prices")
+    size()
+    L("#vc-trip").fill("-1")
+    assert L("#vc-cost strong").count()==0
+    L("#vc-clear").click()
+    assert L("#vc-stay-0").input_value()==""
+    L("#vc-1").select_option("2")
+    L("#vc-prices summary").click()
     assert L("#vc-answer strong").all_text_contents()==["2 h 20 min","1 h 30 min","2 h 10 min"]
     assert L("#vc-answer .vc-best").count()==1
     assert p.evaluate("""() => {

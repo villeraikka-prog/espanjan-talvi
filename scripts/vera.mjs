@@ -33,7 +33,7 @@ const beach=(id,label)=>`<a href="https://www.vera.es/turismo/index.php?id=${id}
 export function veraGuide(walk) {
   return {
     title:"Vera Playa vai Vera Pueblo? Rannat ja majoitus kartalla | Espanjaopas",
-    description:"Missä Verassa kannattaa yöpyä? Katso Vera Playa, naturistiranta ja Vera Pueblo kartalla. Vertaa myös Garruchaa ja Mojácarin rantaa ilman autoa.",
+    description:"Vera Playa vai Vera Pueblo? Katso rannat kartalla ja vertaa, paljonko majoitus ja bussimatkat maksavat Verassa, Garruchassa ja Mojácarissa.",
     introduction:"Vera Pueblo on sisämaassa noin kahdeksan kilometrin päässä rannikolta. Yövy siellä, jos haluat aloittaa lauantaiaamun torilta. Jos uit joka päivä, etsi majoitusta Vera Playasta. Iltakävelylle Garruchan satamaan pääset helpoimmin Las Marinasista.",
     links:'<a class="profile-link" href="#majoitusalueet">Alueet kartalla</a><a href="#vera-playa">Rannat</a><a href="#vera-vertailu">Garrucha ja Mojácar</a><a href="#vera-talvi">Talven palvelut</a><a href="#rantabussi">Bussimatkat</a><a href="#vera-pueblo">Vanhakaupunki ja tori</a>',
     includesLodging:true,
@@ -52,6 +52,7 @@ export function veraGuide(walk) {
       </div>
       <div id="vera-map">
         <figure>
+          <div class="vera-key"><span>1 · Sisämaa</span><span>2–4 · Vera Playa</span></div>
           <div class="vera-pins"><div class="vera-sheet"><img src="/assets/vera-ign.jpg" width="1240" height="1074" loading="lazy" decoding="async" alt="Vera Pueblo on sisämaassa. Rannikolla ovat pohjoisesta etelään El Playazo, Puerto Rey ja Las Marinas.">
             ${areas.map((_,i)=>pin(i,false)).join("")}
           </div>
@@ -146,6 +147,7 @@ function coastComparison(){
   return `<section class="destination-profile-section vc" id="vera-vertailu" aria-labelledby="vc-title">
     <h2 id="vc-title">Vera Playa, Garrucha vai Mojácar?</h2>
     <p>Jos haluat uida aamulla ja kävellä illalla satamaan, vertaa Veran Las Marinasia ja Garruchaa. Mojácarissa voit yöpyä joko rannalla tai kukkulan valkoisessa kylässä. Niiden välillä kulkee paikallisbussi.</p>
+    <p><a href="#vera-kulut">Laske bussimatkojen kesto ja vertaa loman hintaa</a></p>
     <div class="vc-stays">
       <article><h3>Vera Playa</h3><strong>Rantapäivät omassa tahdissa</strong>
         <p>Puerto Rey sopii, jos haluat palata rannalta lounaalle omaan asuntoon. Las Marinasista pääset kävellen kohti Garruchaa. Jos haet naturistirantaa, suuntaa pohjoisemmaksi El Playazolle.</p>
@@ -161,14 +163,24 @@ function coastComparison(){
         ${cityHotel("mojacar")}</article>
     </div>
     <p class="small-note">Hotellihaut kattavat koko kunnan. Tarkista sijainti varauspalvelun kartalta. Voimme saada mainoslinkin kautta tehdystä varauksesta palkkion.</p>
-    <div class="vc-plan"><h3>Mistä retkille pääsee lyhimmillä bussimatkoilla?</h3>
+    <div class="vc-plan" id="vera-kulut"><h3>Missä säästät aikaa tai rahaa?</h3>
       <p>Jos vietät kaksi päivää Puerto Reyssä, kaksi Garruchassa ja kaksi Mojácarin Parque Comercialin lähellä, Garruchassa yöpyen bussissa kuluisi yhteensä 1 h 30 min. Puerto Reystä vastaaviin matkoihin kuluisi 2 h 20 min ja Mojácarin Parque Comercialilta 2 h 10 min.</p>
       <div id="vc-tool" hidden>
       <fieldset><legend>Montako päivää vietät kussakin paikassa?</legend>
       ${["Puerto Rey","Garrucha","Parque Comercial"].map((name,i)=>`<label for="vc-${i}">${name}<select id="vc-${i}">${Array.from({length:8},(_,n)=>`<option value="${n}"${n===2?" selected":""}>${n} pv</option>`).join("")}</select></label>`).join("")}
       </fieldset>
-      <div id="vc-answer" role="status" aria-atomic="true"></div></div>
+      <div id="vc-answer" role="status" aria-atomic="true"></div>
+      <details id="vc-prices"><summary>Vertaa myös majoituksen ja matkojen hintaa</summary>
+      <p>Syötä koko seurueen majoitustarjoukset samoille öille. Lisää pakolliset lisämaksut ja kenttäkyydit kumpaankin suuntaan.</p>
+      <fieldset><legend>Majoitus ja kenttäkyydit yhteensä (€)</legend>
+      ${["Vera Playa","Garrucha","Mojácar Playa"].map((name,i)=>`<label for="vc-stay-${i}">${name}<input type="number" step=".01" min="0" max="999999" inputmode="decimal" id="vc-stay-${i}" required></label>`).join("")}
+      </fieldset>
+      <p>Arvioi yhden retkipäivän meno ja paluu koko seurueelle. Käytämme samaa arviota kaikilla väleillä. Omalla alueella liikut kävellen.</p>
+      <label for="vc-trip">Edestakainen matka (€)<input type="number" id="vc-trip" min="0" max="9999" step=".01" inputmode="decimal" required></label>
+      <div id="vc-cost" role="status" aria-atomic="true"></div>
+      <button type="button" id="vc-clear">Tyhjennä hinnat</button>
+      </details></div>
       <p class="small-note">Jokaisena retkipäivänä teet yhden edestakaisen matkan. Oletamme, että majoitut vertailussa mainitun pysäkin vieressä ja liikut sen ympäristössä kävellen. Mukana on vain aika Barazan bussissa syksyn 2026 esimerkkivuoroilla. Lisää kävely, odotus ja mahdollinen jatkokyyti Mojácar Puebloon.</p>
-      <a href="#rantabussi">Vertaa muita pysäkkejä ja tarkista aikataulu</a> · <a href="#vera-retket">Suunnittele päiväretki</a>
+      <a href="#rantabussi">Tarkista bussit</a> · <a href="/artikkelit/costa-de-almeria-ilman-autoa/#kartta-vera">Almeríasta Veraan ilman autoa</a> · <a href="#vera-retket">Suunnittele päiväretki</a>
     </div></section>`;
 }

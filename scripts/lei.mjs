@@ -18,7 +18,7 @@ const urls = {
 const ad=(id,partner,label)=>`<a class="lei-ad" href="${urls[id].replaceAll("&","&amp;")}" target="_blank" rel="sponsored" referrerpolicy="no-referrer"><small>Mainoslinkki · ${partner}</small>${label} ↗</a>`;
 const flight=id=>ad("fly_"+id,"Kiwi.com","Lennot Helsingistä Almeríaan");
 const car=id=>ad("car_"+id,"EconomyBookings","Vuokra-autot Almeríassa");
-const costLink='<a href="/artikkelit/almeria-vai-almerimar/#matkahinta">Vertaa majoituksen ja liikkumisen yhteishintaa</a>';
+const costLink='<a href="/artikkelit/almeria-vai-almerimar/#matkahinta">Laske, paljonko majoituksen jälkeen jää varaa autoon</a>';
 const maps="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;";
 export const leiStyle='<link rel="stylesheet" href="/assets/lei.css">';
 function arrival(key) {
@@ -100,7 +100,7 @@ const wishes=[
  ["Mitä haluat illalta?", "Paljon ravintoloita kävelymatkan päässä", "Kierroksen venesatamassa"]
 ];
 const inputs=[
- ["stay","Majoitus koko ajalta",560,455],
+ ["stay","Majoitus lisämaksuineen",560,455],
  ["ride","Kenttäkyydit ja muut matkat",40,120],
  ["days","Vuokrapäivät",0,3],
  ["rate","Autovuokra päivässä",35,35],
@@ -119,7 +119,9 @@ export const leiCompare=`<section class="lei" id="lomavalinta">
 <h2>Paljonko auto muuttaa loman hintaa?</h2>
 <p>Viikon esimerkissä Almerimarin majoitus on 105 € halvempi. Jos kyyteihin kuluu siellä 80 € enemmän, säästöä jää 25 € ennen auton vuokraamista.</p>
 <p>Oletko lähdössä koko talveksi? Vertaa ensin asumiskuluja <a href="/kohteet/almeria/#talvikulut">Almerían kolmella alueella</a> tai <a href="/kohteet/almerimar/#talvikulut">satamassa ja rannoilla</a>. Laske myös <a href="/kohteet/almerimar/#lentokentat">Málagan ja Almerían lentojen hinta jatkomatkoineen Almerimariin</a>.</p>
-<p>Vaihda esimerkkihinnat omiin tarjouksiisi. Käytä molemmissa samaa matka-aikaa. Jos haet auton kentältä, poista sen korvaamat kyydit. Lisää päivävuokraan myös vakuutukset.</p>
+<h3 id="auton-tarve">Milloin vuokra-auto kannattaa?</h3>
+<p>Jos vietät viikon sataman rannoilla, tarkista ensin meno- ja paluukyyti. Jos taas palaat retkiltä vasta viimeisen bussin jälkeen, vertaa taksikuluja auton vuokraan pelkiksi retkipäiviksi. <a href="/artikkelit/costa-de-almeria-ilman-autoa/#paluu">Tarkista myös sunnuntain paluuyhteys</a>.</p>
+<p>Lisää majoitukseen loppusiivous, liinavaatteet ja erikseen laskutettava sähkö. Jätä palautettava vakuus pois. Vaihda esimerkkihinnat omiin tarjouksiisi. Käytä molemmissa samaa matka-aikaa. Jos haet auton kentältä, poista sen korvaamat kyydit. Lisää päivävuokraan myös vakuutukset.</p>
 <form hidden id="lei-form">
 <div class="lei-party">
 <label for="lei-nights">Öitä<input id="lei-nights" type="number" min="1" max="365" required value="7"></label>
@@ -131,5 +133,6 @@ ${["Aikuisia","Lapsia"].map((label,i)=>`<label for="lei-party-${i}">${label}<sel
 <button type="reset">Palauta viikon esimerkki</button>
 </form>
 <details><summary>Mitä laskuri laskee?</summary><p>Laskuri laskee kummallekin matkalle majoituksen, kyydit ja yhteiset kulut. Auton hinta saadaan kertomalla päivävuokra vuokrapäivien määrällä. Lisäksi maksat polttoaineesta ja pysäköinnistä. Jos et vuokraa autoa, merkitse päivien määräksi nolla. Silloin myös polttoaine ja pysäköinti jäävät pois.</p></details>
+<p>Harkitsetko myös itärannikkoa? <a href="/kohteet/vera/#vera-kulut">Vertaa Veran, Garruchan ja Mojácarin majoituksia ja bussimatkoja</a>.</p>
 <p>Hae hinnat samoille päiville. Tarkista auton noutopaikka ja paluulennon vaatima palautusaika. <a href="#trip-extra-title">Vertaa myös kenttäkyytejä</a>.</p>
 <div class="lei-grid">${flight("pair")}${car("pair")}</div></section>`;

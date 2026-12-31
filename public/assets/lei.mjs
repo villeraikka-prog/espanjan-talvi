@@ -41,6 +41,27 @@ function update(){
     row.textContent=names[i]+" "+euro(total[i])+" · Liikkuminen "+euro(travel)+", josta auto "+euro(auto);
     result.append(row);
   }
+  const nights=document.getElementById("lei-nights").valueAsNumber;
+  const perNight=document.createElement("p");
+  perNight.textContent="Majoitus ja liikkuminen yötä kohti koko seurueelta: "+names.map((name,i)=>name+" "+euro(Math.round((total[i]-costs[i].other)/nights))).join(" · ");
+  result.append(perNight);
+  const base=total.map((sum,i)=>sum-costs[i].car);
+  const limit=document.createElement("p");
+  limit.className="lei-limit";
+  const cheaper=base[0]<=base[1]?0:1;
+  const margin=Math.abs(base[1]-base[0]);
+  const left=margin-costs[cheaper].car;
+  const place=cheaper?"Almerimarissa":"Almeríassa";
+  if(!margin){
+    limit.textContent="Ilman autokuluja hinnat ovat samat. Hintaero riippuu silloin auton kokonaiskuluista.";
+  }else{
+    limit.textContent="Jos jätät auton pois molemmista ja muut kulut pysyvät samoina, "+names[cheaper]+" on "+euro(margin)+" halvempi. ";
+    if(left<0) limit.textContent+="Auton kulut "+place+" ylittävät säästön. Erotus on "+euro(-left)+".";
+    else if(!left) limit.textContent+="Auton kulut "+place+" vievät koko säästön.";
+    else if(costs[cheaper].car) limit.textContent+="Autokulujen jälkeen säästöstä jää vielä "+euro(left)+".";
+    else limit.textContent+="Tämän verran voit käyttää autoon ennen kuin hinnat ovat tasan.";
+  }
+  result.append(limit);
   const beach=pick.querySelector('input[name="lei0"]:checked')?.value==="1";
   const pair=makePair(true,costs,document.getElementById("lei-nights").valueAsNumber,
     Number(document.getElementById("lei-party-0").value),Number(document.getElementById("lei-party-1").value));

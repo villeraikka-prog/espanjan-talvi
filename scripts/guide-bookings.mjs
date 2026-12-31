@@ -68,7 +68,7 @@ for (const [slug,heading,tip,a,b] of [
  ["javea-vai-denia","Mistä pääsee rannalle jalan?","Etsi asunnot samoille päiville. Tarkista Jáveassa etäisyys Arenalille ja Déniassa, kuinka kaukana satamasta asunto sijaitsee.","javea-xabia","denia"],
  ["costa-blanca-vai-costa-calida","Kaksi rantakohdetta samoille päiville","Vertaa Calpen loma-asunnon kokonaishintaa Los Alcázaresin hotellihuoneeseen. Laske mukaan loppusiivous, ateriat ja matka lentoasemalta.","calp","los-alcazares"]
 ]) guide(slug,"kartat",heading,tip,a,b);
-guide("costa-de-almeria-ilman-autoa","jatka-vertailuun","Valitse tukikohta bussin mukaan","Almeríassa tarkista kävelymatka linja-autoasemalle. Roquetasissa etsi ensin paluubussin pysäkki ja rajaa hotellit sen ympäriltä.","almeria","roquetas-de-mar");
+guide("costa-de-almeria-ilman-autoa","jatka-vertailuun","Valitse tukikohta bussin mukaan","Almeríassa tarkista kävelymatka linja-autoasemalle. Roquetasissa etsi Urbaa ja Almerimarissa venesatamaa. Veran haku kattaa myös sisämaan, joten tarkista rannalle vievä kävelyreitti kartalta.","almeria","roquetas-de-mar","almerimar","vera");
 guide("alicanten-lentokentalta-calpiin","paluu","Millä pysäkillä jäät pois?","Tarkista loma-asunnon osoite ennen bussilipun ostoa. Viimeinen osuus voi olla hankala laukkujen kanssa.","calp");
 guide("malagan-lentokentalta-marbellaan","paluu","Majoitus Marbellan seudulla","Rajaa haku Marbellaan. Jos asunto on kaukana linja-autoasemasta, lisää viimeinen taksimatka bussilipun hintaan.","costa-del-sol");
 // Pair a hotel with an apartment or a station only where the city is known.

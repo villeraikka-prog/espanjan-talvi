@@ -47,6 +47,16 @@ with sync_playwright() as pw:
         buttons.first.wait_for()
         assert active.count()==1
         if i:
+            limit=L("#lei-form .lei-limit")
+            assert "25" in limit.inner_text() and "110" in limit.inner_text()
+            L("[name=days1]").fill("0")
+            assert "Tämän verran" in limit.inner_text()
+            L("[name=stay1]").fill("480")
+            assert "samat" in limit.inner_text()
+            L("[name=stay1]").fill("479.99")
+            assert "0,01" in limit.inner_text()
+            L("#lei-form button[type=reset]").click()
+            p.wait_for_function("document.querySelector('.lei-limit').textContent.includes('110')")
             L('#lei-pick input[name=lei0][value="1"]').check()
             L("#lei-form input[name=stay0]").fill('700')
             assert "El Zapillo" in active.inner_text()

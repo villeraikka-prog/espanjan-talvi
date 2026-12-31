@@ -87,13 +87,37 @@ showTimes();
 window.addEventListener("hashchange",restore);
 window.addEventListener("pageshow",()=>{showTimes();restore()});
 
+const prices=[0,1,2].map(i=>el("vc-stay-"+i)).concat(el("vc-trip"));
+const cost=el("vc-cost");
+const money=new Intl.NumberFormat("fi-FI",{style:"currency",currency:"EUR"});
+function comparePrices(counts,totals){
+  if(prices.some(field=>!field.validity.valid)){
+    cost.textContent="Täytä kaikki neljä hintaa. Käytä vähintään nollaa ja enintään kahta desimaalia.";
+    return;
+  }
+  const amounts=prices.map(field=>Math.round(field.valueAsNumber*100));
+  const trips=counts.map(n=>counts.reduce((sum,c)=>sum+c,0)-n);
+  const sums=trips.map((n,i)=>amounts[i]+n*amounts[3]);
+  const low=Math.min(...sums),fast=Math.min(...totals);
+  cost.replaceChildren();
+  ["Vera Playa","Garrucha","Mojácar Playa"].forEach((name,i)=>{
+    const row=document.createElement("div");
+    const amount=document.createElement("strong");
+    amount.textContent=money.format(sums[i]/100);
+    const note=document.createElement("small");
+    note.textContent=(trips[i]===1?"1 edestakainen matka":trips[i]+" edestakaista matkaa")+" · "+(sums.every(s=>s===low)?"Sama hinta":sums[i]===low?"Edullisin":money.format((sums[i]-low)/100)+" enemmän")
+      +(totals[i]===fast?" · Lyhin matka-aika":" · Bussissa "+(totals[i]-fast)+" min enemmän kuin nopeimmassa vaihtoehdossa");
+    row.append(name,amount,note);
+    cost.append(row);
+  });
+}
 const bases=[3,5,6];
 const days=bases.map((_,i)=>el("vc-"+i));
 function compareBases(){
   const answer=el("vc-answer");
   const counts=days.map(field=>Number(field.value));
   if(!counts.some(Boolean)){
-    answer.textContent="Valitse vähintään yksi retki- tai lomapäivä.";
+    cost.textContent=answer.textContent="Valitse vähintään yksi retki- tai lomapäivä.";
     return;
   }
   const totals=bases.map(base=>bases.reduce((sum,target,i)=>{
@@ -101,6 +125,7 @@ function compareBases(){
     const [out,back]=ride(base,target);
     return sum+counts[i]*(out+back);
   },0));
+  comparePrices(counts,totals);
   const shortest=Math.min(...totals);
   answer.replaceChildren();
   bases.forEach((base,i)=>{
@@ -118,6 +143,12 @@ function compareBases(){
     answer.append(row);
   });
 }
+prices.forEach(field=>field.addEventListener("input",compareBases));
+el("vc-clear").addEventListener("click",()=>{
+  prices.forEach(field=>field.value="");
+  compareBases();
+  prices[0].focus();
+});
 days.forEach(field=>field.addEventListener("change",compareBases));
 window.addEventListener("pageshow",compareBases);
 compareBases();

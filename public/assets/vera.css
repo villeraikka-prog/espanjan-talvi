@@ -139,3 +139,17 @@
 #vc-answer strong{font-size:1.25rem}
 .vc-stays a.vc-hotel{min-height:48px}
 }
+
+.vera-key{display:flex;justify-content:space-between;gap:.4rem;font-weight:650;font-size:.95rem}
+.vera-key span{display:flex;align-items:center;min-height:44px}
+.vera-key span:last-child{color:#176181}
+#vc-prices{margin:1rem 0;border-block:1px solid #ffffff59;padding:.5rem 0}
+#vc-prices summary{cursor:pointer;padding:.85rem 0;font-weight:700}
+#vc-prices input{font:inherit;font-size:1rem;min-height:46px;color:#143f3c;background:white;width:100%;min-width:0;border:1px solid #abc9bb;padding:.5rem;border-radius:.55rem}
+#vc-prices fieldset{margin-bottom:1rem}
+#vc-prices>label{max-width:22rem}
+#vc-prices button{background:transparent;color:inherit;font:inherit;border:1px solid currentColor;border-radius:.6rem;min-height:44px;padding:.5rem .85rem}
+#vc-cost{margin:1rem 0;font-variant-numeric:tabular-nums}
+#vc-cost div{display:flex;flex-wrap:wrap;justify-content:space-between;padding:.75rem 0;border-top:1px solid #ffffff45;gap:.3rem}
+#vc-cost small{flex:1 0 100%;color:inherit;line-height:1.55}
+@media(max-width:850px){#vc-prices label{grid-template-columns:1fr minmax(6rem,40%)}}

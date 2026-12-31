@@ -133,7 +133,7 @@ export const almeriaArticle = {
   slug: "costa-de-almeria-ilman-autoa",
   title: "Costa de Almería ilman autoa",
   pageTitle: "Costa de Almería ilman autoa – talviasunto ja bussit",
-  description: "Vertaa Almerían, Almerimarin ja Roquetas de Marin talviasuntojen sijainteja, kävelyä kauppaan ja sunnuntain lentokenttäbusseja. Katso pysäkit kartalta.",
+  description: "Katso Almería, Roquetas de Mar, Almerimar ja Vera Playa kartalla. Vertaa majoitusalueita, bussinvaihtoja ja sunnuntain yhteyksiä lentokentälle.",
   topic: "Andalusia · bussit ja majoitus",
   lede: "Valitse Almerían keskusta, Almerimarin satama tai Roquetasin rantakaupunginosa sen mukaan, mitä haluat tehdä kävellen. Katso myös bussit lentokentältä ja reitti Vera Playaan.",
   quickGuide: {
@@ -143,9 +143,15 @@ export const almeriaArticle = {
       <thead><tr><th scope="col">Kohde</th><th scope="col">Ensimmäinen bussi</th><th scope="col">Miten jatkat?</th></tr></thead>
       <tbody><tr><th scope="row"><a href="#kartta-roquetas-de-mar">Roquetas de Mar</a></th><td>M-330</td><td>Valitse Urba-alueen pysäkki asunnon mukaan.</td></tr>
       <tr><th scope="row"><a href="#kartta-almerimar">Almerimar</a></th><td>M-370 El Ejidoon</td><td>Tarkista linjan 11 tai 21 pysäkit.</td></tr>
-      <tr><th scope="row"><a href="#kartta-vera">Vera Playa</a></th><td>BAM Veran asemalle</td><td>Vaihda rannikon paikallisbussiin.</td></tr></tbody></table></div>`,
+      <tr><th scope="row"><a href="#kartta-vera">Vera Playa</a></th><td>BAM Veran asemalle</td><td><a href="/kohteet/vera/#vera-kulut">Vertaa rantabussia Garruchaan ja Mojácariin</a>.</td></tr></tbody></table></div>`,
   },
   sections: [
+    {id:"majoitus-ja-matkat", heading:"Kannattaako rannasta maksaa enemmän?",
+      html:`<p>Jos uit joka aamu, laske paljonko rannalle ja takaisin kulkeminen maksaisi viikon aikana. Jos taas teet retkiä eri puolille rannikkoa, aseman lähellä yöpyminen voi säästää kaksi paikallisbussimatkaa retkipäivää kohti.</p>
+      <h3>Almerían keskustasta vai Almerimarin satamasta?</h3>
+      <p>Vertaile yhtä pitkää lomaa molemmissa. Jos satamassa säästät majoituksesta 15 € yöltä, viikon säästö on 105 €. Kun ylimääräiset kyydit maksavat 80 €, autoon jää 25 €. <a href="/artikkelit/almeria-vai-almerimar/#matkahinta">Laske hinta omilla tarjouksillasi</a>.</p>
+      <h3>Vera Playa, Garrucha vai Mojácar?</h3>
+      <p>Jos syöt iltaisin Garruchan satamassa, kokeile ensin majoitusta kävelymatkan päästä. Vertaa sitä rantahotelliin ja lisää iltojen paluukyydit. <a href="/kohteet/vera/#vera-kulut">Vertaa kolmen alueen hintoja ja matka-aikoja</a>.</p>` },
     winterBaseSection,
     { id: "lentokentalta", heading: "Almerían lentokentältä keskustaan bussilla 30",
       html: `<p><a href="#kartta-almeria">Almerían keskustan kartasta</a> näet, missä asema sijaitsee. <a href="${surbus[0]}">Surbusin pysäkkiluettelossa</a> kentältä kaupunkiin tuleva suunta päättyy pysäkille Gregorio Marañón – La Salle. Estación Intermodal on merkitty kentälle päin kulkevaan suuntaan. Varaa siis aikaa kävelyyn tai vaihtoon La Sallelta asemalle.</p>
