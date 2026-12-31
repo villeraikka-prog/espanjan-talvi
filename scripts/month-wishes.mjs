@@ -51,7 +51,7 @@ export const seasonDescriptions={
   4:"Huhtikuussa Málagan seudulla on päivisin noin 21 °C, meressä 16 °C. Vertaa kevään uintikelejä ja laske, mitä viikko Fuengirolassa maksaisi kahdelle.",
   5:"Torreviejassa päivän ylin on toukokuussa noin 24 °C ja meri 18 °C. Vertaa kuun alkua ja loppua sekä Alicanten ja Málagan rantoja. Milloin kannattaa uida?",
   6:"Alicanten edustalla meri on kesäkuussa keskimäärin 21,8 °C ja Málagan edustalla 19,8 °C. Vertaa rantoja ja laske viikon hinta Benidormissa.",
-  9:"Missä Manner-Espanjan rannoilla meri on syyskuussa lämpimin? Vertaa päivälämpöä, öitä ja sadetta ja katso, miten sää muuttuu lokakuussa."
+  9:"Syyskuussa päivän ylin on sekä Alicantessa että Málagassa noin 28 °C. Meri on Alicantessa noin 25 °C ja Málagassa 22 °C. Vertaa myös sateita ja öitä."
 };
 function pickPanel(month){
   const family=choices[month][2].slice(0,2);

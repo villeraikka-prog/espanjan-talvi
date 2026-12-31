@@ -251,8 +251,8 @@ export const seasonalTravelArticles = [
   {
     slug: "espanja-syyskuussa",
     title: "Espanja syyskuussa",
-    pageTitle: "Espanja syyskuussa – sää, merivesi ja rannat",
-    description: "Missä meri on syyskuussa lämpimin? Vertaa 24 kohteen päivä- ja yölämpöä, merivettä ja sadetta. Katso, miten sää muuttuu lokakuussa.",
+    pageTitle: "Espanja syyskuussa – sää ja merivesi Alicantesta Málagaan",
+    description: "Syyskuussa päivän ylin on sekä Alicantessa että Málagassa noin 28 °C. Meri on Alicantessa noin 25 °C ja Málagassa 22 °C. Vertaa myös sateita ja öitä.",
     topic: "Matka-aika",
     lede: "Alicantessa ja Málagassa päivän ylin on syyskuussa keskimäärin noin 28 °C. Uidessa eron huomaa helpommin. Alicanten edustalla meri on noin 25-asteinen ja Málagan edustalla noin 22-asteinen.",
     jumps: [["syyskuu-saataulukko", "Sää ja merivesi"], ["matka-aika", "Syys- vai lokakuu?"], ["uimaan", "Rannan valinta"]],
@@ -265,8 +265,8 @@ export const seasonalTravelArticles = [
     sections: [
       {
         id: "uimaan",
-        heading: "Valitse ranta syyskuun uimareissulle",
-        html: `<p>Vertailun lämpimimmät päivät ovat sisämaassa Murciassa, missä päivän ylin on keskimäärin 30,4 °C. Uimarin kannattaa katsoa Costa Blancalle. Alicanten edustalla meri on 24,8 °C ja Torreviejan edustalla 24,7 °C.</p><p> <a href="/meriveden-lampotila-espanjassa/#haku-9">Vertaa kaikkien 24 kohteen merivettä</a>. <strong>Alicantessa</strong> valitse Postiguet kaupungin ja rannan yhdistelmään tai San Juan rantapainotteiseen lomaan. <strong>Torreviejassa</strong> valitse Playa del Cura keskustan lähelle tai La Mata, jos haluat pitkiä rantakävelyjä. <a href="/artikkelit/alicante-ilman-autoa/">Alicanten rannat ja kulkuyhteydet</a> · <a href="/artikkelit/torrevieja-majoitusalueet/">Torreviejan majoitusalueet</a></p>
+        heading: "Missä merivesi on syyskuussa lämmintä?",
+        html: `<p>Jos haluat uida lämpimässä vedessä, Alicante ja Torrevieja ovat lähes tasoissa. Meriveden keskilämpötila on Alicanten edustalla 24,8 °C ja Torreviejan edustalla 24,7 °C. Rannan voit siis valita sen mukaan, miten haluat viettää loppupäivän.</p><p><strong>Alicantessa</strong> Postiguetilta kävelet suoraan vanhaankaupunkiin. Jos aiot viettää koko päivän rannalla, katso myös, <a href="/artikkelit/alicante-ilman-autoa/">miten pääset San Juanin rannalle</a>.</p><p><strong>Torreviejassa</strong> Playa del Cura sopii keskustassa yöpyvälle. Jos nautit pitkistä rantakävelyistä, etsi <a href="/artikkelit/torrevieja-majoitusalueet/">majoitusta La Matasta</a>.</p><p><a href="/meriveden-lampotila-espanjassa/#haku-9">Vertaa meriveden lämpöä 24 kohteessa</a></p>
         <p>Meriveden kuukausikeskiarvo auttaa valitsemaan kohteen. Katso uimapaikalla rantalippu ja tarkista oman rannan tuuli- ja aallokkoennuste. <a href="https://www.aemet.es/es/eltiempo/prediccion/playas">AEMETin rantaennusteet</a></p>`,
       },
       {

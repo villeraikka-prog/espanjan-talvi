@@ -129,9 +129,9 @@ export const pairs = [
     route:["alicanten-lentokentalta-torreviejaan/","Torreviejan lentokenttäbussi ja paluumatka"],related:"malaga-vai-alicante",
   },
   {
-    slug:"malaga-vai-alicante",name:"Málaga vai Alicante?",title:"Málaga vai Alicante? Kaupunkiloma ja rannat ilman autoa",
+    slug:"malaga-vai-alicante",name:"Málaga vai Alicante?",title:"Málaga vai Alicante viikonlopuksi? Rannat, sää ja nähtävyydet",
     teaser:"Miten mahdutat rantakävelyn ja museot yhteen viikonloppuun?",
-    summary:"Málaga vai Alicante viikonlopuksi? Vertaa museopäivää, rannalle kävelyä, lentoasemayhteyksiä ja säätä. Katso kartalta, mihin majoittua.",
+    summary:"Málagassa pääset museosta satamaan, Alicantessa linnalta rannalle. Vertaa kahden yön matkaa ilman autoa ja katso kartalta, missä kannattaa yöpyä.",
     topic:"Kaupunkiloma",month:3,
     lead:"Valitse Málaga, kun museot ja retket junalla ovat matkan pääasia. Alicantessa voit mahduttaa kauppahallin, linnan ja Postiguetin rannan samaan päivään.",
     sides:[
@@ -139,7 +139,7 @@ export const pairs = [
       ["alicante","Linnalta suoraan rannalle","Käy ensin Santa Bárbaran linnassa. Rinteeltä näet, miten lähellä Postiguet on vanhaakaupunkia. Jos kaipaat pitkää rantapäivää, lähde ratikalla Playa de San Juanille.","postiguet","Postiguet"],
     ],
     question:"Kumpi on helpompi lyhyellä lomalla?",
-    story:"<a href='/artikkelit/malagan-lentokentalta-keskustaan/'>Málagan lentoasemalta keskustaan</a> pääset C1-junalla ja <a href='/artikkelit/alicanten-lentokentalta-keskustaan/'>Alicanten lentoasemalta keskustaan</a> C6-bussilla. Kahden yön matkalla aikaa säästyy, jos hotellilta on lyhyt kävelymatka sekä pysäkille että niihin museoihin, joissa haluat käydä. Jos matkustat loppusyksystä, <a href='/artikkelit/espanja-marraskuussa/#saa'>vertaa marraskuun sademääriä</a> ennen kuin valitset kaupungin.",
+    story:"<a href='/artikkelit/malagan-lentokentalta-keskustaan/'>Málagan lentoasemalta keskustaan</a> pääset C1-junalla ja <a href='/artikkelit/alicanten-lentokentalta-keskustaan/'>Alicanten lentoasemalta keskustaan</a> C6-bussilla. Kahden yön matkalla aikaa säästyy, jos hotellilta on lyhyt kävelymatka sekä pysäkille että niihin museoihin, joissa haluat käydä.</p><p>Vaikka rannalla tarkenisi jo auringossa, <a href='/artikkelit/espanja-huhtikuussa/#uinti'>huhtikuun merivesi</a> voi tuntua viileältä. Jos matkustat loppusyksystä, <a href='/artikkelit/espanja-marraskuussa/#saa'>vertaa marraskuun sademääriä</a> ennen kuin valitset kaupungin. Jos päivät ovat jo tiedossa, <a href='/lomaviikon-saa/'>katso oman lomaviikkosi säätilastot</a>.",
     tip:"Varaa sadepäiväksi Málagassa yksi museo ja Alicantessa kauppahalli sekä sisäkohde. Aurinkoisena päivänä voit vaihtaa järjestystä ja aloittaa rannalta.",
     note:"Málagassa mittaukset tehdään lentoasemalla ja Alicantessa kaupungin asemalla. Lähekkäiset päivälämpötilat voivat peittää selvän eron kuukausisateessa.",
     route:["alicante-ilman-autoa/","Näin liikut Alicantessa ilman autoa"],related:"fuengirola-vai-torrevieja",

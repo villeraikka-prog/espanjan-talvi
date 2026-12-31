@@ -176,15 +176,15 @@ export const travelArticles = [
     slug: "aurinkorannikko-ilman-autoa",
     quickGuide: trainGuide,
     title: "Aurinkorannikko ilman autoa",
-    pageTitle: "Aurinkorannikko ilman autoa – C1-junan pysäkit ja bussit",
-    description: "Katso Málaga–Fuengirola-junan kaikki 17 pysäkkiä järjestyksessä. Valitse oikea suunta lentoasemalla ja etsi rantasi lähin asema tai bussipysäkki kartalta.",
+    pageTitle: "Málaga–Fuengirola-juna – C1:n 17 pysäkkiä ja jatkobussit",
+    description: "Katso C1-junan pysäkit järjestyksessä Málagasta Fuengirolaan. Tarkista suunta lentoasemalla ja etsi kartalta majapaikkaasi lähin asema tai bussipysäkki.",
     topic: "Aurinkorannikko",
     lede: "Málagan lentoasemalta pääset C1-junalla Fuengirolaan asti. Jos jatkat bussilla, tarkista ensin vaihtoasema ja kävelymatka pysäkiltä majapaikkaasi.",
     sections: [
       {
         id: "lentoasemalta-perille",
         heading: "Valitse juna tai bussi ennen lähtöä",
-        html: `<p><strong>Málagaan.</strong> Jää María Zambranolla, jos jatkat kaukojunaan. Centro-Alameda on hyvä lähtöpiste Sohoa ja vanhaakaupunkia kohti. Jos yövyt Pedregalejossa, katso vielä paikallisbussi majapaikkaan. <a href="#kartta-malaga">Avaa Málagan kartta</a> · <a href="/kohteet/malaga/#linnoitukset">Málagan nähtävyydet kävellen</a></p>
+        html: `<p><strong>Málagaan.</strong> Jos jatkat kaukojunalla, jää pois María Zambranon asemalla. Sohoon ja vanhaankaupunkiin pääset kätevimmin jatkamalla vielä yhden pysäkin Centro Alamedaan. Katso <a href="/artikkelit/malagan-lentokentalta-keskustaan/#perilla">mikä asema sopii matkasuunnitelmaasi</a>. Jos yövyt Pedregalejossa, katso vielä paikallisbussi majapaikkaan. <a href="#kartta-malaga">Avaa Málagan kartta</a> · <a href="/kohteet/malaga/#linnoitukset">Málagan nähtävyydet kävellen</a></p>
         ${zambranoStorage}
         <p><strong>Torremolinosiin.</strong> Keskustan asema sopii Calle San Miguelin ympäristöön. El Bajondillon ja La Carihuelan rantamajoitukseen kannattaa tarkistaa paluureitin mäet ja portaat. <a href="#kartta-torremolinos">Avaa Torremolinosin kartta</a> · <a href="https://turismotorremolinos.es/es/planifica/alojamiento/">Torremolinosin majoitusopas</a></p>
         <p><strong>Benalmádenaan.</strong> Valitse Arroyo de la Miel, jos majapaikkasi on keskustassa. Läntiselle rannikolle tarkista Torremuelle. Jos yövyt Puerto Marinan tai Santa Anan rannan lähellä, tarkista myös paluumatka. Rantakadulta on nousua Arroyo de la Mielin asemalle. <a href="#kartta-benalmadena">Avaa Benalmádenan kartta</a> · <a href="https://www.thisisbenalmadena.travel/">Benalmádenan virallinen matkaopas</a></p>
