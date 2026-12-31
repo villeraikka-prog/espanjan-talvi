@@ -169,7 +169,13 @@ def test(br,base,js=True):
     p.reload(wait_until='domcontentloaded')
     assert L('#year-grid button').nth(4).get_attribute('aria-pressed')=='true'
     for w in widths:resize(w)
-    assert len(hits)==3,hits
+    # The comparison also records a stage visit, separately from commercial clicks.
+    assert sorted(hits)==sorted([
+        "/artikkelit/alicanten-lentokentalta-keskustaan/|Kiwitaxi|alc_c6_keskusta",
+        "/artikkelit/malagan-lentokentalta-keskustaan/|Kiwitaxi|agp_c1_keskusta",
+        "/espanja-ilman-autoa/|internal|stage-visit",
+        "/espanja-ilman-autoa/|Kiwitaxi|eo_door_fuengirola",
+    ]),hits
     print("Calendar fragment preserves destination, preferences and month OK",flush=True)
     c.close()
 with sync_playwright() as pw:

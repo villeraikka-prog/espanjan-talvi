@@ -32,9 +32,9 @@ function trail([title, name, km, ends, text], i) {
 }
 
 export const guardamar = {
-  title: "Guardamar del Segura – rannat, dyynit ja nähtävyydet | Espanjaopas",
+  title: "Guardamar del Segura – 5 rantaa ja 3 kävelyreittiä | Espanjaopas",
   description: "Päiväretki Guardamariin Torreviejasta? Katso bussiyhteydet, valitse kolmesta kävelyreitistä ja vertaa viittä rantaa Playa Centrestä Els Tossalsiin.",
-  introduction: "Guardamarissa voit kävellä mäntymetsän dyynipoluilla ja päättää päivän Playa Centren rantakadulla. Jos aiot Els Tossalsin naturistirannalle, huomaa, että se on Segura-joen toisella puolella.",
+  introduction: "Guardamar del Segurassa voit yhdistää dyynikävelyn ja rantapäivän. Jos tulet Torreviejasta bussilla, aloita keskustasta ja päätä retki Playa Centren rantakadulle.",
   links: '<a class="profile-link" href="#rannat">Rannat</a><a href="#dyynit">Kävelyreitit</a><a href="#torreviejasta">Bussilla Torreviejasta</a>',
   html: `<div class="gd-guide">
     <section id="rannat" aria-labelledby="gd-beach">
@@ -58,7 +58,8 @@ export const guardamar = {
   <section id="torreviejasta" class="gd-trip" aria-labelledby="gd-trip-title">
     <p class="eyebrow">Päiväretki ilman autoa</p>
     <h2 id="gd-trip-title">Torreviejasta Guardamariin bussilla</h2>
-    <p>Bus BAMin bussilla matka kestää noin 20 minuuttia. Esimerkin aamuvuoro kulkee maanantaista lauantaihin, paitsi pyhäpäivinä.</p>
+    <p>Saavutko suoraan lentokentältä? <a href="https://www.aena.es/es/alicante-elche-miguel-hernandez/como-llegar/autobus.html">Aenan bussiluettelosta</a> löydät Bus Sigüenzan yhteyden Alicanten kentältä Guardamariin. <a href="/artikkelit/alicanten-lentokentalta-torreviejaan/#bussilla">Torreviejan L40</a> ajaa Guardamarin ohi pysähtymättä.</p>
+    <p>Torreviejasta Bus BAMin bussilla matka kestää noin 20 minuuttia. Esimerkin aamuvuoro kulkee maanantaista lauantaihin, paitsi pyhäpäivinä.</p>
     <ol>
       <li><strong>9.00–9.20 · Menomatka</strong>Katso <a href="/artikkelit/costa-blanca/#kartta-torrevieja-bussiasema">Torreviejan bussiasema kartalta</a>. Jää pois Guardamarin asemalla Calle Moliventilla. Varaa noin 10 minuuttia kävelyyn keskustan matkailuneuvontaan.</li>
       <li><strong>9.30–12.00 · Dyynit</strong>Seuraa <a href="#dyynit">reittiä 1</a> jokisuulle ja takaisin. Jos haluat kävellä vähemmän, kierrä Reina Sofían puiston kautta suoraan Playa Centrelle.</li>

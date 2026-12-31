@@ -11,10 +11,10 @@ import { agp_c1_ilta, fueAirportReturn } from "./travelpayouts-links.mjs";
 export const malagaAirportGuide = {
   slug: "malagan-lentokentalta-fuengirolaan",
   title: "Málagan lentokentältä Fuengirolaan",
-  pageTitle: "Málagan lentokentältä Fuengirolaan – C1-junan hinta ja aikataulu",
+  pageTitle: "Málagan lentokentältä Fuengirolaan junalla – C1",
   description: "C1-juna Fuengirolaan noin 34 min, lippu arviolta 2,05–2,70 € asemasta riippuen. Tarkista viimeinen juna, paluuvuoro ja taksin hintaero koko seurueelle.",
   topic: "Saapuminen · Málaga–Costa del Sol (AGP)",
-  lede: "Ota Málagan lentokentältä C1-juna kohti Fuengirolaa. Matka pääteasemalle kestää noin 34 minuuttia. Kertalippu maksaa arviolta 2,70 € Fuengirolan keskustaan ja Los Bolichesiin tai 2,05 € Torreblancaan ja Carvajaliin.",
+  lede: "Valitse Málagan lentoasemalla C1-juna, jonka määränpää on Fuengirola. Pääteasemalle matka kestää noin 34 minuuttia. Jos yövyt Los Bolichesissa, jää pois yhtä asemaa aiemmin.",
   jumps: [["asemalle", "Näin löydät junalle"], ["liput", "Liput ja aikataulu"], ["jaamispaikka", "Valitse asema"], ["myohaan", "Myöhäinen saapuminen"], ["paluu", "Paluu kentälle"]],
   quickGuide: {
     id: "reitti-lyhyesti",
@@ -47,8 +47,8 @@ export const malagaAirportGuide = {
       id: "myohaan",
       heading: "Entä jos saavut viimeisen junan jälkeen?",
       html: `<p>Vertaa viimeistä lähtöä aikaan, jolloin pääset terminaalista asemalle. Esimerkiksi jos junaan on laskeutumisen jälkeen vain 25 minuuttia ja ruumalaukut ovat vielä noutamatta, älä laske pelkän junan varaan.</p>
-      <p>Jos jatkat Marbellaan, tarkista ensin <a href="/artikkelit/malagan-lentokentalta-marbellaan/">suora bussi lentoasemalta</a>.</p>
-      <p>Katso <a href="${taxi}">Aenan ohjeesta virallinen taksipysäkki</a> tai sovi ennakkokyyti. Kysy kokonaishinta majapaikan osoitteeseen ja kerro etukäteen, jos tarvitset lastenistuimen tai tavallista enemmän tilaa laukuille. Jos majoitus vaatii avainten noudon, tarkista myös, miten se toimii myöhään illalla.</p><p><a href="#suora-kyyti">Tarkista suoran kyydin hinta</a> tai <a href="#kyytihinta">laske junan ja kyydin hintaero</a>.</p>`,
+      <p>Jos harkitset edullista iltalentoa, <a href="#kyytivalinta">laske, paljonko suora kyyti maksaisi junaa enemmän</a>. Jos jatkat Marbellaan, tarkista ensin <a href="/artikkelit/malagan-lentokentalta-marbellaan/">suora bussi lentoasemalta</a>.</p>
+      <p>Katso <a href="${taxi}">Aenan ohjeesta virallinen taksipysäkki</a> tai sovi ennakkokyyti. Kysy kokonaishinta majapaikan osoitteeseen ja kerro etukäteen, jos tarvitset lastenistuimen tai tavallista enemmän tilaa laukuille. Jos majoitus vaatii avainten noudon, tarkista myös, miten se toimii myöhään illalla.</p><p><a href="#suora-kyyti">Tarkista suoran kyydin hinta</a>.</p>`,
     },
     {
       id: "paluu",

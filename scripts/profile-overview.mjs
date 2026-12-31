@@ -26,8 +26,8 @@ const rides = {
 };
 
 export const leads = {
-  "los-alcazares":"Los Alcázares on Mar Menorin länsirannalla. Vanhassa keskustassa bussipysäkiltä on puoli kilometriä Manzanaresin rantaan. Jos haluat yöpyä lähellä Río Nalónin ravintoloita, valitse Los Narejos.",
-  "san-pedro-del-pinatar":"San Pedro del Pinatarin keskusta on sisämaassa. Rannalle ja mutakylvyille pääset helpoimmin Lo Pagánista Mar Menorin pohjoisrannalta. Kävele satamasta Villananitosin rantaa pitkin Quintínin myllylle.",
+  "los-alcazares":"Los Alcázaresissa voit kävellä Mar Menorin rantaa pitkin vanhasta keskustasta Los Narejosiin. Valitse majapaikka sen mukaan, missä haluat viettää illat.",
+  "san-pedro-del-pinatar":"San Pedro del Pinatarin keskusta on sisämaassa. Jos haluat rannalle ja mutakylvyille kävellen, suuntaa Lo Pagániin Mar Menorin pohjoisrannalle.",
   "la-manga-del-mar-menor":"Mar Menor on suolainen laguuni Murcian alueella Kaakkois-Espanjassa. La Manga on kapea hiekkakannas laguunin ja Välimeren välissä. Jos haluat kävellä saman päivän aikana kummallekin rannalle, aloita Plaza Bohemialta.",
   cartagena:"Kahdessa tunnissa ehdit satamasta Calle Mayorin lasiparvekkeiden alle ja takaisin. Jos haluat nähdä myös roomalaisen teatterin, varaa kierrokseen vähintään kolme tuntia.",
   almeria:"Katedraalin lähellä asut vanhankaupungin kujien ja kauppahallin tuntumassa. Jos aloitat päiväsi mieluummin rantakävelyllä, katso El Zapillon asuntoja.",

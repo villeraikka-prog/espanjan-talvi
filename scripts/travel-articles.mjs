@@ -80,10 +80,10 @@ export const travelArticles = [
   {
     slug: "alicanten-lentokentalta-torreviejaan",
     title: "Alicanten lentokentältä Torreviejaan",
-    pageTitle: "Alicanten lentokentältä Torreviejaan – bussin ja taksin hinta",
-    description: "L40-bussi noin 7 €/hlö, taksi keskustaan arviolta 72–79 €. Katso pysäkki ja aikataulu. Laske koko seurueen hinta ovelle asti ja tarkista paluubussi.",
+    pageTitle: "Alicanten lentokentältä Torreviejaan – bussi vai taksi?",
+    description: "Bussi Alicanten lentokentältä Torreviejaan maksaa noin 7 € hengeltä, taksi arviolta 72–79 €. Katso L40:n pysäkki ja aikataulu sekä laske hinta ovelle asti.",
     topic: "Saapuminen · Alicante–Elche (ALC)",
-    lede: "L40-bussi lähtee Alicanten lentokentän kerroksesta −2. Matka Torreviejan bussiasemalle kestää noin tunnin ja maksaa arviolta 7 € hengeltä. Kenttätaksi keskustaan maksaa arviolta 72 € päivällä ja 79 € yöllä. Jos tarvitset asemalta vielä taksin, lisää sen hinta bussilippuihin.",
+    lede: "L40-bussi vie Alicanten lentokentän kerroksesta −2 suoraan Torreviejan bussiasemalle. Varaa matkaan tunti. Jos jatkat asemalta taksilla, lisää jatkokyyti bussilippujen hintaan.",
     jumps: [["kuljetuslaskuri","Laske hinta"],["taksi","Taksin hinta"],["bussi-lyhyesti","Bussipysäkki"],["bussilla","Liput ja vuorot"],["paluumatka","Paluubussi"]],
     quickGuide: transferGuide,
     sections: [
@@ -92,6 +92,7 @@ export const travelArticles = [
         heading: "Mistä Torreviejan bussi lähtee?",
         html: `<p>Kun olet saanut matkalaukkusi, seuraa bussien opasteita terminaalin kerrokseen <strong>−2 (Sótano 2)</strong>. Kentän linja-autopysäkit siirtyivät sinne 3.12.2026. Jos vanhassa matkaohjeessa neuvotaan lähtökerrokseen, seuraa kentän uusia opasteita.</p>
         <p>Katso näytöltä <strong>L40 · Torrevieja</strong> ja lähtölaituri. Bussin kyljessä voi lukea Costa Azul tai Avanza. <a href="https://turismo.torrevieja.es/es/planifica/como-llegar">Torreviejan matkailutoimiston mukaan</a> kaupunkiin ei pääse suoraan junalla. <a href="/artikkelit/alicanten-lentokentalta-keskustaan/">C6-bussi vie Alicanten keskustaan</a>. Torreviejaan lähtiessäsi et tarvitse vaihtoa kaupungissa.</p>
+        <p>Jos majapaikkasi on Guardamarissa, tarkista ensin <a href="/kohteet/guardamar-del-segura/#torreviejasta">suora yhteys Guardamariin</a>. Torreviejan lentokenttäbussi ei pysähdy matkalla.</p>
         <p>Jos et ole vielä valinnut rantakohdetta, <a href="/artikkelit/benidorm-vai-torrevieja/">vertaa Benidormin ja Torreviejan kenttämatkoja</a>. Jos jatkat kentältä pohjoiseen, tarkista <a href="/artikkelit/alicanten-lentokentalta-benidormiin/">Benidormin bussipysäkit</a> tai <a href="/artikkelit/alicanten-lentokentalta-calpiin/">mahdollinen vaihto matkalla Calpiin</a>.</p>
         <p><a href="https://www.aena.es/es/map.html?ca=ALC">Aenan terminaalikartta</a> · <a href="https://torreviejago.com/es/guias/autobus-aeropuerto-alicante-torrevieja/">TorreviejaGon pysäkki- ja aikatauluohje</a></p>`,
       },
@@ -108,7 +109,7 @@ export const travelArticles = [
         id: "asemalta-majoitukseen",
         heading: "Torreviejan bussiasemalta majoitukseen",
         html: `<p>Kaupungin ilmoittama jalankulkijoiden sisäänkäynti on <strong>Calle del Mar 40</strong>. Bussien sisäänajo on Calle Antonio Machadon puolella. <a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+del+Mar+40%2C+Torrevieja">Avaa sisäänkäynti kartalla</a> ja katso <a href="/artikkelit/costa-blanca/#kartta-torrevieja-bussiasema">matka asemalta rannoille</a>. <a href="https://torrevieja.es/es/otros-lugares-interes/estacion-autobuses-torrevieja">Kaupungin asematiedoissa</a> mainitaan myös taksitolppa.</p>
-        <p>Tarkista <a href="https://hola-torrevieja.avanzagrupo.com/hc/es-es/articles/53579882083732-Resumen-de-tarifas-actuales">kaupunkibussin kertahinta Avanzalta</a>. Kertalippu maksoi 1,65 € hinnastossa, joka oli voimassa 21.12.2026 asti. L02 on seutulinja, joten tarkista sen hinta erikseen. <a href="#maaranpaa">Katso kuuden alueen jatkoyhteydet</a>. <a href="/artikkelit/torrevieja-majoitusalueet/#sijaintikulut">Laske myös loppuloman kyydit eri majoitusalueilla</a>.</p>`,
+        <p>Tarkista <a href="https://hola-torrevieja.avanzagrupo.com/hc/es-es/articles/53579882083732-Resumen-de-tarifas-actuales">kaupunkibussin kertahinta Avanzalta</a>. L02 on seutulinja, joten tarkista sen hinta erikseen. <a href="#maaranpaa">Katso kuuden alueen jatkoyhteydet</a>. <a href="/artikkelit/torrevieja-majoitusalueet/#sijaintikulut">Laske myös loppuloman kyydit eri majoitusalueilla</a>.</p>`,
       },
       {
         id: "taksi",

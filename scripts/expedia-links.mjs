@@ -10,7 +10,7 @@ const locationTips = new Map([
   ["calp", "Jos saavut autolla, kysy pysäköinnin viikkohinta sekä hotellilta että huoneiston vuokraajalta."],
   ["denia", "Jos lähdet aamulla lautalle, tarkista matka oikeaan terminaaliin. Les Marinesin rantamajoituksesta voi olla pitkä kävely satamaan."],
   ["fuengirola", "Vertaa viikon loppusummaa samalla alueella. Laske huoneistoon mukaan siivous ja hotelliin tarvitsemasi ateriat."],
-  ["guardamar-del-segura", "Mittaa matka rannalle kulkureittiä pitkin. Dyynien takana sijaitsevasta majoituksesta lyhin tie rantaan voi kiertää puiston kautta."],
+  ["guardamar-del-segura", "Vertaa hotellia Playa Centren lähellä ja asuntoa keskustassa samoille öille. Lisää asunnon hintaan mahdollinen loppusiivous ja tarkista kävelyreitti rannalle puiston läpi."],
   ["javea-xabia", "Molemmat haut kattavat koko Jávean. Valitse omat matkapäivät ja tarkista sijainti varaussivun kartalta. Tarkista loma-asunnon loppusiivous ja avainten noutoaika ennen varausta."],
   ["malaga", "Jos jatkat aamulla junalla, vertaa María Zambranon lähistön hotelleja keskustan asuntoihin. Tarkista myös, voiko avaimet palauttaa ennen lähtöä."],
   ["orihuela-costa", "Katso, kummalla puolella N-332-tietä majoitus sijaitsee. Jos kuljet jalan La Zenian rannalle, etsi kartalta myös tien ylityspaikka."],
@@ -39,7 +39,7 @@ const adviceByCity = new Map([
     "Jos saavut junalla, tarkista kävelyreitti Murcia del Carmenin asemalta hotellille. Katedraalin lähelle majoittuessasi ylität Segurajoen.",
   ]],
   ["los-alcazares", [
-    "Etsi hotellin sisäänkäynti kartalta. Jos varaat huoneen merinäköalalla, tarkista myös reitti lähimmälle uimarannalle.",
+    "Hae Manzanaresin rantaa tai Río Nalónin ravintolakatua hotellin kartalta. Tarkista kävelymatka hotellin ovelta asti. Merinäköala ei kerro, mistä pääset rantaan.",
   ]],
   ["vera", [
     "Haku kattaa koko Veran. Valitsemasi alue ei siirry hakuun.",

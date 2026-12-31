@@ -1960,3 +1960,22 @@ main .guide-index ~ .article-layout {padding-top:1.3rem}
   body .comparison-app .comparison-hero h1 {max-width:15ch}
   body main.guide-directory .editorial-hero .guide-photo img {height:clamp(115px,35vw,180px);object-fit:cover}
 }
+
+/* Two alternatives at a glance, with the detailed route or local map one tap away. */
+.page-heading .travel-answer{margin:.85rem 0 1rem;display:grid;gap:0;max-width:42rem;text-align:left;border-block:1px solid #c5d7cf;color:#183f3b}
+.travel-answer>div{display:grid;grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);align-items:center;gap:.8rem;position:relative;padding:.45rem 0;min-height:48px}
+.travel-answer>div+div{border-top:1px solid #d5e0dc}
+.travel-answer :is(dt,dd){margin:0;font:inherit;font-size:clamp(.94rem,1.1vw,1.02rem);line-height:1.4;overflow-wrap:anywhere}
+.travel-answer dt a{font-weight:700;color:#115e55;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#6e9a90}
+.travel-answer dt a::after{content:"";position:absolute;inset:0}
+.travel-answer>div:focus-within{outline:2px solid #a34a24;outline-offset:3px}
+.travel-answer>div:hover{background:#e8f3ed}
+.travel-answer dd{font-variant-numeric:tabular-nums}
+@media(max-width:480px){.travel-answer>div{gap:.6rem;grid-template-columns:minmax(0, 39%) minmax(0,1fr)}.travel-answer dt{hyphens:auto}}
+
+.destination-profile-heading .travel-answer{color:#fff;border-color:#ffffff55}
+.destination-profile-heading .travel-answer>div+div{border-color:#ffffff55}
+.destination-profile-heading .travel-answer dt a{color:#ffdc9b;text-decoration-color:#ffdc9b99}
+.destination-profile-heading .travel-answer>div:hover{background:#ffffff0d}
+.destination-profile-heading .travel-answer>div:focus-within{outline-color:#ffdc9b}
+.travel-answer dd{text-wrap:pretty}

@@ -1,3 +1,4 @@
+import {travelAnswer} from "./travel-answer.mjs";
 import {coastalGuides} from "./coastal-guides.mjs";
 import { routeBoard, moreRoutes } from "./airport-board.mjs";
 import { monthActions, airportActions, guideActions, guideIndex } from "./guide-start.mjs";
@@ -594,7 +595,7 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
     ${renderHeader(articleDirectoryRoute)}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs(title, parentLink)}
-      <div class="${intro || slug==="costa-blanca-vai-aurinkorannikko" ? "guide-start" : "editorial-hero page-hero"}"><header class="page-heading"><p class="eyebrow">${shift ? "Matka-aika · Manner-Espanja" : escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${jumpLinks}</header>${renderImage(photo, { eager: true })}</div>
+      <div class="${intro || slug==="costa-blanca-vai-aurinkorannikko" ? "guide-start" : "editorial-hero page-hero"}"><header class="page-heading"><p class="eyebrow">${shift ? "Matka-aika · Manner-Espanja" : escapeHtml(topic)}</p><h1>${escapeHtml(title)}</h1><p class="lede">${escapeHtml(lede)}</p>${travelAnswer(slug)}${slug === "costa-de-almeria-ilman-autoa" ? '<a class="choice-link winter-base-link" href="#talviasunto-ilman-autoa">Vertaa kolmea talviasunnon sijaintia</a>' : ""}${jumpLinks}</header>${renderImage(photo, { eager: true })}</div>
       ${guideIndex(guideLinks)}${shift?'<p class="rail-next"><a href="#viikkosaa">Kuun alku vai loppu? Vertaa viikkoja</a></p>':annual?'<p class="rail-next"><a href="/lomaviikon-saa/">Vertaa lomaviikkosi lämpöä ja sadetta neljässä kaupungissa</a></p>':""}${slug==="costa-blanca"?blanca():""}${airport ? moreRoutes(slug) : ""}${shift ? wishes(guideMonth)+weekPreview(guideMonth) : ""}${annual ? `<div class="article-quick-guide prose">${renderTravelSection(sunny)}
       ${renderTravelSection(weatherCalendar)}
       ${renderTravelSection(warmYear)}</div>` : ""}${firstSection ? `\n      <div class="article-quick-guide prose">${renderTravelSection(firstSection)}</div>` : ""}${shift}

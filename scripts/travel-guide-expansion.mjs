@@ -169,10 +169,10 @@ export const seasonalTravelArticles = [
   {
     slug: "espanja-toukokuussa",
     title: "Espanja toukokuussa",
-    pageTitle: "Espanja toukokuussa – sää, merivesi ja rantakauden alku",
+    pageTitle: "Espanjan sää toukokuussa – lämpötila ja merivesi",
     description: "Torreviejassa päivän ylin on toukokuussa noin 24 °C ja merivesi 18 °C. Vertaa Alicanten, Málagan ja Valencian säätä ja katso, mitä kesäkuussa muuttuu.",
     topic: "Matka-aika",
-    lede: "Torreviejassa päivän ylin on toukokuussa keskimäärin 23,8 °C ja merivesi 18,3 °C. Rantakävelyyn ja kaupunkilomaan sopii jo alkukuu. Auringonottoon valitsisin loppukuun. Jos haluat uida pitkään, kesäkuussa meri on keskimäärin 3,3 astetta lämpimämpi.",
+    lede: "Alicantessa, Torreviejassa, Málagassa ja Valenciassa päivän ylin lämpötila on toukokuussa keskimäärin 23–24 °C. Meri on vielä viileä. Jos haluat uida pitkään, vertaa Torreviejan toukokuuta kesäkuuhun.",
     jumps: [
       ["toukokuu-saataulukko", "Vertaa toukokuun säätä"],
       ["torrevieja-toukokuussa", "Torrevieja toukokuussa"],
@@ -190,7 +190,7 @@ export const seasonalTravelArticles = [
         id: "torrevieja-toukokuussa",
         heading: "Torrevieja toukokuussa: sää ja merivesi",
         html: `<p>Torreviejan seudulla päivän ylin on keskimäärin <strong>23,8 °C</strong>, yön alin <strong>13,9 °C</strong> ja merivesi noin <strong>18 °C</strong>. Sadetta kertyy toukokuussa keskimäärin 28 mm. Ilman lämpötila ja sademäärä mitataan <a href="https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=8019">Alicante–Elchen lentoasemalla</a>, joten luvut kuvaavat seudun säätä. Katso oman rantapäiväsi olot <a href="https://www.aemet.es/es/eltiempo/prediccion/playas">AEMETin rantaennusteesta</a>.</p>
-        <p>Tuuliselle päivälle käy esimerkiksi <a href="https://turismo.torrevieja.es/es/poi/museo-del-mar-y-la-sal">meri- ja suolamuseo</a>. <a href="/artikkelit/torrevieja-majoitusalueet/">Vertaa Torreviejan majoitusalueita kartalla</a>.</p>
+        <p>Jos suunnittelet rantaviikkoa, <a href="#lomaviikko">katso Torreviejan esimerkkiviikon kulut</a>. Tuulisena päivänä voit käydä <a href="https://turismo.torrevieja.es/es/poi/museo-del-mar-y-la-sal">meri- ja suolamuseossa</a>. <a href="/artikkelit/torrevieja-majoitusalueet/">Vertaa Torreviejan majoitusalueita kartalla</a>.</p>
         <p><a class="profile-link" href="/kohteet/torrevieja/?kuukausi=5&amp;vertaa=9#kuukausivertailu">Vertaa Torreviejan touko- ja syyskuuta</a></p>`,
       },
       {

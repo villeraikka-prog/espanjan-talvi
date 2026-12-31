@@ -9,12 +9,12 @@ import { winterLodging } from "./lei-neighborhoods.mjs";
 export const marMenorPairRoute = "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/#valitse-tukikohta";
 export const marMenorStayProfiles = {
   "los-alcazares": {
-    title: "Los Alcázares – rannat kartalla, keskusta vai Los Narejos?",
+    title: "Los Alcázares – rannat, majoitus ja kartta",
     description: "Missä Los Alcázaresissa kannattaa yöpyä? Katso kävelymatkat rannalle, Río Nalónin ravintoloihin ja bussipysäkeille sekä tarkista uimaveden laatu.",
     introduction: "Valitse Los Alcázaresin vanha keskusta, jos haluat Manzanaresin rannalle ja kaupungintalon bussipysäkille kävellen. Los Narejos sopii, jos vietät päiväsi pohjoisemmalla rannalla ja iltasi Río Nalónin ravintoloissa.",
   },
   "san-pedro-del-pinatar": {
-    title: "San Pedro del Pinatar – Lo Pagán kartalla ja mutakylvyt",
+    title: "San Pedro del Pinatar – Lo Pagánin rannat ja mutakylvyt",
     description: "Lo Pagán vai San Pedro del Pinatarin keskusta? Katso rannat, mutakylvyt ja myllyt kartalla. Vertaa kävelymatkoja ja bussiyhteyksiä Torreviejasta.",
     introduction: "Lo Pagánin rantakatu vie satamasta mutakylvyille. Sieltä voit jatkaa kävellen kahden vanhan myllyn välistä reittiä Mar Menorin rannalla. Jos haluat nähdä flamingoja, suuntaa Las Salinasin suola-altaille. Keskusta on kätevin tukikohta bussiretkiin.",
   },
