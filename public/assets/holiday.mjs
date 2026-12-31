@@ -25,7 +25,7 @@ export function holiday(days, adults, children, costs) {
   return {total,food,person:Math.round(total/(adults+children)),left:total-paid};
 }
 
-if (typeof document!=="undefined") {
+if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
   const root=document.getElementById("lomabudjetti");
   const el=id=>document.getElementById("loma-"+id);
   const inputs=Object.keys(examples.pair).map(el);
@@ -318,6 +318,20 @@ if (typeof document!=="undefined") {
       el("sample").hidden=true;
       status.textContent="Jávean meno–paluulennot ja molemmat kenttämatkat on siirretty. Täytä vielä majoitus ja muut kulut. Aiempi suunnitelma säilyy, kunnes tallennat uuden.";
     }else status.textContent="Hintoja ei saatu siirrettyä. Avaa vertailu uudelleen tai täytä hinnat käsin.";
+  }else if(preset==="talviloma"&&city.value){
+    let q;
+    try{
+      q=JSON.parse(sessionStorage.getItem("eo:winter"));
+      sessionStorage.removeItem("eo:winter");
+    }catch{}
+    const ok=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
+    if(q?.city===city.value&&ok(q.time,Date.now()-600000,Date.now())&&ok(q.days,2,29)&&
+      ok(q.adults,1,12)&&ok(q.children,0,12)&&ok(q.budget?.limit,0,9999999)&&
+      inputs.every(f=>ok(q.budget.costs?.[f.id.slice(5)],0,9999999))){
+      loadPlan({...q,budget:{...q.budget,example:true}});
+      el("nights").value=q.days-1;
+      status.textContent="Talviloman hinnat siirrettiin. Ruoka on ravintolakuluissa, uinti pääsylipuissa ja retket muissa kuluissa. Tarkista esimerkkihinnat ennen tallennusta.";
+    }else status.textContent="Talviloman laskelma puuttuu tai on vanhentunut. Siirrä hinnat uudelleen kuukausioppaasta.";
   }else if(preset==="saamatka"&&city.value){
     let q;
     try{

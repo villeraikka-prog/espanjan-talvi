@@ -58,6 +58,13 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
     stage("room-quote","Majoitustarjousta kokeiltu");
     stage("room-search","Hintarajasta majoitushakuun");
   }
+  if(html.includes('id="talvilomavertailu"')){
+    for(const [key,label] of Object.entries({
+      winter:"Talvivertailu näkyvissä", wishes:"Talvitoiveet muutettu",
+      quote:"Talviloman hintaa muokattu", destination:"Kohteen tiedot avattu",
+      winterad:"Talvivertailun mainoslinkki avattu", winterbudget:"Talvibudjetti siirretty"
+    }))stage(key,label);
+  }
   if(page==="/lomaviikon-saa/"){
     stage("visit","Säävertailu näkyvissä");
     stage("plan","Kohde valittu vertailuun");

@@ -1,3 +1,4 @@
+import {winterChoice} from "./winter-choice.mjs";
 import {coastPair,coastChooser} from "./menor-stays.mjs";
 import { marchDates } from "./march.mjs";
 import { monthActions, guideActions, guideIndex, pairIntro } from "./guide-start.mjs";
@@ -98,7 +99,7 @@ function monthContent(g) {
   const next = g.next === 5 ? link("/artikkelit/espanja-toukokuussa/","Espanja toukokuussa") : toGuide(months[g.next-1]);
   return `<section class="guide-block" id="saa"><h2>${g.question}</h2><p>${g.answer}</p>
     ${climate(g.ids,g.month,"month","Luvut kuvaavat pitkän ajan keskiarvoja. Oman matkan sää voi poiketa niistä.")}</section>
-    ${[2,3].includes(g.month)?'<p><a href="/artikkelit/hiihtoloma-espanjassa/">Hiihtoloma Espanjassa 2027 lasten kanssa</a> · Tarkista lomaviikko, vertaile kolmea kohdetta ja kysy hotellilta altaan lämmityksestä espanjaksi.</p>':""}${g.month>=3 ? renderMonthWindow(g.month)+week(g.month) : week(g.month)+renderMonthWindow(g.month)}
+    ${g.month<=3?winterChoice(g.month)+"\n    ":""}${[2,3].includes(g.month)?'<p><a href="/artikkelit/hiihtoloma-espanjassa/">Hiihtoloma Espanjassa 2027 lasten kanssa</a> · Tarkista lomaviikko, vertaile kolmea kohdetta ja kysy hotellilta altaan lämmityksestä espanjaksi.</p>':""}${g.month>=3 ? renderMonthWindow(g.month)+week(g.month) : week(g.month)+renderMonthWindow(g.month)}
     <section class="guide-block" id="matkavinkit"><h2>Kolme tapaa viettää loma</h2>
     <div class="month-ideas">${g.plans.map(([title,copy,url,label,route,routeLabel])=>`<article><h3>${title}</h3><p>${copy}</p>${link(url,label)}${route ? `<p>${link(route,routeLabel)}</p>` : ""}</article>`).join("")}</div></section>
 ${g.month===4 ? `    <section class="guide-block april-dates" id="paasiainen">
@@ -129,16 +130,17 @@ export function decisionPages(env) {
     const sections = g.sides
       ? [...places.map(([id,name])=>["opas-"+id,name]),...tools,["vertailu","Sää ja vuokrat"],["arki","Arki perillä"],["kartat","Kartat"]]
       : [["kohdetoive","Valitse kohde"],["saa","Sää ja merivesi"],...(g.month>=3?[["matka-aika","Maalis–kesäkuu"],["lammitetty-allas","Lämmitetty allas"]]:[]),["lomaviikko","Viikon ohjelma"],["viikon-hinta","Viikon hinta"],...(g.month<3?[["matka-aika","Vertaa kuukausia"]]:[]),["matkavinkit","Matkavinkit"],g.month===4?["paasiainen","Pääsiäinen 2027"]:["uinti","Uiminen"]];
+    if(!g.sides && g.month<=3)sections.splice(1,0,["talvilomavertailu","Talviloman hinta"]);
     if(!g.sides && g.month===3)sections.splice(1,0,["maaliskuun-lampotilat","Maaliskuun alku vai loppu?"],["maaliskuun-hinta","Alicante vai Málaga?"]);
     if(lei(g)||twoTowns(g))sections.splice(sections.findIndex(([key])=>key==="arki"),0,["matkasuunnitelma","Majoitus ja matka perille"]);
     const heading = `<header class="${g.sides?"decision-head pair-head":"page-heading"}"><p class="eyebrow">${g.topic||"Matka-aika"} · Manner-Espanja</p><h1>${g.name}</h1>
       ${g.sides ? pairIntro(g.slug,places)+guideActions(pairActions.slice(0,3)) : `<p class="lede">${g.lead}</p>${monthActions(g.month)}`}</header>`;
-    return [g.slug,`${head}
+    return [g.slug,`${!g.sides&&g.month<=3?head.replace("</head>",'<link rel="stylesheet" href="/assets/winter-choice.css"><script type="module" src="/assets/winter-choice.mjs"></script></head>'):head}
 <body>
   ${renderHeader("/artikkelit/")}
   <main id="sisalto" class="article-shell article-shell-wide decisions">
     ${renderBreadcrumbs(g.name,'<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>')}
-    ${g.sides ? heading+guideIndex(sections)+pairContent(g,env) : `<div class="guide-start">${heading}${renderImage(photo,{eager:true})}</div>${guideIndex(sections)}<p class="rail-next"><a href="#viikkosaa">Kuun alku vai loppu? Vertaa viikkoja</a></p>${wishes(g.month)}${weekPreview(g.month)}${g.month===3?marchDates():""}${monthContent(g)}`}
+    ${g.sides ? heading+guideIndex(sections)+pairContent(g,env) : `<div class="guide-start">${heading}${renderImage(photo,{eager:true})}</div>${guideIndex(sections)}<p class="rail-next">${g.month<=3?'<a href="#talvilomavertailu">Vertaa kuuden kohteen talvilomaa</a> · ':""}<a href="#viikkosaa">Kuun alku vai loppu? Vertaa viikkoja</a></p>${wishes(g.month)}${weekPreview(g.month)}${g.month===3?marchDates():""}${monthContent(g)}`}
   </main>
   ${renderFooter()}${g.sides?'<script type="module" src="/assets/season.mjs"></script>':""}${twoTowns(g)?'<script type="module" src="/assets/two-towns.mjs"></script>':""}
 </body>

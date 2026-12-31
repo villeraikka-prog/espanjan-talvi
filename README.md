@@ -237,3 +237,11 @@ Aja `python scripts/check-javea.py` ja `python scripts/check-javea.py --webkit`.
 Reittien lähteet ja mittaustapa ovat tiedostossa SOURCES.md. `scripts/lei-neighborhoods.mjs` piirtää reitit IGN-kartoille tiedostosta `scripts/lei-routes.mjs`. `scripts/lei.mjs` kokoaa kenttäyhteydet. Kaikki reittilinkit ja vertailun ohjeet toimivat ilman JavaScriptiä. Kartan valinnat ja laskurit toimivat selaimessa, hintoja ei lähetetä palvelimelle.
 
 Aja `python scripts/check-lei.py` ja `python scripts/check-lei.py --webkit`. Lisää `--live` tuotannon tarkistukseen. Selainkokeet estävät ulkoiset siirtymät ja sieppaavat mittauspyynnöt paikallisesti.
+
+## Talviloman kohteet ja hinnat
+
+Tammi–maaliskuun vertailu syntyy tiedostosta `scripts/winter-choice.mjs`. Käytä vain EspanjaOpas-projektille hyväksyttyjä linkkejä ja omia tunnisteita kullekin oppaalle. `eo_wm1_`, `eo_wm2_` ja `eo_wm3_` viittaavat oppaaseen riippumatta siitä, minkä kuukauden lukija valitsee. Tarkista hintojen esimerkit ja joukkoliikenteen raja samalla kun päivität oppaita. Majoitushinta koskee koko seuruetta ja kaikkia öitä. Ruokapäiviä on yksi enemmän kuin öitä.
+
+Aja `node scripts/generate-organic-guides.mjs`, `node scripts/check-partners.mjs --write`, `node scripts/check-channel-quality.mjs`, `node scripts/check-events.mjs` ja `node scripts/check-site.mjs`. Selaintestit ovat `python scripts/check-winter-choice.py --all-ads` ja `python scripts/check-winter-choice.py --webkit`. Lisää `--live` tuotannossa. Mainosklikkaukset ja mittauspyynnöt siepataan testissä.
+
+Sisäinen channel-report näyttää talviloman tapahtumat oppaittain. Vaihe lasketaan kerran sivun latausta kohti. Nähty tarkoittaa, että vähintään puolet vertailun otsikosta oli näkyvissä. Mainokseen tarkoittaa ensimmäistä kumppanilinkin avausta vertailussa. Avaukset sisältävät myös toistot. Budjettiin tarkoittaa siirron käynnistymistä selaimen tallennuksen onnistuttua. Ensimmäinen kokonainen mittauspäivä on 1.1.2027 UTC. Älä tulkitse lukuja käyttäjiksi. Travelpayoutsin tuntitarkistuksessa käytetään created_at_hour-kenttää. Älä yhdistä eri ajanjaksojen lukuja tai kohdista CJ:n tai TradeTrackerin kampanjasummia yksittäisille sivuille.

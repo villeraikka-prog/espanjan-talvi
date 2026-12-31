@@ -77,13 +77,14 @@ def run(br):
     L('.mar-pair summary').last.tap()
     p.evaluate("window.addEventListener('click',e=>{if(e.target.closest('[rel~=sponsored]'))e.preventDefault()})")
     hits.clear()
-    for a in L('a[rel~=sponsored]').all():
+    for a in L('a[rel~=sponsored]:not(.wm a)').all():
         a.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
         p.wait_for_timeout(1450)
         a.tap()
     p.wait_for_timeout(500)
     assert len(seen)==len(set(seen))
-    assert len(set(hits))==len(hits)==11 and set(hits)<=set(seen),(hits,set(hits)-set(seen))
+    commercial=[k for k in hits if "|internal|" not in k]
+    assert len(set(commercial))==len(commercial)==11 and set(commercial)<=set(seen),(hits,set(commercial)-set(seen))
     print('Partner events OK',flush=True)
     for city in ['alicante','malaga']:
         if city=='malaga':

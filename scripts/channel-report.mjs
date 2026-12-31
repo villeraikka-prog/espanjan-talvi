@@ -1,3 +1,4 @@
+import {winterReport} from "./winter-report.mjs";
 // Private tool. Inputs are local exports for one reporting period. Never serve them from public/.
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
@@ -9,6 +10,7 @@ const [from,to,...files]=process.argv.slice(2);
 assert.ok([from,to].every(v=>/^\d{4}-\d\d-\d\d$/.test(v)) && from<=to && files.length>=3,
   "Usage: node scripts/channel-report.mjs FROM TO gsc.json d1.json travelpayouts.json [partners.json] [campaigns.json]");
 const [search,[clicks,detail,visible],tp,others=[],controls=[]]=files.map(file=>JSON.parse(readFileSync(file,"utf8").replace(/^\uFEFF/,"")));
+const winter=winterReport(from,to,detail,visible,tp);
 const signals=summary(from,to,tp,events,detail,visible,controls);
 const rows=new Map();
 const page=p=>{
@@ -123,6 +125,13 @@ ${review.length?`<h2>Tarkista poikkeavat päivät</h2>
 <p>Vähintään 10 ohjausta vähintään viideltä linkiltä. Alle 10 %:lle löytyy mahdollinen vastine omista avauksista samana päivänä. Tämä on tarkistusraja. Luvut ovat mukana raportissa, eikä niistä voi päätellä kävijöiden määrää.</p>
 <ul>${review.map(d=>`<li>${readable(d.date)} · ${d.total} ohjausta, ${d.links} linkkitunnistetta. ${d.overlap?"Enintään "+d.overlap+" vastaavaa avausta.":"Ei vastaavia avauksia omassa mittauksessa."} Ilman näyttöä ja avausta ${d.silent} kohdistettua ohjausta.${d.peak?" Vilkkaimpana tuntina "+d.peak+" ohjausta.":""}</li>`).join("")}</ul>`:""}
 ${to>="2026-12-31"?`<h2>Majoitusbudjetti</h2><p>${["room-quote","room-search"].map((stage,i)=>["Tarjousta kokeiltu","Majoitushakuun siirrytty"][i]+" "+detail.filter(r=>inRange(r)&&r.page==="/budjetti/"&&r.partner==="internal"&&r.placement==="stage-"+stage).reduce((n,r)=>n+Number(r.hits),0)).join(" · ")}. Sisäiset vaiheet 31.12.2026 alkaen, kerran sivulatausta kohti.</p>`:""}
+${to<"2026-12-31"?"<p>Talvilomavertailu ei vielä ollut käytössä tällä jaksolla.</p>":`<h2>Talviloman vertailu</h2>
+<p>Mittaus alkoi 31.12.2026 illalla. Kuukausi tarkoittaa opasta. Vaihe lasketaan kerran sivun latausta kohti. Linkkinäytöt lasketaan sijoitteluittain ja avaukset painalluksittain. Rivit eivät kuvaa yksittäisiä käyttäjiä tai peräkkäisiä tapahtumia.</p>
+<div style="overflow:auto"><table><thead><tr>${["Opas","Nähty","Toiveet","Kohde","Hinta","Budjettiin","Mainokseen","Linkkinäytöt","Avaukset"].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${winter.rows.map(c=>`<tr>${c.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+`}
+<h2>Tarkista Travelpayoutsin vilkkaat tunnit</h2>
+<p>Verkoston kellonaika. Vähintään 10 ohjausta ja 5 tunnistetta, alle 10 % täsmää päivä- ja linkkitasolla. Mukana vain verkoston ei-boteiksi merkitsemät rivit. Aikavyöhyke ja mittauksen esto voivat selittää eroja. Lukuja ei vähennetä raporteista.</p>
+<ul>${winter.alerts.map(x=>`<li>${esc(x)}</li>`).join("")||"<li>Ei osumia tai tuntitiedot puuttuvat.</li>"}</ul>
 <h2>Matkasuunnittelija</h2><p>${["preferences","plan","prices","budget","compared"].map((stage,i)=>["Säätoiveita muokattu","Kohde valittu vertailuun","Hintahakuun","Budjettiin","Hintoja verrattu"][i]+" "+(to<"2026-12-31"&&["plan","budget"].includes(stage)?"–":detail.filter(r=>inRange(r)&&r.page==="/lomaviikon-saa/"&&r.partner==="internal"&&r.placement==="stage-"+stage).reduce((n,r)=>n+Number(r.hits),0))).join(" · ")}. Vaiheet lasketaan kerran sivulatausta kohti. Kohdevalinnan ja budjettiin siirtymisen mittaus alkoi 31.12.2026.</p>
 <div class="cards">${cards.map(([name,value,source])=>`<div>${name}<strong>${value}</strong><small>${source}</small></div>`).join("")}</div>
 <p>Mukana Travelpayouts (TP) ${others.length?"ja "+esc([...new Set(others.map(r=>r.partner))].join(", ")):"ilman muiden verkostojen myyntitietoja"}. TP merkitsi ${totalDay("bots")} ohjausta boteiksi. Luokitus puuttui ${totalDay("unknown")} ohjaukselta. Molemmat ryhmät on jätetty ohjausluvun ulkopuolelle.</p>

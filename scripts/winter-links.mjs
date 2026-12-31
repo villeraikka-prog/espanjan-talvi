@@ -1,0 +1,23 @@
+export const winterLinks = {
+  "1_agp": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_wm1_agp&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Fmalaga-spain%2F",
+  "1_alc": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_wm1_alc&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Falicante-spain%2F",
+  "1_fue": "https://tp.media/r?campaign_id=89&marker=770258&p=2074&sub_id=eo_wm1_fue&trs=617588&u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fbioparc-fuengirola-tickets-l146001%2F",
+  "1_lei": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_wm1_lei&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Falmeria-spain%2F",
+  "1_mal": "https://tp.media/r?campaign_id=89&marker=770258&p=2074&sub_id=eo_wm1_mal&trs=617588&u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fmalaga-attractions-c32%2Ftickets-for-centre-pompidou-malaga-p974652%2F",
+  "1_mur": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_wm1_mur&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Falicante-airport-murcia",
+  "1_tor": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_wm1_tor&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Falicante-airport-torrevieja",
+  "2_agp": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_wm2_agp&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Fmalaga-spain%2F",
+  "2_alc": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_wm2_alc&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Falicante-spain%2F",
+  "2_fue": "https://tp.media/r?campaign_id=89&marker=770258&p=2074&sub_id=eo_wm2_fue&trs=617588&u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fbioparc-fuengirola-tickets-l146001%2F",
+  "2_lei": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_wm2_lei&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Falmeria-spain%2F",
+  "2_mal": "https://tp.media/r?campaign_id=89&marker=770258&p=2074&sub_id=eo_wm2_mal&trs=617588&u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fmalaga-attractions-c32%2Ftickets-for-centre-pompidou-malaga-p974652%2F",
+  "2_mur": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_wm2_mur&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Falicante-airport-murcia",
+  "2_tor": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_wm2_tor&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Falicante-airport-torrevieja",
+  "3_agp": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_wm3_agp&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Fmalaga-spain%2F",
+  "3_alc": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_wm3_alc&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Falicante-spain%2F",
+  "3_fue": "https://tp.media/r?campaign_id=89&marker=770258&p=2074&sub_id=eo_wm3_fue&trs=617588&u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fbioparc-fuengirola-tickets-l146001%2F",
+  "3_lei": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_wm3_lei&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Falmeria-spain%2F",
+  "3_mal": "https://tp.media/r?campaign_id=89&marker=770258&p=2074&sub_id=eo_wm3_mal&trs=617588&u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fmalaga-attractions-c32%2Ftickets-for-centre-pompidou-malaga-p974652%2F",
+  "3_mur": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_wm3_mur&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Falicante-airport-murcia",
+  "3_tor": "https://tp.media/r?campaign_id=1&marker=770258&p=647&sub_id=eo_wm3_tor&trs=617588&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fspain%2Falicante-airport-torrevieja"
+};

@@ -96,6 +96,32 @@ document.addEventListener("input",event=>{
       if(e.target.closest('#wk-tool a[href^="#viikko-"],#wk-compare a[href^="#viikko-"],#wk-tool a[href="#wk-travel"]'))guideAction(e,"prices");
     });
   }
+const winter=document.querySelector("#talvilomavertailu");
+if(winter){
+  const controls=winter.querySelector("[data-winter-controls]");
+  if("IntersectionObserver" in window){
+    const visible=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.intersectionRatio>=.5)&&document.visibilityState==="visible"){
+        const page=document.querySelector('link[rel="canonical"]');
+        if(page&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=="1"&&firstStage("winter"))
+          sendCount("/mittaus/linkki",new URL(page.href).pathname+"|internal|stage-winter");
+        visible.disconnect();
+      }
+    },{threshold:.5});
+    visible.observe(winter.querySelector("h2"));
+  }
+  winter.addEventListener("input",e=>{
+    if(e.target.matches("input,select") && e.target.value)guideAction(e,controls.contains(e.target)?"wishes":"quote");
+  });
+  const click=e=>{
+    if(e.type==="auxclick"?e.button!==1:e.button!==0)return;
+    if(e.target.closest("summary")&&!e.target.closest("details").open)guideAction(e,"destination");
+    if(e.target.closest("a[rel~=sponsored]"))guideAction(e,"winterad");
+    if(e.target.closest("[data-winter-send]")&&winter.dataset.sent==="yes")guideAction(e,"winterbudget");
+  };
+  winter.addEventListener("click",click);
+  winter.addEventListener("auxclick",click);
+}
 // The page, not the selected destination, is the reporting unit.
 if (document.querySelector("#matkasuunnitelma, #wk-tool")) {
   const visit=()=>{
