@@ -422,12 +422,12 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
       loadPlan({city:q.city,days:q.days,adults:q.adults,children:q.children});
       status.textContent="Matkan kesto ja matkustajat siirrettiin säävertailusta. Tarkista yöt ja lisää omat hinnat.";
       const s=q.spring;
-      if(s&&q.days===7&&[3,4,5,6].includes(s.month)&&["1","15","last"].includes(s.slot)&&
+      if(s&&q.days===7&&[1,2,3,4,5,6].includes(s.month)&&(["1","15","last"].includes(s.slot)||(s.month===3&&s.slot==="8"))&&
          [s.flight,s.stay].every(x=>x===null||(Number.isInteger(x)&&x>=0&&x<=9999999))){
         const start=stamp(s.month,s.slot==="last"?lastStart(s.month):Number(s.slot));
         el("nights").value="6";
         for(const key of ["flight","stay"])el(key).value=s[key]===null?"":(s[key]/100).toFixed(2).replace(".",",");
-        status.textContent="Kevätloma "+period(start,7)+" · 7 päivää ja 6 yötä. Tarkista hinnat ja lisää puuttuvat kulut.";
+        status.textContent="Lomaviikko "+period(start,7)+" · 7 päivää ja 6 yötä. Tarkista hinnat ja lisää puuttuvat kulut.";
       }
     }else status.textContent="Tarkista matkan kesto ja matkustajat. Tietoja ei saatu säävertailusta.";
   }else if(plan&&preset!=="tyhja")loadPlan(plan);

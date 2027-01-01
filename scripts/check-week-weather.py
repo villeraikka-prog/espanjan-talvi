@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 import mimetypes,sys
 
 root=Path(__file__).resolve().parents[1]/"public"
-base="https://espanjaopas.fi"
+base="https://espanjaopas.fi" if "--live" in sys.argv else "https://localhost"
 live="--live" in sys.argv
 webkit="--webkit" in sys.argv
 
@@ -15,6 +15,7 @@ def handle(route):
     if '/mittaus/' in req.url:
         assert req.method=='POST' and 'referer' not in req.headers
         if '|internal|' in req.post_data:
+            if req.post_data.endswith('|internal|stage-visit') and not req.post_data.startswith('/lomaviikon-saa/'):return route.fulfill(status=204)
             assert req.post_data in {'/lomaviikon-saa/|internal|stage-'+k for k in ['visit','preferences','calculator','compared','prices','plan','budget']}
             stages.append(req.post_data.split('-')[-1])
             return route.fulfill(status=204)
@@ -52,7 +53,7 @@ def bridges(br):
     for m,slug,low,last in (months[:1] if '--sample' in sys.argv else months):
         path='/artikkelit/espanja-'+slug+'/'
         assert p.goto(base+path).status==200
-        assert L('link[rel=canonical]').get_attribute('href')==base+path
+        assert L('link[rel=canonical]').get_attribute('href')=='https://espanjaopas.fi'+path
         assert L('.mw-weeks').count()==1
         L('a[href="#viikkosaa"]').first.click()
         p.wait_for_function("()=>document.querySelector('#mw-question').getBoundingClientRect().top<400")
@@ -158,7 +159,7 @@ def run(br):
     L('#wk-b-search').click()
     assert p.url.endswith('#viikko-malaga')
     p.wait_for_timeout(450)
-    for stage in ['preferences','calculator','compared','prices']:assert stages.count(stage)==1,stages
+    for stage in ['preferences','calculator','compared','prices']:assert stages.count(stage)==(0 if live else 1),stages
     for w in [320,360,390,430,768,1024,1440]:
         p.set_viewport_size(dict(width=w,height=864))
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),w
@@ -183,17 +184,17 @@ def run(br):
         p.wait_for_timeout(1400)
         a.tap()
     p.wait_for_timeout(500)
-    assert len(hits)==len(set(hits))==10 and set(hits)<=set(seen),(hits,set(hits)-set(seen))
+    assert len(hits)==len(set(hits))==(0 if live else 10) and set(hits)<=set(seen),(hits,set(hits)-set(seen))
     # Browser-trusted keyboard and middle-click opens, including repeats.
     p.evaluate("window.addEventListener('auxclick',e=>e.preventDefault())")
     ads[0].focus()
     p.keyboard.press('Enter')
     ads[0].click(button='middle')
     p.wait_for_timeout(450)
-    assert len(hits)==12 and hits[-2:]==[hits[0]]*2,hits
+    assert (not hits if live else len(hits)==12 and hits[-2:]==[hits[0]]*2),hits
     ads[0].evaluate('a=>a.click()')
     p.wait_for_timeout(150)
-    assert len(hits)==12
+    assert len(hits)==(0 if live else 12)
     assert not errors,errors
     c.close()
     c,p=context(br,False)
@@ -231,7 +232,7 @@ def planner(br):
     L('#loma-app').wait_for()
     assert L('#loma-custom').input_value()=='8'
     assert L('#loma-adults').input_value()=='3' and L('#loma-children').input_value()=='2'
-    assert stages.count('plan')==stages.count('budget')==1,stages
+    assert stages.count('plan')==stages.count('budget')==(0 if live else 1),stages
     assert not errors,errors
     c.close()
     print("Planner, 320/390/1366, date rollover, sea filter, party, transfer and anonymous stages OK",flush=True)

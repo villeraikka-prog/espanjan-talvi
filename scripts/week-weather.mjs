@@ -21,7 +21,7 @@ const sample=(id,day)=>{
 export function weekPage({photo,renderImage,renderHead,renderHeader,renderBreadcrumbs,renderFooter,canonicalOrigin}){
  const route="/lomaviikon-saa/";
  const title="Espanjan sää lomaviikolla – vertaa säätä ja matkan hintaa | Espanjaopas";
- const description="Milloin Espanjaan kannattaa matkustaa? Vertaa kahden lomaviikon lämpöä, sadepäiviä ja matkan hintaa Alicantessa, Málagassa, Murciassa tai Valenciassa.";
+ const description="Milloin Espanjaan kannattaa matkustaa? Vertaa lomaviikkojen lämpöä, sadetta ja matkan hintaa. Katso myös hiihtolomaviikkojen 8–10 säätilastot.";
  const breadcrumb=[["Etusivu","/"],["Oppaat","/artikkelit/"],["Lomaviikon sää",route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
  const mapStyles='<link rel="stylesheet" href="/assets/week-weather.css"><script type="module" src="/assets/week-weather.mjs"></script>';
  return `${renderHead({photo,route,title,description,breadcrumb,mapStyles})}
@@ -33,7 +33,7 @@ ${renderBreadcrumbs("Lomaviikon sää",'<a href="/artikkelit/">Oppaat</a><span a
 <p class="eyebrow">Manner-Espanja · 2002–2026</p>
 <h1>Lomaviikon sää ja matkan hinta Espanjassa</h1>
 <p class="lede">Yltääkö lämpötila Alicantessa 25 asteeseen ainakin neljänä päivänä viikossa? Toukokuun alussa näin kävi 4 vuonna 25:stä ja kuun lopussa 18 vuonna 24:stä.</p>
-<nav class="week-jumps" aria-label="Lomaviikon vertailut"><a href="#lomasaavertailu">Katso oman viikon säätilastot ↓</a><a href="#kevat">Kevään viikot</a><a href="#viikon-hinta">Matkojen hinnat</a></nav></header>${renderImage(photo,{eager:true})}</div>
+<nav class="week-jumps" aria-label="Lomaviikon vertailut"><a href="#lomasaavertailu">Katso oman viikon säätilastot ↓</a><a href="#kevat">Talvi ja kevät</a><a href="#viikon-hinta">Matkojen hinnat</a></nav></header>${renderImage(photo,{eager:true})}</div>
 <section id="lomasaavertailu">
 ${months.flatMap((_,i)=>(guides[i+1]?["","-alku","-loppu",...(autumnSlots[i+1]??[]).map(k=>"-"+k)]:[""]).map(suffix=>`<span class="wk-anchor" id="kuu-${i+1}${suffix}" aria-hidden="true"></span>`)).join("")}
 <h2>Missä lämpöä riittää?</h2>

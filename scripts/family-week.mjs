@@ -75,6 +75,7 @@ export function skiPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,r
       <h2>Milloin koululaisilla on hiihtoloma vuonna 2027?</h2>
       <p>Alla ovat koulujen lomapäivät maanantaista perjantaihin ja esimerkkejä kunnista. Tarkista oman koulun päivät ennen varausta.</p>
       <div class="ski-weeks">${weeks.map(([dates,cities,range,spanish],i)=>`<div data-range="${range}" data-spanish="${spanish}"><strong>Viikko ${i+8}</strong><b>${dates}2027</b><span>${cities}</span><button hidden type="button" aria-pressed="false">Valitse viikko ${i+8}</button></div>`).join("")}</div>
+      <p><a href="/lomaviikon-saa/#hiihtoviikko-8">Vertaa viikkojen 8–10 säätä ja omia matkatarjouksiasi</a></p>
       <p id="ski-selection" role="status" hidden></p>
       <p class="small-note">Lähde · <a href="https://www.oph.fi/fi/uutiset/2026/koulujen-tyo-ja-loma-ajat-lukuvuonna-2026-2027">Opetushallituksen koulujen työ- ja loma-ajat</a>. Tarkistettu 21.12.2026.</p>
     </section>

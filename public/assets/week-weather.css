@@ -150,3 +150,38 @@
 #wk-more:hover{background:#ffdfaa}
 #wk-cards article[hidden]{display:none}
 #wk-cards article:only-child,#wk-cards:not(:has(article:not([hidden]) ~ article:not([hidden]))) article:not([hidden]){grid-column:1/-1}
+
+#season-tool [hidden]{display:none}
+#season-price{scroll-margin-top:6rem}
+#season-tool .season-weeks,#season-static .season-weeks{grid-template-columns:repeat(3,minmax(0,1fr))}
+#season-tool .season-fields select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+#season-advice,#season-ski{font-size:.98rem;line-height:1.55;max-width:70ch}
+#season-tool>.season-fields:not(:has([hidden])){grid-template-columns:1.55fr 1fr 1.15fr 1fr}
+#season-tool .season-weeks button[aria-pressed=true] .season-data strong:before{content:"✓ ";font:700 .88em system-ui}
+#season-tool .season-data i{min-width:0}
+#season-low{font-variant-numeric:tabular-nums}
+#season-return{display:block;color:#11584f;padding:.8rem;background:#edf6f1;border-radius:.65rem;line-height:1.45}
+#season-return~.week-offer-context,#wk-travel:has(#season-return) #wk-dates{display:none}
+@media(max-width:960px){
+ #season-tool>.season-fields:not(:has([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #season-tool>.season-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #season-tool>.season-fields label:first-child{grid-column:1/-1}
+ #season-tool>.season-fields:not(:has([hidden])) label:last-child{grid-column:1/-1;grid-template-columns:1fr 6rem;align-items:center}
+ #season-tool>.season-fields:has([hidden]) label:last-child{grid-column:auto;grid-template-columns:1fr}
+}
+@media(max-width:740px){
+ #season-tool .season-weeks,#season-static .season-weeks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #season-tool .season-weeks:has(button[hidden]){grid-template-columns:1fr}
+ #season-tool .season-weeks:has(button[hidden]) button .season-data{grid-template-columns:1fr 1fr;align-items:center;gap:.22rem .6rem}
+ #season-tool .season-weeks:has(button[hidden]) .season-data strong{font-size:1.12rem}
+ #season-tool .season-weeks:has(button[hidden]) .season-data :nth-child(even){text-align:right}
+ #season-tool .season-weeks:has(button[hidden]) .season-data b{margin:0}
+ #season-tool .season-weeks:has(button[hidden]) .season-data i{margin:0}
+}
+
+@media(max-width:480px){
+ #season-tool>.season-fields:not(:has([hidden])){grid-template-columns:1fr}
+ #season-tool>.season-fields:not(:has([hidden])) label:not(:first-child){grid-template-columns:1fr minmax(0,62%);align-items:center}
+ #season-tool>.season-fields:has([hidden]) label:last-child{font-size:.84rem}
+ #season-tool>.season-fields{gap:.65rem}
+}

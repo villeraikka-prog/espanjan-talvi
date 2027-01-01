@@ -10,7 +10,7 @@ const data=JSON.parse(readFileSync(new URL("../public/assets/week-observations.j
 let count=0;
 for(const id in towns)for(const slot of ["1","15","last"])for(let low=16;low<=30;low++)for(const rain of [true,false]){
   for(const w of weeks(data,id,slot,low,rain)){
-    const day=slot==="last"?([3,5].includes(w.month)?25:24):Number(slot);
+    const day=slot==="last"?new Date(Date.UTC(2027,w.month,0)).getUTCDate()-6:Number(slot);
     const ref=score(data[id],stamp(w.month,day),{length:7,need:4,low,high:60,rain});
     assert.equal(w.hits,ref.hits);
     assert.equal(w.count,ref.count);
