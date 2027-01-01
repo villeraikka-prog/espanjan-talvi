@@ -30,7 +30,7 @@ const adviceByCity = new Map([
     "Lähdetkö aamulla bussilla rannikon pikkukaupunkeihin? Vertaa hotellilta kävelymatkaa Estación Intermodalille ja vanhankaupungin illallispaikkoihin.",
   ]],
   ["san-pedro-del-pinatar", [
-    "Jos suuntaat aamuisin mutakylvyille, etsi kartalta Lo Pagánin Molino de Quintín. Kävelymatka myllylle kertoo sijainnista enemmän kuin etäisyys kaupungin keskustaan.",
+    "Expedian haussa on hotelleja eri puolilta San Pedro del Pinataria. Jos haluat mutakylvyille, tarkista kävelymatka hotellilta Molino de Quintínille. Rantalomaa varten etsi kartalta Playa de Villananitos.",
   ]],
   ["cartagena", [
     "Jos saavut ennen sisäänkirjautumista, kysy hotellilta, voitko jättää laukut säilytykseen. Silloin pääset suoraan satamaan ja roomalaiseen teatteriin.",
@@ -39,7 +39,7 @@ const adviceByCity = new Map([
     "Jos saavut junalla, tarkista kävelyreitti Murcia del Carmenin asemalta hotellille. Katedraalin lähelle majoittuessasi ylität Segurajoen.",
   ]],
   ["los-alcazares", [
-    "Hae Manzanaresin rantaa tai Río Nalónin ravintolakatua hotellin kartalta. Tarkista kävelymatka hotellin ovelta asti. Merinäköala ei kerro, mistä pääset rantaan.",
+    "Expedian haku kattaa koko Los Alcázaresin. Etsi kartalta Playa de Manzanares, jos haluat vanhaan keskustaan, tai Playa de Los Narejos, jos haluat yöpyä lähellä pohjoisia rantoja.",
   ]],
   ["vera", [
     "Haku kattaa koko Veran. Valitsemasi alue ei siirry hakuun.",

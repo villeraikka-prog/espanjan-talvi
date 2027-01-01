@@ -1,0 +1,13 @@
+.lagoon-walks{margin-block:1.75rem;padding:clamp(1rem,3vw,2rem);background:#eff7f5;border:1px solid #c9dfdb;border-radius:20px;color:#183f43}
+.lagoon-walks h2,.walk-routes h3{margin:0;text-wrap:balance;hyphens:none;line-height:1.22}
+.lagoon-walks h2{font-size:clamp(1.35rem,3vw,1.85rem)}
+.walk-options:not([hidden]),.walk-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1rem;margin-top:1rem}
+.walk-options{max-width:28rem;font-weight:650}
+.walk-options select{font:inherit;color:inherit;width:100%;min-height:48px;font-size:1rem;background:white;border:1px solid #709691;border-radius:10px;padding:.4rem}
+.walk-routes article{background:#fff;border-radius:14px;padding:clamp(.85rem,2vw,1.4rem);display:flex;flex-direction:column;align-items:flex-start}
+.walk-routes h3{font-size:1.18rem;margin-bottom:.5rem}
+.walk-routes article>a{margin-top:auto;display:inline-flex;align-items:center;min-height:44px}
+.walk-routes .walk-result{margin:.65rem 0 0;padding:.6rem .8rem;width:100%;background:#e2f4ee;color:#09564d;border-radius:8px;font-weight:600}
+.walk-routes .walk-tight{background:#fff1df;color:#803d13}
+#rantaretki,#hotellihaku{scroll-margin-top:6rem}
+@media(max-width:740px){.walk-routes{grid-template-columns:1fr}.walk-options:not([hidden]){gap:.35rem;font-size:.925rem}}

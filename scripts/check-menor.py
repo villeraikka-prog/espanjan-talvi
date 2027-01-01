@@ -131,6 +131,11 @@ def chooser(p):
 
 def run(br):
     c,p=context(br,False)
+    for path in [los,pinatar]:
+        p.goto(base+path)
+        assert p.locator('.walk-options').is_hidden()
+        assert p.locator('.walk-result:visible').count()==2
+        assert p.locator('#hotellihaku [rel~=sponsored]').count()==1
     p.goto(base+manga)
     assert p.locator('.mm-card article:visible').count()==5
     assert p.locator('[data-lm-point]:visible').count()==10
@@ -176,7 +181,26 @@ def run(br):
         L('.trip-tools').wait_for(state="attached")
         assert L('link[rel=canonical]').get_attribute('href')=='https://espanjaopas.fi'+slug
         assert L('h1').count()==1
+        if slug in (los,pinatar):
+            L('#walk-time').wait_for()
+            p.set_viewport_size(dict(width=320,height=880))
+            assert L('.walk-result').all_inner_texts()==[
+                f'Kävely noin {t} min. Tauoille jää {90-t} min.' for t in ([65,35] if slug==los else [45,85])]
+            if '--snap' in sys.argv:
+                L('.lagoon-walks').screenshot(path='../../outputs/b-'+str(i)+'.png')
+            L('#walk-speed').select_option('3')
+            L('#walk-time').select_option('45')
+            expected_extra = 40 if slug==los else 65
+            assert f'Tarvitset ainakin {expected_extra} min lisää' in L('.walk-result').nth(i-1).inner_text()
+            L('#walk-speed').select_option('4')
+            if slug==pinatar: assert 'Tauoille ei jää aikaa' in L('.walk-result').first.inner_text()
+            L('#walk-time').select_option('180')
+            L('#walk-speed').select_option('5')
+            assert L('.walk-tight').count()==0
+            tap('a[href="#hotellihaku"]')
+            assert p.url.endswith('#hotellihaku')
         if slug==pair:
+            assert L('.place-text a[href$="#rantaretki"]').count()==2
             chooser(p)
             layout(p)
             tap('main a[href$="#mar-menor-kartta"]')

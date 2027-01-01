@@ -84,7 +84,7 @@ function pairContent(g,{photos,renderImage,maps}) {
   return `<div class="split-places"${g.placeSectionId ? ` id="${g.placeSectionId}"` : ""}>${g.sides.map(([id,heading,body,,,region])=>{
     const d = get(id);
     return `<section class="place-option" id="opas-${id}">${renderImage(photos.get(id),{eager:true})}
-      <div class="place-text"><p class="eyebrow">${region||d.name}</p><h2>${heading}</h2><p>${body}</p>${id==="san-pedro-del-pinatar" ? '<p><a href="/kohteet/san-pedro-del-pinatar/#mutakylvyt">Katso reitti Lo Pagánin mutakylvyille</a></p>' : ""}
+      <div class="place-text"><p class="eyebrow">${region||d.name}</p><h2>${heading}</h2><p>${body}</p>${g.slug===coastPair ? '<p><a href="/kohteet/'+id+'/#rantaretki">'+(id==="los-alcazares"?"Laske neljän rannan kävelyaika":"Vertaa Lo Pagánin kahta kävelyreittiä")+'</a></p>' : ""}${id==="san-pedro-del-pinatar" ? '<p><a href="/kohteet/san-pedro-del-pinatar/#mutakylvyt">Katso reitti Lo Pagánin mutakylvyille</a></p>' : ""}
       <div class="option-links" data-save-place="${id}">${link(`/kohteet/${id}/#majoitusalueet`,d.name + (g.placeSectionId ? " · Majoitus ja kävelyreitit" : " · Majoitusalueet"))}</div></div></section>`;
   }).join("")}</div>
   ${g.slug===coastPair?coastChooser:""}${lei(g)?leiCompare+plan(true):""}${g.walkPlanner ? marinaPrice+g.walkPlanner : ""}<section id="vertailu" class="guide-block"><h2>${twoTowns(g)?"Kumpi sopii sinun matkallesi?":"Vertaa säätä ja vuokratasoa"}</h2>
