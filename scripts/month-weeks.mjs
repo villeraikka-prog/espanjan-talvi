@@ -1,8 +1,22 @@
 import {mayEvidence} from "./may-evidence.mjs";
 import {readFileSync} from "node:fs";
-import {guides,lastStart} from "../public/assets/month-weeks.mjs";
+import {guideUrl,guides,lastStart} from "../public/assets/month-weeks.mjs";
 import {score,stamp,towns} from "../public/assets/week-math.mjs";
 const obs=JSON.parse(readFileSync(new URL("../public/assets/week-observations.json",import.meta.url)));
+export function springPath(){
+  const cards=[3,4,5,6].map(m=>{
+    const s=score(obs.alicante,stamp(m,15),{length:7,need:4,low:22,high:60,rain:false});
+    if(s.ratio===null)throw Error("Insufficient Alicante observations");
+    return `<a href="${guideUrl(m)}#viikkosaa"><strong>${guides[m][0]}</strong><span>${s.hits}/${s.count}</span><i aria-hidden="true" style="--w:${Math.round(100*s.ratio)}%"></i></a>`;
+  });
+  return `<div class="spring-path">
+    <h3>Milloin Alicantessa on vähintään 22 astetta?</h3>
+    <p>Vertasimme kuukauden 15.–21. päivää. Esimerkiksi 10/25 tarkoittaa, että kymmenenä vuonna 25:stä lämpötila nousi vähintään 22 asteeseen ainakin neljänä päivänä. Valitse kuukausi ja vertaa alku- ja loppukuuta.</p>
+    <div class="spring-grid">${cards.join("")}</div>
+    <div class="spring-foot"><span>NOAA · 2002–2026 · täydet havaintoviikot</span>
+    <a class="spring-route" href="/lomaviikon-saa/#kevat-4">Vertaa lomaviikkojen säätä ja hintoja →</a></div>
+  </div>`;
+}
 const notes={
   1:["Milloin Málagassa on tammikuussa lämmintä?","Málagassa lämpöä riitti hieman useammin alkukuusta, Valenciassa lämpimiä päiviä riitti useammin loppukuusta. Málagassa viikon voi hyvin valita lentohintojen perusteella.","Málagan viikon hinta"],
   2:["Milloin Málagassa on helmikuussa eniten lämpimiä päiviä?","Málagan lentoasemalla neljä lämmintä päivää osui useammin loppukuun viikolle. Fuengirolan rannalla merituuli voi silti viilentää iltapäivää.","Fuengirolan hiihtoloman hinta"],

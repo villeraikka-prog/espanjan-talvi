@@ -18,7 +18,7 @@ const ad=(url,label)=>`<a href="${url.replaceAll("&","&amp;")}" target="_blank" 
 export function weekPage({photo,renderImage,renderHead,renderHeader,renderBreadcrumbs,renderFooter,canonicalOrigin}){
  const route="/lomaviikon-saa/";
  const title="Espanjan sää lomaviikolla – vertaa säätä ja matkan hintaa | Espanjaopas";
- const description="Milloin Espanjaan kannattaa matkustaa? Vertaa lomaviikkojen lämpöä, sadetta ja matkan hintaa. Katso myös hiihtolomaviikkojen 8–10 säätilastot.";
+ const description="Vertaa Alicanten, Málagan, Murcian ja Valencian säätä omalla lomaviikollasi. Katso lämpö- ja sadetilastot vuosilta 2002–2026 ja laske kahden matkan hinta.";
  const breadcrumb=[["Etusivu","/"],["Oppaat","/artikkelit/"],["Lomaviikon sää",route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
  const mapStyles='<link rel="stylesheet" href="/assets/week-weather.css"><link rel="stylesheet" href="/assets/may-evidence.css"><script type="module" src="/assets/week-weather.mjs"></script>';
  return `${renderHead({photo,route,title,description,breadcrumb,mapStyles})}
@@ -30,10 +30,10 @@ ${renderBreadcrumbs("Lomaviikon sää",'<a href="/artikkelit/">Oppaat</a><span a
 <p class="eyebrow">Manner-Espanja · 2002–2026</p>
 <h1>Lomaviikon sää ja matkan hinta Espanjassa</h1>
 <p class="lede">Valitse lähtöpäivä ja katso, kuinka usein lomaviikolla on ollut toivomasi sää. Voit myös vertailla kahden matkan hintoja.</p>
-<nav class="week-jumps" aria-label="Lomaviikon vertailut"><a href="#lomasaavertailu">Katso oman viikon säätilastot ↓</a><a href="#kevat">Talvi ja kevät</a><a href="#viikon-hinta">Matkojen hinnat</a></nav></header>${renderImage(photo,{eager:true})}</div>
+<nav class="week-jumps" aria-label="Lomaviikon vertailut"><a href="#lomasaavertailu">Katso oman viikon säätilastot ↓</a><a href="#kevat">Vertaa tammi–kesäkuun viikkoja</a><a href="#viikon-hinta">Matkojen hinnat</a></nav></header>${renderImage(photo,{eager:true})}</div>
 <section id="lomasaavertailu">
-${months.flatMap((_,i)=>(guides[i+1]?["","-alku","-loppu",...(autumnSlots[i+1]??[]).map(k=>"-"+k)]:[""]).map(suffix=>`<span class="wk-anchor" id="kuu-${i+1}${suffix}" aria-hidden="true"></span>`)).join("")}
-<h2>Missä lämpöä riittää?</h2>
+${months.flatMap((_,i)=>(["","-alku","-loppu",...(autumnSlots[i+1]??[]).map(k=>"-"+k)]).map(suffix=>`<span class="wk-anchor" id="kuu-${i+1}${suffix}" aria-hidden="true"></span>`)).join("")}
+<h2>Missä lomaviikolla on lämmintä?</h2>
 <p>Valitse matkan alku ja kesto. Vertailu kertoo, kuinka usein sää on vastannut toiveitasi samoina päivinä aiempina vuosina. Se ei ole sääennuste.</p>
 <p id="wk-loading">Vertailu tarvitsee JavaScriptin ja säähavainnot. <a href="#toukokuu">Katso myös toukokuun esimerkki.</a></p>
 <div id="wk-tool" hidden>

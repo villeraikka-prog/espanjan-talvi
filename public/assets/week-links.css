@@ -1,0 +1,28 @@
+main .week-links,main .spring-path {
+  color:#123e3d;background:#eef6f2;border:1px solid #c8dfd9;border-radius:1rem;
+  padding:clamp(.8rem,2vw,1.3rem);margin:1rem 0;line-height:1.45;
+}
+main .week-links {display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+main .week-links>div {flex:1 1 17rem}
+main .week-links span {display:block;font-size:.92rem}
+main .week-links>a,main .spring-path .spring-route {
+  display:flex;align-items:center;justify-content:center;min-height:46px;padding:.45rem .8rem;
+  border-radius:.7rem;background:#105d5b;color:white;text-decoration:none;font-size:1rem;font-weight:650;
+}
+main .week-links>a {flex:1 0 auto;white-space:nowrap;margin:0}
+main .week-links>a:nth-of-type(3) {color:#104c47;background:white;border:1px solid #9dbfb8}
+main .spring-path p {margin:.3rem 0 1rem}
+main .spring-path .spring-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+main .spring-grid a {display:grid;gap:.3rem;background:white;border:1px solid #c8dfd9;border-radius:.7rem;padding:.7rem;color:#124c49;text-decoration:none;font-size:1rem}
+main .spring-grid strong {text-decoration:underline;text-underline-offset:.18em}
+main .spring-grid span {font:500 1.5rem Georgia,serif;color:#143a42}
+main .spring-grid i {display:block;height:.38rem;background:linear-gradient(to right,#b75023 var(--w),#f7e6da var(--w));border-radius:1rem}
+main .spring-path .spring-foot {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;margin-top:.85rem;font-size:.9rem}
+main .week-links>a:is(:hover,:focus-visible),main .spring-path .spring-route:is(:hover,:focus-visible) {background:#143a42;color:white;text-decoration:underline}
+main .spring-grid a:is(:hover,:focus-visible) {border-color:#105d5b;background:#fffcf6}
+@media(max-width:640px){
+ main .spring-path .spring-grid {grid-template-columns:1fr 1fr}
+ main .spring-path .spring-route {width:100%}
+ main .week-links>div {flex-basis:100%}
+ main .week-links>a {padding-inline:.4rem}
+}

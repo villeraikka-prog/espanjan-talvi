@@ -145,5 +145,9 @@ for target, places in {
 }.items():
     for place in places:
         assert "/kohteet/"+place+"/" in inline[target],(target,place)
+for month in ["maalis","huhti","touko","kesa"]:
+    target="/artikkelit/espanja-"+month+"kuussa/"
+    assert {"/","/artikkelit/","/lomaviikon-saa/"}<=parents[target],target
+assert "/minne-espanjaan/" in inline["/lomaviikon-saa/"]
 assert set(paths)==set(depth),sorted(set(paths)-set(depth))
 print(json.dumps({p:{"links":len(parents[p]),"depth":depth[p],"lastmod":date,"sources":sorted(parents[p]),"inline":sorted(inline[p])} for p,date in paths.items()},indent=2))

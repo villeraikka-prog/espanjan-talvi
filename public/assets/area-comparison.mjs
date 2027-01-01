@@ -1,3 +1,4 @@
+import {weekLinks} from "./week-links.mjs";
 import { trip, rememberComparison } from "./trip-state.mjs";
 import { travelNotes } from "./travel-notes.mjs";
 import { DESTINATION_RECORDS_BY_ID, DESTINATION_REGIONS } from "./destinations.mjs";
@@ -592,6 +593,7 @@ function initializeComparison() {
   ];
 
   function updateMonthDisplay() {
+    document.getElementById("comparison-weeks")?.replaceChildren(weekLinks(month,monthName(),true));
     setText("comparison-card-month", monthName());
     monthButtons.forEach((button, index) => button.setAttribute("aria-pressed", String(index === month - 1)));
     for (const card of cardList.children) {

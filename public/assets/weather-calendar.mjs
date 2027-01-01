@@ -1,3 +1,4 @@
+import {weekLinks} from "./week-links.mjs";
 import { statePrefix, calendarState } from "./calendar-state.mjs";
 import { trips } from "./trip-data.mjs";
 import { limits, format, seasons } from "./weather-match.mjs";
@@ -65,6 +66,7 @@ function showMonth() {
   detail.replaceChildren(node("h3",name+" · "+title));
   const guide = ["tammi","helmi","maalis","huhti","touko","kesa",null,null,"syys","loka","marras"][selected];
   if (guide) detail.append(link("Espanja " + name.toLowerCase() + "ssa →", `/artikkelit/espanja-${guide}kuussa/`));
+  detail.append(weekLinks(month,name));
   const source = el("source");
   source.replaceChildren();
   if (all()) {

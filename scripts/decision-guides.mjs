@@ -11,7 +11,7 @@ import {leiCompare,leiStyle} from "./lei.mjs";
 const lei=g=>g.slug==="almeria-vai-almerimar";
 const twoTowns = g => g.slug === "fuengirola-vai-torrevieja";
 import { week } from "./week-plan.mjs";
-import { weekPreview } from "./month-weeks.mjs";
+import { weekPreview, springPath } from "./month-weeks.mjs";
 import { wishes, seasonDescriptions } from "./month-wishes.mjs";
 import { renderMonthWindow } from "./month-window.mjs";
 import { trips } from "../public/assets/trip-data.mjs";
@@ -179,7 +179,7 @@ export function directoryChoices() {
       return `<a href="${href}"><strong>${name}</strong><span>${guide?"Opas":"Säävertailu"}</span></a>`;
     }).join("")}</div>
     <p><a href="/artikkelit/hiihtoloma-espanjassa/">Hiihtoloma Espanjassa 2027 lasten kanssa</a> · Vertaa viikkojen 8–10 ajankohtia ja laske perheen matkabudjetti.</p>
-    <p>Kevään kaupunkilomalle vai uimaan? Katso <a href="/artikkelit/espanja-huhtikuussa/">huhtikuun päivälämpötilat</a> ja <a href="/artikkelit/espanja-kesakuussa/">kesäkuun meriveden lämpötilat</a>.</p>
+    ${springPath()}
   </section>
   ${section("kohdevertailut","Kumpi kohde sopii sinulle?",pairs)}`;
 }

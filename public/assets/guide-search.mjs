@@ -19,10 +19,14 @@ for (const a of document.querySelectorAll(".guide-directory .prose a[href^='/'],
   }
   if (a.pathname==="/artikkelit/autonvuokraus-espanjassa/") title="Autonvuokraus Espanjassa";
   if (a.pathname==="/budjetti/") title="Espanjan lomabudjetti";
+  if (a.pathname==="/lomaviikon-saa/") title="Lomaviikon sää ja matkan hinta Espanjassa";
   const key = (month && a.hash) || a.search ? a.href : a.pathname;
-  const words = normalize(title+" "+a.pathname.replaceAll("-"," ")+(airport?" lentokenttä "+a.textContent:""));
+  const topics = a.pathname==="/lomaviikon-saa/" ? " säätyökalu säävertailu säätilastot viikkosää lämpötila sade alicante valencia murcia málaga kevät lomaviikko"
+    : month ? " "+destination+"n sää merivesi lämpötila"+(/espanja-(maalis|huhti|touko)kuussa/.test(a.pathname)?" kevät kevätloma":"")+(/espanja-(touko|kesa)kuussa/.test(a.pathname)?" rantakausi uiminen":"") : "";
+  const words = normalize(title+topics+" "+a.pathname.replaceAll("-"," ")+(airport?" lentokenttä "+a.textContent:""));
   if (!index.has(key) || (!a.hash && !a.search && !month && index.get(key).href.includes("#"))) {
-    index.set(key,{title,href:a.href,words});
+    const href=a.pathname==="/lomaviikon-saa/" ? a.origin+a.pathname : a.href;
+    index.set(key,{title,href,words});
   }
 }
 function update() {
