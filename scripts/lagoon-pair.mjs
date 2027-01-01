@@ -27,7 +27,7 @@ export function lagoonContent(image){
   <section><p class="eyebrow">Los Alcázares · Mar Menor</p><h3>El Espejo vai Los Narejos?</h3>
   <p>El Espejon rannalta pääset suoraan samannimiselle aukiolle. Aukiolla on helppo tavata lounaalla, vaikka osa seurueesta jäisi aamuksi rannalle ja osa lähtisi kävelylle.</p>
   <p>Los Narejosin matala ranta sopii kahlaamiseen. Jos palaat kesken päivän asunnolle, avaa kartta ja etsi lähin kulkuväylä rantaan. Merinäköala ei kerro, millä puolella korttelia ulko-ovi on.</p>
-  <a href="/kohteet/los-alcazares/#rannat-kartalla">Los Alcázaresin rannat ja palvelut kartalla →</a></section>
+  <a href="/kohteet/los-alcazares/#rannat-kartalla">Los Alcázaresin rannat ja palvelut kartalla →</a><p>Jos etsit asuntoa läheltä laguunia, <a href="/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/?kausi=kesa#aluevalitsin">vertaa Los Narejosin ja Lo Pagánin kävelymatkoja ja majoitushintoja</a>.</p></section>
   </div>
   <div class="shore-photo">${image}<div><h3>Kun lomalla tärkeintä on uiminen</h3>
   <p>Los Alcázaresin rannat ovat Mar Menorin laguunin puolella. Avomeren kuukausikeskiarvo ei kerro, miltä vesi tuntuu kahluusyvyydessä. Tarkista <a href="/kohteet/los-alcazares/#uimavesi">oman rantasi viimeisin uimavesinäyte</a> ja seuraa rannalla annettuja ohjeita.</p>

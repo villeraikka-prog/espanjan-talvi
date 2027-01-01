@@ -96,6 +96,10 @@ for (const [,page] of read("public/sitemap.xml").matchAll(/<loc>https:\/\/espanj
     stage("visit","Vertailusivu näkyvissä");
     stage("pair-budget","Budjettisiirtoa painettu");
   }
+  if(html.includes('id="mm-prices"')){
+    stage("preferences","Mar Menorin alue valittu");
+    stage("calculator","Majoitushintaa muokattu");
+  }
   if(html.includes('id="majoitushinta"')){
     stage("visit","Vertailusivu näkyvissä");
     stage("preferences","Majoitusalue vaihdettu");

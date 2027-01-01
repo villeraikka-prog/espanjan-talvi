@@ -42,5 +42,32 @@
 @media(max-width:760px){
  .shore figure.is-large{display:block}
  .shore .is-large figcaption{margin-top:8px}
+ .shore .is-large figcaption strong{display:inline}
+ .shore .is-large>div{max-width:440px;margin:auto}
  .shore figcaption button{display:block;font-weight:700;width:100%;margin-top:6px;min-height:44px;padding-inline:4px;overflow-wrap:normal}
+}
+
+.shore .shore-season {max-width:none;padding:.75rem 1rem;border-left:4px solid #d49736;background:#ffffffa8;border-radius:0 .7rem .7rem 0}
+.shore .shore-season p {margin:.3rem 0}
+.shore .shore-walk {margin:.9rem 0;padding:.85rem 1rem;background:#114e4b;color:white;border-radius:.75rem;line-height:1.55}
+.shore .shore-walk a {display:block;color:#ffdf9a;margin-top:.25rem}
+.shore figure i.shore-other {background:#124d49;box-shadow:0 0 0 1px #134642;width:15px;height:15px}
+.shore .shore-hotels {margin-top:1rem}
+#mm-prices {margin-top:1.2rem;background:#fffefa;border:1px solid #b1cac2;border-radius:1rem;padding:0 1rem}
+#mm-prices summary {padding:1rem 0;cursor:pointer;font-weight:700;line-height:1.4;scroll-margin-top:6rem}
+.mm-bids {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.mm-bids>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;background:#e6f4f1;padding:.9rem;border-radius:.75rem}
+.mm-bids :is(strong,span) {grid-column:1/-1}
+.mm-bids label {font-size:.92rem;font-weight:600;min-width:0}
+.mm-bids input {box-sizing:border-box;width:100%;margin-top:.3rem;font:1rem system-ui;min-height:46px;color:#143d3a;background:white;border:1px solid #789591;border-radius:.5rem;padding:.45rem;scroll-margin-top:6rem}
+.mm-bids [aria-invalid=true] {border:2px solid #ab311e}
+#mm-prices #mm-gap {font-weight:700;color:#084743}
+#mm-prices button {display:block;margin:.8rem 0 1rem;font-size:.95rem}
+@media(max-width:760px){
+ .mm-bids {grid-template-columns:1fr}
+ #mm-prices {padding-inline:.65rem}
+ .mm-bids>div {padding:.6rem;gap:.45rem}
+ .shore figure i {width:14px;height:14px;border:2px solid white;box-shadow:0 0 0 1px #76391f}
+ .shore figure i.shore-other {width:10px;height:10px}
+ .shore figure:not(.is-large) i.shore-other {width:8px;height:8px;border-width:1px}
 }

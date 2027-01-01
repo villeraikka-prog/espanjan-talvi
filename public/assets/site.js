@@ -151,7 +151,7 @@ if(winter){
   winter.addEventListener("auxclick",click);
 }
 // The page, not the selected destination, is the reporting unit.
-const guideTool = document.querySelector("#matkasuunnitelma, #wk-tool, #majoitushinta, .fb-tool, .shore-tool");
+const guideTool = document.querySelector("#matkasuunnitelma, #wk-tool, #majoitushinta, #mm-prices, .fb-tool, .shore-tool");
 if (guideTool || document.querySelector('a[rel~="sponsored"]')) {
   const visit=()=>{
     if (document.visibilityState!=="visible" || navigator.doNotTrack==="1" || navigator.globalPrivacyControl) return;
@@ -163,10 +163,11 @@ if (guideTool || document.querySelector('a[rel~="sponsored"]')) {
 }
 if (guideTool) {
   document.addEventListener("input",event=>{
-    if(event.target.closest("#town-choice,#lei-pick,#jd-places"))guideAction(event,"preferences");
-    if(event.target.closest("#town-bill,#lei-form,#jd-calc"))guideAction(event,"calculator");
+    if(event.target.closest("#town-choice,#lei-pick,#jd-places,#shore-wish"))guideAction(event,"preferences");
+    if(event.target.closest("#town-bill,#lei-form,#jd-calc,#mm-prices"))guideAction(event,"calculator");
   });
   document.addEventListener("click",event=>{
+    if(event.target.closest(".shore-controls button"))guideAction(event,"preferences");
     if(event.target.closest("#pair-transfer"))guideAction(event,"pair-budget");
     if(event.target.closest(".plan-pick button,#jd-presets button"))guideAction(event,"plan");
     if(event.target.closest("#matkasuunnitelma [data-favorite][aria-pressed=false]"))guideAction(event,"save");

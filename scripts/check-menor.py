@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 import mimetypes,sys
 
 root=Path(__file__).resolve().parents[1]/"public"
-base="https://espanjaopas.fi"
+base="https://espanjaopas.fi" if "--live" in sys.argv else "https://localhost"
 live="--live" in sys.argv
 webkit="--webkit" in sys.argv
 
@@ -71,7 +71,7 @@ def chooser(p):
     root=L('#aluevalitsin')
     pick=root.locator('select')
     pick.wait_for()
-    expected=[(0,5),(2,1),(3,0),(3,0),(1,5),(4,5),(2,4),(5,0)]
+    expected=[(0,5),(2,1),(3,0),(3,0),(1,5),(4,5),(2,4),(5,0),(1,2),(0,3)]
     assert root.locator('option').count()==len(expected)
     p.evaluate("window.addEventListener('click',e=>{if(e.target.closest('[rel~=sponsored]'))e.preventDefault()})")
     for n,choices in enumerate(expected):
@@ -85,11 +85,32 @@ def chooser(p):
             assert card.locator("h3").inner_text()==root.locator("figcaption strong").inner_text()
             hotel=root.locator('[rel~=sponsored]:visible')
             assert hotel.count()==1 and [los,pinatar,manga][i//2][9:-1] in hotel.get_attribute("href")
-            assert card.locator("a").get_attribute("href").startswith([los,pinatar,manga][i//2])
+            assert card.locator("a[href^='/kohteet/']").get_attribute("href").startswith([los,pinatar,manga][i//2])
+    pick.select_option(index=8)
+    L("#mm-prices summary").tap()
+    assert L("[data-bid]:visible").count()==2
+    L("#mm-stay1").press("1")
+    for k,v in {"stay1":"1 000,50","rides1":"40","stay2":"990","rides2":"90"}.items():
+        L("#mm-"+k).fill(v)
+    assert "39,50" in L("#mm-gap").inner_text() and "Los Narejos" in L("#mm-gap").inner_text()
+    pick.select_option(index=9)
+    assert L("#mm-stay0").input_value()==""
+    assert "hinnat" in L("#mm-gap").inner_text()
+    pick.select_option(index=8)
+    assert "39,50" in L("#mm-gap").inner_text()
+    L("#mm-stay1").fill("-30")
+    assert "Tarkista" in L("#mm-gap").inner_text()
+    L("#mm-clear").tap()
+    assert not L("#mm-rides2").input_value()
+    assert L(".shore-other").count()==1
+    if not live:
+        for ev in ("calculator","preferences"):
+            assert hits.count(pair+"|internal|stage-"+ev)==1,hits
     zoom=root.locator("figcaption button")
     zoom.click()
-    assert zoom.get_attribute("aria-expanded")=="true"
+    assert zoom.get_attribute("aria-expanded")=="false"
     zoom.click()
+    assert zoom.get_attribute("aria-expanded")=="true"
     for w in [320,390,768,1440]:
         p.set_viewport_size(dict(width=w,height=880))
         pick.select_option(index=2)
@@ -104,7 +125,8 @@ def chooser(p):
         p.wait_for_timeout(1450)
         hotel.tap()
     p.wait_for_timeout(400)
-    assert len(set(h for h in hits if h.startswith(pair+'|Expedia|') and h in seen))==3,(hits,seen)
+    if live:assert not hits and not seen
+    else:assert len(set(h for h in hits if h.startswith(pair+'|Expedia|') and h in seen))==3,(hits,seen)
     print("PASS: area choices, map, 3 hotel links and measurements",flush=True)
 
 def run(br):
@@ -152,7 +174,7 @@ def run(br):
     for i,slug in enumerate([manga,los,pinatar,pair]):
         p.goto(base+slug)
         L('.trip-tools').wait_for(state="attached")
-        assert L('link[rel=canonical]').get_attribute('href')==base+slug
+        assert L('link[rel=canonical]').get_attribute('href')=='https://espanjaopas.fi'+slug
         assert L('h1').count()==1
         if slug==pair:
             chooser(p)
@@ -196,11 +218,16 @@ def run(br):
             p.wait_for_timeout(1750)
             a.tap(timeout=25000)
         p.wait_for_timeout(400)
-        assert len(set(hits))==3 and set(hits)<=set(seen),(hits,seen)
+        paid=[h for h in hits if "|internal|" not in h]
+        assert (not hits and not seen if live else len(set(paid))==3 and set(paid)<=set(seen)),(hits,seen)
         if i:
             tap('.lm-water a[href*="#ranta-"]')
             L('#ranta-'+('los-alcazares' if i==1 else 'lo-pagan')).wait_for()
             L('.trip-tools').wait_for(state="attached")
+    for season,first in [("kesa","narejos"),("talvi","los-alcazares")]:
+        p.goto(base+pair+"?kausi="+season+"#aluevalitsin")
+        L("#shore-wish").wait_for()
+        assert L(".shore article:visible").get_attribute("data-shore")==first
     for key in ["bohemia","los-alcazares","lo-pagan"]:
         p.goto(base+pair+"?toive="+key+"#aluevalitsin")
         L("#shore-wish").wait_for()
