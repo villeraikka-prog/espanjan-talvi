@@ -30,7 +30,7 @@ export const chooser = `<div id="town-choice" hidden>
   <button type="button" class="trip-action" id="clear-wishes">Tyhjennä toiveet</button></div>
   <details class="guide-refs"><summary>Miten suositus syntyy?</summary>
   <p>Ilman autoa matkustaminen ja junaretket antavat yhdessä enintään yhden edun Fuengirolalle. Kuukausiasuntoa etsivälle Torreviejan alempi vuokrataso on etu vähintään 28 yön matkalla. Omat majoitushinnat lisämaksuineen korvaavat vuokratilaston, kun molemmat tarjoukset ovat tiedossa.</p>
-  <p>Päivän ylimmästä lämpötilasta ja merivedestä saa kummastakin edun, jos ero on vähintään aste. Vertailu käyttää valitsemasi kuukauden keskiarvoja. Muista toiveista saat käytännön vinkkejä. Tasatilanteessa täydellisten hintojen edullisempi vaihtoehto ratkaisee. <a href="/meriveden-lampotila-espanjassa/#rantakausi">Vertaa Fuengirolan ja Torreviejan rantakautta</a>.</p>
+  <p>Päivän ylimmästä lämpötilasta ja merivedestä saa kummastakin edun, jos ero on vähintään aste. Vertailu käyttää valitsemasi kuukauden keskiarvoja. Jos tiedät jo matkapäivät, <a href="/lomaviikon-saa/">katso, kuinka usein sää on vastannut toiveitasi juuri sillä viikolla</a>. Tasatilanteessa täydellisten hintojen edullisempi vaihtoehto ratkaisee. <a href="/meriveden-lampotila-espanjassa/#rantakausi">Vertaa Fuengirolan ja Torreviejan rantakautta</a>.</p>
   <p>Jos vain toinen majoitus mahtuu budjettiin, suosittelemme sitä. Jos kumpikin ylittää rajan, kerromme ylitykset. Mainoslinkit eivät vaikuta tulokseen.</p></details>
 </div>`;
 

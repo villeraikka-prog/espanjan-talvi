@@ -64,5 +64,13 @@ for (const {page,partner,placement,category,section,hits} of details) {
 }
 assert.equal(db.prepare("SELECT sum(hits) AS n FROM clicks").get().n,total);
 assert.equal(db.prepare("SELECT count(*) AS n FROM clicks WHERE partner='internal'").get().n,0);
+const first = {"X-Guide-Open":"1"};
+assert.equal(await send(sample,first),204);
+assert.equal(await send(sample),204);
+assert.equal(await send(sample,{...first,DNT:"1"}),204);
+assert.equal(await send(sample,first,"nakyma"),204);
+assert.equal(await send("/budjetti/|internal|stage-visit",first),204);
+assert.equal(db.prepare("SELECT sum(hits) AS n FROM link_events WHERE placement='stage-outbound'").get().n,1);
+assert.equal(db.prepare("SELECT sum(hits) AS n FROM clicks").get().n,total+2);
 db.close();
 console.log(details.length+" placements checked including repeat clicks and privacy opt-outs");

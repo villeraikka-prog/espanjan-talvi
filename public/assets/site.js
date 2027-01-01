@@ -43,7 +43,10 @@ function countPartner(event) {
   if (!event.isTrusted || event.defaultPrevented || (event.type === "auxclick" && event.button !== 1)) return;
   const link = event.target.closest?.('a[rel~="sponsored"], a[data-next]');
   const key = placementKey(link);
-  if (key) sendCount("/mittaus/linkki",key);
+  if (key) {
+    const first = !key.includes("|internal|") && firstStage("outbound");
+    sendCount("/mittaus/linkki",key,first ? {"X-Guide-Open":"1"} : {});
+  }
 }
 function placementKey(link) {
   if (!link || navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
@@ -148,7 +151,8 @@ if(winter){
   winter.addEventListener("auxclick",click);
 }
 // The page, not the selected destination, is the reporting unit.
-if (document.querySelector("#matkasuunnitelma, #wk-tool, #majoitushinta, .fb-tool, .shore-tool")) {
+const guideTool = document.querySelector("#matkasuunnitelma, #wk-tool, #majoitushinta, .fb-tool, .shore-tool");
+if (guideTool || document.querySelector('a[rel~="sponsored"]')) {
   const visit=()=>{
     if (document.visibilityState!=="visible" || navigator.doNotTrack==="1" || navigator.globalPrivacyControl) return;
     const canonical=document.querySelector('link[rel="canonical"]');
@@ -156,6 +160,8 @@ if (document.querySelector("#matkasuunnitelma, #wk-tool, #majoitushinta, .fb-too
   };
   document.addEventListener("visibilitychange",visit);
   visit();
+}
+if (guideTool) {
   document.addEventListener("input",event=>{
     if(event.target.closest("#town-choice,#lei-pick,#jd-places"))guideAction(event,"preferences");
     if(event.target.closest("#town-bill,#lei-form,#jd-calc"))guideAction(event,"calculator");
@@ -167,6 +173,8 @@ if (document.querySelector("#matkasuunnitelma, #wk-tool, #majoitushinta, .fb-too
   },true);
 }
 function sendCount(endpoint,key,headers={}) {
+  // Production browser checks must not enter the commercial reports.
+  if (location.hostname === "espanjaopas.fi" && navigator.webdriver) return;
   fetch(endpoint, {
     method:"POST", headers, credentials:"omit", keepalive:true, referrerPolicy:"no-referrer",
     body:key

@@ -114,5 +114,16 @@ for slug, sources in {
 }.items():
     target="/artikkelit/"+slug+"/"
     assert set(sources)<=parents[target],(target,set(sources)-parents[target])
+# Preserve useful next steps even when a guide changes its navigation.
+for destination, sources in {
+    "/lomaviikon-saa/": ["fuengirola-vai-torrevieja", "malaga-vai-alicante"],
+    "/artikkelit/hiihtoloma-espanjassa/": ["fuengirola-vai-torrevieja"],
+    "/artikkelit/espanja-huhtikuussa/": ["almeria-vai-almerimar"],
+    "/artikkelit/espanja-kesakuussa/": ["costa-blanca-vai-costa-calida"],
+    "/artikkelit/torrevieja-vai-los-alcazares/": ["los-alcazares-vai-san-pedro-del-pinatar"],
+}.items():
+    for slug in sources:
+        assert f"/artikkelit/{slug}/" in parents[destination], (slug, destination)
+assert {"/", "/kohteet/vera/"} <= parents["/artikkelit/autonvuokraus-espanjassa/"]
 assert set(paths)==set(depth),sorted(set(paths)-set(depth))
 print(json.dumps({p:{"links":len(parents[p]),"depth":depth[p],"lastmod":date} for p,date in paths.items()},indent=2))

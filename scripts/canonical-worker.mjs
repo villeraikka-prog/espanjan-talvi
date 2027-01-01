@@ -47,7 +47,15 @@ async function record(request, env, view = false) {
       "INSERT INTO link_events(day,page,partner,placement,category,section,hits) VALUES(date('now'),?,?,?,?,?,1) ON CONFLICT(day,page,partner,placement,category,section) DO UPDATE SET hits=hits+1"
     ).bind(page,partner,slot,...event);
     if (partner === "internal") await detail.run();
-    else await env.CLICKS.batch([total(),detail]);
+    else {
+      const statements = [total(),detail];
+      if (h.get("X-Guide-Open")==="1") {
+        statements.push(env.CLICKS.prepare(
+          "INSERT INTO link_events(day,page,partner,placement,category,section,hits) VALUES(date('now'),?,'internal','stage-outbound','vaihe','Ensimmäinen kumppaniklikkaus',1) ON CONFLICT(day,page,partner,placement,category,section) DO UPDATE SET hits=hits+1"
+        ).bind(page));
+      }
+      await env.CLICKS.batch(statements);
+    }
   }
   return end(204);
 }

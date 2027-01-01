@@ -46,6 +46,14 @@ function row(d,m) {
   const [day,night,sea,rain] = d.year[m-1];
   return `<tr data-town="${d.id}" role="row"><th scope="row" role="rowheader"><a data-stay href="${photoArea(d,m)}">${d.name}</a></th>${[temp(day),temp(night),temp(sea),rain+" mm",fi(d.rent)+" €"].map((item,i)=>`<td role="cell" data-label="${["Päivä","Yö","Meri","Sade","€/m²/kk"][i]}">${item}</td>`).join("")}</tr>`;
 }
+// One follow-up to the monthly averages, only where the comparison needs it.
+const weatherSteps = {
+  "fuengirola-vai-torrevieja": 'Matkustatko lasten kanssa talvella? <a href="/artikkelit/hiihtoloma-espanjassa/">Vertaa hiihtolomaviikkoja ja katso, mitä hotellin altaasta kannattaa kysyä</a>.',
+  "almeria-vai-almerimar": 'Jos aiot kävellä paljon, <a href="/artikkelit/espanja-huhtikuussa/">katso, millainen sää Andalusiassa on huhtikuussa</a>.',
+  "malaga-vai-alicante": 'Onko viikko jo tiedossa? <a href="/lomaviikon-saa/">Vertaa Málagan ja Alicanten lämpötiloja omille matkapäivillesi</a>.',
+  "los-alcazares-vai-san-pedro-del-pinatar": 'Jos haluat uida myös Välimeressä, <a href="/artikkelit/torrevieja-vai-los-alcazares/#alueet">vertaa Los Alcázaresin ja Torreviejan rantoja</a>.',
+  "costa-blanca-vai-costa-calida": 'Jos suunnittelet alkukesän rantalomaa, <a href="/artikkelit/espanja-kesakuussa/">vertaa kesäkuun meriveden lämpötiloja</a>.'
+};
 function climate(ids,month,mode,note,tool="") {
   const destinations = ids.map(get);
   const winter = mode==="winter";
@@ -79,7 +87,8 @@ function pairContent(g,{photos,renderImage,maps}) {
       <div class="option-links" data-save-place="${id}">${link(`/kohteet/${id}/#majoitusalueet`,d.name + (g.placeSectionId ? " · Majoitus ja kävelyreitit" : " · Majoitusalueet"))}</div></div></section>`;
   }).join("")}</div>
   ${g.slug===coastPair?coastChooser:""}${lei(g)?leiCompare+plan(true):""}${g.walkPlanner ? marinaPrice+g.walkPlanner : ""}<section id="vertailu" class="guide-block"><h2>${twoTowns(g)?"Kumpi sopii sinun matkallesi?":"Vertaa säätä ja vuokratasoa"}</h2>
-  ${climate(pairIds(g),g.month,"pair",g.note,twoTowns(g)?chooser:"")}</section>${twoTowns(g)?costs:""}
+  ${climate(pairIds(g),g.month,"pair",g.note,twoTowns(g)?chooser:"")}
+  ${weatherSteps[g.slug] ? `<p class="season-note">${weatherSteps[g.slug]}</p>` : ""}</section>${twoTowns(g)?costs:""}
   ${finalBill(g)}<section class="decision-story" id="arki"><div><p class="eyebrow">Arki perillä</p><h2>${g.question}</h2><p>${g.story}</p>${g.slug === "fuengirola-vai-torrevieja" ? `
   <h3>Kuinka paljon aseman läheisyydestä kannattaa maksaa?</h3>
   <p>Jos Los Bolichesin asunto maksaa 50 €/kk enemmän, ero on kolmessa kuukaudessa 150 €. Jos säästät saman verran lentokenttämatkoissa ja iltakyydeissä, valinnan voi tehdä kävelymatkan perusteella. Kyseessä on laskuesimerkki.</p>
