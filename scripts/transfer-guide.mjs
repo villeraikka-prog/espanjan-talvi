@@ -10,7 +10,7 @@ function result(key,label) {
 }
 export const transferGuide = {
   id: "kuljetuslaskuri",
-  heading: "Bussi vai taksi? Laske hinta ovelle asti",
+  heading: "Bussi vai taksi Torreviejaan?",
   html: `${airportPocket("torrevieja")}${directions}
     <div id="fare-inputs" hidden>
       <h3 id="fare-area"></h3>

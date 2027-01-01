@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 import mimetypes,os,sys
 
 root=Path(__file__).resolve().parents[1]/"public"
-base="https://espanjaopas.fi"
+base="https://espanjaopas.fi" if "--live" in sys.argv else "https://localhost"
 live="--live" in sys.argv
 webkit="--webkit" in sys.argv
 snap=os.getenv("ENTRY_SNAP")
@@ -50,7 +50,42 @@ with sync_playwright() as pw:
         prefix="#ride-" if rail else "#fare-"
         def fill(key,value):L("#"+key).fill(value)
         def compact(id):return "".join(L("#rt-"+id).inner_text().split())
+        L("#door-tool").wait_for()
+        def money(key):return "".join(L("#door-"+key).inner_text().split())
+        start=L("#door-area").input_value()
+        L("#door-people").select_option("4")
+        L("#door-cost").fill("12,50")
+        assert L(prefix+"people").input_value()=="4"
+        assert L(prefix+"onward").input_value()=="12,50"
+        assert ("23,30€" if rail else "40,50€") in money("total"),money("total")
+        L("#door-cost").fill("-1")
+        assert L("#door-cost").get_attribute("aria-invalid")=="true"
+        L("#door-walk").click()
+        assert L(prefix+"onward").input_value()=="0"
+        L("#door-area").select_option("0" if rail else "2")
+        assert L("#door-cost").input_value()==""
+        L("#door-cost").fill("8")
+        assert ("16,20€" if rail else "36,00€") in money("total"),money("total")
+        if not rail:
+            assert L("#area-rides [data-ride=lamata]:visible").count()>=2
+            L(".rt-local summary").click()
+            L("[data-local='16']").click()
+            assert L("#rt-first").input_value()=="16,00"
+            L("#rt-extra").check()
+            assert L("#rt-first").input_value()=="17,60"
+            L("#rt-first").fill("9")
+            L("#rt-extra").uncheck()
+            assert L("#rt-first").input_value()=="9"
+            L(".rt-local summary").click()
+        for w in [320,390,768,1366]:
+            p.set_viewport_size(dict(width=w,height=880))
+            assert L(".door-price").evaluate("e=>e.scrollWidth<=e.clientWidth+1") and p.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),w
+            if snap and w!=768:
+                L(".door-price").screenshot(path=snap+"door-"+str(rail)+"-"+str(w)+".jpg")
+        L("#door-area").select_option(start)
+        L("#door-people").select_option("2")
         L(prefix+"onward").fill("12")
+        assert L("#door-cost").input_value()=="12"
         L(prefix+"ticket").fill("7")
         L(prefix+"quote").fill("52")
         L(prefix+"onward").fill("")
@@ -86,7 +121,7 @@ with sync_playwright() as pw:
         fill("rt-direct","-1")
         assert L("#rt-send").is_hidden()
         fill("rt-direct","65")
-        L("#rt-box details summary").click()
+        L("#rt-box details:not(.rt-local) summary").click()
         fill("rt-car","34,75")
         assert "34,75€" in compact("head")
         L(prefix+"people").select_option("3")
@@ -111,14 +146,14 @@ with sync_playwright() as pw:
         popup.value.close()
         p.wait_for_timeout(200)
         name="eo_fue_agp_back" if rail else "eo_alc_from_torrevieja"
-        assert any(t.endswith("|"+name) for t in hits) and any(t.endswith("|"+name) for t in seen),(hits,seen)
+        assert (not hits and not seen if live else any(t.endswith("|"+name) for t in hits) and any(t.endswith("|"+name) for t in seen)),(hits,seen)
         L("#rt-kids").select_option("1")
         L("#rt-budget").click()
         L("#loma-app").wait_for()
         assert L("#loma-children").input_value()=="1" and L("#loma-adults").input_value()=="2"
         assert L("#loma-car" if rail else "#loma-transfer").input_value()==("100,00" if rail else "98,00"),L("#loma-plan-note").inner_text()
         for stage in ["round","roundsearch","roundbudget"]:
-            assert hits.count("/artikkelit/"+slug+"/|internal|stage-"+stage)==1,hits
+            assert hits.count("/artikkelit/"+slug+"/|internal|stage-"+stage)==(0 if live else 1),hits
         assert not errors,errors
         c.close()
         c,p=context(br,False)

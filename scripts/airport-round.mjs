@@ -13,7 +13,13 @@ export function roundTrip(id){
       <h3>2. Majoituksesta kentälle</h3>
       <label class="rt-check" for="rt-same"><input type="checkbox" id="rt-same" checked><span id="rt-copy"></span></label>
       <div id="rt-other" hidden>${field("tickets","Paluuliput yhteensä, €","Koko seurue")}</div>
-      ${field("first","Majoituksesta asemalle, €","Kävellen 0")}
+      ${field("first","Majoituksesta asemalle, €","Kävellen 0")}${rail?"":`
+      <details class="rt-local"><summary>Taxi-Connect bussiasemalle</summary>
+      <p>Vain kentälle päin. Osta L40-lippu vähintään 48 tuntia etukäteen. Costa Azul suosittelee noutoa viimeistään 45 minuuttia ennen bussin lähtöä.</p>
+      <p>Varmista noutoalue ja auton koko. Valitse oman osoitteesi hinta, niin se korvaa matkan hinnan bussiasemalle. Bussiliput tulevat lisäksi.</p>
+      <label class="rt-check" for="rt-extra"><input type="checkbox" id="rt-extra"> Viikonloppu, pyhä tai yö klo 22–6 (+10 %)</label>
+      <div id="rt-local-prices">${["Keskusta","Reuna-alueet","Orihuela Costa"].map((name,i)=>`<button type="button" data-local="${[10,16,22][i]}" data-label="${name}">${name}</button>`).join("")}</div>
+      <a href="https://costazul.net/taxi-autobus-aeropuerto/">Tarkista Costa Azulin hinnat ja noutoehdot ↗</a></details>`}
       ${field("direct","Suoraan lentoasemalle, €","Koko auton hinta")}
       <p>Lisää hintaan laukkujen ja lastenistuinten mahdolliset lisämaksut. Tarkista noutoaika kuljettajalta.</p>
       <a id="rt-search" href="#${rail?"paluuhaku":"area-rides"}">Tarkista paluukyydin hinta</a>

@@ -11,14 +11,14 @@ import { agp_c1_ilta, fueAirportReturn } from "./travelpayouts-links.mjs";
 export const malagaAirportGuide = {
   slug: "malagan-lentokentalta-fuengirolaan",
   title: "Málagan lentokentältä Fuengirolaan",
-  pageTitle: "Málagan lentokentältä Fuengirolaan junalla – C1",
+  pageTitle: "Málagan lentokentältä Fuengirolaan – C1-juna, liput ja pysäkit",
   description: "C1-juna Fuengirolaan noin 34 min, lippu arviolta 2,05–2,70 € asemasta riippuen. Vertaa junan ja taksin hintaa mennen tullen ja tarkista paluulennon aikataulu.",
   topic: "Saapuminen · Málaga–Costa del Sol (AGP)",
-  lede: "Valitse Málagan lentoasemalla C1-juna, jonka määränpää on Fuengirola. Pääteasemalle matka kestää noin 34 minuuttia. Jos yövyt Los Bolichesissa, jää pois yhtä asemaa aiemmin.",
-  jumps: [["asemalle", "Näin löydät junalle"], ["liput", "Liput ja aikataulu"], ["jaamispaikka", "Valitse asema"], ["myohaan", "Myöhäinen saapuminen"], ["paluu", "Paluu kentälle"]],
+  lede: "Seuraa lentoasemalla Tren / Cercanías -opasteita ja valitse C1-juna Fuengirolaan. Pääteasemalle matka kestää noin 34 minuuttia ja kertalippu maksaa arviolta 2,70 €. Los Bolichesiin jäädään yhtä asemaa aiemmin.",
+  jumps: [["ovelle","Laske hinta"],["asemalle", "Näin löydät junalle"], ["liput", "Liput ja aikataulu"], ["jaamispaikka", "Valitse asema"], ["myohaan", "Myöhäinen saapuminen"], ["paluu", "Paluu kentälle"]],
   quickGuide: {
     id: "reitti-lyhyesti",
-    heading: "Mistä C1-juna lähtee ja missä jään pois?",
+    heading: "Junamatkan hinta ja lähin asema",
     html: airportPocket("fuengirola")+`<p>Jos näytöllä lukee <a href="/artikkelit/malagan-lentokentalta-keskustaan/">Málaga Centro Alameda</a>, juna on menossa vastakkaiseen suuntaan. <a href="#asemalle">Näin löydät laiturille</a>.</p>`,
   },
   sections: [
@@ -41,7 +41,7 @@ export const malagaAirportGuide = {
       html: `<p>Valitse kartalta asema, niin näet lipun hinnan ja esimerkin kävelymatkasta. <a href="${routeMap}">Fuengirolan neljä asemaa</a> ovat kentältä tultaessa Carvajal, Torreblanca, Los Boliches ja keskustan pääteasema Fuengirola.</p>
       ${railMap}
       <p><a href="/kohteet/fuengirola/#rantakartta">Katso Fuengirolan asemat ja rannat kartalla</a>. <a href="/kohteet/fuengirola/#sijaintikulut">Vertaa myös viikon liikkumiskuluja eri asemien lähellä</a>. Jos et ole vielä varannut hotellia, <a href="/artikkelit/malaga-vai-fuengirola/">katso, milloin kannattaa yöpyä Málagassa ja milloin Fuengirolassa</a>. Jos matkustat lasten kanssa talvella, <a data-next="ski-pools" href="/artikkelit/hiihtoloma-espanjassa/#allas">vertaa neljän hotellin asemia ja uima-altaiden ikärajoja</a>.</p>
-      ${pricePlan("fuengirola")}<div id="suora-kyyti">${agp_c1_ilta}</div>`,
+      ${pricePlan("fuengirola")}<div id="suora-kyyti">${agp_c1_ilta}<p>Valitse haussa hotellin osoite ja tarkista laukkujen sekä lastenistuinten lisämaksut. <a href="#ride-quote">Vertaa tarjousta junaan ja jatkokyytiin</a>.</p></div>`,
     },
     {
       id: "myohaan",
@@ -57,7 +57,7 @@ export const malagaAirportGuide = {
       <p>Jos lähdet Carvajalista, tarkista myös nousu rannalta asemalle matkalaukkujen kanssa. Katso ennen aamulennon varaamista, mihin aikaan lentoyhtiö neuvoo saapumaan kentälle. Laske siitä taaksepäin matka junalta lähtöselvitykseen, junamatka ja kävely majapaikasta asemalle. Jos päivän ensimmäinen juna tulee liian myöhään, sovi kyyti jo edellisiltana.</p>
       <p><a href="#ride-early" id="early-link" hidden>Laske lähtöaika majoituksesta</a></p>
       <p><a href="/kohteet/fuengirola/">Fuengirolan kohdeopas</a> · <a href="/artikkelit/aurinkorannikko-ilman-autoa/">Aurinkorannikko ilman autoa</a></p>`,
-      returnOffer:fueAirportReturn,
+      returnOffer:fueAirportReturn+'<p><a href="#rt-direct">Lisää paluukyydin hinta meno–paluuvertailuun</a></p>',
     },
   ],
 };

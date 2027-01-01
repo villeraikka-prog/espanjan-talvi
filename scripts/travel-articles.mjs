@@ -80,17 +80,17 @@ export const travelArticles = [
   {
     slug: "alicanten-lentokentalta-torreviejaan",
     title: "Alicanten lentokentältä Torreviejaan",
-    pageTitle: "Alicanten lentokentältä Torreviejaan – bussi vai taksi?",
-    description: "Bussi Alicanten lentokentältä Torreviejaan maksaa noin 7 € hengeltä, taksi arviolta 72–79 €. Katso L40:n pysäkki ja laske meno ja paluu hotellille asti.",
+    pageTitle: "Alicanten lentokentältä Torreviejaan – bussin ja taksin hinnat",
+    description: "L40-bussi Torreviejaan lähtee kerroksesta −2. Varaa matkaan tunti. Vertaa bussin ja taksin hintoja ja laske jatkokyyti La Mataan tai Playa del Curalle.",
     topic: "Saapuminen · Alicante–Elche (ALC)",
-    lede: "L40-bussi vie Alicanten lentokentän kerroksesta −2 suoraan Torreviejan bussiasemalle. Varaa matkaan tunti. Jos jatkat asemalta taksilla, lisää jatkokyyti bussilippujen hintaan.",
+    lede: "L40-bussi lähtee kerroksesta −2. Varaa Torreviejan bussiasemalle tunti. Seitsemän euron esimerkkihinnalla kahden aikuisen liput maksavat 14 €. Suora taksi keskustaan maksaa arviolta 72–79 €.",
     jumps: [["kuljetuslaskuri","Laske hinta"],["taksi","Taksin hinta"],["bussi-lyhyesti","Bussipysäkki"],["bussilla","Liput ja vuorot"],["paluumatka","Paluubussi"]],
     quickGuide: transferGuide,
     sections: [
       {
         id: "bussi-lyhyesti",
         heading: "Mistä Torreviejan bussi lähtee?",
-        html: `<p>Kun olet saanut matkalaukkusi, seuraa bussien opasteita terminaalin kerrokseen <strong>−2 (Sótano 2)</strong>. Kentän linja-autopysäkit siirtyivät sinne 3.12.2026. Jos vanhassa matkaohjeessa neuvotaan lähtökerrokseen, seuraa kentän uusia opasteita.</p>
+        html: `<p>Kun olet saanut matkalaukkusi, seuraa bussien opasteita terminaalin kerrokseen <strong>−2 (Sótano 2)</strong>. Kentän <a href="https://alicanteplaza.es/alicanteplaza/alicante/el-aeropuerto-de-alicante-elche-traslada-las-paradas-de-los-autobuses-publicos-al-sotano-dos">linja-autopysäkit siirtyivät sinne 3.12.2026</a>. Jos vanhassa matkaohjeessa neuvotaan lähtökerrokseen, seuraa kentän uusia opasteita.</p>
         <p>Katso näytöltä <strong>L40 · Torrevieja</strong> ja lähtölaituri. Bussin kyljessä voi lukea Costa Azul tai Avanza. <a href="https://turismo.torrevieja.es/es/planifica/como-llegar">Torreviejan matkailutoimiston mukaan</a> kaupunkiin ei pääse suoraan junalla. <a href="/artikkelit/alicanten-lentokentalta-keskustaan/">C6-bussi vie Alicanten keskustaan</a>. Torreviejaan lähtiessäsi et tarvitse vaihtoa kaupungissa.</p>
         <p>Jos majapaikkasi on Guardamarissa, tarkista ensin <a href="/kohteet/guardamar-del-segura/#torreviejasta">suora yhteys Guardamariin</a>. Torreviejan lentokenttäbussi ei pysähdy matkalla.</p>
         <p>Jos et ole vielä valinnut rantakohdetta, <a href="/artikkelit/benidorm-vai-torrevieja/">vertaa Benidormin ja Torreviejan kenttämatkoja</a>. Jos jatkat kentältä pohjoiseen, tarkista <a href="/artikkelit/alicanten-lentokentalta-benidormiin/">Benidormin bussipysäkit</a> tai <a href="/artikkelit/alicanten-lentokentalta-calpiin/">mahdollinen vaihto matkalla Calpiin</a>.</p>

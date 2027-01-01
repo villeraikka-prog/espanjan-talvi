@@ -1,3 +1,4 @@
+import {showDoor} from "./door-price.mjs";
 import {renderRound} from "./airport-round.mjs";
 import {margins} from "./airport-backup.mjs";
 import {flightMargin} from "./flight-margin.mjs";
@@ -11,6 +12,7 @@ const checked=id=>get(id).checked;
 let selection;
 export function decision(input){
   if(!get("kyytivalinta"))return;
+  showDoor(input);
   selection=input;
   refresh();
 }

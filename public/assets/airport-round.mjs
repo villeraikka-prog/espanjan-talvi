@@ -26,6 +26,29 @@ export function renderRound({rail,area,people,price,direct,kind,tickets},gap,bac
     el("kids").replaceChildren(...Array.from({length:Number(people)},(_,i)=>new Option(i,i)));
     el("kids").parentElement.hidden=Number(people)===1;
   }
+  if(!rail && el("extra")){
+    const buttons=[...el("local-prices").querySelectorAll("button")];
+    const field=el("first"),extra=el("extra");
+    if(previous!==context){
+      delete field.dataset.local;
+      extra.checked=false;
+    }
+    const localPrice=b=>Number(b.dataset.local)*(extra.checked?110:100);
+    const apply=b=>{
+      field.dataset.local=b.dataset.local;
+      field.value=(localPrice(b)/100).toFixed(2).replace(".",",");
+      field.dispatchEvent(new Event("input",{bubbles:true}));
+    };
+    field.oninput=e=>{if(e.isTrusted)delete field.dataset.local;};
+    extra.onchange=()=>{
+      const active=buttons.find(b=>b.dataset.local===field.dataset.local);
+      if(active)apply(active);
+    };
+    for(const b of buttons){
+      b.textContent=b.dataset.label+" · "+euros(localPrice(b));
+      b.onclick=()=>apply(b);
+    }
+  }
   previous=context;
   root.hidden=false;
   const mode=rail?"Juna":"Bussi";

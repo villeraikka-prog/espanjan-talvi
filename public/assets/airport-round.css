@@ -25,3 +25,38 @@
 #rt-box #rt-budget:hover{text-decoration:underline}
 #rt-box :focus-visible{outline:3px solid #b95824;outline-offset:3px}
 @container(max-width:640px){#rt-box .rt-grid{grid-template-columns:minmax(0,1fr);gap:0}}
+
+.door-price{margin:.85rem 0 1.25rem;padding:clamp(.85rem,2.2vw,1.55rem);background:#eff6f2;border:1px solid #bfd7ce;border-radius:1.15rem;color:#153f3d;container-type:inline-size}
+.door-price h3{margin:0 0 .85rem;font:500 clamp(1.35rem,3vw,1.85rem)/1.15 Georgia,serif;text-wrap:balance}
+.door-price p{margin:.65rem 0 0;font:400 .97rem/1.48 system-ui}
+.door-fields{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:.8rem}
+.door-fields label{display:grid;gap:.4rem;font:650 .94rem/1.3 system-ui;min-width:0;align-content:end}
+.door-price .door-fields :is(input,select){min-width:0;width:100%;height:46px;padding:.5rem;border:1px solid #71968f;background:white;color:#123e3c;border-radius:.65rem;font:1rem system-ui;box-sizing:border-box}
+.door-price #door-cost[aria-invalid=true]{border:2px solid #b84117}
+.door-price #door-hint,.door-price .door-links{display:flex;justify-content:space-between;align-items:center;gap:.15rem .8rem;flex-wrap:wrap}
+.door-price #door-walk,#rt-box .rt-local button{min-height:44px;background:white;color:#11594f;font:650 .95rem system-ui;border:1px solid #72a198;border-radius:.65rem;cursor:pointer;padding:.5rem .85rem}
+.door-price #door-walk:hover,#rt-box .rt-local button:hover{background:#d6ede5}
+.door-bill{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:#103e40;color:white;padding:1rem;border-radius:.9rem;gap:.5rem;margin:.75rem 0}
+.door-price .door-bill strong{display:block;color:#ffdf9a;font:500 1.45rem/1.18 Georgia,serif;margin:0 0 .25rem}
+.door-bill span,.door-bill b{font:500 1rem/1.45 system-ui;color:#fff}
+.door-price a{color:#11584f;text-underline-offset:.2em;font-weight:650}
+.door-links a{display:flex;align-items:center;min-height:44px}
+#rt-box .rt-local{margin:.6rem 0;border-left:3px solid #72a198;padding-left:.8rem}
+#rt-box .rt-local button{margin:.2rem .25rem .2rem 0}
+@container(max-width:570px){
+ .door-fields{grid-template-columns:1fr 1.25fr;gap:.65rem}
+ .door-fields label:first-child{grid-column:1/-1}
+ .door-fields label{font-size:.875rem}
+ .door-price #door-hint{font-size:.9rem}
+ .door-bill{padding:.8rem}
+ .door-price .door-bill strong{font-size:1.25rem}
+}
+
+#ovelle,#area-rides,#suora-kyyti,#fare-inputs,#kyytihinta,#ride-quote,#fare-quote{scroll-margin-top:6rem}
+#door-diff:not([hidden]){flex:1 0 100%;padding-top:.6rem;border-top:1px solid #477271;color:#c7ede5}
+#ovelle .door-links{justify-content:flex-start;column-gap:1.2rem}
+#ovelle .door-links a{font-size:.92rem}
+@container(max-width:570px){
+ #ovelle .door-links a:nth-child(2){order:1}
+ #ovelle .door-links{column-gap:.8rem}
+}

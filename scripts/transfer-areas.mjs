@@ -41,7 +41,8 @@ export const rides=`<div id="area-rides" hidden>
     const [way,zone]=key.split("_");
     const route=way==="to"?"Alicanten kenttä → "+labels[zone]:labels[zone]+" → Alicanten kenttä";
     return `<a href="${url.replaceAll("&","&amp;")}" data-ride="${zone}" rel="sponsored" target="_blank" referrerpolicy="no-referrer"><span>Mainoslinkki · Kiwitaxi</span>${route} ↗</a>`;
-  }).join("")}</div></div>`;
+  }).join("")}</div>
+  <p><a href="#fare-quote">Lisää menokyydin tarjous laskuriin</a> · <a href="#rt-direct">Lisää paluukyydin tarjous</a></p></div>`;
 export const returnPlan=`<details id="fare-back" hidden>
   <summary>Aamulento – milloin lähden majoituksesta?</summary>
   <p>Valitse ensin <a href="#paluumatka">paluubussi</a>, joka saapuu kentälle ennen lentoyhtiön ilmoittamaa aikaa. Syötä paikalliset ajat. Lisää matkaan myös odotus ja kävely pysäkille.</p>

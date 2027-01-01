@@ -54,7 +54,7 @@ export const railMap=`<div class="mile-layout" id="c1-asemat">
       <a href="/kohteet/fuengirola/#fue-${id}">Katso alueen kävelyreitit</a>
     </article>`;
   }).join("")}</div></div>
-  <p class="small-note">Kertalippujen arviot perustuvat <a href="${fareMap}">Renfen vyöhykekarttaan (PDF)</a> ja <a href="https://www.renfe.com/es/en/cercanias/cercanias-malaga/tarifas/billetes">hinnastoon</a>. Aeropuerto on vyöhykkeellä 1. Tarkistettu 30.12.2026. Varmista hinta matkustuspäivänä. Kävelymatkat ovat arvioita, eivät esteettömyystietoja.</p>`;
+  <p class="small-note">Kertalippujen arviot perustuvat <a href="${fareMap}">Renfen vyöhykekarttaan (PDF)</a> ja <a href="https://www.renfe.com/es/en/cercanias/cercanias-malaga/tarifas/billetes">hinnastoon</a>. Aeropuerto on vyöhykkeellä 1. Tarkistettu 1.1.2027. Varmista hinta matkustuspäivänä. Kävelymatkat ovat arvioita, eivät esteettömyystietoja.</p>`;
 
 export function bagRequest(city) {
   const count=(label,key,max)=>`<label>${label}<select ${key}>${Array.from({length:max+1},(_,i)=>`<option>${i}</option>`).join("")}</select></label>`;

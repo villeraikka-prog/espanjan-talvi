@@ -24,5 +24,26 @@ export function airportPocket(id){
       <a href="${routes[id][6].replaceAll("&","&amp;")}" target="_blank" rel="noopener">Aikataulut · ${provider} ↗</a>
       <a href="#${where}">${label}</a><a href="#ehdinko">Ehdinkö vuoroon?</a><a href="#${price}">${id==="torrevieja"?"Taksin hinta":"Kyydin hinta"}</a><a href="#${back}">Takaisin kentälle</a>${["torrevieja","fuengirola"].includes(id)?'<a href="#meno-paluu">Meno ja paluu · hinnat</a>':""}
     </nav></div>`;
-  return ['fuengirola','torrevieja'].includes(id)?html:`<details class="ap-more"><summary>Kentällä · ${line} ja ohjeet espanjaksi</summary>${html}</details>`;
+  return ['fuengirola','torrevieja'].includes(id)?doorPrice(id==="fuengirola")+html:`<details class="ap-more"><summary>Kentällä · ${line} ja ohjeet espanjaksi</summary>${html}</details>`;
+}
+
+// The non-JS example uses the destination terminal and adult single tickets.
+function doorPrice(rail){
+  const example=rail?["Fuengirolan pääteasema","2,70","5,40","10,80"]:["Torreviejan bussiasema","7","14","28"];
+  const [stop,one,two,four]=example;
+  return `<section class="door-price" id="ovelle" aria-labelledby="door-heading">
+    <h3 id="door-heading">Mitä matka maksaa ovelle asti?</h3>
+    <p id="door-fallback">${stop} · Esimerkki yhteen suuntaan. Aikuisen lippu ${one} €, kahdelta ${two} € ja neljältä ${four} €. Lisää mahdollinen kyyti asemalta majapaikkaan.</p>
+    <div id="door-tool" hidden>
+      <div class="door-fields">
+        <label for="door-area">${rail?"Jää pois asemalla":"Majoitusalue"}<select id="door-area"></select></label>
+        <label for="door-people">Matkustajia<select id="door-people"></select></label>
+        <label for="door-cost">Asemalta perille, €<input inputmode="decimal" id="door-cost" autocomplete="off" placeholder="Kävellen 0" aria-describedby="door-hint"></label>
+      </div>
+      <p id="door-hint">Anna jatkomatkan hinta koko seurueelle. <button id="door-walk" type="button">Kävelen · 0 €</button></p>
+      <div class="door-bill" role="status" aria-atomic="true"><div><strong id="door-total"></strong><span id="door-math"></span></div><b id="door-unit"></b><span id="door-diff" hidden></span></div>
+      <p id="door-tip"></p>
+      <p class="door-links"><a href="#${rail?"kyytihinta":"fare-inputs"}">Muuta lippuja</a><a href="#${rail?"suora-kyyti":"area-rides"}">Hae suoran kyydin hinta</a><a href="#meno-paluu">Laske myös paluu</a></p>
+    </div>
+  </section>`;
 }
