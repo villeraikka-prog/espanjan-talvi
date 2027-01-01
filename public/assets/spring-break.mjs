@@ -79,6 +79,11 @@ export function mountSpring(data){
     const id=el("city").value,w=list[index];
     buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
     el("title").textContent=towns[id]+" · "+w.dates;
+    if(el("mode").value==="ski"){
+      const a=el("ski").querySelector("a");
+      a.href="/artikkelit/hiihtoloma-espanjassa/#loma-"+(8+index);
+      a.textContent="Viikko "+(8+index)+" · koulujen lomapäivät ja Fuengirolan allasvinkit";
+    }
     el("guide").href=guideUrl(w.month);
     el("guide").textContent=guides[w.month][0]+" Espanjassa";
     el("return")?.remove();
@@ -144,12 +149,12 @@ export function mountSpring(data){
   function preset(){
     const match=location.hash.match(/^#kevat-([1-6])$/);
     const week=location.hash.match(/^#viikot-([1-6])-(alicante|malaga|murcia|valencia)-([012])$/);
-    const skiWeek=location.hash.match(/^#hiihtoviikko-(8|9|10)$/);
+    const skiWeek=location.hash.match(/^#hiihtoviikko-(8|9|10)(-alicante)?$/);
     if(!match&&!week&&!skiWeek)return;
     const m=Number((match||week)?.[1]);
     el("mode").value=week?week[1]:skiWeek?"ski":"all";
     if(week||skiWeek){
-      el("city").value=week?week[2]:"malaga";
+      el("city").value=week?week[2]:skiWeek[2]?"alicante":"malaga";
       el("rain").checked=false;
       el("low").value=week?guides[m][2]:18;
     }

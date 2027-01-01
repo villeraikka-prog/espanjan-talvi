@@ -45,7 +45,7 @@ function featured(m,low,last){
     <p>Kuinka monena vuonna päivän ylin lämpötila nousi vähintään ${low} asteeseen neljänä tai useampana päivänä viikossa?</p>
     ${bars}<p>Valitse viikko ja vertaa säätä ja hintoja. Esimerkiksi 15/25 tarkoittaa 15 vuotta 25:stä.</p>
     <small><a href="/lomaviikon-saa/#menetelma">NOAA 2002–2026</a> · Mukana vain täydet havaintoviikot.</small></article>
-    <p>${tip}</p>${m===2||m===3?'<p><a href="/lomaviikon-saa/#hiihtoviikko-'+(m===2?8:9)+'">Vertaa vuoden 2027 hiihtolomaviikkoja 8–10</a></p>':""}`;
+    <p>${tip}</p>${m===3?'<p><a href="/lomaviikon-saa/#hiihtoviikko-9">Vertaa vuoden 2027 hiihtolomaviikkoja 8–10</a></p>':""}`;
 }
 export function weekPreview(m){
   if(m===5)return `<section class="mw-weeks may-layout" id="viikkosaa" aria-labelledby="mw-question">

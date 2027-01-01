@@ -18,6 +18,7 @@ export function skiCosts(offers) {
     <h2 id="ski-prices">Paljonko viikko Fuengirolassa maksaa perheelle?</h2>
     <p>Kahden aikuisen ja kahden lapsen esimerkkiviikko maksaa <strong>${euro(stay+transfer+extras)}</strong>. Majoitukseen on varattu ${euro(stay)} kuudelta yöltä ja kenttämatkoihin ${euro(transfer)}. Luvut ovat samoja kuin <a href="/artikkelit/espanja-helmikuussa/#lomaviikko">helmikuun viikko-ohjelmassa</a>. Ne eivät ole hotellien tarjouksia.</p>
     <h3>Vertaa hintoja samoille päiville</h3>
+    <p id="ski-stay-dates" hidden><span></span> <a href="#viikot">Vaihda viikkoa</a></p>
     <p>Ilmoita haussa lasten iät matkan aikana. Hotellihaku kattaa koko Fuengirolan. Tarkista altaan ehdot suoraan hotellilta. <a data-next="ski-ride" href="/artikkelit/malagan-lentokentalta-fuengirolaan/#kyytihinta">Vertaa C1-junaa ja suoraa kyytiä</a> ja laske mukaan matka asemalta ovelle kumpaankin suuntaan.</p>
     <div class="ski-ads">${offers}</div>
     <p class="small-note">Mainoslinkit avautuvat uuteen välilehteen. Voimme saada varauksesta palkkion. Kyytihaku koskee matkaa Málagan lentoasemalta Fuengirolaan. Tarkista paluukyyti erikseen.</p>

@@ -21,7 +21,7 @@ export function mayEvidence(obs, guide=false) {
     <div><a href="/lomaviikon-saa/#kuu-5-alku">Sää 1.–7.5.</a> <a href="/lomaviikon-saa/#kuu-5-loppu">Sää 25.–31.5.</a></div></details>
     ${guide?`<h3>Vertaa säätä ja hintaa Alicantessa</h3>
     <nav aria-label="Valitse lomaviikko Alicantessa">${[1,15,25].map((d,i)=>`<a href="/lomaviikon-saa/#viikot-5-alicante-${i}">${d}.–${d+6}.5.</a>`).join("")}</nav>
-    <p><a href="#viikon-hinta">Laske Torreviejan viikon hinta</a> · <a href="#rantakausi">Katso Torreviejan lämpötilat</a></p>`:
+    <p><a href="#viikon-hinta">Laske Torreviejan viikon hinta</a> · <a href="/lomaviikon-saa/#kevat-5">Vertaa toukokuuta muihin kuukausiin</a></p>`:
     '<p><a href="/artikkelit/espanja-toukokuussa/#rantakausi">Torreviejan sää toukokuussa</a> · <a href="/artikkelit/espanja-kesakuussa/">Kesäkuun uimakelit</a></p>'}
   </article>`;
 }

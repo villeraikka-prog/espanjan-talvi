@@ -7,7 +7,7 @@ export function springBreak(data,options){
   return `<section id="kevat" aria-labelledby="season-heading">
 ${weeksHtml.map(w=>`<span class="wk-anchor" id="kevat-${w.month}" aria-hidden="true"></span>`).join("")}
 ${Object.entries(features).flatMap(([m,[id]])=>[0,1,2].map(i=>`<span class="wk-anchor" id="viikot-${m}-${id}-${i}" aria-hidden="true"></span>`)).join("")}
-${[8,9,10].map(i=>`<span class="wk-anchor" id="hiihtoviikko-${i}" aria-hidden="true"></span>`).join("")}
+${[8,9,10].map(i=>`<span class="wk-anchor" id="hiihtoviikko-${i}" aria-hidden="true"></span><span class="wk-anchor" id="hiihtoviikko-${i}-alicante" aria-hidden="true"></span>`).join("")}
 <p class="eyebrow">Tammikuusta kesäkuuhun · 7 päivää</p>
 <h2 id="season-heading">Mikä viikko sopii lomallesi?</h2>
 <p>Vertaa, kuinka usein viikkoon osui vähintään neljä toiveesi mukaista päivää.</p>

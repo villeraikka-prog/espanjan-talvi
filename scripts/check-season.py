@@ -96,9 +96,9 @@ with sync_playwright() as pw:
         assert hits.count("/lomaviikon-saa/|internal|stage-"+stage)==(0 if live else 1),hits
     for m,slug,city in [(1,"tammikuussa","malaga"),(2,"helmikuussa","malaga"),(3,"maaliskuussa","alicante"),(4,"huhtikuussa","malaga"),(5,"toukokuussa","alicante"),(6,"kesakuussa","valencia")]:
         p.goto(base+"/artikkelit/espanja-"+slug+"/")
-        links=L(".mw-window>a")
+        links=L(".may-evidence nav a" if m==5 else ".mw-window>a")
         assert links.count()==3
-        expected=links.locator("b").all_text_contents()
+        expected=["4/25","9/25","18/24"] if m==5 else links.locator("b").all_text_contents()
         if m==2:
             for width in [320,390,1366]:
                 p.set_viewport_size(dict(width=width,height=870))

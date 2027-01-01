@@ -5,21 +5,40 @@ const status=document.getElementById("ski-selection");
 const message=document.getElementById("ski-message");
 const copied=document.getElementById("ski-copied");
 const copy=document.getElementById("ski-copy");
+const stayDates=document.getElementById("ski-stay-dates");
+const weather=document.getElementById("ski-weather");
+const travel=["22.–28.2.","1.–7.3.","8.–14.3."];
+let selected;
+const drafts=new Map();
 function choose(i) {
+  if(selected!==undefined && selected!==i){
+    drafts.set(selected,offers.map(o=>o.inputs.map(f=>f.value)));
+    const values=drafts.get(i);
+    offers.forEach((o,j)=>o.inputs.forEach((f,k)=>f.value=values?.[j][k]??f.defaultValue));
+    updatePrices();
+  }
+  selected=i;
   const box=weeks[i].parentElement;
   weeks.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
   document.querySelectorAll(".ski-climate [data-month]").forEach(row=>row.classList.toggle("selected",row.dataset.month===(i?"3":"2")));
-  const month=i?"maaliskuun":"helmikuun";
-  status.textContent="Viikko "+(8+i)+" · Viikonloput mukaan lukien "+box.dataset.range+"2027. Vertailussa on korostettu "+month+" keskiarvot. Ne eivät ole sääennuste.";
+  document.querySelectorAll("[data-snow]").forEach(row=>row.toggleAttribute("data-current",Number(row.dataset.snow)===8+i));
+  weather.href="/lomaviikon-saa/#hiihtoviikko-"+(8+i);
+  weather.textContent="Viikko "+(8+i)+" · vertaa säätä ja hintoja Málagassa";
+  stayDates.hidden=false;
+  stayDates.querySelector("span").textContent="Viikko "+(8+i)+" · "+travel[i]+"2027 · 6 yötä. Syötä päivät varauspalveluun itse. Laskuri säilyttää kunkin viikon omat hinnat, kunnes lataat sivun uudelleen.";
+  status.textContent="Viikonloput mukaan lukien lomaa on "+box.dataset.range+"2027. Hotelliviestissä ja hintavertailussa käytämme kuuden yön matkaa "+travel[i]+"2027.";
   status.hidden=false;
   message.querySelector("span").textContent="del "+box.dataset.spanish+" de 2027";
   copied.textContent="";
 }
 weeks.forEach((b,i)=>{
   b.hidden=false;
-  b.addEventListener("click",()=>choose(i));
+  b.addEventListener("click",()=>{
+    choose(i);
+    history.replaceState(history.state,"","#loma-"+(8+i));
+  });
 });
-choose(0);
+
 if(navigator.clipboard?.writeText){
   copy.hidden=false;
   copy.addEventListener("click",async()=>{
@@ -87,3 +106,10 @@ for(const item of offers) {
 window.addEventListener("pageshow",updatePrices);
 updatePrices();
 comparison.hidden=false;
+function followWeek(){
+  const match=location.hash.match(/^#loma-(8|9|10)$/);
+  if(match)choose(Number(match[1])-8);
+  else if(selected===undefined)choose(0);
+}
+followWeek();
+window.addEventListener("hashchange",followWeek);

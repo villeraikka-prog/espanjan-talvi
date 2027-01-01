@@ -1,0 +1,25 @@
+main .snow {
+  margin:1.5rem 0;padding:clamp(.85rem,2.4vw,2rem);background:#f1f6f5;
+  border:1px solid #ccded9;border-radius:1rem;color:#153f42;scroll-margin-top:6rem;
+}
+main .snow h2 {font:500 clamp(1.45rem,2.6vw,2rem)/1.16 Georgia,serif;text-wrap:balance;margin:0}
+main .snow p {line-height:1.55;margin:.8rem 0}
+main .snow small {display:block;line-height:1.5;font-size:.91rem}
+main .snow table {display:table;table-layout:fixed;border-collapse:collapse;min-width:0;width:100%;margin:1rem 0;font-variant-numeric:tabular-nums}
+main .snow caption {text-align:left;font-weight:650;font-size:.94rem;padding-bottom:.6rem;line-height:1.4}
+main .snow :is(th,td) {width:auto;padding:.45rem .25rem;text-align:left;background:none;border:0;border-bottom:1px solid #c9ddd9;color:inherit;font-size:clamp(.85rem,3.8vw,1rem)}
+main .snow th:first-child {width:37%}
+main .snow th span {display:block;font-weight:400;font-size:.88em;white-space:nowrap}
+main .snow th a {display:grid;min-height:48px;align-content:center;color:#0b5b54}
+main .snow td a {display:grid;align-content:center;min-height:48px;color:#0b5b54;text-underline-offset:.18rem}
+main .snow td i {display:block;margin:.5rem .3rem 0 0;height:.42rem;border-radius:.4rem;background:linear-gradient(to right,#11685c var(--pct),#d2e3dd var(--pct))}
+main .snow [data-current] {background:#fceacc}
+main .snow [data-current] th {box-shadow:inset 3px 0 #b74e20;padding-left:.5rem}
+main .snow a:is(:hover,:focus-visible) {background:#fff;text-decoration-thickness:2px}
+.ski #ski-selection,.ski #ski-stay-dates {padding:.8rem 1rem;background:#fff2dc;border-radius:.75rem;line-height:1.5}
+.ski .ski-weeks>div {scroll-margin-top:7rem}
+@media(min-width:900px){
+  main .snow {display:grid;grid-template-columns:1fr 1.1fr;gap:0 2rem;align-items:start}
+  main .snow table {grid-column:2;grid-row:1/5;margin:0}
+  main .snow :is(th,td) {padding:.65rem}
+}

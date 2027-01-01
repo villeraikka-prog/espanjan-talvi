@@ -1,3 +1,4 @@
+import {skiWeather} from "./ski-weather.mjs";
 import { poolGuide } from "./fuengirola-pools.mjs";
 import { skiCosts } from "./ski-costs.mjs";
 import { guidePhoto } from "./guide-photos.mjs";
@@ -15,9 +16,9 @@ const links={
 };
 const ad=(href,brand,name)=>`<a href="${href.replaceAll("&","&amp;")}" rel="sponsored" target="_blank" referrerpolicy="no-referrer"><small>Mainoslinkki · ${brand}</small>${name} ↗</a>`;
 const weeks=[
-  ["22.–26.2.","Helsinki, Espoo, Vantaa, Turku ja Pori","20.–28.2.","22 al 26 de febrero"],
-  ["1.–5.3.","Tampere, Jyväskylä, Lahti ja Vaasa","27.2.–7.3.","1 al 5 de marzo"],
-  ["8.–12.3.","Oulu, Kuopio, Joensuu ja Rovaniemi","6.–14.3.","8 al 12 de marzo"]
+  ["22.–26.2.","Helsinki, Espoo, Vantaa, Turku ja Pori","20.–28.2.","22 al 28 de febrero"],
+  ["1.–5.3.","Tampere, Jyväskylä, Lahti ja Vaasa","27.2.–7.3.","1 al 7 de marzo"],
+  ["8.–12.3.","Oulu, Kuopio, Joensuu ja Rovaniemi","6.–14.3.","8 al 14 de marzo"]
 ];
 const towns=[
   ["fuengirola","Hiekkaleikkejä ja lyhyitä päiviä","Los Boliches","Etsi asunto aseman ja rannan välistä. Käykää aamupäivällä hiekalla ja palatkaa lounaaksi kotiin. Jos eläinpuisto on viikon tärkein retki, myös Fuengirolan keskustan aseman ympäristö on kätevä.",
@@ -60,7 +61,7 @@ export function skiPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,r
     ad(staySearch("fuengirola","ski-fuengirola").href,"Interhome","Hae Fuengirolan loma-asuntoja")+
     ad(links.fuengirola_kiwitaxi,"Kiwitaxi","Kyyti Málagan kentältä Fuengirolaan");
   const breadcrumb=[["Etusivu","/"],["Oppaat","/artikkelit/"],[skiName,skiRoute]].map(([name,url])=>({name,url:canonicalOrigin+url}));
-  return `${renderHead({photo,route:skiRoute,breadcrumb,title:skiName+" lasten kanssa – Fuengirola ja viikon hinta",description:"Vertaa Fuengirolan hotellien lämmitettyjä altaita ja laske perheen viikon hinta. Katso hiihtolomaviikot 8–10 ja vinkit myös Málagaan ja Alicanteen.",mapStyles:'<link rel="stylesheet" href="/assets/family-week.css"><script type="module" src="/assets/family-week.mjs"></script>'})}
+  return `${renderHead({photo,route:skiRoute,breadcrumb,title:skiName+" lasten kanssa – Fuengirola ja viikon hinta",description:"Milloin on hiihtoloma 2027? Vertaa viikkojen 8–10 säätä Málagassa ja Alicantessa, tarkista Fuengirolan hotellien allasehdot ja laske perheen matkan hinta.",mapStyles:'<link rel="stylesheet" href="/assets/family-week.css"><link rel="stylesheet" href="/assets/ski-weather.css"><script type="module" src="/assets/family-week.mjs"></script>'})}
 <body>
   ${renderHeader("/artikkelit/")}
   <main id="sisalto" class="article-shell article-shell-wide decisions ski">
@@ -74,11 +75,12 @@ export function skiPage({renderHead,renderHeader,renderImage,renderBreadcrumbs,r
     <section class="guide-block" id="viikot">
       <h2>Milloin koululaisilla on hiihtoloma vuonna 2027?</h2>
       <p>Alla ovat koulujen lomapäivät maanantaista perjantaihin ja esimerkkejä kunnista. Tarkista oman koulun päivät ennen varausta.</p>
-      <div class="ski-weeks">${weeks.map(([dates,cities,range,spanish],i)=>`<div data-range="${range}" data-spanish="${spanish}"><strong>Viikko ${i+8}</strong><b>${dates}2027</b><span>${cities}</span><button hidden type="button" aria-pressed="false">Valitse viikko ${i+8}</button></div>`).join("")}</div>
-      <p><a href="/lomaviikon-saa/#hiihtoviikko-8">Vertaa viikkojen 8–10 säätä ja omia matkatarjouksiasi</a></p>
+      <div class="ski-weeks">${weeks.map(([dates,cities,range,spanish],i)=>`<div id="loma-${i+8}" data-range="${range}" data-spanish="${spanish}"><strong>Viikko ${i+8}</strong><b>${dates}2027</b><span>${cities}</span><button hidden type="button" aria-pressed="false">Valitse viikko ${i+8}</button></div>`).join("")}</div>
+      <p><a id="ski-weather" href="/lomaviikon-saa/#hiihtoviikko-8">Vertaa viikkojen 8–10 säätä ja hintoja</a> · <a href="#hiihtoviikot">Katso lämpötilat</a></p>
       <p id="ski-selection" role="status" hidden></p>
-      <p class="small-note">Lähde · <a href="https://www.oph.fi/fi/uutiset/2026/koulujen-tyo-ja-loma-ajat-lukuvuonna-2026-2027">Opetushallituksen koulujen työ- ja loma-ajat</a>. Tarkistettu 21.12.2026.</p>
+      <p class="small-note">Lähde · <a href="https://www.oph.fi/fi/uutiset/2026/koulujen-tyo-ja-loma-ajat-lukuvuonna-2026-2027">Opetushallituksen koulujen työ- ja loma-ajat</a>. Tarkistettu 1.1.2027.</p>
     </section>
+    ${skiWeather(true)}
     <section class="guide-block" id="kohteet">
       <h2>Minne Espanjaan hiihtolomalla?</h2>
       <p>Helmikuun päivälämpötiloissa on näissä kohteissa vain asteen kymmenyksen ero. Ratkaisevampaa voi olla, jaksavatko lapset kävellä hotellille vielä illalla. Pakkaa mukaan tuulta pitävä takki ja lämmin välikerros.</p>

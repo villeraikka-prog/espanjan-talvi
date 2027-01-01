@@ -320,7 +320,7 @@ export const months = [
     slug:"espanja-helmikuussa", name:"Espanja helmikuussa", title:"Espanja helmikuussa – sää, lämpimimmät kohteet ja hiihtoloma",
     teaser:"Vietä talvilomaviikko junan varrella tai tee kävelyretkiä kaupungissa.",
     summary:"Missä helmikuussa on lämpimintä? Vertaa Murcian, Fuengirolan ja Alicanten lämpötiloja, sadetta ja merivettä. Katso viikon hiihtolomaohjelma.",
-    lead:"Manner-Espanjan vertailussa lämpimimmät helmikuun päivät ovat Murciassa. Päivän ylin on siellä keskimäärin 18,4 °C. Fuengirolassa hiihtolomaa voi viettää rannalla, mutta meri on vasta 15-asteinen. Teneriffan etelässä päivän ylin on noin 22 °C.",
+    lead:"Fuengirolassa päivän ylin lämpötila on helmikuussa keskimäärin 17,7 °C ja merivesi 15,2 °C. Jos haluat uida hiihtolomalla, etsi hotelli, jossa on lämmitetty allas. Vertailumme lämpimimmät päivät Manner-Espanjassa ovat Murciassa (18,4 °C). Etelä-Teneriffalla päivän ylin on noin 22 °C.",
     month:2, ids:["fuengirola","alicante","cartagena","valencia"],
     question:"Mihin helmikuun talvilomalla ilman autoa?",
     answer:"Fuengirolassa voit kulkea junalla, Alicanten keskustassa kävellen. Päivän ylimmät lämpötilat ovat lähes samat. Helmikuussa Málagan lentoasemalla sataa keskimäärin 60 mm ja Alicantessa 22 mm. Käytämme lentoaseman tietoja myös Fuengirolan vertailussa. Koko kuukauden sademäärästä ei voi päätellä oman lomaviikon säätä.",
