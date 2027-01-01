@@ -311,7 +311,7 @@ export const months = [
     plans:[
       ["Kävelyloma Alicantessa","Käy aamulla kauppahallissa ja jätä Santa Bárbaran linnan nousu valoisaan aikaan. Jos viivyt yhden yön, Postiguetin ja vanhankaupungin väli säästää siirtymiä.","/artikkelit/alicante-ilman-autoa/","Alicante kävellen ja ratikalla"],
       ["Kuukausi Almeríassa","Almerían asemalla tammikuun sademäärä on 24 mm ja Málagan asemalla 69 mm. Jos aiot kävellä joka päivä, valitse Almeríassa ensin vanhankaupungin kujien ja rantakadun väliltä.","/artikkelit/almeria-vai-almerimar/","Kaupunki vai venesatama?"],
-      ["Leudot illat Cádizissa","Aloita kauppahallista ja jatka La Viñan kujilta La Caletan rantaan. Jos Atlantilla tuulee, palaa sisäkatuja. Leuto yö ulkona ei kerro, miten hyvin asunto pysyy lämpimänä.","/kohteet/cadiz/#paivaretki-vai-yoksi","Päiväretki vai yö Cádizissa?","/kohteet/cadiz/#cadiz-paivassa","Cádiz kolmessa tunnissa tai koko päivässä"],
+      ["Leudot illat Cádizissa","Tuulisena päivänä voit tutustua roomalaiseen teatteriin El Pópulon näyttelykeskuksessa. Tyynellä säällä jatka La Viñan kujilta La Caletan rantaan.","/kohteet/cadiz/#paivaretki-vai-yoksi","Päiväretki vai yö Cádizissa?","/kohteet/cadiz/#maksuton-kaynti","Cádizin roomalainen teatteri ja kävelyreitti"],
     ],
     swim:"Tammikuussa merivesi on vertailun 24 kohteessa keskimäärin 14,3–15,7 °C. Jos haluat uida pitkään ja vesi tuntuu sinusta liian viileältä, varmista ennen varausta, että hotellin allas lämmitetään myös talvella.",
     nextText:"Jos toivot lämpimämpää uintivettä, helmikuuhun odottaminen ei auta. Alicanten edustalla meri on helmikuussa hieman tammikuuta viileämpi.", next:2,
@@ -342,7 +342,7 @@ export const months = [
     answer:"Päivän ylin lämpötila on maaliskuussa Murcian sääasemalla keskimäärin 20,9 °C ja Huelvassa 20,7 °C. Molemmat asemat ovat kaukana uimarannoista. Rannikolla Málagan ja Almerían lentoasemilla vastaava luku on 19,6 °C.",
     plans:[
       ["Valencia juhlan aikaan","Jos haluat nähdä Fallas-juhlan veistokset ennen niiden polttamista, varaa kävelylle aikaa aamulla. Valitse ensin kiinnostavimmat veistokset ja suunnittele reitti niiden mukaan.","https://blog.visitvalencia.com/en/ten-must-sees-during-the-fallas-de-valencia","Visit Valèncian opas Fallas-juhlaan"],
-      ["Kävelypäivä Murciassa","Aloita katedraalilta ja jatka Seguran varteen. Jos lomasi toinen puolikas kuluu rannalla, vertaa yöpymistä Los Alcázaresissa ja Lo Pagánissa. Sisämaan lukema ei lupaa samaa lämpöä rannalle.","/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/","Valitse tukikohta Mar Menorilta","/kohteet/murcia/#murcia-paivassa","Murcia 3 tai 6 tunnissa"],
+      ["Kävelypäivä Murciassa","Käy aamulla Santa Claran museossa ja kävele lounaan jälkeen Segurajoen varrelle. Jos yövyt Mar Menorin rannalla, varaudu viileämpään merituuleen.","/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/","Valitse tukikohta Mar Menorilta","/kohteet/murcia/#maksuton-kaynti","Murcian nähtävyydet – Santa Clara vai Real Casino?"],
       ["Kevätilta Almeríassa","Almerían lentoasemalla yön alin on maaliskuussa keskimäärin 10,6 °C ja sadetta kertyy 16 mm. Tee pitkä kävely päivällä ja etsi illallispaikka läheltä asuntoa.","/artikkelit/roquetas-de-mar-vai-almerimar/","Vertaa kahta rantalomakohdetta"],
     ],
     swim:"Vertailun merivesi on maaliskuussa keskimäärin 14,1–15,6 °C. Jos viihdyt vedessä vasta 20 asteessa, <a href=\"#lammitetty-allas\">tarkista altaan lämmitys</a> tai siirrä uintilomaa myöhemmäksi.",

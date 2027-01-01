@@ -18,7 +18,7 @@ function calculate(){
   const price=church+extra;
   el("cw-total").textContent=count+" × "+price+" € = "+count*price+" €";
   let note=price?"Lisää summa lomabudjetin kohtaan ”Nähtävyydet ja retket”.":"Et tarvitse tälle kävelylle pääsylippuja.";
-  if(route==="short")note="Kahden tunnin reitillä katsot nähtävyydet ulkoa. Valitse pidempi reitti, jos haluat käydä sisällä.";
+  if(route==="short")note="Kahden tunnin kävelyyn ei sisälly maksullisia käyntejä. Valitse pidempi reitti, jos haluat lisätä pääsylippuja.";
   if(root.dataset.walk==="murcia" && route==="half" && ((church&&extra)||church===12))
     note="Varaa tornille tai kahdelle sisäkäynnille aikaa valitsemalla kuuden tunnin reitti.";
   if(route==="three")note=extra?"Varaa Torre Taviran aika ennen junalippujen ostoa. Tällä reitillä katsot katedraalia ulkoa.":"Kävele tornin ohi Plaza de las Floresille. Aikaa jää pidempään lounastaukoon.";

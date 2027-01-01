@@ -10,37 +10,37 @@ const river = "https://www.turismoregiondemurcia.es/es/lugar_de_interes/paseo-de
 
 const murcia = {
   id:"murcia", name:"Murcia", height:1160,
-  title:"Murcia – nähtävyydet kartalla, liput ja 3 tunnin reitti | Espanjaopas",
-  description:"Mitä Murciassa ehtii kolmessa tunnissa? Valitse maksuton kävely tai Real Casino, löydä tapaspaikka ja tarkista sunnuntain aukioloajat sekä paluu bussille.",
-  introduction:"Aloita Murcian katedraalilta ja kävele Real Casinon kautta tapaksille Plaza de las Floresille. Kahdessa tunnissa näet keskustan tärkeimmät aukiot. Kolmessa ehdit myös yhteen sisäkohteeseen. Jos sinulla on koko päivä, jatka Segurajoen varrelle.",
+  title:"Murcia – nähtävyydet kartalla ja päivä vanhassakaupungissa | Espanjaopas",
+  description:"Mitä Murciassa kannattaa nähdä? Valitse 2, 3 tai 6 tunnin kävely. Vertaa katedraalia, Real Casinoa ja maksutonta Santa Claran museota. Katso kartta ja liput.",
+  introduction:"Murcian vanhassakaupungissa ehdit kahdessa tunnissa katedraaliaukiolta Calle Traperían kautta tapaksille Plaza de las Floresille. Jos aikaa on kolme tuntia, valitse matkalle yksi sisäkäynti. Real Casinossa näet lasikaton ja tanssisalin, Santa Claran museossa entisen palatsin sisäpihan.",
   action:"Reitti ja kartta", extra:'<a href="#rannikolta">Bussit rannikolta</a>',
   heading:"Murcian nähtävyydet kävellen",
   alt:"Katedraali ja Real Casino ovat vanhankaupungin itäosassa. Plaza de las Flores on niistä länteen. Puente Viejo ylittää Segurajoen Malecónin puutarhan itäpuolella.",
   stops:[
     ["Katedraali",72,46,"Plaza del Cardenal Belluga","Aukion vastalaidalta näet koko barokkijulkisivun. Jos käyt sisällä, varaa kierrokseen reilu tunti. Museoon ja kellotorniin on omat lippunsa."],
     ["Real Casino",76,29,"Calle Trapería","Kävele katedraalilta Calle Traperíaa pohjoiseen. Real Casino on historiallinen seuratalo. Katso, miten valo siivilöityy lasikaton läpi. Jatka sitten tanssisaliin kattokruunujen alle."],
-    ["Plaza de las Flores",47,38,"Lounas vanhassakaupungissa","Kokeile marineraa. Rapean leipärenkaan päällä on perunasalaattia ja sardellifilee. Jos palaat rannikolle iltapäivällä, tästä on hyvä lähteä kohti linja-autoasemaa."],
+    ["Plaza de las Flores",47,38,"Lounas vanhassakaupungissa","Käänny Calle Traperíalta länteen ja kulje vanhankaupungin kujia pitkin kukka-aukiolle. Jos jatkat joelle, suuntaa lounaan jälkeen etelään kohti Glorieta de Españaa."],
     ["Puente Viejo",58,60,"Näköala Segurajoelle","Kävele Plaza de las Floresilta Glorieta de Españan kautta joelle. Vanha kivisilta löytyy kartasta myös nimellä Puente de los Peligros. Palaa sillalta vanhankaupungin puolelle ennen puistokävelyä.",true],
     ["Jardín del Malecón",25,62,"Puutarha ja vanha tulvavalli",`Seuraa joen vartta länteen puutarhaan. Sen laidalla kulkeva <a href="${river}">Paseo del Malecón</a> rakennettiin alun perin suojaamaan kaupunkia tulvilta. Käänny takaisin, kun haluat lyhentää lenkkiä.`,true],
   ],
   variants:[
-    ["2 h","Maksuton kävely","Käytä puoli tuntia Plaza del Cardenal Bellugalla ja saman verran Calle Traperíalla. Katso katedraali ja Real Casino ulkoa. Viimeinen tunti jää vanhankaupungin kujille ja Plaza de las Floresille."],
-    ["3 h","Lasikatto, tapakset ja vanha silta","Aloita klo 11 katedraaliaukiolta. Kävele Real Casinoon klo 11.30 ja jatka klo 12.30 Plaza de las Floresille tapaksille. Lähde klo 13.30 Puente Viejolle. Kierros päättyy klo 14 sillalle. Varaa bussille siirtymiseen erikseen aikaa."],
+    ["2 h","Maksuton kävely","Katso katedraalin julkisivua Plaza del Cardenal Bellugalta. Jatka Calle Traperíaa Real Casinon ohi Plaza de Santo Domingolle. Palaa vanhankaupungin kujia pitkin Plaza de las Floresille."],
+    ["3 h","Real Casino, tapakset ja vanha silta","Aloita klo 11 katedraaliaukiolta. Kävele Real Casinoon klo 11.30 ja jatka klo 12.30 Plaza de las Floresille tapaksille. Lähde klo 13.30 Puente Viejolle. Kierros päättyy klo 14 sillalle. Varaa bussille siirtymiseen erikseen aikaa."],
     ["6 h","Kuusi tuntia ja jokikävely","Varaa aamupäivä katedraalille ja Real Casinolle. Pidä lounastauko Plaza de las Floresilla ja jätä iltapäivään noin kaksi tuntia joelle ja puistoon."],
   ],
   admission:[["Katedraali",6,cathedral],["Real Casino",6,casino]],
   ticketNote:`Katedraali ja museo maksavat yhdessä 8 €. Kun mukaan ottaa opastetun tornikäynnin, yhteishinta on 12 €. Real Casinon lippuun sisältyy ääniopastus.`,
   access:`<strong>Jos portaat hankaloittavat kulkua</strong>, jätä katedraalin torni väliin. Real Casinossa pyydä henkilökunnalta apua sivuovella. Keskikäytävälle pääsee pyörätuolilla, mutta osassa saleista on portaita. <a href="https://www.turismoregiondemurcia.es/es/monumento/real-casino-de-murcia-184/">Alueen matkailutoimiston tiedot</a> · <a href="https://www.puedoviajar.es/poi/real-casino-de-murcia.aspx">Sisäänkäynti ja kuvat</a>`,
   hours:`<a href="${cathedral}">Katedraalin kalenterissa</a> tavallinen vierailuaika on klo 10.45–17. Lyhyinä vierailupäivinä aikaa on vain klo 10–12.30. <a href="${casino}">Real Casino</a> on yleensä avoinna päivittäin klo 10.30–19. Sunnuntaisin klo 19–21 käynti on maksuton. Elokuussa on lyhyemmät vierailuajat, ja sunnuntaisin sekä pyhinä ovet ovat kiinni.`,
-  lunch:"Pysähdy Plaza de las Floresille ja tilaa ensin yksi marinera. Jos aikaa riittää, jaa seurueen kanssa muutama tapas ennen jokikävelyä. Kiireisellä paluumatkalla pääset aukiolta suoraan kohti linja-autoasemaa.",
-  free:"Katedraalin julkisivu, Calle Trapería ja Plaza de las Flores ovat reitin varrella. Myös Puente Viejon ja Malecónin puutarhan voi lisätä kävelyyn ilman pääsylippua.",
+  lunch:"Plaza de las Floresilla kannattaa maistaa murcialaista marineraa eli perunasalaatilla ja sardellilla päällystettyä leipärengasta. Aukiolta voit jatkaa suoraan kohti linja-autoasemaa tai kiertää joen kautta.",
+  free:"Jatka Real Casinolta Calle Traperíaa Plaza de Santo Domingolle ja sieltä museoon. Entisen palatsin pihalla on säilynyt pitkä vesiallas. Kolmen tunnin kierroksella ehdit tänne, jos katsot Real Casinon vain ulkoa.",
 };
 
 const cadiz = {
   id:"cadiz", name:"Cádiz", height:976,
-  title:"Cádiz – nähtävyydet kartalla, Torre Tavira ja La Caleta | Espanjaopas",
-  description:"Cádiz kolmessa tunnissa tai koko päivässä. Katso kävelyreitti asemalta, Torre Taviran varaus ja lippuhinnat, sunnuntain ohjelma ja yhden yön kustannukset.",
-  introduction:"Cádizin asemalta pääset kävellen katedraalille, kauppahalliin ja La Caletan rannalle. Jos haluat katsella kaupunkia kattojen yläpuolelta, varaa ensin käyntiaika Torre Taviraan.",
+  title:"Cádiz – nähtävyydet kartalla ja kävely asemalta rannalle | Espanjaopas",
+  description:"Näe Cádiz päivässä. Valitse 2–7 tunnin reitti asemalta, tarkista Torre Taviran varaus ja katso, milloin ehdit La Caletan rannalle ennen paluujunaa.",
+  introduction:"Cádizin vanhassakaupungissa lyhytkin päiväretki kannattaa. Kahdessa tunnissa ehdit asemalta El Pópulon kujille ja katedraaliaukiolle sekä takaisin. Varaa kolme tuntia, jos haluat Torre Taviraan, ja vähintään neljä, jos jatkat La Caletan rannalle.",
   action:"Reitti ja kartta", extra:'<a href="#rannat">Rantojen vertailu</a><a href="#sevillasta">Junalla Sevillasta</a>',
   heading:"Cádizin nähtävyydet asemalta La Caletaan",
   alt:"Rautatieasema on vanhankaupungin itälaidalla. Katedraali, kauppahalli ja Torre Tavira jäävät matkan varrelle, kun kävelet länteen La Caletan rannalle.",
@@ -61,14 +61,14 @@ const cadiz = {
   ticketNote:`Koko päivän reitillä voit valita, nousetko Torre Taviraan vai katsotko tornia kadulta. Varaa paikka <a href="${reserve}">tornin omasta varauskalenterista</a>. Katedraalin hinta koskee tavallista matkailijavierailua.`,
   access:`<strong>Torre Taviraan on 173 porrasta.</strong> <a href="https://torretavira.com/si-al-ascensor">Tornissa ei ole hissiä</a>. Jos nousu ei sovi sinulle, valitse kierros ilman tornia ja tutustu <a href="https://turismo.cadiz.es/es/rutas/accesible">kaupungin esteettömyysoppaaseen</a>. Tarkista erikseen rakennusten sisäänkäynnit ja kulku rantahiekalle.`,
   hours:`<a href="${tavira}">Torre Tavira</a> on tavallisesti auki loka–huhtikuussa klo 10–18 ja touko–syyskuussa klo 10–20. Varaa 45 minuutin kierros etukäteen. Viimeinen sisäänpääsy on tuntia ennen sulkemista. Torni on kiinni 25.12., 1.1. ja 6.1. <a href="${cadizCathedral}">Katedraali</a> on tavallisesti auki ma–la klo 10–19 ja su klo 13.30–19. Katedraaliin pääsee sisään viimeistään klo 18. Kellotornilla ja museolla on omat aikataulunsa.`,
-  lunch:`Tornin jälkeen voit palata Plaza de las Floresille välipalalle. Etsi listalta tortillitas de camarones eli rapeita, ohuita katkarapupihvejä. Jos jatkat rannalle tai tulet sunnuntaina, etsi lounaspaikkaa La Viñasta <a href="https://turismo.cadiz.es/es/donde-comer-en-cadiz/la-dorada">Calle Virgen de la Palman</a> varrelta. Tarkista ravintolan aukiolo ennen lähtöä.`,
-  free:"Kävele El Pópulon kujilla ja pysähdy katedraaliaukiolle. Jos sinulla on enemmän aikaa, jatka La Viñan läpi La Caletan rannalle. Näihin et tarvitse lippua.",
+  lunch:`Tornin jälkeen voit palata Plaza de las Floresille välipalalle. Etsi listalta tortillitas de camarones eli rapeita, ohuita katkarapupihvejä. Jos jatkat rannalle tai tulet sunnuntaina, etsi lounaspaikkaa La Viñasta <a href="https://turismo.cadiz.es/es/donde-comer-en-cadiz/la-dorada">Calle Virgen de la Palman</a> varrelta.`,
+  free:"Poikkea asemalta katedraalille kävellessäsi El Pópulon kujille. Roomalaisen teatterin näyttelykeskukseen pääsee maksutta. Rakennustöiden vuoksi pääsyä itse raunioille on rajoitettu.",
 };
 
 // Preserve complete routes and prices with scripting disabled.
 function routes(city,walk){
   const directions=(places,label,mode="")=>`<a href="${walk(city.name,places)}"${mode?' data-version="'+mode+'"':""}>${label} ↗</a>`;
-  if(city===murcia) return directions(["Plaza del Cardenal Belluga","Real Casino de Murcia","Plaza de las Flores"],"Katedraalilta tapaksille")
+  if(city===murcia) return directions(["Plaza del Cardenal Belluga","Real Casino de Murcia","Plaza de Santo Domingo","Plaza de las Flores"],"Katedraalilta tapaksille")
     +directions(["Plaza de las Flores","Glorieta de España","Puente de los Peligros"],"Glorieta de Españan kautta sillalle","half")
     +directions(["Plaza de las Flores","Puente de los Peligros","Jardín del Malecón","Paseo del Malecón"],"Jatka puutarhaan","long");
   const start=["Estación de tren de Cádiz","Catedral de Cádiz","Mercado Central de Abastos"];
@@ -112,6 +112,21 @@ function tickets(city){
   </div>`;
 }
 
+function freeVisit(city,walk){
+  const inland=city===murcia;
+  const [name,address,hours,url,places]=inland
+    ? ["Museo de Santa Clara","Avenida Alfonso X, 1","Tule aamulla tiistaista sunnuntaihin klo 10–13. Maanantaisin museo on kiinni.","https://www.turismoregiondemurcia.es/es/museo/museo-de-santa-clara-102/",["Real Casino de Murcia","Plaza de Santo Domingo","Museo de Santa Clara"]]
+    : ["Teatro Romano de Cádiz","Calle Mesón, 11–13","Sunnuntaisin klo 10–14. Kuukauden ensimmäisenä maanantaina suljettu. Jätä aikaa jonottamiseen.","https://www.juntadeandalucia.es/aaiicc/enclaves/enclave-arqueologico-teatro-romano-de-cadiz",["Estación de Cádiz","Calle Mesón 11","Catedral de Cádiz"]];
+  return `<article class="cw-free" id="maksuton-kaynti">
+    <span>Maksuton käynti · 0 €</span>
+    <h3>${name}</h3>
+    <p>${city.free}</p>
+    <p><strong>${address}</strong><br>${hours}</p>
+    <a href="${url}">Tarkista vierailuajat ja poikkeukset ↗</a>
+    <a href="${walk(city.name,places)}">Kävelyreitti Google Mapsissa ↗</a>
+  </article>`;
+}
+
 function itinerary(city,walk){
   const {id,stops}=city;
   const modes=city===cadiz?["short","three","half","long"]:["short","half","long"];
@@ -124,7 +139,7 @@ function itinerary(city,walk){
         <div class="cw-switch" hidden role="group" aria-label="Valitse kävelyreitti">${city.variants.map(([name],i)=>`<button type="button" data-route="${modes[i]}" aria-pressed="${modes[i]==="long"}">${name}</button>`).join("")}</div>
         <div aria-live="polite">${city.variants.map(([name,title,copy],i)=>`<p data-version="${modes[i]}"><strong>${name} · ${title}</strong> ${copy}</p>`).join("")}</div>
       </div>
-      <nav class="cw-jump" aria-label="Päivän suunnittelu"><a href="#sunnuntai">Sunnuntai</a><a href="#paluuaika" id="cw-clock-link" hidden>Paluuaika</a><a href="#paivan-liput">Lippuhinnat</a><a href="#paivaretki-vai-yoksi">Yöpyminen</a>${city===murcia?'<a href="#koko-paiva">Aamusta iltaan</a>':''}</nav>
+      <nav class="cw-jump" aria-label="Päivän suunnittelu"><a href="#maksuton-kaynti">${city===murcia?"Santa Clara":"Roomalainen teatteri"}</a><a href="#sunnuntai">Sunnuntai</a><a href="#paluuaika" id="cw-clock-link" hidden>Paluuaika</a><a href="#paivan-liput">Lippuhinnat</a><a href="#paivaretki-vai-yoksi">Yöpyminen</a>${city===murcia?'<a href="#koko-paiva">Aamusta iltaan</a>':''}</nav>
       <div class="cw-layout">
         <figure>
           <div class="cw-frame"><div class="cw-img">
@@ -152,8 +167,10 @@ function itinerary(city,walk){
         </div>
       </div>
       <div class="cw-break">
-        <div><h3>Mitä näkee ilmaiseksi?</h3><p>${city.free}</p></div>
-        <div><h3>Missä kannattaa syödä?</h3><p>${city.lunch} <a href="/elinkustannukset/#paivabudjetti">Arvioi päivän ruokamenot</a>.</p></div>
+        ${freeVisit(city,walk)}
+        <div class="cw-pick"><h3>${city===murcia?"Santa Clara vai Real Casino?":"Torre Tavira vai La Caleta?"}</h3>
+        <p>${city===murcia?'Jos haluat nähdä tanssisalin ja lasikaton, valitse <a href="#murcia-piste-2">Real Casino</a>. Jos sinua kiinnostaa islamilaisen ajan Murcia, käy Santa Clarassa ennen lounasta. Maanantaisin näistä kahdesta vain Real Casino on yleensä auki.':'Torre Tavirasta näet kaupungin kattojen yli. <a href="'+reserve+'">Varaa käyntiaika tornin sivuilta</a>. Jos et halua sitoa päivää varausaikaan, kävele La Viñan läpi <a href="#rannat">La Caletan rannalle</a>. Jätä vähintään tunti aikaa palata rannalta asemalle.'}</p>
+        <h3>Missä kannattaa syödä?</h3><p>${city.lunch} <a href="/elinkustannukset/#paivabudjetti">Arvioi päivän ruokamenot</a>.</p></div>
       </div>
       <div class="cw-sunday" id="sunnuntai">
         <p class="eyebrow">Sunnuntai ${city===murcia?"Murciassa":"Cádizissa"}</p>

@@ -36,7 +36,7 @@ const adviceByCity = new Map([
     "Jos saavut ennen sisäänkirjautumista, kysy hotellilta, voitko jättää laukut säilytykseen. Silloin pääset suoraan satamaan ja roomalaiseen teatteriin.",
   ]],
   ["murcia", [
-    "Jos saavut junalla, tarkista kävelyreitti Murcia del Carmenin asemalta hotellille. Katedraalin lähelle majoittuessasi ylität Segurajoen.",
+    "Etsi hotellia katedraalin ja Plaza de Santo Domingon väliltä, jos haluat aamulla suoraan vanhaankaupunkiin. Jos lähdet aikaisin junalla, vertaa myös Murcia del Carmenin aseman ympäristöä joen toisella puolella.",
   ]],
   ["los-alcazares", [
     "Expedian haku kattaa koko Los Alcázaresin. Etsi kartalta Playa de Manzanares, jos haluat vanhaan keskustaan, tai Playa de Los Narejos, jos haluat yöpyä lähellä pohjoisia rantoja.",
@@ -60,7 +60,7 @@ const adviceByCity = new Map([
     "Jos saavut myöhään, sovi avainten nouto ja anna kuljettajalle hotellin katuosoite sataman nimen sijaan.",
   ]],
   ["cadiz", [
-    "Haku kattaa koko Cádizin. Jos haluat kävellä illalla La Caletaan, etsi hotelleja La Viñasta. Pitkän hiekkarannan löydät Playa de la Victorian varrelta.",
+    "Rajaa hotellihaku kartalla La Viñaan, jos haluat illalla La Caletan rannalle. Aikaiselle paluujunalle pääset lyhyemmällä kävelyllä Plaza de San Juan de Diosin ympäristöstä.",
   ]],
   ["valencia", [
     "Vertaa saman viikon hintoja El Cabanyalissa ja Ciutat Vellassa. Lisää arvioon matkat rannalle tai keskustaan.",

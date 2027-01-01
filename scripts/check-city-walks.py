@@ -15,7 +15,7 @@ keys=json.loads(subprocess.check_output(["node","--input-type=module","-e",'impo
 def test(br,base,city,width,js=True):
     path=f"/kohteet/{city}/"
     murcia=city=="murcia"
-    expected=[k for k in keys if k.startswith(path+"|")]
+    expected=[k for k in keys if k.startswith(path+"|") and "|internal|" not in k]
     mobile=width<760
     c=br.new_context(has_touch=mobile,is_mobile=mobile,java_script_enabled=js,reduced_motion="reduce",viewport={"width":width,"height":864})
     p=c.new_page();p.set_default_timeout(24000);p.set_default_navigation_timeout(75000);errors=[];hits=[];seen=[]
@@ -51,6 +51,14 @@ def test(br,base,city,width,js=True):
     L(".cw-img img").evaluate("e=>e.decode()")
     assert L(".cw-img img").evaluate("e=>e.naturalWidth===1480")
     shot("#kaupunkikartta","map")
+    L('.cw-jump a[href="#maksuton-kaynti"]').click()
+    assert p.url.endswith('#maksuton-kaynti')
+    assert ('Santa Clara' if murcia else 'Teatro Romano') in L('.cw-free h3').inner_text()
+    assert 'google.com/maps' in L('.cw-free a').last.get_attribute('href')
+    if not murcia:
+        assert L('.cw-pick a').first.get_attribute('href')=='https://torretavira.com/reservas'
+    shot('#maksuton-kaynti','museum')
+    size()
     if not js:
         assert L(".cw-stops details:visible").count()==5 and L(".cw-plans p:visible").count()==(3 if murcia else 4)
         assert L(".cw-directions a:visible").count()==(3 if murcia else 5)
@@ -212,9 +220,13 @@ def test(br,base,city,width,js=True):
             if mobile:a.tap()
             else:a.press("Enter")
         p.wait_for_timeout(350)
-        assert sorted(hits)==sorted(expected) and set(seen)==set(expected),(hits,seen,expected)
+        paid=[h for h in hits if '|internal|' not in h]
+        if live:
+            assert not hits and not seen, 'Production should exclude automated traffic'
+        else:
+            assert sorted(paid)==sorted(expected) and set(expected)==set(seen),(hits,seen,expected)
     size()
-    print(city,width,"OK",len(hits),"opens",len(set(seen)),"offers viewed",flush=True)
+    print(city,width,"OK",sum("|internal|" not in k for k in hits),"opens",len(set(seen)),"offers viewed",flush=True)
     c.close()
 with ThreadingHTTPServer(("127.0.0.1",0),Site) as srv,sync_playwright() as pw:
     Thread(target=srv.serve_forever,daemon=True).start()
