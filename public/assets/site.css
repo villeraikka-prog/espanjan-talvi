@@ -2088,15 +2088,7 @@ body .page-heading .loma-nav [hidden] {display:none!important}
 .directory-density{display:none}
 @media screen and (max-width:700px){
   body main .directory-density {display:block;margin:.75rem 0 1rem;min-height:44px;background:#e6f1eb;border:1px solid #aac9bf;border-radius:.7rem;padding:.65rem .9rem;color:#134940;font:600 1rem system-ui;cursor:pointer}
-  body main .compact-directory .destination-directory-card__body > p:not(.destination-directory-type){display:none}
-  body main .compact-directory .destination-directory-card:not([hidden]){display:grid;grid-template-columns:34% minmax(0,1fr);align-items:start}
-  body main .compact-directory .destination-directory-photo img{height:110px}
-  body main .compact-directory .destination-directory-photo figcaption {padding:.2rem .4rem;overflow-wrap:anywhere}
-  body main .compact-directory .destination-directory-photo summary {font-size:.82rem;line-height:1.35;min-height:44px}
-  body main .compact-directory .destination-directory-card:has(figcaption details[open]) {grid-template-columns:minmax(0,1fr)}
-  body main .compact-directory .destination-directory-card__body {padding:.65rem;overflow-wrap:anywhere;min-width:0}
-  body main .compact-directory .destination-directory-card__body h3 a {font-size:1.25rem}
-  body main .compact-directory .destination-directory-card__body > a {font-size:.92rem;line-height:1.4}
+
 }
 
 body #wk-tool .week-next-price:not([hidden]),body #loma-snapshot #loma-get-stay:not([hidden]){
@@ -2107,7 +2099,6 @@ body #wk-tool .week-next-price:hover,body #loma-snapshot #loma-get-stay:hover{te
 #loma-quote-reference:not([hidden]){background:#e8f4ec;border-left:4px solid #207366;color:#103e3e;padding:.8rem;margin-block:.6rem;font-weight:600}
 
 @media screen and (max-width:700px){
-  body main .compact-directory .destination-directory-card > .favorite {grid-column:1/-1;justify-self:stretch;margin:.45rem .8rem .75rem;min-height:44px}
   body main .reading-more > .destination-profile-section,
   body main .reading-more > section.section-narrow {padding:1rem}
   body main .reading-more > section > .section-heading {margin-top:0}
@@ -2170,3 +2161,104 @@ body main #wk-review:not([hidden]) {display:block;background:#ffdfaa;color:#113e
   border-radius:.7rem;min-height:46px;padding:.65rem .9rem;margin:.75rem 0;font:650 1rem/1.35 system-ui;cursor:pointer}
 body main #wk-review:not([hidden]):hover {text-decoration:underline}
 body main #loma-majoitushaku[hidden],body main #room-search[hidden] {display:none!important}
+
+/* Editorial cards: keep titles, photo credits and actions on a consistent grid. */
+@media screen {
+  body main :is(.guide-start,.page-hero,.destination-profile-hero,.article-layout,.guide-directory-grid,.destination-profile-section,.guide-block,.comparison-place) :is(h1,h2,h3) {
+    text-wrap:balance;overflow-wrap:break-word
+  }
+  body main :is(.guide-start,.page-heading,.destination-profile-heading,.destination-fit-grid,.comparison-place__body,.destination-directory-card__body) p {text-wrap:pretty}
+  body main :is(.destination-directory-grid,.guide-directory-grid) {gap:clamp(.85rem,1.35vw,1.25rem)}
+  body main :is(.destination-directory-card,.comparison-place) {
+    border:1px solid #d1dcd5;border-radius:1.05rem;
+    box-shadow:0 2px 4px #163c3910,0 10px 24px -16px #163c393d
+  }
+  body main .destination-directory-card__body > .eyebrow {display:none}
+  body main .destination-directory-card__body {padding:.6rem 1rem .7rem}
+  body main .destination-directory-card__body .destination-directory-type {margin:.12rem 0 .55rem;font-size:.92rem;color:#486360}
+  body main .destination-directory-card__body h3 a {font-size:clamp(1.35rem,1.85vw,1.65rem);line-height:1.2;text-wrap:balance}
+  body main .destination-directory-card__body > p:not([class]) {font-size:.96rem;line-height:1.52}
+  body main .destination-directory-card__body a[data-pair] {text-wrap:balance;line-height:1.4;padding-block:.4rem}
+  body main .destination-directory-card .favorite {min-height:44px}
+  body main .destination-directory-photo {position:relative}
+  body main .destination-directory-photo picture {display:block}
+  body main .destination-directory-photo figcaption {padding:0 .9rem;font-size:.88rem;color:#2e514d;overflow-wrap:anywhere}
+  body main .destination-directory-photo summary {display:flex;align-items:center;gap:.35rem;cursor:pointer;min-height:44px;list-style:none}
+  body main .destination-directory-photo summary::-webkit-details-marker {display:none}
+  body main .destination-directory-photo summary::before {content:"+";font:600 1.05rem system-ui}
+  body main .destination-directory-photo details[open] summary::before {content:"−"}
+  body main .destination-directory-photo details p {margin:0 0 .7rem;line-height:1.55}
+  body main .destination-directory-card[data-save-place="alicante"] img {object-position:77% 48%}
+  body main .destination-directory-card[data-save-place="fuengirola"] img {object-position:72% 45%}
+  body main .destination-directory-card[data-save-place="roquetas-de-mar"] img {object-position:85% 50%}
+  body main .destination-directory-card[data-save-place="javea-xabia"] img {object-position:73% 50%}
+  body main .destination-directory-card[data-save-place="cadiz"] img {object-position:64% 30%}
+  body main .destination-directory-card[data-save-place="los-alcazares"] img {object-position:70% 60%}
+  body main .destination-directory-card[data-save-place="aguilas"] img {object-position:72% 50%}
+  body main :is(.comparison-place__photo,.destination-profile-photo) img[src*="cadiz"] {object-position:50% 27%}
+  body main :is(.comparison-place__photo,.destination-profile-photo) img[src*="calp"] {object-position:50% 34%}
+  body main .comparison-place__body > p {font-size:.98rem;line-height:1.5}
+  body main .comparison-place__actions {gap:.6rem}
+  body main .comparison-place__actions > a {flex:1 1 auto;justify-content:center;text-align:center}
+  body main .comparison-place__metrics dt {color:#35504b;font-size:.81rem}
+  body main .comparison-place__metrics dd {font-size:.95rem;line-height:1.45}
+  body main .guide-directory-grid > li {
+    position:relative;border:1px solid #cedbd4;border-radius:1rem;background:#fffefa;
+    padding:1rem 1.15rem;box-shadow:0 6px 16px -12px #163c3940
+  }
+  body main .guide-directory-grid > li > a:first-child {
+    color:#103e3e;font:600 clamp(1.13rem,1.52vw,1.33rem)/1.28 Georgia,serif;
+    text-decoration:none;text-wrap:balance;gap:.7rem;justify-content:space-between
+  }
+  body main .guide-directory-grid > li:has(>a:only-of-type):not(:has(p a,button,details)) > a:first-child::before {
+    content:"";position:absolute;inset:0;border-radius:1rem
+  }
+  body main .guide-directory-grid > li > a:first-child::after {
+    content:"→";flex:none;display:grid;place-items:center;width:2rem;height:2rem;
+    color:#13554f;background:#e6f1ea;border-radius:50%;font:600 1.05rem system-ui
+  }
+  body main .guide-directory-grid > li p {font-size:.98rem;line-height:1.5;margin-top:.4rem;color:#38514e}
+  body main .guide-directory-grid > li:is(:focus-within,:hover) {border-color:#42827a;background:#f7fcf8}
+  body main .guide-directory-grid > li:is(:focus-within,:hover) > a:first-child::after {color:white;background:#125650}
+  body main .guide-directory-grid > li:focus-within {outline:3px solid #ae5424;outline-offset:3px}
+  body main .guide-directory-grid > li > a:first-child:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:.2em}
+}
+@media screen and (min-width:701px) {
+  body main .destination-directory-photo details:not([open]) summary {
+    position:absolute;bottom:.5rem;right:.55rem;padding:.3rem .7rem;
+    color:white;background:#062f35e8;border-radius:.65rem;font-size:.82rem
+  }
+  body main .destination-directory-photo img {height:auto;aspect-ratio:1.6;object-fit:cover}
+}
+@media screen and (max-width:700px) {
+  body main .compact-directory .destination-directory-card:not([hidden]) {
+    display:grid;grid-template-columns:39% minmax(0,1fr);grid-template-rows:auto auto;
+    align-items:stretch;gap:0
+  }
+  body main .compact-directory .destination-directory-card .destination-directory-photo {display:contents}
+  body main .compact-directory .destination-directory-card__body > p:not(.destination-directory-type) {display:none}
+  body main .compact-directory .destination-directory-card picture {
+    grid-column:1;grid-row:1;position:relative;min-height:8.5rem
+  }
+  body main .compact-directory .destination-directory-card picture img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  body main .compact-directory .destination-directory-card__body {grid-row:1;grid-column:2;padding:.65rem .85rem;justify-content:center;gap:.15rem}
+  body main .compact-directory .destination-directory-card__body h3 a {font-size:1.35rem}
+  body main .compact-directory .destination-directory-card__body .destination-directory-type {margin:0 0 .2rem;line-height:1.4}
+  body main .compact-directory .destination-directory-card__body a[data-pair] {margin-top:0;font-size:.96rem}
+  body main .compact-directory .destination-directory-card figcaption {grid-column:1;grid-row:2;padding:.4rem .55rem;align-self:center;min-width:0}
+  body main .compact-directory .destination-directory-card figcaption summary {font-size:.82rem}
+  body main .compact-directory .destination-directory-card > .favorite {grid-column:2;grid-row:2;align-self:center;justify-self:stretch;margin:.45rem .8rem .45rem .35rem}
+  body main .compact-directory .destination-directory-card:has(details[open]) figcaption {grid-column:1/-1;padding-inline:1rem}
+  body main .compact-directory .destination-directory-card:has(details[open]) > .favorite {grid-column:1/-1;grid-row:3;margin:.25rem .8rem .8rem}
+  body main .guide-directory-grid > li {padding:.8rem 1rem 1rem}
+  body main .guide-directory-grid > li > a:first-child {font-size:1.15rem}
+  body main .guide-directory-grid > li p {margin-top:.25rem}
+  body main .comparison-place__photo {aspect-ratio:2.28}
+}
+@media screen and (max-width:370px){
+  body main .compact-directory .destination-directory-card:not([hidden]) {grid-template-columns:37% minmax(0,1fr)}
+  body main .compact-directory .destination-directory-card__body {padding:.55rem .65rem}
+  body main .compact-directory .destination-directory-card__body h3 a {font-size:1.2rem}
+  body main .compact-directory .destination-directory-card figcaption {padding:.35rem}
+  body main .compact-directory .destination-directory-card figcaption summary {font-size:.78rem;gap:.2rem}
+}

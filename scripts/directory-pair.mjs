@@ -5,7 +5,7 @@ const towns=new Map(trips.map(t=>[t.id,t]));
 const months="Tammikuu Helmikuu Maaliskuu Huhtikuu Toukokuu Kesäkuu Heinäkuu Elokuu Syyskuu Lokakuu Marraskuu Joulukuu".split(" ");
 const degrees=n=>n.toFixed(1).replace(".",",")+" °C";
 const score=n=>String(n).replace(".",",")+" / 5";
-export const shortcut = (a,b,label) => `<a href="#kohdepari" hidden data-pair="${a},${b}">${label || `${towns.get(a).name} vai ${towns.get(b).name}? →`}</a>`;
+export const shortcut = (a,b,label) => `<a href="#kohdepari" hidden data-pair="${a},${b}">${label || `${towns.get(a).name} vai ${towns.get(b).name}?&nbsp;→`}</a>`;
 
 export function directoryPair(groups) {
   const initial=["alicante","malaga"];
