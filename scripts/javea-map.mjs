@@ -95,6 +95,22 @@ export function javeaMap(copy,booking){
       <p>Karttapohja © <a href="https://www.ign.es/wms-inspire/ign-base?service=WMS&amp;request=GetCapabilities">IGN / Sistema Cartográfico Nacional</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Karttamerkit on lisännyt Espanjaopas. Reittitiedot ja osa maamerkeistä © <a href="https://www.openstreetmap.org/copyright">OpenStreetMapin tekijät</a>.</p>
     </details>
     ${booking.replace('</h3>','</h3><p hidden id="jx-advice"></p>').replace('Vertaa Jávean hotelleja','Vertaa majoituksia Jáveassa')}
-    <p><a href="/artikkelit/hotelli-vai-loma-asunto-espanjassa/">Laske, tuleeko hotelli vai loma-asunto edullisemmaksi</a></p>
+    <section class="jx-cost" id="rantamatkat" aria-labelledby="jx-cost-title">
+      <h3 id="jx-cost-title">Kannattaako yöpyä Arenalin rannalla?</h3>
+      <p>Esimerkki neljälle rantapäivälle. Jos majoitus rannalla maksaa 80 € enemmän, kauempana säästät, kun edestakainen kyyti maksaa alle 20 € päivässä.</p>
+      <form hidden autocomplete="off">
+        <p>Syötä molempien majoitusten hinnat koko seurueelle samalta ajalta. Laske mukaan pakolliset lisämaksut.</p>
+        <div class="jx-inputs">
+          <label>Rannan vieressä (€)<input name="near" inputmode="decimal" placeholder="Koko loma"></label>
+          <label>Kauempana (€)<input name="far" inputmode="decimal" placeholder="Koko loma"></label>
+          <label>Rantapäiviä<input name="days" inputmode="numeric" placeholder="Päivien määrä"></label>
+          <label>Kyydit päivässä (€)<input name="rides" inputmode="decimal" placeholder="Meno ja paluu"></label>
+        </div>
+        <small>Laske mukaan koko seurueen meno- ja paluukyyti. Jos kävelette, merkitse 0.</small>
+        <output aria-live="polite"></output>
+        <button type="reset">Tyhjennä hinnat ja päivät</button>
+      </form>
+      <p><a href="#aluehaut">Katso majoitushinnat</a> · <a href="/artikkelit/hotelli-vai-loma-asunto-espanjassa/">Vertaa hotellin ja loma-asunnon lisäkuluja</a></p>
+    </section>
     </section><script type="module" src="/assets/javea-map.mjs"></script>`;
 }

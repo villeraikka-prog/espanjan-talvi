@@ -5,7 +5,8 @@ from playwright.sync_api import sync_playwright
 import mimetypes,os,sys
 
 root=Path(__file__).resolve().parents[1]/"public"
-base="https://espanjaopas.fi"
+origin="https://espanjaopas.fi"
+base=origin if "--live" in sys.argv else "https://localhost"
 path="/kohteet/javea-xabia/"
 live="--live" in sys.argv
 webkit="--webkit" in sys.argv
@@ -48,7 +49,7 @@ def choices(br):
     L=p.locator
     assert p.goto(base+path,wait_until="load").status==200
     L('#ja-form').wait_for()
-    assert L('link[rel=canonical]').get_attribute('href')==base+path
+    assert L('link[rel=canonical]').get_attribute('href')==origin+path
     assert 'kartta' in p.title()
     for w in [320,390,768,1440]:
         p.set_viewport_size({"width":w,"height":850})
@@ -62,11 +63,34 @@ def choices(br):
     L('.jx-options a[href="#aluehaut"]').click()
     L('#aluehaut a[rel~=sponsored]').first.evaluate("a=>a.scrollIntoView({block:'center'})")
     p.wait_for_timeout(1750)
+    L('#rantamatkat input[name=near]').press('7')
+    p.wait_for_timeout(250)
+    if not live:assert path+'|internal|stage-calculator' in stages
     L('#ja-ride').fill('87')
     L('#ja-end').fill('11')
     p.wait_for_timeout(350)
-    assert sorted(stages)==sorted(path+'|internal|stage-'+k for k in ['area','preferences','calculator','prices']),stages
-    assert sum(flags)==3 and any(f&2 for f in flags) and any(f&1 for f in flags),flags
+    for field,v in zip(['near','far','days','rides'],['780','700','4','20']):
+        L('#rantamatkat input[name='+field+']').fill(v)
+    out=L('#rantamatkat output')
+    assert 'yhtä' in out.inner_text()
+    ride=L('[name=rides]')
+    ride.fill('19,50')
+    assert 'Kauempana säästät 2,00' in out.inner_text()
+    ride.fill('21.25')
+    assert 'vieressä säästät 5,00' in out.inner_text()
+    for width in [320,390,768,1440]:
+        p.set_viewport_size({"width":width,"height":850})
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        if snap and width in (320,1440):L('#rantamatkat').screenshot(path=snap+str(width)+'.png')
+    ride.fill('')
+    assert '20,00' in out.inner_text()
+    L('[name=days]').fill('0')
+    assert '1–999' in out.inner_text()
+    L('#rantamatkat button').click()
+    p.wait_for_function("document.querySelector('#rantamatkat output').value.includes('Anna molemmat')")
+    if live:assert not stages and not flags and not hits and not seen
+    else:assert sorted(stages)==sorted(path+'|internal|stage-'+k for k in ['visit','area','preferences','calculator','prices']),stages
+    if not live:assert sum(flags)==3 and any(f&2 for f in flags) and any(f&1 for f in flags),flags
     assert not errors,errors
     c.close()
     hits.clear();seen.clear();stages.clear();flags.clear()
@@ -88,7 +112,7 @@ def check(br):
     L('.jm-on').wait_for()
     L('#ja-form').wait_for()
     assert L('a[rel~=sponsored]').count()==10
-    assert L('link[rel=canonical]').get_attribute('href')==base+path
+    assert L('link[rel=canonical]').get_attribute('href')==origin+path
     assert L('h1').count()==1
     assert L('.jm-chart img').evaluate("e=>e.decode().then(()=>e.naturalWidth)") ==1280
     active=L('[data-jm-panel]:visible')
@@ -172,7 +196,7 @@ def check(br):
     assert L('#loma-transfer').input_value()=='175,50'
     assert L('#loma-flight').input_value()=='390,00'
     assert not p.evaluate("sessionStorage.getItem('espanjaopas.javea.v1')")
-    assert hits==[path+'|internal|javea-budget-vlc'],hits
+    assert not hits if live else hits==[path+'|internal|javea-budget-vlc'],hits
     L('.trip-tools').wait_for(state='attached')
     p.goto(base+path)
     L('#jr-controls').wait_for()
@@ -184,10 +208,11 @@ def check(br):
         a.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})");p.wait_for_timeout(1250);a.tap()
     p.wait_for_timeout(400)
 
-    assert not errors and len(set(hits))==len(hits)==10 and set(seen)==set(hits) and len(seen)==10,(errors,hits,seen)
+    assert not errors,errors
+    assert (not hits and not seen) if live else len(set(hits))==len(hits)==10 and set(seen)==set(hits) and len(seen)==10,(errors,hits,seen)
     L('.ja-ad').first.press('Enter');p.wait_for_timeout(300)
-    assert len(hits)==11 and len(seen)==10
-    if '--chrome' in sys.argv:
+    assert (not hits and not seen) if live else len(hits)==11 and len(seen)==10
+    if '--chrome' in sys.argv and not live:
         p.evaluate("window.addEventListener('auxclick',e=>e.preventDefault())")
         L('.ja-ad').first.click(button='middle')
         p.wait_for_timeout(400)
@@ -200,7 +225,7 @@ def check(br):
         pp.locator('.trip-tools').wait_for(state='attached')
         pp.evaluate("window.addEventListener('click',e=>e.preventDefault())")
         pp.locator('.ja-ad').first.tap();pp.wait_for_timeout(1250)
-        assert len(hits)==11 and len(seen)==10
+        assert (not hits and not seen) if live else len(hits)==11 and len(seen)==10
         pp.close()
     assert not errors,errors
     print('PASS clicks, views, touch, keyboard, GPC, DNT',flush=True)

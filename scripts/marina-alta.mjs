@@ -19,11 +19,11 @@ function walk(from,to,label,length,mins) {
 export const marinaGuides = {
   "javea-xabia": {
     title:"Jávea (Xàbia), Espanja – rannat, kartta ja majoitusalueet",
-    description:"Missä Jáveassa kannattaa yöpyä? Vertaa kolmea aluetta kartalla, löydä viisi rantaa ja suunnittele viikko ilman autoa. Laske myös kenttäkyydin hinta.",
-    introduction:"Jávea ja Xàbia ovat saman kaupungin espanjan- ja valenciankieliset nimet. Jos haluat hiekkarannalle joka aamu, valitse Arenal. Satamastakin pääset suoraan uimaan, mutta La Gravan rannalla jalkojen alla on pyöreitä kiviä.",
+    description:"Jávea eli Xàbia Espanjassa – valitse Arenalin hiekkaranta, satama tai vanhakaupunki. Katso alueet kartalla ja vertaa majoituksen ja kyytien hintoja.",
+    introduction:"Jávea (Xàbia) sijaitsee Espanjan Costa Blancalla, Dénian eteläpuolella. Uisitko joka aamu? Arenalissa pääset veteen hiekkarannalta, satamassa La Gravan pyöreiltä kiviltä. Vanhankaupungin kirkolta Arenalille kävelee noin 50 minuuttia.",
     links:'<a class="profile-link" href="#javea-kartta">Majoitus kartalla</a><a href="#rannat">Vertaa rantoja</a><a href="#kavelymatkat">Kävelymatkat</a><a href="#nahtavyydet">Päivä Jáveassa</a><a href="#kolme-paivaa">3 päivää</a><a href="#viikko">Viikko Jáveassa</a><a href="#kyytivertailu">Laske kyydin hinta</a>',
     html:`<section class="mn-walk" id="kavelymatkat" aria-labelledby="xabia-title">
-      <div><p class="eyebrow">Jávea ilman autoa</p><h2 id="xabia-title">Kauanko rannalle kävelee?</h2><p>Jos tarvitset Arenalille kyydin joka päivä, vertaa viikon kyytejä rannan lähellä olevan asunnon lisähintaan. <a href="/artikkelit/javea-vai-denia/#majoitushinta">Vertaa Jávean ja Dénian majoitus- ja matkakuluja</a>.</p>
+      <div><p class="eyebrow">Jávea ilman autoa</p><h2 id="xabia-title">Kauanko rannalle kävelee?</h2><p>Jos tarvitset Arenalille kyydin, <a href="#rantamatkat">laske, kannattaako yöpyä lähempänä rantaa</a>. <a href="/artikkelit/javea-vai-denia/#majoitushinta">Vertaa Jávean ja Dénian majoitus- ja matkakuluja</a>.</p>
       <p>Sant Bertomeun kirkolta on noin kaksi kilometriä satamakaupunginosaan. Vanhakaupunki on noin 55 metriä La Gravan rantaa ylempänä. Helteellä kannattaa käydä vanhassakaupungissa ensin ja kävellä alamäkeen merelle.</p>
       <a href="#javea-bussiasema">Katso kävelymatkat bussiasemalta →</a></div>
       <div><h3>Kävellen yhteen suuntaan</h3><ul>

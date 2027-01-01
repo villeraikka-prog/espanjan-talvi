@@ -142,3 +142,14 @@
 .jx-days dd{margin-top:-.55rem}
 .jx-trip a{flex:auto;justify-content:center;text-align:center}
 }
+
+.jx-cost{scroll-margin-top:5rem;background:#f1f6f3;border:1px solid #c6dbd3;border-radius:1rem;padding:clamp(.9rem,3vw,1.6rem);margin-block:1.2rem;color:#153f3d;line-height:1.55}
+.jx-cost h3{margin:0;font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.2;text-wrap:balance}
+.jx-cost p{max-width:72ch;margin:.7rem 0}
+.jx-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem}
+.jx-inputs label{display:grid;align-content:space-between;font-weight:650;gap:.3rem;min-width:0}
+.jx-inputs input{width:100%;min-width:0;box-sizing:border-box;font-family:inherit;font-weight:400;font-size:1rem;min-height:48px;color:inherit;background:white;border:1px solid #678983;border-radius:.5rem;padding:.65rem}
+.jx-inputs input[aria-invalid=true]{border:2px solid #a43523}
+.jx-cost small{display:block;font-size:.95rem;margin:.75rem 0}
+.jx-cost output{display:block;background:#124e49;color:white;border-radius:.7rem;padding:.9rem 1rem;font-weight:600;overflow-wrap:anywhere}
+.jx-cost button{font:inherit;color:inherit;min-height:44px;background:transparent;text-decoration:underline;border:none;cursor:pointer;padding:0}

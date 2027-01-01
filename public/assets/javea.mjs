@@ -94,3 +94,41 @@ for(const code of codes){
 }
 window.addEventListener("pageshow",compare);
 compare();
+
+const beach=document.querySelector("#rantamatkat form");
+if(beach){
+  const {near,far,days,rides}=beach.elements;
+  const output=beach.querySelector("output");
+  function recalculate(){
+    const fields=[near,far,days,rides];
+    const amounts=fields.map(field=>{
+      const raw=field.value.trim();
+      const value=field===days ? (/^[1-9]\d{0,2}$/.test(raw)?Number(raw):null) : cents(field);
+      field.setAttribute("aria-invalid",String(!!raw && value===null));
+      return value;
+    });
+    const [sand,other,count,ride]=amounts;
+    if(beach.querySelector('[aria-invalid=true]')){
+      output.value="Anna päivien määräksi 1–999 ja hinnoiksi 0–99 999,99 €.";
+      return;
+    }
+    if(sand===null||other===null||count===null){
+      output.value="Anna molemmat majoitushinnat ja rantapäivien määrä.";
+      return;
+    }
+    const premium=sand-other;
+    if(ride===null){
+      output.value=premium>0?"Rannan vieressä maksat majoituksesta "+price(premium)+" enemmän. Se on noin "+price(premium/count)+" rantapäivää kohti. Lisää kyytien hinta.":"Majoitus rannalla maksaa enintään saman verran. Lisää kyytien hinta.";
+      return;
+    }
+    const total=other+count*ride;
+    const diff=total-sand;
+    output.value=(!diff?"Vaihtoehdot maksavat yhtä paljon.":(diff>0?"Rannan vieressä":"Kauempana")+" säästät "+price(Math.abs(diff))+".")+" Rannan vieressä "+price(sand)+", kauempana kyyteineen "+price(total)+" (kyydit "+price(count*ride)+").";
+  }
+  beach.hidden=false;
+  beach.addEventListener("input",recalculate);
+  beach.addEventListener("reset",()=>setTimeout(recalculate,0));
+  beach.addEventListener("submit",event=>event.preventDefault());
+  window.addEventListener("pageshow",recalculate);
+  recalculate();
+}
