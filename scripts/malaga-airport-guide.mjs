@@ -12,7 +12,7 @@ export const malagaAirportGuide = {
   slug: "malagan-lentokentalta-fuengirolaan",
   title: "Málagan lentokentältä Fuengirolaan",
   pageTitle: "Málagan lentokentältä Fuengirolaan – C1-juna, liput ja pysäkit",
-  description: "C1-juna Fuengirolaan noin 34 min, lippu arviolta 2,05–2,70 € asemasta riippuen. Vertaa junan ja taksin hintaa mennen tullen ja tarkista paluulennon aikataulu.",
+  description: "C1-juna vie Málagan lentoasemalta Fuengirolan keskustaan noin 34 minuutissa. Lippu noin 2,70 €. Katso lähin asema ja tarkista, ehditkö paluulennolle.",
   topic: "Saapuminen · Málaga–Costa del Sol (AGP)",
   lede: "Seuraa lentoasemalla Tren / Cercanías -opasteita ja valitse C1-juna Fuengirolaan. Pääteasemalle matka kestää noin 34 minuuttia ja kertalippu maksaa arviolta 2,70 €. Los Bolichesiin jäädään yhtä asemaa aiemmin.",
   jumps: [["ovelle","Laske hinta"],["asemalle", "Näin löydät junalle"], ["liput", "Liput ja aikataulu"], ["jaamispaikka", "Valitse asema"], ["myohaan", "Myöhäinen saapuminen"], ["paluu", "Paluu kentälle"]],

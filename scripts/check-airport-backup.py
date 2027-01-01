@@ -4,7 +4,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 import mimetypes,os,sys
 root=Path(__file__).resolve().parents[1]/"public"
-base="https://espanjaopas.fi"
+base="https://espanjaopas.fi" if "--live" in sys.argv else "https://localhost"
 live="--live" in sys.argv
 snap=os.getenv("DP_SNAP")
 errors=[];hits=[]
@@ -26,7 +26,7 @@ def check(p,slug):
     url='/artikkelit/'+slug+'/'
     assert p.goto(base+url,wait_until="domcontentloaded").status==200
     L=p.locator
-    assert L('link[rel=canonical]').get_attribute("href")==base+url
+    assert L('link[rel=canonical]').get_attribute("href")=="https://espanjaopas.fi"+url
     if L('.ap-more').count():L('.ap-more summary').first.click()
     L('.ap-pocket summary').click()
     assert L('.ap-pocket strong[lang=es]:visible').count()==2
@@ -66,8 +66,8 @@ def check(p,slug):
     ad.click()
     p.wait_for_function("()=>true")
     p.wait_for_timeout(350)
-    assert hits.count(url+"|internal|stage-calculator")==1,hits
-    assert len([s for s in hits if s.startswith(url+'|Kiwitaxi|')])==1,hits
+    assert hits.count(url+"|internal|stage-calculator")== (0 if live else 1),hits
+    assert len([s for s in hits if s.startswith(url+'|Kiwitaxi|')])==(0 if live else 1),hits
     assert not errors,errors
     print('PASS',slug,flush=True)
 

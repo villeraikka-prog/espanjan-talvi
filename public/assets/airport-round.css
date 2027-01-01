@@ -60,3 +60,16 @@
  #ovelle .door-links a:nth-child(2){order:1}
  #ovelle .door-links{column-gap:.8rem}
 }
+
+#rt-box #rt-plan {padding:1rem;margin:1rem 0;border:1px solid #b2cfc0;border-radius:1rem;background:#fff}
+#rt-box #rt-title {display:flex;flex-wrap:wrap;align-items:baseline;gap:.24rem .7rem;margin:0;font-variant-numeric:tabular-nums}
+#rt-title span {font:600 .97rem system-ui;color:#365b55;white-space:nowrap}
+#rt-box #rt-difference {color:#824322;font-weight:600}
+#rt-legs>div {display:flex;flex-wrap:wrap;gap:0 .6rem;align-items:baseline;justify-content:space-between;border-top:1px solid #c8dcd4;padding-top:.7rem}
+#rt-legs strong {font-variant-numeric:tabular-nums;white-space:nowrap}
+#rt-box #rt-legs a {flex-basis:100%}
+#rt-legs small {flex-basis:100%;margin-top:.25rem;font-size:.9rem;line-height:1.45;color:#365b55}
+#rt-box #rt-warning {font-size:.92rem;margin-bottom:0}
+#area-rides [data-ride] {scroll-margin-top:9rem}
+#area-rides [data-ride]:target {outline:3px solid #b95b25;outline-offset:3px}
+#rt-box #rt-budget {justify-content:center;text-align:center;width:100%;box-sizing:border-box}

@@ -1,6 +1,6 @@
 """Check airport round trips, pricing and budget without sending events or visiting merchants."""
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, parse_qs
 from playwright.sync_api import sync_playwright
 import mimetypes,os,sys
 
@@ -39,7 +39,7 @@ def context(br,js=True):
     return c,p
 
 with sync_playwright() as pw:
-    br=pw.chromium.launch(channel="chrome",args=["--disable-background-networking"]) if "--chrome" in sys.argv else (pw.webkit if webkit else pw.firefox).launch()
+    br=pw.chromium.launch(channel="msedge") if "--edge" in sys.argv else pw.chromium.launch(channel="chrome",args=["--disable-background-networking"]) if "--chrome" in sys.argv else (pw.webkit if webkit else pw.firefox).launch()
     for rail,slug in enumerate(["alicanten-lentokentalta-torreviejaan","malagan-lentokentalta-fuengirolaan"]):
         c,p=context(br)
         L=p.locator
@@ -53,6 +53,20 @@ with sync_playwright() as pw:
         L("#door-tool").wait_for()
         def money(key):return "".join(L("#door-"+key).inner_text().split())
         start=L("#door-area").input_value()
+        assert L('.guide-actions a[href="#meno-paluu"]').count()>=1
+        if not rail:
+            for v in L('#door-area option').evaluate_all('oo=>oo.map(o=>o.value)'):
+                L('#door-area').select_option(v)
+                for selector,way in [('#ride-to-airport','from'),('#ride-from-airport','to')]:
+                    ad=L(selector)
+                    assert ad.count()==1 and ad.is_visible()
+                    query=parse_qs(urlsplit(ad.get_attribute('href')).query)
+                    zone=ad.get_attribute('data-ride')
+                    expected='alc_torrevieja_kyyti' if (way,zone)==('to','torrevieja') else 'eo_alc_'+way+'_'+zone
+                    assert query['sub_id']==[expected] and query['trs']==['617588']
+                    town=ad.get_attribute('data-place').lower().replace(' ','-')
+                    assert query['u'][0].endswith('/'+(town+'-alicante-airport' if way=='from' else 'alicante-airport-'+town))
+            L('#door-area').select_option(start)
         L("#door-people").select_option("4")
         L("#door-cost").fill("12,50")
         assert L(prefix+"people").input_value()=="4"
@@ -95,6 +109,13 @@ with sync_playwright() as pw:
         fill("rt-first","0")
         fill("rt-direct","65")
         assert "40,00€" in compact("head"),compact("list")
+        assert '40,00€' in compact('title')
+        assert L('#rt-legs a').first.get_attribute('href')==('#liput' if rail else '#bussilla')
+        L('#rt-pick').select_option('3')
+        assert '117,00€' in compact('title') and '77,00€' in compact('difference')
+        assert 'undefined' not in compact('warning')
+        assert L('#rt-legs a').first.get_attribute('href')==('#suora-kyyti' if rail else '#ride-from-airport')
+        L('#rt-pick').select_option('1')
         fill("air-time","23:40")
         fill("air-depart","00:55")
         L("#air-next").check()
@@ -103,6 +124,13 @@ with sync_playwright() as pw:
         fill("flight-arrival","05:05")
         assert "91,00€" in compact("head") and compact("list").count("Eiehdi")==2,compact("list")
         assert "30min" in compact("time")
+        assert "Liput14,00€+matkaasemalta12,00€" in compact("legs")
+        assert "91,00€" in compact("title") and "45,50€" in compact("title")
+        assert L("#rt-legs a").last.get_attribute("href")==("#paluuhaku" if rail else "#ride-to-airport")
+        if snap:
+            for w in [320,1440]:
+                p.set_viewport_size(dict(width=w,height=880))
+                L("#rt-plan").screenshot(path=snap+"plan"+str(rail)+"-"+str(w)+".png")
         for w in [320,390,768,1024,1440]:
             p.set_viewport_size(dict(width=w,height=880))
             L("#rt-box").evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
@@ -134,7 +162,9 @@ with sync_playwright() as pw:
             fill("rt-car","100")
             L("#rt-pick").select_option("4")
         else:L("#rt-pick").select_option("1")
+        if rail: assert L('#rt-legs a').get_attribute('href')=='#muut-kyydit'
         L("#rt-search").click()
+        assert p.url.endswith('#paluuhaku' if rail else '#ride-to-airport')
         ad=L("#paluuhaku a[rel~=sponsored]" if rail else "#area-rides a[href*='eo_alc_from_torrevieja']")
         if rail:
             assert L("#suora-kyyti a[rel~=sponsored]").get_attribute("target")=="_blank"

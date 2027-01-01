@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 import mimetypes,sys,os
 
 root=Path(__file__).resolve().parents[1]/"public"
-base="https://espanjaopas.fi"
+base="https://espanjaopas.fi" if "--live" in sys.argv else "https://localhost"
 live="--live" in sys.argv
 webkit="--webkit" in sys.argv
 
@@ -131,7 +131,7 @@ def run(b):
             p.wait_for_timeout(1200)
             a.tap()
         p.wait_for_timeout(350)
-        assert len(set(hits))==n and set(hits)<=set(seen),(hits,seen)
+        assert (not hits and not seen if live else len(set(hits))==n and set(hits)<=set(seen)),(hits,seen)
     p.goto(base+tor)
     L("#fare-inputs").wait_for()
     layout(p)

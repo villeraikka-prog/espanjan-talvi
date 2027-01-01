@@ -40,7 +40,7 @@ export const rides=`<div id="area-rides" hidden>
   <div>${Object.entries(links).sort(([a],[b])=>b.localeCompare(a)).map(([key,url])=>{
     const [way,zone]=key.split("_");
     const route=way==="to"?"Alicanten kenttä → "+labels[zone]:labels[zone]+" → Alicanten kenttä";
-    return `<a href="${url.replaceAll("&","&amp;")}" data-ride="${zone}" rel="sponsored" target="_blank" referrerpolicy="no-referrer"><span>Mainoslinkki · Kiwitaxi</span>${route} ↗</a>`;
+    return `<a href="${url.replaceAll("&","&amp;")}" data-ride="${zone}" data-direction="${way}" data-place="${labels[zone]}" rel="sponsored" target="_blank" referrerpolicy="no-referrer"><span>Mainoslinkki · Kiwitaxi</span>${route} ↗</a>`;
   }).join("")}</div>
   <p><a href="#fare-quote">Lisää menokyydin tarjous laskuriin</a> · <a href="#rt-direct">Lisää paluukyydin tarjous</a></p></div>`;
 export const returnPlan=`<details id="fare-back" hidden>

@@ -105,7 +105,57 @@ export function renderRound({rail,area,people,price,direct,kind,tickets},gap,bac
   pick.replaceChildren(...transferable.map(r=>new Option(names[r.i]+" · "+fmt(r.total),r.i)));
   if(pick.dataset.manual&&transferable.some(r=>String(r.i)===was))pick.value=was;
   else delete pick.dataset.manual;
-  pick.onchange=()=>pick.dataset.manual="yes";
+  function showPlan(){
+    const row=transferable.find(r=>r.i===Number(pick.value));
+    const legs=el("legs");
+    legs.replaceChildren();
+    if(!row)return;
+    const delta=row.total-best.total;
+    const unit=document.createElement("span");
+    unit.textContent=fmt(Math.round(row.total/Number(people)))+" / hlö";
+    el("title").replaceChildren("Yhteensä "+fmt(row.total),unit);
+    el("difference").textContent=delta?fmt(delta)+" enemmän kuin edullisin laskettu vaihtoehto.":"Edullisin laskettu vaihtoehto.";
+    function leg(label,cost,action,href,base,connection="asemalta"){
+      const line=document.createElement("div");
+      const title=document.createElement("span");
+      const amount=document.createElement("strong");
+      const link=document.createElement("a");
+      title.textContent=label;
+      amount.textContent=fmt(cost);
+      link.textContent=action;
+      link.href=href;
+      line.append(title,amount);
+      if(base!=null){
+        const detail=document.createElement("small");
+        detail.textContent="Liput "+fmt(base)+" + matka "+connection+" "+fmt(cost-base);
+        line.append(detail);
+      }
+      line.append(link);
+      legs.append(line);
+    }
+    if(row.i===4){
+      leg("Koko vuokra-aika",car,"Tarkista vuokraehdot","#muut-kyydit");
+      el("warning").textContent="Tarkista myös nouto ja palautus lentojesi kellonaikoina.";
+      return;
+    }
+    const rideOut=row.i>=2,rideBack=row.i%2===1;
+    const publicMode=rail?"C1-juna":"L40-bussi";
+    const town=rail?"Fuengirola":document.getElementById("ride-to-airport")?.dataset.place;
+    if(rideOut)leg("Meno · "+(kind||"suora kyyti"),direct,"Tarkista menokyydin hinta",rail?"#suora-kyyti":"#ride-from-airport");
+    else leg("Meno · "+publicMode,price,"Tarkista liput ja vuorot",rail?"#liput":"#bussilla",tickets);
+    if(rideBack)leg("Paluu · suora kyyti",ride,"Katso paluukyyti kentälle",rail?"#paluuhaku":"#ride-to-airport");
+    else leg("Paluu · "+publicMode,plus(ticket,onward),"Tarkista paluuvuoro",rail?"#paluu":"#paluumatka",ticket,"asemalle");
+    const notes=[];
+    if(!rideOut||!rideBack){
+      const gaps=[...(!rideOut?[gap]:[]),...(!rideBack?[returnGap]:[])];
+      if(gaps.some(t=>t==null))notes.push("Tarkista vielä aikataulu.");
+      if(gaps.some(t=>t!=null&&t<15))notes.push("Aikaa jää alle 15 minuuttia. Varaa lisää aikaa.");
+    }
+    if(rideOut||rideBack)notes.push("Kiwitaxin haku · "+town+". Tarkista osoite, auton koko ja hinta. Laskurin tiedot eivät siirry hakuun.");
+    el("warning").textContent=notes.join(" ");
+  }
+  pick.onchange=()=>{pick.dataset.manual="yes";showPlan();};
+  showPlan();
   el("send").hidden=!best||invalid;
   if(invalid)el("head").textContent="Tarkista hinnat";
   if(best&&best.total>9999999){

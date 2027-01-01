@@ -22,7 +22,7 @@ export function roundTrip(id){
       <a href="https://costazul.net/taxi-autobus-aeropuerto/">Tarkista Costa Azulin hinnat ja noutoehdot ↗</a></details>`}
       ${field("direct","Suoraan lentoasemalle, €","Koko auton hinta")}
       <p>Lisää hintaan laukkujen ja lastenistuinten mahdolliset lisämaksut. Tarkista noutoaika kuljettajalta.</p>
-      <a id="rt-search" href="#${rail?"paluuhaku":"area-rides"}">Tarkista paluukyydin hinta</a>
+      <a id="rt-search" href="#${rail?"paluuhaku":"ride-to-airport"}">Tarkista paluukyydin hinta</a>
       <details><summary>Vertaa myös vuokra-autoa</summary>
       ${field("car","Vuokra-auto koko loman ajaksi, €","Kaikki kulut")}
       <p>Sisällytä vuokra, vakuutukset, polttoaine, pysäköinti ja mahdollinen maksu palautuksesta aukioloaikojen ulkopuolella. <a href="#muut-kyydit">Tarkista vuokraehdot</a>.</p></details>
@@ -37,9 +37,15 @@ export function roundTrip(id){
         <div id="rt-list"></div>
       </div>
       <p>Ensimmäinen kulkutapa koskee menoa, toinen paluuta. ${mode} ja matka asemalta tai asemalle lasketaan yhteen. Viiva tarkoittaa puuttuvaa hintaa. Suoran kyydin saatavuutta ei tarkisteta automaattisesti.</p>
-      <div id="rt-send" hidden><label for="rt-pick">Vie kulut lomabudjettiin<select id="rt-pick"></select></label>
+      <div id="rt-send" hidden><label for="rt-pick">Valitse matka<select id="rt-pick"></select></label>
       <label for="rt-kids">Matkustajista lapsia<select id="rt-kids"></select></label>
-      <a id="rt-budget" href="/budjetti/?kohde=${id}&amp;esimerkki=kenttamatkat#lomabudjetti">Siirrä valittu summa →</a></div>
+      <section id="rt-plan" aria-labelledby="rt-title">
+        <h3 id="rt-title" aria-live="polite" aria-atomic="true">Valittu matka</h3>
+        <p id="rt-difference"></p>
+        <div id="rt-legs"></div>
+        <p id="rt-warning"></p>
+      </section>
+      <a id="rt-budget" href="/budjetti/?kohde=${id}&amp;esimerkki=kenttamatkat#lomabudjetti">Vie valittu summa lomabudjettiin →</a></div>
     </div></div>
   </div>
   <p><a href="/espanja-ilman-autoa/?reitti=${id}#kuljetusvertailu">Vertaa myös muiden lomakohteiden kenttämatkoja</a> · <a href="/kohteet/${id}/#majoitusalueet">Katso majoitusalueet kartalla</a></p>`};

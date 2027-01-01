@@ -132,7 +132,11 @@ if(typeof document!=="undefined"){
     field("area").textContent=buttons[index].textContent+" · Kentältä majoitukseen";
     field("note").textContent=zone==="lazenia"?"Kenttätaksin arvio La Zeniaan on 82 € päivällä ja 90 € yöllä. Cabo Roigiin arvio on 84 € päivällä ja 92 € yöllä. Syötä oman osoitteesi tarjous.":!estimates[area]?"Tälle alueelle ei ole vahvistettua osoitekohtaista taksiarviota. Pyydä hinta ennen vertailua.":area==="la-mata"?"La Matan kenttätaksiarvio on päivällä 63 € ja yöllä 70 €. Ennakkokyydin esimerkki on 60 € (1–4 henkeä) tai 75 € (5–6 henkeä).":"Ennakkokyydin esimerkkihinta on Radio Taxi Torreviejan hinnastosta. Kiwitaxi näyttää oman hintansa.";
 
-    for(const link of ads.querySelectorAll("[data-ride]"))link.hidden=link.dataset.ride!==zone;
+    for(const link of ads.querySelectorAll("[data-ride]")){
+      link.hidden=link.dataset.ride!==zone;
+      if(link.hidden)link.removeAttribute("id");
+      else link.id=link.dataset.direction==="from"?"ride-to-airport":"ride-from-airport";
+    }
     ads.querySelector("h3").textContent="Suora kyyti · "+buttons[index].textContent;
     ads.querySelector("#ride-note").textContent=zone==="lazenia"?"Haut koskevat vain La Zeniaa. Vaihda määränpää, jos yövyt muualla Orihuela Costalla.":["los-locos","playa-del-cura"].includes(area)?"Haku avautuu Torreviejaan. Lisää majoituksen osoite ja tarkista hinta omalle rannallesi.":"Vahvista tarkka osoite, auton koko ja hinta lisineen. Paluukyyti varataan erikseen.";
     refresh();
