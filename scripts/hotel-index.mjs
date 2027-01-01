@@ -48,15 +48,15 @@ ${base.slice(base.indexOf('<script defer'),base.indexOf('<!-- End Cloudflare')+'
 </head>
 ${base.slice(base.indexOf('<body>'),base.indexOf('<main')).trimEnd().replace(' aria-current="page"','')}
 <main id="sisalto" class="article-shell article-shell-wide hi">
-<nav class="breadcrumbs" aria-label="Murupolku"><a href="/">Etusivu</a> / <a href="/kohteet/">Kohteet</a> / Hotellihinnat</nav>
+<nav class="breadcrumbs" aria-label="Murupolku"><a href="/">Etusivu</a> / <a href="/kohteet/">Lomakohteet</a> / Hotellihinnat</nav>
 <header class="hi-head"><div><p class="eyebrow">Manner-Espanja · 12 kohdetta</p>
 <h1>Espanjan halvimmat lomakohteet hotellihintojen mukaan</h1>
 <p>Toukokuussa 2026 edullisin oli Roquetas de Mar (59,72 € yöltä). Elokuussa siellä hotelliyö maksoi keskimäärin 183,45 €. Silloin vertailun edullisin oli Murcia (60,53 €).</p>
 <a href="#vertailu">Vertaa hotellihintoja ↓</a></div>${photo}</header>
 <section id="vertailu"><h2>Missä hotelliyö maksoi vähiten?</h2>
 <p>Hinnat ovat hotellien keskimääräisiä majoitustuloja yhdestä käytössä olleesta huoneesta. Ne kertovat aiemmasta hintatasosta. Tarkista omien matkapäiviesi tarjoukset erikseen.</p>
-<div class="hi-controls" hidden><label>Vertailukuukausi<select id="hi-month">${months.map((m,i)=>`<option value="${i}"${i===4?' selected':''}>${m} ${i===11?2025:2026}</option>`).join("")}</select></label>
-<label>Öitä<select id="hi-nights">${Array.from({length:28},(_,i)=>`<option${i===6?' selected':''}>${i+1}</option>`).join("")}</select></label></div>
+<div class="hi-controls" hidden><label for="hi-month">Vertailukuukausi<select id="hi-month">${months.map((m,i)=>`<option value="${i}"${i===4?' selected':''}>${m} ${i===11?2025:2026}</option>`).join("")}</select></label>
+<label for="hi-nights">Öitä<select id="hi-nights">${Array.from({length:28},(_,i)=>`<option${i===6?' selected':''}>${i+1}</option>`).join("")}</select></label></div>
 <p id="hi-best" role="status">Toukokuu 2026 · Roquetas de Mar · 418,04 € / 7 yötä</p>
 <div class="hi-cols"><span>Kohde</span><span>Yö</span><span id="hi-period">7 yötä</span></div>
 <ol id="hi-list">${rows}</ol>

@@ -654,7 +654,7 @@ for (const [filePath, html] of generatedDestinationOutputs) {
   for (const item of breadcrumbData.itemListElement) assert.ok(breadcrumbNav.includes(item.name), `Structured breadcrumb item is not visible: ${item.name}`);
   assert.doesNotMatch(jsonLd, /"@type"\s*:\s*"(?:Article|BlogPosting)"/);
 }
-assert.equal(pages.length, 80, "Check the published page count including the weather tool");
+assert.equal(pages.length, 81, "Check the published page count including the hotel comparison");
 for (const [route, sub, campaign] of [
   ["artikkelit/alicanten-lentokentalta-keskustaan","alc_c6_keskusta","1"],
   ["artikkelit/malagan-lentokentalta-keskustaan","agp_c1_keskusta","1"],
