@@ -30,12 +30,16 @@ def page(path):
     assert doc.title and doc.title.get_text(strip=True),path
     assert doc.select_one('meta[name=description][content]'),path
     links=set()
+    inline=set()
     for a in doc.main.select("a[href]"):
         if a.find_parent(["template","noscript"]) or not (a.get_text(strip=True) or a.get("aria-label") or a.select_one("img[alt]")):continue
         url=urlsplit(urljoin(base+path,a["href"]))
         if url.scheme=="https" and url.netloc=="espanjaopas.fi" and url.path in paths and url.path!=path and not url.query and "nofollow" not in a.get("rel",[]):
             links.add(url.path)
-    return path,links
+            if (a.find_parent(["p","li","td","th"]) and not a.find_parent(["nav","details","aside"])
+                    and not a.find_parent(attrs={"hidden":True}) and not a.has_attr("hidden")):
+                inline.add(url.path)
+    return path,(links,inline)
 
 if "--legacy" in sys.argv:
     assert live, "Use --legacy with --live"
@@ -65,7 +69,11 @@ if live and "--aliases" in sys.argv:
     with ThreadPoolExecutor(max_workers=5) as pool:
         list(pool.map(check_alias,[path for path in paths if path!="/"]))
 with ThreadPoolExecutor(max_workers=5) as pool:
-    graph=dict(pool.map(page,paths))
+    crawled=dict(pool.map(page,paths))
+graph={p:links for p,(links,_) in crawled.items()}
+inline=defaultdict(set)
+for source,(_,targets) in crawled.items():
+    for target in targets:inline[target].add(source)
 parents=defaultdict(set)
 for p,children in graph.items():
     for child in children:parents[child].add(p)
@@ -125,5 +133,17 @@ for destination, sources in {
     for slug in sources:
         assert f"/artikkelit/{slug}/" in parents[destination], (slug, destination)
 assert {"/", "/kohteet/vera/"} <= parents["/artikkelit/autonvuokraus-espanjassa/"]
+# A related-links footer alone must not satisfy these editorial routes.
+for target, places in {
+    "/artikkelit/fuengirola-vai-benidorm/":["fuengirola","benidorm"],
+    "/lomaviikon-saa/":["alicante","malaga","valencia"],
+    "/artikkelit/hiihtoloma-espanjassa/":["alicante","malaga","fuengirola"],
+    "/artikkelit/espanja-kesakuussa/":["alicante","benidorm","torrevieja","guardamar-del-segura"],
+    "/artikkelit/espanja-huhtikuussa/":["denia","fuengirola"],
+    "/artikkelit/autonvuokraus-espanjassa/":["denia","javea-xabia"],
+    "/artikkelit/costa-calida-ilman-autoa/":["la-manga-del-mar-menor"],
+}.items():
+    for place in places:
+        assert "/kohteet/"+place+"/" in inline[target],(target,place)
 assert set(paths)==set(depth),sorted(set(paths)-set(depth))
-print(json.dumps({p:{"links":len(parents[p]),"depth":depth[p],"lastmod":date} for p,date in paths.items()},indent=2))
+print(json.dumps({p:{"links":len(parents[p]),"depth":depth[p],"lastmod":date,"sources":sorted(parents[p]),"inline":sorted(inline[p])} for p,date in paths.items()},indent=2))

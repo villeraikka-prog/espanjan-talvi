@@ -44,6 +44,26 @@ def context(br,js=True):
     return c,p
 
 
+def destination_weeks(br):
+    c,p=context(br)
+    for city,month,width in [("alicante",3,320),("malaga",4,390),("valencia",6,1366)]:
+        p.set_viewport_size(dict(width=width,height=840))
+        p.goto(base+"/kohteet/"+city+"/")
+        link=p.locator(f'a[href="/lomaviikon-saa/#viikot-{month}-{city}-0"]')
+        if not link.is_visible():
+            p.locator("details:has(#vuodenajat) > summary").click()
+        assert link.is_visible(),city
+        link.click()
+        p.locator("#season-tool").wait_for()
+        p.wait_for_function(f'document.querySelector("#season-mode").value==="{month}" && document.querySelector("#season-city").value==="{city}"')
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+    assert not errors,errors
+    c.close()
+    hits.clear()
+    seen.clear()
+    stages.clear()
+    print("Three destination links open the intended month and city",flush=True)
+
 def bridges(br):
     import os
     c,p=context(br)
@@ -244,8 +264,10 @@ with sync_playwright() as pw:
     print('Testing', 'live' if live else 'local', 'WebKit' if webkit else 'Edge' if '--chrome' in sys.argv else 'Firefox',flush=True)
     b=pw.chromium.launch(channel="msedge") if "--chrome" in sys.argv else (pw.webkit if webkit else pw.firefox).launch(headless=True)
     try:
-        planner(b)
-        if "--planner" not in sys.argv: run(b)
+        destination_weeks(b)
+        if "--destinations" not in sys.argv:
+            planner(b)
+            if "--planner" not in sys.argv: run(b)
     except Exception:
         import traceback
         traceback.print_exc()

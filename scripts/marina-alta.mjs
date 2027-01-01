@@ -63,6 +63,7 @@ export const marinaGuides = {
       <article><h3>Iltapäivällä rannalle</h3><p>Jatka Baix la Marista pohjoiseen Punta del Rasetille. Jos kävelisit mieluummin kalliorannalla, säästä askelia ja matkusta ensin L4-bussilla Les Rotesiin. Kävele takaisin kohti Marineta Cassianaa.</p></article></div>
       <p><strong>Linnan pääsylippu aikuiselle on 3 €.</strong> Viimeinen sisäänpääsy on puoli tuntia ennen sulkemista. <a href="https://denia.net/que-visitar/castillo-de-denia/">Tarkista linnan kausittaiset aukioloajat ja liput</a>.</p>
       <p><strong>Junalla Benidormista.</strong> TRAMin linja 9 päättyy Déniaan. <a href="${coast}denia-tram">TRAM-asema</a> ja <a href="${coast}denia-bussiasema">linja-autoasema</a> ovat eri puolilla keskustaa. <a href="https://www.tramalacant.es/ca/consulta-horaris-i-planificador/">Hae junavuoro</a> tai katso ${carrio} Jáveaan.</p>
+      <p>Jos käyt myös Montgón ympäristössä tai syrjäisillä rannoilla, <a href="/artikkelit/autonvuokraus-espanjassa/#laskuri">laske auton hinta pelkille retkipäiville</a>. Lisää pysäköinti ja matka vuokraamolle.</p>
       <p class="small-note">${checked}</p>
     </section>`,
   },

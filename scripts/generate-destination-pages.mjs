@@ -558,7 +558,12 @@ function renderMonthComparison(record, stationCoverage) {
   const annualHeadings = fields.map(([, label]) => `<th scope="col">${label}</th>`).join("");
   const annualRows = rows.map(({ name, values }, index) => `<tr data-climate-month="${index + 1}"><th scope="row">${name}</th>${values.map((value, column) => `<td data-climate-metric="${fields[column][0]}">${value}</td>`).join("")}</tr>`).join("");
   const first=rows[defaultMonths[0]-1];
-  return {first,html:`<article id="kuukausivertailu" class="destination-background-card destination-month-comparison" aria-labelledby="${record.id}-climate-title">
+  const timing={
+    benidorm:'Jos valitset hotellia kesäkuulle, <a href="/artikkelit/espanja-kesakuussa/#lomaviikko">katso Benidormin rantaviikon ohjelma</a>. Jos illat kuluvat retkillä, <a href="/artikkelit/fuengirola-vai-benidorm/#laskuri">laske, kannattaako puolihoito</a>.',
+    denia:'<a href="/artikkelit/espanja-huhtikuussa/#saa">Vertaa huhtikuun ilman ja meriveden lämpöä</a> ennen kuin maksat lisää rantahotellista.',
+    "guardamar-del-segura":'Jos valitset touko- ja kesäkuun välillä, <a href="/artikkelit/espanja-kesakuussa/#rantapaiva">katso, milloin meri lämpenee uintiin</a>.'
+  }[record.id];
+  return {first,timing,html:`<article id="kuukausivertailu" class="destination-background-card destination-month-comparison" aria-labelledby="${record.id}-climate-title">
           <h3 id="${record.id}-climate-title">Vertaa kahta matkakuukautta</h3>
           <p><a href="/artikkelit/milloin-espanjaan/#saakalenteri?kohde=${record.id}">Etsi sopiva matkakuukausi säätoiveillasi</a></p>
           <p><a href="/meriveden-lampotila-espanjassa/#haku-${record.id}">Hae uintikuukaudet meriveden lämpötilan mukaan</a>${["alicante","malaga","calp","javea-xabia","benidorm","cadiz"].includes(record.id)?` · <a href="/meriveden-lampotila-espanjassa/#rannat-${record.id}">Vertaa rantoja ja uimakautta</a>`:""}</p>
@@ -594,7 +599,25 @@ const airportLinks = {
 function renderTravelGuide(record, guide) {
   const areas = guide.areas.map(([name, text], index) => `<article id="majoitus-${index + 1}"><h3>${escapeHtml(name)}</h3><p>${escapeHtml(text)}</p></article>`).join("");
   const days = guide.days.map(([name, text], index) => `<li><strong>${index === 2 ? "Lisäpäivä" : `Päivä ${index + 1}`} · ${escapeHtml(name)}</strong><p>${escapeHtml(text)}</p></li>`).join("");
-  const seasons = guide.seasons.map((text) => `<li>${escapeHtml(text)}</li>`).join("");
+  // Place each planning step alongside the season it concerns, including without JS.
+  const nextBySeason = {
+    alicante: {
+      0: 'Jos lähtöpäivä joustaa, <a href="/lomaviikon-saa/#viikot-3-alicante-0">vertaa maaliskuun lomaviikkoja Alicantessa</a>.',
+      1: '<a href="/artikkelit/espanja-kesakuussa/#juhannus">Katso, missä yöpyä juhannuksena</a>, jos haluat nukkua rauhassa.',
+      3: 'Lasten kanssa voit poimia sisä- ja ulkopäivät <a href="/artikkelit/hiihtoloma-espanjassa/#viikko">Alicanten hiihtolomaohjelmasta</a>.'
+    },
+    malaga: {
+      0: 'Jos suunnittelet kävelylomaa, <a href="/lomaviikon-saa/#viikot-4-malaga-0">vertaa Málagan huhtikuun viikkoja</a>.',
+      3: 'Jos haluat yhdistää kaupunkipäiviin uintia, <a href="/artikkelit/hiihtoloma-espanjassa/#allas">tarkista Fuengirolan hotellien allaslämmitys</a> ennen varausta.'
+    },
+    fuengirola: {3:'Jos harkitset myös Costa Blancaa, <a href="/artikkelit/fuengirola-vai-benidorm/#talvi">vertaa Fuengirolan ja Benidormin helmikuun säätä</a>.'},
+    valencia: {1:'<a href="/lomaviikon-saa/#viikot-6-valencia-0">Vertaa kesäkuun viikkoja Valenciassa</a>, ennen kuin päätät matkan ajankohdan.'},
+    torrevieja: {1:'Jos veden lämpö ratkaisee lähtöpäivän, <a href="/artikkelit/espanja-kesakuussa/#rantapaiva">vertaa kesäkuun uimakelejä eri rannikoilla</a>.'}
+  };
+  const seasons = guide.seasons.map((text,i) => {
+    const next=nextBySeason[record.id]?.[i];
+    return `<li>${escapeHtml(text)}${next?" "+next:""}</li>`;
+  }).join("");
   const arrivalLink = record.id === "alicante"
     ? '<a href="/artikkelit/alicanten-lentokentalta-keskustaan/">Katso C6-bussin pysäkit, liput ja paluumatka</a>.'
     : record.id === "torrevieja"
@@ -694,15 +717,14 @@ function renderProfile(record) {
     ...record.seasonalHighlights.map(({ checkedOn }) => checkedOn),
   ])].sort();
   const planningLinks={
-  "alicante": "<li><a href=\"/artikkelit/altea/\">Altean vanhakaupunki ja La Rodan ranta</a></li><li><a href=\"/artikkelit/villajoyosa/\">Villajoyosan värikkäät talot ja suklaamuseo</a></li><li><a href=\"/artikkelit/alicanten-lentokentalta-keskustaan/\">C6-bussilla Alicanten lentoasemalta keskustaan</a></li><li><a href=\"/lomaviikon-saa/\">Kuinka usein lomaviikolla on lämmintä?</a></li>",
-  "malaga": "<li><a href=\"/artikkelit/malaga-vai-fuengirola/\">Málaga vai Fuengirola?</a></li><li><a href=\"/artikkelit/malagan-lentokentalta-keskustaan/\">Málagan kentältä keskustaan</a></li><li><a href=\"/artikkelit/malagan-lentokentalta-marbellaan/\">Jatkomatka lentoasemalta Marbellaan</a></li><li><a href=\"/lomaviikon-saa/\">Kuinka usein lomaviikolla on lämmintä?</a></li>",
-  "benidorm": "<li><a href=\"/artikkelit/fuengirola-vai-benidorm/\">Fuengirola vai Benidorm? Laske viikon hinta</a></li><li><a href=\"/artikkelit/benidorm-vai-torrevieja/\">Benidorm vai Torrevieja?</a></li><li><a href=\"/artikkelit/altea/\">Altean vanhakaupunki ja La Rodan ranta</a></li><li><a href=\"/artikkelit/villajoyosa/\">Villajoyosan värikkäät talot ja suklaamuseo</a></li><li><a href=\"/artikkelit/alicanten-lentokentalta-benidormiin/\">Alicanten lentoasemalta Benidormiin</a></li>",
+  "alicante": "<li><a href=\"/artikkelit/altea/\">Altean vanhakaupunki ja La Rodan ranta</a></li><li><a href=\"/artikkelit/villajoyosa/\">Villajoyosan värikkäät talot ja suklaamuseo</a></li><li><a href=\"/artikkelit/alicanten-lentokentalta-keskustaan/\">C6-bussilla Alicanten lentoasemalta keskustaan</a></li>",
+  "malaga": "<li><a href=\"/artikkelit/malaga-vai-fuengirola/\">Málaga vai Fuengirola?</a></li><li><a href=\"/artikkelit/malagan-lentokentalta-keskustaan/\">Málagan kentältä keskustaan</a></li><li><a href=\"/artikkelit/malagan-lentokentalta-marbellaan/\">Jatkomatka lentoasemalta Marbellaan</a></li>",
+  "benidorm": "<li><a href=\"/artikkelit/benidorm-vai-torrevieja/\">Benidorm vai Torrevieja?</a></li><li><a href=\"/artikkelit/altea/\">Altean vanhakaupunki ja La Rodan ranta</a></li><li><a href=\"/artikkelit/villajoyosa/\">Villajoyosan värikkäät talot ja suklaamuseo</a></li><li><a href=\"/artikkelit/alicanten-lentokentalta-benidormiin/\">Alicanten lentoasemalta Benidormiin</a></li>",
   "calp": "<li><a href=\"/artikkelit/altea/\">Altean vanhakaupunki ja La Rodan ranta</a></li><li><a href=\"/artikkelit/villajoyosa/\">Villajoyosan värikkäät talot ja suklaamuseo</a></li><li><a href=\"/artikkelit/alicanten-lentokentalta-calpiin/\">Alicanten lentoasemalta Calpiin</a></li>",
   "cartagena": "<li><a href=\"/artikkelit/costa-calida-ilman-autoa/\">Retket Costa Cálidalla ilman autoa</a></li>",
-  "fuengirola": "<li><a href=\"/artikkelit/fuengirola-vai-benidorm/\">Fuengirola vai Benidorm? Laske viikon hinta</a></li><li><a href=\"/artikkelit/malaga-vai-fuengirola/\">Málaga vai Fuengirola?</a></li><li><a href=\"/artikkelit/hiihtoloma-espanjassa/\">Suunnittele perheen hiihtoloma Espanjassa</a></li>",
-  "torrevieja": "<li><a href=\"/artikkelit/torrevieja-vai-los-alcazares/\">Torrevieja vai Los Alcázares?</a></li><li><a href=\"/artikkelit/benidorm-vai-torrevieja/\">Benidorm vai Torrevieja?</a></li><li><a href=\"/artikkelit/espanja-kesakuussa/\">Kesäkuun uimakelit ja matkabudjetti</a></li>",
-  "valencia": "<li><a href=\"/artikkelit/espanja-huhtikuussa/\">Huhtikuun kevätpäivät ja pääsiäinen</a></li><li><a href=\"/lomaviikon-saa/\">Kuinka usein lomaviikolla on lämmintä?</a></li>",
-  "javea-xabia": "<li><a href=\"/artikkelit/autonvuokraus-espanjassa/\">Vertaa vuokra-auton kokonaishintaa</a></li>",
+  "fuengirola": "<li><a href=\"/artikkelit/malaga-vai-fuengirola/\">Málaga vai Fuengirola?</a></li>",
+  "torrevieja": "<li><a href=\"/artikkelit/torrevieja-vai-los-alcazares/\">Torrevieja vai Los Alcázares?</a></li><li><a href=\"/artikkelit/benidorm-vai-torrevieja/\">Benidorm vai Torrevieja?</a></li>",
+  "valencia": "<li><a href=\"/artikkelit/espanja-huhtikuussa/\">Huhtikuun kevätpäivät ja pääsiäinen</a></li>",
   "murcia": "<li><a href=\"/lomaviikon-saa/\">Kuinka usein lomaviikolla on lämmintä?</a></li>"
 };
   const comparison=renderMonthComparison(record,stationCoverage);
@@ -719,7 +741,7 @@ function renderProfile(record) {
       </div>
       ${record.id==="javea-xabia"?areaChoices:""}${overview(record,map,scoreRecord.assessments,comparison.first)}${dayGuide?.first ?? ""}
       <section id="hyvat-ja-huonot-puolet" class="destination-profile-section destination-fit-guidance" aria-labelledby="${record.id}-fit-title">${coastFit(record.id,renderChoice(record)) || `<div class="section-heading"><p class="eyebrow">Kohde lyhyesti</p><h2 id="${record.id}-fit-title">Sopiiko kohde sinulle?</h2></div><div class="destination-fit-grid"><article><h3>Kenelle kohde sopii?</h3><p>${escapeHtml(record.fitGuidance.maySuit)}</p></article><article><h3>Milloin valita toinen kohde?</h3><p>${escapeHtml(bookingNotes[record.id].alternative)}</p>${renderChoice(record)}</article></div>`}
-        ${beforeBooking(record.id,escapeHtml)}</section>
+        ${comparison.timing?`<p>${comparison.timing}</p>`:""}${beforeBooking(record.id,escapeHtml)}</section>
       <details class="guide-fold"><summary>Vertaa kuukausia ja katso vuoden sää</summary>      <section class="destination-profile-section destination-profile-context" aria-labelledby="${record.id}-context-title"><div class="section-heading"><p class="eyebrow">Matka-ajankohta</p><h2 id="${record.id}-context-title">Millainen sää kohteessa on?</h2><p><a href="#kuukausivertailu">Vertaa kahta kuukautta taulukossa</a></p></div><section class="weather-view" data-weather="${record.id}" hidden aria-labelledby="year-title"><h3 id="year-title">Sää ja meri vuoden mittaan</h3></section>
         <div class="destination-background-grid">${comparison.html}${record.id === "torrevieja" ? '\n        <p><a href="/artikkelit/espanja-toukokuussa/#torrevieja-toukokuussa">Torrevieja toukokuussa: sää, uiminen ja rannan valinta</a> · <a href="/artikkelit/espanja-toukokuussa/#rantavalinta">Touko- vai kesäkuu uintilomalle?</a></p>' : ""}</div></section></details>
       ${travelGuide ? renderTravelGuide(record, travelGuide) + "\n      " : dayGuide?.includesLodging ? "" : lodging(record.id,escapeHtml) + "\n      "}

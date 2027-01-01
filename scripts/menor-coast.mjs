@@ -82,6 +82,7 @@ export const lagoonMap = `<section class="mm" id="mar-menor-kartta" aria-labelle
       <a class="mm-return" href="#mar-menor-kartta">↑ Valitse toinen paikka kartalta</a>
     </div>
   </div>
+  <p>Jos jatkat La Mangasta Cartagenaan, <a href="/artikkelit/costa-calida-ilman-autoa/#kartta-la-manga-del-mar-menor">etsi lähtöpysäkki La Mangan bussikartalta</a>. Tarkista paluuvuoro ennen kuin päätät, jäätkö kaupunkiin illalliselle.</p>
   <details><summary>Miten matkat ja ajat on arvioitu?</summary>
   <p>Reitit ulottuvat rannan tuntumaan. Kävelyaika ei sisällä taukoja eikä kävelyä rantahiekalla. Edestakainen matka kulkee samaa reittiä takaisin. La Mangan kierros päättyy lähtöpisteeseen.</p>
   <p>Matkat on laskettu 28.12.2026 <a href="https://routing.openstreetmap.de/">OSRM:n kävelyreiteistä</a> (© <a href="https://www.openstreetmap.org/copyright">OpenStreetMapin tekijät</a>). Google Maps voi ehdottaa eri reittiä. Tarkista kulku paikan päällä, etenkin jos tarvitset esteettömän reitin.</p></details>
