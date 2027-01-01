@@ -5,6 +5,8 @@ const data=JSON.parse(readFileSync(new URL("../public/assets/week-observations.j
 const opts={length:7,need:4,low:25,high:60,rain:false};
 for(const [city,first,last,count] of [["alicante",4,18,24],["malaga",4,21,25],["murcia",18,24,25],["valencia",3,15,25]]){
   const source=data[city];
+  const both=paired([1,25].map(d=>({data:source,time:stamp(5,d)})),opts);
+  assert.deepEqual(both.map(w=>[w.hits,w.count]),[[city==="alicante"?3:first,count],[last,count]]);
   const early=score(source,stamp(5,1),opts), late=score(source,stamp(5,25),opts);
   assert.deepEqual([early.hits,early.count,late.hits,late.count],[first,25,last,count]);
   for(let n=0;n<365;n++){

@@ -53,6 +53,14 @@ async function record(request, env, view = false) {
         statements.push(env.CLICKS.prepare(
           "INSERT INTO link_events(day,page,partner,placement,category,section,hits) VALUES(date('now'),?,'internal','stage-outbound','vaihe','Ensimmäinen kumppaniklikkaus',1) ON CONFLICT(day,page,partner,placement,category,section) DO UPDATE SET hits=hits+1"
         ).bind(page));
+        // A missing header from older clients is unknown, never a negative.
+        const seen=h.get("X-Offer-Seen");
+        if (seen==="1" || seen==="0") {
+          statements.push(env.CLICKS.prepare(
+            "INSERT INTO link_events(day,page,partner,placement,category,section,hits) VALUES(date('now'),?,'internal',?,'vaihe',?,1) ON CONFLICT(day,page,partner,placement,category,section) DO UPDATE SET hits=hits+1"
+          ).bind(page,seen==="1"?"stage-open-seen":"stage-open-unseen",
+            seen==="1"?"Avattu näytön jälkeen":"Avattu ilman vahvistettua näyttöä"));
+        }
       }
       await env.CLICKS.batch(statements);
     }

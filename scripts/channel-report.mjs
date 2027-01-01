@@ -19,6 +19,9 @@ const page=p=>{
   return rows.get(p);
 };
 const inRange=r=>r.day>=from&&r.day<=to;
+const stageSum=stage=>detail.filter(r=>inRange(r)&&r.partner==="internal"&&r.placement==="stage-"+stage)
+  .reduce((n,r)=>n+Number(r.hits),0);
+const firstOpen=stageSum("outbound"), seenOpen=stageSum("open-seen"), unconfirmedOpen=stageSum("open-unseen");
 const audit=quality(from,to,detail,visible,tp,events);
 const hours=campaignHours(from,to,tp,detail,visible,events);
 const review=reviewDays(audit,Boolean(visible));
@@ -151,6 +154,9 @@ ${to<"2026-12-31"?"<p>Talvilomavertailu ei vielä ollut käytössä tällä jaks
 ${to>="2026-12-31"?evidence(outside,from,to,detail,visible,tp):""}
 <h2>Matkasuunnittelija</h2><p>${["preferences","plan","prices","budget","compared"].map((stage,i)=>["Säätoiveita muokattu","Kohde valittu vertailuun","Hintahakuun","Budjettiin","Hintoja verrattu"][i]+" "+(to<"2026-12-31"&&["plan","budget"].includes(stage)?"–":detail.filter(r=>inRange(r)&&r.page==="/lomaviikon-saa/"&&r.partner==="internal"&&r.placement==="stage-"+stage).reduce((n,r)=>n+Number(r.hits),0))).join(" · ")}. Vaiheet lasketaan kerran sivulatausta kohti. Kohdevalinnan ja budjettiin siirtymisen mittaus alkoi 31.12.2026.</p>
 <div class="cards">${cards.map(([name,value,source])=>`<div>${name}<strong>${value}</strong><small>${source}</small></div>`).join("")}</div>
+<h2>Näkikö lukija avaamansa linkin?</h2>
+<p>Ensimmäisiä avauksia sivulatauksilla: ${firstOpen}. Sama linkkipaikka oli näkynyt vähintään sekunnin: ${seenOpen}. Ilman vahvistettua näyttöä: ${unconfirmedOpen}. Tieto puuttuu: ${firstOpen-seenOpen-unconfirmedOpen}.</p>
+<p>Näkyvyys mitataan selaimessa ennen ensimmäistä avausta. Vähintään puolet linkistä on oltava näkyvissä yhtäjaksoisesti. Nopea avaus voi jäädä ilman näyttöä. Luokitus ei kerro, päätyikö lukija kumppanille. Ensimmäinen täysi päivä 2.1.2027 UTC.</p>
 <p>Mukana Travelpayouts (TP) ${others.length?"ja "+esc([...new Set(others.map(r=>r.partner))].join(", ")):"ilman muiden verkostojen myyntitietoja"}. TP merkitsi ${totalDay("bots")} ohjausta boteiksi. Luokitus puuttui ${totalDay("unknown")} ohjaukselta. Molemmat ryhmät on jätetty ohjausluvun ulkopuolelle.</p>
 <h2>Näkyvätkö samat linkit molemmissa mittauksissa?</h2>
 <p>${to<"2026-12-21"?"Linkkikohtainen erittely ei ollut vielä käytössä.":`Samana päivänä molemmissa lähteissä näkyi <strong>${audit.sharedSlots}</strong> linkin ja päivän yhdistelmää. Sivuston omasta mittauksesta puuttui vastaava avaus <strong>${totalDay("onlyNetwork")}</strong> ohjaukselta.`} Yksilöimättä jäi ${totalDay("unmapped")} ohjausta, joiden tunniste puuttui tai ei vastannut täsmälleen yhtä nykyistä linkkiä.</p>
@@ -194,8 +200,8 @@ ${["Expedia","Interhome"].map(name=>{
 <h2>Päiväkohtainen tarkistus</h2>
 <p>Taulukossa näkyvät päivät, joilta aineistossa on tapahtumia. Oranssilla merkityiltä päiviltä löytyy vähintään yksi verkoston ohjaus ilman vastaavaa omaa avausta. Päivän ja linkin osuma ei yksilöi kävijää. Syy eroon ei selviä näistä luvuista.</p>
 <p>Oranssilla rivillä on vähintään yksi kohdistettu TP-ohjaus ilman vastaavaa omaa avausta. Vilkkain tunti kertoo verkoston ilmoittaman tunnin ja ohjausmäärän, jos tuntitieto on saatavilla. Tyhjät päivät on jätetty pois.</p>
-<section tabindex="0" aria-label="Päivittäiset mittaukset"><table><thead><tr><th>Päivä</th><th>Näytöt</th><th>Omat avaukset</th><th>TP-ohjaukset</th><th>Sama linkki ja päivä</th><th>Vain TP</th><th>Ilman näyttöä ja avausta</th><th>Ei kohdistusta</th><th>TP-tunnisteita</th><th>Vilkkain tunti</th><th>TP-botit</th></tr></thead>
-<tbody>${audit.days.map(d=>`<tr class="${d.onlyNetwork?"flag":""}"><td>${esc(d.date)}</td><td>${visible&&d.date>="2026-12-26"?d.views:"—"}</td><td>${d.date>="2026-12-21"?d.opens:"—"}</td><td>${d.redirects}</td><td>${d.date>="2026-12-21"?d.shared:"—"}</td><td>${d.date>="2026-12-21"?d.onlyNetwork:"—"}</td><td>${visible&&d.date>=audit.start?d.noSignal:"—"}</td><td>${d.unmapped}</td><td>${d.ids.size}</td><td>${peak(d)}</td><td>${d.bots}</td></tr>`).join("")}</tbody></table></section>
+<section tabindex="0" aria-label="Päivittäiset mittaukset"><table><thead><tr><th>Päivä</th><th>Näytöt</th><th>Omat avaukset</th><th>TP-ohjaukset</th><th>Sama linkki ja päivä</th><th>Ohjauksia yli omien avausten samalla linkillä</th><th>Vain TP</th><th>Vain näyttö sivustolla</th><th>Ilman näyttöä ja avausta</th><th>Ei kohdistusta</th><th>TP-tunnisteita</th><th>Vilkkain tunti</th><th>TP-botit</th></tr></thead>
+<tbody>${audit.days.map(d=>`<tr class="${d.onlyNetwork?"flag":""}"><td>${esc(d.date)}</td><td>${visible&&d.date>="2026-12-26"?d.views:"—"}</td><td>${d.date>="2026-12-21"?d.opens:"—"}</td><td>${d.redirects}</td><td>${d.date>="2026-12-21"?d.shared:"—"}</td><td>${d.date>="2026-12-21"?d.shared-d.overlap:"—"}</td><td>${d.date>="2026-12-21"?d.onlyNetwork:"—"}</td><td>${visible&&d.date>=audit.start?d.viewOnly:"—"}</td><td>${visible&&d.date>=audit.start?d.noSignal:"—"}</td><td>${d.unmapped}</td><td>${d.ids.size}</td><td>${peak(d)}</td><td>${d.bots}</td></tr>`).join("")}</tbody></table></section>
 ${audit.start<=to&&visible?`<h2>Linkit ajalta ${audit.start} – ${to}</h2>
 <p>Avauksia sataa näyttöä kohti lasketaan vasta 27.12.2026 alkaen. Mukana ovat myös nopeat ja toistuvat avaukset. Luku voi ylittää sadan, eikä se kerro yksittäisten kävijöiden osuutta. Jos näyttöjä ei ole, suhdetta ei lasketa. TP-sarakkeiden viiva tarkoittaa, ettei tunnisteelle ole kohdistettu verkoston tapahtumia.</p>
 <section tabindex="0"><table class="searchable"><thead><tr><th>Sivu ja kumppani</th><th>Linkkinäytöt</th><th>Omat avaukset</th><th>Avauksia / 100 näyttöä</th><th>TP-ohjaukset</th><th>TP käsittelyssä</th><th>TP maksettu</th></tr></thead>

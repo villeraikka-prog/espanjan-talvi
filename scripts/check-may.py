@@ -5,15 +5,16 @@ from playwright.sync_api import sync_playwright
 import mimetypes,sys
 
 root=Path(__file__).resolve().parents[1]/"public"
-base="https://espanjaopas.fi"
+base="https://espanjaopas.fi" if "--live" in sys.argv else "https://localhost"
 live="--live" in sys.argv
 webkit="--webkit" in sys.argv
 
-errors=[];hits=[];seen=[];cache={}
+flags=[];errors=[];hits=[];seen=[];cache={}
 def handle(route):
     req=route.request
     if '/mittaus/' in req.url:
         assert req.method=='POST' and 'referer' not in req.headers
+        if req.headers.get('x-guide-open')=='1':flags.append(req.headers.get('x-offer-seen'))
         (hits if req.url.endswith('linkki') else seen).append(req.post_data)
         return route.fulfill(status=204)
     if not req.url.startswith(base+'/') or '/cdn-cgi/' in req.url:return route.abort()
@@ -57,6 +58,8 @@ def run(br):
         assert p.evaluate("[...document.querySelectorAll('#rantakausi tr > *')].every(e=>e.scrollWidth<=e.clientWidth+1)"),w
         if w in [320,1440] and '--chrome' in sys.argv and not live:
             L('#rantakausi').evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
+            L('#viikkosaa').evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
+            L('#viikkosaa').screenshot(path='../../outputs/evidence'+str(w)+'.png')
             L('#rantakausi').screenshot(path='../../outputs/cmay'+str(w)+'.png')
     L('#rantakausi summary').tap()
     assert L('#rantakausi details p').first.is_visible()
@@ -76,13 +79,25 @@ def run(br):
         p.wait_for_timeout(1450)
         a.tap()
     p.wait_for_timeout(500)
-    assert len(set(hits))==len(hits)==6 and set(hits)<=set(seen),(hits,seen)
+    if live:
+        assert not flags and not hits and not seen  # production suppresses automated QA
+    else:
+        assert flags==['1'],flags
+        assert len(set(hits))==len(hits)==6 and set(hits)<=set(seen),(hits,seen)
     p.goto(base+'/artikkelit/espanja-kesakuussa/')
     L('a[href$="toukokuussa/#rantakausi"]').tap()
     p.wait_for_url('**/espanja-toukokuussa/#rantakausi')
+    weeks=L('.may-evidence nav a').evaluate_all("aa=>aa.map(a=>a.href)")
+    assert len(weeks)==3
+    for i,link in enumerate(weeks):
+        p.goto(link)
+        p.wait_for_function("""i=>document.querySelector('#season-mode')?.value==='5'
+            && document.querySelector('#season-city').value==='alicante'
+            && document.querySelectorAll('button[data-month]')[i]?.getAttribute('aria-pressed')==='true'""",arg=i)
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
     assert not errors,errors
     c.close()
-    print('PASS 7 widths, coast selection, June, pool, no JS, six tracked placements')
+    print('PASS 7 widths, coast selection, June, pool, no JS, six placements')
 
 with sync_playwright() as pw:
     print('Testing', 'live' if live else 'local', 'WebKit' if webkit else 'Edge' if '--chrome' in sys.argv else 'Firefox',flush=True)

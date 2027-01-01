@@ -15,8 +15,10 @@ def handle(route):
     if '/mittaus/' in req.url:
         assert req.method=='POST' and 'referer' not in req.headers
         if '|internal|' in req.post_data:
+            if req.post_data.startswith('/artikkelit/espanja-') and req.post_data.endswith('|internal|stage-winter'):
+                return route.fulfill(status=204)
             if req.post_data.endswith('|internal|stage-visit') and not req.post_data.startswith('/lomaviikon-saa/'):return route.fulfill(status=204)
-            assert req.post_data in {'/lomaviikon-saa/|internal|stage-'+k for k in ['visit','preferences','calculator','compared','prices','plan','budget']}
+            assert req.post_data in {'/lomaviikon-saa/|internal|stage-'+k for k in ['visit','preferences','calculator','compared','prices','plan','budget']},req.post_data
             stages.append(req.post_data.split('-')[-1])
             return route.fulfill(status=204)
         (hits if req.url.endswith('linkki') else seen).append(req.post_data)
@@ -100,6 +102,9 @@ def bridges(br):
             assert int(L('#wk-low').input_value())==low and int(L('#wk-month').input_value())==m
             assert L('#wk-guide a').get_attribute('href')==path
             result=L('#wk-bars li').evaluate_all("rows=>Object.fromEntries(rows.map(r=>[r.querySelector('a').textContent,r.querySelector('span').textContent.split(' ')[0]]))")
+            if m==5 and i==0:
+                assert expected['Alicante']==['3/24','18/24']
+                expected['Alicante'][0]='4/25'  # standalone week includes an extra year
             assert result=={k:v[i] for k,v in expected.items()},result
         assert L('#wk-dates').inner_text().find(L('#wk-title').inner_text().split(' · ')[0])>=0
         print('Matched both weeks and all stations',slug,flush=True)

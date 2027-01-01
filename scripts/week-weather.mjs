@@ -1,9 +1,10 @@
+import {mayEvidence} from "./may-evidence.mjs";
 import {springBreak} from "./spring-break.mjs";
 import {readFileSync} from "node:fs";
 import {staySearch} from "../public/assets/stay-search.mjs";
 import {hotelSearch} from "../public/assets/hotel-search.mjs";
 import {autumnSlots,guides,guideUrl} from "../public/assets/month-weeks.mjs";
-import {towns,score,stamp} from "../public/assets/week-math.mjs";
+import {towns} from "../public/assets/week-math.mjs";
 const flights={
   "malaga": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_week_agp&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Fmalaga-spain%2F",
   "alicante": "https://tp.media/r?campaign_id=111&marker=770258&p=4136&sub_id=eo_week_alc&trs=617588&u=https%3A%2F%2Fwww.kiwi.com%2Ffi%2Fcheap-flights%2Fhelsinki-finland%2Falicante-spain%2F",
@@ -14,16 +15,12 @@ const months="Tammikuu Helmikuu Maaliskuu Huhtikuu Toukokuu Kesäkuu Heinäkuu E
 const options=(a,b,value,suffix="")=>Array.from({length:b-a+1},(_,i)=>`<option value="${a+i}"${a+i===value?" selected":""}>${a+i}${suffix}</option>`).join("");
 const entries=Object.entries(towns);
 const ad=(url,label)=>`<a href="${url.replaceAll("&","&amp;")}" target="_blank" rel="sponsored">Mainoslinkki · ${label} ↗</a>`;
-const sample=(id,day)=>{
-  const s=score(obs[id],stamp(5,day),{length:7,need:4,low:25,high:60,rain:false});
-  return `<td><b>${Math.round(s.ratio*100)} %</b> <small>${s.hits}/${s.count} vuotta</small></td>`;
-};
 export function weekPage({photo,renderImage,renderHead,renderHeader,renderBreadcrumbs,renderFooter,canonicalOrigin}){
  const route="/lomaviikon-saa/";
  const title="Espanjan sää lomaviikolla – vertaa säätä ja matkan hintaa | Espanjaopas";
  const description="Milloin Espanjaan kannattaa matkustaa? Vertaa lomaviikkojen lämpöä, sadetta ja matkan hintaa. Katso myös hiihtolomaviikkojen 8–10 säätilastot.";
  const breadcrumb=[["Etusivu","/"],["Oppaat","/artikkelit/"],["Lomaviikon sää",route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
- const mapStyles='<link rel="stylesheet" href="/assets/week-weather.css"><script type="module" src="/assets/week-weather.mjs"></script>';
+ const mapStyles='<link rel="stylesheet" href="/assets/week-weather.css"><link rel="stylesheet" href="/assets/may-evidence.css"><script type="module" src="/assets/week-weather.mjs"></script>';
  return `${renderHead({photo,route,title,description,breadcrumb,mapStyles})}
 <body>
 ${renderHeader("/lomaviikon-saa/")}
@@ -32,7 +29,7 @@ ${renderBreadcrumbs("Lomaviikon sää",'<a href="/artikkelit/">Oppaat</a><span a
 <div class="editorial-hero page-hero"><header class="page-heading">
 <p class="eyebrow">Manner-Espanja · 2002–2026</p>
 <h1>Lomaviikon sää ja matkan hinta Espanjassa</h1>
-<p class="lede">Yltääkö lämpötila Alicantessa 25 asteeseen ainakin neljänä päivänä viikossa? Toukokuun alussa näin kävi 4 vuonna 25:stä ja kuun lopussa 18 vuonna 24:stä.</p>
+<p class="lede">Valitse lähtöpäivä ja katso, kuinka usein lomaviikolla on ollut toivomasi sää. Voit myös vertailla kahden matkan hintoja.</p>
 <nav class="week-jumps" aria-label="Lomaviikon vertailut"><a href="#lomasaavertailu">Katso oman viikon säätilastot ↓</a><a href="#kevat">Talvi ja kevät</a><a href="#viikon-hinta">Matkojen hinnat</a></nav></header>${renderImage(photo,{eager:true})}</div>
 <section id="lomasaavertailu">
 ${months.flatMap((_,i)=>(guides[i+1]?["","-alku","-loppu",...(autumnSlots[i+1]??[]).map(k=>"-"+k)]:[""]).map(suffix=>`<span class="wk-anchor" id="kuu-${i+1}${suffix}" aria-hidden="true"></span>`)).join("")}
@@ -104,10 +101,7 @@ ${["Lennot meno–paluu","Majoitus","Kyydit","Muut kulut"].map((name,j)=>`<label
 <noscript>Ota JavaScript käyttöön omien hintojen vertailua varten. Alla näet esimerkin toukokuun säästä.</noscript>
 <p><a href="/budjetti/#pakettimatka">Pakettimatka vai omatoimimatka?</a> · <a href="/artikkelit/hotelli-vai-loma-asunto-espanjassa/#laskuri">Vertaa hotellia ja loma-asuntoa</a></p>
 </section>
-<section id="toukokuu"><h2>Toukokuun alku vai loppu Espanjassa?</h2>
-<p>Kuinka usein viikon aikana oli vähintään neljä päivää, joina lämpötila nousi 25 asteeseen tai sen yli? Taulukon luvut eivät muutu yllä olevien valintojen mukana.</p>
-<table><thead><tr><th scope="col">Kohde</th><th scope="col">1.–7.5.</th><th scope="col">25.–31.5.</th></tr></thead><tbody>${entries.map(([id,name])=>`<tr><th scope="row">${name}</th>${sample(id,1)}${sample(id,25)}</tr>`).join("")}</tbody></table>
-<p>Murcia on sisämaassa. Jos haet rantalomaa, katso myös <a href="/meriveden-lampotila-espanjassa/">meriveden lämpötilat</a> ja <a href="/artikkelit/espanja-kesakuussa/">kesäkuun uimakelit</a>.</p></section>
+<section id="toukokuu"><h2>Toukokuun alku vai loppu Espanjassa?</h2>${mayEvidence(obs)}</section>
 <section id="wk-travel"><h2>Suunnittele matka</h2><p id="wk-dates" hidden></p><p>Hae hinnat samoille päiville ja koko seurueelle. Valintasi eivät siirry varauspalveluihin. Mainoslinkit avautuvat uuteen välilehteen. Voimme saada varauksesta palkkion.</p>
 <button type="button" id="wk-more" aria-controls="wk-cards" aria-expanded="false" hidden>Näytä kaikki kohteet</button>
 <div class="wk-trips" id="wk-cards">${entries.map(([id,name])=>{

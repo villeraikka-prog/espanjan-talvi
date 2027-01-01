@@ -39,13 +39,17 @@ if (header && navigation) {
 if (document.querySelector("main") && document.querySelector('link[rel="canonical"]')) import("/assets/trip.mjs");
 
 // Only send a canonical path, a partner and a fixed placement key. Never send form selections.
+const qualifiedOffers = new Set();
 function countPartner(event) {
   if (!event.isTrusted || event.defaultPrevented || (event.type === "auxclick" && event.button !== 1)) return;
   const link = event.target.closest?.('a[rel~="sponsored"], a[data-next]');
   const key = placementKey(link);
   if (key) {
     const first = !key.includes("|internal|") && firstStage("outbound");
-    sendCount("/mittaus/linkki",key,first ? {"X-Guide-Open":"1"} : {});
+    sendCount("/mittaus/linkki",key,first ? {
+      "X-Guide-Open":"1",
+      "X-Offer-Seen":qualifiedOffers.has(key) ? "1" : "0"
+    } : {});
   }
 }
 function placementKey(link) {
@@ -187,7 +191,7 @@ document.addEventListener("auxclick", countPartner);
 
 // Count each placement once per document after one continuous second in a visible tab.
 if ("IntersectionObserver" in window && !navigator.globalPrivacyControl && navigator.doNotTrack !== "1") {
-  const seen = new Set();
+  const seen = qualifiedOffers;
   const timers = new Map();
   const selector = 'a[rel~="sponsored"]';
   function cancel(link) {

@@ -1,3 +1,4 @@
+import {mayEvidence} from "./may-evidence.mjs";
 import {readFileSync} from "node:fs";
 import {guides,lastStart} from "../public/assets/month-weeks.mjs";
 import {score,stamp,towns} from "../public/assets/week-math.mjs";
@@ -33,6 +34,8 @@ function featured(m,low,last){
     <p>${tip}</p>${m===2||m===3?'<p><a href="/lomaviikon-saa/#hiihtoviikko-'+(m===2?8:9)+'">Vertaa vuoden 2027 hiihtolomaviikkoja 8–10</a></p>':""}`;
 }
 export function weekPreview(m){
+  if(m===5)return `<section class="mw-weeks may-layout" id="viikkosaa" aria-labelledby="mw-question">
+    <h2 id="mw-question">Toukokuun sää Espanjassa – alku vai loppu?</h2>${mayEvidence(obs,true)}</section>`;
   const [title,note,cta]=notes[m],low=guides[m][2],last=lastStart(m);
   const cell=(id,d)=>{
     const s=score(obs[id],stamp(m,d),{length:7,need:4,low,high:60,rain:false});

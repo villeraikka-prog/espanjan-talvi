@@ -1,0 +1,22 @@
+.may-evidence {max-width:48rem;margin-inline:auto}
+main .may-evidence table {display:table;table-layout:fixed;width:100%;min-width:0;margin:1.2rem 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+main .may-evidence caption {text-align:left;font-size:.95rem;line-height:1.45;padding-bottom:.7rem;font-weight:650}
+main .may-evidence :is(th,td) {width:auto;padding:.75rem .45rem;text-align:left;font-size:clamp(.85rem,3.8vw,1rem);color:#163d45;border-bottom:1px solid #d5e4df;background:transparent;white-space:nowrap}
+main .may-evidence th:first-child {width:36%}
+main .may-evidence td span {display:block;height:.5rem;border-radius:1rem;margin:.32rem 0 0;max-width:none;background:linear-gradient(to right,#17766e var(--share),#dceae6 var(--share))}
+main .may-evidence td:last-child span {background:linear-gradient(to right,#ba531f var(--share),#fae6d7 var(--share))}
+main .may-evidence nav {display:flex;flex-wrap:wrap;gap:.45rem}
+main .may-evidence nav a {display:grid;place-items:center;min-height:46px;flex:1 0 4.5rem;white-space:nowrap;padding:.4rem .1rem;border-radius:.75rem;background:#105d5b;color:white;font-size:.96rem;text-decoration:none;font-weight:650}
+main .may-evidence nav a:is(:hover,:focus-visible) {background:#123d45;text-decoration:underline}
+main .may-evidence summary {min-height:44px;cursor:pointer;padding-block:.65rem}
+@media(max-width:400px){main .may-evidence :is(th,td){padding-inline:.2rem}}
+
+main .may-layout .may-evidence details {padding:0;border:0;margin:1rem 0}
+main .may-layout .may-evidence h3 {margin:.8rem 0}
+@media(min-width:900px){
+  main .mw-weeks.may-layout {display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:auto;gap:0 2rem;align-items:start}
+  main .may-layout .may-evidence {display:contents}
+  main .may-layout .may-evidence table {grid-column:2;grid-row:1/8;margin:0}
+  main .may-layout .may-evidence :is(th,td) {padding-block:1.15rem}
+  main .may-layout .may-evidence details {grid-column:1;grid-row:auto}
+}
