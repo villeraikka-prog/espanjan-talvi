@@ -407,6 +407,9 @@ export default {
   "/artikkelit/espanja-marraskuussa/": [
     "Expedia",
     "Interhome"
+  ],
+  "/espanjan-halvimmat-lomakohteet/": [
+    "Expedia"
   ]
 };
 export const events = {
@@ -1135,6 +1138,20 @@ export const events = {
   "/artikkelit/espanja-marraskuussa/|Interhome|eo-syksy-11-malaga": ["loma-asunto","Málaga"],
   "/artikkelit/espanja-marraskuussa/|Expedia|eo-syksy-11-alicante": ["hotelli","Alicante"],
   "/artikkelit/espanja-marraskuussa/|Interhome|eo-syksy-11-alicante": ["loma-asunto","Alicante"],
+  "/espanjan-halvimmat-lomakohteet/|internal|stage-preferences": ["vaihe","Hintavertailun valinta"],
+  "/espanjan-halvimmat-lomakohteet/|internal|stage-calculator": ["vaihe","Omat hinnat"],
+  "/espanjan-halvimmat-lomakohteet/|Expedia|eo-hinta-alicante": ["hotelli","Kumpi matka tulee halvemmaksi?"],
+  "/espanjan-halvimmat-lomakohteet/|Expedia|eo-hinta-benidorm": ["hotelli","Kumpi matka tulee halvemmaksi?"],
+  "/espanjan-halvimmat-lomakohteet/|Expedia|eo-hinta-denia": ["hotelli","Kumpi matka tulee halvemmaksi?"],
+  "/espanjan-halvimmat-lomakohteet/|Expedia|eo-hinta-torrevieja": ["hotelli","Kumpi matka tulee halvemmaksi?"],
+  "/espanjan-halvimmat-lomakohteet/|Expedia|eo-hinta-almeria": ["hotelli","Kumpi matka tulee halvemmaksi?"],
+  "/espanjan-halvimmat-lomakohteet/|Expedia|eo-hinta-roquetas-de-mar": ["hotelli","Kumpi matka tulee halvemmaksi?"],
+  "/espanjan-halvimmat-lomakohteet/|Expedia|eo-hinta-cadiz": ["hotelli","Kumpi matka tulee halvemmaksi?"],
+  "/espanjan-halvimmat-lomakohteet/|Expedia|eo-hinta-fuengirola": ["hotelli","Kumpi matka tulee halvemmaksi?"],
+  "/espanjan-halvimmat-lomakohteet/|Expedia|eo-hinta-malaga": ["hotelli","Kumpi matka tulee halvemmaksi?"],
+  "/espanjan-halvimmat-lomakohteet/|Expedia|eo-hinta-cartagena": ["hotelli","Kumpi matka tulee halvemmaksi?"],
+  "/espanjan-halvimmat-lomakohteet/|Expedia|eo-hinta-murcia": ["hotelli","Kumpi matka tulee halvemmaksi?"],
+  "/espanjan-halvimmat-lomakohteet/|Expedia|eo-hinta-valencia": ["hotelli","Kumpi matka tulee halvemmaksi?"],
   "/budjetti/|internal|stage-visit": ["vaihe","Sivu näkyvissä"],
   "/|internal|stage-visit": ["vaihe","Sivu näkyvissä"],
   "/kohteet/|internal|stage-visit": ["vaihe","Sivu näkyvissä"],
@@ -1203,5 +1220,6 @@ export const events = {
   "/artikkelit/benidorm-vai-torrevieja/|internal|stage-visit": ["vaihe","Sivu näkyvissä"],
   "/artikkelit/malaga-vai-fuengirola/|internal|stage-visit": ["vaihe","Sivu näkyvissä"],
   "/artikkelit/espanja-lokakuussa/|internal|stage-visit": ["vaihe","Sivu näkyvissä"],
-  "/artikkelit/espanja-marraskuussa/|internal|stage-visit": ["vaihe","Sivu näkyvissä"]
+  "/artikkelit/espanja-marraskuussa/|internal|stage-visit": ["vaihe","Sivu näkyvissä"],
+  "/espanjan-halvimmat-lomakohteet/|internal|stage-visit": ["vaihe","Sivu näkyvissä"]
 };

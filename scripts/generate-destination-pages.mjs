@@ -375,7 +375,7 @@ function renderDirectory(groups) {
           <p class="eyebrow">${publishedCount} kohdetta Manner-Espanjassa</p>
           <h1>Espanjan lomakohteet kartalla</h1>
           <p class="lede">Rantaviikko Alicantessa vai kaupunkiloma Málagassa? Valitse kartalta rannikko tai vertaa kahta kohdetta omalle matkakuukaudellesi.</p>
-          <nav class="directory-quick-links" aria-label="Lomakohteiden haku ja vertailu"><a href="#kohdepari">Vertaa kahta</a><a href="#kohdelista">Hae nimellä</a><a href="#rannikot">Rannikot</a><a href="#lomatoiveet">Lomatyypit</a></nav>
+          <nav class="directory-quick-links" aria-label="Lomakohteiden haku ja vertailu"><a href="#kohdepari">Vertaa kahta</a><a href="#kohdelista">Hae nimellä</a><a href="#rannikot">Rannikot</a><a href="#lomatoiveet">Lomatyypit</a><a href="/espanjan-halvimmat-lomakohteet/">Halvimmat hotelliyöt</a></nav>
         </div>
         ${renderImage(cover,{className:"directory-cover",eager:false})}
       </header>
