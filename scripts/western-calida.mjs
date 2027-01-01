@@ -1,10 +1,10 @@
 import { westViews } from "./costa-calida-map.mjs";
 
 const aguilas = {
-  title: "Águilas, Espanja – rannat, kävelyreitit ja majoitus | Espanjaopas",
-  description: "Águilasin keskustorilta on noin 400 metriä La Colonian rantakadulle. Vertaa kahden lahden rantoja kartalla ja katso, miten pääset bussilla Calabardinaan.",
-  introduction: "Águilasin vanhakaupunki jää kahden lahden väliin. Plaza de Españalta on noin 400 metriä La Colonian rantakadulle. Jos tulet bussilla, Las Delicias on lähempänä asemaa.",
-  heading: "Kummalle puolelle Águilasia lähtisit?",
+  title: "Águilas, Espanja – rannat kartalla ja San Juanin linna | Espanjaopas",
+  description: "Mitä Águilasissa kannattaa nähdä? Suunnittele kävely San Juanin linnalle, vertaa La Coloniaa ja Las Deliciasia kartalla ja valitse majoitus läheltä rantaa.",
+  introduction: "Águilas on kahden lahden rantakaupunki Espanjan kaakkoisrannikolla. Keskustan Plaza de Españalta on noin 400 metriä La Colonian rantakadulle. Jos tulet bussilla ja haluat heti uimaan, Las Delicias on lähempänä asemaa.",
+  heading: "Águilasin rannat kartalla – La Colonia vai Las Delicias?",
   beaches: [
     ["poniente","Poniente","Pitkä rantakävely","Jatka La Coloniasta länteen Paseo de la Constituciónille. Takaisin keskusaukiolle on samaa reittiä noin 1,3 km."],
     ["la-colonia","La Colonia","Uimaan keskustasta","Valitse tämä ranta, jos haluat ehtiä uinnin jälkeen Plaza de Españalle lounaalle. Kaupunkikorttelit erottavat aukion rannasta."],
@@ -15,11 +15,11 @@ const aguilas = {
     ["La Colonian kautta Ponienteen", [418.5,866.2], ["37.404495,-1.582492","37.403353,-1.585122","37.400542,-1.593971"],
       "Lähde aukiolta kohti La Coloniaa. Ensimmäiset 400 metriä riittävät, jos haluat vain rannalle. Käänny rantakadulla oikealle ja jatka lahden kaarta pitkin Paseo de la Constituciónille."],
     ["Paseo de Parraa pitkin Las Deliciasiin", [563.5,967.9], ["37.404495,-1.582492","37.406412,-1.577547","37.40754,-1.567461"],
-      "Suuntaa aukiolta itään Paseo de Parralle. Jatka venesataman ohi Las Deliciasin rantaan. Jos haluat nähdä myös El Hornillon vanhan malmilaiturin, varaa siihen erikseen aikaa. Rantakatu ei jatku suoraan seuraavaan poukamaan."],
+      "Suuntaa aukiolta itään Paseo de Parralle. Jatka venesataman ohi Las Deliciasin rantaan. Jos jatkat El Hornillon poukamaan, huomaa, että rantakatu katkeaa ennen seuraavaa rantaa."],
   ],
   trip: "Retki Calabardinaan ilman autoa",
   outing: `<p>Jos Las Delicias ja La Colonia ovat jo tuttuja, vaihda maisemaa Calabardinan kylään. Etsi Águilas Movilidadin linjan L aikataulusta ensin paluu Calabardinasta Águilasiin. Tarkista sitten lähtö <a href="#MAP-paseo-de-parra-pysakki">Paseo de Parran pysäkiltä</a> Calabardinan suuntaan.</p>
-    <p>Jos paluuvuoro ei sovi, jää kaupunkiin ja tutustu <a href="#MAP-el-hornillo">El Hornillon poukamaan</a>. Tarkista erikseen, milloin vanhan malmilaiturin kohteisiin pääsee tutustumaan.</p>`,
+    <p>Jos paluuvuoro ei sovi, jää kaupunkiin ja tutustu <a href="#MAP-el-hornillo">El Hornillon poukamaan</a>. Katso ennen lähtöä <a href="#aguilas-paivassa">malmilaiturin vierailurajoitukset</a>.</p>`,
   sources: [["https://www.aguilasmovilidad.com/horarios-y-rutas/","Linjan L aikataulut"],["https://www.turismoregiondemurcia.es/es/playas/aguilas/","Águilasin rannat"],["https://www.turismoregiondemurcia.es/es/ruta_conocer_aguilas/","El Hornillon opastettu kierros"]],
 };
 
@@ -82,7 +82,18 @@ function guide(id,data) {
           <a href="${map}-${key}">${name} ja pysäkit kartalla →</a>
         </article>`).join("")}</div>
       </div>
-      <h2 id="kavelyt">Kaksi kävelyreittiä rannalle</h2>
+      ${id==="aguilas"?`<h2 id="aguilas-paivassa">Águilas päivässä – linnalta rannalle</h2>
+      <div class="calida-picks">
+        <article><span>Aamulla · San Juanin linna</span><h3>Nouse kahden lahden ylle</h3>
+        <p>Lähde Plaza Robles Vivesin laidalta Calle Murilloa ylämäkeen. Portaita ja luiskia pitkin nousuun kuluu noin 20 minuuttia. Viimeiset kävijät pääsevät sisään puoli tuntia ennen sulkemista.</p>
+        <p>Linna on yleensä maanantaisin kiinni. Jos haluat välttää portaat, aloita suoraan <a href="#ranta-la-colonia">La Coloniasta</a>.</p>
+        <a href="https://www.turismoregiondemurcia.es/es/monumento/castillo-de-san-juan-de-las-aguilas-165/">Tarkista linnan aukioloajat ↗</a></article>
+        <article><span>Iltapäivällä · Valitse ranta</span><h3>La Colonia vai Las Delicias?</h3>
+        <p>Jos syöt lounasta Plaza de Españalla, kävele aukiolta La Coloniaan ja jatka rantakatua Ponienteen. Jos palaat bussilla, suuntaa sen sijaan sataman ohi <a href="#ranta-las-delicias">Las Deliciasiin</a>.</p>
+        <p>El Hornillon vanha malmilaituri on matkailutoimiston mukaan suljettu kunnostustöiden ajaksi. Tarkistettu 2.1.2027.</p>
+        <a href="https://www.turismoregiondemurcia.es/es/monumento/embarcadero-del-hornillo-y-su-entorno-164/">Tarkista malmilaiturin tilanne ↗</a></article>
+      </div>
+      `:""}<h2 id="kavelyt">Kaksi kävelyreittiä rannalle</h2>
       <p><strong>Lähtöpaikka</strong> · <a href="${map}-${id==="aguilas"?"plaza-de-espana":"linja-autoasema"}">${data.start}</a>. Matkat ovat yhteen suuntaan ilman taukoja.</p>
       <div class="west-walks">${data.walks.map(walk).join("")}</div>
       <p class="small-note">Matkat on laskettu <a href="https://routing.openstreetmap.de/">OSRM:n kävelyreiteistä</a> (<a href="https://www.openstreetmap.org/copyright">© OpenStreetMapin tekijät</a>) ja ajat 4 km/h kävelyvauhdilla. Google Maps voi ehdottaa eri reittiä.</p>

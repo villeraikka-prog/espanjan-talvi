@@ -41,13 +41,15 @@ def context(br,js=True):
 
 manga,los,pinatar,pair=["/kohteet/la-manga-del-mar-menor/","/kohteet/los-alcazares/","/kohteet/san-pedro-del-pinatar/","/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/"]
 
+aguilas="/kohteet/aguilas/"
+
 def layout(p):
     for w in [320,360,390,430,768,1024,1440]:
         p.set_viewport_size(dict(width=w,height=880))
         bad=p.evaluate("""()=>{
           const bad=[];
           if(document.documentElement.scrollWidth>innerWidth)bad.push('page');
-          for(const map of document.querySelectorAll('.mm-map,.lm-map,.lagoon-guide figure>div,.pinatar-map')){
+          for(const map of document.querySelectorAll('.mm-map,.lm-map,.west-map,.lagoon-guide figure>div,.pinatar-map')){
             const boxes=[];
             const r=map.getBoundingClientRect();
             for(const a of map.querySelectorAll('a')){
@@ -58,7 +60,7 @@ def layout(p):
               boxes.push(b)
             }
           }
-          for(const e of document.querySelectorAll('.mm-card,.mm-route,.lm-check,.lm-check select,.mm select,[rel~=sponsored]')){
+          for(const e of document.querySelectorAll('.calida-picks,.calida-picks>*,.mm-card,.mm-route,.lm-check,.lm-check select,.mm select,[rel~=sponsored]')){
             if(e.clientWidth&&e.scrollWidth>e.clientWidth+1)bad.push([e.className,e.textContent.slice(0,40)])
           }
           return bad
@@ -131,6 +133,9 @@ def chooser(p):
 
 def run(br):
     c,p=context(br,False)
+    for path in [manga,aguilas]:
+        p.goto(base+path)
+        assert p.locator('.calida-picks > :visible').count()==(3 if path==manga else 2)
     for path in [los,pinatar]:
         p.goto(base+path)
         assert p.locator('.walk-options').is_hidden()
@@ -176,6 +181,38 @@ def run(br):
     L('#ranta-maestre').wait_for()
     tap('#ranta-maestre .mm-next a:last-child')
     L('#lm-puerto-tomas-maestre').wait_for()
+    for path,selector in [(aguilas,'.west-map'),(manga,'.lm-map')]:
+        p.goto(base+path)
+        L('.trip-tools').wait_for(state="attached")
+        layout(p)
+        for width in [320,1366]:
+            p.set_viewport_size(dict(width=width,height=890))
+            if '--snap' in sys.argv:
+                L('.calida-picks').screenshot(path=f'../../outputs/shore-{width}-{path.split("/")[2]}.png')
+            for link in L(selector+' a,nav.calida-picks a').all():
+                target=link.get_attribute('href')
+                link.tap()
+                assert p.url.endswith(target) and L(target).is_visible(), (p.url,target)
+        p.set_viewport_size(dict(width=390,height=844))
+        if path==aguilas:
+            tap('.profile-actions a[href="#aguilas-paivassa"]')
+            assert p.url.endswith('#aguilas-paivassa')
+            assert L('.calida-picks article>a').count()==2
+            p.evaluate("""window.addEventListener('click',e=>{if(e.target.closest('[rel~=sponsored]'))e.preventDefault()})""")
+            ads=L('[rel~=sponsored]')
+            assert ads.count()==2
+            hits.clear()
+            for a in ads.all():
+                a.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+                p.wait_for_timeout(1750)
+                a.tap()
+            p.wait_for_timeout(400)
+            paid=[h for h in hits if '|internal|' not in h]
+            assert (not hits and not seen if live else len(set(paid))==2 and set(paid)<=set(seen)),(hits,seen)
+        else:
+            tap('.profile-actions a[href="#la-manga-kartta"]')
+            assert p.url.endswith('#la-manga-kartta')
+        print('PASS',path,flush=True)
     for i,slug in enumerate([manga,los,pinatar,pair]):
         p.goto(base+slug)
         L('.trip-tools').wait_for(state="attached")
@@ -258,7 +295,7 @@ def run(br):
         assert L(".shore article:visible").get_attribute("data-shore")==key
     assert not errors,errors
     c.close()
-    print("PASS: 4 pages, 7 widths, map taps, 5 walks, pace, 16 beach choices, deep links, 12 partner placements, no JS")
+    print("PASS: 5 pages, 7 widths, map taps, 5 walks, pace, 16 beach choices, deep links, 14 partner placements, no JS")
 
 with sync_playwright() as pw:
     print("Testing", "live" if live else "local", "WebKit" if webkit else "Chromium" if "--chrome" in sys.argv else "Firefox",flush=True)

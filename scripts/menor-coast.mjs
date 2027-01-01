@@ -64,7 +64,12 @@ function panel(p){
 }
 export const lagoonMap = `<section class="mm" id="mar-menor-kartta" aria-labelledby="mm-title">
   <h2 id="mm-title">Mar Menor kartalla</h2>
-  <p>La Manga on laguunin itälaidalla, Los Alcázares lännessä ja Lo Pagán pohjoisessa. Valitse kartalta paikka ja katso, kuinka kauan kävelet rannalle.</p>
+  <p>La Manga on laguunin itälaidalla, Los Alcázares lännessä ja Lo Pagán pohjoisessa. Jos tiedät hotellisi kilometrikohdan Gran Víalla, valitse alta lähin alue. Valitse kartalta paikannimi, niin näet kävelymatkan rannalle.</p>
+  <nav class="calida-picks" aria-label="La Mangan kartta etelästä pohjoiseen">
+    <a href="#lm-entremares"><span>Km 0–1 · Etelä</span>Entremares<small>Lähellä Cabo de Palosia</small></a>
+    <a href="#lm-plaza-bohemia"><span>Km 2,5–4 · Kaksi rantaa</span>Plaza Bohemia<small>Galúa ja Cala del Pino</small></a>
+    <a href="#lm-puerto-tomas-maestre"><span>Km 12,2–12,8 · Mistral</span>Tomás Maestre<small>Satama rannan pohjoispuolella</small></a>
+  </nav>
   <div class="mm-grid">
     <figure>
       <nav class="mm-map" aria-label="Mar Menorin viisi lähtöpaikkaa">

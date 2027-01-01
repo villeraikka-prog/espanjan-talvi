@@ -45,7 +45,7 @@ const adviceByCity = new Map([
     "Haku kattaa koko Veran. Valitsemasi alue ei siirry hakuun.",
   ]],
   ["aguilas", [
-    "Jos vietät aamun La Colonian rannalla ja illan Plaza de Españalla, katso hotellilta kävelymatka molempiin. Sataman toisella puolella olet jo Levanten rannalla.",
+    "Rajaa hotellihaku Plaza de Españan ja La Colonian välisiin kortteleihin, jos haluat kävellä sekä illalliselle että rannalle. Aikaiselle bussille lähtiessäsi vertaa myös Las Deliciasin puolta.",
   ]],
   ["almerimar", [
     "Katso, mihin satama-altaaseen huoneesta on näkymä ja mille kadulle hotellin ovi avautuu.",
@@ -54,7 +54,7 @@ const adviceByCity = new Map([
     "Jos käyt usein Punta Umbríassa, vertaa hotellien sijaintia rannikkobussin lähtöpaikkaan.",
   ]],
   ["la-manga-del-mar-menor", [
-    "Jos haluat käydä saman päivän aikana molemmilla rannoilla, tarkista hotellin kohdalta, mistä pääset Gran Vían yli ja rantaan asti.",
+    "Aloita hotellihaku Plaza Bohemian ympäristöstä, jos haluat kävellä molemmille rannoille. Tarkista myös, missä pääset Gran Vían yli. Sataman lähellä vertaa kävelymatkaa Playa Mistralille.",
   ]],
   ["puerto-de-mazarron", [
     "Jos saavut myöhään, sovi avainten nouto ja anna kuljettajalle hotellin katuosoite sataman nimen sijaan.",

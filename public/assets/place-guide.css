@@ -235,3 +235,21 @@ body .lagoon-guide{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,
 @media(max-width:540px) {
   .ct-day .area-switch { display:grid; grid-template-columns:1fr 1fr }
 }
+.west-map-aguilas a{min-width:44px;min-height:44px}
+.calida-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.25rem 0}
+nav.calida-picks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.calida-picks>article,.calida-picks>a{background:#edf6f3;border:1px solid #c5ddd7;border-radius:16px;padding:clamp(.95rem,2vw,1.4rem);display:flex;flex-direction:column;align-items:flex-start;color:#123e40}
+.calida-picks>a{font-weight:750;font-size:1.12rem;text-decoration:none}
+.calida-picks>a:hover,.calida-picks>a:focus-visible{border-color:#11635a;background:#def1eb}
+.calida-picks>a:after{content:"→";align-self:flex-end;margin-top:auto}
+.calida-picks span{color:#176156;font-size:.88rem;font-weight:700;line-height:1.4;margin-bottom:.35rem}
+.calida-picks small{font-size:.94rem;font-weight:400;line-height:1.4}
+.west .calida-picks h3{margin:.25rem 0;font:500 1.5rem/1.2 Georgia,serif;text-wrap:balance}
+.calida-picks>article>a{margin-top:auto;min-height:44px;display:inline-flex;align-items:center}
+.calida-picks>article p{margin:.5rem 0}
+#aguilas-paivassa,.lm-locations article[id]{scroll-margin-top:7rem}
+.lm-locations article:target{outline:2px solid #13746b;outline-offset:3px}
+@media(max-width:740px){.calida-picks,nav.calida-picks{grid-template-columns:1fr;gap:.65rem}
+.calida-picks>a{position:relative;padding:.7rem 2.15rem .7rem .9rem}
+.calida-picks>a:after{position:absolute;right:.8rem;top:calc(50% - .8rem)}
+.calida-picks span{margin-bottom:0}}
