@@ -474,3 +474,79 @@ for (const index of document.querySelectorAll(".guide-index")) {
     window.addEventListener("hashchange",()=>reveal(document.getElementById(location.hash.slice(1))));
   }
 }
+
+// Preserve each calculator's own pricing rules. Navigate using its validation state.
+for (const [scopeId, resultSelector, firstId, shortcut, label] of [
+  ["loma-app","#loma-numbers","loma-flight",".loma-skip","Muokkaa lomabudjettia"],
+  ["air-form","#air-results","air-ticket",".result-hop","Muokkaa matkan hintoja"],
+  ["autottomuustesti","#wk-output","wk-airport","#wk-quick","Muokkaa viikon kuluja"],
+  ["wk-compare","#wk-verdict","wk-a-0",null,"Muokkaa matkojen hintoja"],
+  ["end-app",".end-status","end-stay0",null,"Muokkaa tarjouksia"],
+  ["town-bill",".town-verdict",null,null,"Muokkaa matkakuluja"]
+]) {
+  const scope=document.getElementById(scopeId);
+  const result=scope?.querySelector(resultSelector);
+  if(!result)continue;
+  const jump=shortcut && scope.querySelector(shortcut);
+  const edit=document.createElement("button");
+  edit.type="button";
+  edit.className="tool-edit";
+  scope.classList.add("travel-tool");
+  const anchor=scopeId==="loma-app"?document.getElementById("loma-notice"):result;
+  if(scopeId==="loma-app")anchor.parentElement.after(edit);
+  else anchor.after(edit);
+  let last;
+  const fields=[...scope.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select')];
+  // An invalid quote can be inside a closed disclosure. Reopen it on request.
+  const usable=f=>f&&!f.disabled&&!f.closest("[hidden]")&&
+    (f.closest("details:not([open])")||f.getClientRects().length);
+  function missing(f){
+    if(f.value.trim())return false;
+    if(scopeId==="end-app")return true;
+    if(scopeId==="wk-compare")return /^wk-[ab]-[01]$/.test(f.id);
+    return false;
+  }
+  function destination(){
+    const invalid=fields.find(f=>f.getAttribute("aria-invalid")==="true" && usable(f));
+    const blank=fields.find(f=>missing(f)&&usable(f));
+    const first=document.getElementById(firstId);
+    return {invalid,blank,field:invalid||blank||(usable(last)?last:usable(first)?first:fields.find(usable))};
+  }
+  function refresh(){
+    const {invalid,blank}=destination();
+    const text=invalid?"Korjaa virheellinen kenttä":blank?"Täytä seuraava kenttä":label;
+    if(edit.textContent!==text)edit.textContent=text;
+    edit.classList.toggle("tool-fix",!!invalid);
+  }
+  function go(field){
+    if(!field)return;
+    for(let node=field.parentElement;node&&node!==scope;node=node.parentElement){
+      if(node.tagName==="DETAILS")node.open=true;
+    }
+    field.focus({preventScroll:true});
+    field.scrollIntoView({block:"center",behavior:"instant"});
+  }
+  edit.addEventListener("click",()=>go(destination().field));
+  scope.addEventListener("input",e=>{
+    if(fields.includes(e.target))last=e.target;
+  });
+  const updates=new MutationObserver(refresh);
+  updates.observe(result,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+  updates.observe(scope,{subtree:true,attributes:true,attributeFilter:["aria-invalid","hidden"]});
+  refresh();
+  if(jump){
+    jump.addEventListener("click",e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      const {invalid}=destination();
+      if(invalid){e.preventDefault();go(invalid);}
+    });
+    const panel=scopeId==="loma-app"?document.getElementById("lomatulos"):
+      scopeId==="air-form"?document.getElementById("air-summary"):result;
+    // Stop repeating the total when the result panel itself is in view.
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(([entry])=>{
+        jump.classList.toggle("tool-at-result",entry.isIntersecting);
+      },{rootMargin:"0px 0px -35% 0px"}).observe(panel);
+    }
+  }
+}

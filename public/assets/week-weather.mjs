@@ -30,7 +30,12 @@ function render(data){
   $("dates").hidden=!!error;
 
   $("compare").hidden=!!error;
-  if(error){$("dates").textContent="";chosen.clear();showCards(true);}
+  if(error){
+    $("dates").textContent="";
+    chosen.clear();
+    showCards(true);
+    for(const card of cards)card.querySelector(".week-offer-context")?.remove();
+  }
   if(error){
     $("status").textContent="";
     return;
@@ -53,6 +58,26 @@ function render(data){
   $("status").textContent=$("title").textContent+". "+rows.map(s=>towns[s.id]+" "+percent(s)).join(", ")+".";
 }
 let shift=7, demo=false, current;
+// Prices are local to the selected city and dates, even for two trips to the same city.
+const quotedFor=new Map();
+const tripKey=t=>[t.id,t.time,value("length")].join("/");
+const review=document.createElement("button");
+review.type="button";
+review.id="wk-review";
+review.textContent="Hinnat sopivat uusiin valintoihin";
+review.hidden=true;
+$("verdict").after(review);
+review.onclick=()=>{
+  for(const t of current.trips){
+    for(let i=0;i<4;i++){
+      const field=$(t.key+"-"+i);
+      if(field.value.trim())quotedFor.set(field,tripKey(t));
+    }
+  }
+  prices();
+  $("verdict").tabIndex=-1;
+  $("verdict").focus();
+};
 function second(time){
   const date=new Date(time+shift*86400000);
   $("b-month").value=date.getUTCMonth()+1;
@@ -109,6 +134,13 @@ function compare(data,time,prefs,ids){
 function prices(){
   const {trips,result}=current;
   let invalid=false;
+  const outdated=new Set();
+  for(const t of trips){
+    for(let i=0;i<4;i++){
+      const field=$(t.key+"-"+i);
+      if(field.value.trim() && quotedFor.has(field) && quotedFor.get(field)!==tripKey(t))outdated.add(t.key);
+    }
+  }
   const totals=trips.map(({key})=>{
     const costs=[0,1,2,3].map(j=>{
       const f=$(key+"-"+j);
@@ -118,11 +150,38 @@ function prices(){
       return n;
     });
     const sum=costs.every(Number.isInteger)?costs.reduce((x,y)=>x+y):null;
-    $(key+"-total").textContent=sum===null?"Yhteensä –":"Yhteensä "+euros(sum);
+    $(key+"-total").textContent=outdated.has(key)?"Tarkista aiemmat hinnat":sum===null?"Yhteensä –":"Yhteensä "+euros(sum);
     return sum;
   });
+  // Show both sets of dates if the traveller compares two weeks in the same city.
+  for(const card of cards){
+    let context=card.querySelector(".week-offer-context");
+    const relevant=trips.filter(t=>card.id==="viikko-"+t.id);
+    if(!relevant.length){context?.remove();continue;}
+    if(!context){
+      context=document.createElement("div");
+      context.className="week-offer-context";
+      card.querySelector("h3").after(context);
+    }
+    context.replaceChildren();
+    for(const t of relevant){
+      const link=document.createElement("a");
+      const stay=$(t.key+"-1");
+      const price=stay.value.trim()?amount(stay.value):null;
+      link.href="#"+stay.id;
+      const title=t.key==="a"?"Matka 1":"Matka 2";
+      link.textContent=title+" · "+t.label+" · "+(outdated.has(t.key)?"Tarkista majoitushinta":price===null?"Lisää majoituksen hinta":(demo?"Esimerkkimajoitus ":"Majoitus ")+euros(price)+" · Muokkaa")+" ↑";
+      context.append(link);
+    }
+  }
   const out=$("verdict");
-  out.dataset.complete=String(!totals.includes(null)&&!demo);
+  review.hidden=!outdated.size||invalid;
+  out.dataset.complete=String(!totals.includes(null)&&!demo&&!outdated.size);
+  if(!review.hidden){
+    const who=outdated.size===2?"Molemmat matkat":outdated.has("a")?"Ensimmäinen matka":"Toinen matka";
+    out.textContent=who+" · Kohde tai matkapäivät muuttuivat. Päivitä aiemmat hinnat tai vahvista, että ne ovat edelleen voimassa.";
+    return;
+  }
   const note=demo?"Mukana on esimerkkihintoja. ":"";
   if(totals.includes(null)){
     out.textContent=note+(invalid?"Tarkista hinnat. Käytä 0–99 999,99 € ja enintään kahta desimaalia.":"Anna molempien matkojen lento- ja majoitushinnat.");
@@ -167,10 +226,16 @@ async function boot(){
     if(e.target===$("b-month")||e.target===$("b-day"))shift=null;
     render(data);
   });
-  $("compare").addEventListener("input",e=>{if(e.target.tagName==="INPUT")prices()});
+  $("compare").addEventListener("input",e=>{
+    if(e.target.tagName!=="INPUT")return;
+    const t=current.trips.find(t=>e.target.id.startsWith("wk-"+t.key+"-"));
+    if(t)quotedFor.set(e.target,tripKey(t));
+    prices();
+  });
   const fields=[...$("compare").querySelectorAll("input")];
   for(const key of ["example","reset"])$(key).onclick=()=>{
     if(fields.some(f=>f.value.trim())&&!confirm("Korvataanko molempien matkojen hinnat?"))return;
+    quotedFor.clear();
     demo=key==="example";
     fields.forEach((f,i)=>f.value=demo?[380,490,60,120,460,560,60,120][i]:"");
     prices();
@@ -180,6 +245,7 @@ async function boot(){
     if(!button)return;
     if(fields.some(f=>f.value.trim())&&!confirm("Tyhjennetäänkö aiemmat hinnat uutta vertailua varten?"))return;
     fields.forEach(f=>f.value="");
+    quotedFor.clear();
     demo=false;
     const date=new Date(Number(button.dataset.date));
     const city=button.dataset.pickTrip;

@@ -25,6 +25,7 @@ function calculate() {
   const trip=el("trip").value;
   const separate=trip==="different";
   el("return").hidden=!separate;
+  if(!separate)for(const id of backInputs)el(id).removeAttribute("aria-invalid");
   el("direction").textContent=trip==="one"?"Yksi suunta":separate?"Meno ja paluu":"Meno ja paluu · sama hinta";
   el("people").dispatchEvent(new Event("party-sync"));
   el("name").textContent=destination+" · "+people+(people===1?" matkustaja":" matkustajaa");

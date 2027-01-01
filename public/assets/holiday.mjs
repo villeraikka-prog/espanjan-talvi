@@ -68,7 +68,7 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
     roomSearch.href=name?"#loma-majoitushaku":"#loma-city";
     roomSearch.textContent=name?name+" · Katso majoitusvaihtoehdot ↓":"Valitse lomakohde majoitushakua varten ↑";
     el("offer-title").textContent=name?name+" · Tarkista matkan hinnat":"Tarkista hinnat omille päivillesi";
-    el("offer-hint").textContent=name?"Haut avautuvat uuteen välilehteen. Valitse omat päivät ja matkustajat ja syötä loppuhinnat laskuriin. Mainoslinkkien kautta tehdyistä varauksista voimme saada palkkion.":"Valitse ensin lomakohde laskurista.";
+    el("offer-hint").textContent=name?"Valitse palvelussa päivät ja matkustajat. Syötä lopullinen hinta laskuriin. Mainoslinkit avautuvat uuteen välilehteen. Voimme saada varauksesta palkkion.":"Valitse ensin lomakohde laskurista.";
     el("searches").hidden=!name;
     for(const a of searches.querySelectorAll("a[data-place]")){
       const key=a.dataset.place;
@@ -180,7 +180,8 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
     const limit=optional(el("limit"));
     const partial=inputs.some(f=>!f.value.trim()&&f!==el("paid"));
     const costs=Object.fromEntries(Object.entries(raw).map(([k,v])=>[k,v??0]));
-    el("numbers").hidden=!!message;
+    const started=inputs.some(f=>f!==el("paid")&&f.value.trim());
+    el("numbers").hidden=!!message||!started;
     if(!message){
       const result=holiday(days,adults,children,costs);
       other=result.total-costs.stay;
@@ -204,7 +205,10 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
     // Keep the search anchored to the same party and stay as the quote.
     const reference=el("quote-reference");
     reference.hidden=!valid||!city.value||Number(nights)<1;
-    el("get-stay").hidden=!city.value || (!invalidNights && Number(nights)===0);
+    const dayTrip=!invalidNights&&Number(nights)===0;
+    el("get-stay").hidden=!city.value||dayTrip;
+    el("majoitushaku").hidden=dayTrip;
+    document.getElementById("room-search").hidden=dayTrip;
     if(!reference.hidden){
       const n=Number(nights),party=adults+children;
       const stay=raw.stay;
@@ -214,8 +218,8 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
     const missing=Object.entries(raw).some(([k,v])=>k!=="paid"&&k!=="stay"&&v===null);
     showCeiling(limit,Number(nights),valid?other:null,missing);
     room.render({limit,other:valid?other:null,nights:Number(nights),missing,city:city.value?city.selectedOptions[0].textContent:""});
-    el("quick").textContent=!valid?"Tarkista luvut":"Yhteensä "+el("total").textContent;
-    el("notice").textContent=message||(partial?"Mukana ovat vain täytetyt kulut. Merkitse 0, jos kulua ei ole.":"");
+    el("quick").textContent=!valid?"Tarkista luvut":!started?"Lisää kulut":(partial?"Tähän asti ":"Yhteensä ")+el("total").textContent;
+    el("notice").textContent=message||(!started?"Aloita lentojen tai majoituksen hinnasta. Summa päivittyy, kun lisäät kuluja.":partial?"Summa sisältää täyttämäsi kulut. Merkitse 0, jos kulua ei ole.":"");
     el("sample").textContent=examplePaid?"Esimerkissä lennot ja majoitus on maksettu. Niiden hinnat päivittävät maksettua summaa, kunnes muutat sitä itse.":"Tarkista myös jo maksettu summa. Mukana voi olla esimerkkihintoja.";
     snapshot(valid?{examplePaid,days,nights:Number(nights),adults,children,city:city.value,costs:raw,limit,before:optional(el("before")),example:!el("sample").hidden}:null);
     comparison.render({days,adults,children,limit,costs:raw,valid});

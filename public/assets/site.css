@@ -2112,3 +2112,61 @@ body #wk-tool .week-next-price:hover,body #loma-snapshot #loma-get-stay:hover{te
   body main .reading-more > section.section-narrow {padding:1rem}
   body main .reading-more > section > .section-heading {margin-top:0}
 }
+
+/* Shared controls for travel planning, prices and results. */
+@media screen {
+  body main :is(.travel-tool,#budget-form,#majoitusraja,#trip-finder,.wk-form,#lomavertailu) :is(input:not([type]),input[type=text],input[type=number],input[type=time],select) {
+    min-height:46px;font-size:1rem;line-height:1.35;border-radius:.65rem;
+    border:1px solid #78958b;background-color:#fffefa;color:#123e3c;
+    font-variant-numeric:tabular-nums;scroll-margin-block:7rem;max-width:100%;
+  }
+  body main :is(.travel-tool,#budget-form,#majoitusraja,#trip-finder,.wk-form,#lomavertailu) :is(input,select,button,a):focus-visible {
+    outline:3px solid #b75a1e;outline-offset:3px;box-shadow:0 0 0 3px #fff;
+  }
+  body main :is(.travel-tool,#majoitusraja,#lomavertailu) input[aria-invalid=true] {
+    border:2px solid #9a3420;background:#fff2eb;color:#762512;
+  }
+  body main :is(.travel-tool,#budget-form) :is(input,select):disabled {
+    background-color:#e6ebe7;color:#49615a;opacity:1;
+  }
+  body main :is(#lomatulos,#wk-output,#air-summary,#wk-verdict,.end-status,.town-verdict,#budget-result) {
+    border-radius:1rem;scroll-margin-top:7rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+  }
+  body main :is(#wk-output,#air-summary,#wk-verdict,#loma-app #lomatulos) {
+    background:linear-gradient(145deg,#134f49,#103936);color:white;
+  }
+  body main :is(#wk-output>strong,#air-results strong,#loma-total) {color:#ffe0a6}
+  body main .travel-tool button.tool-edit {
+    display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+    background:#e5f1eb;border:1px solid #9cbbb0;border-radius:.7rem;
+    padding:.6rem .9rem;min-height:46px;margin:.65rem 0;
+    font:650 1rem/1.35 system-ui;color:#124940;cursor:pointer;max-width:100%;
+  }
+  body main .travel-tool button.tool-edit::before {content:"↑";font-size:1.08rem}
+  body main .travel-tool button.tool-fix {color:#702313;background:#ffe4d5;border-color:#c0694b}
+  body main .travel-tool button.tool-edit:is(:hover,:focus-visible) {background:#ffe0a6;color:#123e3c}
+  body main .travel-tool :is(.loma-skip,#wk-quick,.result-hop) {
+    padding:.75rem 1rem;line-height:1.4;border-radius:.8rem;text-wrap:pretty;
+    background:#103f3e;color:white;box-shadow:0 3px 10px #0e413523;
+  }
+  body main .travel-tool :is(.loma-skip,#wk-quick,.result-hop).tool-at-result {position:static;box-shadow:none}
+  body main .travel-tool :is(#loma-quick,#wk-quick) {font-variant-numeric:tabular-nums}
+  body main .travel-tool :is(#wk-verdict,.end-status,.town-verdict)+button.tool-edit {margin-top:.35rem}
+  @media(max-width:600px){
+    body main .travel-tool button.tool-edit {width:100%}
+    body main .travel-tool :is(input:not([type]),input[type=text],input[type=number],select){font-size:max(16px,1rem)}
+  }
+}
+@media print{.tool-edit{display:none!important}}
+
+body main .wk-trips .week-offer-context {
+  padding:.35rem .85rem;background:#e6f1eb;border-radius:.75rem;
+  font-variant-numeric:tabular-nums;margin:.6rem 0;
+}
+body main .wk-trips .week-offer-context a {color:#104a43;font-weight:650;padding:.55rem 0;line-height:1.45}
+.week-offer-context a+a {border-top:1px solid #acc9bd}
+
+body main #wk-review:not([hidden]) {display:block;background:#ffdfaa;color:#113e3a;border:1px solid #bc824a;
+  border-radius:.7rem;min-height:46px;padding:.65rem .9rem;margin:.75rem 0;font:650 1rem/1.35 system-ui;cursor:pointer}
+body main #wk-review:not([hidden]):hover {text-decoration:underline}
+body main #loma-majoitushaku[hidden],body main #room-search[hidden] {display:none!important}

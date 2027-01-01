@@ -36,7 +36,8 @@ function source(){
 function update(){
   const party=[0,1,2].map(i=>el("n"+i));
   const [n,a,c]=party.map(f=>f.valueAsNumber);
-  const badParty=party.some(f=>!f.value||!f.validity.valid);
+  for(const f of party)f.setAttribute("aria-invalid",String(!f.value||!f.validity.valid));
+  const badParty=party.some(f=>f.getAttribute("aria-invalid")==="true");
   let missing=0,invalid=false;
   el("error").textContent="";
   const rows=[0,1].map(i=>{

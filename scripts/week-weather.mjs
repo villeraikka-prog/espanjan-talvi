@@ -21,7 +21,7 @@ const sample=(id,day)=>{
 export function weekPage({photo,renderImage,renderHead,renderHeader,renderBreadcrumbs,renderFooter,canonicalOrigin}){
  const route="/lomaviikon-saa/";
  const title="Espanjan sää lomaviikolla – vertaa säätä ja matkan hintaa | Espanjaopas";
- const description="Milloin Espanjaan keväällä? Vertaa lomaviikkojen lämpöä, sadetta ja omia matkatarjouksiasi Alicantessa, Málagassa, Murciassa ja Valenciassa. Katso myös muut vuodenajat.";
+ const description="Milloin Espanjaan kannattaa matkustaa? Vertaa kahden lomaviikon lämpöä, sadepäiviä ja matkan hintaa Alicantessa, Málagassa, Murciassa tai Valenciassa.";
  const breadcrumb=[["Etusivu","/"],["Oppaat","/artikkelit/"],["Lomaviikon sää",route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
  const mapStyles='<link rel="stylesheet" href="/assets/week-weather.css"><script type="module" src="/assets/week-weather.mjs"></script>';
  return `${renderHead({photo,route,title,description,breadcrumb,mapStyles})}
@@ -84,11 +84,11 @@ ${months.flatMap((_,i)=>(guides[i+1]?["","-alku","-loppu",...(autumnSlots[i+1]??
 ${springBreak(obs,options)}
 <section id="viikon-hinta">
 <h2>Kannattaako lomaa siirtää?</h2>
-<p>Jos viikon siirtäminen maksaa 150 € lisää, saatko vastineeksi todennäköisemmin lämpimiä päiviä? Vertaa kahta lähtöä tai kahta kaupunkia samoilla säätoiveilla. Luvut perustuvat menneiden vuosien säähän. Ne eivät ennusta tulevaa lomaa.</p>
+<p>Kannattaako myöhemmästä lähdöstä maksaa 150 € enemmän? Vertaa kahta lähtöpäivää tai kaupunkia. Säätilastot kertovat, miten usein toiveesi toteutuivat aiempina vuosina.</p>
 <div id="wk-compare" hidden>
 <p id="wk-rule"></p>
 <div class="wk-presets"><a href="#lomasaavertailu">Muuta ensimmäistä lähtöä ja säätoiveita ↑</a><button type="button" id="wk-same">Sama lähtöpäivä</button><button type="button" id="wk-later">Toinen lähtö viikkoa myöhemmin</button></div>
-<p>Anna euroina koko seurueen hinnat koko matkalta. Laske laukkumaksut lentoihin ja siivous majoitukseen. Merkitse hintaan sisältyvä osuus nollaksi. Tyhjä lisäkulu on 0 €.</p>
+<p>Syötä koko seurueen hinnat euroina. Lisää laukkumaksut lentoihin ja siivous majoitukseen. Jos lennot ja hotelli myydään yhdessä, merkitse koko hinta lentoihin ja majoitukseksi 0 €.</p>
 <div class="wk-duo">${["a","b"].map((k,i)=>`<article>
 <h3>${i?"Toinen":"Ensimmäinen"} matka</h3>
 <label for="wk-${k}-city">Kohde<select id="wk-${k}-city">${entries.map(([id,name])=>`<option value="${id}">${name}</option>`).join("")}</select></label>
