@@ -1,3 +1,4 @@
+import {setupBasket} from "./travel-basket.mjs";
 import {lastStart} from "./month-weeks.mjs";
 import {period,stamp} from "./week-math.mjs";
 import {showPlace} from "./choice-photo.mjs";
@@ -435,6 +436,23 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
   update();
   el("app").hidden=false;
   document.getElementById("room-box").hidden=false;
+  setupBasket(({city:id,days,adults,children,limit,...costs})=>{
+    if((inputs.some(f=>f.value.trim())||comparison.hasOther()||el("limit").value||el("before").value||el("label").value||["fees","reserve","price"].some(k=>document.getElementById("room-"+k).value))&&
+      !confirm("Korvataanko laskurin ja vertailukohteen luvut? Tallennetut tarjoukset säilyvät."))return;
+    fill("reset");
+    city.value=id;
+    el("days").value="own";
+    el("custom").value=days;
+    el("adults").value=adults;
+    el("children").value=children;
+    for(const [key,value] of Object.entries({...costs,limit,visit:0,paid:0}))el(key).value=asEuros(value);
+    el("sample").hidden=false;
+    city.dispatchEvent(new Event("change"));
+    status.textContent="Majoitushinta puuttuu vielä. Ruoka on merkitty kokonaan "+(costs.shop?"kauppaostoksiin":"ravintolakuluihin")+". Lisäkulut ovat kohdassa Muut kulut.";
+    const box=el("majoitushaku");
+    box.focus({preventScroll:true});
+    box.scrollIntoView({block:"start"});
+  },money);
   el("examples").hidden=false;
   for(const button of document.querySelectorAll("[data-basket]")){
     button.hidden=false;

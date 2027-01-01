@@ -82,7 +82,7 @@ export function wishes(month) {
     <div>${monthAnswer(month)}
     <p><a href="/elinkustannukset/#paivabudjetti">Mitä lomapäivä maksaa?</a></p></div>
     ${pickPanel(month)}<div class="season-advice"><h3>Vinkit kahden kohteen valintaan</h3>${pairs.map(([a,b,copy],i)=>{
-      const action = i===4 ? '<a href="/budjetti/#lomabudjetti">Laske matkan hinta →</a>' : i===3 ? `<a href="/espanja-ilman-autoa/?kohde=${a}#autottomuustesti">Laske viikon liikkumiskulut · ${trips.find(d=>d.id===a).name} →</a>` : `<a href="/?kuukausi=${month}&amp;kohteet=${a},${b}#comparison-results">Vertaa näitä kohteita →</a>`;
+      const action = i===4 ? (month<=4 ? `<a href="/budjetti/?kori=${month}#matkakori">Vertaa majoitusbudjetteja →</a>` : '<a href="/budjetti/#lomabudjetti">Laske matkan hinta →</a>') : i===3 ? `<a href="/espanja-ilman-autoa/?kohde=${a}#autottomuustesti">Laske viikon liikkumiskulut · ${trips.find(d=>d.id===a).name} →</a>` : `<a href="/?kuukausi=${month}&amp;kohteet=${a},${b}#comparison-results">Vertaa näitä kohteita →</a>`;
       return `<details name="lomatoive"><summary>${headings[i]}</summary>
         <div class="wish-content">${[a,b].map(id=>{
           const place = trips.find(t=>t.id===id);

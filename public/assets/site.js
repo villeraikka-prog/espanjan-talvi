@@ -94,7 +94,7 @@ document.addEventListener("change",event=>{
 document.addEventListener("input",event=>{
   if(event.target.closest("#rt-box input")&&!document.getElementById("rt-send").hidden)guideAction(event,"round");
   if(event.target.id==="room-price"&&event.target.value.trim()&&!document.getElementById("room-apply")?.hidden)guideAction(event,"room-quote");
-  if(event.target.matches('#door-tool input,#door-tool select,#rt-box input,.air-clock input,.air-clock select,#ride-form input,#ride-form select,#fare-inputs input,#fare-inputs select,#ja-form input,#ja-form select,#javea-menopaluu input,#javea-menopaluu select,#pair-tool input,#pair-tool select,#stay-form input,#loma-app input,#loma-app select') && event.target.value!=="")guideAction(event,"calculator");
+  if(event.target.matches('#door-tool input,#door-tool select,#rt-box input,.air-clock input,.air-clock select,#ride-form input,#ride-form select,#fare-inputs input,#fare-inputs select,#ja-form input,#ja-form select,#javea-menopaluu input,#javea-menopaluu select,#pair-tool input,#pair-tool select,#stay-form input,#kori-app input,#kori-app select,#loma-app input,#loma-app select') && event.target.value!=="")guideAction(event,"calculator");
 });
   if(document.querySelector("#wk-tool")){
     document.addEventListener("change",e=>{

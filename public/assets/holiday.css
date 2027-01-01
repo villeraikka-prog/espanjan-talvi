@@ -219,3 +219,28 @@
 #lomakori button {background:#15584e;color:white}
 #lomakori button:hover {background:#103e39}
 @media(min-width:980px){.basket-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+#lomabudjetti #matkakori {background:#f1f5ee;border:1px solid #b1cabe;border-radius:1rem;padding:.4rem clamp(.8rem,2vw,1.5rem);scroll-margin-top:6rem}
+#matkakori>summary {font:600 clamp(1.16rem,2vw,1.4rem)/1.35 Georgia,serif}
+#matkakori .kori-inputs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;padding:0;border:0}
+.kori-inputs label {align-content:end}
+.kori-inputs label:first-child {grid-column:span 2}
+.kori-inputs [aria-invalid=true] {outline:2px solid #aa3716}
+#kori-results {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#486b67;border-radius:.9rem;overflow:hidden}
+#kori-results>div {display:grid;grid-template-rows:auto minmax(3em,1fr) auto auto auto;gap:.45rem;background:#103e40;color:#fff;padding:1rem;font:1rem/1.45 system-ui;overflow-wrap:anywhere}
+#kori-results strong {font:500 1.4rem Georgia,serif}
+#kori-results b {font:600 1.3rem/1.3 Georgia,serif;color:#ffe1a6}
+#kori-results button {margin-top:.4rem}
+#matkakori .kori-info {border-bottom:0;margin-bottom:0}
+@media(max-width:850px){
+ #matkakori .kori-inputs {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #kori-results {grid-template-columns:1fr}
+}
+@media(max-width:480px){
+ #matkakori .kori-inputs {gap:.6rem}
+ #matkakori .kori-inputs label {font-size:.875rem}
+ #matkakori .kori-inputs select {padding-inline:.25rem}
+ #kori-case {font-size:1rem}
+}
+#matkakori :is(#kori-tip,#kori-app>p:last-child) {margin-top:.85rem}
+@media(max-width:420px){#kori-results b {font-size:1.13rem}}

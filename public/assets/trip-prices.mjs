@@ -17,7 +17,7 @@ export const fares={
   ],
   fuengirola:[
     ["C1-juna, neljä vyöhykettä",270,"local","Esimerkki yhden suunnan lipusta. Tarkista asemiesi vyöhykkeet ja mahdollinen korttimaksu.","https://www.renfe.com/es/en/cercanias/cercanias-malaga/tarifas/billetes"],
-    ["Bioparc Fuengirola",2950,"visit","Yksi käynti normaalihinnalla. 3–9-vuotiaat 23 €. Verkosta ennakkoon ostettu lippu voi olla edullisempi.","https://www.bioparcfuengirola.es/entradas/",null,"2026-12-31"]
+    ["Bioparc Fuengirola",3050,"visit","Tarkistettu 1.1.2027. Yksi käynti normaalihinnalla. 3–9-vuotiaat 23,50 €. Verkosta ennakkoon ostettu lippu voi olla edullisempi.","https://www.bioparcfuengirola.es/entradas/","2027-01-01","2027-12-31"]
   ],
   valencia:[
     ["Metro lentoasemalta keskustaan",480,"airport","AB+ yhteen suuntaan. Lisää mahdollinen matkakortin hinta erikseen.","https://www.metrovalencia.es/es/nuestras-tarifas/"],

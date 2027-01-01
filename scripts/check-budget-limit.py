@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 import mimetypes,sys
 
 root=Path(__file__).resolve().parents[1]/"public"
-base="https://espanjaopas.fi"
+base="https://espanjaopas.fi" if "--live" in sys.argv else "https://localhost"
 live="--live" in sys.argv
 webkit="--webkit" in sys.argv
 
@@ -52,6 +52,44 @@ def run(br):
     assert p.evaluate("()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return new Set(ids).size===ids.length}")
     def val(k):return ''.join(L('#loma-'+k).inner_text().split())
     def fill(k,v):L('#loma-'+k).fill(v)
+    L("#matkakori>summary").tap()
+    def basket(k):return L("#kori-"+k)
+    rows=L("#kori-results>div")
+    def compact(row):return ''.join(row.inner_text().split())
+    assert "125,86€" in compact(rows.first)
+    for width in [320,390,768,1366]:
+        p.set_viewport_size(dict(width=width,height=930))
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        assert L("#matkakori").evaluate("e=>[e,...e.querySelectorAll('div,button')].every(x=>x.scrollWidth<=x.clientWidth+1)")
+        if "--basket-shots" in sys.argv and width in [320,1366]:
+            L("#matkakori").screenshot(path="../../outputs/cbasket"+str(width)+".jpg")
+    p.set_viewport_size(dict(width=390,height=844))
+    basket("malaga").fill("270")
+    assert "113,86€" in compact(rows.nth(1)) and "125,86€" in compact(rows.first)
+    basket("case").select_option(index=3)
+    assert basket("limit").input_value()=="3000"
+    basket("limit").fill("2 800")
+    basket("case").select_option(index=2)
+    assert "203,73€" in compact(rows.nth(1)),compact(rows.nth(1))
+    basket("mode").select_option(index=1)
+    assert rows.count()==0
+    basket("car").fill("180,50")
+    assert "177,25€" in compact(rows.first)
+    basket("nights").fill("90")
+    assert rows.count()==0
+    basket("case").select_option(index=3)
+    assert "29"==basket("nights").input_value()
+    basket("limit").fill("100")
+    assert "Puuttuu" in compact(rows.last) and L("#kori-results button").count()==0
+    basket("limit").fill("3000")
+    for i,city in enumerate(["alicante","fuengirola","torrevieja"]):
+        rows.nth(i).locator("button").tap()
+        assert L("#loma-city").input_value()==city and L("#loma-stay").input_value()==""
+        assert L("#loma-offers [rel~=sponsored]").count()>0
+        assert compact(rows.nth(i).locator("b")).removeprefix("Enintään") in val("target"),val("target")
+    assert "1352,00€" in val("target"),val("target")
+    L("[data-holiday=reset]").tap()
+    L("#matkakori>summary").tap()
     for kind,price in [('solo','910'),('family','2400'),('pair','1500')]:
         L('[data-holiday="'+kind+'"]').tap()
         assert val('total')==price+',00€',val('total')
@@ -117,7 +155,7 @@ def run(br):
     assert all(v in val('target') for v in ['550,00€','2huonetta','60,00€','90,00€']),val('target')
     assert '35,00€' in val('ceiling')
     for key in ['room-quote','room-search']:
-        assert stages.count('/budjetti/|internal|stage-'+key)==1,stages
+        assert stages.count('/budjetti/|internal|stage-'+key)==(0 if live else 1),stages
     L('[data-holiday="pair"]').tap()
     assert not room('price').input_value()
     fill('limit','1500')
@@ -143,13 +181,17 @@ def run(br):
         p.wait_for_timeout(1450)
         a.tap()
     p.wait_for_timeout(500)
-    assert len(hits)==len(ads) and set(hits)<=set(seen),hits
+    assert (not hits and not seen if live else len(hits)==len(ads) and set(hits)<=set(seen)),hits
     L('[data-quote=stay]').tap()
     fill('stay','690')
     assert '630,00€' in val('target') and '60,00€' in val('balance')
     assert 'ylittäärajan60,00€' in val('target'),val('target')
     L('[data-holiday=reset]').tap()
     assert not L('#loma-target').is_visible()
+    p.goto(base+"/budjetti/?kori=2#matkakori")
+    basket("app").wait_for()
+    assert basket("children").input_value()=="2" and basket("limit").input_value()=="2800"
+    assert "203,73€" in compact(rows.nth(1))
     assert not errors,errors
     c.close()
     print('Budget, mobile, stay cap and partner events OK',len(ads))
