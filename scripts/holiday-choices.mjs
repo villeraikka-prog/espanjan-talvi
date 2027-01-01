@@ -151,7 +151,7 @@ export const pairs = [
     topic:"Costa de Almería",month:9,
     lead:"Playa Serenassa voit lähteä Roquetas de Marin rannalta kävellen kohti luonnonsuojelualuetta. Almerimarissa venesataman ravintolat jäävät kahden uimarannan väliin.",
     sides:[
-      ["roquetas-de-mar","Rantakorttelit ja suora bussi","Jos majapaikan osoitteessa lukee Urbanización, vertaa sitä Plaza de Colónin aukioon. Playa Serena ja pohjoisempana sijaitseva Aguadulce ovat saman kunnan eri laidoilla.","serena","Playa Serena"],
+      ["roquetas-de-mar","Rantakorttelit ja suora bussi","Jos osoitteessa lukee Urbanización, katso kartalta, kuinka kaukana majapaikka on Plaza de Colónilta. Playa Serena ja pohjoisempana sijaitseva Aguadulce ovat saman kunnan eri laidoilla.","serena","Playa Serena"],
       ["almerimar","Satama ja kaksi rantaa","Playa Poniente jää sataman länsipuolelle ja Levante itään. Valitse puoli, jolta pääset omalle rannallesi kiertämättä ensin satama-altaita.","satama","Puerto de Almerimar"],
     ],
     question:"Miten päiväretki Almeríaan onnistuu?",

@@ -67,7 +67,7 @@ export const destinationTravelGuides = new Map(Object.entries({
       ["Vía Verde ja pyöräreitit", "https://turismo.torrevieja.es/es/que-hacer/deportes"],
     ],
     seasons: [
-      "Keväällä tekisin laguuniretken tai pyöräilisin Vía Verdeä. Rantapäivä voi painottua kävelyyn.",
+      "Keväällä tekisin laguuniretken tai pyöräilisin Vía Verdeä. Viileänä päivänä rannalla on mukavampi kävellä kuin uida.",
       "Kesällä valitse ranta ja sen palvelut etukäteen. Esimerkiksi La Matan pohjoisosan avustettu uiminen on kausipalvelu, jonka ehdot ja saatavuus tarkistetaan erikseen.",
       "Syksyllä jätä tuuliselle tai sateiselle päivälle museovaihtoehto. Katso rantapalvelujen ja valvonnan kausi juuri valitulta rannalta.",
       "Talvella yhdistä rantakävelyt keskustan asiointiin. Jos viivyt kuukausia, vertaa talvehtimisosiossa myös Los Balconesin ja Lago Jardínin yhteyksiä.",

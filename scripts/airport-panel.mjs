@@ -29,7 +29,7 @@ export const doorRoute = slug => doorRoutes.find(id=>routes[id][2]===slug);
 function timing(id) {
   const schedule = id ? routes[id][6].replaceAll("&","&amp;") : "";
   return `<div class="air-timing">
-    <p>Katso lähtö oman matkapäiväsi aikataulusta. Käytä lentoaseman paikallista aikaa. Laskuri ei seuraa vuoroja eikä lentojen viiveitä.</p>
+    <p>Katso matkapäiväsi aikataulu ja anna lähtöaika lentoaseman paikallisessa ajassa. Laskuri ei päivity, jos aikataulu muuttuu tai lento myöhästyy.</p>
     <a id="air-schedule" ${schedule ? `href="${schedule}"` : ""} target="_blank" rel="noopener">Avaa liikennöitsijän aikataulu ↗</a>
     <div class="air-clock" hidden>
       <div class="air-row">
@@ -38,7 +38,7 @@ function timing(id) {
         <label for="air-depart">Vuoron lähtö<input type="time" id="air-depart"></label>
       </div>
       <label for="air-next" class="air-check"><input type="checkbox" id="air-next"> Vuoro lähtee laskeutumista seuraavana päivänä</label>
-      <p class="air-help">Varaa aikaa myös laukuille, lipun ostoon ja siirtymiseen oikealle laiturille. 45 minuuttia on muokattava esimerkki.</p>
+      <p class="air-help">Varaa aikaa laukkujen noutoon, lipun ostoon ja laiturille siirtymiseen. Voit muuttaa 45 minuutin oletusaikaa.</p>
       <details><summary>Milloin olen perillä?</summary>
         <div class="air-row">
           <label for="air-runtime">Matka vaihtoineen (min)<input id="air-runtime" inputmode="numeric" maxlength="3" placeholder="Aikataulusta"></label>
@@ -48,13 +48,13 @@ function timing(id) {
       <p role="status" aria-atomic="true" id="air-ready"></p>
       <details id="air-backup">
         <summary>Entä jos lento myöhästyy 30 tai 60 minuuttia?</summary>
-        <p>Lisää seuraava lähtö samalta pysäkiltä tai asemalta. Jos se on vasta keskiyön jälkeen, valitse seuraava päivä.</p>
+        <p>Anna myös seuraavan vuoron lähtöaika samalta pysäkiltä tai asemalta. Jos lähtö on keskiyöllä tai sen jälkeen, valitse seuraava päivä.</p>
         <label for="air-later">Varavuoron lähtö<input type="time" id="air-later" aria-describedby="air-hint"></label>
         <label for="air-tomorrow" class="air-check"><input id="air-tomorrow" type="checkbox"> Varavuoro lähtee seuraavana päivänä (+1)</label>
         <table id="air-cases" hidden><caption>Aikaa jäljellä pysäkillä tai asemalla</caption>
         <thead><tr><th scope="col">Lento</th><th id="air-target" scope="col">Vuoro</th><th id="air-other" scope="col">Varavuoro</th></tr></thead>
         <tbody>${["Ajallaan","+30 min","+60 min"].map(t=>`<tr><th scope="row">${t}</th><td></td><td></td></tr>`).join("")}</tbody></table>
-        <p id="air-hint" role="status"></p><p class="air-help">Alle 15 minuutin vaihto on tiukka. Merkintä +1 tarkoittaa seuraavaa päivää. Arvio olettaa, että matka koneesta pysäkille kestää kaikissa tilanteissa yhtä kauan.</p>
+        <p id="air-hint" role="status"></p><p class="air-help">Alle 15 minuutin vaihto on tiukka. Merkintä +1 tarkoittaa seuraavaa päivää. Laskuri varaa joka vaihtoehdossa saman ajan koneesta pysäkille.</p>
         <a href="${!id?"#air-quotes":id==="fuengirola"?"#suora-kyyti":id==="torrevieja"?"#area-rides":"#kyyti"}">${id?"Vertaa ennakkokyydin hintaa":"Lisää taksin tai kyydin hinta"}</a>
       </details>
     </div>
@@ -74,7 +74,7 @@ export function doorSection(id) {
   const [,tip,href,label]=stops[id];
   return {id:"ehdinko",heading:id==="malaga"?"Ehdinkö viimeiseen junaan keskustaan?":id==="alicante"?"Kuinka paljon aikaa jää C6-bussille?":id==="fuengirola"?"Ehdinkö viimeiseen C1-junaan?":"Ehdinkö viimeiseen bussiin "+labels[id]+"?",
     html:`<p>${tip} <a href="${href}">${label}</a>.</p>${timing(id)}${["torrevieja","fuengirola"].includes(id)?'<p class="flight-choice" hidden><a href="#kyytivalinta">Katso menomatkan hinta ja vaihtoaika</a> · <a href="#meno-paluu">Vertaa myös paluuta</a></p>':""}<p class="mile-alert" hidden id="connection-action"><span></span> <a href="${id==="fuengirola"?"#suora-kyyti":id==="torrevieja"?"#area-rides":"#kyyti"}">Tarkista suora kyyti</a></p>
-    <p>Jos saavut viimeisen vuoron jälkeen, sovi avainten noudosta etukäteen. Kysy kuljettajalta, kuinka pitkään hän odottaa lennon viivästyessä ja mitä lisäaika maksaa.</p>
+    <p>Jos saavut myöhään, sovi avainten noudosta etukäteen. Jos varaat kyydin, kysy, kauanko kuljettaja odottaa myöhästynyttä lentoa ja mitä odotus maksaa.</p>
     <p>${travelTip[id]}</p>
     ${id==="torrevieja" ? '<a href="#kuljetuslaskuri">Laske hinta perille asti →</a>' : ["benidorm","fuengirola","calp"].includes(id) ? '<a href="#kyytihinta">Vertaa hintoja majoituksen ovelle asti →</a>' : '<a href="#kyyti">Vertaa taksia ja ennakkokyytiä →</a>'}`};
 }

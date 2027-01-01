@@ -29,7 +29,7 @@ export const cities={
    ["La Mata","Avenida de Alemania",-0.6545,38.0208]
   ],
   targets:[
-   ["Keskustaan · Plaza de la Constitución",-0.6834,37.9779,"Jos syöt iltaisin kirkkoaukion ympäristössä, Playa del Cura säästää edestakaista matkaa. La Matasta kannattaa selvittää myös viimeinen paluubussi."],
+   ["Keskustaan · Plaza de la Constitución",-0.6834,37.9779,"Jos käyt iltaisin syömässä kirkkoaukion lähellä, Playa del Curalta on sinne lyhyempi matka kuin La Matasta. La Matasta kannattaa selvittää myös viimeinen paluubussi."],
    ["Uimaan · Playa del Cura",-0.6701,37.9774,"Los Locosissa majoittuvan kannattaa uida omalla lähirannalla. Valitse Playa del Cura, jos haluat jatkaa uinnilta rantaa pitkin kohti satamaa."],
    ["Dyyneille · Molino del Agua",-0.6565,38.0145,"La Matan ranta on pitkä. Dyynikävelylle lähtisin sen eteläpäästä. Tarkista kulku puiston poluille, sillä majoituksen osoite voi olla kaukana sisäänkäynnistä."]
   ],

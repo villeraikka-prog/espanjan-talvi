@@ -141,7 +141,7 @@ export const travelNotes = {
     map: "/artikkelit/aurinkorannikko-ilman-autoa/#kartta-malaga",
   },
   "valencia": {
-    day: "Valenciassa keskusta, Turian puisto ja ranta sopivat eri päiviin. Tarkista ennen varausta, miten pääset rannalta takaisin keskustaan illalla.",
+    day: "Valenciassa voit viettää päivän keskustassa, toisen Turian puistossa ja kolmannen rannalla. Tarkista ennen varausta, miten pääset rannalta takaisin keskustaan illalla.",
     alternative: "alicante",
     name: "Alicante",
     why: "Alicantessa voit kävellä vanhastakaupungista Postiguetin rannalle.",

@@ -9,7 +9,7 @@ const fmt=n=>n.toFixed(1).replace(".",",");
 function offers(id){
   const links=[["Expedia",hotelSearch(id,"eo-ranta-"+id)],["Interhome",staySearch(id,"ranta-"+id)]]
     .filter(([,offer])=>offer).map(([brand,offer])=>`<a href="${offer.href.replaceAll("&","&amp;")}" rel="sponsored noopener noreferrer" target="_blank">Mainoslinkki · ${brand} · ${offer.label} ↗</a>`);
-  return links.length?`<p>Valitse päivät ja matkustajat varauspalvelussa. Voimme saada varauksesta palkkion.</p><div class="rc-offers">${links.join("")}</div>`:"";
+  return links.length?`<p>Valitse varauspalvelussa matkapäivät ja matkustajamäärä. Voimme saada varauksesta palkkion.</p><div class="rc-offers">${links.join("")}</div>`:"";
 }
 export function beachSeason(data,months,regions,photos,escapeHtml){
   const coastal=data.filter(x=>!["murcia","huelva"].includes(x.id));

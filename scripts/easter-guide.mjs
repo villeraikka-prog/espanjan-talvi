@@ -66,7 +66,7 @@ export function easterPage({renderHead,renderHeader,renderImage,renderBreadcrumb
       <li><a href="/artikkelit/espanja-huhtikuussa/#lomaviikko">Huhtikuussa Fuengirolasta Málagaan</a> lähijunalla.</li>
       <li><a href="/artikkelit/espanja-toukokuussa/#lammitetty-allas">Toukokuussa rannalle</a> – laske, paljonko lämmitetystä altaasta kannattaa maksaa.</li></ul>
       <h3>Ovatko kaupat ja museot auki?</h3>
-      <p>Kiirastorstai ja pitkäperjantai ovat Andalusiassa pyhäpäiviä vuonna 2027. Yhden alueen kalenteri ei kerro koko maan aukioloja. Tarkista museon omalta sivulta <em>horarios especiales</em> eli poikkeusaukioloajat ja liikennöitsijältä <em>desvíos</em> eli poikkeusreitit. Osta aamupala jo edellisenä iltana, jos lähdet aikaisin.</p>
+      <p>Kiirastorstai ja pitkäperjantai ovat Andalusiassa pyhäpäiviä vuonna 2027. Pyhäpäivät vaihtelevat alueittain. Tarkista museon omalta sivulta <em>horarios especiales</em> eli poikkeusaukioloajat ja liikennöitsijältä <em>desvíos</em> eli poikkeusreitit. Osta aamupala jo edellisenä iltana, jos lähdet aikaisin.</p>
     </section>
     <section class="guide-block"><h2>Lähteet ja ohjelman tarkistaminen</h2>
       <p>Tarkistettu 30.12.2026. Kaupunkien yhteydessä olevat Espanjan matkailutoimiston sivut kertovat juhlan päivistä ja perinteistä. Vuoden 2027 katujärjestelyjä ja yksittäisten kulkueiden lähtöaikoja ei ole vahvistettu tässä oppaassa.</p>

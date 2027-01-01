@@ -35,7 +35,7 @@ export function springView(place,month,air,water) {
     : day<air ? current+" meri on riittävän lämmin, mutta päivän ylin jää alle toiveesi. Etsi tuulelta suojaisa ranta."
     : current+" sekä ilma että meri yltävät toiveisiisi. Jos uintipäivät joustavat, lämmitetty allas ei välttämättä ole lisähinnan arvoinen.";
   const caveat=offshore.includes(place.id)?"Meriveden lämpötila on mitattu Välimeren puolelta. Mar Menorin laguunissa veden lämpötila voi poiketa siitä.":
-    inland?"Meriveden lämpötilaa ei verrata tässä kohteessa.":"Merivesi kuvaa avomerta. Tuuli ja rannan mataluus vaikuttavat uintikokemukseen.";
+    inland?"Meriveden lämpötilaa ei verrata tässä kohteessa.":"Lukema kuvaa avomeren lämpötilaa. Matalassa rantavedessä lämpötila voi olla toinen.";
   const related=trips.filter(t=>coast(t) && t.id!==place.id && t.year[month-1][0]>=air && t.year[month-1][2]>=water)
     .sort((a,b)=>b.year[month-1][2]-a.year[month-1][2]||a.name.localeCompare(b.name,"fi"));
   const other=related.filter((t,i,list)=>list.findIndex(a=>a.region===t.region)===i).slice(0,3);

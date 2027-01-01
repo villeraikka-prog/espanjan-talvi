@@ -99,7 +99,7 @@ export const costaBlancaArticles = [
       {
         id: "ennen-varausta",
         heading: "Tarkista majapaikalta kaksi oikeaa matkaa",
-        html: `<p>Katso kartalta reitti lentoasemabussilta majoitukseen ja reitti majoituksesta rannalle tai asemalle, jota käyttäisit päivittäin. Tarkista tienylitykset, portaat ja paluuvuoro valitsemallesi päivälle. Keskustassa lyhyestäkin linnareitistä voi tulla työläs helteellä tai rattaiden kanssa.</p>
+        html: `<p>Katso kartalta kaksi kävelyreittiä. Miten pääset lentokenttäbussin pysäkiltä majapaikkaan? Entä sieltä rannalle tai asemalle? Tarkista tienylitykset, portaat ja paluuvuoro valitsemallesi päivälle. Keskustassa lyhyestäkin linnareitistä voi tulla työläs helteellä tai rattaiden kanssa.</p>
         <p><a href="/kohteet/alicante/#tekemista">Alicante 3, 5 tai 7 päivässä</a> · <a href="/artikkelit/costa-blanca/">Costa Blancan muut tukikohdat</a> · <a href="/artikkelit/torrevieja-majoitusalueet/">Torreviejan majoitusalueet ilman autoa</a></p>`,
       },
     ],

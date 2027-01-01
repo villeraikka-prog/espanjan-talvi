@@ -11,7 +11,7 @@ const info={
   10:["Espanja lokakuussa","sää, syysloma ja meriveden lämpö","Missä Espanjassa tarkenee uida lokakuussa? Vertaa syyslomaviikkojen 42 ja 43 säätä, Alicanten ja Málagan rantoja sekä kuun alkua ja loppua.",
   "Jos haluat uida meressä syyslomalla, aloita Alicantesta. Merivesi on lokakuussa keskimäärin 22 °C, Málagassa 19,5 °C. Päivän ylimmissä lämpötiloissa ero jää alle asteeseen."],
   11:["Espanja marraskuussa","missä on lämmintä ja vähän sadetta?","Marraskuun alussa vai lopussa Espanjaan? Vertaile lämpimiä ulkoilupäiviä Alicantessa ja Málagassa, katso meriveden lämpö ja vertaa Etelä-Teneriffaan.",
-  "Alicantessa ja Málagassa lämpimiä ulkoilupäiviä on osunut useammin marraskuun alkuun kuin loppuun. Kummassakin päivän ylin on keskimäärin noin 20 °C. Jos haluat leutoja iltoja, katso myös Etelä-Teneriffan yölämpötilat."]
+  "Alicantessa ja Málagassa lämpimiä ulkoilupäiviä on osunut useammin marraskuun alkuun kuin loppuun. Molemmissa kaupungeissa päivän ylin lämpötila on keskimäärin noin 20 °C. Jos haluat leutoja iltoja, katso myös Etelä-Teneriffan yölämpötilat."]
 };
 function climate(m){
   const oct=m===10;
@@ -67,7 +67,7 @@ function sleep(m){
 const october=`<section id="suunnitelma"><h2>Rantaloma lasten kanssa vai kaupunkiviikko?</h2>
   <div class="au-plans"><article><h3>Alicante ilman autoa</h3><p>Varaa ensimmäinen aurinkoinen aamupäivä Postiguetille. Jos tuulee, kävele sataman kautta vanhaankaupunkiin ja jätä Santa Bárbaran linna seuraavaan kirkkaaseen päivään.</p><a href="/artikkelit/alicanten-lentokentalta-keskustaan/">C6-bussilla kentältä keskustaan</a></article>
   <article><h3>Fuengirola ja Málaga</h3><p>Jätä retkipäivä avoimeksi. Kun rantakeli heikkenee, lähde C1-junalla Málagaan ja käy museossa. Jos merivesi tuntuu viileältä, lämmitetty allas voi olla lapsille rannan läheisyyttä tärkeämpi.</p><a href="/artikkelit/malaga-vai-fuengirola/">Kummassa kannattaa yöpyä?</a></article></div>
-  <p>Jos voit lähteä jo 1.–7.10., Alicantessa neljä vähintään 25 asteen päivää osui tuolle viikolle kaikkina 24 havaintovuonna. Viimeisellä viikolla näin kävi 9 vuonna 25:stä. Yksittäisen vuoden säätä luvut eivät ennusta.</p>
+  <p>Alicantessa lokakuun ensimmäisellä viikolla oli joka vuosi ainakin neljä vähintään 25 asteen päivää. Mittauksia on 24 vuodelta. Viimeisellä viikolla näin kävi 9 vuonna 25:stä. Yksittäisen vuoden säätä luvut eivät ennusta.</p>
   <a class="au-link" href="/lomaviikon-saa/#kuu-10-alku">Vertaa lokakuun ensimmäistä viikkoa →</a></section>`;
 const november=`<section id="suunnitelma"><h2>Manner-Espanja vai Kanariansaaret marraskuussa?</h2>
   <p>Jos illan lämpö ratkaisee, katso Etelä-Teneriffaa. Siellä yön alin on keskimäärin 18,2 °C eli vain pari astetta vähemmän kuin Málagan päivän ylin. Teneriffan eteläisen lentoaseman päivän ylin on 24,8 °C.</p>

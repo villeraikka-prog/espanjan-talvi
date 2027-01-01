@@ -44,7 +44,7 @@ export const DESTINATION_ASSESSMENT_METHOD = Object.freeze({
   version: "2026-11-01-v4",
   heading: "Miten kohteita arvioidaan?",
   explanation: "Toimitus arvioi rannat, joukkoliikenteen ja muut ominaisuudet erikseen. Emme laske tähdistä kokonaisarvosanaa. Lähteiden tai mainintojen määrä ei vaikuta pisteisiin. ”Ei arvioitu” tarkoittaa, että tietoa on liian vähän tai se koskee laajempaa aluetta.",
-  sharedScope: "Arvio koskee koko kohdetta. Tarkista vielä oman majoitusalueesi kulkuyhteydet ja palvelujen aukioloajat.",
+  sharedScope: "Arvio koskee koko kohdetta. Kulkuyhteydet ja palvelut vaihtelevat kaupunginosittain.",
   scale: [
     { score: 1, label: "Tarjonta on hyvin rajallista" },
     { score: 2, label: "Vaihtoehtoja on vähän tai ne ovat kaukana toisistaan" },
@@ -61,7 +61,7 @@ export const DESTINATION_ASSESSMENT_METHOD = Object.freeze({
     walkability: "Miten helposti pääset kävellen kauppaan ja muihin palveluihin? Otamme huomioon myös mäet ja sen, miten kaukana toisistaan palvelut ovat.",
     "public-transport": "Mihin pääset julkisilla ja miten sujuvasti? Katso oman pysäkkisi vuorot matkapäivällesi.",
   }),
-  limitation: "Talvella osa ravintoloista voi olla kiinni ja bussit voivat kulkea harvemmin. Tarkista myös tapahtumapäivät järjestäjältä.",
+  limitation: "Talvella bussit voivat kulkea harvemmin ja osa ravintoloista olla kiinni.",
 });
 
 function coverage({ walkability = "qualitative-only", publicTransport = "sources-not-comparable", climate = "proxy-data", price = "rental-index-only", events = "not-assessed" } = {}) {
@@ -91,7 +91,7 @@ export const DESTINATION_RECORDS = Object.freeze([
     placeType: "Rannikkokaupunki",
     summary: "Suolalagoonit, rantakävelyt ja Vía Verde tuovat ulkoiluun vaihtoehtoja keskustan ulkopuolellakin.",
     comparisonFallbackSummary: "Harkitse, jos haluat merenrantakaupungin ja pystyt valitsemaan asunnon palvelujen sekä bussireittien mukaan.",
-    comparisonFallbackPracticalSummary: "Torrevieja on rannikon kaupunkialue, jossa keskustan käveltävyys ei automaattisesti jatku hajautuneille asuinalueille. Kaupungilla on kaupunkibusseja ja linja-autoasema sekä bussiyhteyksiä Alicanteen ja Murciaan; sillä ei ole omaa rautatieasemaa. Kaupunkibussiverkkoa uudistetaan vaiheittain, joten vanha reittikartta voi olla vanhentunut. Tarkista matkustusviikon reitit ja aikataulut.",
+    comparisonFallbackPracticalSummary: "Torreviejan keskustassa pärjäät hyvin jalan. Kauempana rannikon asuinalueilla saatat tarvita bussia jo kauppareissulla. Linja-autoasemalta pääset Alicanteen ja Murciaan. Kaupungissa ei ole rautatieasemaa. Paikallisbussien reitit muuttuvat vaiheittain, joten tarkista oman matkaviikkosi aikataulut.",
     profilePage: {
       title: "Talvehtiminen Torreviejassa – luonto, kulttuuri ja arjen liikkuminen | Espanjaopas",
       description: "Torreviejan talviprofiili kokoaa rantojen ja laguunien ulkoilureittejä, merihistoriaa sekä käytännön tietoa liikkumisesta.",
@@ -334,13 +334,13 @@ export const DESTINATION_RECORDS = Object.freeze([
     placeType: "Tiivis lomakaupunki",
     summary: "Harkitse, jos arvostat tiivistä palvelu- ja rantavyöhykettä ja pidät tiiviistä, korkeasta kaupunkimaisemasta.",
     comparisonFallbackSummary: "Harkitse, jos arvostat tiivistä palvelu- ja rantavyöhykettä ja pidät tiiviistä, korkeasta kaupunkimaisemasta.",
-    comparisonFallbackPracticalSummary: "Benidormin rantavyöhykkeen korkea ja tiivis rakentaminen eroaa selvästi pienemmistä rannikkokaupungeista. Keskustan palvelut ovat monin paikoin lähellä, mutta asunnon sijainti mäessä tai lomavyöhykkeen laidalla voi muuttaa kävelyn vaivattomuutta. TRAM d’Alacant yhdistää Benidormin pohjoiseen Costa Blancaan ja Alicanteen; tarkista vaihtojen ja pysäkin sopivuus kotiovelta.",
+    comparisonFallbackPracticalSummary: "Benidormin rannoilla tornitalot seisovat vieri vieressä. Keskustassa kaupat ovat lähellä, mutta rinteessä asuvalle paluumatka ostoskassien kanssa voi olla raskas. TRAM d’Alacantilla pääset Alicanteen ja Costa Blancan pohjoisosiin. Tarkista vaihdot ja kävelymatka pysäkille.",
     profilePage: {
       title: "Benidorm – nähtävyydet, Levante vai Poniente? | Espanjaopas",
       description: "Kumpi Benidormin rannoista sopii sinulle? Vertaa majoitusalueita, kävele vanhankaupungin näköalapaikalle ja katso yhteydet Alicantesta.",
       introduction: "Valitse Levante, jos haluat uimarannan ja iltamenot samalle kadulle, tai Poniente, jos arvostat rauhallisempia rantakävelyjä. Jos etsit pientä kalastajakylää, Benidormin tornitalojen keskellä tuskin viihdyt.",
     },
-    practicalSummary: "Benidormin rantavyöhykkeen korkea ja tiivis rakentaminen eroaa selvästi pienemmistä rannikkokaupungeista. Keskustan palvelut ovat monin paikoin lähellä, mutta asunnon sijainti mäessä tai lomavyöhykkeen laidalla voi muuttaa kävelyn vaivattomuutta. TRAM d’Alacant yhdistää Benidormin pohjoiseen Costa Blancaan ja Alicanteen; tarkista vaihtojen ja pysäkin sopivuus kotiovelta.",
+    practicalSummary: "Benidormin rannoilla tornitalot seisovat vieri vieressä. Keskustassa kaupat ovat lähellä, mutta rinteessä asuvalle paluumatka ostoskassien kanssa voi olla raskas. TRAM d’Alacantilla pääset Alicanteen ja Costa Blancan pohjoisosiin. Tarkista vaihdot ja kävelymatka pysäkille.",
     fitGuidance: {
       maySuit: "Jos haluat lähteä rannalta suoraan syömään ja jatkaa iltaa keskustassa, valitse tiivis rantakortteli.",
       weigh: "Levanten vilkkaus ja korkeat talot voivat häiritä rauhaa kaipaavaa. Katso myös Ponienten puolta.",

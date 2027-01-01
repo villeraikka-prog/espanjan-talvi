@@ -8,8 +8,8 @@ export const party = id => `<div class="ride-party" role="group" aria-label="Val
 </div>`;
 
 export const luggage = `<details class="ride-bags"><summary>Lastenistuimet, rattaat ja isot laukut</summary>
-  <p>Laske lapset mukaan auton paikkamäärään. Ilmoita kuljettajalle lasten pituudet ja painot ja varmista istuinten saatavuus ja hinta. Kerro myös, montako laukkua ja millaiset rattaat mukaan tulee.</p>
-  <p>Jos kävelisit asemalta, katso reitti majoituksen ovelle asti. Jyrkkä mäki tai portaat voivat tehdä lyhyestäkin matkasta raskaan. Kokeile silloin laskurissa myös taksia viimeiselle osuudelle.</p></details>`;
+  <p>Varaa paikka myös jokaiselle lapselle. Kerro kuljettajalle lasten pituudet ja painot. Varmista turvaistuinten saatavuus ja hinta sekä se, että laukut ja rattaat mahtuvat autoon.</p>
+  <p>Aiotko kävellä asemalta? Katso reitti majapaikan ovelle asti. Jyrkkä mäki tai portaat voivat tehdä lyhyestäkin matkasta raskaan. Kokeile, paljonko taksi asemalta lisäisi matkan hintaa.</p></details>`;
 
 const tips = {
   alicante:"Jos jatkat Lucerosilta ratikalla, lisää koko seurueen ratikkaliput viimeiseen osuuteen. Jos kävelet hotellille, merkitse siihen 0.",

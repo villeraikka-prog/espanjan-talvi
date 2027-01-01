@@ -65,7 +65,7 @@ function pickPanel(month){
     <ol id="pick-results" role="list">${places.map(item=>`<li><a href="/kohteet/${item.id}/?kuukausi=${month}">${item.name}</a><b>${item.metric}</b><small>${item.info}</small></li>`).join("")}</ol>
     <span role="status" data-status></span>
     <div class="pick-actions"><button type="button" data-more hidden aria-controls="pick-results">Näytä kaikki</button><a data-compare href="${href}">Vertaa kahta ensimmäistä →</a></div>
-    <p>Moni kohde jakaa saman sääaseman. Luvut ovat pitkän ajan keskiarvoja. Tasatulokset ovat aakkosjärjestyksessä. <a href="/artikkelit/milloin-espanjaan/#saakalenteri?kk=${month}">Vertaa kaikkia kuukausia</a>.</p>
+    <p>Keskiarvot perustuvat pitkän ajan mittauksiin. Usean kohteen tiedot voivat tulla samalta sääasemalta. Tasatilanteessa kohteet näkyvät aakkosjärjestyksessä. <a href="/artikkelit/milloin-espanjaan/#saakalenteri?kk=${month}">Vertaa kaikkia kuukausia</a>.</p>
   </div>`;
 }
 export function wishes(month) {
@@ -172,6 +172,6 @@ function monthAnswer(month) {
     <div class="season-shortcuts"><a href="${url}">${cta} →</a><a href="#viikon-hinta">Viikon hinta →</a></div>`:month===4 || month===6 ? `<p>${advice}</p><div class="season-shortcuts"><a href="${url}">${cta} →</a><a href="#viikon-hinta">Viikon hinta →</a></div>` : `<p>${advice} <a href="${url}">${cta} →</a></p>`}
     <details class="season-basis"><summary>Miten luvut on valittu?</summary>
     <p>Vertasimme ${count} sääaseman mittauksia ja ${coastCount} rannikkokohteen meriveden lämpötiloja. Ilman lämpötila on päivän ylimpien lukemien keskiarvo. Yksi asema voi edustaa useita kohteita. Murcian asema on sisämaassa.</p>
-    <p>Merivesi kuvaa avomerta, myös Mar Menorin kohdalla. ${month<=2?"Kohdevalitsin kattaa vain Manner-Espanjan. Teneriffan ja Málagan lämpötilat ovat AEMETin kaudelta 1981–2010. Tarkistettu 28.12.2026.":"Kanariansaaret ja Baleaarit jäävät vertailun ulkopuolelle."} Oman lomaviikon sää voi poiketa keskiarvosta.</p>
+    <p>Luvut kuvaavat avomeren lämpötilaa. Mar Menorin laguunissa vesi voi olla eri lämpöistä. ${month<=2?"Kohdevalitsin kattaa vain Manner-Espanjan. Teneriffan ja Málagan lämpötilat ovat AEMETin kaudelta 1981–2010. Tarkistettu 28.12.2026.":"Kanariansaaret ja Baleaarit jäävät vertailun ulkopuolelle."} Oman lomaviikon sää voi poiketa keskiarvosta.</p>
     <a href="/artikkelit/milloin-espanjaan/#saakalenteri?kohde=kaikki&amp;kk=${month}">Vuosikalenteri</a> · <a href="/artikkelit/milloin-espanjaan/#lampotiedot">Lähteet ja vertailun rajat</a></details></div>`;
 }

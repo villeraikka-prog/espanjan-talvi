@@ -4,11 +4,11 @@ import { routes } from "../public/assets/airport-routes.mjs";
 // Calpe departures vary. Do not use the duration from Alicante city for the airport.
 const stops = {
   ALC: {
-    alicante: ["Alicanten keskustaan","C6-bussi","20–30 min",routes.alicante[4]==null?"":(routes.alicante[4]/100).toFixed(2).replace(".",",")+" €","Jää junaa varten pois rautatieasemalla. Lucerosilla voit vaihtaa ratikkaan."],
+    alicante: ["Alicanten keskustaan","C6-bussi","20–30 min",routes.alicante[4]==null?"":(routes.alicante[4]/100).toFixed(2).replace(".",",")+" €","Jos jatkat junalla, jää pois rautatieasemalla. Lucerosilla voit vaihtaa ratikkaan."],
     torrevieja: ["Torreviejaan","L40-bussi","noin 1 h","esim. 7 €","Keskustan bussiasemalta jatkat tarvittaessa rannalle."],
     benidorm: ["Benidormiin","Alsa-bussi","45–55 min","","Vertaa Avenida de Europan pysäkkiä ja linja-autoasemaa."],
     calp: ["Calpiin (Calpe)","Alsa-bussi","Vuoron mukaan","","Katso lipusta, vaihdatko bussia Benidormissa."],
-    javea: ["Jáveaan (Xàbia)","Yhteiskuljetus","noin 1 h","alk. 29,50 €","Varaa etukäteen. Lisää odotus kentällä ja matka pysäkiltä ovelle."],
+    javea: ["Jáveaan (Xàbia)","Yhteiskuljetus","noin 1 h","alk. 29,50 €","Varaa etukäteen. Varaa lisäksi aikaa odotukseen kentällä ja matkaan pysäkiltä majapaikkaan."],
   },
   AGP: {
     malaga: ["Málagan keskustaan","C1-juna","12 min","","Ota juna kohti Centro Alamedaa. Kaukojuniin vaihdat María Zambranolla."],
@@ -26,7 +26,7 @@ function group(port,omit){
   }).join("");
   return `<div class="arr-port" data-airfield="${port}"><p class="arr-caption">${icon} ${exit[port]} lentoasemalta <b>${port}</b></p><ul role="list">${cards}</ul></div>`;
 }
-const caveat='<p class="arr-note">Ajat ovat arvioita ilman odotusta. Hinnat koskevat yhden aikuisen menolippua. Tarkista oman vuorosi hinta ja pysäkit liikennöitsijältä.</p>';
+const caveat='<p class="arr-note">Arvioitu matka-aika ei sisällä odotusta. Hinta on yhdelle aikuiselle yhteen suuntaan. Tarkista oman vuorosi hinta ja pysäkit liikennöitsijältä.</p>';
 
 // Native controls also work offline and do not produce indexable variants.
 export function routeBoard(){

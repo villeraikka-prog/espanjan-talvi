@@ -38,8 +38,8 @@ function mapPreview([id,,,pin,label], maps) {
     <strong>${label} ↗</strong><small>${get(id).name} · Avaa kartta ja pysäkit</small></a>`;
 }
 const refs = destinations => `<details class="guide-refs"><summary>Sääasemat, merialueet ja vuokralähteet</summary>
-  <p>AEMETin luvut kertovat, kuinka korkealle lämpötila päivisin yleensä nousee, kuinka alas se öisin laskee ja paljonko kuukauden aikana sataa. Meriveden lämpötilat ovat vuosien 1991–2020 keskiarvoja (NOAA/OISST). Yksi mittausruutu kattaa 0,25 astetta, joten oman uimarannan vesi voi olla lämpimämpää tai viileämpää.</p>
-  <p>Vertailussa käytämme Idealistan syyskuun 2026 vuokrapyyntöjä. Hinta on ilmoitettu neliömetriltä kuukaudessa. Kalustetusta talviasunnosta tai loma-asunnosta voidaan pyytää eri hintaa.</p>
+  <p>Espanjan ilmatieteen laitoksen (AEMET) tilastoista näet päivien ylimmät ja öiden alimmat lämpötilat keskimäärin sekä kuukauden sademäärän. Meriveden lämpötilat ovat vuosien 1991–2020 keskiarvoja (NOAA/OISST). Aineiston ruutukoko on 0,25 astetta. Rantavesi voi olla keskiarvoa lämpimämpää tai viileämpää.</p>
+  <p>Kuukausivuokrat neliömetriä kohti perustuvat Idealistan syyskuun 2026 vuokrapyyntöihin. Kalustetun talvi- tai loma-asunnon kuukausivuokra voi poiketa arviosta.</p>
   <ul>${destinations.map(d=>`<li>${link(`/kohteet/${d.id}/#${d.id}-sources-title`,d.name)} · ${d.station} (${d.period}) · ${d.water} · ${d.rentArea}</li>`).join("")}</ul></details>`;
 
 function row(d,m) {

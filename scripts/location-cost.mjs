@@ -6,7 +6,7 @@ export function locationCost(fue){
     <p>Junalla pääset molemmilta asemilta suoraan lentoasemalle. Torreblancassa katso ensin radan ja rannan väliin jääviä kortteleita. Carvajalissa tarkista nousu rannalta asemalle. Jos palaisit illalla mieluummin taksilla, laske mukaan vain ne kyydit, joita todella käyttäisit.</p>
     <p><a href="https://www.renfe.com/content/dam/renfe-viajeros/cercanias/mapas/pdf/mapa_malaga_abril_2025.pdf">Renfen C1-linjan asemat (PDF)</a> · <a href="/budjetti/#talven-hinta">Laske koko talven kulut</a></p>`:
     `<h3>Playa del Cura vai Los Locos lasten kanssa?</h3>
-    <p>Jos palaatte rannalta päiväunille, kokeilkaa ensin reittiä rannalta ovelle rattaiden kanssa. Playa del Cura sopii perheelle, joka käy myös keskustassa syömässä. Los Locos voi olla parempi valinta, jos asunto on lähellä rantaa ja illat kuluvat omalla terassilla.</p>
+    <p>Jos palaatte kesken rantapäivän päiväunille, tarkistakaa, pääseekö rannalta ovelle rattailla. Playa del Cura sopii perheelle, joka käy myös keskustassa syömässä. Los Locos voi olla parempi valinta, jos asunto on lähellä rantaa ja illat kuluvat omalla terassilla.</p>
     <h3>La Mata vai keskusta talveksi ilman autoa?</h3>
     <p>Jos käyt keskustassa monta kertaa viikossa, laske bussimatkat koko kuukaudelta. La Matassa voit säästää matkoissa, jos kauppa ja päivittäinen kävelyreitti ovat jo naapurissa. Aikaiselle lentoasemabussille lähtöä helpottaa asunto <a href="#asemalta">linja-autoaseman lähellä</a>.</p>
     <p><a href="https://torrevieja.avanzagrupo.com/">Tarkista Avanzan vuorot ja hinnat</a> · <a href="/kohteet/torrevieja/#majoituskartta">Katso ranta-alueet kartalla</a></p>`;

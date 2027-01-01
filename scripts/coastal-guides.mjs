@@ -31,7 +31,7 @@ const guides=[
  ride:`Ota <a href="/kohteet/alicante/">Alicanten</a> Luceros-asemalta TRAM-linja L1 Benidormiin. Vaihda Benidormin asemalla linjalle L9 Dénian suuntaan ja jää pois Alteassa. Tarkista pysäkin nimi huolella. Olla Altea on eri pysäkki kauempana keskustasta.`,
  tip:`<a href="/kohteet/benidorm/">Benidormista</a> pääset perille pelkällä L9:llä. Jos jatkat saman päivän aikana <a href="/kohteet/calp/">Calpiin</a>, tarkista etukäteen myös paluumatkan vaihto Benidormissa.`,
  stay:"Rantakatu vai vanhakaupunki?",
- sleep:"Jos uit joka aamu tai kuljet lastenrattaiden kanssa, etsisin huonetta La Rodan läheltä. Vanhassakaupungissa valitsisin majapaikan sen mukaan, kuinka pitkälle laukut joutuu kantamaan. Pyydä majoittajalta lähin paikka, jossa taksi voi pysähtyä. Kartan lyhin reitti saattaa kulkea portaita.",
+ sleep:"Jos uit joka aamu tai liikut rattaiden kanssa, etsi huonetta La Rodan läheltä. Vanhassakaupungissa kannattaa selvittää, kuinka pitkän matkan joudut kantamaan laukkuja. Pyydä majoittajalta lähin paikka, jossa taksi voi pysähtyä. Kartan lyhin reitti saattaa kulkea portaita.",
  sources:[[cv+'itinerarios/que-ver-en-altea-en-un-dia','Valencian alueen matkailutoimisto · kävelyreitti'],[cv+'alacant-alicante/altea/playas/playa-de-la-roda','La Rodan rantatiedot']]
 },
 {
@@ -62,7 +62,7 @@ const guides=[
  ride:`Villajoyosa ja La Vila Joiosa ovat sama kaupunki. Ota <a href="/kohteet/alicante/">Alicanten</a> Luceros-asemalta TRAM-linja L1 kohti Benidormia. Jos tähtäät keskustaan, jää pois Creuetassa. Alicantesta tullessa sitä edeltävä pysäkki on nimeltään La Vila Joiosa.`,
  tip:`<a href="/kohteet/benidorm/">Benidormista</a> tullessa valitse L1 Lucerosin suuntaan. Paluumatkalla tarkista laiturilta määränpää. Alicante ja Benidorm ovat vastakkaisissa suunnissa.`,
  stay:"Päiväretki vai yö Villajoyosassa?",
- sleep:"Alicantesta ehtii hyvin päiväretkelle. Yöpyisin Playa Centron tuntumassa, jos haluaisin aamu-uinnille ennen aamiaista. Etsi kartalta rannan nimi ennen varaamista. La Vila Joiosan kunnan alueelle mahtuu muitakin rantoja, ja majapaikka voi olla kaukana värikkäistä taloista.",
+ sleep:"Alicantesta ehtii hyvin päiväretkelle. Jos haluat uimaan ennen aamiaista, etsi majapaikkaa Playa Centron tuntumasta. Tarkista rannan nimi kartalta ennen varausta. La Vila Joiosan kunnan alueelle mahtuu muitakin rantoja, ja majapaikka voi olla kaukana värikkäistä taloista.",
  sources:[['casas-sobre-la-muralla','Muurin talot'],['paseo-de-san-pedro','Rantakatu'],['playa-centro','Playa Centro'],['chocolates-valor','Valorin kierrokset']].map(([path,label])=>[vila+path+'/',label])
 }
 ];
