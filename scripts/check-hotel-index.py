@@ -20,7 +20,7 @@ def route(r):
     if f.is_dir():f=f/'index.html'
     return r.fulfill(body=f.read_bytes(),content_type='application/javascript' if f.suffix in ('.js','.mjs') else mimetypes.guess_type(f.name)[0])
 with sync_playwright() as pw:
-    b=pw.webkit.launch() if '--webkit' in sys.argv else pw.chromium.launch(channel='msedge')
+    b=pw.webkit.launch() if '--webkit' in sys.argv else pw.chromium.launch(channel='msedge') if '--chrome' in sys.argv else pw.firefox.launch()
     ctx=b.new_context(has_touch=True,reduced_motion='reduce')
     ctx.route('**/*',route)
     p=ctx.new_page()
