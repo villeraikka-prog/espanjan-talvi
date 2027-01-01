@@ -9,10 +9,13 @@ live='--live' in sys.argv
 base='https://espanjaopas.fi' if live else 'https://localhost'
 path='/espanjan-halvimmat-lomakohteet/'
 events=[]
+opens=[]
 def route(r):
     u=urlsplit(r.request.url)
     if '/mittaus/' in u.path:
         events.append(r.request.post_data)
+        if u.path.endswith('/linkki') and '|Expedia|' in r.request.post_data:
+            opens.append(tuple(r.request.headers.get(k) for k in ('x-guide-open','x-placement-open','x-offer-seen')))
         return r.fulfill(status=204)
     if not r.request.url.startswith(base+'/') or '/cdn-cgi/' in u.path:return r.abort()
     if live:return r.continue_()
@@ -73,9 +76,13 @@ with sync_playwright() as pw:
     ad.evaluate("a=>a.scrollIntoView({block:'center',behavior:'instant'})")
     p.wait_for_timeout(1350)
     ad.tap()
+    ad.press("Enter")
+    L('a[rel=sponsored]').last.press("Enter")
     p.wait_for_timeout(500)
     assert not errors,errors
     assert len(ctx.pages)==1 and p.url==base+path
+    if not live:
+        assert len(opens)==3 and opens[0]==('1','1','1') and opens[1]==(None,None,None) and opens[2][:2]==(None,'1'),opens
     if live:assert not events,events
     else:
         if '--webkit' not in sys.argv:assert any('stage-preferences' in e for e in events),events

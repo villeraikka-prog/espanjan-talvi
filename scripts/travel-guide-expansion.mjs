@@ -218,10 +218,10 @@ export const seasonalTravelArticles = [
   {
     slug: "espanja-kesakuussa",
     title: "Espanja kesäkuussa",
-    pageTitle: "Espanja kesäkuussa – sää, merivesi ja parhaat rannat",
+    pageTitle: "Espanja kesäkuussa – uimavesi, helteet ja juhannus",
     description: "Missä Espanjassa tarkenee uida kesäkuussa? Vertaa Alicanten, Torreviejan, Málagan ja Valencian säätä ja katso, miten juhannus näkyy Alicantessa.",
     topic: "Alkukesä Manner-Espanjassa",
-    lede: "Kesäkuussa päivän ylin on Alicantessa ja Málagassa keskimäärin 28 °C. Jos toivot vähintään 20-asteista uimavettä, valitse mieluummin Alicante. Siellä meriveden keskiarvo on 21,8 °C, Málagassa 19,8 °C.",
+    lede: "Alicantessa ja Málagassa päivän ylin lämpötila on kesäkuussa keskimäärin 28 °C. Uimarille eron tekee meri. Alicanten edustalla vesi on keskimäärin 21,8 °C ja Málagan edustalla 19,8 °C. Jos vältät hellettä, katso myös Valencian kesäkuun ensimmäistä viikkoa.",
     jumps: [["kesakuu-saataulukko","Sää ja merivesi"],["rantapaiva","Rannan valinta"],["juhannus","Juhannus Alicantessa"]],
     quickGuide: {
       compareMonths: true,

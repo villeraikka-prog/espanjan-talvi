@@ -82,5 +82,16 @@ assert.equal(await send(sample,{"X-Offer-Seen":"1"}),204);
 for(const slot of ["stage-open-seen","stage-open-unseen"])
   assert.equal(db.prepare("SELECT sum(hits) AS n FROM link_events WHERE placement=?").get(slot).n,1);
 assert.equal(db.prepare("SELECT sum(hits) AS n FROM clicks").get().n,total+6);
+for(const flag of ["1","0","invalid"]){
+  const headers={"X-Placement-Open":"1","X-Offer-Seen":flag};
+  assert.equal(await send(sample,headers),204);
+  assert.equal(await send(sample,headers,"nakyma"),204);
+  assert.equal(await send(sample,{...headers,DNT:"1"}),204);
+  assert.equal(await send("/budjetti/|internal|stage-visit",headers),204);
+}
+for(const type of ["first-seen","first-unconfirmed"]){
+  assert.equal(db.prepare("SELECT hits FROM link_events WHERE page=? AND partner='internal' AND placement=? AND category='Kiwi.com' AND section='eo_week_2'").get(sample.split("|")[0],type).hits,1);
+}
+assert.equal(db.prepare("SELECT sum(hits) AS n FROM clicks").get().n,total+9);
 db.close();
 console.log(details.length+" placements checked including repeat clicks and privacy opt-outs");

@@ -40,16 +40,20 @@ if (document.querySelector("main") && document.querySelector('link[rel="canonica
 
 // Only send a canonical path, a partner and a fixed placement key. Never send form selections.
 const qualifiedOffers = new Set();
+const openedOffers = new Set();
 function countPartner(event) {
   if (!event.isTrusted || event.defaultPrevented || (event.type === "auxclick" && event.button !== 1)) return;
   const link = event.target.closest?.('a[rel~="sponsored"], a[data-next]');
   const key = placementKey(link);
   if (key) {
-    const first = !key.includes("|internal|") && firstStage("outbound");
-    sendCount("/mittaus/linkki",key,first ? {
-      "X-Guide-Open":"1",
-      "X-Offer-Seen":qualifiedOffers.has(key) ? "1" : "0"
-    } : {});
+    const headers={};
+    if (!key.includes("|internal|") && !openedOffers.has(key)) {
+      openedOffers.add(key);
+      headers["X-Placement-Open"]="1";
+      headers["X-Offer-Seen"]=qualifiedOffers.has(key) ? "1" : "0";
+      if(firstStage("outbound"))headers["X-Guide-Open"]="1";
+    }
+    sendCount("/mittaus/linkki",key,headers);
   }
 }
 function placementKey(link) {

@@ -22,7 +22,11 @@ def count(rows):
     return c
 seen=count(views)
 opened=count([r for r in events if r['partner']!='internal'])
-stages=count([r for r in events if r['partner']=='internal'])
+stages=count([r for r in events if r['partner']=='internal' and r['placement'].startswith('stage-')])
+first=collections.Counter()
+for r in events:
+    if r['partner']=='internal' and r['placement'] in ('first-seen','first-unconfirmed'):
+        first[r['page'],r['category'],r['section'],r['placement']]+=r['hits']
 totals=collections.Counter()
 for row in clicks:totals[row['page'],row['partner']]+=row['hits']
 for (p,b,k),n in opened.items():totals[p,b]-=n
@@ -46,5 +50,8 @@ with output.open('w',encoding='utf-8-sig',newline='') as h:
         writer.writerow(map(safe,['',rows[0]['campaign_name_en'],'',slot,'','',*stats(rows),'','Ei nykyisessä linkkiluettelossa']))
     for p,b,k in (set(seen)|set(opened))-{key(r) for r in inventory if r['slot']==key(r)[2]}:
         writer.writerow([p,b,k,'',seen[p,b,k],opened[p,b,k],'','','','','','','D1-koonti tai poistunut paikka'])
+    for (p,b,k,kind),n in sorted(first.items()):
+        label='näytön jälkeen' if kind=='first-seen' else 'ilman vahvistettua näyttöä'
+        writer.writerow(map(safe,[p,b,k,'','','','','','','','','','Ensimmäisiä avauksia '+label+' '+str(n)]))
     for (p,b,k),n in stages.items():writer.writerow([p,b,k,'','','','','','','','','','Vaihetapahtumia '+str(n)])
 print(len(inventory),'links.',sum(opened.values()),'opens.',sum(seen.values()),'views. Unassigned opens:',sum(totals.values()))

@@ -28,8 +28,23 @@ const choices={
     ["hotelli-vai-loma-asunto-espanjassa/","Hotelli vai loma-asunto?","Laske mukaan loppusiivous ja tarkista, miten saat avaimet, jos lento saapuu myöhään."],
     ["fuengirola-vai-benidorm/#talvi","Fuengirola vai Benidorm talvella?","Vertaa helmikuun ilmaa ja merivettä ennen lentokentän valintaa."]]
 };
+// Short, route-specific decisions that sit next to the relevant comparison.
+const decisions={
+  "fuengirola-vai-benidorm":["Kannattaako puolihoidosta maksaa enemmän?",'Merkitse ensin, monenako iltana ehditte syödä hotellilla. Jos vietätte kaksi iltaa retkillä, varaa <a href="/elinkustannukset/#paivabudjetti">rahaa ravintolaillallisiin</a> myös puolihoidossa.'],
+  "benidorm-vai-torrevieja":["Kumpi loma tulee halvemmaksi?",'Toukokuussa 2026 hotellihuone maksoi Torreviejassa keskimäärin 79,47 € ja Benidormissa 103,11 € yöltä. Viikon ero oli 165,48 €. <a href="/espanjan-halvimmat-lomakohteet/#aineisto">Hotellitilasto</a> antaa vertailukohdan. Käytä alla omia tarjouksiasi, sillä esimerkiksi puolihoito voi muuttaa järjestyksen.'],
+  "hiihtoloma-espanjassa":["Minne Espanjaan hiihtolomalla?",'Jos kahdessa hotellissa on lapsille sopiva lämmitetty allas, ratkaise valinta iltojen perusteella. <a href="/artikkelit/fuengirola-vai-benidorm/#laskuri">Vertaa Fuengirolan ja Benidormin puolihoitoa</a> vain niiltä illoilta, joina perhe ehtii hotellille syömään.'],
+  "autonvuokraus-espanjassa":["Vuokra-auton nouto Alicantessa ja Málagassa",'Jos vietät ensimmäiset päivät keskustassa, pyydä tarjous myös myöhemmästä noudosta kaupungista. Lisää siihen <a href="/artikkelit/alicanten-lentokentalta-keskustaan/">Alicanten C6-bussin</a> tai <a href="/artikkelit/malagan-lentokentalta-keskustaan/">Málagan C1-junan</a> liput. Vähennä säästöstä mahdollinen maksu auton palautuksesta eri toimipisteeseen.'],
+  "alicanten-lentokentalta-calpiin":["Pääseekö Calpiin samalla bussilla?",'Jos lipussa on vaihto Benidormissa, vertaa pysäkkien nimiä. <a href="/artikkelit/alicanten-lentokentalta-benidormiin/#perilla">Levanten pysäkki ja Benidormin linja-autoasema</a> ovat eri paikkoja. Tarkista myös, mistä paluubussi lähtee.'],
+  "costa-calida-ilman-autoa":["Murcian lentoasemalta Cartagenaan ja rannikolle",'Jos lentoja on tarjolla sekä Murciaan että Alicanteen, vertaa koko menomatkaa hotellille. <a href="/artikkelit/torrevieja-vai-los-alcazares/">Torreviejan ja Los Alcázaresin vertailusta</a> näet, miten rannan valinta vaikuttaa myös matkaan Alicanten lentoasemalta.']
+};
 export function guideRoutes(html){
   const slug=html.match(/<link rel="canonical" href="https:\/\/espanjaopas\.fi\/artikkelit\/([^/]+)\/"/)?.[1];
+  if(Object.hasOwn(decisions,slug)){
+    const [title,copy]=decisions[slug];
+    const heading=title+"</h2>";
+    if(html.split(heading).length!==2)throw Error("Check decision heading "+slug);
+    html=html.replace(heading,heading+"<p>"+copy+"</p>");
+  }
   if(!Object.hasOwn(choices,slug))return html;
   const [id,title,...items]=choices[slug];
   const anchor=new RegExp('<section [^>]*\\bid="'+id+'"');

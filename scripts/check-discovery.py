@@ -77,6 +77,18 @@ for source,(_,targets) in crawled.items():
 parents=defaultdict(set)
 for p,children in graph.items():
     for child in children:parents[child].add(p)
+# Links must be in visible editorial copy, not just shared navigation or hidden widgets.
+for source,targets in {
+    "/espanjan-halvimmat-lomakohteet/":["espanja-huhtikuussa","espanja-kesakuussa","hiihtoloma-espanjassa",
+        "alicanten-lentokentalta-keskustaan","alicanten-lentokentalta-benidormiin",
+        "malagan-lentokentalta-keskustaan","malagan-lentokentalta-marbellaan","autonvuokraus-espanjassa"],
+    "/artikkelit/autonvuokraus-espanjassa/":["alicanten-lentokentalta-keskustaan","malagan-lentokentalta-keskustaan"],
+    "/artikkelit/hiihtoloma-espanjassa/":["fuengirola-vai-benidorm"],
+}.items():
+    for slug in targets:
+        assert source in inline["/artikkelit/"+slug+"/"],(source,slug)
+assert "/artikkelit/" in inline["/lomaviikon-saa/"]
+assert "/artikkelit/fuengirola-vai-benidorm/" in inline["/elinkustannukset/"]
 todo=deque(["/"])
 depth={"/":0}
 while todo:

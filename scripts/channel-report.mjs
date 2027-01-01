@@ -1,3 +1,4 @@
+import {reconcile} from "./reconcile.mjs";
 import {evidence} from "./spring-report.mjs";
 import {winterReport} from "./winter-report.mjs";
 // Private tool. Inputs are local exports for one reporting period. Never serve them from public/.
@@ -58,6 +59,9 @@ for(const r of tp){
   if(!match || r.type!=="redirect")item.notes.push("TP · "+r.campaign_name_en+" · "+r.sub_id+" · "+r.type);
 }
 const outside=partnerRows(others.filter(inRange),events);
+const auditLog=reconcile(from,to,[clicks,detail,visible],tp,events,outside);
+const matchedRows=auditLog.list.filter(r=>r.opens||r.seen||r.quick||r.matched);
+const networkCount=field=>auditLog.list.reduce((n,r)=>n+(r[field]||0),0);
 for(const r of outside){
   const item=page(r.page||"Kohdistamatta");
   item.network+=Number(r.openings);
@@ -155,6 +159,13 @@ ${to>="2026-12-31"?evidence(outside,from,to,detail,visible,tp):""}
 <h2>Matkasuunnittelija</h2><p>${["preferences","plan","prices","budget","compared"].map((stage,i)=>["Säätoiveita muokattu","Kohde valittu vertailuun","Hintahakuun","Budjettiin","Hintoja verrattu"][i]+" "+(to<"2026-12-31"&&["plan","budget"].includes(stage)?"–":detail.filter(r=>inRange(r)&&r.page==="/lomaviikon-saa/"&&r.partner==="internal"&&r.placement==="stage-"+stage).reduce((n,r)=>n+Number(r.hits),0))).join(" · ")}. Vaiheet lasketaan kerran sivulatausta kohti. Kohdevalinnan ja budjettiin siirtymisen mittaus alkoi 31.12.2026.</p>
 <div class="cards">${cards.map(([name,value,source])=>`<div>${name}<strong>${value}</strong><small>${source}</small></div>`).join("")}</div>
 <h2>Näkikö lukija avaamansa linkin?</h2>
+<h2>Linkkipaikat ja verkostojen täsmäytys</h2>
+<p>D1:n päivä-, sivu- ja kumppanisummien eroja on ${auditLog.errors.length}. Ensimmäisiä avauksia yli kokonaismäärän on ${auditLog.violations.length} rivillä.</p>
+<p>Saman linkin ja raportointipäivän perusteella enintään ${networkCount("matched")} verkostoavausta vastaa omaa avausta. Ilman vastaavaa avausta jäi ${networkCount("unconfirmed")}. Aikavyöhyke, mittauksen esto tai automaattinen tarkistus voi vaikuttaa. Luvut eivät osoita myyntiä.</p>
+<p>${["Expedia","Interhome"].map(name=>name+" · "+(outside.some(r=>r.partner===name)?"linkkirivejä mukana":"linkkikohtainen verkostoraportti puuttuu")).join(" / ")}. Viiva tarkoittaa, ettei kyseiselle päivälle löytynyt vertailuriviä.</p>
+<section tabindex="0"><table><thead><tr><th>Päivä ja linkki</th><th>D1-avaukset</th><th>Ensimmäiset näkymän jälkeen</th><th>Ensimmäiset ilman vahvistettua näkymää</th><th>Verkosto</th><th>Yhteisiä enintään</th></tr></thead>
+<tbody>${matchedRows.map(r=>`<tr><td>${esc(r.day)} · ${esc(r.page)}<br>${esc(r.partner)} · ${esc(r.slot)}</td><td>${r.opens}</td><td>${r.seen+r.quick?r.seen:"—"}</td><td>${r.seen+r.quick?r.quick:"—"}</td><td>${r.network??"—"}</td><td>${r.matched??"—"}</td></tr>`).join("")}</tbody></table></section>
+<p>Linkkipaikan ensimmäinen avaus lasketaan kerran sivulatausta kohti. Uusi erittely alkoi tammikuussa 2027. Vanhoista avauksista tietoa ei ole. Näyttö edellyttää, että vähintään puolet linkistä näkyi sekunnin ajan.</p>
 <p>Ensimmäisiä avauksia sivulatauksilla: ${firstOpen}. Sama linkkipaikka oli näkynyt vähintään sekunnin: ${seenOpen}. Ilman vahvistettua näyttöä: ${unconfirmedOpen}. Tieto puuttuu: ${firstOpen-seenOpen-unconfirmedOpen}.</p>
 <p>Näkyvyys mitataan selaimessa ennen ensimmäistä avausta. Vähintään puolet linkistä on oltava näkyvissä yhtäjaksoisesti. Nopea avaus voi jäädä ilman näyttöä. Luokitus ei kerro, päätyikö lukija kumppanille. Ensimmäinen täysi päivä 2.1.2027 UTC.</p>
 <p>Mukana Travelpayouts (TP) ${others.length?"ja "+esc([...new Set(others.map(r=>r.partner))].join(", ")):"ilman muiden verkostojen myyntitietoja"}. TP merkitsi ${totalDay("bots")} ohjausta boteiksi. Luokitus puuttui ${totalDay("unknown")} ohjaukselta. Molemmat ryhmät on jätetty ohjausluvun ulkopuolelle.</p>

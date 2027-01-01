@@ -49,6 +49,14 @@ async function record(request, env, view = false) {
     if (partner === "internal") await detail.run();
     else {
       const statements = [total(),detail];
+      // Subset of the detail above, never a second paid click. Values come from
+      // validated placements only. No page-load ID or visitor ID is transmitted.
+      const visibility=h.get("X-Offer-Seen");
+      if(h.get("X-Placement-Open")==="1" && (visibility==="0" || visibility==="1")){
+        statements.push(env.CLICKS.prepare(
+          "INSERT INTO link_events(day,page,partner,placement,category,section,hits) VALUES(date('now'),?,'internal',?,?,?,1) ON CONFLICT(day,page,partner,placement,category,section) DO UPDATE SET hits=hits+1"
+        ).bind(page,visibility==="1"?"first-seen":"first-unconfirmed",partner,slot));
+      }
       if (h.get("X-Guide-Open")==="1") {
         statements.push(env.CLICKS.prepare(
           "INSERT INTO link_events(day,page,partner,placement,category,section,hits) VALUES(date('now'),?,'internal','stage-outbound','vaihe','Ensimmäinen kumppaniklikkaus',1) ON CONFLICT(day,page,partner,placement,category,section) DO UPDATE SET hits=hits+1"

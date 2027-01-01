@@ -349,10 +349,10 @@ export const months = [
     nextText:"Huhtikuussa Málagan seudulla päivän ylin nousee keskimäärin 21,4 asteeseen. Meri lämpenee maaliskuusta alle asteen.",next:4,
   },
   {
-    slug:"espanja-huhtikuussa", name:"Espanja huhtikuussa", title:"Espanja huhtikuussa – sää, merivesi ja lämpimät kohteet",
+    slug:"espanja-huhtikuussa", name:"Espanja huhtikuussa", title:"Espanja huhtikuussa – milloin on lämpimintä?",
     teaser:"Rannalle vai kaupunkiin? Katso myös, milloin meri lämpenee sinulle sopivaksi.",
     summary:"Missä Espanjassa on lämpimintä huhtikuussa? Vertaa neljän rannikkokohteen säätä ja katso, milloin merivesi lämpenee sinulle sopivaksi.",
-    lead:"Huhtikuussa Málagan ja Alicanten seudulla päivän ylin lämpötila on keskimäärin 21 °C, mutta merivesi on vasta noin 16-asteista. Aurinkoisena päivänä rannalla voi jo viihtyä pitkään. Jos haluat uida joka päivä, valitse lämmitetty allas tai siirrä matkaa kesään.",
+    lead:"Jos haet lämpimiä iltapäiviä Málagassa, valitse huhtikuun loppu. Kuun viimeisellä viikolla lämpötila nousi vähintään 22 asteeseen ainakin neljänä päivänä 19 vuonna 25:stä. Ensimmäisellä viikolla sama onnistui vain viitenä vuonna. Merivesi on vielä noin 16-asteista.",
     month:4, ids:["malaga","alicante","torrevieja","almeria"],
     question:"Missä Manner-Espanjassa on lämpimintä huhtikuussa?",
     answer:"Vertailun kahdeksasta sääasemasta lämpimin on huhtikuussa sisämaassa Murciassa. Päivän ylin lämpötila on siellä keskimäärin 23,3 °C. Rannikolla Almería ja Málaga ovat päivisin yhtä lämpimiä. Sademäärissä on kuitenkin eroa. Almerían lentoasemalla sataa huhtikuussa keskimäärin 17 mm ja Málagan lentoasemalla 44 mm.",

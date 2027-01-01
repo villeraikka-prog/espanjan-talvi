@@ -17,7 +17,7 @@ const entries=Object.entries(towns);
 const ad=(url,label)=>`<a href="${url.replaceAll("&","&amp;")}" target="_blank" rel="sponsored">Mainoslinkki · ${label} ↗</a>`;
 export function weekPage({photo,renderImage,renderHead,renderHeader,renderBreadcrumbs,renderFooter,canonicalOrigin}){
  const route="/lomaviikon-saa/";
- const title="Espanjan sää lomaviikolla – vertaa säätä ja matkan hintaa | Espanjaopas";
+ const title="Espanjan sää omalla lomaviikolla – 25 vuoden säätilastot | Espanjaopas";
  const description="Vertaa Alicanten, Málagan, Murcian ja Valencian säätä omalla lomaviikollasi. Katso lämpö- ja sadetilastot vuosilta 2002–2026 ja laske kahden matkan hinta.";
  const breadcrumb=[["Etusivu","/"],["Oppaat","/artikkelit/"],["Lomaviikon sää",route]].map(([name,url])=>({name,url:canonicalOrigin+url}));
  const mapStyles='<link rel="stylesheet" href="/assets/week-weather.css"><link rel="stylesheet" href="/assets/may-evidence.css"><script type="module" src="/assets/week-weather.mjs"></script>';
@@ -28,8 +28,8 @@ ${renderHeader("/lomaviikon-saa/")}
 ${renderBreadcrumbs("Lomaviikon sää",'<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>')}
 <div class="editorial-hero page-hero"><header class="page-heading">
 <p class="eyebrow">Manner-Espanja · 2002–2026</p>
-<h1>Lomaviikon sää ja matkan hinta Espanjassa</h1>
-<p class="lede">Valitse lähtöpäivä ja katso, kuinka usein lomaviikolla on ollut toivomasi sää. Voit myös vertailla kahden matkan hintoja.</p>
+<h1>Millainen sää Espanjassa on ollut lomaviikollasi?</h1>
+<p class="lede">Valitse lähtöpäivä, matkan kesto ja toivomasi lämpötila. Näet, kuinka monena vuonna sää on sopinut suunnitelmiisi Alicantessa, Málagassa, Murciassa ja Valenciassa. Jos päivät joustavat, etsi lämpimämpi viikko enintään 30 päivää aiemmin tai myöhemmin.</p>
 <nav class="week-jumps" aria-label="Lomaviikon vertailut"><a href="#lomasaavertailu">Katso oman viikon säätilastot ↓</a><a href="#kevat">Vertaa tammi–kesäkuun viikkoja</a><a href="#viikon-hinta">Matkojen hinnat</a></nav></header>${renderImage(photo,{eager:true})}</div>
 <section id="lomasaavertailu">
 ${months.flatMap((_,i)=>(["","-alku","-loppu",...(autumnSlots[i+1]??[]).map(k=>"-"+k)]).map(suffix=>`<span class="wk-anchor" id="kuu-${i+1}${suffix}" aria-hidden="true"></span>`)).join("")}

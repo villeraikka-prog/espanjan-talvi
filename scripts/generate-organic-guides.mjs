@@ -407,9 +407,10 @@ function renderArticleDirectory(photo) {
       </header>${renderImage(photo, { eager: true })}</div>
       <div class="prose section-first">
         ${directoryChoices()}
-        <section><h2>Päiväretket Costa Blancalla</h2><p><a href="/artikkelit/altea/">Altean vanhakaupunki ja La Rodan ranta</a> · <a href="/artikkelit/villajoyosa/">Villajoyosan värikkäät talot ja suklaamuseo</a></p></section>
+        <section><h2>Päiväretket Costa Blancalla</h2><p>Alicantesta pääset ilman vaihtoa <a href="/artikkelit/villajoyosa/">Villajoyosan värikkäille rantakaduille</a>. Jos haluat kävellä <a href="/artikkelit/altea/">Altean vanhaankaupunkiin</a>, varaa aikaa junanvaihtoon Benidormissa ja nousuun kirkkoaukiolle.</p></section>
         <section id="matkan-suunnittelu">
           <h2>Matka-aika ja rannikkokohteet</h2>
+          <p>Onko lähtöpäivä jo tiedossa? <a href="/lomaviikon-saa/">Vertaa oman lomaviikon säätä neljässä kaupungissa</a>. Jos matkan ajankohta on auki, katso <a href="/espanjan-halvimmat-lomakohteet/">missä hotelliyö maksoi vähiten eri kuukausina</a>.</p>
           <ul class="guide-directory-grid" role="list">
             <li><a href="/artikkelit/paasiainen-espanjassa/">Pääsiäinen Espanjassa 2027</a><p>Tarkista matkapäivät ja vertaa neljän kaupungin kulkueita sekä majoitusalueita.</p></li>
             <li><a href="/artikkelit/hotelli-vai-loma-asunto-espanjassa/">Hotelli vai loma-asunto Espanjassa?</a><p>Laske, kuinka monen yön jälkeen loma-asunto tulee hotellia halvemmaksi.</p></li>
