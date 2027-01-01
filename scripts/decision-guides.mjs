@@ -127,8 +127,8 @@ export function decisionPages(env) {
     const places = g.sides?.map(([id,,,,,region])=>[id,region || get(id).name]);
     const tools = g.slug===coastPair?[["aluevalitsin","Valitse majoitusalue"]]:lei(g) ? [["lomavalinta","Valitse kohde"],["matkahinta","Laske hinta"]]
       : g.walkPlanner ? [["majoitushinta","Vertaa majoituksia"],["rantamatka","Laske kävelymatka"]]
-      : twoTowns(g) ? [["kulut","Vertaa hintoja"]] : [];
-    if(hasBill(g.slug))tools.push(["loppuhinta","Koko matkan hinta"]);
+      : twoTowns(g) ? [["kulut","Laske matkakulut"]] : [];
+    if(hasBill(g.slug))tools.push(["loppuhinta","Vertaa tarjouksia"]);
     const pairActions = [...tools,["vertailu",twoTowns(g)?"Kumpi sopii minulle?":"Sää ja vuokrat"],...(!tools.length ? [["arki","Arki perillä"]] : []),["kartat","Kartat"]];
     const sections = g.sides
       ? [...places.map(([id,name])=>["opas-"+id,name]),...tools,["vertailu","Sää ja vuokrat"],["arki","Arki perillä"],["kartat","Kartat"]]

@@ -30,7 +30,7 @@ function render(data){
   $("dates").hidden=!!error;
 
   $("compare").hidden=!!error;
-  if(error)$("dates").textContent="";
+  if(error){$("dates").textContent="";chosen.clear();showCards(true);}
   if(error){
     $("status").textContent="";
     return;
@@ -58,6 +58,23 @@ function second(time){
   $("b-month").value=date.getUTCMonth()+1;
   options("b-day",new Date(Date.UTC(2027,value("b-month"),0)).getUTCDate(),date.getUTCDate());
 }
+// Keep guide links available without JavaScript and honour direct links from the chart.
+const cards=[...$("cards").children];
+let chosen=new Set();
+function showCards(all){
+  $("more").hidden=!chosen.size;
+  $("more").setAttribute("aria-expanded",String(all));
+  $("more").textContent=all?"Näytä vain vertailun kohteet":"Näytä kaikki kohteet";
+  for(const card of cards) card.hidden=!all&&!chosen.has(card.id);
+}
+$("more").addEventListener("click",()=>showCards($("more").getAttribute("aria-expanded")!=="true"));
+window.addEventListener("hashchange",()=>{
+  const target=cards.find(card=>"#"+card.id===location.hash);
+  if(target?.hidden){
+    showCards(true);
+    target.scrollIntoView();
+  }
+});
 function compare(data,time,prefs,ids){
   if(shift!==null)second(time);
   for(const key of ["a","b"]){
@@ -73,6 +90,12 @@ function compare(data,time,prefs,ids){
     link.textContent=towns[id]+" · tarkista hinnat ↓";
     return {key,id,time:start,data:data[id],label:period(start,prefs.length)};
   });
+  const next=new Set(trips.map(t=>"viikko-"+t.id));
+  if(!chosen.size || chosen.size!==next.size || [...next].some(id=>!chosen.has(id))){
+    const direct=!chosen.size && cards.some(c=>"#"+c.id===location.hash&&!next.has(c.id));
+    chosen=next;
+    showCards(direct);
+  }
   const result=paired(trips,prefs);
   $("rule").textContent=prefs.length+" päivää · tavoite vähintään "+prefs.need+(prefs.need===1?" päivä":" päivää")+" · päivän ylin "+(prefs.high===60?"vähintään "+prefs.low:prefs.low+"–"+prefs.high)+" °C"+(prefs.rain?" · sadetta alle 1 mm päivässä":"");
   trips.forEach(({key,label},i)=>{
@@ -220,6 +243,7 @@ async function boot(){
   $("tool").hidden=false;
   $("loading").hidden=true;
   mountSpring(data);
+  cards.find(card=>"#"+card.id===location.hash)?.scrollIntoView();
   if(location.hash==="#kevat")document.getElementById("kevat").scrollIntoView();
   if(location.hash==="#matkasuunnittelija")document.getElementById("matkasuunnittelija").scrollIntoView();
   if(location.hash==="#viikon-hinta")document.getElementById("viikon-hinta").scrollIntoView();

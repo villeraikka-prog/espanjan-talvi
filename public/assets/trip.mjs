@@ -50,13 +50,21 @@ if (main && document.querySelector('link[rel="canonical"]')) {
   main.querySelector("[data-initial-tools]")?.remove();
   main.prepend(bar, message);
   const menu=document.querySelector(".site-header .site-nav");
+  let placeTools;
   if(menu){
-    const small=matchMedia("(max-width:760px)");
-    const placeTools=()=>small.matches ? menu.append(bar) : message.before(bar);
-    placeTools();
+    const small=matchMedia("(max-width:850px)");
+    const wide=matchMedia("(min-width:80rem)");
+    placeTools=()=>{
+      if(small.matches) { if(bar.parentElement!==menu) menu.append(bar); }
+      else if(wide.matches && !trip.month && trip.comparison.length<2) { if(bar.previousElementSibling!==menu) menu.after(bar); }
+      else if(bar.nextElementSibling!==message) message.before(bar);
+    };
+    wide.addEventListener("change",placeTools);
+
     small.addEventListener("change",placeTools);
   }
   function reflect() {
+    placeTools?.();
     saved.textContent = `${trip.favorites.length ? "♥" : "♡"} Oma matka (${trip.favorites.length})`;
     status.textContent = trip.month ? months[trip.month - 1] : "";
     resume.hidden = trip.comparison.length < 2;

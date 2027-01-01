@@ -43,8 +43,8 @@ export const DESTINATION_CATEGORY_LABELS = Object.freeze({
 export const DESTINATION_ASSESSMENT_METHOD = Object.freeze({
   version: "2026-11-01-v4",
   heading: "Miten kohteita arvioidaan?",
-  explanation: "Annamme tähtiä erikseen esimerkiksi rannoista ja joukkoliikenteestä. Tähdet ovat toimituksen arvioita. Emme laske niitä yhteen tai aseta kohteita paremmuusjärjestykseen. Lähteiden tai mainintojen määrä ei vaikuta pisteisiin. Merkintä ”Ei arvioitu” tarkoittaa, että tietoa on liian vähän tai sitä ei voi erottaa lähialueiden tiedoista.",
-  sharedScope: "Arvio koskee koko kohdetta. Tarkista omalta majoitusalueeltasi, miten pääset liikkumaan ja mitkä palvelut ovat auki matkasi aikana.",
+  explanation: "Toimitus arvioi rannat, joukkoliikenteen ja muut ominaisuudet erikseen. Emme laske tähdistä kokonaisarvosanaa. Lähteiden tai mainintojen määrä ei vaikuta pisteisiin. ”Ei arvioitu” tarkoittaa, että tietoa on liian vähän tai se koskee laajempaa aluetta.",
+  sharedScope: "Arvio koskee koko kohdetta. Tarkista vielä oman majoitusalueesi kulkuyhteydet ja palvelujen aukioloajat.",
   scale: [
     { score: 1, label: "Tarjonta on hyvin rajallista" },
     { score: 2, label: "Vaihtoehtoja on vähän tai ne ovat kaukana toisistaan" },

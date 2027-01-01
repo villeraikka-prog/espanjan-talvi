@@ -145,3 +145,8 @@
 #kevat .season-data span:last-child{white-space:nowrap}
 #kevat .season-weeks button>strong:empty{display:none}
 #season-return{font-weight:bold}
+
+#wk-more:not([hidden]){display:block;margin:1rem 0;padding:.65rem 1rem;min-height:46px;background:#e6f0e9;border:1px solid #99b4ac;border-radius:.65rem;color:#134940;font:600 1rem/1.35 system-ui;cursor:pointer}
+#wk-more:hover{background:#ffdfaa}
+#wk-cards article[hidden]{display:none}
+#wk-cards article:only-child,#wk-cards:not(:has(article:not([hidden]) ~ article:not([hidden]))) article:not([hidden]){grid-column:1/-1}

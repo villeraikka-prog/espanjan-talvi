@@ -170,6 +170,11 @@ def run(br):
     print("Filters, ranking, dates and seven widths OK",flush=True)
     p.set_viewport_size(dict(width=390,height=844))
     p.evaluate("window.addEventListener('click',e=>{if(e.target.closest('[rel~=sponsored]'))e.preventDefault()})")
+    if L('#wk-more').is_visible():
+        if L('#wk-more').get_attribute('aria-expanded')=='true': L('#wk-more').click()
+        assert 1<=L('#wk-cards article:visible').count()<=2
+        L('#wk-more').click()
+        assert L('#wk-cards article:visible').count()==4
     ads=L('main [rel~=sponsored]').all()
     assert len(ads)==10
     for a in ads:

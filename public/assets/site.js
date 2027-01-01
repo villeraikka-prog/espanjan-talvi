@@ -21,11 +21,14 @@ if (header && navigation) {
   navigation.addEventListener("click", event => {
     if (event.target.closest("a")) setOpen(false);
   });
+  document.addEventListener("focusin", event => {
+    if (header.hasAttribute("data-menu-open") && !header.contains(event.target)) setOpen(false);
+  });
   document.addEventListener("click", event => {
     if (header.hasAttribute("data-menu-open") && !header.contains(event.target)) setOpen(false);
   });
   window.matchMedia("(max-width: 850px)").addEventListener("change", () => setOpen(false));
-  header.addEventListener("keydown", (event) => {
+  document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && header.hasAttribute("data-menu-open")) {
       setOpen(false);
       toggle.focus();
@@ -359,4 +362,115 @@ for (const index of document.querySelectorAll(".guide-index")) {
     if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
     target.focus({preventScroll:true});
   });
+}
+
+// Short reading paths on phones. Keep the complete article available in HTML and print.
+{
+  const phone = matchMedia("screen and (max-width: 700px)");
+  const folds = [];
+  function group(items, label) {
+    const first = items[0];
+    if (!first || first.closest("details") || items.some(e=>e.querySelector("input,button,select,form,[rel~=sponsored]"))) return;
+    const box=document.createElement("details");
+    box.className="reading-more";
+    const title=document.createElement("summary");
+    title.textContent=label;
+    box.append(title);
+    const heading=first.querySelector(":scope > h2,:scope > h3");
+    if(heading?.textContent.trim()===label)heading.classList.add("reading-title");
+    folds.push({box,items});
+  }
+  function section(selector,label) {
+    const block=document.querySelector(selector);
+    if(block) group([block],label);
+  }
+  const main=document.querySelector("main");
+  if(main){
+    const path=location.pathname;
+    const secondary = {
+      "/espanja-ilman-autoa/":["miten-vertailu-toimii","kaudet","osoitetesti"],
+      "/talvehtiminen-espanjassa/":["aloitus","aikataulu","matkailuautolla","palvelut","lista"],
+      "/vuokraus/":["haun-rajaus","asunnon-talvi","kysy"],
+
+    };
+    for(const id of secondary[path]||[]){
+      const el=document.getElementById(id);
+      const h=el?.querySelector("h2");
+      if(h)group([el],h.textContent.trim());
+    }
+    if(path==="/budjetti/"){
+      for(const block of main.querySelectorAll("section.section-narrow")){
+        const h=block.querySelector(":scope > h2");
+        if(h)group([block],"Talven kustannukset, vakuus ja laskutapa");
+      }
+    }
+    if(main.querySelector(".month-strip")){
+      section(".destination-profile-section.destination-winter-highlights","Lisää tekemistä ja retkivinkkejä");
+      section(".destination-profile-section:has(#vuodenajat)","Vuodenajat ja paras matka-aika");
+      section(".destination-profile-section:has(#torrevieja-long-stay-title)","Talvi Torreviejassa");
+      section(".alc-day","Alicanten linna ja retket käytännössä");
+      section("#kolme-paivaa","Kolmen päivän ohjelma");
+      section("#vera-retket + .vera-trips","Retkikohteet lähellä");
+    }
+    section(".week-plan > ol","Avaa viikon päiväohjelma");
+    section("#lomatoive .season-advice","Vinkit kahden kohteen valintaan");
+    section("#matkavinkit:has(>h2)","Lisää lomavinkkejä");
+    if(path==="/artikkelit/espanja-toukokuussa/")section("#viikonloppu:has(>h2)","Pakkausvinkit");
+  }
+  const directory=document.querySelector(".destination-directory-groups");
+  if(directory){
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="directory-density";
+    directory.before(button);
+    function layout(full){
+      directory.classList.toggle("compact-directory",!full);
+      button.textContent=full?"Tiivistä kohdelista":"Näytä myös kohdekuvaukset";
+      button.setAttribute("aria-expanded",String(full));
+    }
+    layout(false);
+    button.addEventListener("click",()=>layout(directory.classList.contains("compact-directory")));
+  }
+  for(const row of document.querySelectorAll(".routes tbody tr[data-destination-card]")){
+    const cell=row.cells[3];
+    if(!cell)continue;
+    const toggle=document.createElement("button");
+    toggle.type="button";
+    toggle.className="route-expand";
+    function expand(open){
+      row.classList.toggle("route-short",!open);
+      toggle.setAttribute("aria-expanded",String(open));
+      toggle.textContent=open?"Sulje reitit":"Näytä reitit";
+      toggle.setAttribute("aria-label",toggle.textContent+" · "+row.dataset.name);
+    }
+    toggle.addEventListener("click",()=>expand(row.classList.contains("route-short")));
+    expand(false);
+    row.cells[0].append(toggle);
+    document.getElementById("destination-search")?.addEventListener("input",e=>expand(!!e.target.value.trim()));
+    document.getElementById("clear-directory")?.addEventListener("click",()=>expand(false));
+  }
+  if(folds.length){
+    function reveal(node) {
+      for(const {box} of folds) if(box.contains(node))box.open=true;
+    }
+    function sync(){
+      for(const {box,items} of folds){
+        if(!phone.matches && box.isConnected)box.replaceWith(...items);
+        if(phone.matches && !box.isConnected){
+          const focused=items.some(el=>el.contains(document.activeElement));
+          items[0].before(box);
+          box.append(...items);
+          box.open=focused;
+        }
+      }
+      reveal(document.getElementById(location.hash.slice(1)));
+    }
+    sync();
+    phone.addEventListener("change",sync);
+    document.addEventListener("click",event=>{
+      const a=event.target.closest('a[href^="#"]');
+      if(a)reveal(document.getElementById(a.hash.slice(1)));
+    },true);
+    window.addEventListener("hashchange",()=>reveal(document.getElementById(location.hash.slice(1))));
+  }
 }

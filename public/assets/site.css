@@ -2012,3 +2012,103 @@ main .choice-photo :focus-visible{outline:3px solid #d88a26;outline-offset:3px}
    color:#ffe0a2;font-family:Georgia,serif;font-weight:500;line-height:1.25;letter-spacing:0;font-variant-numeric:tabular-nums
  }
 }
+
+/* Keep personal shortcuts alongside navigation while the itinerary is empty. */
+@media screen and (min-width:80rem) {
+  body .site-header:has(> .trip-tools) {gap:1rem}
+  body .site-header:has(> .trip-tools) .site-nav {column-gap:clamp(.65rem,1.1vw,1.15rem)}
+  body .site-header > .trip-tools {display:flex;flex:none;gap:.45rem;width:auto;margin:0;padding:0}
+  body .site-header > .trip-tools a {padding-inline:.65rem;font-size:.92rem}
+}
+@media screen and (max-width:850px) {
+  body .site-header .site-nav .trip-tools {grid-column:1/-1;display:flex;flex-wrap:wrap;border-top:1px solid var(--line);padding:.6rem 0 0}
+}
+body main .page-hero .page-heading .week-jumps {
+  display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem
+}
+body main .page-hero .page-heading :is(.week-jumps,.profile-actions,.loma-nav) a:not([hidden]) {
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  min-height:46px;padding:.55rem .75rem;margin:0;border-radius:.7rem;
+  font:650 .96rem/1.35 system-ui;color:white;background:#083f43;
+  border:1px solid #94b5af;text-decoration:none
+}
+body main .page-hero .page-heading :is(.week-jumps,.profile-actions,.loma-nav) a:first-child {
+  background:var(--sand);color:var(--lagoon);border-color:transparent
+}
+body main .page-hero .page-heading :is(.week-jumps,.profile-actions,.loma-nav) a:is(:hover,:focus-visible) {
+  background:white;color:#083f43;text-decoration:underline;text-underline-offset:.2em
+}
+body .page-heading .loma-nav [hidden] {display:none!important}
+@media screen and (max-width:600px) {
+  body main .page-hero .page-heading :is(.week-jumps,.profile-actions,.loma-nav) {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:1rem 0 0
+  }
+  body main .page-hero .page-heading :is(.week-jumps,.profile-actions,.loma-nav) a:not([hidden]) {padding:.52rem .32rem;font-size:.92rem}
+  body main .page-hero .page-heading :is(.week-jumps,.profile-actions,.loma-nav) a:first-child,
+  body main .page-hero .page-heading .loma-nav:has([hidden]) a:last-child {grid-column:1/-1}
+}
+
+/* Shorter reading paths for small screens. */
+.route-expand {display:none}
+@media screen and (max-width:700px) {
+  body main details.reading-more {
+    min-width:0;margin: .8rem 0;padding:0;border:1px solid #c5d6cd;
+    background:#fffefa;border-radius:.9rem;overflow-wrap:anywhere;
+  }
+  body main details.reading-more > summary {
+    display:flex;align-items:center;justify-content:space-between;gap:.7rem;
+    color:#0a514e;font:650 1rem/1.4 system-ui;cursor:pointer;
+    list-style:none;min-height:52px;padding:.8rem 1rem;
+  }
+  .reading-more > summary::-webkit-details-marker {display:none}
+  body main details.reading-more > summary::after {content:"+";font:500 1.4rem system-ui}
+  body main details.reading-more[open] > summary::after {content:"−"}
+  body main details.reading-more[open] > summary {background:#e5f1eb;border-radius:.9rem .9rem 0 0}
+  .reading-more .reading-title {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  body main .reading-more > :is(ol,section:not([class])) {padding-inline:1rem}
+  body main .reading-more > section {margin:0;scroll-margin-top:6rem}
+  body main .routes tr.route-short td:nth-child(n+4) {display:none}
+  body main .routes th {display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:.45rem}
+  body main .routes th .small-note {grid-column:1}
+  body main .routes .route-expand {
+    display:block;grid-column:2;grid-row:1/3;min-height:44px;background:#e6f1eb;
+    color:#134940;border:1px solid #bed3c7;border-radius:.65rem;padding:.45rem .6rem;
+    font:600 .92rem/1.25 system-ui;cursor:pointer
+  }
+  body main .routes .route-expand[aria-expanded=true]{background:#134940;color:#fff}
+  body main .routes tr.route-short td:is(:nth-child(2),:nth-child(3)){margin-bottom:0}
+  body main .destination-directory-card__body > .eyebrow {display:none}
+  body main .destination-directory-card__body {padding:.6rem .9rem .8rem;gap:.35rem}
+  body main .destination-directory-card__body > p {margin-block:.25rem;line-height:1.45}
+  body main .destination-directory-photo img {height:clamp(100px,28vw,150px)}
+  body main .week-plan ol {gap:.6rem;margin-block:.6rem}
+  body main .week-plan ol li p {margin-block:.35rem}
+}
+
+.directory-density{display:none}
+@media screen and (max-width:700px){
+  body main .directory-density {display:block;margin:.75rem 0 1rem;min-height:44px;background:#e6f1eb;border:1px solid #aac9bf;border-radius:.7rem;padding:.65rem .9rem;color:#134940;font:600 1rem system-ui;cursor:pointer}
+  body main .compact-directory .destination-directory-card__body > p:not(.destination-directory-type){display:none}
+  body main .compact-directory .destination-directory-card:not([hidden]){display:grid;grid-template-columns:34% minmax(0,1fr);align-items:start}
+  body main .compact-directory .destination-directory-photo img{height:110px}
+  body main .compact-directory .destination-directory-photo figcaption {padding:.2rem .4rem;overflow-wrap:anywhere}
+  body main .compact-directory .destination-directory-photo summary {font-size:.82rem;line-height:1.35;min-height:44px}
+  body main .compact-directory .destination-directory-card:has(figcaption details[open]) {grid-template-columns:minmax(0,1fr)}
+  body main .compact-directory .destination-directory-card__body {padding:.65rem;overflow-wrap:anywhere;min-width:0}
+  body main .compact-directory .destination-directory-card__body h3 a {font-size:1.25rem}
+  body main .compact-directory .destination-directory-card__body > a {font-size:.92rem;line-height:1.4}
+}
+
+body #wk-tool .week-next-price:not([hidden]),body #loma-snapshot #loma-get-stay:not([hidden]){
+  display:inline-flex;align-items:center;min-height:46px;padding:.65rem .9rem;
+  font:650 .98rem/1.4 system-ui;background:#125650;color:#fff;border-radius:.75rem;text-decoration:none
+}
+body #wk-tool .week-next-price:hover,body #loma-snapshot #loma-get-stay:hover{text-decoration:underline}
+#loma-quote-reference:not([hidden]){background:#e8f4ec;border-left:4px solid #207366;color:#103e3e;padding:.8rem;margin-block:.6rem;font-weight:600}
+
+@media screen and (max-width:700px){
+  body main .compact-directory .destination-directory-card > .favorite {grid-column:1/-1;justify-self:stretch;margin:.45rem .8rem .75rem;min-height:44px}
+  body main .reading-more > .destination-profile-section,
+  body main .reading-more > section.section-narrow {padding:1rem}
+  body main .reading-more > section > .section-heading {margin-top:0}
+}

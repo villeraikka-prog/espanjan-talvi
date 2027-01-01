@@ -33,7 +33,10 @@ def check(page, base):
     page.goto(base + "/budjetti/?kohde=fuengirola#lomabudjetti", wait_until="domcontentloaded")
     page.locator('[data-holiday="pair"]').click()
     assert "".join(page.locator("#loma-total").inner_text().split()) == "1500,00€"
-    page.locator("#matkahaut summary").click()
+    page.locator("#loma-get-stay").click()
+    assert page.url.endswith("#loma-majoitushaku")
+    assert "yöltä" in page.locator("#loma-quote-reference").inner_text()
+    page.locator("#matkahaut details:has(a[rel~=sponsored]) summary").click()
     for city, flight, ticket in [("fuengirola", 0, 2), ("torrevieja", 1, 3)]:
         page.locator("#loma-city").select_option(city)
         ads = page.locator("#lomabudjetti a[rel~=sponsored]:visible").all()

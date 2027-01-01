@@ -77,6 +77,7 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
     el("flights").hidden=!el("flights").querySelector("a:not([hidden])");
     el("get-flight").hidden=!name||el("flights").hidden;
     el("get-stay").hidden=!name;
+    el("get-stay").textContent=name?name+" · Vertaa majoitusta ↓":"Hae majoitusta ↓";
     if(!name)return;
     const airport=el("route");
     const route=Object.hasOwn(routes,id);
@@ -200,6 +201,16 @@ if (typeof document!=="undefined" && document.getElementById("lomabudjetti")) {
       }
     }
     valid=!message;
+    // Keep the search anchored to the same party and stay as the quote.
+    const reference=el("quote-reference");
+    reference.hidden=!valid||!city.value||Number(nights)<1;
+    el("get-stay").hidden=!city.value || (!invalidNights && Number(nights)===0);
+    if(!reference.hidden){
+      const n=Number(nights),party=adults+children;
+      const stay=raw.stay;
+      reference.textContent=party+(party===1?" matkustaja":" matkustajaa")+" · "+n+(n===1?" yö":" yötä")+
+        (stay>0?" · Laskurissa "+money(stay)+" eli "+money(Math.round(stay/n))+" yöltä koko seurueelle.":" · Hae koko seurueen hinta kaikkine maksuineen.");
+    }
     const missing=Object.entries(raw).some(([k,v])=>k!=="paid"&&k!=="stay"&&v===null);
     showCeiling(limit,Number(nights),valid?other:null,missing);
     room.render({limit,other:valid?other:null,nights:Number(nights),missing,city:city.value?city.selectedOptions[0].textContent:""});

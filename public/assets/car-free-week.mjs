@@ -22,6 +22,14 @@ if(typeof document!=="undefined"&&document.getElementById("wk-tool")){
   const saved=new Map();
   let active,comparison;
   const children=el("children");
+  const action=document.createElement("a");
+  action.className="week-next-price";
+  el("advice").after(action);
+  action.addEventListener("click",e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+    if(action.hash==="#wk-offers")el("offers").open=true;
+    else document.dispatchEvent(new CustomEvent("week:airport",{detail:{id:city.value,people:people.value}}));
+  });
   function syncChildren(){
     for(const o of children.options)o.disabled=Number(o.value)>=Number(people.value);
     if(+children.value>=+people.value)children.value=String(+people.value-1);
@@ -69,6 +77,7 @@ if(typeof document!=="undefined"&&document.getElementById("wk-tool")){
     const days=rows.map(([s,c],i)=>({kind:s.value,price:read(c,"päivä "+(i+1))}));
     const costs=Object.fromEntries(fields.map(k=>[k,read(el(k),el(k).labels[0].textContent)]));
     const advice=el("advice");
+    action.hidden=true;
     if(invalid.length){
       el("quick").textContent="Täydennä puuttuvat hinnat ↓";
       output.textContent="Täytä tai korjaa "+invalid.join(", ")+". Käytä lukuja 0–99 999,99. Jos matka ei maksa mitään, merkitse 0.";
@@ -78,6 +87,13 @@ if(typeof document!=="undefined"&&document.getElementById("wk-tool")){
     const count=Number(people.value);
     const {foot,car:total,limit,saving,local,outings}=weekCost(count,days,costs);
     comparison={foot,car:total};
+    const transfer=saving>0 && Object.hasOwn(routes,city.value);
+    const rental=saving<=0 && car!=="spain";
+    action.hidden=!transfer&&!rental;
+    action.href=transfer?"#kuljetusvertailu":"#wk-offers";
+    action.textContent=transfer?"Vertaa kenttäkyytiä ja julkista liikennettä ↓":"Tarkista vuokra-auton hinta ↓";
+    el("offers").querySelector("summary").textContent=picks.includes("first")&&document.querySelectorAll("[data-week-ad]:not([hidden])").length>1?"Autonvuokra ja retkiliput":"Vuokra-auton hinta";
+
     const verdict=saving===0?"Vaihtoehdot maksavat yhtä paljon":(saving>0?"Ilman autoa säästät ":"Autolla säästät ")+money(Math.abs(saving));
     el("quick").textContent=verdict+" · Katso erittely ↓";
     const point=limit>0?"Samalla ohjelmalla auto tulee halvemmaksi, jos viikon vuokra vakuutuksineen jää alle "+money(limit)+".":limit===0?"Jo auton muut kulut maksavat yhtä paljon kuin autoton viikko.":"Auton muut kulut ylittävät autottoman viikon hinnan jo ilman vuokraa.";

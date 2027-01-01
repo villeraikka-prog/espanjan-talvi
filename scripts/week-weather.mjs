@@ -32,8 +32,8 @@ ${renderBreadcrumbs("Lomaviikon sää",'<a href="/artikkelit/">Oppaat</a><span a
 <div class="editorial-hero page-hero"><header class="page-heading">
 <p class="eyebrow">Manner-Espanja · 2002–2026</p>
 <h1>Lomaviikon sää ja matkan hinta Espanjassa</h1>
-<p class="lede">Toivotko viikolta ainakin neljää 25 asteen päivää? Alicantessa tämä toteutui toukokuun ensimmäisellä viikolla 4 vuonna 25:stä ja viimeisellä viikolla 18 vuonna 24:stä.</p>
-<a href="#lomasaavertailu">Tarkista oman viikon säätilastot ↓</a> · <a href="#kevat">Vertaa kevään lomaviikkoja ↓</a> · <a href="#viikon-hinta">Vertaa kahta matkaa ↓</a></header>${renderImage(photo,{eager:true})}</div>
+<p class="lede">Yltääkö lämpötila Alicantessa 25 asteeseen ainakin neljänä päivänä viikossa? Toukokuun alussa näin kävi 4 vuonna 25:stä ja kuun lopussa 18 vuonna 24:stä.</p>
+<nav class="week-jumps" aria-label="Lomaviikon vertailut"><a href="#lomasaavertailu">Katso oman viikon säätilastot ↓</a><a href="#kevat">Kevään viikot</a><a href="#viikon-hinta">Matkojen hinnat</a></nav></header>${renderImage(photo,{eager:true})}</div>
 <section id="lomasaavertailu">
 ${months.flatMap((_,i)=>(guides[i+1]?["","-alku","-loppu",...(autumnSlots[i+1]??[]).map(k=>"-"+k)]:[""]).map(suffix=>`<span class="wk-anchor" id="kuu-${i+1}${suffix}" aria-hidden="true"></span>`)).join("")}
 <h2>Missä lämpöä riittää?</h2>
@@ -109,7 +109,8 @@ ${["Lennot meno–paluu","Majoitus","Kyydit","Muut kulut"].map((name,j)=>`<label
 <table><thead><tr><th scope="col">Kohde</th><th scope="col">1.–7.5.</th><th scope="col">25.–31.5.</th></tr></thead><tbody>${entries.map(([id,name])=>`<tr><th scope="row">${name}</th>${sample(id,1)}${sample(id,25)}</tr>`).join("")}</tbody></table>
 <p>Murcia on sisämaassa. Jos haet rantalomaa, katso myös <a href="/meriveden-lampotila-espanjassa/">meriveden lämpötilat</a> ja <a href="/artikkelit/espanja-kesakuussa/">kesäkuun uimakelit</a>.</p></section>
 <section id="wk-travel"><h2>Suunnittele matka</h2><p id="wk-dates" hidden></p><p>Hae hinnat samoille päiville ja koko seurueelle. Valintasi eivät siirry varauspalveluihin. Mainoslinkit avautuvat uuteen välilehteen. Voimme saada varauksesta palkkion.</p>
-<div class="wk-trips">${entries.map(([id,name])=>{
+<button type="button" id="wk-more" aria-controls="wk-cards" aria-expanded="false" hidden>Näytä kaikki kohteet</button>
+<div class="wk-trips" id="wk-cards">${entries.map(([id,name])=>{
  const h=hotelSearch(id,"eo-week-"+id);
  const home=staySearch(id,"week-"+id);
  return `<article id="viikko-${id}"><h3>${name}</h3>

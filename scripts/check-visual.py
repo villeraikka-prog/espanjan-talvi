@@ -65,11 +65,16 @@ with sync_playwright() as pw:
                 L('#comparison-month').select_option('5')
                 assert L('#comparison-month').input_value()=='5'
             if w==390 and path in ['/lomaviikon-saa/','/budjetti/']:
-                btn=L('.page-hero .page-heading > a[href^="#"]').first
+                btn=L('.page-hero .page-heading nav a[href^="#"]').first
                 assert btn.evaluate("e=>getComputedStyle(e).backgroundColor!=='rgba(0, 0, 0, 0)'")
                 btn.click()
                 assert p.url.endswith(btn.get_attribute('href'))
-            if w==1440:assert L('main > .trip-tools').is_visible()
+            if w==1440:assert L('.trip-tools').is_visible()
+            if w==768:
+                L('.site-menu-toggle').click()
+                L('.site-nav .trip-tools a').first.wait_for()
+                p.keyboard.press('Escape')
+                assert L('.site-menu-toggle').get_attribute('aria-expanded')=='false'
         print('OK',path,flush=True)
     assert not errors,errors[:5]
     c.close()
