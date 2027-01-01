@@ -23,16 +23,82 @@ function showAreas(index){
 }
 buttons.forEach((b,i)=>b.onclick=()=>showAreas(i));
 areas.forEach(a=>{a.parentElement.hidden=false;a.onchange=()=>showAreas()});
+const imported=[false,false];
+function legCost(i){
+  const adults=el("n1"),kids=el("n2");
+  const people=+adults.value + +kids.value;
+  if(![adults,kids].every(f=>f.value&&f.validity.valid))return null;
+  let total=0;
+  for(const key of ["fare"+i+"0","fare"+i+"1","plus"+i]){
+    const f=el(key),raw=f.value.trim();
+    const valid=/^\d{1,5}([.,]\d{1,2})?$/.test(raw);
+    f.setAttribute("aria-invalid",String(!!raw&&!valid));
+    if(!raw&&key.startsWith("plus"))continue;
+    if(!valid)return null;
+    const perPerson=key.startsWith("fare")&&el("unit"+key.slice(4)).value==="person";
+    total+=Math.round(Number(raw.replace(",","."))*100)*(perPerson?people:1);
+  }
+  return total;
+}
+for(const i of [0,1]){
+  el("use"+i).onclick=()=>{
+    const cost=legCost(i),field=el("transfer"+i);
+    if(cost===null||cost>9999999)return;
+    if(field.value.trim()&&!confirm("Korvataanko tämän kohteen kyytikulut?"))return;
+    field.value=(cost/100).toFixed(2).replace(".",",");
+    imported[i]=true;
+    update();
+    field.focus();
+  };
+}
+function splitRoutes(event){
+  const id=event.target.id;
+  for(const i of [0,1]){
+    const changed=id==="jd-airport"+i||id==="jd-mode"+i;
+    const party=id==="jd-n1"||id==="jd-n2";
+    const leg=event.target.closest(".jd-leg")===el("use"+i).parentElement;
+    if(id==="jd-transfer"+i)imported[i]=false;
+    if(leg&&id.startsWith("jd-unit"))el("fare"+id.slice(-2)).value="";
+    if(changed||party){
+      for(const field of el("use"+i).parentElement.querySelectorAll("input"))field.value="";
+    }
+    if(imported[i]&&(party||leg||changed)){
+      el("transfer"+i).value="";
+      imported[i]=false;
+    }
+  }
+  update();
+}
+function travelSummary(){
+  const costs=[0,1].map(i=>{
+    const cost=legCost(i),button=el("use"+i);
+    button.disabled=cost===null||cost>9999999||imported[i];
+    button.textContent=imported[i]?"Siirretty laskuriin":"Siirrä kyydit laskuriin";
+    el("cost"+i).textContent=cost===null?"Täytä molemmat hinnat ja tarkista matkustajamäärä.":cost>9999999?"Enimmäissumma on 99 999,99 €.":"Meno ja paluu "+euro(cost);
+    const car=el("mode"+i).value==="car";
+    const prices=["flight","transfer","car"].map(k=>{
+      const s=el(k+i).value.replace(/[ \u00a0\u202f]/g,"");
+      if(!s&&k===(car?"transfer":"car"))return 0;
+      return /^\d{1,5}([.,]\d{1,2})?$/.test(s)?Math.round(Number(s.replace(",","."))*100):null;
+    });
+    return prices.includes(null)?null:prices.reduce((a,b)=>a+b,0);
+  });
+  const result=el("travel");
+  const diff=costs[0]-costs[1];
+  result.textContent=costs.includes(null)?"Täytä lennot ja kyydit tai auton hinta kummallekin kohteelle. Merkitse 0, jos kulu sisältyy hintaan.":
+    "Matkat ilman majoitusta · Jávea "+euro(costs[0])+" · Dénia "+euro(costs[1])+". "+(diff===0?"Matkat maksavat yhtä paljon.":(diff>0?"Déniaan":"Jáveaan")+" matkustaminen on "+euro(Math.abs(diff))+" edullisempaa.");
+}
 function routes(){
   const show=new Set();
   for(const i of [0,1]){
     const v=el("airport"+i).value==="v", mode=el("mode"+i).value;
     show.add(v?"vlc":"alc");
+    if(mode==="shared"){show.add(i===0&&!v?"shared":"ask");continue;}
     show.add(mode==="bus"?"bus":mode==="car"?(v?"car":"auto"):(i?"d":"j")+(v?"v":"a"));
   }
   for(const a of el("routes").children)a.hidden=!show.has(a.dataset.offer);
   el("route-tip").textContent=[
-    show.has("dv")?"Pyydä Valencian kentältä Déniaan erillinen tarjous majoittajalta.":"",
+    show.has("ask")?"Varmista yhteiskyydin saatavuus ja pysäkki majoittajalta ennen lentojen varausta.":"",
     show.has("bus")?"Tarkista myös viimeinen yhteys majoitusalueelle.":"",
     show.has("auto")||show.has("car")?"Kirjaa vuokra-auto vain autoriville.":"",
     "Kun vaihdat reittiä, päivitä hinnat itse."
@@ -41,6 +107,7 @@ function routes(){
 const euro=n=>(n/100).toLocaleString("fi-FI",{style:"currency",currency:"EUR",minimumFractionDigits:n%100?2:0});
 function update(){
   routes();
+  travelSummary();
   go.disabled=true;
   const totals=el("totals"),result=el("result");
   totals.replaceChildren();
@@ -86,7 +153,7 @@ go.onclick=()=>{
   if(sendPair(q))location.assign("/budjetti/?kohde=javea-xabia&verrokki=denia&esimerkki=pari#lomavertailu");
   else el("help").textContent="Hintoja ei voitu siirtää. Salli välilehden tallennustila ja yritä uudelleen.";
 };
-el("calc").oninput=update;
+el("calc").oninput=splitRoutes;
 window.addEventListener("pageshow",()=>{update();if(!buttons.some(b=>b.ariaPressed==="true"))showAreas()});
 el("presets").hidden=el("calc").hidden=false;
 update();

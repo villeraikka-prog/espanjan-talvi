@@ -29,7 +29,7 @@ const lagoonReturns = {
 for (const [city,[id,to,advice]] of Object.entries(transfers)) {
   if(city==="denia"){
     add("kohteet/denia","hyvat-ja-huonot-puolet","Alicanten lentoasemalta Déniaan ja takaisin",
-      'Tarkista ensin <a href="https://www.alsa.es/">Alsan bussivuorot</a> molempiin suuntiin. Jos aamun ensimmäinen yhteys ei ehdi lennollesi, voit mennä Déniaan bussilla ja varata auton vain paluumatkalle. Pyydä hinta koko seurueelle majoituksen ovelta asti.',
+      'Katso ensin <a href="https://www.alsa.es/documents/d/bus/l525-denia-alicante-aeropuerto">Alsan suora L525-bussi (PDF)</a> molempiin suuntiin. <a href="/artikkelit/javea-vai-denia/#kenttamatkat">Vertaa reittejä Alicantesta ja Valenciasta</a>. Jos aamun ensimmäinen yhteys ei ehdi lennollesi, voit mennä Déniaan bussilla ja varata auton vain paluumatkalle. Pyydä hinta koko seurueelle majoituksen ovelta asti.',
       [id,"Alicanten lentoasemalta Déniaan"],["den_paluu","Déniasta Alicanten lentoasemalle"]);
   } else if (lagoonReturns[city]) {
     const [back,from] = lagoonReturns[city];

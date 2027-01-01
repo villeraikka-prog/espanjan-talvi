@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 import mimetypes,os,sys
 
 root=Path(__file__).resolve().parents[1]/"public"
-base="https://espanjaopas.fi"
+base="https://espanjaopas.fi" if "--live" in sys.argv else "https://localhost"
 live="--live" in sys.argv
 webkit="--webkit" in sys.argv
 snap=os.getenv("ENTRY_SNAP")
@@ -46,7 +46,7 @@ with sync_playwright() as pw:
     p.goto(url)
     p.set_default_timeout(6500)
     L("#jd-calc").wait_for()
-    assert L("[rel~=sponsored]").count()==11
+    assert L("[rel~=sponsored]").count()==12
     for w in [320,375,430,768,1024,1440]:
         p.set_viewport_size(dict(width=w,height=810))
         p.evaluate("document.querySelector('#majoitushinta').scrollIntoView({behavior:'instant'})")
@@ -60,12 +60,38 @@ with sync_playwright() as pw:
     L("#jd-area0").press("ArrowUp")
     L("#jd-area0").press("Enter")
     L("#jd-area0").select_option("3")
+    L("#jd-legs summary").tap()
+    for i in [0,1]:
+        L(f"#jd-fare{i}0").fill("29,50")
+        L(f"#jd-unit{i}1").select_option("group")
+        L(f"#jd-fare{i}1").fill("100")
+        L(f"#jd-plus{i}").fill("8")
+        L(f"#jd-use{i}").tap()
+        assert L(f"#jd-transfer{i}").input_value()=="167,00"
+        L(f"#jd-flight{i}").fill(str(300+i*50))
+    assert "50" in L("#jd-travel").inner_text() and "467" in L("#jd-travel").inner_text()
+    for w in [320,390,768,1366]:
+        p.set_viewport_size(dict(width=w,height=850))
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),w
+        assert L("#jd-legs").evaluate("e=>[...e.querySelectorAll('div,button')].every(a=>a.scrollWidth<=a.clientWidth+1)")
+        if snap and w in [320,1366]:L("#jd-legs").screenshot(path=f"{snap}-legs{w}.jpg")
+    p.set_viewport_size(dict(width=375,height=810))
+    L("#jd-fare00").fill("-1")
+    assert L("#jd-use0").is_disabled() and not L("#jd-transfer0").input_value()
+    L("#jd-mode0").select_option("shared")
+    assert L("[data-offer=shared]").is_visible()
+    L("#jd-n1").fill("3")
+    assert not L("#jd-transfer1").input_value()
+    L("#jd-n1").fill("2")
+    for i in [0,1]:L(f"#jd-flight{i}").fill("")
+    L("#jd-legs summary").tap()
     L("#jd-mode0").select_option("taxi")
     L("#jd-mode1").select_option("taxi")
     assert L("[data-offer=ja]:visible,[data-offer=da]:visible").count()==2
     L("#jd-airport0").select_option("v")
     L("#jd-airport1").select_option("v")
     assert L("[data-offer=jv]").is_visible() and not L("[data-offer=da]").is_visible()
+    assert L("[data-offer=dv]").is_visible() and "valencia-airport-denia" in L("[data-offer=dv]").get_attribute("href")
     L("#jd-mode1").select_option("car")
     ad=L("[data-offer=car]")
     p.evaluate("window.addEventListener('click',e=>{if(e.target.closest('[rel~=sponsored]'))e.preventDefault()})")
@@ -86,10 +112,11 @@ with sync_playwright() as pw:
     assert L("#compare-stay").input_value()=="450,00"
     assert L("#compare-car").input_value()=="150,00"
     assert "500" not in p.url
-    assert any("eo_jd_car" in x for x in hits) and any("eo_jd_car" in x for x in seen),(hits,seen)
-    for k in ["visit","preferences","plan","calculator","pair-budget"]:
+    if live:assert not hits and not seen
+    else:assert any("eo_jd_car" in x for x in hits) and any("eo_jd_car" in x for x in seen),(hits,seen)
+    for k in [] if live else ["visit","preferences","plan","calculator","pair-budget"]:
         if webkit and k=="preferences":continue # WebKit select_option sends synthetic input
-        assert sum(x.endswith("|stage-"+k) for x in hits)==1,(k,hits)
+        assert hits.count("/artikkelit/javea-vai-denia/|internal|stage-"+k)==1,(k,hits)
     c.close()
     c,p=context(br,False)
     p.goto(url)

@@ -68,7 +68,7 @@ const roundTrip=`<section class="jr" id="javea-menopaluu" aria-labelledby="jr-ti
 <a href="#javea-kartta">Vertaa alueita ja pysäkkejä kartalla</a> · <a href="/artikkelit/javea-vai-denia/">Jávea vai Dénia ilman autoa?</a>
 </section>`;
 export const airports = `<section class="ja-guide" id="lentokentalta" aria-labelledby="ja-air"><p class="eyebrow">Alicante vai Valencia?</p><h2 id="ja-air">Alicanten vai Valencian lentokentältä Jáveaan?</h2>
-<p>Jos et vuokraa autoa, aloita Alicanten kenttäkuljetuksen pysäkeistä. Valenciasta tullessa katso ensin, miltä asemalta bussi lähtee. <a href="#javea-menopaluu">Vertaa lentojen ja kenttämatkojen yhteishintaa</a> molempiin suuntiin.</p>
+<p>Jos et vuokraa autoa, aloita Alicanten kenttäkuljetuksen pysäkeistä. Valenciasta tullessa katso ensin, miltä asemalta bussi lähtee. Jos harkitset myös Déniaa, <a href="/artikkelit/javea-vai-denia/#kenttamatkat">vertaa molempien kohteiden kenttämatkoja</a>. <a href="#javea-menopaluu">Vertaa lentojen ja kenttämatkojen yhteishintaa</a> molempiin suuntiin.</p>
 <div class="ja-grid ja-air">
 <article id="jx-alc"><h3>Alicante · ALC</h3><p><a href="${shuttleUrl}">Beniconnectin Costa Connect</a> tarjoaa Jáveassa kahdeksan pysäkkivaihtoehtoa. <a href="#kenttapysakit">Katso pysäkit kartalta</a> ennen varausta. Jos yövyt satamassa, etsi nimellä Rotonda de los Delfines.</p>
 <p>Itse ajomatka kestää noin tunnin. Kentällä voit joutua odottamaan muita matkustajia. Jos tarvitset vielä taksin pysäkiltä, vertaa yhteishintaa suoraan kyytiin ovelle.</p>

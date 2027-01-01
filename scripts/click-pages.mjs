@@ -843,6 +843,7 @@ export const events = {
   "/artikkelit/javea-vai-denia/|Kiwitaxi|eo_jd_ja": ["kenttäkyyti","Vertaa omia tarjouksiasi"],
   "/artikkelit/javea-vai-denia/|Kiwitaxi|eo_jd_jv": ["kenttäkyyti","Vertaa omia tarjouksiasi"],
   "/artikkelit/javea-vai-denia/|Kiwitaxi|eo_jd_da": ["kenttäkyyti","Vertaa omia tarjouksiasi"],
+  "/artikkelit/javea-vai-denia/|Kiwitaxi|eo_jd_dv": ["kenttäkyyti","Vertaa omia tarjouksiasi"],
   "/artikkelit/javea-vai-denia/|EconomyBookings|eo_jd_car": ["auto","Vertaa omia tarjouksiasi"],
   "/artikkelit/javea-vai-denia/|Auto Europe|eo_b_javeavaiden_alccar": ["auto","Autolla rannalta toiselle"],
   "/artikkelit/los-alcazares-vai-san-pedro-del-pinatar/|Expedia|e-los-alcazares-vai-san-p-los-alcazares": ["hotelli","Hotellit kartalla"],
