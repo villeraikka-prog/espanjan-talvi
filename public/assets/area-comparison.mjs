@@ -453,7 +453,7 @@ function initializeComparison() {
   function updateJump() {
     const practices = app.dataset.view === "practices";
     jumpLink.href = practices ? "#practical-panel" : "#comparison-results";
-    jumpLink.firstChild.nodeValue = practices ? "Näytä arjen erot " : `Vertailu (${comparisonIds.length}) `;
+    jumpLink.firstChild.nodeValue = practices ? "Näytä arjen erot " : "Vertaa kohteita ";
     const go = document.getElementById("comparison-go");
     go.href = jumpLink.hash;
     compare.href = jumpLink.hash;
@@ -491,7 +491,6 @@ function initializeComparison() {
     clear.hidden = !count;
     oldDestination.replaceChildren();
     chips.replaceChildren();
-    const stations = new Map();
     for (const { id, name } of active) {
       appendOption(oldDestination, id, name);
       const button = createCell("button", `${name} ×`);
@@ -502,6 +501,13 @@ function initializeComparison() {
         (chips.firstElementChild || destinationSelect).focus({ preventScroll: true });
       });
       chips.append(button);
+    }
+    updateAddState();
+  }
+
+  function renderStationNote(active) {
+    const stations = new Map();
+    for (const { id, name } of active) {
       const station = DESTINATION_STATIONS.get(id).stationId;
       if (!stations.has(station)) stations.set(station, []);
       stations.get(station).push(name);
@@ -514,19 +520,6 @@ function initializeComparison() {
       const location = station?.name && station.period ? ` (${station.name}, ${station.period})` : "";
       return `${new Intl.ListFormat("fi").format(names)} käyttävät samaa sääasemaa${location}. Lämpötila ja sademäärä kuvaavat aseman oloja. Rannalla sää voi olla erilainen.`;
     }).join(" ");
-    const advice = document.getElementById("pair-advice");
-    advice.hidden = count !== 2;
-    advice.replaceChildren();
-    if (count === 2) {
-      for (const destination of active) {
-        const card = document.createElement("div");
-        const link = createCell("a", destination.name);
-        link.href = destination.profileUrl;
-        card.append(link, createCell("p", travelNotes[destination.id].day));
-        advice.append(card);
-      }
-    }
-    updateAddState();
   }
   monthSelect.value = String(month);
   monthSelect.disabled = false;
@@ -596,11 +589,11 @@ function initializeComparison() {
     document.getElementById("comparison-weeks")?.replaceChildren(weekLinks(month,monthName(),true));
     setText("comparison-card-month", monthName());
     monthButtons.forEach((button, index) => button.setAttribute("aria-pressed", String(index === month - 1)));
-    for (const card of cardList.children) {
-      const destination = byId.get(card.dataset.destinationId);
-      for (const metric of climateMetrics) {
-        card.querySelector(`[data-metric="${metric.key}"]`).textContent = metric.value(destination);
-      }
+    document.getElementById("help-choose").href = `/minne-espanjaan/?kuukausi=${month}#valitsin`;
+    for (const link of app.querySelectorAll('a[href^="/kohteet/"]:not([href="/kohteet/"])')) {
+      const url = new URL(link.href);
+      url.searchParams.set("kuukausi", month);
+      link.href = url.pathname + url.search + url.hash;
     }
   }
 
@@ -622,7 +615,7 @@ function initializeComparison() {
     const visible = allRegions && !showAllCards
       ? (comparisonIds.length ? comparisonIds : DEFAULT_COMPARISON_IDS).map((id) => byId.get(id)).filter(Boolean)
       : sortDestinationOptions(filteredItems(), regionSelect.value);
-    const previewTitle = !comparisonIds.length || comparisonIds.join() === DEFAULT_COMPARISON_IDS.join() ? "Esimerkkikohteet" : "Valitut kohteet";
+    const previewTitle = !comparisonIds.length || comparisonIds.join() === DEFAULT_COMPARISON_IDS.join() ? "Tutustu kohteisiin" : "Valittujen kohteiden oppaat";
     const title = allRegions ? (showAllCards ? "Kaikki kohteet" : previewTitle) : regionSelect.selectedOptions[0].textContent;
     setText("comparison-discovery-title", title);
     cardToggle.hidden = !allRegions;
@@ -648,14 +641,6 @@ function initializeComparison() {
       image.src = destination.image;
       photo.append(picture, createCell("span", destination.regionName, "comparison-place__region"));
       const body = createCell("div", "", "comparison-place__body");
-      const metrics = createCell("dl", "", "comparison-place__metrics");
-      for (const metric of climateMetrics) {
-        const fact = document.createElement("div");
-        const value = createCell("dd", metric.value(destination));
-        value.dataset.metric = metric.key;
-        fact.append(createCell("dt", metric.short), value);
-        metrics.append(fact);
-      }
       const actions = createCell("div", "", "comparison-place__actions");
       const toggle = createCell("button", "", "comparison-place__toggle");
       toggle.type = "button";
@@ -664,11 +649,10 @@ function initializeComparison() {
       profile.href = destination.profileUrl;
       profile.setAttribute("aria-label", `Kohdeopas: ${destination.name}`);
       actions.append(toggle, profile);
-      body.append(createCell("h3", destination.name), metrics, createCell("p", travelNotes[destination.id].day), actions);
+      body.append(createCell("h3", destination.name), createCell("p", travelNotes[destination.id].day), actions);
       article.append(photo, body);
       cardList.append(article);
     }
-    updateMonthDisplay();
     updateCardControls();
   }
 
@@ -751,6 +735,7 @@ function initializeComparison() {
     slot.dataset.savePlace = destination.id;
     document.dispatchEvent(new CustomEvent("travel:results"));
     renderPracticalCards();
+    updateMonthDisplay();
   }
 
   function createCell(tagName, value, className = "") {
@@ -809,6 +794,8 @@ function initializeComparison() {
     }
     comparisonHead.append(headerRow);
     renderComparisonRows(active);
+    setText("comparison-heading", active.length === 0 ? "Valitse kohteet" : active.length === 1
+      ? active[0].name : "Näin kohteet eroavat");
     comparisonEmpty.hidden = active.length > 0;
     comparisonWrap.hidden = active.length === 0;
     const fromCard = cardList.contains(document.activeElement);
@@ -824,6 +811,7 @@ function initializeComparison() {
     updateMobilePairs(active);
     updateCardControls();
     renderPracticalCards();
+    updateMonthDisplay();
   }
 
   function updateMobilePairs(active) {
@@ -852,6 +840,66 @@ function initializeComparison() {
     mobileHint.hidden = !showAllMobileColumns;
     mobileToggle.textContent = showAllMobileColumns ? "Näytä kaksi rinnakkain" : "Näytä kaikki kohteet";
     comparisonWrap.scrollLeft = 0;
+    const visible = narrow.matches && !showAllMobileColumns && pair.length === 2
+      ? pair : comparisonIds;
+    renderInsights(visible.map(id => byId.get(id)));
+  }
+
+  function renderInsights(places) {
+    const advice = document.getElementById("pair-advice");
+    renderStationNote(places);
+    advice.replaceChildren();
+    advice.hidden = places.length < 2;
+    comparisonBody.querySelectorAll(".stands-out").forEach(cell => cell.classList.remove("stands-out"));
+    if (advice.hidden) return;
+    const stationCount = new Set(places.map(d => DESTINATION_STATIONS.get(d.id).stationId)).size;
+    const values = places.map(d => {
+      const sea = seaTemperatureForMonth(d.sea, month);
+      return {
+        name: d.name, id: d.id, high: climateValue(d,"high"), low: climateValue(d,"low"),
+        rain: climateValue(d,"rain"), sea: Number.isFinite(sea) ? Math.round(sea) : null,
+        rent: d.rent?.value
+      };
+    });
+    const lines = [];
+    for (const [key, threshold, direction, label] of [
+      ["high", 1.5, -1, "Lämpimimmät päivät"],
+      ["rain", 15, 1, "Vähiten sadetta"],
+      ["sea", 2, -1, "Lämpimin merivesi"],
+      ["low", 1.5, -1, "Leudoimmat yöt"],
+      ["rent", 0.1, 1, "Pitkäaikainen vuokra · 60 m² (arvio)"]
+    ]) {
+      if (values.some(d => !Number.isFinite(d[key]))) continue;
+      if (stationCount === 1 && ["high", "low", "rain"].includes(key)) continue;
+      const sorted = [...values].sort((a,b) => direction * (a[key] - b[key]));
+      const first = sorted[0], last = sorted.at(-1);
+      const delta = Math.abs(first[key] - last[key]);
+      const rent = key === "rent";
+      const limit = rent ? threshold * last.rent : threshold;
+      if (delta + 1e-8 < limit) {
+        if (key === "high" && stationCount > 1) {
+          const range = delta ? `${formatTemperature(last.high).split(" ")[0]}–${formatTemperature(first.high)}` : formatTemperature(first.high);
+          lines.push([delta ? "Päivälämpötiloissa on vain pieni ero" : "Sama päivälämpötila", `Päivän ylin lämpötila on keskimäärin ${range}.`]);
+        }
+        continue;
+      }
+      const leaders = sorted.filter(d => d[key] === first[key]);
+      for (const cell of comparisonBody.querySelectorAll(`tr[data-metric="${key}"] td`)) {
+        if (leaders.some(d => d.id === cell.dataset.destinationId)) cell.classList.add("stands-out");
+      }
+      if (!rent && lines.length >= 2) continue;
+      const format = d => rent ? calculateIndexedRent(d.rent,60).toLocaleString("fi-FI") + " €/kk"
+        : key === "rain" ? formatRainfall(d.rain) : key === "sea" ? formatSeaTemperature(d.sea) : formatTemperature(d[key]);
+      const group = value => new Intl.ListFormat("fi").format(sorted.filter(d => d[key] === value).map(d => d.name));
+      lines.push([label,
+        `${group(first[key])} ${format(first)}, ${group(last[key])} ${format(last)}.`]);
+    }
+    if (!lines.length) lines.push(["Erot ovat pieniä", "Katso tarkat luvut taulukosta ja tutustu kohdeoppaisiin."]);
+    for (const [label, detail] of lines) {
+      const line = createCell("p", "");
+      line.append(createCell("strong", label), document.createTextNode(detail));
+      advice.append(line);
+    }
   }
 
   function renderComparisonRows(active) {
@@ -867,6 +915,7 @@ function initializeComparison() {
     for (const row of rows) {
       const tr = document.createElement("tr");
       tr.dataset.rowType = row.type;
+      tr.dataset.metric = row.key || "rent";
       const heading = document.createElement("th");
       heading.scope = "row";
       const compact = {high:"Päivän ylin",low:"Yön alin",rain:"Sade",sea:"Merivesi"}[row.key]
@@ -990,6 +1039,7 @@ function initializeComparison() {
     updateDestinationOptions();
     setStatus("");
     renderDiscovery();
+    updateMonthDisplay();
   });
   destinationSelect.addEventListener("change", () => {
     selectedId = destinationSelect.value;
@@ -1032,6 +1082,7 @@ function initializeComparison() {
   cardToggle.addEventListener("click", () => {
     showAllCards = !showAllCards;
     renderDiscovery();
+    updateMonthDisplay();
     if (showAllCards) cardList.querySelector("a")?.focus();
     else cardToggle.scrollIntoView({ block: "nearest" });
   });
