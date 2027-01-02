@@ -195,3 +195,17 @@ body .mw-panel [data-window-change]{font-size:.96rem;line-height:1.55;border-lef
  .mw-feature summary{padding:.75rem;background:#dcece5;border-radius:.65rem}
 }
 @media(max-width:860px){.mw-weeks.mw-feature{display:block}.mw-feature details{padding:0;border-left:0}}
+#toukokuun-haut{scroll-margin-top:6rem}
+.warm-days{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:clamp(1rem,3vw,2.4rem);padding:clamp(1rem,2.5vw,2rem);background:#e8f4ef;border:1px solid #c1ded8;border-radius:20px;margin-block:1.35rem;color:#153f42}
+.warm-days h2{margin:0;line-height:1.16;font-size:clamp(1.55rem,3vw,2.1rem);hyphens:none;text-wrap:balance;scroll-margin-top:7rem}
+.warm-days p{margin-block:.65rem;line-height:1.5}
+.warm-days>div>a{display:flex;width:fit-content;align-items:center;min-height:44px;font-weight:650;line-height:1.4}
+.warm-chart{background:#fff;border-radius:14px;padding:clamp(.85rem,2vw,1.3rem)}
+.warm-chart label:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 1rem;justify-content:space-between;font-size:.95rem;font-weight:650}
+.warm-chart select{border:1px solid #6c938d;border-radius:9px;color:inherit;background:#f8fcfa;padding:.4rem;font:inherit;font-size:1rem;min-height:46px}
+.warm-chart ul{display:grid;gap:.5rem;margin:.75rem 0;padding:0;list-style:none}
+.warm-chart li{display:grid;grid-template-columns:5.25rem 1fr 3.6rem;align-items:center;gap:.55rem;margin:0;padding:0;font-size:1rem;font-variant-numeric:tabular-nums}
+.warm-chart b{text-align:right}
+.warm-chart i{display:block;height:.65rem;border-radius:1rem;background:linear-gradient(90deg,#157064 var(--pct),#e2efe9 var(--pct))}
+.warm-chart small{display:block;line-height:1.45;color:#415f5e;font-size:.86rem}
+@media(max-width:800px){.warm-days{grid-template-columns:minmax(0,1fr)}.warm-chart select{flex-grow:1}}

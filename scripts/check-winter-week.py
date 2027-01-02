@@ -5,8 +5,8 @@ from playwright.sync_api import sync_playwright
 import mimetypes,sys
 
 root=Path(__file__).resolve().parents[1]/"public"
-base="https://espanjaopas.fi"
 live="--live" in sys.argv
+base="https://espanjaopas.fi" if live else "https://localhost"
 webkit="--webkit" in sys.argv
 
 errors=[];hits=[];seen=[];cache={}
@@ -52,7 +52,7 @@ def run(br):
         L=p.locator
         p.goto(base+path)
         L('#sun-edit').wait_for()
-        assert L('link[rel=canonical]').get_attribute('href')==base+path
+        assert L('link[rel=canonical]').get_attribute('href')=='https://espanjaopas.fi'+path
         for w in (320,360,390,430,768,1024,1440):
             p.set_viewport_size(dict(width=w,height=850))
             assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),(month,w)
@@ -71,7 +71,8 @@ def run(br):
             p.wait_for_timeout(1450)
             a.tap()
         p.wait_for_timeout(350)
-        assert len(set(hits))==3 and set(hits)<=set(seen),(hits,seen)
+        paid=[h for h in hits if '|internal|' not in h]
+        assert (not hits and not seen if live else len(set(paid))==3 and set(paid)<=set(seen)),(hits,seen)
         card=L('.sun-cols article').nth(i)
         def price(j,v):card.locator('input').nth(j).fill(v)
         price(0,'-1')
@@ -85,7 +86,7 @@ def run(br):
         assert L('#loma-meal').input_value()=='40,50'
         assert '1383,75' in ''.join(L('#loma-total').inner_text().split())
         assert not p.evaluate("sessionStorage.getItem('eo:winter-week')")
-        assert path+"|internal|talviviikko-"+str(i) in hits,hits
+        assert (not hits if live else path+"|internal|talviviikko-"+str(i) in hits),hits
         L('.trip-tools').wait_for(state="attached")
         p.reload()
         L('#loma-app').wait_for()

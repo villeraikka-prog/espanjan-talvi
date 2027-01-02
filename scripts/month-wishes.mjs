@@ -45,11 +45,11 @@ import {monthPicks,criteria,priorities} from "../public/assets/month-picks.mjs";
 import {monthNames} from "../public/assets/weather-match.mjs";
 
 export const seasonDescriptions={
-  1:"Missä Espanjassa on lämmintä tammikuussa? Vertaa Málagaa ja Teneriffaa, katso kolmen tammikuisen viikon säätilastot ja laske lomasi hinta.",
-  2:"Missä Espanjassa on lämmintä helmikuussa? Vertaa kuuden kohteen säätä, hiihtolomaviikkoja 8–10 ja lomahintoja. Katso Fuengirolan allasvinkit.",
+  1:"Alicantessa päivälämpötila nousee tammikuussa keskimäärin 17 asteeseen. Vertaa Málagaa ja Etelä-Teneriffaa sekä tammikuun alku- ja loppupuolen säätä.",
+  2:"Milloin Fuengirolassa on lämmintä? Katso helmikuun lämpötilat, sade ja merivesi. Vertaa hiihtolomaviikkoja 8–10 ja laske perheloman hinta.",
   3:"Missä Espanjassa on maaliskuussa 20 astetta? Vertaa alkukuuta ja loppukuuta, katso meriveden lämpötila ja laske loman hinta kuudessa kohteessa.",
   4:"Huhtikuussa Málagan seudulla on päivisin noin 21 °C, meressä 16 °C. Vertaa kevään uintikelejä ja laske, mitä viikko Fuengirolassa maksaisi kahdelle.",
-  5:"Torreviejassa päivän ylin lämpötila on toukokuussa keskimäärin 24 °C ja merivesi 18 °C. Vertaa neljän kohteen säätä ja katso, kannattaako odottaa kesäkuuta.",
+  5:"Alicantessa on ollut vähintään 25 °C keskimäärin viitenä päivänä toukokuun viimeisellä viikolla. Vertaa Torreviejan, Málagan ja Valencian säätä ja merivettä.",
   6:"Alicanten edustalla meri on kesäkuussa keskimäärin 21,8 °C ja Málagan edustalla 19,8 °C. Vertaa rantoja ja laske viikon hinta Benidormissa.",
   9:"Syyskuussa päivän ylin on sekä Alicantessa että Málagassa noin 28 °C. Meri on Alicantessa noin 25 °C ja Málagassa 22 °C. Vertaa myös sateita ja öitä."
 };

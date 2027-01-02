@@ -169,10 +169,10 @@ export const seasonalTravelArticles = [
   {
     slug: "espanja-toukokuussa",
     title: "Espanja toukokuussa",
-    pageTitle: "Espanja toukokuussa – missä on lämmintä ja voiko jo uida?",
+    pageTitle: "Espanja toukokuussa – sää, merivesi ja rantakauden alku",
     description: "Torreviejassa päivän ylin on toukokuussa noin 24 °C ja merivesi 18 °C. Vertaa Alicanten, Málagan ja Valencian säätä ja katso, mitä kesäkuussa muuttuu.",
     topic: "Matka-aika",
-    lede: "Alicantessa, Torreviejassa, Málagassa ja Valenciassa päivän ylin lämpötila on toukokuussa keskimäärin 23–24 °C. Rannalle lähtisin kuun lopulla. Jos haluat uida pitkään, Torreviejassa kannattaa odottaa kesäkuuhun. Merivesi lämpenee keskimäärin 18,3 asteesta 21,6 asteeseen.",
+    lede: "Alicantessa, Torreviejassa, Málagassa ja Valenciassa päivän ylin lämpötila on toukokuussa keskimäärin 23–24 °C. Lämpimiä rantapäiviä on ollut useammin kuun lopulla. Jos haluat uida pitkään, vertaa myös kesäkuun merilämpötiloja.",
     jumps: [
       ["toukokuu-saataulukko", "Vertaa toukokuun säätä"],
       ["torrevieja-toukokuussa", "Torrevieja toukokuussa"],

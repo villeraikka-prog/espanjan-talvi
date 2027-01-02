@@ -301,10 +301,10 @@ export function lodging(id, escape) {
 
 export const months = [
   {
-    slug:"espanja-tammikuussa", name:"Espanja tammikuussa", title:"Espanja tammikuussa – sää, merivesi ja lämpimimmät kohteet",
+    slug:"espanja-tammikuussa", name:"Espanja tammikuussa", title:"Espanja tammikuussa – sää, lämpötila ja lämpimimmät kohteet",
     teaser:"Leudot yöt, vähäinen sade vai lämpimät päivät? Katso, missä ero tuntuu.",
     summary:"Alicantessa päivän ylin on tammikuussa keskimäärin 17 °C. Vertaa sadetta, yölämpöä ja merivettä sekä suunnittele viikko Málagassa ilman autoa.",
-    lead:"Jos haet tammikuussa lämpöä, Alicantessa päivän ylin on keskimäärin 17 °C ja Teneriffan etelässä lähes 22 °C. Alicantessa pääset keskustasta suoraan rannalle kävelemään. Málagassa voit vaihtaa rantapäivän museokierrokseen.",
+    lead:"Manner-Espanjan etelä- ja itärannikon vertailukohteissa päivän ylin lämpötila on tammikuussa keskimäärin 16–17 °C. Alicantessa yöt viilenevät keskimäärin 6,3 asteeseen. Jos toivot yli 20 asteen päiviä, katso myös Etelä-Teneriffaa. Siellä päivän ylin on keskimäärin 21,7 °C.",
     month:1, ids:["alicante","almeria","malaga","cadiz"],
     question:"Miten tammikuun sää vaihtelee rannikolla?",
     answer:"Tammikuussa päivän ylin lämpötila on vertailun kahdeksalla sääasemalla keskimäärin 16–17 °C. Alicantessa se on 17 °C ja Almeríassa 16,9 °C. Yölämpötiloissa erot näkyvät selvemmin. Cádizissa yön alin lämpötila on keskimäärin 9,4 °C ja Alicantessa 6,3 °C. Vertailu kattaa Manner-Espanjan, joten Kanariansaaret eivät ole mukana.",
@@ -317,10 +317,10 @@ export const months = [
     nextText:"Jos toivot lämpimämpää uintivettä, helmikuuhun odottaminen ei auta. Alicanten edustalla meri on helmikuussa hieman tammikuuta viileämpi.", next:2,
   },
   {
-    slug:"espanja-helmikuussa", name:"Espanja helmikuussa", title:"Espanja helmikuussa – sää, lämpimimmät kohteet ja hiihtoloma",
+    slug:"espanja-helmikuussa", name:"Espanja helmikuussa", title:"Espanja helmikuussa – sää ja hiihtolomaviikot 8–10",
     teaser:"Vietä talvilomaviikko junan varrella tai tee kävelyretkiä kaupungissa.",
     summary:"Missä helmikuussa on lämpimintä? Vertaa Murcian, Fuengirolan ja Alicanten lämpötiloja, sadetta ja merivettä. Katso viikon hiihtolomaohjelma.",
-    lead:"Fuengirolassa päivän ylin lämpötila on helmikuussa keskimäärin 17,7 °C ja merivesi 15,2 °C. Jos haluat uida hiihtolomalla, etsi hotelli, jossa on lämmitetty allas. Vertailumme lämpimimmät päivät Manner-Espanjassa ovat Murciassa (18,4 °C). Etelä-Teneriffalla päivän ylin on noin 22 °C.",
+    lead:"Fuengirolassa päivän ylin lämpötila on helmikuussa keskimäärin 17,7 °C ja merivesi 15,2 °C. Alicantessa päivät ovat lähes yhtä lämpimiä, mutta kuukauden sademäärä on selvästi pienempi. Hiihtolomalle kannattaa verrata myös maaliskuun alun säätä.",
     month:2, ids:["fuengirola","alicante","cartagena","valencia"],
     question:"Mihin helmikuun talvilomalla ilman autoa?",
     answer:"Fuengirolassa voit kulkea junalla, Alicanten keskustassa kävellen. Päivän ylimmät lämpötilat ovat lähes samat. Helmikuussa Málagan lentoasemalla sataa keskimäärin 60 mm ja Alicantessa 22 mm. Käytämme lentoaseman tietoja myös Fuengirolan vertailussa. Koko kuukauden sademäärästä ei voi päätellä oman lomaviikon säätä.",

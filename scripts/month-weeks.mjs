@@ -68,3 +68,42 @@ export function weekPreview(m){
     </details><div><a href="/lomaviikon-saa/#${m>=3&&m<=6?"kevat-"+m:"kuu-"+m}">${m>=3&&m<=6?"Vertaa tammi–kesäkuun säätä ja hintoja":"Vertaa omia matkapäiviä ja hintoja"}</a><a href="${m===9?"#uimaan":"#viikon-hinta"}">${cta}</a></div>
   </section>`;
 }
+
+// Compare the same observation years across all three calendar windows.
+const focus = {
+  1: ["Alicante tammikuussa", "alicante", "Alicante", "Alicanten sääasema", "Alicantessa on ollut vähintään 18 astetta keskimäärin kolmena päivänä sekä kuun ensimmäisellä että viimeisellä viikolla. Jos lennot ovat halvempia alkukuusta, lämpötilan takia matkaa tuskin kannattaa siirtää.", "#talvilomavertailu", "Vertaa talviloman hintoja"],
+  2: ["Fuengirolan sää helmikuussa", "malaga", "Fuengirola", "Málagan lentoasema", "Helmikuun viimeisellä viikolla vähintään 18 asteen päiviä on ollut keskimäärin neljä, ensimmäisellä kolme. Jos uiminen on lapsille tärkeää, kysy hotellilta altaan lämpötila ja lasten uintivuorot ennen varausta.", "#talvihaut", "Tarkista perheloman hinnat"],
+  5: ["Torreviejan sää toukokuussa", "alicante", "Torrevieja", "Alicanten sääasema", "Alicanten sääasemalla vähintään 25 asteen päiviä on ollut toukokuun viimeisellä viikolla keskimäärin viisi, ensimmäisellä alle kaksi. Torreviejassa meriveden toukokuun keskiarvo on 18,3 °C.", "#toukokuun-haut", "Vertaa lentoja ja majoitusta"]
+};
+export function warmDays(m){
+  if(!focus[m])return "";
+  const [title,station,town,source,tip,href,label]=focus[m];
+  const starts=[1,15,lastStart(m)];
+  const limits=m===5?[22,25,28]:[16,18,20];
+  const samples=limits.map(low=>starts.map(day=>{
+    const years=new Map();
+    score(obs[station],stamp(m,day),{length:7,need:1,low,high:60,rain:false},years);
+    return years;
+  }));
+  const common=[...samples[0][0].keys()].filter(y=>samples.flat().every(set=>set.has(y)));
+  if(common.length<15)throw Error("Too few matching weeks for "+title);
+  const rows=starts.map((day,i)=>{
+    const data=samples.map(weeks=>common.reduce((sum,y)=>sum+weeks[i].get(y),0)/common.length);
+    return `<li data-means="${data.join(",")}"><span>${day}.–${day+6}.${m}.</span><i aria-hidden="true" style="--pct:${data[1]*100/7}%"></i><b>${data[1].toFixed(1).replace(".",",")} pv</b></li>`;
+  }).join("");
+  return `<section class="warm-days" aria-labelledby="lomaviikon-lampo">
+    <div><h2 id="lomaviikon-lampo">${title}</h2><p>${tip}</p>
+    <a href="/kohteet/${town.toLowerCase()}/?kuukausi=${m}#majoitusalueet">Majoitusalueet · ${town}</a>
+    <a href="${href}">${label} →</a></div>
+    <div class="warm-chart">
+      <label for="warm-limit" hidden>Valitse lämpöraja
+        <select id="warm-limit">${limits.map((n,i)=>`<option value="${n}"${i===1?" selected":""}>Vähintään ${n} °C</option>`).join("")}</select>
+      </label>
+      <div aria-live="polite" aria-atomic="true">
+        <p>Monenako päivänä viikossa lämpötila nousi vähintään <strong>${limits[1]} asteeseen</strong>?</p>
+        <ul>${rows}</ul>
+      </div>
+      <small>${source} · keskiarvot ${common.length} vuodelta. Mukana ovat vain vuodet, joilta kaikki kolme viikkoa ovat täydellisiä. ${m===1?"":"Lämpötila rannalla voi poiketa aseman lukemasta. "}<a href="/lomaviikon-saa/#menetelma">NOAA 2002–2026 ja laskutapa</a></small>
+    </div>
+  </section><script type="module" src="/assets/warm-days.mjs"></script>`;
+}
