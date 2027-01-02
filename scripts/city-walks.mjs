@@ -39,11 +39,11 @@ const murcia = {
 
 const cadiz = {
   id:"cadiz", name:"Cádiz", height:976,
-  title:"Cádiz – nähtävyydet kartalla ja kävely asemalta rannalle | Espanjaopas",
-  description:"Näe Cádiz päivässä. Valitse 2–7 tunnin reitti asemalta, tarkista Torre Taviran varaus ja katso, milloin ehdit La Caletan rannalle ennen paluujunaa.",
-  introduction:"Cádizin vanhassakaupungissa lyhytkin päiväretki kannattaa. Kahdessa tunnissa ehdit asemalta El Pópulon kujille ja katedraaliaukiolle sekä takaisin. Varaa kolme tuntia, jos haluat Torre Taviraan, ja vähintään neljä, jos jatkat La Caletan rannalle.",
+  title:"Cádiz päivässä – nähtävyydet kartalla ja La Caletan ranta | Espanjaopas",
+  description:"Mitä Cádizissa ehtii nähdä ennen paluujunaa? Syötä junien ajat, valitse 2–7 tunnin kävely ja vertaa katedraalia, Torre Taviraa ja La Caletan rantaa.",
+  introduction:"Cádizin vanhakaupunki on kapean niemimaan kärjessä Atlantin rannalla. Asemalta ehdit kahdessa tunnissa El Pópulon kujille ja katedraaliaukiolle sekä takaisin. Jos haluat käydä Torre Taviran näköalatornissa, varaa kierrokseen kolme tuntia. La Caletan rantaan tutustut neljän tunnin reitillä.",
   action:"Reitti ja kartta", extra:'<a href="#rannat">Rantojen vertailu</a><a href="#sevillasta">Junalla Sevillasta</a>',
-  heading:"Cádizin nähtävyydet asemalta La Caletaan",
+  heading:"Cádizin nähtävyydet kävellen",
   alt:"Rautatieasema on vanhankaupungin itälaidalla. Katedraali, kauppahalli ja Torre Tavira jäävät matkan varrelle, kun kävelet länteen La Caletan rannalle.",
   stops:[
     ["Cádizin asema",83,61,"Estación de Cádiz","Lähde aseman pääovelta Plaza de San Juan de Diosille. Aukion laidalla näet kaupungintalon. Jatka El Pópulon kujia pitkin katedraalille."],
@@ -54,7 +54,7 @@ const cadiz = {
   ],
   variants:[
     ["2 h","Maksuton kierros asemalta","Kävele El Pópulon kautta katedraaliaukiolle ja jatka kauppahallille. Katso katedraali ulkoa. Käänny viimeistään tunnin kuluttua takaisin asemalle, jos olet lähdössä junalla."],
-    ["3 h","Asemalta Torre Taviraan ja takaisin","Lähde asemalta klo 10 ja pysähdy katedraaliaukiolla. Jatka kauppahallin ohi tornille hyvissä ajoin ennen klo 11 varausta. Kierroksen jälkeen ehdit välipalalle Plaza de las Floresille. Lähde takaisin klo 12.15, jos haluat olla asemalla klo 13."],
+    ["3 h","Torre Tavira ja paluu asemalle","Lähde asemalta klo 10 ja pysähdy katedraaliaukiolla. Jatka kauppahallin ohi tornille hyvissä ajoin ennen klo 11 varausta. Kierroksen jälkeen ehdit välipalalle Plaza de las Floresille. Lähde takaisin klo 12.15, jos haluat olla asemalla klo 13."],
     ["4 h","Puoli päivää ja rantatauko","Kävele kauppahallilta La Viñaan lounaalle ja jatka La Caletaan. Jätä viimeinen tunti paluuseen asemalle. Jos käyt sisällä katedraalissa, lyhennä rantataukoa."],
     ["7 h","Koko päivä ja Torre Tavira","Varaa aamupäivä katedraalille ja kauppahallille. Sovita lounas tornin varausaikaan ja jätä iltapäiväksi La Caletan ranta. Palaa asemalle Plaza de San Juan de Diosin kautta."],
   ],
@@ -138,10 +138,10 @@ function itinerary(city,walk){
       <p class="eyebrow">${city.name} päivässä</p>
       <h2 id="kaupunkikartta">${city.heading}</h2>
       <div class="cw-plans"${city===murcia?' id="santa-clara-kierros"':""}>
-        <div class="cw-switch" hidden role="group" aria-label="Valitse kävelyreitti">${city.variants.map(([name],i)=>`<button type="button" data-route="${modes[i]}" aria-pressed="${modes[i]==="long"}">${name}${city===murcia?'<span>'+["Kujat","Santa Clara","Real Casino","Jokiranta"][i]+'</span>':""}</button>`).join("")}</div>
+        <div class="cw-switch" hidden role="group" aria-label="Valitse kävelyreitti">${city.variants.map(([name],i)=>`<button type="button" data-route="${modes[i]}" aria-pressed="${modes[i]==="long"}">${name}<span>${(city===murcia?["Kujat","Santa Clara","Real Casino","Jokiranta"]:["Vanhakaupunki","Torre Tavira","La Caleta","Torni ja ranta"])[i]}</span></button>`).join("")}</div>
         <div aria-live="polite">${city.variants.map(([name,title,copy],i)=>`<p data-version="${modes[i]}"><strong>${name} · ${title}</strong> ${copy}${modes[i]==="museum"?' <a href="#museoreitti">Katso museoreitti kartalla</a>.':""}</p>`).join("")}</div>
       </div>
-      <nav class="cw-jump" aria-label="Päivän suunnittelu"><a href="#maksuton-kaynti">${city===murcia?"Santa Clara":"Roomalainen teatteri"}</a><a href="#sunnuntai">Sunnuntai</a><a href="#paluuaika" id="cw-clock-link" hidden>Paluuaika</a><a href="#paivan-liput">Lippuhinnat</a><a href="#paivaretki-vai-yoksi">Yöpyminen</a>${city===murcia?'<a href="#koko-paiva">Aamusta iltaan</a>':''}</nav>
+      <nav class="cw-jump" aria-label="Päivän suunnittelu"><a href="#maksuton-kaynti">${city===murcia?"Santa Clara":"Roomalainen teatteri"}</a><a href="#sunnuntai">Sunnuntai</a><a href="#paluuaika" id="cw-clock-link" hidden>${city===cadiz?"Junien ajat":"Paluuaika"}</a><a href="#paivan-liput">Lippuhinnat</a><a href="#paivaretki-vai-yoksi">Yöpyminen</a>${city===murcia?'<a href="#koko-paiva">Aamusta iltaan</a>':''}</nav>
       <div class="cw-layout">
         <figure>
           <div class="cw-frame"><div class="cw-img">
@@ -159,13 +159,13 @@ function itinerary(city,walk){
         </div>
       </div>
       <div class="cw-return" id="paluuaika" hidden>
-        <div><h3>Milloin pitää lähteä ${city===murcia?"bussille":"junalle"}?</h3>
-        <p>Katso kävelyaika viimeiseltä pysähdykseltä asemalle kartasta. Lisää varaa laukkuihin, lipun ostoon ja oikean lähtöpaikan löytämiseen. Alla on laskuesimerkki.</p></div>
+        <div><h3>${city===murcia?"Milloin pitää lähteä bussille?":"Mitä ehdin nähdä junien välissä?"}</h3>
+        ${city===cadiz?`<p>Syötä saman päivän junien ajat. Reitteihin sisältyy kävely takaisin asemalle. Laskuri vähentää junien välisestä ajasta vain asemalle varaamasi minuutit.</p><p>Tarkista paluukävelyn kesto kartasta, niin näet, milloin viimeiseltä pysähdykseltä pitää lähteä. Ajat ovat esimerkkejä.</p>`:'<p>Katso kävelyaika viimeiseltä pysähdykseltä asemalle kartasta. Lisää varaa laukkuihin, lipun ostoon ja oikean lähtöpaikan löytämiseen. Alla on laskuesimerkki.</p>'}</div>
         <div class="cw-clock">
-          <label for="cw-depart">${city===murcia?"Bussi":"Juna"} lähtee<input type="time" required value="18:00" id="cw-depart"></label>
-          <label for="cw-walk">Kävely (min)<input type="number" min="0" max="240" required value="${city===murcia?25:35}" id="cw-walk"></label>
-          <label for="cw-buffer">Aikavara (min)<input type="number" min="0" max="240" required value="20" id="cw-buffer"></label>
-          <output id="cw-leave" aria-live="polite"></output>
+          ${city===cadiz?'<label for="cw-arrive">Juna saapuu<input type="time" required value="10:00" id="cw-arrive"></label>':""}<label for="cw-depart">${city===murcia?"Bussi":"Juna"} lähtee<input type="time" required value="18:00" id="cw-depart"></label>
+          <label for="cw-walk">${city===cadiz?"Paluukävely (min)":"Kävely (min)"}<input type="number" min="0" max="240" required value="${city===murcia?25:35}" id="cw-walk"></label>
+          <label for="cw-buffer">${city===cadiz?"Asemalla (min)":"Aikavara (min)"}<input type="number" min="0" max="240" required value="20" id="cw-buffer"></label>
+          ${city===cadiz?'<output id="cw-fit" aria-live="polite"></output><button type="button" id="cw-use" hidden></button>':""}<output id="cw-leave" aria-live="polite"></output>
         </div>
       </div>
       <div class="cw-break">

@@ -159,16 +159,57 @@ if(duration){
   showDuration();
 }
 const clock=el("paluuaika");
+const arrive=el("cw-arrive");
+// WebKit can fall back to a text field for type=time.
+function clockMinutes(field){
+  const match=/^([01]?\d|2[0-3])[:.]([0-5]\d)$/.exec(field.value.trim());
+  return match ? Number(match[1])*60+Number(match[2]) : NaN;
+}
+function fitTrain(depart,walk,buffer){
+  const fit=el("cw-fit"), apply=el("cw-use");
+  apply.hidden=true;
+  const span=clockMinutes(depart)-clockMinutes(arrive);
+  arrive.setAttribute("aria-invalid",String(!Number.isFinite(span) || span<=0));
+  if(!Number.isFinite(span) || span<=0){
+    fit.textContent="Anna saapumisaika esimerkiksi muodossa 10.00. Paluujunan pitää lähteä myöhemmin samana päivänä.";
+    return;
+  }
+  const available=span-Number(buffer.value);
+  if(available<=Number(walk.value)){
+    fit.textContent="Näillä ajoilla kierrokselle ei jää aikaa. Tarkista kävelymatka ja asemalle varaamasi aika.";
+    return;
+  }
+  const hours=[2,3,4,7];
+  const index=hours.findLastIndex(h=>h*60<=available);
+  const time=Math.floor(available/60)+" h "+available%60+" min";
+  const label=["vanhakaupunki","Torre Tavira","La Caleta","torni ja ranta"][index];
+  let result="Kierrokselle jää "+time+". ";
+  if(index<0) result+="Kahden tunnin reitti ei mahdu tähän väliin. Pysy aseman lähellä.";
+  else{
+    result+="Pisin sopiva reitti on "+hours[index]+" h ("+label+").";
+    if(index===1 || index===3) result+=" Tarkista tornin vapaat ajat ennen lähtöä.";
+    apply.hidden=false;
+    apply.textContent="Näytä "+hours[index]+" tunnin reitti kartalla";
+    apply.onclick=()=>{
+      buttons[index].click();
+      buttons[index].focus({preventScroll:true});
+      el("kaupunkikartta").scrollIntoView({block:"start"});
+    };
+  }
+  fit.textContent=result;
+}
 function leave(){
   const fields=[el("cw-depart"),el("cw-walk"),el("cw-buffer")];
   const result=el("cw-leave");
-  for(const f of fields)f.setAttribute("aria-invalid",String(!f.validity.valid));
-  if(fields.some(f=>!f.validity.valid)){
-    result.textContent="Anna lähtöaika ja kumpaankin kenttään 0–240 minuuttia.";return;
+  const invalid=f=>!f.validity.valid || (f===fields[0] && !Number.isFinite(clockMinutes(f)));
+  for(const f of fields)f.setAttribute("aria-invalid",String(invalid(f)));
+  if(fields.some(invalid)){
+    if(arrive){el("cw-fit").textContent="";el("cw-use").hidden=true;}
+    result.textContent="Anna lähtöaika muodossa 18.00 ja kumpaankin minuuttikenttään arvo väliltä 0–240.";return;
   }
+  if(arrive)fitTrain(...fields);
   const [time,walk,buffer]=fields;
-  const [hours,minutes]=time.value.split(":").map(Number);
-  const min=hours*60+minutes-Number(walk.value)-Number(buffer.value);
+  const min=clockMinutes(time)-Number(walk.value)-Number(buffer.value);
   const normalized=(min+1440)%1440;
   const display=[Math.floor(normalized/60),normalized%60].map(n=>String(n).padStart(2,"0")).join(".");
   result.textContent="Lähde viimeiseltä pysähdykseltä "+(min<0?"edellisenä päivänä ":"")+"klo "+display+".";

@@ -22,17 +22,31 @@ export const shortWalk = `<details class="alc-short">
 </details>`;
 
 export const alicanteDay = {
-  links: '<a href="#tekemista">3, 5 tai 7 päivää</a><a href="#alicante-retket">Retket ilman autoa</a><a href="#saapuminen">Lentokentältä</a>',
+  links: '<a href="#linnanhissi">Linnan hissiajat</a><a href="#tekemista">3, 5 tai 7 päivää</a><a href="#alicante-retket">Retket ilman autoa</a><a href="#saapuminen">Lentokentältä</a>',
   html: `<section class="destination-profile-section alc-day" aria-labelledby="alc-title">
-    <h2 id="alc-title">Käytännön vinkit päiväretkelle</h2>
-    <h3 id="santa-barbara">Santa Bárbaran linna – hissillä, jalan vai pikkubussilla?</h3>
-    <p>Linnaan on vapaa pääsy. Tarkista myös viimeinen hissivuoro alas. Jos et halua palata jalan, varaa aikaa jonottamiseen.</p>
+    <h2 id="alc-title">Santa Bárbaran linna ja retket Alicantesta</h2>
+    <h3 id="santa-barbara">Miten linnaan pääsee?</h3>
+    <p>Linnaan on vapaa pääsy. Varaa näköalapaikoille ja näyttelyihin tunti tai kaksi. Jos nouset hissillä vasta päivän viimeisellä vuorolla, sinulle jää ylhäällä vain 20 minuuttia ennen viimeistä paluuhissiä.</p>
     <dl>
-      <div><dt>Hissillä rannalta</dt><dd>Sisäänkäynti on Postiguetin rantaa vastapäätä Avenida Juan Bautista Laforalla. Hissi on maksullinen. Tarkista liput ja paluuaika ennen nousua.</dd></div>
+      <div><dt>Hissillä rannalta</dt><dd>Sisäänkäynti on Postiguetin rantaa vastapäätä Avenida Juan Bautista Laforalla. Hissin normaalihinta on 2,70 €. <a href="#paivan-hinta">Laske hissin ja museokäyntien hinta seurueelle</a>.</dd></div>
       <div><dt>Jalan puiston kautta</dt><dd>Jos haluat katsella kaupunkia jo matkalla ylös, nouse vanhastakaupungista La Eretan puiston kautta. Reitillä on jyrkkiä kohtia. Varaa nousuun lisäaikaa.</dd></div>
       <div><dt>Pikkubussilla</dt><dd>Puerta del Marin pysäkki sopii satamasta tulevalle. Jos kuljet pyörätuolilla tai lastenrattaiden kanssa, varmista kyytiin pääsy ja linnan sisäiset reitit etukäteen.</dd></div>
     </dl>
-    <p class="small-note">Tarkistettu 16.12.2026 · <a href="https://alicanteturismo.com/wp-content/uploads/2025/04/Rutas-a-pie-por-Alicante-2025.pdf">Kaupungin kävelykartta (PDF)</a> · <a href="https://alicanteturismo.com/castillo-de-santa-barbara/">Hissin liput ja pikkubussin pysäkit</a> · <a href="https://castillodesantabarbara.com/preguntas-frecuentes/">Linnan vierailuohjeet</a></p>
+    <div class="alc-lift" id="linnanhissi">
+      <h3>Santa Bárbaran linnan hissin aikataulu</h3>
+      <p>Ensimmäinen hissi lähtee klo 10. Varaa aikaa myös jonottamiseen.</p>
+      <table aria-label="Hissin viimeiset vuorot paikallista aikaa">
+        <thead><tr><th scope="col">Ajankohta</th><th scope="col">Viimeinen nousu</th><th scope="col">Viimeinen lasku</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">15.11.–27.2.</th><td>17.20</td><td>17.40</td></tr>
+          <tr><th scope="row">28.2.–16.6.</th><td>19.20</td><td>19.40</td></tr>
+          <tr><th scope="row">17.6.–4.9.</th><td>22.20</td><td>22.40</td></tr>
+          <tr><th scope="row">5.9.–14.11.</th><td>19.20</td><td>19.40</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Esimerkiksi tammikuussa</strong> kannattaa olla ylhäällä viimeistään klo 16.40, jos haluat tunnin aikaa linnassa. Tarkista <a href="https://alicanteturismo.com/en/santa-barbara-castle/">kaupungin ilmoittamat poikkeukset ja hissiliput</a> lähtöpäivänä.</p>
+    </div>
+    <p class="small-note">Hissiajat tarkistettu 2.1.2027 · <a href="https://alicanteturismo.com/wp-content/uploads/2025/04/Rutas-a-pie-por-Alicante-2025.pdf">Kaupungin kävelykartta (PDF)</a> · <a href="https://alicanteturismo.com/castillo-de-santa-barbara/">Hissin liput ja pikkubussin pysäkit</a> · <a href="https://castillodesantabarbara.com/preguntas-frecuentes/">Linnan vierailuohjeet</a></p>
     <h3>Alicante lasten kanssa tai sateella</h3>
     <p><strong>Lasten kanssa</strong> päivä kannattaa aloittaa Postiguetilta. Jos hiekalta on vaikea lähteä, jättäkää linna seuraavaan aamuun. <a href="#retki-1">Sataman ja puiston kierroksella</a> voitte lyhentää matkaa jo rannalta.</p>
     <p><strong>Sadepäivänä</strong> kävele ensin Santa Marían aukiolle MACAan. Jos sade jatkuu, vaihda vanhankaupungin kierros MUBAGin taidekokoelmaan. Molempiin pääsee maksutta. <a href="#retki-3">Katso museoiden reitti</a> ja <a href="#paivan-hinta">vertaa MARQin ja linnahissin hintoja</a>.</p>

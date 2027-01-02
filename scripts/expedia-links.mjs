@@ -60,7 +60,7 @@ const adviceByCity = new Map([
     "Jos saavut myöhään, sovi avainten nouto ja anna kuljettajalle hotellin katuosoite sataman nimen sijaan.",
   ]],
   ["cadiz", [
-    "Rajaa hotellihaku kartalla La Viñaan, jos haluat illalla La Caletan rannalle. Aikaiselle paluujunalle pääset lyhyemmällä kävelyllä Plaza de San Juan de Diosin ympäristöstä.",
+    "Jos haluat illalla La Caletan rannalle, etsi hotellia La Viñasta. Aamujunalle on lyhyempi kävely Plaza de San Juan de Diosin ympäristöstä. Tarkista hotellin sijainti ennen varausta.",
   ]],
   ["valencia", [
     "Vertaa saman viikon hintoja El Cabanyalissa ja Ciutat Vellassa. Lisää arvioon matkat rannalle tai keskustaan.",

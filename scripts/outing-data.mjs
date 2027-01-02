@@ -2,11 +2,11 @@
 import { extraRoutes } from "./day-cost.mjs";
 export const days = {
   alicante: {
-    title:"Alicante – nähtävyydet, rannat ja majoitus kartalla",
-    description:"Mitä tehdä Alicantessa 3, 5 tai 7 päivässä? Vertaa majoitusalueita kartalla, laske matkojen hinta ja suunnittele rantapäivät ja retket Costa Blancalla ilman autoa.",
+    title:"Alicante – nähtävyydet, rannat ja Santa Bárbaran linna",
+    description:"Postiguet vai San Juan? Katso Alicanten rannat ja majoitusalueet kartalla, Santa Bárbaran linnan hissiajat ja päiväohjelmat 3, 5 tai 7 päiväksi ilman autoa.",
     heading:"Alicanten nähtävyydet päivässä",
     intro:"Valitse kävelyreitti ja katso, mitä ehdit nähdä neljässä tai seitsemässä tunnissa. Jos aikaa on vähemmän, kierrä rantakatu ja vanhakaupunki.",
-    hours:[4,7], city:"Alicante", more:["#santa-barbara","Näin pääset linnaan"],
+    hours:[4,7], city:"Alicante", more:["#santa-barbara","Linnan hissiajat ja kulkureitit"],
     source:["https://alicanteturismo.com/museos/museo-de-arte-contemporaneo-de-alicante-maca/","MACA-museon vierailutiedot"],
     plans:[
       ["Maksutta","Canalejasin puistosta vanhaankaupunkiin","Vapaa pääsy",

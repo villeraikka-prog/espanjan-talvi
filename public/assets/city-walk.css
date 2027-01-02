@@ -164,3 +164,12 @@
 .cw-switch button span{display:block;font-size:.92rem;font-weight:550}
 #santa-clara-kierros,#museoreitti{scroll-margin-top:6rem}
 @media(max-width:620px){.cw[data-walk="murcia"] .cw-switch:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.cw[data-walk="cadiz"] .cw-switch:not([hidden]){width:100%;min-width:0}
+.cw[data-walk="cadiz"] .cw-switch button{white-space:normal;line-height:1.3;padding:.6rem .15rem;overflow-wrap:anywhere}
+.cw[data-walk="cadiz"] .cw-clock{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cw[data-walk="cadiz"] .cw-clock label:first-child{grid-column:auto}
+.cw-clock #cw-use{grid-column:1/-1;min-height:46px;color:#114d47;background:white;border:1px solid;border-radius:.7rem;font:inherit;font-weight:650;cursor:pointer}
+.cw-clock #cw-use:hover{background:#e8f3ed}
+.cw-clock #cw-fit{background:transparent;color:var(--walk);padding:.3rem 0}
+@media(max-width:640px){.cw[data-walk="cadiz"] .cw-switch:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}

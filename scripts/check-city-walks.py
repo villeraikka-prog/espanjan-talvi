@@ -164,6 +164,25 @@ def test(br,base,city,width,js=True):
         total(6,18)
         activate(L("#cw-extra"))
     shot("#paluuaika","return")
+    if not murcia:
+        assert "7 h 40 min" in L("#cw-fit").inner_text()
+        for departure,length in [("12:19",0),("12:20",2),("13:20",3),("14:20",4),("17:20",7)]:
+            L("#cw-depart").fill(departure)
+            assert L("#cw-use").is_visible()==bool(length)
+            if length:
+                assert str(length)+" tunnin" in L("#cw-use").inner_text()
+        L("#cw-arrive").fill("")
+        assert L("#cw-use").is_hidden()
+        if L("#cw-arrive").evaluate("a=>a.type")=="text":
+            L("#cw-arrive").fill("25:10")
+            assert L("#cw-use").is_hidden()
+            L("#cw-arrive").fill("10.00")
+        else:
+            L("#cw-arrive").fill("10:00")
+        activate(L("#cw-use"))
+        assert buttons.last.get_attribute("aria-pressed")=="true"
+        assert "NaN" not in L("#paluuaika").inner_text()
+        size()
     L("#cw-depart").fill("00:15")
     L("#cw-walk").fill("25")
     assert "edellisenä päivänä klo 23.30" in L("#cw-leave").inner_text()

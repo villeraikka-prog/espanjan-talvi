@@ -5,7 +5,7 @@ export const destinationTravelGuides = new Map(Object.entries({
   alicante: {
     title: "Alicante – nähtävyydet, rannat ja majoitus kartalla | Espanjaopas",
     description: "Mitä tehdä Alicantessa? Katso reitti Santa Bárbaran linnalle, valitse Postiguet tai San Juan ja vertaa majoitusalueita. Ohjelmat 3, 5 ja 7 päiväksi ilman autoa.",
-    introduction: "Alicantessa voit kävellä vanhastakaupungista uimaan Postiguetille ja nousta saman aamun aikana Santa Bárbaran linnaan. Jos haluat herätä pitkän hiekkarannan vierestä, valitse Playa de San Juan ja käy keskustassa ratikalla.",
+    introduction: "Alicante on satamakaupunki Espanjan Costa Blancalla. Vanhastakaupungista kävelet Postiguetin rannalle, ja rantatien toiselta puolelta pääset hissillä Santa Bárbaran linnaan. Jos haluat pitkän hiekkarannan hotellin vierelle, valitse Playa de San Juan. Keskustaan pääset ratikalla.",
     areas: [], // See alicante-areas.mjs for the illustrated guide.
     areaSources: [
       ["Alicanten kävelykartta", "https://alicanteturismo.com/wp-content/uploads/2025/04/Rutas-a-pie-por-Alicante-2025.pdf"],

@@ -72,3 +72,13 @@
   .alc-week ol{grid-area:1/2/3/3;margin:0}
   .alc-week .alc-book{grid-column:1;margin-top:1rem}
 }
+
+.alc-day .alc-lift{margin:1rem 0;padding:clamp(.8rem,2vw,1.4rem);background:#edf6f1;border-radius:1rem;scroll-margin-top:6rem;color:#153f42}
+.alc-day .alc-lift h3{margin:0;line-height:1.25}
+.alc-day .alc-lift table{display:table;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}
+.alc-day .alc-lift :is(th,td){white-space:normal;padding:.6rem .3rem;text-align:center;border-bottom:1px solid #bfd4cb;color:#123e40;line-height:1.35}
+.alc-day .alc-lift th:first-child{text-align:left;width:36%}
+.alc-day .alc-lift thead th{background:#124f4c;color:white}
+.alc-day .alc-lift td{background:white}
+.alc-day .alc-lift p:last-child{margin-bottom:0}
+@media(max-width:460px){.alc-day .alc-lift :is(th,td){font-size:.875rem;padding:.55rem .1rem}}

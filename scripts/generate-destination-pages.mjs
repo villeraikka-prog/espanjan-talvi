@@ -702,7 +702,7 @@ function renderProfile(record) {
     ? "Almería talvella ilman autoa. Katso nähtävyydet, sää ja kävelyreitit kartalta. Vertaa kolmen alueen asumiskuluja sekä matkaa Almerían ja Málagan kentiltä."
     : record.id === "almerimar" ? "Missä asua Almerimarissa talvella? Katso kartalta sataman, Ponienten ja Levanten kävelymatkat sekä vertaa asumiskuluja ja kyytejä kahdelta kentältä."
     : stayProfile?.description ?? page.description);
-  const heading = dayGuide?.walkHeading || (record.id === "javea-xabia" ? "Jávea eli Xàbia Espanjan Costa Blancalla" : record.id === "almeria" ? "Almería talvella" : record.id === "alicante" ? "Alicante, Espanja" : record.id === "vera" ? "Vera Playa vai Vera Pueblo?" : record.name);
+  const heading = dayGuide?.walkHeading || (record.id === "javea-xabia" ? "Jávea eli Xàbia Espanjan Costa Blancalla" : record.id === "almeria" ? "Almería talvella" : record.id === "alicante" ? "Alicante – kaupunkiloma ja rannat" : record.id === "vera" ? "Vera Playa vai Vera Pueblo?" : record.name);
   const map = travelNotes[record.id].map;
   const areaLinks = record.id === "alicante"
     ? '<ul class="area-links"><li>Ensimmäinen viikonloppu? <a href="#majoitus-1">Keskusta</a></li><li>Uimaan kesken kaupunkipäivän? <a href="#majoitus-2">Postiguet</a></li><li>Loma rannalla? <a href="#majoitus-3">Playa de San Juan</a></li></ul>'
@@ -739,7 +739,7 @@ function renderProfile(record) {
     <main id="sisalto" class="article-shell article-shell-wide destination-profile-page">
       ${renderBreadcrumbs([{ name: "Etusivu", href: "/" }, { name: "Kohteet", href: "/kohteet/" }, { name: record.region.name, href: regionAnchor }], record.name)}
       <div id="yleiskuva" class="destination-profile-hero page-hero">
-        <header class="page-heading destination-profile-heading"><p class="eyebrow">${record.id==="murcia"?"Murcian kaupunki · Kaakkois-Espanja":record.id==="javea-xabia"?"Alicanten maakunta · Marina Alta":record.id==="vera"?"Costa de Almería · Espanja":escapeHtml(record.region.name)+" · "+escapeHtml(record.placeType)}</p><h1>${escapeHtml(heading)}${record.id === "cartagena" ? ", Espanja" : ""}</h1><p class="lede">${escapeHtml(leads[record.id] ?? winterBase ?? stayProfile?.introduction ?? page.introduction)}</p>${travelAnswer(record.id)}
+        <header class="page-heading destination-profile-heading"><p class="eyebrow">${record.id==="cadiz"?"Andalusia · Costa de la Luz":record.id==="murcia"?"Murcian kaupunki · Kaakkois-Espanja":record.id==="javea-xabia"?"Alicanten maakunta · Marina Alta":record.id==="vera"?"Costa de Almería · Espanja":escapeHtml(record.region.name)+" · "+escapeHtml(record.placeType)}</p><h1>${escapeHtml(heading)}${record.id === "cartagena" ? ", Espanja" : ""}</h1><p class="lede">${escapeHtml(leads[record.id] ?? winterBase ?? stayProfile?.introduction ?? page.introduction)}</p>${travelAnswer(record.id)}
           ${actions(record.id,plan ? '<a href="#paivaohjelma">Suunnittele päivä</a>' + (extraRoutes[record.id]?'<a href="#paivan-hinta">Päivän hinta</a>':"") + (dayGuide?.links ?? "") : leiPages[record.id]?'<a href="#aluekartta">Alueet kartalla</a><a href="#talvikulut">Vertaa talvikuluja</a>' + (record.id==="almeria"?'<a href="#kaupunkipaiva">Nähtävyydet ja päiväretket</a>':'<a href="#satama-arki">Satama ja rannat</a>' + (dayGuide?.links ?? "")):dayGuide?.links,map,areaLinks + (winterBase ? `<a href="${winterBaseGuide}">Vertaa alueita ilman autoa</a>` : ""))}</header>
         ${renderImage(record.image, { eager: true })}
       </div>
