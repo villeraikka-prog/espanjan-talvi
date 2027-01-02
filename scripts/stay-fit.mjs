@@ -59,7 +59,7 @@ export function withStayFinder(id,html) {
         <div class="fit-results" hidden>
           <div class="fit-top"><strong role="status"></strong><button type="button">Tyhjennä</button></div>
           <div class="fit-cards">${areas.map(([name,score,tip],i)=>`<div data-fit-score="${score}"><strong>${name}</strong><p>${tip}</p><a href="#${prefix}-${i+1}" aria-label="Katso alueen tiedot · ${name}">Katso alueen tiedot →</a></div>`).join("")}</div>
-          <div class="fit-next"><a href="#aluehaut">Tarkista majoitushinnat ↓</a><a href="${route}">Katso matka kentältä →</a><a href="/budjetti/?kohde=${id}#lomabudjetti">Laske loman hinta →</a></div>
+          <div class="fit-next"><a href="#aluehaut">Tarkista majoitushinnat ↓</a><a href="${route}">${id==="fuengirola"?"C1-junalla Málagan kentältä →":"Katso matka kentältä →"}</a><a href="/budjetti/?kohde=${id}#lomabudjetti">Laske loman hinta →</a></div>
           <small>Haku kattaa koko kohteen. Tarkista osoite kartalta. Jos kaipaat rauhaa, kysy myös huoneen sijainnista.</small>
         </div>
       </div>

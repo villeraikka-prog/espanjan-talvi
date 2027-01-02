@@ -11,10 +11,10 @@ import { agp_c1_ilta, fueAirportReturn } from "./travelpayouts-links.mjs";
 export const malagaAirportGuide = {
   slug: "malagan-lentokentalta-fuengirolaan",
   title: "Málagan lentokentältä Fuengirolaan",
-  pageTitle: "Málagan lentokentältä Fuengirolaan – C1-juna, liput ja pysäkit",
-  description: "C1-juna vie Málagan lentoasemalta Fuengirolan keskustaan noin 34 minuutissa. Lippu noin 2,70 €. Katso lähin asema ja tarkista, ehditkö paluulennolle.",
+  pageTitle: "Málagan lentokentältä Fuengirolaan – C1-junan hinta ja asemat",
+  description: "C1-juna vie Málagan lentokentältä Fuengirolaan 34 minuutissa. Lippu maksaa noin 2,05–2,70 € asemasta riippuen. Tarkista junan suunta ja paluu kentälle.",
   topic: "Saapuminen · Málaga–Costa del Sol (AGP)",
-  lede: "Seuraa lentoasemalla Tren / Cercanías -opasteita ja valitse C1-juna Fuengirolaan. Pääteasemalle matka kestää noin 34 minuuttia ja kertalippu maksaa arviolta 2,70 €. Los Bolichesiin jäädään yhtä asemaa aiemmin.",
+  lede: "Valitse Málagan lentoaseman Aeropuerto-asemalla C1-juna Fuengirolan suuntaan. Matka pääteasemalle kestää noin 34 minuuttia ja kertalippu maksaa noin 2,70 €. Jos yövyt Los Bolichesissa, jää pois yhtä asemaa aiemmin.",
   jumps: [["ovelle","Laske hinta"],["asemalle", "Näin löydät junalle"], ["liput", "Liput ja aikataulu"], ["jaamispaikka", "Valitse asema"], ["myohaan", "Myöhäinen saapuminen"], ["paluu", "Paluu kentälle"]],
   quickGuide: {
     id: "reitti-lyhyesti",
@@ -41,7 +41,7 @@ export const malagaAirportGuide = {
       html: `<p>Valitse kartalta asema, niin näet lipun hinnan ja esimerkin kävelymatkasta. <a href="${routeMap}">Fuengirolan neljä asemaa</a> ovat kentältä tultaessa Carvajal, Torreblanca, Los Boliches ja keskustan pääteasema Fuengirola.</p>
       ${railMap}
       <p><a href="/kohteet/fuengirola/#rantakartta">Katso Fuengirolan asemat ja rannat kartalla</a>. <a href="/kohteet/fuengirola/#sijaintikulut">Vertaa myös viikon liikkumiskuluja eri asemien lähellä</a>. Jos et ole vielä varannut hotellia, <a href="/artikkelit/malaga-vai-fuengirola/">katso, milloin kannattaa yöpyä Málagassa ja milloin Fuengirolassa</a>. Jos matkustat lasten kanssa talvella, <a data-next="ski-pools" href="/artikkelit/hiihtoloma-espanjassa/#allas">vertaa neljän hotellin asemia ja uima-altaiden ikärajoja</a>.</p>
-      ${pricePlan("fuengirola")}<div id="suora-kyyti">${agp_c1_ilta}<p>Valitse haussa hotellin osoite ja tarkista laukkujen sekä lastenistuinten lisämaksut. <a href="#ride-quote">Vertaa tarjousta junaan ja jatkokyytiin</a>.</p></div>`,
+      ${pricePlan("fuengirola")}<div id="suora-kyyti">${agp_c1_ilta}<p>Anna haussa hotellin osoite. Tarkista ennen varausta, sisältyvätkö laukut ja lastenistuimet hintaan ja miten pitkään kuljettaja odottaa, jos lento myöhästyy. <a href="#ride-quote">Vertaa tarjousta junaan ja jatkokyytiin</a>.</p></div>`,
     },
     {
       id: "myohaan",

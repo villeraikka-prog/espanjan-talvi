@@ -9,13 +9,28 @@ const tips={
   malaga:["C1 · Málaga Centro Alameda","Seuraa Tren / Cercanías -opasteita. Jos jatkat kaukojunalla, jää pois María Zambranossa ennen pääteasemaa.","perilla","Valitse asema","kyyti","paluu","Málaga Centro Alameda"],
   marbella:["Avanza · Marbella","Valitse lähtöpaikaksi Aeropuerto de Málaga. Bussimatka päättyy Marbellan linja-autoasemalle. Tarkista siitä matka omalle hotellille.","perilla","Asemalta perille","kyyti","paluu","Marbella"]
 };
+function wayBack(rail){
+  const [out,back]=rail
+    ? ["Seuraa opasteita Tren ja Cercanías. Valitse Aeropuerto-asemalla C1 suuntaan Fuengirola.", "Valitse C1 suuntaan Málaga Centro Alameda. Jää pois Aeropuerto-asemalla."]
+    : ["Seuraa bussien opasteita kerrokseen −2 (Sótano 2). Katso näytöltä Torreviejan L40-bussin laituri.", "Mene Torreviejan linja-autoasemalle osoitteeseen Calle del Mar 40. Nouse L40-bussiin kohti lentoasemaa (Aeropuerto Alicante/Elche)."];
+  return `<div class="way-card">
+    <strong class="ap-line">${rail?"C1 · Fuengirola":"L40 · Torrevieja"}</strong>
+    <div id="way-text"><p><b>Meno</b> ${out} <span id="way-out"></span></p>
+      <p><b>Paluu</b> <span id="way-back"></span> ${back}</p></div>
+    <div class="way-save" hidden><button type="button" id="way-copy">Kopioi matkaohje</button><a href="#ovelle">${rail?"Vaihda asemaa":"Vaihda aluetta"}</a></div>
+    <small role="status" id="way-status"></small>
+    <textarea id="way-manual" aria-label="Kopioitava matkaohje" rows="5" readonly hidden></textarea>
+  </div>`;
+}
+
 export function airportPocket(id){
   const [line,tip,where,label,price,back,dest]=tips[id];
   const train=["fuengirola","malaga"].includes(id);
   const airport=routes[id][0]==="ALC"?"Alicante-Elche":"Málaga";
   const provider=train?"Renfe":id==="torrevieja"?"Costa Azul":id==="alicante"?"Vectalia":id==="marbella"?"Avanza":"Alsa";
-  const html=`<div class="ap-pocket">
-    <div><p class="eyebrow">${routes[id][0]} · Kentällä</p><strong class="ap-line">${line}</strong><p>${tip}</p>
+  const mainRoute=["fuengirola","torrevieja"].includes(id);
+  const html=`<div class="ap-pocket"${mainRoute?' id="matkaohje"':""}>
+    <div><p class="eyebrow">${routes[id][0]} · ${mainRoute?"Meno ja paluu":"Kentällä"}</p>${mainRoute?wayBack(train):`<strong class="ap-line">${line}</strong><p>${tip}</p>`}
     <details><summary>Kysy reittiä espanjaksi</summary>
       <p>Mistä ${train?"juna":"bussi"} lähtee?<br><strong lang="es">¿De dónde sale el ${train?"tren":"autobús"} a ${dest}?</strong></p>
       <p>Milloin seuraava ${train?"juna":"bussi"} lähtee kentälle?<br><strong lang="es">¿A qué hora sale el próximo ${train?"tren":"autobús"} al aeropuerto de ${airport}?</strong></p>
@@ -24,7 +39,7 @@ export function airportPocket(id){
       <a href="${routes[id][6].replaceAll("&","&amp;")}" target="_blank" rel="noopener">Aikataulut · ${provider} ↗</a>
       <a href="#${where}">${label}</a><a href="#ehdinko">Ehdinkö vuoroon?</a><a href="#${price}">${id==="torrevieja"?"Taksin hinta":"Kyydin hinta"}</a><a href="#${back}">Takaisin kentälle</a>${["torrevieja","fuengirola"].includes(id)?'<a href="#meno-paluu">Meno ja paluu · hinnat</a>':""}
     </nav></div>`;
-  return ['fuengirola','torrevieja'].includes(id)?doorPrice(id==="fuengirola")+html:`<details class="ap-more"><summary>Kentällä · ${line} ja ohjeet espanjaksi</summary>${html}</details>`;
+  return mainRoute?doorPrice(id==="fuengirola")+html:`<details class="ap-more"><summary>Kentällä · ${line} ja ohjeet espanjaksi</summary>${html}</details>`;
 }
 
 // The non-JS example uses the destination terminal and adult single tickets.

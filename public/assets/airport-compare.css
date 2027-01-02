@@ -118,3 +118,18 @@ label.ride-check input { flex:none; width:20px; height:20px; margin:0; accent-co
 #air-hint{font-weight:650}
 @media(max-width:800px){.ap-pocket{grid-template-columns:1fr;gap:.45rem}.ap-pocket nav a{font-size:.94rem}}
 @media(max-width:400px){#air-cases :is(th,td){font-size:.84rem}.ap-pocket nav a{padding:.55rem .24rem;font-size:.9rem}}
+#matkaohje,#ovelle{scroll-margin-top:7rem}
+#matkaohje{align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+#matkaohje nav a:last-child{grid-column:1/-1}
+#matkaohje nav a{padding-inline:.35rem;text-wrap:balance;overflow-wrap:normal}
+#matkaohje .ap-line{hyphens:none}
+#matkaohje>div,#matkaohje nav{min-width:0}
+#way-text{margin:.85rem 0;padding-inline-start:1rem;border-left:3px solid #68a89b}
+#way-text b{display:block;color:#11594f;font-size:.95rem}
+.way-save:not([hidden]){display:flex;align-items:center;gap:.3rem 1rem;flex-wrap:wrap}
+.way-save button,.way-save a{display:inline-flex;align-items:center;min-height:44px;font:inherit;font-weight:650;font-size:.96rem}
+.way-save button{padding:.55rem .9rem;border-radius:.65rem;background:#fff;color:#104c46;border:1px solid #578f84;cursor:pointer}
+.way-save button:hover{background:#ddf0eb}
+#way-status:not(:empty){display:block;font-size:.92rem;margin:.5rem 0}
+#way-manual{box-sizing:border-box;width:100%;font-size:1rem;margin-top:.4rem;padding:.65rem}
+@media(min-width:801px){#matkaohje nav{align-self:center}}

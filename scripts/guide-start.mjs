@@ -14,10 +14,10 @@ export function monthActions(month) {
 
 export function airportActions(slug, doorId) {
   if (slug==="alicanten-lentokentalta-torreviejaan") {
-    return guideActions([["kuljetuslaskuri","Laske matkan hinta"],["bussi-lyhyesti","Bussipysäkki"],["paluumatka","Paluu kentälle"],["meno-paluu","Vertaa meno–paluuhintoja"]]);
+    return guideActions([["kuljetuslaskuri","Laske matkan hinta"],["matkaohje","Bussiohje"],["paluumatka","Paluu kentälle"],["meno-paluu","Vertaa meno–paluuhintoja"]]);
   }
   if (slug==="malagan-lentokentalta-fuengirolaan") {
-    return guideActions([["jaamispaikka","Asemat ja hinnat"],["ehdinko","Viimeinen juna"],["paluu","Paluu kentälle"],["meno-paluu","Vertaa meno–paluuhintoja"]]);
+    return guideActions([["jaamispaikka","Asemat ja hinnat"],["matkaohje","Junaohje"],["paluu","Paluu kentälle"],["meno-paluu","Vertaa meno–paluuhintoja"]]);
   }
   const train = slug==="malagan-lentokentalta-keskustaan";
   return guideActions([["lahto",train?"Asema ja liput":"Pysäkki ja liput"],

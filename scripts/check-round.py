@@ -51,6 +51,36 @@ with sync_playwright() as pw:
         def fill(key,value):L("#"+key).fill(value)
         def compact(id):return "".join(L("#rt-"+id).inner_text().split())
         L("#door-tool").wait_for()
+        # Simulate both clipboard outcomes without modifying the user's clipboard.
+        p.evaluate("""()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
+            writeText:async text=>{if(window.deny)throw Error('disabled');window.saved=text}
+        }})""")
+        initial=L("#door-area").input_value()
+        options=L("#door-area option").all_text_contents()
+        assert len(options)==(4 if rail else 6)
+        for ix,stop in enumerate(options):
+            L("#door-area").select_option(str(ix))
+            L("#way-copy").tap()
+            p.wait_for_function("() => document.querySelector('#way-status').textContent.includes('kopioitu')")
+            saved=p.evaluate("window.saved")
+            assert stop in saved and ('Málaga Centro Alameda' if rail else 'Calle del Mar 40') in saved, saved
+            assert ('Jää pois asemalla '+stop if rail else ['Calle del Marin','Playa del Curan','08 La Mataan','Los Locosiin','Punta Primaan','La Zeniaan'][ix]) in saved,saved
+            assert saved.endswith(L('#c1-asemat nav a[aria-current=true]' if rail else '#maaranpaa nav a[aria-current=true]').get_attribute('href'))
+            assert 'tp.media' not in saved and 'kiwitaxi' not in saved
+        p.evaluate('window.deny=true')
+        L('#way-copy').tap()
+        L('#way-manual').wait_for()
+        assert L('#way-manual').input_value()==saved
+        L('#door-area').select_option('0' if initial!='0' else '1')
+        assert L('#way-manual').is_hidden() and not L('#way-status').text_content()
+        L('#door-area').select_option(initial)
+        for width in [320,360,390,430,768,1024,1440]:
+            p.set_viewport_size(dict(width=width,height=890))
+            assert L('#matkaohje').evaluate('e=>e.scrollWidth<=e.clientWidth+1 && e.querySelector("button").offsetHeight>=44')
+            assert L("#matkaohje nav a").evaluate_all("aa=>aa.every(a=>a.scrollWidth<=a.clientWidth+1)")
+            if snap and width in [320,1440]:
+                L('#matkaohje').screenshot(path=snap+f'way-{rail}-{width}.png')
+        p.set_viewport_size(dict(width=390,height=844))
         def money(key):return "".join(L("#door-"+key).inner_text().split())
         start=L("#door-area").input_value()
         assert L('.guide-actions a[href="#meno-paluu"]').count()>=1

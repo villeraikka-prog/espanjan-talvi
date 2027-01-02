@@ -80,10 +80,10 @@ export const travelArticles = [
   {
     slug: "alicanten-lentokentalta-torreviejaan",
     title: "Alicanten lentokentältä Torreviejaan",
-    pageTitle: "Alicanten lentokentältä Torreviejaan – L40-bussi ja taksin hinta",
-    description: "L40-bussi lähtee kerroksesta −2. Lippu noin 7 € ja taksi Torreviejan keskustaan arviolta 72–79 €. Laske meno ja paluu omalle majoitusalueellesi.",
+    pageTitle: "Alicanten lentokentältä Torreviejaan – bussi ja taksin hinta",
+    description: "L40-bussi Torreviejaan maksaa noin 7 € ja lähtee kerroksesta −2. Taksi keskustaan maksaa arviolta 72–79 €. Katso paluuohje ja vertaa kuuden alueen hintoja.",
     topic: "Saapuminen · Alicante–Elche (ALC)",
-    lede: "L40-bussi lähtee Alicanten lentoaseman kerroksesta −2. Varaa bussiasemalle tunti. Kahden aikuisen matka maksaa noin 14 € ja taksi suoraan Torreviejan keskustaan arviolta 72–79 €. Jos jatkat asemalta taksilla, lisää sen hinta bussilippuihin.",
+    lede: "Suora L40-bussi Alicanten lentokentältä Torreviejaan lähtee kerroksesta −2. Lippu maksaa noin 7 € ja matkaan kannattaa varata tunti. Taksi keskustaan maksaa arviolta 72 € päivällä ja 79 € yöllä. La Mataan taksin hinta-arvio on 63–70 €.",
     jumps: [["kuljetuslaskuri","Laske hinta"],["taksi","Taksin hinta"],["bussi-lyhyesti","Bussipysäkki"],["bussilla","Liput ja vuorot"],["paluumatka","Paluubussi"]],
     quickGuide: transferGuide,
     sections: [
@@ -101,9 +101,9 @@ export const travelArticles = [
         heading: "L40-bussin hinta, liput ja matka-aika",
         html: `<p>Hae <a href="https://regular.autobusing.com/venta?empresa=costa-azul&amp;locale=es">Costa Azulin lippukaupasta</a> lähtöpaikaksi <strong>Aeropuerto Alicante/Elche</strong> ja määränpääksi <strong>Torrevieja</strong>. Tarkista matkapäivä, lähtöaika ja lipun lopullinen hinta ennen maksua.</p>
         <p>Joulukuussa 2026 kertalippu maksoi <a href="https://torreviejago.com/es/guias/autobus-aeropuerto-alicante-torrevieja/">TorreviejaGon mukaan 7 €</a>. Kahdelle se tekee 14 € ja neljälle 28 € ennen mahdollista jatkokyytiä. Voit vaihtaa <a href="#kuljetuslaskuri">laskuriin</a> oman lippusi hinnan.</p>
-        <p><a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">Aenan mukaan</a> suora bussi ajaa ilman välipysähdyksiä noin 40 minuutissa. Joulukuun aikatauluissa matkaan on merkitty 50–60 minuuttia. Varaa siis bussissa istumiseen tunti ja lisää odotus sekä matka bussiasemalta majapaikkaan.</p>
+        <p><a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">Aenan mukaan</a> suora bussi ajaa ilman välipysähdyksiä noin 40 minuutissa. Joulukuun 2026 aikatauluissa matkaan oli merkitty 50–60 minuuttia. Varaa siis bussissa istumiseen tunti ja lisää odotus sekä matka bussiasemalta majapaikkaan.</p>
         <h3>Entä jos lento saapuu myöhään?</h3>
-        <p>Esimerkiksi joulukuun puolivälissä viimeinen bussi lähti arkena klo 21.30 ja viikonloppuna klo 21. Jos kone laskeutuu klo 21.10, arkenakin jää vain 20 minuuttia koneesta poistumiseen, laukkujen noutoon ja pysäkille siirtymiseen. <a href="#ehdinko">Laske, paljonko vaihtoaikaa jää</a>. Jos et ehdi, <a href="#taksi">tarkista taksin hinta</a>. Pyhinä vuorot voivat poiketa tavallisista.</p>`,
+        <p>Tarkista viimeinen L40-vuoro oman matkapäiväsi lippuhausta. Jos lento laskeutuu esimerkiksi klo 21.10 ja bussi lähtee klo 21.30, sinulla on vain 20 minuuttia aikaa poistua koneesta, hakea laukut ja siirtyä pysäkille. <a href="#ehdinko">Laske, paljonko vaihtoaikaa jää</a>. Jos et ehdi, <a href="#taksi">tarkista taksin hinta</a>. Pyhinä vuorot voivat poiketa tavallisista.</p>`,
       },
       {
         id: "asemalta-majoitukseen",
@@ -116,7 +116,7 @@ export const travelArticles = [
         heading: "Paljonko taksi Alicanten lentokentältä Torreviejaan maksaa?",
         html: `<p><strong>Kenttätaksi.</strong> <a href="https://servitaxielx.com/reservar-taxi/">Servitaxi Elxin hinnastossa</a> Torreviejan hinta-arvio on 72 € klo 7–21 ja 79 € klo 21–7. La Mataan vastaavat arviot ovat 63 € ja 70 €, La Zeniaan 82 € ja 90 €. Playa del Curan, Los Locosin ja Punta Priman tarkka hinta kannattaa pyytää osoitteen perusteella. <a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/taxi.html">Aenan viralliset kenttätaksit</a> ovat Radio Taxi Elche ja Servitaxi Elx. Varmista lopullinen hinta lisineen kuljettajalta. Viidelle tai kuudelle matkustajalle laskuri ohjaa pyytämään erillisen arvion.</p>
         <p><strong>Ennakkoon varattu kyyti.</strong> <a href="https://radiotaxitorrevieja.com/tarifas/">Radio Taxi Torreviejan hinnat</a> keskustaan ja La Mataan ovat 60 € (1–4 matkustajaa) ja 75 € (5–6 matkustajaa). <a href="https://radiotaxitorrevieja.com/taxi-aeropuerto-torrevieja/">Yhtiö arvioi ajoajaksi noin 45 minuuttia</a>. Suora nouto säästää etenkin La Matassa yöpyvältä vaihdon Torreviejan keskustassa.</p>
-        <p>Ilmoita lennon numero, osoite, matkustajamäärä ja laukkujen määrä. Sovi tarvittaessa lastenistuimesta tai esteettömästä autosta. Pyydä kirjallisesti kokonaishinta, tapaamispaikka ja tieto siitä, kuinka pitkään kuljettaja odottaa myöhästynyttä lentoa.</p>
+        <p>Jos yövyt esimerkiksi La Matassa, pyydä tarjous suoraan majapaikan osoitteeseen. Ilmoita lennon numero sekä matkustajien ja laukkujen määrä. Sovi tarvittaessa lastenistuimesta tai esteettömästä autosta. Pyydä kirjallisesti kokonaishinta, tapaamispaikka ja tieto siitä, kuinka pitkään kuljettaja odottaa myöhästynyttä lentoa.</p>
         <p>Jos tarvitset autoa myös perillä, valitse noutopaikaksi Alicante–Elchen lentoasema (ALC). Tarkista vuokrahinnan lisäksi vakuuden määrä ja myöhäisen noudon ehdot. ${economyBookingsLink("eo_car_alc_bus")}.</p>`,
       },
       {

@@ -25,6 +25,7 @@ export function showDoor({rail,people,tickets,price,area,direct,kind}){
     get("fallback").hidden=true;
     tool.hidden=false;
   }
+  updateWay(rail,links[selected]);
   get("area").value=selected;
   get("people").value=people;
   const cost=field("onward").value;
@@ -52,4 +53,48 @@ export function showDoor({rail,people,tickets,price,area,direct,kind}){
   if(route)tip.append(route.cloneNode(true));
   else tip.append("Tarkista kävelymatka kartalta.");
   tip.append(rail?" · Tarkista vyöhykehinta Renfeltä.":" · L40-lipun esimerkkihinta on 7 €.");
+}
+
+// Keep the saved instructions independent of flight times, personal prices and partner URLs.
+const way = id=>document.getElementById("way-"+id);
+let lastStop;
+function updateWay(rail,link){
+  if(!way("copy") || lastStop===link.hash)return;
+  lastStop=link.hash;
+  const name=link.textContent.trim();
+  const onwards={
+    "#kyyti-keskusta":"Jää pois Torreviejan bussiasemalla ja poistu Calle del Marin puolelta.",
+    "#kyyti-playa-del-cura":"Tarkista kävelymatka asemalta Playa del Curan majoitukseesi.",
+    "#kyyti-la-mata":"Jatka bussilla 08 La Mataan.",
+    "#kyyti-los-locos":"Jatka Los Locosiin bussilla 08 La Matan suuntaan.",
+    "#kyyti-punta-prima":"Tarkista jatkoyhteys Punta Primaan linjalla L02 tai 01.",
+    "#kyyti-orihuela-costa":"Jatka La Zeniaan linjalla L02 Pilar de la Horadadan suuntaan."
+  };
+  way("out").textContent=rail?"Jää pois asemalla "+name+".":(link.hash==="#kyyti-keskusta"?"":"Jää pois Torreviejan bussiasemalla. ")+(onwards[link.hash] || "");
+  way("back").textContent=rail?"Lähtöasema on "+name+".":"";
+  const status=way("status"),manual=way("manual");
+  status.textContent="";
+  manual.hidden=true;
+  manual.value="";
+  way("copy").parentElement.hidden=false;
+  way("copy").onclick=async()=>{
+    const stop=link.hash;
+    const text=[rail?"Málaga (AGP) – "+name:"Alicante (ALC) – Torrevieja · "+name,
+      ...Array.from(way("text").children,p=>p.textContent.trim()),
+      "Tarkista aikataulu matkapäivälle: "+document.querySelector("#matkaohje nav a").href,
+      document.querySelector('link[rel="canonical"]').href+stop].join("\n");
+    try{
+      await navigator.clipboard.writeText(text);
+      if(stop!==lastStop)return;
+      manual.hidden=true;
+      status.textContent="Ohje kopioitu. Liitä se esimerkiksi puhelimen muistiinpanoihin.";
+    }catch{
+      if(stop!==lastStop)return;
+      manual.hidden=false;
+      manual.value=text;
+      manual.focus();
+      manual.select();
+      status.textContent="Valitse Kopioi laitteen valikosta.";
+    }
+  };
 }
