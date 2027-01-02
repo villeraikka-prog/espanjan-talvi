@@ -13,25 +13,52 @@ function walk(city, stops) {
 const pin = place => "https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIComponent(place + ", Torrevieja, España");
 
 export const cityDays = {
+  huelva: {
+    title: "Huelva, Espanja – nähtävyydet ja kävelyreitti | Espanjaopas",
+    walkHeading: "Huelva – nähtävyydet ja päivä kaupungissa",
+    description: "Mitä Huelvassa kannattaa nähdä? Kävele Plaza de las Monjasilta vanhalle malmilaiturille, tutustu englantilaiskortteliin ja valitse yöpaikka retkiesi mukaan.",
+    introduction: "Huelva on satamakaupunki Lounais-Espanjassa, Tinto- ja Odieljokien suistossa. Aloita päivä keskustan aukioilta ja säästä vanha malmilaituri iltaan. Jos haluat uimaan Atlanttiin, varaa aikaa matkalle Punta Umbríaan.",
+    links: '<a href="#huelva-paivassa">Kävelyreitti</a>',
+    first: `<section class="destination-profile-section city-days" id="huelva-paivassa">
+      <p class="eyebrow">Huelva kävellen</p>
+      <h2>Huelvan nähtävyydet keskustasta jokirantaan</h2>
+      <p>Jos ehdit nähdä vain yhden paikan, valitse Muelle del Tinto. Nimi viittaa kaivosyhtiöön, mutta vanha rautalaituri kurottaa Odieljokeen. Auringon laskiessa näet laiturilta suiston vastarannalle.</p>
+      <div class="city-pair">
+        <article><span>Pari tuntia</span><h3>Plaza de las Monjas ja laituri</h3>
+        <p>Juo kahvit Plaza de las Monjasilla ja suuntaa joelle. Kävele laiturin päähän asti. Jos aikaa jää, jatka rantaa pitkin Paseo de la Rían näköalapaikoille.</p>
+        <a href="${walk("Huelva",["Plaza de las Monjas","Muelle de la Compañía Rio Tinto","Paseo de la Ría"])}">Aukiolta laiturille ja rantaan ↗</a></article>
+        <article><span>Koko päivä</span><h3>Barrio Reina Victoria ja jokiranta</h3>
+        <p>Aloita englantilaiskorttelista. Kaivosyhtiön työntekijöille rakennetut talot ja pienet puutarhat ovat yhä asuinkäytössä. Palaa keskustaan lounaalle ja jatka iltapäivällä laiturille.</p>
+        <a href="${walk("Huelva",["Barrio Reina Victoria","Plaza de las Monjas","Muelle de la Compañía Rio Tinto","Paseo de la Ría"])}">Korttelista keskustan kautta joelle ↗</a></article>
+      </div>
+      <p class="small-note">Reitit avautuvat Google Mapsissa. Huelvan matkailutoimiston oppaat · <a href="https://turismo.huelva.es/puntos-de-interes/barrio-reina-victoria/">Reina Victoria</a> · <a href="https://turismo.huelva.es/puntos-de-interes/muelle-de-la-compania-rio-tinto/">Muelle del Tinto</a> · <a href="https://turismo.huelva.es/puntos-de-interes/paseo-de-la-ria/">Paseo de la Ría</a></p>
+      <h3>Kannattaako Huelvassa yöpyä?</h3>
+      <p>Jos haluat viipyä laiturilla iltaan ja lähteä aamulla Odielin kosteikoille, valitse <a href="#majoitusalueet">hotelli keskustasta</a>. Tarkista erikseen, miten pääset luontoretkesi lähtöpaikalle. Rantakävelytie kulkee kaupungin puolella jokea.</p>
+      <p>Jos haluat yhdistää kaupunkikävelyn ja uinnin samana päivänä, katso myös <a href="/kohteet/cadiz/#cadiz-paivassa">Cádizin kävelyreitti La Caletan rannalle</a>.</p>
+    </section>`,
+    html: "",
+  },
   almerimar: {
+    walkHeading: "Almerimar – venesatama ja rannat",
     title: "Almerimar talvella – satama, rannat ja matka Suomesta | Espanjaopas",
     description: "Missä Almerimarissa kannattaa asua ilman autoa? Vertaa satamaa ja rantoja, katso kaupan ja apteekin sijainnit sekä matka Almerían lentoasemalta.",
     links: '<a class="profile-link" href="#satama-arki">Talvi ja saapuminen</a><a href="#satamakavely">Satamasta rannalle</a><a href="#auto">Tarvitsetko auton?</a>',
     html: `<section class="destination-profile-section city-days" id="satamakavely">
-      <p class="eyebrow">Almerimarin rannat</p>
-      <h2>Satamasta länteen vai itään?</h2>
-      <p>Aloita Calle del Farolta ja kävele alas venesatamaan. Kierrä satama-altaan reunaa pitkin ravintolaterassien ohi. Kahvitauon jälkeen voit jatkaa rantaa pitkin kahteen suuntaan.</p>
+      <p class="eyebrow">Kävelylle venesatamasta</p>
+      <h2>Almerimarin rannat – Poniente vai Levante?</h2>
+      <p>Calle del Farolta pääset venesatamaan. Valitse sataman länsipuoli, jos haluat kävellä dyyneille, ja itäpuoli, jos haluat pysyä rantakadulla. Satama jää rantojen väliin, joten et pääse hiekkarantaa pitkin suoraan toiselta toiselle.</p>
       <div class="city-pair">
         <article><span>← Länteen satamasta</span><h3>Playa Poniente</h3>
           <p>Suunnista matkailutoimistolle Edificio Jaleon viereen. Tästä alkaa Paseo Marítimo de Poniente. Rannan alkupäässä on kesäisin rantabaareja ja vuokrattavia aurinkovarjoja. Kauempana satamasta maisema vaihtuu dyyneiksi.</p>
           <a href="${walk("Almerimar, El Ejido", ["Calle del Faro", "Oficina de Turismo de Almerimar", "Playa de Poniente"])}">Kävelyreitti matkailutoimiston kautta ↗</a>
         </article>
         <article><span>Itään satamasta →</span><h3>Playa Levante</h3>
-          <p>Valitse Levante, jos haluat seurata rantaviivaa koko matkan. Paseo Marítimo de Levante kulkee rannan päästä päähän. Voit pysähtyä lounaalle matkan varrella ja palata satamaan samaa rantakatua.</p>
+          <p>Valitse Levante, jos haluat seurata rantaviivaa koko matkan. Paseo Marítimo de Levante kulkee rannan päästä päähän. Levantella on myös liikuntarajoitteisille tarkoitettu kulkuväylä veteen. Varmista matkailutoimistosta ennen lähtöä, mitä palveluja on tarjolla lomasi aikana.</p>
           <a href="${walk("Almerimar, El Ejido", ["Calle del Faro", "Paseo Marítimo de Levante", "Playa de Levante"])}">Kävelyreitti Levanten rantakadulle ↗</a>
         </article>
       </div>
       <p class="small-note">Kävelyreitit avautuvat Google Mapsissa. El Ejidon matkailutoimiston oppaat · <a href="https://turismo.elejido.es/index.php/puerto-deportivo/">Venesatama</a> · <a href="https://turismo.elejido.es/index.php/playa-poniente/">Poniente</a> · <a href="https://turismo.elejido.es/index.php/playa-levante/">Levante</a></p>
+      <p><strong>Vertaatko kahta hotellia?</strong> Etsi <a href="#aluekartta">aluekartalta</a> ensin oma rantasi. Tarkista sitten kävelyreitti hotellin ovelta rantaan. Satama-altaan vastarannalla näkyvä ravintola voi olla pitkän kiertomatkan päässä. <a href="#aluehaut">Katso Almerimarin majoitusvaihtoehdot</a>.</p>
       <h3 id="auto">Tarvitsetko Almerimarissa auton?</h3>
       <p><strong>Sataman lähikortteleissa pärjäät yleensä kävellen.</strong> Jos haluat joka päivä retkelle eri puolille rannikkoa, vuokra-auto helpottaa lähtöjä. Esimerkiksi päiväretkellä Almeríaan vaihdat bussia El Ejidossa sekä mennessä että palatessa.</p>
       <details><summary>Bussilla satamaan ja Almeríaan</summary>

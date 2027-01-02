@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 import mimetypes,os,sys
 
 root=Path(__file__).resolve().parents[1]/"public"
-base="https://espanjaopas.fi"
+base="https://espanjaopas.fi" if "--live" in sys.argv else "https://localhost"
 live="--live" in sys.argv
 webkit="--webkit" in sys.argv
 snap=os.getenv("LEI_SNAP")
@@ -14,6 +14,7 @@ def handle(route):
     req=route.request
     if '/mittaus/' in req.url:
         assert req.method=='POST' and 'referer' not in req.headers
+        if "|internal|" in req.post_data and not live:return route.fulfill(status=204)
         (hits if req.url.endswith('linkki') else seen).append(req.post_data)
         return route.fulfill(status=204)
     if not req.url.startswith(base+'/') or '/cdn-cgi/' in req.url:return route.abort()
@@ -54,7 +55,7 @@ def check(br,town,count):
     assert p.goto(base+path+"#alue-3",wait_until="load").status==200
     L('.lw-ready').wait_for()
     assert L('a[rel~=sponsored]').count()==count
-    assert L('link[rel=canonical]').get_attribute('href')==base+path
+    assert L('link[rel=canonical]').get_attribute('href')=='https://espanjaopas.fi'+path
     assert L('h1').count()==1
     assert L('.lw-map img').evaluate("e=>e.decode().then(()=>e.naturalWidth)")==1480
     assert L('.lw article:visible').get_attribute('id')=='alue-3'
@@ -146,10 +147,12 @@ def check(br,town,count):
         a.tap()
     p.wait_for_timeout(400)
     assert not errors,errors
-    assert len(set(hits))==len(hits)==count and set(seen)==set(hits) and len(seen)==count,(len(hits),len(seen))
+    if live: assert not hits and not seen
+    else: assert len(set(hits))==len(hits)==count and set(seen)==set(hits) and len(seen)==count,(len(hits),len(seen))
     L('.lw-air .lei-ad').first.press('Enter')
     p.wait_for_timeout(350)
-    assert len(hits)==count+1 and len(seen)==count
+    if live: assert not hits and not seen
+    else: assert len(hits)==count+1 and len(seen)==count
     c.close()
     hits.clear()
     seen.clear()
@@ -182,7 +185,8 @@ with sync_playwright() as pw:
             p.wait_for_timeout(1250)
             link.click()
             p.wait_for_timeout(400)
-            assert any("ilman--"+key in s for s in hits),hits
+            if live: assert not hits and not seen
+            else: assert any("ilman--"+key in s for s in hits),hits
         assert not errors,errors
         print("Costa de Almería widths and new hotel events OK",flush=True)
         c.close()

@@ -33,7 +33,7 @@ const beach=(id,label)=>`<a href="https://www.vera.es/turismo/index.php?id=${id}
 export function veraGuide(walk) {
   return {
     title:"Vera Playa vai Vera Pueblo? Rannat ja majoitus kartalla | Espanjaopas",
-    description:"Vera Playa vai Vera Pueblo? Katso rannat kartalla ja vertaa, paljonko majoitus ja bussimatkat maksavat Verassa, Garruchassa ja Mojácarissa.",
+    description:"Vera Pueblon nähtävyydet, lauantaimarkkinat ja reitti näköalapaikalle. Katso Vera Playan rannat kartalta ja vertaa bussimatkoja sekä majoitusta.",
     introduction:"Vera Pueblo on sisämaassa noin kahdeksan kilometrin päässä rannikolta. Yövy siellä, jos haluat aloittaa lauantaiaamun torilta. Jos uit joka päivä, etsi majoitusta Vera Playasta. Iltakävelylle Garruchan satamaan pääset helpoimmin Las Marinasista.",
     links:'<a class="profile-link" href="#majoitusalueet">Alueet kartalla</a><a href="#vera-playa">Rannat</a><a href="#vera-vertailu">Garrucha ja Mojácar</a><a href="#vera-talvi">Talven palvelut</a><a href="#rantabussi">Bussimatkat</a><a href="#vera-pueblo">Vanhakaupunki ja tori</a>',
     includesLodging:true,
@@ -119,6 +119,12 @@ export function veraGuide(walk) {
       <h2 id="vera-pueblo">Mitä Vera Pueblossa kannattaa nähdä?</h2>
       <p><strong>Lauantaiaamuna</strong> vanhankaupungin kaduilla on <a href="https://www.vera.es/index.php?page=preguntas_frecuentes">viikkomarkkinat</a>. Aloita Plaza Mayorilta, jonka laidalla ovat kaupungintalo ja Encarnaciónin linnoituskirkko. Jatka Plaza de la Verjalle ja päätä kierros Plaza del Mercadon suihkulähteelle. Sen päällä seisoo kaupan jumala Merkurius.</p>
       <p><a href="${walk("Vera, Almería", ["Plaza Mayor", "Plaza de la Verja", "Plaza del Mercado"])}">Avaa kävelyreitti Google Mapsissa ↗</a> · <a href="https://www.vera.es/turismo/index.php?page=rutas&amp;subpage=plazas">Kaupungin koko aukiokierros</a></p>
+      <h3>Cerro del Espíritu Santo – näköala rannikolle</h3>
+      <p>Keskiajalla Vera sijaitsi kukkulalla nykyisen keskustan ulkopuolella. Matkalla ylös näet muurin jäänteitä, ja huipulta avautuu näkymä laakson yli Vera Playan suuntaan.</p>
+      <p><a href="https://www.vera.es/turismo/index.php?page=rutas&amp;subpage=hispano-musulmana">Kaupungin reitti näköalapaikalle</a> alkaa N-340-tien puolelta. Matkalla on portaita. Jos liikut lastenrattaiden kanssa, keskustan aukiokierros on helpompi vaihtoehto.</p>
+      <h3>Torilta rannalle vai rannalta torille?</h3>
+      <p>Jos yövyt Las Marinasissa, etsi aikataulusta lähtöpysäkki <strong>Pueblo Laguna</strong> ja määränpää <strong>Vera</strong>. Tarkista myös lauantain paluuvuoro ennen torille lähtöä. Jos taas yövyt keskustassa ja käyt usein rannalla, vertaa koko viikon matka-aikoja.</p>
+      <div class="vera-directions"><div>${run(4,0,"Pueblo Lagunasta keskustaan")}</div><div>${run(0,4,"Keskustasta Las Marinasiin")}</div></div>
       <h2 id="vera-retket">Garrucha vai Mojácar päiväretkelle?</h2>
       <div class="vera-trips">
         <article><h3>Garrucha</h3><p>Kävele Las Marinasista etelään tai nouse bussiin Pueblo Lagunassa. Jatka satamasta Las Escobetasille. Jos jäät illalliselle, tarkista paluubussi Veran suuntaan jo ennen kuin istut pöytään.</p>${run(4,5,"Pueblo Lagunasta Garruchaan")}</article>

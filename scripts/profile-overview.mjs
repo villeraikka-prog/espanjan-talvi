@@ -40,7 +40,7 @@ import {normalizeRentalPlaceName} from "../public/assets/rental-index.mjs";
 const visits={
   alicante:"paivaohjelma",malaga:"paivaohjelma",fuengirola:"paivaohjelma",valencia:"paivaohjelma",cartagena:"paivaohjelma",
   benidorm:"paivaohjelma",aguilas:"rannat",denia:"linna","puerto-de-mazarron":"rannat",
-  almeria:"kaupunkipaiva",almerimar:"satamakavely",cadiz:"cadiz-paivassa",murcia:"murcia-paivassa",
+  huelva:"huelva-paivassa",almeria:"kaupunkipaiva",almerimar:"satamakavely",cadiz:"cadiz-paivassa",murcia:"murcia-paivassa",
   "san-pedro-del-pinatar":"nahtavyydet","javea-xabia":"rannat",torrevieja:"suolajarvi","la-manga-del-mar-menor":"mar-menor"
 };
 export function overview(record, map, assessments, first) {
@@ -80,10 +80,10 @@ export function costs(id) {
 }
 // Keep the first three jumps visible on phones. Retain the other options in the contents menu.
 const localShortcuts = {
-  almeria: ["lentokentat","Kentältä perille"], almerimar: ["lentokentat","Kentältä perille"],
+  almeria: ["lentokentat","Kentältä perille"], almerimar: ["satamakavely","Rannat ja reitit"],
   murcia:["paivaretki-vai-yoksi","Päiväretki vai yöksi?"],
   cadiz:["paivaretki-vai-yoksi","Päiväretki vai yöksi?"],
-  vera: ["vera-vertailu","Garrucha ja Mojácar"],
+  vera: ["vera-pueblo","Vera Pueblo"],
   "javea-xabia": ["lentokentalta","Kentältä perille"],
   cartagena: ["cartagena-paivassa", "Paluu laivalle"],
   alicante: ["majoitusalueet", "Alueet kartalla"],
@@ -113,6 +113,7 @@ export function actions(id, links, map, extras) {
     const mapIndex=local.findIndex(link=>link.includes("#fuengirola-kartta"));
     if(mapIndex>=0) local.splice(mapIndex,1);
   }
+  if (id==="almerimar") local.unshift(`<a href="#lentokentat">Kentältä perille</a>`);
   const shortcut = localShortcuts[id];
   if (shortcut) {
     const [target, label] = shortcut;

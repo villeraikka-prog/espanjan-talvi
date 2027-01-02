@@ -153,3 +153,7 @@
 #vc-cost div{display:flex;flex-wrap:wrap;justify-content:space-between;padding:.75rem 0;border-top:1px solid #ffffff45;gap:.3rem}
 #vc-cost small{flex:1 0 100%;color:inherit;line-height:1.55}
 @media(max-width:850px){#vc-prices label{grid-template-columns:1fr minmax(6rem,40%)}}
+
+.vera-directions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;margin:1rem 0 1.6rem}
+.vera-directions a{display:flex;align-items:center;min-height:48px;height:100%;padding:.75rem 1rem;background:#e6f2ec;border-radius:.75rem;color:#134e49;font-weight:650;line-height:1.4;text-underline-offset:.2em}
+.vera-directions a:is(:hover,:focus-visible){background:#ffedc5}

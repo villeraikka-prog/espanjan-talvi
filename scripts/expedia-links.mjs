@@ -42,16 +42,16 @@ const adviceByCity = new Map([
     "Expedian haku kattaa koko Los Alcázaresin. Etsi kartalta Playa de Manzanares, jos haluat vanhaan keskustaan, tai Playa de Los Narejos, jos haluat yöpyä lähellä pohjoisia rantoja.",
   ]],
   ["vera", [
-    "Haku kattaa koko Veran. Valitsemasi alue ei siirry hakuun.",
+    "Haku kattaa koko Veran. Valitsemasi alue ei siirry hakuun. Etsi kartalta Plaza Mayor, jos haluat yöpyä vanhassakaupungissa, tai oma rantasi, jos suuntaat Vera Playaan.",
   ]],
   ["aguilas", [
     "Rajaa hotellihaku Plaza de Españan ja La Colonian välisiin kortteleihin, jos haluat kävellä sekä illalliselle että rannalle. Aikaiselle bussille lähtiessäsi vertaa myös Las Deliciasin puolta.",
   ]],
   ["almerimar", [
-    "Katso, mihin satama-altaaseen huoneesta on näkymä ja mille kadulle hotellin ovi avautuu.",
+    "Tarkista hotellin sisäänkäynti kartalta. Jos haluat aamulla suoraan rantakadulle, etsi majoitusta Levanten puolelta.",
   ]],
   ["huelva", [
-    "Jos käyt usein Punta Umbríassa, vertaa hotellien sijaintia rannikkobussin lähtöpaikkaan.",
+    "Kaupunkilomalla hyvä kiintopiste on Plaza de las Monjas. Jos käyt usein Punta Umbríassa, tarkista myös kävelymatka hotellilta bussiasemalle.",
   ]],
   ["la-manga-del-mar-menor", [
     "Aloita hotellihaku Plaza Bohemian ympäristöstä, jos haluat kävellä molemmille rannoille. Tarkista myös, missä pääset Gran Vían yli. Sataman lähellä vertaa kävelymatkaa Playa Mistralille.",

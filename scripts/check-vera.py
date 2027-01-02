@@ -12,7 +12,7 @@ class Site(SimpleHTTPRequestHandler):
 live="--live" in sys.argv
 path="/kohteet/vera/"
 snap=os.environ.get("VERA_SNAP")
-expected=json.loads(subprocess.check_output(["node","--input-type=module","-e",'import {events} from "./scripts/click-pages.mjs"; console.log(JSON.stringify(Object.keys(events).filter(k=>k.startsWith("/kohteet/vera/|"))))']))
+expected=json.loads(subprocess.check_output(["node","--input-type=module","-e",'import {events} from "./scripts/click-pages.mjs"; console.log(JSON.stringify(Object.keys(events).filter(k=>k.startsWith("/kohteet/vera/|")&&!k.includes("|internal|"))))']))
 def test(br,base,width,js=True):
     mobile=width<760
     c=br.new_context(has_touch=mobile,is_mobile=mobile,java_script_enabled=js,reduced_motion="reduce",viewport={"width":width,"height":864})
@@ -66,7 +66,16 @@ def test(br,base,width,js=True):
         return box.left>=0 && box.right<=innerWidth && tabs.right<=innerWidth && pins.length===4 && pins.every((b,i)=>b.height>=44 && b.left>=box.left-1 && b.right<=box.right+1 &&
             !pins.some((a,j)=>j<i && a.bottom>b.top && a.top<b.bottom && a.right>b.left && a.left<b.right));
     }"""),(width,"touch targets clipped or overlapping")
-    L('.profile-actions a[href="#vera-vertailu"]').click()
+    L('.profile-actions a[href="#vera-pueblo"]').click()
+    for a,b in [(4,0),(0,4)]:
+        direction=L(f'.vera-directions [data-ride="{a},{b}"]')
+        direction.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+        if mobile: direction.tap()
+        else: direction.click()
+        p.wait_for_url("**/#rantabussi")
+        assert L("#vera-from").input_value()==str(a) and L("#vera-to").input_value()==str(b)
+    L(".place-tools summary").first.click()
+    L('.place-tools a[href="#vera-vertailu"]').first.click()
     shot("#vera-vertailu","coast")
     shot(".vc-plan","plan")
     L("#vc-prices summary").click()
@@ -122,6 +131,8 @@ def test(br,base,width,js=True):
     L("#vera-count").select_option("6")
     assert L("#vera-hours").inner_text()=="5 h viikossa"
     chosen(4,0);assert times()==['25 min','25 min']
+    if not L(".vera-trips").is_visible():
+        L("details:not([open]):has(.vera-trips) > summary").click()
     L(".vera-trips a[data-ride]").first.click()
     chosen(4,5);assert times()==['10 min','5 min']
     L("#vera-swap").click()
@@ -169,9 +180,13 @@ def test(br,base,width,js=True):
             if mobile:a.tap()
             else:a.press("Enter")
         p.wait_for_timeout(350)
-        assert sorted(hits)==sorted(expected) and set(seen)==set(expected),(hits,seen,expected)
+        ads=[x for x in hits if "|internal|" not in x]
+        if live:
+            assert not hits and not seen
+        else:
+            assert sorted(ads)==sorted(expected) and set(seen)==set(expected),(hits,seen,expected)
     size()
-    print(width,"OK, all 56 journeys",len(hits),"opens",len(set(seen)),"offers viewed",flush=True)
+    print(width,"OK, all 56 journeys",sum("|internal|" not in x for x in hits),"opens",len(set(seen)),"offers viewed",flush=True)
     c.close()
 with ThreadingHTTPServer(("127.0.0.1",0),Site) as srv,sync_playwright() as pw:
     Thread(target=srv.serve_forever,daemon=True).start()
