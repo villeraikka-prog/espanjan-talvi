@@ -160,6 +160,7 @@ export default {
     "Kiwitaxi"
   ],
   "/alicante-vai-torrevieja/": [
+    "Expedia",
     "Interhome"
   ],
   "/elinkustannukset/": [
@@ -645,8 +646,12 @@ export const events = {
   "/espanja-ilman-autoa/|Kiwitaxi|eo_door_benidorm": ["kenttäkyyti","Kuljetusvertailu"],
   "/espanja-ilman-autoa/|Kiwitaxi|eo_door_marbella": ["kenttäkyyti","Kuljetusvertailu"],
   "/espanja-ilman-autoa/|Kiwitaxi|eo_door_torrevieja": ["kenttäkyyti","Kuljetusvertailu"],
-  "/alicante-vai-torrevieja/|Interhome|kaupunkivertailu-alicante": ["loma-asunto","Missä kannattaa majoittua?"],
-  "/alicante-vai-torrevieja/|Interhome|kaupunkivertailu-torrevieja": ["loma-asunto","Missä kannattaa majoittua?"],
+  "/alicante-vai-torrevieja/|internal|stage-endbudget": ["vaihe","Loppuvertailusta lomabudjettiin"],
+  "/alicante-vai-torrevieja/|internal|stage-endsearch": ["vaihe","Loppuvertailusta hintahakuun"],
+  "/alicante-vai-torrevieja/|Expedia|eo-vertailu-alc-tor-alicante": ["hotelli","Hotelli vai loma-asunto?"],
+  "/alicante-vai-torrevieja/|Expedia|eo-vertailu-alc-tor-torrevieja": ["hotelli","Hotelli vai loma-asunto?"],
+  "/alicante-vai-torrevieja/|Interhome|kaupunkivertailu-alicante": ["loma-asunto","Hotelli vai loma-asunto?"],
+  "/alicante-vai-torrevieja/|Interhome|kaupunkivertailu-torrevieja": ["loma-asunto","Hotelli vai loma-asunto?"],
   "/elinkustannukset/|Kiwi.com|eo_cost_alc": ["lento","Vertaa kahden lentoreitin hintoja"],
   "/elinkustannukset/|Kiwi.com|eo_cost_agp": ["lento","Vertaa kahden lentoreitin hintoja"],
   "/vuokraus/|Interhome|vuokraus-espanja": ["loma-asunto","Hae kalustettuja loma-asuntoja omille päivillesi"],
@@ -901,10 +906,12 @@ export const events = {
   "/artikkelit/malaga-vai-alicante/|Interhome|e-malaga-vai-alicante-malaga": ["loma-asunto","Málaga myöhäisellä lennolla"],
   "/artikkelit/malaga-vai-alicante/|Expedia|h-malaga-vai-alicante-malaga": ["hotelli","Málaga myöhäisellä lennolla"],
   "/artikkelit/malaga-vai-alicante/|Expedia|h-malaga-vai-alicante-alicante": ["hotelli","Málaga myöhäisellä lennolla"],
+  "/artikkelit/roquetas-de-mar-vai-almerimar/|internal|stage-endbudget": ["vaihe","Loppuvertailusta lomabudjettiin"],
+  "/artikkelit/roquetas-de-mar-vai-almerimar/|internal|stage-endsearch": ["vaihe","Loppuvertailusta hintahakuun"],
   "/artikkelit/roquetas-de-mar-vai-almerimar/|Kiwitaxi|eo_c_roquetasdemarvai_roqu": ["kenttäkyyti","Vertaa kyytiä hotellin ovelle"],
   "/artikkelit/roquetas-de-mar-vai-almerimar/|Kiwitaxi|eo_c_roquetasdemarvai_mar": ["kenttäkyyti","Vertaa kyytiä hotellin ovelle"],
-  "/artikkelit/roquetas-de-mar-vai-almerimar/|Expedia|e-roquetas-de-mar-vai-alm-roquetas-de-mar": ["hotelli","Kumpi sopii aamulenkille?"],
-  "/artikkelit/roquetas-de-mar-vai-almerimar/|Expedia|e-roquetas-de-mar-vai-alm-almerimar": ["hotelli","Kumpi sopii aamulenkille?"],
+  "/artikkelit/roquetas-de-mar-vai-almerimar/|Expedia|e-roquetas-de-mar-vai-alm-roquetas-de-mar": ["hotelli","Hotelli Playa Serenassa vai Almerimarin satamassa?"],
+  "/artikkelit/roquetas-de-mar-vai-almerimar/|Expedia|e-roquetas-de-mar-vai-alm-almerimar": ["hotelli","Hotelli Playa Serenassa vai Almerimarin satamassa?"],
   "/artikkelit/costa-blanca-vai-costa-calida/|Tiqets|eo_a_costablanca_castle": ["nähtävyys","Kaksi erilaista päiväretkeä"],
   "/artikkelit/costa-blanca-vai-costa-calida/|Tiqets|eo_a_costablanca_eo_calida": ["nähtävyys","Kaksi erilaista päiväretkeä"],
   "/artikkelit/costa-blanca-vai-costa-calida/|Interhome|e-costa-blanca-vai-costa--calp": ["loma-asunto","Kaksi rantakohdetta samoille päiville"],

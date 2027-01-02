@@ -1,4 +1,17 @@
 .endbill{scroll-margin-top:6rem;padding:clamp(1rem,3vw,2rem);background:#fffdf7;border:1px solid #d5dccd;border-radius:1.2rem;margin:2rem auto;max-width:54rem;color:#153f40;overflow-wrap:anywhere}
+.end-mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#e6efe9;border-radius:.85rem}
+.endbill .end-mode button{border-color:transparent;background:transparent;padding:.55rem .3rem}
+.endbill .end-mode [aria-pressed=true],.endbill #end-expand{background:#14594d;color:white}
+.endbill #end-expand{width:100%}
+.endbill .end-find a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+.endbill :focus-visible{outline:3px solid #aa511b;outline-offset:3px}
+.end-example summary{cursor:pointer;min-height:44px;padding:.65rem 0;font-weight:600;line-height:1.35}
+.endbill .end-find{margin:0 0 .6rem}
+.endbill .end-party:has(label[hidden]){display:flex}
+.end-party:has(label[hidden]) label:first-child{display:flex;align-items:center;gap:1rem;margin-top:.85rem}
+.end-party:has(label[hidden]) input{width:5rem}
+.end-grid b{align-self:stretch;display:grid;align-content:center}
+.end-mode,.end-example,.endbill button{scroll-margin-top:8rem}
 .endbill [hidden]{display:none!important}
 .endbill h2{font:500 clamp(1.7rem,3vw,2.4rem)/1.16 Georgia,serif;text-wrap:balance}
 .endbill p{line-height:1.55;margin:.85rem 0}

@@ -147,7 +147,7 @@ export const pairs = [
   {
     slug:"roquetas-de-mar-vai-almerimar",name:"Roquetas de Mar vai Almerimar?",title:"Roquetas de Mar vai Almerimar? Rantaloma ilman autoa",
     teaser:"Vertaa Playa Serenaa ja satamakortteleita sekä bussimatkaa Almeríaan.",
-    summary:"Playa Serena vai Almerimarin venesatama? Katso kartalta, missä bussista jäädään pois ja miten pääset Almeríaan ilman vuokra-autoa.",
+    summary:"Playa Serena vai Almerimarin venesatama? Vertaa hotellin ja kenttäkyytien yhteishintaa. Katso kartalta bussipysäkit ja yhteydet Almeríaan ilman autoa.",
     topic:"Costa de Almería",month:9,
     lead:"Playa Serenassa voit lähteä Roquetas de Marin rannalta kävellen kohti luonnonsuojelualuetta. Almerimarissa venesataman ravintolat jäävät kahden uimarannan väliin.",
     sides:[

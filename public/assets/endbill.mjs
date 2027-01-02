@@ -8,6 +8,19 @@ const find=id=>document.getElementById(id);
 const el=id=>find("end-"+id);
 const money=n=>(n/100).toLocaleString("fi-FI",{style:"currency",currency:"EUR"});
 let edited=false;
+let quick=false;
+const basic=new Set(["stay","transfer"]);
+function mode(short){
+  quick=short;
+  el("quick").setAttribute("aria-pressed",String(short));
+  el("full").setAttribute("aria-pressed",String(!short));
+  for(const node of root.querySelectorAll("[data-cost]"))node.hidden=short&&!basic.has(node.dataset.cost);
+  for(const node of root.querySelectorAll(".end-party label:not(:first-child)"))node.hidden=short;
+  el("tip").hidden=el("help").hidden=el("send").hidden=short;
+  el("total").textContent=short?"Majoitus ja kyydit":"Yhteensä";
+  el("short").hidden=el("expand").hidden=!short;
+  update();
+}
 function source(){
   const lei=cities[0]==="almeria",town=cities[0]==="fuengirola";
   const controls=lei?["lei-nights","lei-party-0","lei-party-1"]:town?["pair-nights","pair-0","pair-1"]:["jd-n0","jd-n1","jd-n2"];
@@ -37,12 +50,13 @@ function update(){
   const party=[0,1,2].map(i=>el("n"+i));
   const [n,a,c]=party.map(f=>f.valueAsNumber);
   for(const f of party)f.setAttribute("aria-invalid",String(!f.value||!f.validity.valid));
-  const badParty=party.some(f=>f.getAttribute("aria-invalid")==="true");
+  const badParty=party.slice(0,quick?1:3).some(f=>f.getAttribute("aria-invalid")==="true");
   let missing=0,invalid=false;
   el("error").textContent="";
   const rows=[0,1].map(i=>{
     const row={};
     for(const k of keys){
+      if(quick&&!basic.has(k)){row[k]=0;continue;}
       const f=el(k+i),raw=f.value.trim(),v=amount(raw);
       const bad=!!raw&&v===null;
       f.setAttribute("aria-invalid",String(bad));
@@ -60,9 +74,15 @@ function update(){
   el("send").disabled=!ready||!fits(q);
   totals.forEach((v,i)=>el("sum"+i).textContent=ready?money(v):"–");
   let text;
-  if(badParty)text="Anna 1–89 yötä, 1–12 aikuista ja 0–12 lasta kokonaislukuina.";
+  if(badParty)text=quick?"Anna 1–89 yötä kokonaislukuna.":"Anna 1–89 yötä, 1–12 aikuista ja 0–12 lasta kokonaislukuina.";
   else if(invalid)text="Tarkista korostetut hinnat. Anna 0–99 999,99 € ilman valuuttamerkkiä.";
-  else if(missing)text="Täytä vielä "+missing+(missing===1?" hintakenttä":" hintakenttää")+". Ruokakulut lasketaan "+(n+1)+" päivältä.";
+  else if(missing)text="Täytä vielä "+missing+(missing===1?" hintakenttä":" hintakenttää")+"."+(quick?"":" Ruokakulut lasketaan "+(n+1)+" päivältä.");
+  else if(quick){
+    const cheaper=Number(totals[1]<totals[0]),diff=Math.abs(totals[1]-totals[0]);
+    text=diff?names[cheaper]+" on "+money(diff)+" edullisempi.":"Majoitus ja kyydit maksavat yhtä paljon.";
+    text+="\nMajoitus ja kyydit yöltä · "+names.map((name,i)=>name+" "+money(Math.round(totals[i]/n))).join(", ")+".";
+    if(diff)text+="\nJos muihin kuluihin menee säästöä enemmän, "+names[1-cheaper]+" tulee halvemmaksi.";
+  }
   else{
     const i=Number(totals[1]<totals[0]),diff=totals[1-i]-totals[i];
     text=(diff?names[i]+" on "+money(diff)+" edullisempi.":"Matkat maksavat yhtä paljon.")+
@@ -77,7 +97,7 @@ function update(){
     line.textContent=value;
     status.append(line);
   });
-  return ready?q:null;
+  return ready&&!quick?q:null;
 }
 function sync(){
   if(!edited&&el("load"))source();
@@ -102,5 +122,9 @@ el("send").onclick=()=>{
   location.assign("/budjetti/?kohde="+cities[0]+"&verrokki="+cities[1]+"&esimerkki=pari#lomavertailu");
 };
 sync();
+el("quick").onclick=()=>mode(true);
+el("full").onclick=()=>mode(false);
+el("expand").onclick=()=>{mode(false);el("flight0").focus();};
+if(["alicante","roquetas-de-mar"].includes(cities[0]))mode(true);
 window.addEventListener("pageshow",sync);
 el("app").hidden=false;

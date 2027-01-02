@@ -64,7 +64,7 @@ guide("costa-calida-ilman-autoa","lentoasemalta-perille","Päiväksi Cartagenaan
 guide("malaga-vai-alicante","kartat","Málaga myöhäisellä lennolla","Vertaa kävelymatkaa C1-asemalta asuntoon. Jos viimeinen juna on jo lähtenyt, tarkista suoran kyydin hinta.",["agp","Vertaa kyytejä Málagan lentoasemalta"],"malaga");
 guide("espanja-syyskuussa","rantaloma-ilman-autoa","Vaihtoehto sadepäivälle Valenciassa","Akvaariossa liikut myös ulkona rakennusten välillä. Tarkista käyntiaika ja varaa mukaan sadevaate.",["sea","Tarkista Oceanogràficin liput"]);
 for (const [slug,heading,tip,a,b] of [
- ["roquetas-de-mar-vai-almerimar","Kumpi sopii aamulenkille?","Etsi huone Playa Serenan tai Almerimarin sataman läheltä. Vertaile samoja öitä ja tarkista, sisältyykö aamiainen.","roquetas-de-mar","almerimar"],
+ ["roquetas-de-mar-vai-almerimar","Hotelli Playa Serenassa vai Almerimarin satamassa?","Etsi huone Playa Serenan tai Almerimarin sataman läheltä. Vertaile samoja öitä ja tarkista, sisältyykö aamiainen.","roquetas-de-mar","almerimar"],
  ["costa-blanca-vai-costa-calida","Kaksi rantakohdetta samoille päiville","Vertaa Calpen loma-asunnon kokonaishintaa Los Alcázaresin hotellihuoneeseen. Laske mukaan loppusiivous, ateriat ja matka lentoasemalta.","calp","los-alcazares"]
 ]) guide(slug,"kartat",heading,tip,a,b);
 guide("costa-de-almeria-ilman-autoa","jatka-vertailuun","Valitse tukikohta bussin mukaan","Almeríassa tarkista kävelymatka linja-autoasemalle. Roquetasissa etsi Urbaa ja Almerimarissa venesatamaa. Veran haku kattaa myös sisämaan, joten tarkista rannalle vievä kävelyreitti kartalta.","almeria","roquetas-de-mar","almerimar","vera");
@@ -116,7 +116,7 @@ export function insertOffers(html,path,block) {
     const pair=slug==="malaga-vai-alicante";
     const hotels=pair?["malaga","alicante"]:tip?[tip[0]]:[];
     const note=tip?" "+tip[1]:pair?" Jos viivyt vain viikonlopun, vertaa myös hotellien hintoja kummassakin kaupungissa.":"";
-    const card = `<aside class="trip-booking"><h2>${heading}</h2><p>${advice}${note}</p><div>${[...ids,...hotels.map(id=>"hotel:"+id)].map(input=>partnerLink(input,slug)).join("")}</div></aside>`;
+    const card = `<aside class="trip-booking"${pair||slug==="roquetas-de-mar-vai-almerimar"?' id="majoitushaut"':""}><h2>${heading}</h2><p>${advice}${note}</p><div>${[...ids,...hotels.map(id=>"hotel:"+id)].map(input=>partnerLink(input,slug)).join("")}</div></aside>`;
     html = html.replace(anchor,match=>block(card)+match);
   }
   return addTripExtras(html,path,block);

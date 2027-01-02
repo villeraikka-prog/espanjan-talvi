@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 import mimetypes,os,sys
 
 root=Path(__file__).resolve().parents[1]/"public"
-base="https://espanjaopas.fi"
+base="https://espanjaopas.fi" if "--live" in sys.argv else "https://localhost"
 live="--live" in sys.argv
 webkit="--webkit" in sys.argv
 snap=os.getenv("ENTRY_SNAP")
@@ -40,13 +40,13 @@ def context(br,js=True):
 
 with sync_playwright() as pw:
     br=pw.chromium.launch(channel="chrome",args=["--disable-background-networking"]) if "--chrome" in sys.argv else (pw.webkit if webkit else pw.firefox).launch()
-    slugs=['fuengirola-vai-torrevieja', 'almeria-vai-almerimar', 'malaga-vai-alicante', 'javea-vai-denia']
+    slugs=['fuengirola-vai-torrevieja', 'almeria-vai-almerimar', 'malaga-vai-alicante', 'javea-vai-denia','alicante-vai-torrevieja','roquetas-de-mar-vai-almerimar']
     c,p=context(br)
     L=p.locator
     p.set_default_timeout(16000)
     p.on("dialog",lambda d:d.accept())
     for i,slug in enumerate(slugs):
-        path="/artikkelit/"+slug+"/"
+        path=("/" if i==4 else "/artikkelit/")+slug+"/"
         p.goto(base+path+"#loppuhinta")
         L("#end-app").wait_for()
         if i==0:
@@ -62,6 +62,26 @@ with sync_playwright() as pw:
             L("#jd-stay0").fill("580")
             L("#end-load").click()
             assert L("#end-stay0").input_value()=="580,00"
+        assert L(L(".end-find a").get_attribute("href")).count()==1
+        assert L("#end-quick").get_attribute("aria-pressed")==("true" if i>=4 else "false")
+        L("#end-quick").click()
+        assert L("#end-tip").is_hidden()
+        assert L("#end-total").inner_text()=="Majoitus ja kyydit"
+        assert L(".end-grid input:visible").count()==4 and L("#end-send").is_hidden()
+        for key,v in [("stay0","420"),("stay1","390"),("transfer0","20"),("transfer1","50")]:
+            L("#end-"+key).fill(v)
+        assert "yhtä paljon" in L(".end-status").inner_text()
+        L("#end-transfer1").fill("50,90")
+        assert "0,90" in L(".end-status").inner_text()
+        p.set_viewport_size({"width":320,"height":812})
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        if snap and i>=4:L("#loppuhinta").screenshot(path=snap+str(i)+".png")
+        L("#end-n0").fill("0")
+        assert "1–89" in L(".end-status").inner_text()
+        L("#end-n0").fill("7")
+        L("#end-expand").click()
+        assert L("#end-tip").is_visible()
+        assert L("#end-transfer1").input_value()=="50,90"
         for w in [320,390,768,1366]:
             p.set_viewport_size({"width":w,"height":812})
             assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),(w,slug)
@@ -93,7 +113,8 @@ with sync_playwright() as pw:
         assert L("#loma-transfer").input_value()=="40,00"
         assert L("#loma-meal").input_value()=="40,25"
         assert L("#loma-offers [rel~=sponsored]").count()>=1
-        assert path+"|internal|stage-endbudget" in hits,hits
+        if live:assert not hits,hits
+        else:assert path+"|internal|stage-endbudget" in hits,hits
         print(slug,"OK",flush=True)
     assert not errors,errors
     br.close()

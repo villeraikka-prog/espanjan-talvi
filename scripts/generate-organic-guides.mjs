@@ -335,28 +335,37 @@ function renderCarFreeGuide(destinations, photo) {
 </html>`;
 }
 
+import {finalBill} from "./endbill.mjs";
+import {hotelSearch as comparisonHotel} from "../public/assets/hotel-search.mjs";
 function renderAlicanteTorreviejaGuide(photo) {
   const route = "/alicante-vai-torrevieja/";
-  const title = "Alicante vai Torrevieja? Rannat, tekeminen ja liikkuminen | Espanjaopas";
-  const description = "Valitse Alicante tai Torrevieja lomalle tai pidempään oleskeluun. Vertaa rantoja, majoitusalueita, tekemistä ja yhteyksiä eri vuodenaikoina.";
+  const title = "Alicante vai Torrevieja? Rannat, majoitus ja hinnat | Espanjaopas";
+  const description = "Kumpi tulee halvemmaksi, Alicante vai Torrevieja? Vertaa majoituksen ja lentokenttäkyytien hintaa, rantoja ja liikkumista ilman autoa.";
   const canonical = `${canonicalOrigin}${route}`;
   const breadcrumb = [{ name: "Etusivu", url: `${canonicalOrigin}/` }, { name: "Alicante vai Torrevieja?", url: canonical }];
-  return `${renderHead({ photo, title, description, route, breadcrumb })}
+  return `${renderHead({ photo, title, description, route, breadcrumb, mapStyles:'<link rel="stylesheet" href="/assets/endbill.css"><script type="module" src="/assets/endbill.mjs"></script>' })}
   <body>
     ${renderHeader(articleDirectoryRoute)}
     <main id="sisalto" class="article-shell article-shell-wide">
       ${renderBreadcrumbs("Alicante vai Torrevieja?")}
-      <div class="guide-start"><header class="page-heading"><p class="eyebrow">Costa Blanca</p><h1>Alicante vai Torrevieja?</h1><p class="lede">Alicantessa voit yhdistää vanhankaupungin, museot ja ratikkaretket. Torreviejassa voit viettää päivän rannalla tai lähteä kävelylle suolalaguuneille.</p>${guideActions([["pikaero","Vertaa kohteita"],["kaupunki","Majoitus"],["liikenne","Ilman autoa"]])}<p class="page-date">Matkailulähteet ja lentoasemayhteydet tarkistettu ${travelGuideSourcesCheckedOn}</p></header>${renderImage(photo, { eager: true })}</div>
-      ${guideIndex([["pikaero","Rannat ja tekeminen"],["kaupunki","Majoitus"],["liikenne","Ilman autoa"],["vuodenajat","Matka-aika"],["talvikuukaudet","Talvehtiminen"],["valitse","Kumpi sopii sinulle?"],["osoitetesti","Tarkista sijainti"]])}
+      <div class="guide-start"><header class="page-heading"><p class="eyebrow">Costa Blanca</p><h1>Alicante vai Torrevieja?</h1><p class="lede">Alicantessa voit yhdistää vanhankaupungin, museot ja ratikkaretket. Torreviejassa voit viettää päivän rannalla tai lähteä kävelylle suolalaguuneille.</p>${guideActions([["pikaero","Vertaa kohteita"],["loppuhinta","Laske hinta"],["liikenne","Ilman autoa"]])}<p class="page-date">Matkailulähteet ja lentoasemayhteydet tarkistettu ${travelGuideSourcesCheckedOn}</p></header>${renderImage(photo, { eager: true })}</div>
+      ${guideIndex([["pikaero","Rannat ja tekeminen"],["loppuhinta","Laske hinta"],["kaupunki","Majoitus"],["liikenne","Ilman autoa"],["vuodenajat","Matka-aika"],["talvikuukaudet","Talvehtiminen"],["valitse","Kumpi sopii sinulle?"],["osoitetesti","Tarkista sijainti"]])}
       <div class="article-layout coast-pair"><article class="prose">
         <section id="pikaero"><h2>Nopea vertailu loman suunnitteluun</h2><div class="table-wrap" role="region" tabindex="0" aria-label="Alicanten ja Torreviejan matkavertailu"><table><thead><tr><th scope="col">Mieti tätä</th><th scope="col">Alicante</th><th scope="col">Torrevieja</th></tr></thead><tbody>
-          <tr><th scope="row">Ranta</th><td>Postiguet vanhankaupungin tuntumassa tai Playa de San Juan erillisessä rantavyöhykkeessä.</td><td>Playa del Cura keskustassa, Los Locos rantakadun varrella tai La Mata pitkille kävelyille.</td></tr>
+          <tr><th scope="row">Ranta</th><td>Postiguet vanhankaupungin tuntumassa tai pidempi Playa de San Juan ratikkamatkan päässä.</td><td>Playa del Cura keskustassa, Los Locos rantakadun varrella tai La Mata pitkille kävelyille.</td></tr>
           <tr><th scope="row">Tekeminen</th><td>Santa Bárbaran linna, Mercado Central, museot ja TRAM-retket.</td><td>Meri- ja suolamuseo, rantapromenadit, Vía Verde ja suolalagoonit.</td></tr>
-          <tr><th scope="row">Ilman autoa</th><td>Käveltävä keskustapäivä, bussi- ja TRAM-verkko sekä rautatieasema.</td><td>Keskustassa voi liikkua jalan. La Mataan ja muihin kaupunginosiin tarkista paikallisbussi.</td></tr>
+          <tr><th scope="row">Ilman autoa</th><td>Keskustan nähtävyydet kierrät jalan. Retkille pääset ratikalla, bussilla tai junalla.</td><td>Keskustassa voi liikkua jalan. La Mataan ja muihin kaupunginosiin tarkista paikallisbussi.</td></tr>
           <tr><th scope="row">Lentoasemalta</th><td>C6-bussi keskustaan.</td><td>Suora bussi Torreviejaan. Arvioi jatkomatka asemalta majoitukseen.</td></tr>
           </tbody></table></div></section>
         <section id="kaupunki"><h2>Missä kannattaa majoittua?</h2><p><strong>Alicante.</strong> Lyhyelle kaupunkilomalle valitsisin keskustan tai Postiguetin suunnan. Jos ranta on useana päivänä matkan pääasia, valitse San Juan ja varaa aikaa keskustamatkoihin. <a href="/kohteet/alicante/#majoitusalueet">Katso alueet kartalla</a> ja <a href="/kohteet/alicante/#aluehinta">vertaa Alicanten majoitushintoja kyyteineen</a>.</p><p><strong>Torrevieja.</strong> Keskusta ja Playa del Cura sopivat, jos haluat yhdistää rannan ja kävelymatkat asioille. Los Locos tai La Mata sopivat rantapainotteiselle lomalle. Jos katsot majoitusta kauempaa, tarkista samalla kauppareitti ja illan paluubussi. <a href="/kohteet/torrevieja/#majoitusalueet">Katso Torreviejan alueiden erot</a>.</p>
-          <p>Jos kumpikin kohde vielä kiinnostaa, vertaa asuntoja samoille lomapäiville. ${renderInterhomeLink("alicante", "kaupunkivertailu-alicante")} · ${renderInterhomeLink("torrevieja", "kaupunkivertailu-torrevieja")}.</p></section>
+          <aside class="trip-booking" id="majoitushaut"><h3>Hotelli vai loma-asunto?</h3>
+          <p>Hae majoitusta samoille öille ja samalle seurueelle. Tarkista peruutusehdot ja siivousmaksut. Voimme saada varauksesta palkkion.</p>
+          <div>${["alicante","torrevieja"].map(id=>{
+            const hotel=comparisonHotel(id,"eo-vertailu-alc-tor-"+id);
+            return `<a href="${hotel.href.replaceAll("&","&amp;")}" rel="sponsored noopener" target="_blank" referrerpolicy="no-referrer"><span>Mainoslinkki · Expedia</span><u>${hotel.label} ↗</u></a>`;
+          }).join("")}</div>
+          <p>${renderInterhomeLink("alicante", "kaupunkivertailu-alicante")} · ${renderInterhomeLink("torrevieja", "kaupunkivertailu-torrevieja")}</p></aside></section>
+        ${finalBill({slug:"alicante-vai-torrevieja",name:"Alicante vai Torrevieja?",sides:[["alicante"],["torrevieja"]]})}
         <section id="liikenne"><h2>Lentoasemalta perille ja retkille ilman autoa</h2>
           <p><a href="https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html">Aenan bussiohje</a> näyttää erikseen C6:n Alicanteen ja suoran bussin Torreviejaan. Katso oikea lähtö ja paluuvuoro omille lentopäivillesi. Jos saavut illalla, varmista myös viimeinen osuus majoitukseen.</p>
           <p>Alicantessa <a href="https://alicanteturismo.com/en/public-transport/">kaupunkibussit ja TRAM</a> helpottavat liikkumista kaupunginosien välillä ja rannikolle. Torreviejassa bussilinjan valinta riippuu siitä, missä päin kaupunkia yövyt. Linjojen 1, 2 ja 8 muutokset tulivat voimaan 2.11.2026. Katso <a href="https://torrevieja.es/es/noticias/2026-10-26-lineas-1-2-autobus-urbano-conectaran-directamente-centro-sin-transbordo">kaupungin päivätty tiedote</a> ja tarkista matkapäivän reitti <a href="https://turismo.torrevieja.es/es/planifica/como-desplazarse">Torreviejan liikkumisohjeista</a>.</p>
@@ -378,7 +387,7 @@ function renderAlicanteTorreviejaGuide(photo) {
           <ul><li><a href="/kohteet/alicante/#vuodenajat">Alicanten ilmastotiedot</a></li><li><a href="/kohteet/torrevieja/#vuodenajat">Torreviejan vertailuaseman ilmastotiedot</a></li><li><a href="/budjetti/?kohde=alicante#budget-form">Laske Alicanten talvibudjetti</a></li><li><a href="/budjetti/?kohde=torrevieja#budget-form">Laske Torreviejan talvibudjetti</a></li><li><a href="/artikkelit/alicante-ilman-autoa/">Alicante ilman autoa</a></li><li><a href="/artikkelit/torrevieja-majoitusalueet/">Torreviejan majoitusalueet</a></li><li><a href="/artikkelit/costa-blanca/">Costa Blancan muut kohteet</a></li><li><a href="/kohteet/alicante/">Alicanten kohdeopas</a></li><li><a href="/kohteet/torrevieja/">Torreviejan kohdeopas</a></li><li><a href="/artikkelit/costa-blanca-vai-aurinkorannikko/">Costa Blanca vai Aurinkorannikko?</a></li></ul>
           <a class="coast-action" href="/?kohteet=alicante,torrevieja#comparison-results">Vertaa Alicantea ja Torreviejaa <span aria-hidden="true">→</span></a>
         </section>
-      </article><aside class="article-rail"><p class="eyebrow">Tässä oppaassa</p><ol><li><a href="#pikaero">Rannat ja tekeminen</a></li><li><a href="#kaupunki">Majoitus</a></li><li><a href="#liikenne">Ilman autoa</a></li><li><a href="#vuodenajat">Vuodenajat</a></li><li><a href="#talvikuukaudet">Pidempi talvi</a></li><li><a href="#valitse">Kumpi sopii sinulle?</a></li><li><a href="#osoitetesti">Osoitetesti</a></li></ol><div class="rail-card"><span class="note-kicker">Seuraavaksi</span><p>Vertaa myös muita alueita ja paikkakuntia.</p><a href="/kohteet/">Avaa kohdehakemisto <span aria-hidden="true">↗</span></a></div></aside></div>
+      </article><aside class="article-rail"><p class="eyebrow">Tässä oppaassa</p><ol><li><a href="#pikaero">Rannat ja tekeminen</a></li><li><a href="#loppuhinta">Laske hinta</a></li><li><a href="#kaupunki">Majoitus</a></li><li><a href="#liikenne">Ilman autoa</a></li><li><a href="#vuodenajat">Vuodenajat</a></li><li><a href="#talvikuukaudet">Pidempi talvi</a></li><li><a href="#valitse">Kumpi sopii sinulle?</a></li><li><a href="#osoitetesti">Osoitetesti</a></li></ol><div class="rail-card"><span class="note-kicker">Seuraavaksi</span><p>Vertaa myös muita alueita ja paikkakuntia.</p><a href="/kohteet/">Avaa kohdehakemisto <span aria-hidden="true">↗</span></a></div></aside></div>
     </main>${renderFooter()}
   </body>
 </html>`;
