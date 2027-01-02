@@ -54,9 +54,9 @@ export function overview(record, map, assessments, first) {
   const lagoon = ["los-alcazares","san-pedro-del-pinatar","la-manga-del-mar-menor"].includes(id);
   return `<div class="month-strip">
       <label for="quick-month">Matkakuukausi<select id="quick-month" disabled><option>${first.name}</option></select></label>
-      <dl aria-live="polite" aria-atomic="true">${["Päivän ylin",lagoon ? "Välimeri" : "Merivesi","Sade / kk"].map((label,i)=>`<div><dt>${label}</dt><dd data-reading="${["high","sea","rain"][i]}">${first.values[[1,5,3][i]]}</dd></div>`).join("")}</dl>
+      <dl aria-live="polite" aria-atomic="true">${["Päivän ylin",id==="murcia" ? "Yön alin" : lagoon ? "Välimeri" : "Merivesi","Sade / kk"].map((label,i)=>`<div><dt>${label}</dt><dd data-reading="${["high",id==="murcia"?"low":"sea","rain"][i]}">${first.values[[1,id==="murcia"?2:5,3][i]]}</dd></div>`).join("")}</dl>
       <dl class="place-facts"><div><dt>Käveltävyys</dt><dd>${rating("walkability")}<span>/5</span></dd></div><div><dt>Joukkoliikenne</dt><dd>${rating("public-transport")}<span>/5</span></dd></div><div><dt>${airport.length>1?"Lentoasemat":"Lentoasema"}</dt><dd>${airport.join(" / ")}</dd></div></dl>
-      <small><a href="#kuukausivertailu">Pitkän ajan keskiarvot</a> · <a href="#${id}-assessment-title">Arvioiden perusteet</a>${lagoon ? " · Merilämpötila koskee avomerta. Laguunin lämpötila voi poiketa siitä." : id === "murcia" ? " · Merilämpötila koskee lähirannikkoa." : ""}</small>
+      <small><a href="#kuukausivertailu">Pitkän ajan keskiarvot</a> · <a href="#${id}-assessment-title">Arvioiden perusteet</a>${lagoon ? " · Merilämpötila koskee avomerta. Laguunin lämpötila voi poiketa siitä." : ""}</small>
     </div>
     <nav class="place-rail" aria-label="Kohdeoppaan osiot">
       <a href="#yleiskuva">Alku</a><a href="#${id}-context-title">Sää</a><a href="#majoitusalueet">Majoitus</a><a href="#${visit}">Tekemistä</a>
@@ -121,7 +121,7 @@ export function actions(id, links, map, extras) {
     if (!second.includes(`href="#${target}"`)) local.unshift(second);
     second = `<a href="#${target}">${label}</a>`;
   }
-  return `<div class="profile-actions">${main.replace(' class="profile-link"', '').replace('<a ', '<a class="profile-link" ')}${second}<a href="#${id}-context-title">Sää ja meri</a></div>
+  return `<div class="profile-actions">${main.replace(' class="profile-link"', '').replace('<a ', '<a class="profile-link" ')}${second}<a href="#${id}-context-title">${id==="murcia"?"Sää kuukausittain":"Sää ja meri"}</a></div>
     <div class="place-tools" data-save-place="${id}"><details><summary>Oppaan sisältö</summary>
       ${local.join("")}${second.includes("#liikkuminen") ? "" : '<a href="#liikkuminen">Liikkuminen</a>'}${id==="javea-xabia"?'<a href="#kenttapysakit">Alicanten kenttäpysäkit</a>':map ? `<a href="${map}">Pysäkit kartalla</a>` : ""}
       ${shortcut?.[0] === "hyvat-ja-huonot-puolet" ? "" : '<a href="#hyvat-ja-huonot-puolet">Kenelle kohde sopii?</a>'}<a href="#ennen-varausta">Ennen varausta</a>

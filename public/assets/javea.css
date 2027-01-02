@@ -121,8 +121,8 @@
 .jx-options>div a:is(:hover,[aria-current]){box-shadow:0 0 0 2px #14716e;background:#f0faf7}
 .jx-options img{width:100%;height:auto;aspect-ratio:2;object-fit:cover}
 .jx-options span{display:grid;gap:.22rem;padding:1rem;font-size:1rem;line-height:1.45}
-.jx-options strong{font-size:1.24rem;color:#095e5e}
-.jx-options strong:after{content:" ↘"}
+.jx-options a strong{font-size:1.24rem;color:#095e5e}
+.jx-options a strong:after{content:" ↘"}
 .jx-options details{font-size:.89rem}
 .jx-options summary{cursor:pointer;padding:.55rem 0}
 .jx-trip{display:flex;flex-wrap:wrap;gap:.4rem .8rem;margin:1rem 0}
@@ -138,7 +138,7 @@
 .jx-options>div a{display:grid;grid-template-columns:28% minmax(0,1fr)}
 .jx-options img{height:100%;aspect-ratio:auto;min-height:0}
 .jx-options span{padding:.7rem;font-size:.95rem}
-.jx-options strong{font-size:1.09rem}
+.jx-options a strong{font-size:1.09rem}
 .jx-days dd{margin-top:-.55rem}
 .jx-trip a{flex:auto;justify-content:center;text-align:center}
 }
@@ -153,3 +153,6 @@
 .jx-cost small{display:block;font-size:.95rem;margin:.75rem 0}
 .jx-cost output{display:block;background:#124e49;color:white;border-radius:.7rem;padding:.9rem 1rem;font-weight:600;overflow-wrap:anywhere}
 .jx-cost button{font:inherit;color:inherit;min-height:44px;background:transparent;text-decoration:underline;border:none;cursor:pointer;padding:0}
+
+.jx-options .jx-inland{margin:1rem 0;padding:.85rem 1rem;border-inline-start:4px solid #19766e;background:#e6f2ed;border-radius:0 .8rem .8rem 0;line-height:1.55}
+.jx-inland a{color:#075b56;text-underline-offset:.18em}

@@ -19,19 +19,19 @@ function walk(from,to,label,length,mins) {
 
 export const marinaGuides = {
   "javea-xabia": {
-    title:"Jávea (Xàbia), Espanja – rannat, kartta ja majoitusalueet",
-    description:"Jávea eli Xàbia Espanjassa – valitse Arenalin hiekkaranta, satama tai vanhakaupunki. Katso alueet kartalla ja vertaa majoituksen ja kyytien hintoja.",
-    introduction:"Jávea (Xàbia) sijaitsee Espanjan Costa Blancalla, Dénian eteläpuolella. Uisitko joka aamu? Arenalissa pääset veteen hiekkarannalta, satamassa La Gravan pyöreiltä kiviltä. Vanhankaupungin kirkolta Arenalille kävelee noin 50 minuuttia.",
-    links:'<a class="profile-link" href="#javea-kartta">Majoitus kartalla</a><a href="#rannat">Vertaa rantoja</a><a href="#kavelymatkat">Kävelymatkat</a><a href="#nahtavyydet">Päivä Jáveassa</a><a href="#kolme-paivaa">3 päivää</a><a href="#viikko">Viikko Jáveassa</a><a href="#kyytivertailu">Laske kyydin hinta</a>',
+    title:"Jávea (Xàbia), Espanja – rannat, nähtävyydet ja kartta",
+    description:"Millainen lomakohde Jávea on? Vertaa Arenalin hiekkarantaa, satamaa ja vanhaakaupunkia. Katso kartalta kävelymatkat, uimapaikat ja kenttäkyydin pysäkit.",
+    introduction:"Jávea eli Xàbia on rantakaupunki Espanjan Costa Blancalla, Dénian eteläpuolella. Sen vanhakaupunki on sisämaassa. Jos haluat aamulla suoraan hiekkarannalle, valitse Arenal. Satamassa ravintolat ja La Gravan kiviranta ovat vierekkäin.",
+    links:'<a class="profile-link" href="#rannat">Vertaa rantoja</a><a href="#javea-kartta">Alueet kartalla</a><a href="#kavelymatkat">Kävelymatkat</a><a href="#nahtavyydet">Päivä Jáveassa</a><a href="#kolme-paivaa">3 päivää</a><a href="#viikko">Viikko Jáveassa</a><a href="#kyytivertailu">Laske kyydin hinta</a>',
     html:`<section class="mn-walk" id="kavelymatkat" aria-labelledby="xabia-title">
       <div><p class="eyebrow">Jávea ilman autoa</p><h2 id="xabia-title">Kauanko rannalle kävelee?</h2><p>Jos tarvitset Arenalille kyydin, <a href="#rantamatkat">laske, kannattaako yöpyä lähempänä rantaa</a>. <a href="/artikkelit/javea-vai-denia/#majoitushinta">Vertaa Jávean ja Dénian majoitus- ja matkakuluja</a>.</p>
-      <p>Sant Bertomeun kirkolta on noin kaksi kilometriä satamakaupunginosaan. Vanhakaupunki on noin 55 metriä La Gravan rantaa ylempänä. Helteellä kannattaa käydä vanhassakaupungissa ensin ja kävellä alamäkeen merelle.</p>
+      <p>Vanhakaupunki on noin 55 metriä La Gravan rantaa ylempänä. Helteellä aloittaisin kirkolta ja kävelisin alamäkeen satamaan. Jos haluat vain hiekkarannalle, suora reitti säästää noin vartin.</p>
       <a href="#javea-bussiasema">Katso kävelymatkat bussiasemalta →</a></div>
       <div><h3>Kävellen yhteen suuntaan</h3><ul>
       ${walk("old","port","Sant Bertomeu – La Grava",2,30)}
       ${walk("port","arenal","La Grava – Arenal",2.3,35)}
       ${walk("old","arenal","Sant Bertomeu – Arenal suoraan",beachKm.javea,50)}
-      </ul><p class="small-note">Reitit avautuvat Google Mapsissa. Sataman kautta matkaa Arenalille tulee noin 4,3 km.</p></div>
+      </ul><p class="small-note">Reitit avautuvat Google Mapsissa. Sataman kautta matkaa Arenalille tulee noin 4,3 km. Varaa kävelyyn noin 65 minuuttia ilman taukoja.</p></div>
     </section>
     ${shore}
     <section class="mn-day" id="nahtavyydet" aria-labelledby="xabia-day"><h2 id="xabia-day">Jávean nähtävyydet päivässä</h2>
@@ -67,7 +67,7 @@ export const marinaGuides = {
       <h2 id="alicantesta">Alicanten keskustasta Déniaan – bussi vai TRAM?</h2>
       <p><strong>Jos haluat välttää vaihdon,</strong> etsi <a href="https://www.alsa.es/es/ruta/alicante-denia">Alsan aikataulusta</a> suora vuoro Alicanten linja-autoasemalta. Vertaa myös saapumisaikoja, sillä osa busseista pysähtyy matkan varrella useammin. Katso <a href="${coast}denia-bussiasema">Dénian bussiasema kartalta</a>.</p>
       <p><strong>Jos valitset rannikkoa pitkin kulkevan junan,</strong> ota Alicantesta TRAMin linja 1 Benidormiin ja vaihda siellä linjalle 9. Tarkista <a href="https://www.tramalacant.es/ca/consulta-horaris-i-planificador/">koko matkan aikataulu</a> myös paluusuuntaan. <a href="${coast}denia-tram">Dénian TRAM-asema</a> on eri puolella keskustaa kuin linja-autoasema.</p>
-      <p>Jos tulet suoraan lennolta, <a href="/artikkelit/javea-vai-denia/#kenttamatkat">vertaa Alicanten ja Valencian lentoasemakuljetuksia</a>. Jos jatkat Jáveaan, katso <a href="https://www.autocarescarrio.es/horarios">Carrión linjan 2 aikataulu</a>.</p>
+      <p>Jos tulet suoraan lennolta, <a href="/artikkelit/javea-vai-denia/#kenttamatkat">vertaa Alicanten ja Valencian lentoasemakuljetuksia</a>. Jos jatkat Jáveaan, <a href="/kohteet/javea-xabia/#kavelymatkat">vertaa kävelymatkoja satamaan ja Arenalin rannalle</a> ja tarkista <a href="https://www.autocarescarrio.es/horarios">Carrión linjan 2 aikataulu</a>.</p>
       <p>Jos käyt myös Montgón ympäristössä tai syrjäisillä rannoilla, <a href="/artikkelit/autonvuokraus-espanjassa/#laskuri">laske auton hinta pelkille retkipäiville</a>. Lisää pysäköinti ja matka vuokraamolle.</p>
       <p class="small-note">${checked}</p>
     </section>`,

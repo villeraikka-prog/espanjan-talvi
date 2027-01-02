@@ -11,7 +11,7 @@ const locationTips = new Map([
   ["denia", "Jos haluat kävellä sekä keskustaan että hiekkarannalle, etsi majoitusta Baix la Marin ja Punta del Rasetin väliltä. Tarkista Les Marinesin asuntojen lähin bussipysäkki ja aikaiselle lautalle lähtiessäsi matka oikeaan terminaaliin."],
   ["fuengirola", "Vertaa viikon loppusummaa samalla alueella. Laske huoneistoon mukaan siivous ja hotelliin tarvitsemasi ateriat."],
   ["guardamar-del-segura", "Rantalomalle kannattaa etsiä hotellia Playa Centren läheltä. Jos käyt usein bussilla Torreviejassa, vertaa myös keskustan asuntoja lähempänä Calle Moliventin asemaa. Laske loppusiivous mukaan hintaan."],
-  ["javea-xabia", "Molemmat haut kattavat koko Jávean. Tarkista kartalta kävelyreitti ovelta rannalle. Katso myös, sisältyykö loppusiivous hintaan ja milloin saat avaimet."],
+  ["javea-xabia", "Molemmat haut kattavat koko Jávean. Hiekkarantaa varten etsi kartalta Playa del Arenal, satamaa varten Duanes de la Mar. Vertaa koko oleskelun hintaa loppusiivouksineen."],
   ["malaga", "Jos jatkat aamulla junalla, vertaa María Zambranon lähistön hotelleja keskustan asuntoihin. Tarkista myös, voiko avaimet palauttaa ennen lähtöä."],
   ["orihuela-costa", "Katso, kummalla puolella N-332-tietä majoitus sijaitsee. Jos kuljet jalan La Zenian rannalle, etsi kartalta myös tien ylityspaikka."],
   ["torrevieja", "Jos saavut lentoasemabussilla, vertaa kävelymatkaa asemalta Playa del Curan ja keskustan majoituksiin. Tarkista myöhäisen sisäänkirjautumisen hinta."],

@@ -10,9 +10,9 @@ const river = "https://www.turismoregiondemurcia.es/es/lugar_de_interes/paseo-de
 
 const murcia = {
   id:"murcia", name:"Murcia", height:1160,
-  title:"Murcia – nähtävyydet kartalla ja päivä vanhassakaupungissa | Espanjaopas",
-  description:"Mitä Murciassa kannattaa nähdä? Valitse 2, 3 tai 6 tunnin kävely. Vertaa katedraalia, Real Casinoa ja maksutonta Santa Claran museota. Katso kartta ja liput.",
-  introduction:"Murcian vanhassakaupungissa ehdit kahdessa tunnissa katedraaliaukiolta Calle Traperían kautta tapaksille Plaza de las Floresille. Jos aikaa on kolme tuntia, valitse matkalle yksi sisäkäynti. Real Casinossa näet lasikaton ja tanssisalin, Santa Claran museossa entisen palatsin sisäpihan.",
+  title:"Murcian nähtävyydet kartalla – kävelyreitit 2–6 tunnille | Espanjaopas",
+  description:"Murcian nähtävyydet päivässä. Valitse maksuton kävely, Santa Claran museo tai Real Casino. Katso reitti kartalta ja laske pääsylippujen hinta.",
+  introduction:"Murcian tärkeimmät nähtävyydet ovat kävelymatkan päässä toisistaan. Aloita katedraalilta ja jatka Calle Traperíaa Real Casinolle. Kolmessa tunnissa ehdit joko sen tanssisaliin tai Santa Claran palatsipihalle ja vielä tapaksille Plaza de las Floresille.",
   action:"Reitti ja kartta", extra:'<a href="#rannikolta">Bussit rannikolta</a>',
   heading:"Murcian nähtävyydet kävellen",
   alt:"Katedraali ja Real Casino ovat vanhankaupungin itäosassa. Plaza de las Flores on niistä länteen. Puente Viejo ylittää Segurajoen Malecónin puutarhan itäpuolella.",
@@ -25,13 +25,14 @@ const murcia = {
   ],
   variants:[
     ["2 h","Maksuton kävely","Katso katedraalin julkisivua Plaza del Cardenal Bellugalta. Jatka Calle Traperíaa Real Casinon ohi Plaza de Santo Domingolle. Palaa vanhankaupungin kujia pitkin Plaza de las Floresille."],
+    ["3 h","Santa Claran museo ja tapakset","Aloita klo 10 katedraaliaukiolta. Ohita Real Casino ja kävele Plaza de Santo Domingon kautta Santa Claraan. Varaa museolle tunti ja palaa puolenpäivän aikaan Plaza de las Floresille. Museo on maksuton ja maanantaisin kiinni."],
     ["3 h","Real Casino, tapakset ja vanha silta","Aloita klo 11 katedraaliaukiolta. Kävele Real Casinoon klo 11.30 ja jatka klo 12.30 Plaza de las Floresille tapaksille. Lähde klo 13.30 Puente Viejolle. Kierros päättyy klo 14 sillalle. Varaa bussille siirtymiseen erikseen aikaa."],
     ["6 h","Kuusi tuntia ja jokikävely","Varaa aamupäivä katedraalille ja Real Casinolle. Pidä lounastauko Plaza de las Floresilla ja jätä iltapäivään noin kaksi tuntia joelle ja puistoon."],
   ],
   admission:[["Katedraali",6,cathedral],["Real Casino",6,casino]],
   ticketNote:`Katedraali ja museo maksavat yhdessä 8 €. Kun mukaan ottaa opastetun tornikäynnin, yhteishinta on 12 €. Real Casinon lippuun sisältyy ääniopastus.`,
   access:`<strong>Jos portaat hankaloittavat kulkua</strong>, jätä katedraalin torni väliin. Real Casinossa pyydä henkilökunnalta apua sivuovella. Keskikäytävälle pääsee pyörätuolilla, mutta osassa saleista on portaita. <a href="https://www.turismoregiondemurcia.es/es/monumento/real-casino-de-murcia-184/">Alueen matkailutoimiston tiedot</a> · <a href="https://www.puedoviajar.es/poi/real-casino-de-murcia.aspx">Sisäänkäynti ja kuvat</a>`,
-  hours:`<a href="${cathedral}">Katedraalin kalenterissa</a> tavallinen vierailuaika on klo 10.45–17. Lyhyinä vierailupäivinä aikaa on vain klo 10–12.30. <a href="${casino}">Real Casino</a> on yleensä avoinna päivittäin klo 10.30–19. Sunnuntaisin klo 19–21 käynti on maksuton. Elokuussa on lyhyemmät vierailuajat, ja sunnuntaisin sekä pyhinä ovet ovat kiinni.`,
+  hours:`<a href="${cathedral}">Katedraalin kalenterissa</a> tavallinen vierailuaika on klo 10.45–17. Lyhyinä vierailupäivinä aikaa on vain klo 10–12.30. Viimeiset kävijät pääsevät sisään tuntia ennen sulkemista. <a href="${casino}">Real Casino</a> on yleensä avoinna päivittäin klo 10.30–19. Sunnuntaisin klo 19–21 käynti on maksuton. Elokuussa on lyhyemmät vierailuajat, ja sunnuntaisin sekä pyhinä ovet ovat kiinni.`,
   lunch:"Plaza de las Floresilla kannattaa maistaa murcialaista marineraa eli perunasalaatilla ja sardellilla päällystettyä leipärengasta. Aukiolta voit jatkaa suoraan kohti linja-autoasemaa tai kiertää joen kautta.",
   free:"Jatka Real Casinolta Calle Traperíaa Plaza de Santo Domingolle ja sieltä museoon. Entisen palatsin pihalla on säilynyt pitkä vesiallas. Kolmen tunnin kierroksella ehdit tänne, jos katsot Real Casinon vain ulkoa.",
 };
@@ -68,7 +69,8 @@ const cadiz = {
 // Preserve complete routes and prices with scripting disabled.
 function routes(city,walk){
   const directions=(places,label,mode="")=>`<a href="${walk(city.name,places)}"${mode?' data-version="'+mode+'"':""}>${label} ↗</a>`;
-  if(city===murcia) return directions(["Plaza del Cardenal Belluga","Real Casino de Murcia","Plaza de Santo Domingo","Plaza de las Flores"],"Katedraalilta tapaksille")
+  if(city===murcia) return directions(["Plaza del Cardenal Belluga","Real Casino de Murcia","Plaza de Santo Domingo","Plaza de las Flores"],"Katedraalilta tapaksille","short half long")
+    +directions(["Plaza del Cardenal Belluga","Real Casino de Murcia","Plaza de Santo Domingo","Museo de Santa Clara","Plaza de las Flores"],"Katedraalilta Santa Claran kautta tapaksille","museum")
     +directions(["Plaza de las Flores","Glorieta de España","Puente de los Peligros"],"Glorieta de Españan kautta sillalle","half")
     +directions(["Plaza de las Flores","Puente de los Peligros","Jardín del Malecón","Paseo del Malecón"],"Jatka puutarhaan","long");
   const start=["Estación de tren de Cádiz","Catedral de Cádiz","Mercado Central de Abastos"];
@@ -115,7 +117,7 @@ function tickets(city){
 function freeVisit(city,walk){
   const inland=city===murcia;
   const [name,address,hours,url,places]=inland
-    ? ["Museo de Santa Clara","Avenida Alfonso X, 1","Tule aamulla tiistaista sunnuntaihin klo 10–13. Maanantaisin museo on kiinni.","https://www.turismoregiondemurcia.es/es/museo/museo-de-santa-clara-102/",["Real Casino de Murcia","Plaza de Santo Domingo","Museo de Santa Clara"]]
+    ? ["Museo de Santa Clara","Avenida Alfonso X, 1","Museo on yleensä auki tiistaista sunnuntaihin klo 10–13. Syyskuusta kesäkuuhun pääset sisään myös tiistaista lauantaihin klo 16–18.30. Maanantaisin museo on kiinni.","https://www.turismoregiondemurcia.es/es/museo/museo-de-santa-clara-102/",["Real Casino de Murcia","Plaza de Santo Domingo","Museo de Santa Clara"]]
     : ["Teatro Romano de Cádiz","Calle Mesón, 11–13","Sunnuntaisin klo 10–14. Kuukauden ensimmäisenä maanantaina suljettu. Jätä aikaa jonottamiseen.","https://www.juntadeandalucia.es/aaiicc/enclaves/enclave-arqueologico-teatro-romano-de-cadiz",["Estación de Cádiz","Calle Mesón 11","Catedral de Cádiz"]];
   return `<article class="cw-free" id="maksuton-kaynti">
     <span>Maksuton käynti · 0 €</span>
@@ -129,15 +131,15 @@ function freeVisit(city,walk){
 
 function itinerary(city,walk){
   const {id,stops}=city;
-  const modes=city===cadiz?["short","three","half","long"]:["short","half","long"];
+  const modes=city===cadiz?["short","three","half","long"]:["short","museum","half","long"];
   const mode=i=>i<3?"":' data-version="'+((city===murcia?i===3:i===4)?"half long":city===cadiz?"three long":"long")+'"';
   return `<section class="destination-profile-section city-days" id="${id}-paivassa">
     <div class="cw" data-walk="${id}">
       <p class="eyebrow">${city.name} päivässä</p>
       <h2 id="kaupunkikartta">${city.heading}</h2>
-      <div class="cw-plans">
-        <div class="cw-switch" hidden role="group" aria-label="Valitse kävelyreitti">${city.variants.map(([name],i)=>`<button type="button" data-route="${modes[i]}" aria-pressed="${modes[i]==="long"}">${name}</button>`).join("")}</div>
-        <div aria-live="polite">${city.variants.map(([name,title,copy],i)=>`<p data-version="${modes[i]}"><strong>${name} · ${title}</strong> ${copy}</p>`).join("")}</div>
+      <div class="cw-plans"${city===murcia?' id="santa-clara-kierros"':""}>
+        <div class="cw-switch" hidden role="group" aria-label="Valitse kävelyreitti">${city.variants.map(([name],i)=>`<button type="button" data-route="${modes[i]}" aria-pressed="${modes[i]==="long"}">${name}${city===murcia?'<span>'+["Kujat","Santa Clara","Real Casino","Jokiranta"][i]+'</span>':""}</button>`).join("")}</div>
+        <div aria-live="polite">${city.variants.map(([name,title,copy],i)=>`<p data-version="${modes[i]}"><strong>${name} · ${title}</strong> ${copy}${modes[i]==="museum"?' <a href="#museoreitti">Katso museoreitti kartalla</a>.':""}</p>`).join("")}</div>
       </div>
       <nav class="cw-jump" aria-label="Päivän suunnittelu"><a href="#maksuton-kaynti">${city===murcia?"Santa Clara":"Roomalainen teatteri"}</a><a href="#sunnuntai">Sunnuntai</a><a href="#paluuaika" id="cw-clock-link" hidden>Paluuaika</a><a href="#paivan-liput">Lippuhinnat</a><a href="#paivaretki-vai-yoksi">Yöpyminen</a>${city===murcia?'<a href="#koko-paiva">Aamusta iltaan</a>':''}</nav>
       <div class="cw-layout">
@@ -151,9 +153,9 @@ function itinerary(city,walk){
         <div>
           <div class="cw-stops">${stops.map(([name,,,subtitle,tip,long],i)=>`<details id="${id}-piste-${i+1}"${mode(i)}${i===0?" open":""}>
             <summary><b>${i+1}</b>${name}</summary>
-            <div><h3>${subtitle}</h3><p>${tip}</p></div>
+            <div><h3>${subtitle}</h3>${city===murcia && i===1?`<p data-version="short half long">${tip}</p><p data-version="museum">Museoreitillä katso Real Casinoa ulkoa. Jatka Calle Traperíaa Plaza de Santo Domingolle ja sieltä <a href="#maksuton-kaynti">Santa Claran museoon</a>. <a href="#museoreitti">Katso kävelyohjeet</a>.</p>`:`<p>${tip}</p>`}</div>
           </details>`).join("")}</div>
-          <nav aria-label="Kävelyohjeet Google Mapsissa" class="cw-directions"><strong>Google Maps</strong>${routes(city,walk)}</nav>
+          <nav aria-label="Kävelyohjeet Google Mapsissa" class="cw-directions"${city===murcia?' id="museoreitti"':""}><strong>Google Maps</strong>${routes(city,walk)}</nav>
         </div>
       </div>
       <div class="cw-return" id="paluuaika" hidden>
@@ -169,7 +171,7 @@ function itinerary(city,walk){
       <div class="cw-break">
         ${freeVisit(city,walk)}
         <div class="cw-pick"><h3>${city===murcia?"Santa Clara vai Real Casino?":"Torre Tavira vai La Caleta?"}</h3>
-        <p>${city===murcia?'Jos haluat nähdä tanssisalin ja lasikaton, valitse <a href="#murcia-piste-2">Real Casino</a>. Jos sinua kiinnostaa islamilaisen ajan Murcia, käy Santa Clarassa ennen lounasta. Maanantaisin näistä kahdesta vain Real Casino on yleensä auki.':'Torre Tavirasta näet kaupungin kattojen yli. <a href="'+reserve+'">Varaa käyntiaika tornin sivuilta</a>. Jos et halua sitoa päivää varausaikaan, kävele La Viñan läpi <a href="#rannat">La Caletan rannalle</a>. Jätä vähintään tunti aikaa palata rannalta asemalle.'}</p>
+        <p>${city===murcia?'Jos haluat nähdä tanssisalin ja lasikaton, valitse <a href="#murcia-piste-2">Real Casino</a>. Jos sinua kiinnostaa islamilaisen ajan Murcia, käy Santa Clarassa ennen lounasta. Maanantaisin näistä kahdesta vain Real Casino on yleensä auki. <a href="https://www.turismodemurcia.es/es/ruta-de-la-catedral-a-alfonso-x">Kaupungin kävelyreitti katedraalilta Santa Claraan</a>.':'Torre Tavirasta näet kaupungin kattojen yli. <a href="'+reserve+'">Varaa käyntiaika tornin sivuilta</a>. Jos et halua sitoa päivää varausaikaan, kävele La Viñan läpi <a href="#rannat">La Caletan rannalle</a>. Jätä vähintään tunti aikaa palata rannalta asemalle.'}</p>
         <h3>Missä kannattaa syödä?</h3><p>${city.lunch} <a href="/elinkustannukset/#paivabudjetti">Arvioi päivän ruokamenot</a>.</p></div>
       </div>
       <div class="cw-sunday" id="sunnuntai">

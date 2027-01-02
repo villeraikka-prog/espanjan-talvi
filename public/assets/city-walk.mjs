@@ -18,6 +18,7 @@ function calculate(){
   const price=church+extra;
   el("cw-total").textContent=count+" × "+price+" € = "+count*price+" €";
   let note=price?"Lisää summa lomabudjetin kohtaan ”Nähtävyydet ja retket”.":"Et tarvitse tälle kävelylle pääsylippuja.";
+  if(route==="museum")note="Santa Claran museoon on vapaa pääsy. Katedraalia ja Real Casinoa katsellaan tällä reitillä ulkoa.";
   if(route==="short")note="Kahden tunnin kävelyyn ei sisälly maksullisia käyntejä. Valitse pidempi reitti, jos haluat lisätä pääsylippuja.";
   if(root.dataset.walk==="murcia" && route==="half" && ((church&&extra)||church===12))
     note="Varaa tornille tai kahdelle sisäkäynnille aikaa valitsemalla kuuden tunnin reitti.";
@@ -69,12 +70,17 @@ for(const [i,step] of steps.entries()){
 }
 buttons.forEach((button,i)=>button.addEventListener("click",()=>{
   setRoute(button.dataset.route);
+  if(route==="museum")history.replaceState(history.state,"","#santa-clara-kierros");
+  else if(["#santa-clara-kierros","#museoreitti"].includes(location.hash))
+    history.replaceState(history.state,"","#kaupunkikartta");
   // A shorter route can remove the point named in the current URL.
   if(steps.some(s=>s.hidden&&s.id===location.hash.slice(1)))
     history.replaceState(history.state,"","#kaupunkikartta");
 }));
 for(const ctrl of [people,prices,extraTicket,evening])ctrl?.addEventListener("change",calculate);
 function restore(){
+  if(root.dataset.walk==="murcia" && ["#santa-clara-kierros","#museoreitti"].includes(location.hash))
+    setRoute("museum");
   const i=steps.findIndex(s=>s.id===location.hash.slice(1));
   if(i>=0){
     if(steps[i].hidden)setRoute("long");

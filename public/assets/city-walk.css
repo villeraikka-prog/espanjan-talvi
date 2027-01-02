@@ -158,3 +158,9 @@
 .cw-free p:last-of-type{margin-bottom:.55rem}
 .cw .cw-pick p+h3{margin-top:1.2rem}
 .cw .cw-break h3{hyphens:none;text-wrap:balance}
+
+.cw[data-walk="murcia"] .cw-switch:not([hidden]){width:100%;min-width:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cw[data-walk="murcia"] .cw-switch button{white-space:normal;line-height:1.28;padding:.6rem .25rem}
+.cw-switch button span{display:block;font-size:.92rem;font-weight:550}
+#santa-clara-kierros,#museoreitti{scroll-margin-top:6rem}
+@media(max-width:620px){.cw[data-walk="murcia"] .cw-switch:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}

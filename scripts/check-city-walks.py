@@ -60,8 +60,8 @@ def test(br,base,city,width,js=True):
     shot('#maksuton-kaynti','museum')
     size()
     if not js:
-        assert L(".cw-stops details:visible").count()==5 and L(".cw-plans p:visible").count()==(3 if murcia else 4)
-        assert L(".cw-directions a:visible").count()==(3 if murcia else 5)
+        assert L(".cw-stops details:visible").count()==5 and L(".cw-plans p:visible").count()==4
+        assert L(".cw-directions a:visible").count()==(4 if murcia else 5)
         assert L(".night-cost").is_hidden() and L(".night-options article:visible").count()==3
         assert L(".cw-calc").is_hidden() and L(".cw-switch").is_hidden()
         L(".cw-stops summary").last.click()
@@ -106,6 +106,16 @@ def test(br,base,city,width,js=True):
     total(1,0)
     assert not L('#cw-church').is_visible() and not L('#cw-extra').is_visible()
     shot("#kaupunkikartta","free")
+    if murcia:
+        activate(L('[data-route="museum"]'))
+        assert p.url.endswith("#santa-clara-kierros")
+        assert "Santa" in L(".cw-directions a:visible").first.get_attribute("href")
+        assert L("#cw-extra").is_hidden() and L("#cw-church").is_hidden()
+        assert L(".cw-plans a[href='#museoreitti']").is_visible()
+        activate(pins.nth(1))
+        assert "Santa Claran museoon" in steps.nth(1).inner_text()
+        total(1,0)
+        size()
     if not murcia:
         activate(L('[data-route="three"]'))
         assert L('.cw-pin:visible').count()==4 and L('#cw-church').is_hidden()

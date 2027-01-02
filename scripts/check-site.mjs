@@ -225,7 +225,7 @@ assert.ok(veraGuideHtml.includes("Cala Marqués")&&veraGuideHtml.includes("14.9.
 for (const [city, anchor, walksExpected, pinsExpected] of [
   ["malaga", "linnoitukset", 2, 0],
   ["torrevieja", "suolajarvi", 1, 2],
-  ["murcia", "murcia-paivassa", 5, 0],
+  ["murcia", "murcia-paivassa", 6, 0],
   ["cadiz", "cadiz-paivassa", 6, 0],
   ["almerimar", "satamakavely", 2, 0],
   ["vera", "vera-playa", 1, 0],
@@ -239,6 +239,10 @@ for (const [city, anchor, walksExpected, pinsExpected] of [
   assert.equal(maps.filter(m => m.pathname === "/maps/search/" && m.searchParams.get("query")).length, pinsExpected);
   const routes = maps.filter(m => m.pathname === "/maps/dir/");
   assert.equal(routes.length, walksExpected);
+  if(city==="murcia"){
+    assert.ok(routes.some(m=>m.searchParams.get("waypoints")?.includes("Museo de Santa Clara") && m.searchParams.get("destination")?.includes("Plaza de las Flores")));
+    assert.ok(html.includes('data-reading="low"') && !html.includes('data-reading="sea"'));
+  }
   for (const { searchParams } of routes) {
     assert.equal(searchParams.get("travelmode"), "walking");
     for (const key of ["origin", "waypoints", "destination"]) assert.ok(searchParams.get(key), key);
@@ -2326,6 +2330,8 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
   assert.ok(marinaPage.includes('href="/kohteet/javea-xabia/#javea-kartta"'));
   assert.ok(staticHtml("/artikkelit/costa-blanca/").includes('href="/kohteet/javea-xabia/#kenttapysakit"'));
   assert.ok(javea.includes('href="#javea-kartta">Kartta</a>'));
+  assert.equal((javea.match(/class="jx-inland"/g)||[]).length,1);
+  assert.ok(javea.includes('/kohteet/denia/#ranta-raset'));
   const pins=[...javea.matchAll(/data-jm-pin="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(pins).size,12);
   for(const key of pins){
