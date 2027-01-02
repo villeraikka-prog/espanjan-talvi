@@ -131,11 +131,14 @@ def test(br,base,width,js=True):
             if mobile:a.tap()
             else:a.press('Enter')
         p.wait_for_timeout(300)
-        assert sorted(hits)==sorted(seen)==sorted(expected),(hits,seen)
+        if live:
+            assert not hits and not seen, "Production must exclude WebDriver traffic"
+        else:
+            assert sorted(hits)==sorted(seen)==sorted(expected),(hits,seen)
         if not mobile:
             L('main a[rel~=sponsored]').last.click(button='middle')
             p.wait_for_timeout(250)
-            assert len(hits)==7 and len(seen)==6
+            assert (len(hits),len(seen)) == ((0,0) if live else (7,6))
     assert not errors,errors
     print(width,'OK',len(hits),'opens',len(seen),'views',flush=True)
     c.close()

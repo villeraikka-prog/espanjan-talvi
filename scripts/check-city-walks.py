@@ -165,7 +165,7 @@ def test(br,base,city,width,js=True):
         activate(L("#cw-extra"))
     shot("#paluuaika","return")
     if not murcia:
-        assert "7 h 40 min" in L("#cw-fit").inner_text()
+        assert "7 h 40 min" in L("#cw-fit").inner_text(), L(".cw-clock").inner_text()
         for departure,length in [("12:19",0),("12:20",2),("13:20",3),("14:20",4),("17:20",7)]:
             L("#cw-depart").fill(departure)
             assert L("#cw-use").is_visible()==bool(length)
