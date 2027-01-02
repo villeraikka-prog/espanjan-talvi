@@ -1,3 +1,4 @@
+import { holidayFit } from "./holiday-fit.mjs";
 import {weekLinks} from "./week-links.mjs";
 import { trip, rememberComparison } from "./trip-state.mjs";
 import { travelNotes } from "./travel-notes.mjs";
@@ -649,7 +650,8 @@ function initializeComparison() {
       profile.href = destination.profileUrl;
       profile.setAttribute("aria-label", `Kohdeopas: ${destination.name}`);
       actions.append(toggle, profile);
-      body.append(createCell("h3", destination.name), createCell("p", travelNotes[destination.id].day), actions);
+      const [fit, detail] = holidayFit[destination.id];
+      body.append(createCell("h3", destination.name), createCell("strong", fit, "holiday-fit"), createCell("p", detail), actions);
       article.append(photo, body);
       cardList.append(article);
     }

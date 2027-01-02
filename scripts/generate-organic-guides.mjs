@@ -626,8 +626,8 @@ function renderTravelArticle({ slug, title, pageTitle, description, topic, lede,
 
 function renderPlanner(photos) {
   const name = "Minne Espanjaan?";
-  const title = "Minne Espanjaan? Valitse lomakohde sään mukaan | Espanjaopas";
-  const description = "Vertaa 24 Espanjan lomakohdetta kuukausittain. Rajaa kohteita päivälämpötilan, meriveden lämpötilan ja sademäärän mukaan ja tallenna suosikkisi.";
+  const title = "Minne Espanjaan? Kohdevalitsin lomalle | Espanjaopas";
+  const description = "Mikä Espanjan lomakohde sopii sinulle? Vertaa 24 kohdetta matkakuukauden, sään ja lomatoiveiden mukaan. Löydä myös kohteet, joissa pärjäät ilman autoa.";
   const photo = guidePhoto(plannerRoute);
   const breadcrumb = [
     { name: "Etusivu", url: canonicalOrigin + "/" },
@@ -640,7 +640,7 @@ function renderPlanner(photos) {
     <main id="sisalto" class="article-shell article-shell-wide trip-page">
       ${renderBreadcrumbs(name, '<a href="/artikkelit/">Oppaat</a><span aria-hidden="true">/</span>')}
       <div class="editorial-hero page-hero"><header class="page-heading"><p class="eyebrow">Manner-Espanja · 24 kohdetta</p>
-        <h1>Minne Espanjaan?</h1><p class="lede">Missä meri on jo lämmin? Entä missä jaksaa vielä kävellä keskellä päivää? Valitse matkakuukausi ja kerro, mitä toivot lomaltasi. Valitsin vertaa 24 kohdetta Espanjassa.</p>
+        <h1>Minne Espanjaan?</h1><p class="lede">Haluatko rannalle, museoihin vai molempiin? Valitse loman tyyli ja ajankohta, niin näet, mitkä kohteet sopivat sinulle ja miksi.</p>
         <div class="profile-actions"><a class="profile-link" href="#valitsin">Etsi lomakohde</a><a href="#oma-matka">Oma matka</a><a href="/artikkelit/#kohdevertailut">Lue kohdevertailut</a></div>
       </header>${renderImage(photo, { eager: true })}</div>
       ${plannerContent(photos, escapeHtml)}

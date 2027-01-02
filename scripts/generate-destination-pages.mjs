@@ -1,3 +1,4 @@
+import { holidayFit } from "../public/assets/holiday-fit.mjs";
 import { navigation } from "./navigation.mjs";
 import {travelAnswer} from "./travel-answer.mjs";
 import {lagoonWalks} from "./lagoon-walks.mjs";
@@ -355,7 +356,7 @@ function renderCatalogCard(destination) {
     : `<p class="destination-profile-status">Profiilia ei ole vielä julkaistu.</p>`;
   return `<article class="destination-directory-card" data-destination-card data-save-place="${destination.id}" data-name="${escapeHtml(destination.name)}" data-region="${escapeHtml(destination.regionId)}">
     <figure class="destination-directory-photo"><picture class="responsive-picture">${renderModernImageSources(destination.image.srcset, sizes)}<img src="${escapeHtml(destination.image.src)}" srcset="${escapeHtml(destination.image.srcset)}" sizes="${sizes}" alt="${escapeHtml(destination.image.alt)}" width="${destination.image.width}" height="${destination.image.height}" loading="lazy" decoding="async"></picture><figcaption><details><summary>Kuvan lähde ja lisenssi</summary><p>${escapeHtml(credit.display)} · <a href="${escapeHtml(credit.sourceUrl)}" rel="noopener">kuvan lähdesivu</a>.${licenseText}${modification}</p></details></figcaption></figure>
-    <div class="destination-directory-card__body"><p class="eyebrow">${escapeHtml(destination.regionName)}</p><h3>${profileLink}</h3><p class="destination-directory-type">${escapeHtml(destination.placeType)}</p><p>${escapeHtml(travelNotes[destination.id].day)}</p>${shortcut(destination.id,travelNotes[destination.id].alternative)}</div>
+    <div class="destination-directory-card__body"><p class="eyebrow">${escapeHtml(destination.regionName)}</p><h3>${profileLink}</h3><p class="destination-directory-type">${escapeHtml(holidayFit[destination.id][0])}</p><p>${escapeHtml(holidayFit[destination.id][1])}</p>${shortcut(destination.id,travelNotes[destination.id].alternative)}</div>
   </article>`;
 }
 

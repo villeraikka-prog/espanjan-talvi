@@ -1,3 +1,4 @@
+import { holidayFit } from "./holiday-fit.mjs";
 import { trips } from "./trip-data.mjs";
 import { trip, saveTrip, changeMonth, compareLink } from "./trip-state.mjs";
 import { months, make, link } from "./trip.mjs";
@@ -11,7 +12,9 @@ const planMonth = el("plan-month");
 const remember = el("remember-plan");
 const number = n => n.toLocaleString("fi-FI",{maximumFractionDigits:1});
 const weatherFields = ["air","heat","water","rain"].map(key=>el("trip-"+key));
-const options = ["style","car","cost","air","water","heat","rain"];
+const style = form.elements.namedItem("style");
+const extras = el("trip-extras");
+const options = ["car","cost","air","water","heat","rain"];
 const wishes = [...form.querySelectorAll("input[type=checkbox]")];
 const monthNow = () => trip.month ?? new Date().getMonth()+1;
 const find = id => trips.find(d => d.id === id);
@@ -22,10 +25,11 @@ const action = (txt,fn) => {
   return b;
 };
 function forecast(r) {
-  if (Number(length.value)>1) {
-    return `Päivisin ${number(r.minDay)}–${number(r.maxDay)} °C · Meri viileimmillään ${number(r.minSea)} °C · Sateisin kuukausi ${number(r.maxRain)} mm`;
-  }
-  return `Päivisin ${number(r.minDay)} °C · Meri ${number(r.minSea)} °C · Sadetta ${number(r.maxRain)} mm/kk`;
+  const long = Number(length.value)>1;
+  const air = long && r.minDay !== r.maxDay ? `${number(r.minDay)}–${number(r.maxDay)}` : number(r.minDay);
+  const sea = r.place.id === "murcia" ? "Sisämaakohde" :
+    `Meri${long ? " viileimmillään" : ""} ${number(r.minSea)} °C`;
+  return `Päivisin ${air} °C · ${sea} · ${long ? "Sateisin kuukausi" : "Sadetta"} ${number(r.maxRain)} mm/kk`;
 }
 function setWeather(values) {
   weatherFields.forEach((field,i)=>field.value=values[i]);
@@ -37,6 +41,8 @@ for (const button of form.querySelectorAll("[data-weather]")) {
   });
 }
 function weatherStatus(prefs) {
+  const count = weatherFields.filter(f => +f.value).length + prefs.interests.length + Number(!!prefs.cost);
+  el("extra-count").textContent = count ? `${count} valittu` : "Valinnainen";
   const values = weatherFields.map(field=>field.value).join(",");
   for (const button of form.querySelectorAll("[data-weather]")) {
     button.setAttribute("aria-pressed",String(button.dataset.weather===values));
@@ -46,6 +52,7 @@ function weatherStatus(prefs) {
   el("trip-heat").setAttribute("aria-invalid",String(!!problem));
   const status = el("weather-count");
   if (problem) {
+    extras.open = true;
     status.textContent = problem;
     return;
   }
@@ -56,6 +63,8 @@ const dates = m => Number(length.value) > 1
   ? months[m-1]+" – "+months[(m+Number(length.value)-2)%12].toLowerCase() : months[m-1];
 function setup() {
   month.value = planMonth.value = String(monthNow());
+  style.value = trip.preferences.style || "mix";
+  if (!style.value) style.value = "mix";
   length.value = trip.duration;
   if (!length.value) length.selectedIndex = 0;
   for (const key of options) {
@@ -69,6 +78,7 @@ function setup() {
 }
 function criteria() {
   const p = Object.fromEntries(options.map(id=>[id,el("trip-"+id).value]));
+  p.style = style.value;
   p.interests = wishes.filter(w=>w.checked).map(w=>w.value);
   return {...p, air:+p.air, water:+p.water, heat:+p.heat, rain:+p.rain, cost:+p.cost, duration:length.value, month:+month.value};
 }
@@ -99,20 +109,26 @@ function card(result, index, prefs) {
   const h3 = make("h3");
   h3.append(link((index+1)+". "+d.name,href));
   const top = make("div","","trip-rank");
-  top.append(make("span",d.region),make("strong",points+" / 100"));
+  const region = {valencia:"Valencian rannikko",murcia:"Murcian sisämaa",cadiz:"Costa de la Luz",huelva:"Andalusia"}[d.id] ?? d.region;
+  top.append(make("span",region),make("strong",points+" / 100"));
   const reasons = make("ul");
-  const important = factors.filter(f=>f.label!=="Vuokrataso").sort((a,b)=>b.value*b.weight-a.value*a.weight)[0];
-  const emphasis = important.label==="Vähäinen iltatarjonta" ? important.text : important.label+" "+important.text;
-  reasons.append(make("li",d.good),make("li",forecast(result)));
-  reasons.append(make("li",emphasis+` · Vuokrataso ${number(d.rent)} €/m²/kk`));
+  const focus = {mix:["Rannat ja ulkoilu","Kulttuuri ja nähtävyydet"], beach:["Rannat ja ulkoilu"],
+    quiet:["Rannat ja ulkoilu","Vähäinen iltatarjonta"],city:["Kulttuuri ja nähtävyydet"],
+    food:["Ravintolat ja ostokset"],evening:["Iltaelämä"]}[prefs.style];
+  const emphasis = factors.filter(f => focus.includes(f.label)).map(f =>
+    f.label==="Vähäinen iltatarjonta" ? f.text : f.label+" "+f.text).join(" · ");
+  const [fit, detail] = holidayFit[d.id];
+  reasons.append(make("li",forecast(result)));
+  reasons.append(make("li",emphasis+(prefs.cost || Number(prefs.duration) >= 1 ? ` · Pitkäaikainen vuokra ${number(d.rent)} €/m²/kk` : "")));
   const more = make("details");
   more.append(make("summary","Pisteet ja lähteet"));
   const breakdown = make("ul");
   for (const f of factors) breakdown.append(make("li",`${f.label} · ${f.text} · paino ${f.weight}`));
-  more.append(breakdown,make("p",`Sääasema ${d.station} (${d.period}). Merialue ${d.water} (1991–2020). Vuokratason alue ${d.rentArea} (9/2026).`),link("Avaa mittaus- ja vuokralähteet",href+"#"+d.id+"-sources-title"));
+  const seaNote = d.id === "murcia" ? "" : ` Merialue ${d.water} (1991–2020).`;
+  more.append(breakdown,make("p",`Sääasema ${d.station} (${d.period}).${seaNote} Vuokratason alue ${d.rentArea} (9/2026).`),link("Avaa mittaus- ja vuokralähteet",href+"#"+d.id+"-sources-title"));
   const caveat = make("p", "", "trip-tradeoff");
   caveat.append(make("strong","Hyvä tietää ennen varausta"),d.drawback);
-  inner.append(top,h3,reasons,caveat,more);
+  inner.append(top,h3,make("strong",fit,"holiday-fit"),make("p",detail,"fit-detail"),reasons,caveat,more);
   const links = make("div","","trip-actions");
   links.dataset.savePlace = d.id;
   links.append(link("Kohdeopas →",href),link("Laske budjetti","/budjetti/?kohde="+d.id+"#budget-form"));
@@ -132,7 +148,9 @@ function showResults(jump) {
   buttons.replaceChildren();
   if (best.length) {
     const count = matches.length;
-    msg.append(make("p",`${count} / ${trips.length} kohdetta. Pisteet kertovat, miten hyvin kohde vastaa muita lomatoiveitasi.`));
+    const filtered = weatherFields.some(f => +f.value);
+    const total = filtered ? `Säärajoihin sopii ${count} ${count===1 ? "kohde" : "kohdetta"}.${count>3 ? " Näet ensin kolme parasta." : ""}` : "Tässä ovat kolme parhaiten toiveisiisi sopivaa kohdetta.";
+    msg.append(make("p",total));
     best.forEach((result, i)=>grid.append(card(result,i,prefs)));
     if (count > 3) {
       const expand = action(`Näytä kaikki ${count} kohdetta`,()=>{
@@ -233,10 +251,12 @@ function updateNotice(state = {}) {
     : "Valinnat säilyvät tämän välilehden ajan. Voit tallentaa koko suunnitelman erikseen.";
 }
 
+el("trip-heat").addEventListener("invalid",()=>{extras.open=true;});
 form.addEventListener("submit",e=>{ e.preventDefault();showResults(true); });
 form.addEventListener("change",()=>{read();plan();el("suositukset").hidden=true;});
 form.addEventListener("reset",()=>{
   setTimeout(()=>{
+    extras.open = false;
     month.value = String(new Date().getMonth()+1);
     el("suositukset").hidden = true;read();plan();month.focus();
   },0);
@@ -263,24 +283,26 @@ el("clear-ok").addEventListener("click",()=>{
   url.searchParams.delete("kuukausi");
   history.replaceState(null,"",url);
   el("suositukset").hidden=true;
-  setup();saveTrip({ forgetDevice:true });plan(true);planMonth.focus();
+  extras.open=false;setup();saveTrip({ forgetDevice:true });plan(true);planMonth.focus();
 });
 document.addEventListener("travel:favorites",()=>plan(true));
 document.addEventListener("travel:state",e=>updateNotice(e.detail));
 function restore() {
   setup();
+  extras.open = weatherFields.some(f=>+f.value) || +el("trip-cost").value>0 || wishes.some(w=>w.checked);
   const calendar = new URLSearchParams(location.search);
   if (weatherFields.every(f=>[...f.options].some(o=>o.value===calendar.get(f.id.slice(5))))) {
     for (const field of weatherFields) field.value = calendar.get(field.id.slice(5));
     if (calendar.get("auto")==="ei") el("trip-car").value="no";
     length.value="1";
+    extras.open=true;
     weatherStatus(criteria());
     for (const name of ["air","heat","water","rain","auto"]) calendar.delete(name);
     history.replaceState(history.state,"",location.pathname+"?"+calendar+location.hash);
   }
   plan(true);
   updateNotice();
-  if (trip.preferences.submitted === true) showResults(false);
+  if (trip.preferences.submitted === true && form.checkValidity()) showResults(false);
   else el("suositukset").hidden = true;
 }
 document.addEventListener("travel:restore",restore);
