@@ -1,5 +1,10 @@
 .outing{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr);gap:20px clamp(22px,4vw,60px);padding:clamp(18px,3vw,40px);margin:clamp(22px,3vw,38px) 0;color:#173c42;border:1px solid #c9dcd5;border-radius:22px;background:linear-gradient(115deg,#eef5f1,#faf6e9);scroll-margin-top:6rem}
 .outing [hidden]{display:none}
+.station-walk{display:grid;gap:3px;padding:14px 16px;margin:10px 0 14px;border-radius:12px;background:#edf5f2;line-height:1.45;overflow-wrap:anywhere}
+.station-walk span{font-size:.94rem;color:#355555}
+.station-walk a,.outing-stay a{display:flex;align-items:center;min-height:44px;color:#0c5659;font-weight:650;text-underline-offset:3px}
+.outing .outing-stay{margin:.5rem 0;font-size:.98rem}
+.outing-stay a{width:fit-content}
 .outing .eyebrow{margin:0 0 .65rem;color:#924222}
 .outing h2,.outing h3{margin:0 0 .75rem;font:500 clamp(1.7rem,2.7vw,2.45rem)/1.13 Georgia,serif;color:#143d43;letter-spacing:-.025em}
 .outing h3{font-size:clamp(1.4rem,2vw,1.85rem)}

@@ -104,8 +104,15 @@ export function actions(id, links, map, extras) {
     if (duplicate>=0) local.splice(duplicate,1);
   }
   const stay = ["torrevieja","malaga"].includes(id)?'<a href="#majoitusalueet">Majoitus kartalla</a>':'<a href="#majoitusalueet">Majoitus</a>';
-  const main = id === "los-alcazares" ? '<a href="#rannat-kartalla">Rannat kartalla</a>' : !local.length ? stay : local.shift();
+  let main = id === "los-alcazares" ? '<a href="#rannat-kartalla">Rannat kartalla</a>' : !local.length ? stay : local.shift();
   let second = main.includes("#majoitusalueet") ? (local.shift() ?? '<a href="#liikkuminen">Liikkuminen</a>') : stay;
+  if (id==="fuengirola") {
+    local.unshift(second);
+    second=main;
+    main='<a href="#fuengirola-kartta">Nähtävyydet kartalla</a>';
+    const mapIndex=local.findIndex(link=>link.includes("#fuengirola-kartta"));
+    if(mapIndex>=0) local.splice(mapIndex,1);
+  }
   const shortcut = localShortcuts[id];
   if (shortcut) {
     const [target, label] = shortcut;

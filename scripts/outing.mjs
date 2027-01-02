@@ -2,6 +2,7 @@ import { dayCosts, extraRoutes } from "./day-cost.mjs";
 import { days } from "./outing-data.mjs";
 import { ticketOffers } from "./outing-tickets.mjs";
 import { shortWalk } from "./alicante-day.mjs";
+import { stationWalk } from "./station-walk.mjs";
 
 function directions(stops, city) {
   const points = stops.map(s=>s[1]).filter(Boolean).map(s=>s+", "+city+", España");
@@ -15,7 +16,12 @@ function directions(stops, city) {
 
 function result(d,id,plan,i) {
   const [label,title,cost,a,b,c,tip] = plan;
-  const short = i===3 ? {
+  const briefTitle = {
+    alicante:["Canalejasin puistosta Santa Marían aukiolle","Satamasta Postiguetin rannalle"],
+    malaga:["Roomalaiselta teatterilta puistoon","Puistosta sataman värikuutiolle"],
+    fuengirola:["Satamasta jokisuun kävelysillalle","Los Bolichesin asemalta rannalle","Aamupäivä Bioparcissa"]
+  }[id]?.[i];
+  const short = briefTitle ? [briefTitle,cost,tip] : i===3 ? {
     alicante:["Kaksi taidemuseota keskustassa","Maksuton käynti",tip],
     malaga:["Teatterilta Alcazaban pihoille","Alcazaban pääsylippu",tip],
     cartagena:["Satamasta ARQUAan","ARQUAn pääsylippu",tip]
@@ -30,10 +36,10 @@ function result(d,id,plan,i) {
     <h3 id="retki-title-${i}">${variant(short?.[0],title)}</h3>
     <ol>${[a,b,c].map(([name,,copy],index)=>`<li><strong>${name}</strong>${index===2?`<span class="outing-extra"> · ${d.hours[1]} tunnin retki</span>`:""}<p>${copy}</p></li>`).join("")}</ol>
     <div class="outing-foot"><p>${variant(short?.[2],tip)}</p>
-      <div data-walk="0" hidden>${directions([a,b],d.city)}</div>
-      <div data-walk="1">${directions([a,b,c],d.city)}</div>
+      <div data-walk="0" hidden>${directions([a,b],d.city)}${stationWalk(id,d,i,[a,b])}</div>
+      <div data-walk="1">${directions([a,b,c],d.city)}${stationWalk(id,d,i,[a,b,c])}</div>
     </div>
-    ${extraRoutes[id]?'<a class="outing-more" href="#reittilaskuri">Laske tämän reitin hinta ↓</a>':""}${short?.[3] ? `<div data-length="0" hidden><a class="outing-more" href="${short[3]}">${short[4]} ↓</a></div><div data-length="1">${ticket}</div>` : ticket}
+    ${id==="fuengirola" && i===2?'<a class="outing-more" href="#bioparc-liput">Bioparcin liput ja ikärajat ↓</a>':""}${extraRoutes[id]?'<a class="outing-more" href="#reittilaskuri">Laske tämän reitin hinta ↓</a>':""}${short?.[3] ? `<div data-length="0" hidden><a class="outing-more" href="${short[3]}">${short[4]} ↓</a></div><div data-length="1">${ticket}</div>` : ticket}
   </article>`;
 }
 
@@ -48,14 +54,14 @@ export function outing(id) {
     <div class="outing-intro"${id==="alicante"?' id="alicante-paivassa"':""}>
       <p class="eyebrow">Suunnittele päiväsi</p>
       <h2 id="outing-title">${d.heading}</h2>
-      <p>${d.intro}</p>${id==="alicante"?shortWalk:""}
+      <p>${d.intro}</p>
       <div class="outing-controls" hidden>
         <strong>Paljonko aikaa sinulla on?</strong>
         ${controls("Retken kesto",d.hours.map(n=>n+" tuntia"))}
         <strong>Mikä kiinnostaa?</strong>
         ${controls("Päivän ohjelma",d.plans.map(p=>p[0]))}
       </div>
-      <a class="outing-more" href="${d.more[0]}">${d.more[1]} ↓</a>
+      <a class="outing-more" href="${d.more[0]}">${d.more[1]} ↓</a>${id==="alicante"?shortWalk:""}
     </div>
     <div class="outing-body">
       <span class="outing-status" role="status"></span>

@@ -4,7 +4,7 @@ export const cities={
  malaga:{
   name:"Málaga", bounds:[-4.439,36.706,-4.402,36.728], size:[1440,1066],
   title:"Missä majoittua Málagassa? Kolme aluetta kartalla",
-  description:"Mitä tehdä Málagassa 3 tai 6 tunnissa? Katso Alcazaban ja museoiden reitit ja hinnat. Vertaa keskustaa, La Malaguetaa ja asemanseutua kartalla.",
+  description:"Alcazaba vai Gibralfaron linna? Valitse 3 tai 6 tunnin kävely Málagassa, laske lippujen hinta ja katso paluureitti C1-junalle. Vertaa majoitusalueita kartalla.",
   intro:"Valitsetko hotellin museokäyntien, aamu-uinnin vai aikaisen junan mukaan? Centro Alameda ja María Zambrano ovat eri asemia. Kaukojunat lähtevät María Zambranosta.",
   places:[
    ["Keskusta","Calle Larios", -4.4215,36.7193],
