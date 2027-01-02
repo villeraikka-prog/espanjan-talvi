@@ -8,7 +8,32 @@ if (header && navigation) {
   navigation.id = "site-navigation";
   toggle.setAttribute("aria-controls", navigation.id);
 
+  const groups = [...navigation.querySelectorAll(".nav-group")];
+  const exact = [...navigation.querySelectorAll(".nav-list a")].find(link =>
+    link.pathname === location.pathname && !link.hash);
+  const current = navigation.querySelector("[aria-current]");
+  if (current && current !== exact) {
+    if (exact) current.removeAttribute("aria-current");
+    else current.setAttribute("aria-current", "location");
+  }
+  exact?.setAttribute("aria-current", "page");
+  const closeGroups = except => {
+    for (const group of groups) if (group !== except) group.open = false;
+  };
+  for (const group of groups) {
+    group.querySelector("summary").addEventListener("keydown", event => {
+      if (event.key !== "ArrowDown" || event.altKey || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      group.open = true;
+      group.querySelector("a").focus();
+    });
+    group.addEventListener("toggle", () => { if (group.open) closeGroups(group); });
+  }
+  for (const event of ["click", "focusin"]) {
+    document.addEventListener(event, e => closeGroups(e.target.closest(".nav-group")));
+  }
   const setOpen = (open) => {
+    if (!open) closeGroups();
     header.toggleAttribute("data-menu-open", open);
     toggle.setAttribute("aria-expanded", String(open));
     toggle.textContent = open ? "Sulje valikko" : "Valikko";
@@ -29,7 +54,12 @@ if (header && navigation) {
   });
   window.matchMedia("(max-width: 850px)").addEventListener("change", () => setOpen(false));
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && header.hasAttribute("data-menu-open")) {
+    if (event.key !== "Escape") return;
+    const group = groups.find(item => item.open);
+    if (group) {
+      group.open = false;
+      group.querySelector("summary").focus();
+    } else if (header.hasAttribute("data-menu-open")) {
       setOpen(false);
       toggle.focus();
     }

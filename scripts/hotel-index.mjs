@@ -41,7 +41,9 @@ const html=editorial(`<!doctype html>
 <meta property="og:type" content="article"><meta property="og:site_name" content="Espanjaopas">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
 <meta property="og:url" content="${url}"><meta property="og:image" content="https://espanjaopas.fi/assets/roquetas-castillo-santa-ana-v3.jpg">
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/hotel-index.css">
+<link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/hotel-index.css">
 <script type="module" src="/assets/hotel-index.mjs"></script>
 ${base.slice(base.indexOf('<script defer'),base.indexOf('<!-- End Cloudflare')+'<!-- End Cloudflare Web Analytics -->'.length)}
 <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:["Etusivu","Lomakohteet","Hotellihinnat"].map((name,i)=>({"@type":"ListItem",position:i+1,name,item:["https://espanjaopas.fi/","https://espanjaopas.fi/kohteet/",url][i]}))})}</script>

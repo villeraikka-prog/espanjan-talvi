@@ -35,3 +35,17 @@
   #comparison-app .comparison-mobile-controls label {flex:1 1 11rem}
   #comparison-mobile-toggle {max-width:7rem;line-height:1.2;min-height:44px}
 }
+
+@media(max-width:760px) {
+  body #comparison-app .comparison-hero {min-height:clamp(185px,49vw,215px)}
+  body #comparison-app .comparison-hero__image {opacity:1}
+  body #comparison-app .comparison-hero__image img {object-position:72% 67%}
+  body #comparison-app .comparison-hero__image::after {
+    background:linear-gradient(94deg,#042d33f5 0%,#042d33d9 35%,#042d3382 66%,transparent 93%);
+  }
+  body #comparison-app .comparison-hero h1 {
+    font:550 clamp(1.7rem,8vw,2.4rem)/1.09 "Newsreader",Georgia,serif;
+    max-width:14ch;letter-spacing:-.025em;text-shadow:0 1px 5px #042d33;
+  }
+  body #comparison-app .comparison-hero .eyebrow {color:#ffe0a2;text-shadow:0 1px 4px #042d33}
+}

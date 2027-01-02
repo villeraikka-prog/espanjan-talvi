@@ -38,35 +38,20 @@ function decorate() {
 }
 const main = document.querySelector("main");
 if (main && document.querySelector('link[rel="canonical"]')) {
-  const bar = make("nav", "", "trip-tools");
-  bar.setAttribute("aria-label","Omat matkavalinnat");
-  const home = link("Kohdevalitsin", "/minne-espanjaan/#valitsin");
+  const nav = document.querySelector(".site-nav");
+  const saved = nav.querySelector(".trip-tools a");
+  const home = nav.querySelector('a[href="/minne-espanjaan/#valitsin"]');
   const resume = link("Jatka vertailua", "/#comparison-app");
-  const saved = link("♡ Oma matka", "/minne-espanjaan/#oma-matka");
+  nav.querySelector('a[href="/"]').after(resume);
   const message = make("span", "", "trip-feedback");
   message.setAttribute("role","status");
-  const status = make("span", "", "trip-month-label");
-  bar.append(status,home,resume,saved);
-  main.querySelector("[data-initial-tools]")?.remove();
-  main.prepend(bar, message);
-  const menu=document.querySelector(".site-header .site-nav");
-  let placeTools;
-  if(menu){
-    const small=matchMedia("(max-width:850px)");
-    const wide=matchMedia("(min-width:80rem)");
-    placeTools=()=>{
-      if(small.matches) { if(bar.parentElement!==menu) menu.append(bar); }
-      else if(wide.matches && !trip.month && trip.comparison.length<2) { if(bar.previousElementSibling!==menu) menu.after(bar); }
-      else if(bar.nextElementSibling!==message) message.before(bar);
-    };
-    wide.addEventListener("change",placeTools);
-
-    small.addEventListener("change",placeTools);
-  }
+  main.prepend(message);
   function reflect() {
-    placeTools?.();
+    const query = trip.month ? `?kuukausi=${trip.month}` : "";
+    home.href = `/minne-espanjaan/${query}#valitsin`;
+    saved.href = `/minne-espanjaan/${query}#oma-matka`;
+    resume.textContent = trip.month ? `Jatka vertailua · ${months[trip.month - 1].toLowerCase()}` : "Jatka vertailua";
     saved.textContent = `${trip.favorites.length ? "♥" : "♡"} Oma matka (${trip.favorites.length})`;
-    status.textContent = trip.month ? months[trip.month - 1] : "";
     resume.hidden = trip.comparison.length < 2;
     resume.href = compareLink(trip.comparison, trip.month ?? new Date().getMonth()+1);
     refreshButtons();

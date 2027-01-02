@@ -1,3 +1,4 @@
+import { navigation } from "./navigation.mjs";
 import {travelAnswer} from "./travel-answer.mjs";
 import {coastalGuides} from "./coastal-guides.mjs";
 import { routeBoard, moreRoutes } from "./airport-board.mjs";
@@ -137,6 +138,8 @@ function renderHead({ photo, title, description, route, breadcrumb, type = "arti
     <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${canonicalOrigin}${escapeHtml(photo.src)}">
 <meta property="og:image:alt" content="${escapeHtml(photo.alt)}">
+    <link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/site.css">${mapStyles}
     <script type="application/ld+json">${jsonLd}</script>
     <script defer src="/assets/site.js"></script>
@@ -147,8 +150,7 @@ ${canonical.endsWith('/artikkelit/torrevieja-majoitusalueet/')?'    <link rel="s
 }
 
 function renderHeader(activeHref) {
-  const links = [["/", "Vertaa"], ["/kohteet/", "Kohteet"], [articleDirectoryRoute, "Oppaat"], ["/vuokraus/", "Vuokraus"], ["/budjetti/", "Laske budjetti"], ["/elinkustannukset/", "Vertaa hintoja"], ["/palvelut-ja-linkit/", "Palvelut ja linkit"]];
-  return `<a class="skip-link" href="#sisalto">Siirry sisältöön</a><header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio">${links.map(([href, label]) => `<a href="${href}"${href === activeHref ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav></header>`;
+  return `<a class="skip-link" href="#sisalto">Siirry sisältöön</a><header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a>${navigation(activeHref)}</header>`;
 }
 
 function renderFooter() {

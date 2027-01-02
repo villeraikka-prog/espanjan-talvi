@@ -1,3 +1,4 @@
+import { navigation } from "./navigation.mjs";
 import {travelAnswer} from "./travel-answer.mjs";
 import {lagoonWalks} from "./lagoon-walks.mjs";
 import {coastFit} from "./menor-stays.mjs";
@@ -304,6 +305,8 @@ function renderHead({ title, description, canonical, breadcrumb, image, monthCom
     <meta property="og:title" content="${escapeHtml(title)}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:url" content="${canonical}">
+    <link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/site.css">${monthAssets}${["los-alcazares","san-pedro-del-pinatar"].some(id=>canonical.endsWith("/kohteet/"+id+"/"))?'<link rel="stylesheet" href="/assets/lagoon-walks.css">':""}${Object.keys(stayCities).some(id=>canonical.endsWith("/kohteet/"+id+"/"))?'<link rel="stylesheet" href="/assets/stay-map.css"><script type="module" src="/assets/stay-map.mjs"></script>':""}${/\/kohteet\/(la-manga-del-mar-menor|los-alcazares|san-pedro-del-pinatar)\/$/.test(canonical)?'<link rel="stylesheet" href="/assets/mar-menor.css"><script type="module" src="/assets/la-manga.mjs"></script>':""}${/\/kohteet\/(alicante|malaga)\/$/.test(canonical)?'<link rel="stylesheet" href="/assets/airport-board.css">':""}${/\/kohteet\/(murcia|cadiz)\/$/.test(canonical)?'<link rel="stylesheet" href="/assets/city-walk.css"><script type="module" src="/assets/city-walk.mjs"></script>':""}${canonical.endsWith("/kohteet/vera/")?'<link rel="stylesheet" href="/assets/vera.css"><script type="module" src="/assets/vera.mjs"></script>':""}${dayPlan==="alicante"?'<link rel="stylesheet" href="/assets/alicante.css"><script type="module" src="/assets/alicante.mjs"></script>':""}${canonical.endsWith("/kohteet/javea-xabia/")?'<link rel="stylesheet" href="/assets/javea.css">':""}${/\/kohteet\/(almeria|almerimar)\/$/.test(canonical)?leiStyle+'<link rel="stylesheet" href="/assets/lei-stay.css"><script type="module" src="/assets/lei-stay.mjs"></script>':""}${dayPlan==="fuengirola"?'<link rel="stylesheet" href="/assets/fue.css"><script type="module" src="/assets/fue.mjs"></script>':""}${extraRoutes[dayPlan]?'<link rel="stylesheet" href="/assets/day-cost.css">':""}${dayPlan ? '<link rel="stylesheet" href="/assets/outing.css"><script type="module" src="/assets/outing.mjs"></script>' : ""}${canonical === canonicalOrigin + "/kohteet/" ? '<link rel="stylesheet" href="/assets/directory-atlas.css"><link rel="stylesheet" href="/assets/holiday-guide.css">' : ""}
     <script type="application/ld+json">${ld}</script>
     <script defer src="/assets/site.js"></script>
@@ -314,9 +317,8 @@ ${canonical.endsWith('/kohteet/fuengirola/')?'    <link rel="stylesheet" href="/
 }
 
 function renderHeader(activeHref = "") {
-  const link = (href, label) => `<a href="${href}"${activeHref === href ? ' aria-current="page"' : ""}>${label}</a>`;
   return `<a class="skip-link" href="#sisalto">Siirry sisältöön</a>
-    <header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a><nav class="site-nav" aria-label="Päänavigaatio">${link("/", "Vertaa")}${link("/kohteet/", "Kohteet")}${link("/artikkelit/", "Oppaat")}${link("/vuokraus/", "Vuokraus")}${link("/budjetti/", "Laske budjetti")}${link("/elinkustannukset/", "Vertaa hintoja")}${link("/palvelut-ja-linkit/", "Palvelut ja linkit")}</nav></header>`;
+    <header class="site-header"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E</span><span>Espanjaopas</span></a>${navigation(activeHref)}</header>`;
 }
 
 function renderFooter() {

@@ -37,6 +37,28 @@ with sync_playwright() as pw:
             p.set_viewport_size(dict(width=w,height=850))
             p.evaluate('document.fonts.ready.then(()=>true)')
             p.wait_for_function('document.documentElement.scrollWidth<=innerWidth')
+            if w==390:
+                for family in ["Newsreader", "Source Sans 3"]:
+                    assert p.evaluate("family => [...document.fonts].some(f=>f.family.includes(family) && f.status==='loaded')",family), (family,path)
+            if w in (390,1024) and path=='/':
+                mobile = w==390
+                if mobile:
+                    L('.site-menu-toggle').click()
+                for summary in L('.site-nav summary').all():
+                    summary.focus()
+                    summary.press("Enter")
+                    assert L(".nav-group[open]").count()==1
+                    box=L(".nav-group[open] .nav-list").bounding_box()
+                    assert box and 0<=box["x"] and box["x"]+box["width"]<=w
+                    # WebKit skips links on Tab when full keyboard access is off.
+                    p.keyboard.press("ArrowDown" if "--webkit" in sys.argv else "Tab")
+                    assert L(".nav-group[open] a:focus").count()==1
+                    p.keyboard.press("Escape")
+                    assert not L(".nav-group[open]").count()
+                    assert summary.evaluate("e=>document.activeElement===e")
+                if mobile:
+                    p.keyboard.press("Escape")
+                    assert L(".site-menu-toggle").get_attribute("aria-expanded")=="false"
             if w==320:
                 L('.site-menu-toggle').click()
                 L('.site-nav .trip-tools a').first.wait_for()

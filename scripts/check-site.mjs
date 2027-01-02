@@ -1,3 +1,4 @@
+import { groups as navGroups } from "./navigation.mjs";
 import { connection, journeyPrices, cents, ready, compare as compareAirport, routes as airportRoutes } from "../public/assets/airport-routes.mjs";
 import { seasons } from "../public/assets/weather-match.mjs";
 import { leaders, warmYear } from "./warm-year.mjs";
@@ -679,15 +680,11 @@ for (const [route, sub, campaign] of [
   assert.equal(new URL(offers[0].get("u")).protocol, "https:");
 }
 const expectedPrimaryNavigation = [
-  ["/", "Vertaa"],
-  ["/kohteet/", "Kohteet"],
-  ["/artikkelit/", "Oppaat"],
-  ["/vuokraus/", "Vuokraus"],
-  ["/budjetti/", "Laske budjetti"],
-  ["/elinkustannukset/", "Vertaa hintoja"],
-  ["/palvelut-ja-linkit/", "Palvelut ja linkit"],
+  ...navGroups.flatMap(([,items]) => items),
+  ["/minne-espanjaan/#oma-matka","♡ Oma matka"]
 ];
 const activeNavigationByRoute = new Map([
+  ["/lomaviikon-saa/", ["/lomaviikon-saa/"]],
   ["/", ["/"]],
   ["/aluevertailu/", ["/"]],
   ["/vuokraus/", ["/vuokraus/"]],
@@ -1009,6 +1006,8 @@ for (const filePath of htmlFiles) {
     assert.equal(beaconScripts.length, 0, `Non-indexable HTML must not contain a Cloudflare Web Analytics tag: ${route}`);
   }
   const navHtml = html.match(/<nav class="site-nav" aria-label="Päänavigaatio">([\s\S]*?)<\/nav>/)?.[1] || "";
+  assert.deepEqual([...navHtml.matchAll(/<summary>([^<]+)<\/summary>/g)].map(m=>m[1]),
+    ["Kohteet","Vertaa","Milloin matkaan?","Hinnat","Oppaat"], route);
   const navLinks = [...navHtml.matchAll(/<a href="([^"]+)"(?: aria-current="page")?>([^<]+)<\/a>/g)]
     .map(([, href, label]) => [href, label]);
   assert.deepEqual(navLinks, expectedPrimaryNavigation, `Primary navigation links differ on ${route}`);
