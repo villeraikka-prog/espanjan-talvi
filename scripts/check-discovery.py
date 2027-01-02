@@ -4,7 +4,8 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from collections import defaultdict, deque
 from xml.etree import ElementTree
-import json, sys
+import json, sys, re
+from datetime import datetime, timezone, date
 from bs4 import BeautifulSoup
 import requests
 
@@ -29,6 +30,19 @@ def page(path):
     assert doc.main and len(doc.select("h1"))==1,path
     assert doc.title and doc.title.get_text(strip=True),path
     assert doc.select_one('meta[name=description][content]'),path
+    # Verify the source HTML even when the interactive tools never start.
+    schema=[json.loads(t.string) for t in doc.select('script[type="application/ld+json"]')]
+    editorial=[v for v in schema if isinstance(v,dict) and v.get("@id")==base+path+"#webpage"]
+    assert len(editorial)==1 and editorial[0]["url"]==base+path and editorial[0]["dateModified"]==paths[path],path
+    assert date.fromisoformat(paths[path])<=datetime.now(timezone.utc).date(),path
+    for a in doc.select("a[data-trip-preset]"):
+        target=urlsplit(a["href"])
+        assert not target.query and not target.netloc and target.path in paths,(path,a)
+        preset=a["data-trip-preset"]
+        if preset.startswith("kohde="):
+            assert target.path=="/budjetti/" and "/kohteet/"+preset[6:]+"/" in paths,(path,a)
+        else:
+            assert target.path.startswith("/kohteet/") and re.fullmatch("kuukausi=([1-9]|1[0-2])",preset),(path,a)
     links=set()
     inline=set()
     for a in doc.main.select("a[href]"):
@@ -54,6 +68,10 @@ if live:
     ]:
         response=requests.get(base+old,timeout=25,allow_redirects=False)
         assert response.status_code==301 and response.headers.get("Location")==base+new,old
+    for variant in ["/?matka=loma&yot=7","/?matka=pitka&kk=3&ala=60","/kohteet/alicante/?kuukausi=5",
+                    "/budjetti/?kohde=murcia","/minne-espanjaan/?kuukausi=3","/espanja-ilman-autoa/?reitti=calp"]:
+        doc=BeautifulSoup(read(variant),"html.parser")
+        assert [a.get("href") for a in doc.select("link[rel~=canonical]")]==[base+urlsplit(variant).path],variant
 xml=read("/sitemap.xml")
 assert xml==read("/sitemap-google.xml")
 assert "Sitemap: "+base+"/sitemap.xml" in read("/robots.txt").decode()
@@ -161,5 +179,8 @@ for month in ["maalis","huhti","touko","kesa"]:
     target="/artikkelit/espanja-"+month+"kuussa/"
     assert {"/","/artikkelit/","/lomaviikon-saa/"}<=parents[target],target
 assert "/minne-espanjaan/" in inline["/lomaviikon-saa/"]
+for target in ["/artikkelit/altea/","/artikkelit/villajoyosa/"]:
+    assert "/" in inline[target] and "/kohteet/" in parents[target],target
+assert max(depth.values())<=2,depth
 assert set(paths)==set(depth),sorted(set(paths)-set(depth))
 print(json.dumps({p:{"links":len(parents[p]),"depth":depth[p],"lastmod":date,"sources":sorted(parents[p]),"inline":sorted(inline[p])} for p,date in paths.items()},indent=2))

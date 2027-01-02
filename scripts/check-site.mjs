@@ -1,3 +1,4 @@
+import {editorialLinks} from "./editorial.mjs";
 import { groups as navGroups } from "./navigation.mjs";
 import { connection, journeyPrices, cents, ready, compare as compareAirport, routes as airportRoutes } from "../public/assets/airport-routes.mjs";
 import { seasons } from "../public/assets/weather-match.mjs";
@@ -534,7 +535,7 @@ for (const route of ["/servicio-aeropuerto-2/", "/linea/43", "/tiempos-de-espera
 
 {
   const page = readFileSync(path.join(publicRoot, "artikkelit/milloin-espanjaan/index.html"), "utf8");
-  assert.ok(page.replaceAll("\r\n","\n").includes(warmYear.html.replaceAll("\r\n","\n")));
+  assert.ok(page.replaceAll("\r\n","\n").includes(editorialLinks(warmYear.html).replaceAll("\r\n","\n")));
   const uniqueStations = [...new Map(trips.map(t=>[t.station,t])).values()];
   assert.equal(uniqueStations.length, 8);
   for (let k=0; k<4; k++) {
@@ -546,7 +547,7 @@ for (const route of ["/servicio-aeropuerto-2/", "/linea/43", "/tiempos-de-espera
       assert.equal(new Set(rows.map(row=>row.id)).size,rows.length);
       for (const row of rows) {
         assert.equal(trips.find(t=>t.id===row.id).year[m][k],row.value);
-        assert.ok(page.includes(`href="/kohteet/${row.id}/?kuukausi=${m+1}#kuukausivertailu"`));
+        assert.ok(page.includes(`href="/kohteet/${row.id}/#kuukausivertailu" data-trip-preset="kuukausi=${m+1}"`));
       }
     }
   }
@@ -615,7 +616,7 @@ for (const [,anchor,content] of topics) {
   for (const id of ids) {
     pickIds.add(id);
     assert.ok(trips.some(t=>t.id===id));
-    assert.ok(content.includes('/budjetti/?kohde='+id));
+    assert.ok(content.includes('/budjetti/#lomabudjetti" data-trip-preset="kohde='+id+'"') || content.includes('/budjetti/?kohde='+id));
   }
 }
 const stayIds = [...destinationDirectoryHtml.matchAll(/data-stay-city="([^"]+)"/g)].map(m=>m[1]);
@@ -2266,7 +2267,7 @@ assert.equal(analyticsTaggedPages, pages.length, "Every indexable page must have
       const d = town(id);
       const values = [...cells.matchAll(/<td[^>]*>([\d,]+) (?:°C|mm|€)<\/td>/g)].map(m=>Number(m[1].replace(",",".")));
       assert.deepEqual(values, [...d.year[month-1],d.rent], "Check published climate and rent for "+id);
-      assert.ok(cells.includes(`/kohteet/${id}/?kuukausi=${month}#majoitusalueet`));
+      assert.ok(cells.includes(`/kohteet/${id}/#majoitusalueet" data-trip-preset="kuukausi=${month}"`));
     }
   }
   for (const [month, slug, initial] of [[1,"tammi","alicante"],[2,"helmi","fuengirola"],[3,"maalis","malaga"],[4,"huhti","alicante"],[5,"touko","torrevieja"],[6,"kesa","alicante"],[9,"syys","alicante"]]) {
@@ -2498,7 +2499,7 @@ for (const city of ["alicante","malaga","valencia","fuengirola","benidorm","cart
   const expanded=["malaga","cartagena","alicante"].includes(city);
   assert.equal((block.match(/class="outing-plan"/g)||[]).length,expanded?4:3,city);
   if(expanded) {
-    assert.ok(page.includes('id="paivan-hinta"') && page.includes('href="/budjetti/?kohde='+city+'#lomabudjetti"'));
+    assert.ok(page.includes('id="paivan-hinta"') && page.includes('href="/budjetti/#lomabudjetti" data-trip-preset="kohde='+city+'"'));
     assert.equal((page.match(/class="day-item"/g)||[]).length,city==="alicante"?2:4);
   }
   assert.equal((block.match(/class="outing-map"/g)||[]).length,expanded?8:6,city);

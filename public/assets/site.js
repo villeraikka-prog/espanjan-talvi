@@ -1,3 +1,14 @@
+// Native navigation still handles keyboard, touch, opening a tab and copying a link.
+// Interactive tools that have already set their own query take precedence.
+function prepareLink(event) {
+  const a = event.target.closest?.("a[data-trip-preset]");
+  if (!a || a.origin !== location.origin || a.search) return;
+  const preset = a.dataset.tripPreset;
+  if (/^(?:kuukausi=(?:[1-9]|1[0-2])|kohde=[a-z-]+)$/.test(preset)) a.setAttribute("href", a.pathname + "?" + preset + a.hash);
+}
+for (const type of ["pointerover","focusin","contextmenu","click","auxclick","dragstart"])
+  document.addEventListener(type, prepareLink, true);
+
 const header = document.querySelector(".site-header");
 const navigation = header?.querySelector(".site-nav");
 

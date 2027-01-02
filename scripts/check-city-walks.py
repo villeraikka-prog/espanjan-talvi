@@ -144,6 +144,7 @@ def test(br,base,city,width,js=True):
     total(6,0)
     activate(buttons.last)
     total(6,12)
+    L(".cw-calc a[href^='/budjetti/']").focus()
     assert L(".cw-calc a[href^='/budjetti/']").get_attribute("href")=="/budjetti/?kohde="+city+"#lomabudjetti"
     if murcia:
         activate(L("#cw-extra"))

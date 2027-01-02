@@ -10,6 +10,16 @@ const updated = new Map([...sitemap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+
 const base = "https://espanjaopas.fi/";
 const tag = / *<!-- editorial:start -->[\s\S]*?<!-- editorial:end -->\r?\n/g;
 
+// Keep the section address usable without scripting. A preset is applied on
+// interaction only, and never replaces an explicit multi-field tool state.
+export function editorialLinks(html) {
+  return html.replace(/<a\b[^>]*\shref="(\/kohteet\/[a-z-]+\/|\/budjetti\/)\?(kuukausi=(?:[1-9]|1[0-2])|kohde=[a-z-]+)(#[a-z0-9-]+)?"/g,
+    (tag,path,preset,hash="")=>{
+      if (path==="/budjetti/" ? hash!=="#lomabudjetti" || !preset.startsWith("kohde=") : !preset.startsWith("kuukausi=")) return tag;
+      return tag.replace(path+"?"+preset+hash+'"',path+hash+'" data-trip-preset="'+preset+'"');
+    });
+}
+
 export function editorial(html) {
   const clean = html.replace(tag,"");
   const url = clean.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
@@ -41,7 +51,7 @@ export function editorial(html) {
   const methods = path==="/toimitusperiaatteet/" ? clean.replace('<section id="arviot"><h2>Miten kohteita arvioidaan?</h2>', heading=>heading+block(
     `<details id="arviointiperusteet" class="rating-guide"><summary>Mistä kohteen tähdet kertovat?</summary><dl>${Object.entries(DESTINATION_ASSESSMENT_METHOD.categoryMethods).map(([key,text])=>`<dt>${DESTINATION_CATEGORY_LABELS[key]}</dt><dd>${text}</dd>`).join("")}</dl></details>`
   )) : clean;
-  return insertOffers(addPlanIndex(methods,path,block),path,block).replace(/ *<\/head>/,head+"</head>").replace(/ *<footer class="site-footer">/,note+'<footer class="site-footer">');
+  return editorialLinks(insertOffers(addPlanIndex(methods,path,block),path,block)).replace(/ *<\/head>/,head+"</head>").replace(/ *<footer class="site-footer">/,note+'<footer class="site-footer">');
 }
 
 // Hand-written pages use the same metadata as both sets of generated pages.
