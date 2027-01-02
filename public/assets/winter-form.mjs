@@ -46,6 +46,15 @@ form.addEventListener("input",event=>{
 });
 form.addEventListener("reset",()=>setTimeout(render,0));
 form.addEventListener("submit",event=>event.preventDefault());
+const incoming = new URLSearchParams(location.search);
+const pair = incoming.get("kohteet")?.split(",") || [];
+if (pair.length===2 && pair[0]!==pair[1] && pair.every(id=>towns.some(t=>t.id===id))) {
+  pair.forEach((id,i)=>get("town"+i).value=id);
+  for (const [field,param] of [["start","kuukausi"],["count","kk"],["size","ala"]]) {
+    const value=incoming.get(param);
+    if ([...get(field).options].some(o=>o.value===value)) get(field).value=value;
+  }
+}
 render();
 form.hidden=false;
 output.addEventListener("click",event=>{

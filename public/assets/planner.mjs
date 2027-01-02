@@ -143,6 +143,13 @@ function card(result, index, prefs) {
   return item;
 }
 
+function compareTrip(ids,month) {
+  const url = new URL(compareLink(ids,month),location.origin);
+  const stay = Number(length.value);
+  url.searchParams.set("matka",stay?"pitka":"loma");
+  url.searchParams.set(stay?"kk":"yot",stay || (length.value==="fortnight"?14:7));
+  return url.pathname+url.search+url.hash;
+}
 function showResults(jump) {
   const prefs = read(true);
   const {matches,alternatives,failAir,failWater,failHeat,failRain} = rankDestinations(trips,prefs);
@@ -175,7 +182,7 @@ function showResults(jump) {
       expand.setAttribute("aria-controls","trip-cards");
       msg.append(expand);
     }
-    if (best.length>1) msg.append(link(count>3?"Vertaa kolmea parasta →":"Vertaa kohteita →",compareLink(best.map(r=>r.place.id),prefs.month),"trip-action trip-primary"));
+    if (best.length>1) msg.append(link(count>3?"Vertaa kolmea parasta →":"Vertaa kohteita →",compareTrip(best.map(r=>r.place.id),prefs.month),"trip-action trip-primary"));
     buttons.append(link("Avaa Oma matka","#oma-matka","trip-action"));
   } else {
     const limits = [
@@ -208,7 +215,7 @@ function updateSelected() {
   const button = el("compare-plan");
   button.hidden = picked.size < 2;
   button.textContent = "Vertaa valittuja ("+picked.size+")";
-  button.href = compareLink([...picked],+planMonth.value);
+  button.href = compareTrip([...picked],+planMonth.value);
   const list = el("plan-list");
   for (const input of list.querySelectorAll("input")) input.disabled = !input.checked && picked.size >= 4;
   el("plan-summary").textContent = planMonth.selectedOptions[0].textContent+
@@ -246,7 +253,7 @@ function plan(reset = false) {
   }
   if (!favorites.length) list.append(link("Etsi kohteita valitsimella ↑","#valitsin")," · ",link("Selaa kohdeoppaita","/kohteet/"));
   el("resume-plan").hidden = trip.comparison.length<2;
-  el("resume-plan").href = compareLink(trip.comparison,m);
+  el("resume-plan").href = compareLink(trip.comparison,m,trip.stay);
   el("print-plan").disabled = false;
   updateSelected();
 }

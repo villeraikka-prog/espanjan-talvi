@@ -1,3 +1,4 @@
+import {stayMode} from "./stay-mode.mjs";
 import { season, scene, seasonalPhoto, credit, setFigure } from "./season-photos.mjs";
 import { holidayFit } from "./holiday-fit.mjs";
 import {weekLinks} from "./week-links.mjs";
@@ -392,6 +393,11 @@ function initializeComparison() {
   let month = trip.month ?? comparisonMonth(location.search);
   let showAllCards = false;
   const params = new URLSearchParams(location.search);
+  const stay = stayMode(params,trip.duration, (typing=false)=>{
+    renderComparisonRows(comparisonIds.map(id=>byId.get(id)));
+    updateMobileColumns();
+    if (!typing) saveComparisonUrl();
+  });
   let showAllMobileColumns = params.get("kaikki") === "1";
   let preferredPair = params.get("pari");
   const clear = document.getElementById("comparison-clear");
@@ -899,7 +905,9 @@ function initializeComparison() {
     comparisonWrap.scrollLeft = 0;
     const visible = narrow.matches && !showAllMobileColumns && pair.length === 2
       ? pair : comparisonIds;
-    renderInsights(visible.map(id => byId.get(id)));
+    const places = visible.map(id => byId.get(id));
+    stay.handoff(places);
+    renderInsights(places);
   }
 
   function renderInsights(places) {
@@ -946,25 +954,7 @@ function initializeComparison() {
       lines.push([label,
         `${group(first[key])} ${format(first)}, ${group(last[key])} ${format(last)}.`]);
     }
-    // Weather follows the visible pair. Rent always covers the entire selection.
-    const priced = comparisonIds.map(id => byId.get(id)).filter(d => Number.isFinite(d.rent?.value));
-    if (priced.length >= 2) {
-      const amount = d => calculateIndexedRent(d.rent.value, 60);
-      const rates = priced.map(amount);
-      const min = Math.min(...rates), max = Math.max(...rates);
-      const names = price => new Intl.ListFormat("fi").format(priced.filter(d => amount(d) === price).map(d => d.name));
-      const scope = priced.length === comparisonIds.length ? "kaikki " + priced.length : priced.length + "/" + comparisonIds.length;
-      const label = `Pitkäaikainen vuokra · ${scope} kohdetta`;
-      const euros = n => n.toLocaleString("fi-FI") + " €/kk";
-      lines.push([label, min === max ? `60 m²:n arvio on kaikissa sama, ${euros(min)}.` :
-        `Edullisin arvio (60 m²) on ${euros(min)} (${names(min)}), kallein ${euros(max)} (${names(max)}).`]);
-      if (max - min >= 0.1 * max) {
-        for (const cell of comparisonBody.querySelectorAll('tr[data-metric="rent"] td')) {
-          const place = priced.find(d => d.id === cell.dataset.destinationId);
-          if (place && amount(place) === min) cell.classList.add("stands-out");
-        }
-      }
-    }
+    stay.insight(lines,comparisonBody);
     if (!lines.length) lines.push(["Säävertailu", "Katso mittaustiedot taulukosta."]);
     for (const [label, detail] of lines) {
       const line = createCell("p", "");
@@ -975,12 +965,13 @@ function initializeComparison() {
 
   function renderComparisonRows(active) {
     setText("comparison-climate-month", `Ilmasto · ${monthName().toLocaleLowerCase("fi")}`);
-    const rows = [
-      ...climateMetrics.map((metric) => ({ ...metric, type: "climate" })),
+    stay.update(active,month);
+    const rentRows = [
       { type: "rent", icon: "home", label: "Vuokraindeksi (€/m²/kk)", value: (destination) => destination.rent ? `${destination.rent.label} €/m²/kk` : "—", source: (destination) => destination.rent?.url },
       { type: "rent", icon: "home", label: "Laskennallinen kuukausivuokra, 40 m²", value: (destination) => destination.rent?.value === null || !destination.rent ? "—" : `${calculateIndexedRent(destination.rent.value, 40).toLocaleString("fi-FI")} €/kk` },
       { type: "rent", icon: "home", label: "Laskennallinen kuukausivuokra, 60 m²", value: (destination) => destination.rent?.value === null || !destination.rent ? "—" : `${calculateIndexedRent(destination.rent.value, 60).toLocaleString("fi-FI")} €/kk` },
     ];
+    const rows = [...climateMetrics.map(metric=>({...metric,type:"climate"})), ...stay.rows(rentRows)];
     const maxRainfall = Math.max(0, ...active.map((destination) => climateValue(destination, "rain") ?? 0));
     comparisonBody.replaceChildren();
     for (const row of rows) {
@@ -989,14 +980,14 @@ function initializeComparison() {
       tr.dataset.metric = row.key || "rent";
       const heading = document.createElement("th");
       heading.scope = "row";
-      const compact = {high:"Päivän ylin",low:"Yön alin",rain:"Sade",sea:"Merivesi"}[row.key]
+      const compact = row.short && row.type==="stay" ? row.short : {high:"Päivän ylin",low:"Yön alin",rain:"Sade",sea:"Merivesi"}[row.key]
         || (row.label.includes("40 m²") ? "40 m²" : row.label.includes("60 m²") ? "60 m²" : "Indeksi");
       const shortLabel = createCell("span", compact, "metric-short");
       shortLabel.setAttribute("aria-hidden","true");
       heading.append(createIcon(row.icon), createCell("span", row.label, "metric-long"),shortLabel);
       if (row === rows[climateMetrics.length]) {
         const divider = document.createElement("tr");
-        const label = createCell("th", "Pitkäaikainen vuokra · syyskuu 2026", "rent-period");
+        const label = createCell("th", stay.heading(), "rent-period");
         label.colSpan = active.length + 1;
         divider.append(label);
         comparisonBody.append(divider);
@@ -1080,10 +1071,15 @@ function initializeComparison() {
   }
 
   function saveComparisonUrl() {
-    rememberComparison(comparisonIds, month);
+    rememberComparison(comparisonIds, month, stay.query());
     const url = new URL(location.href);
     url.searchParams.set("kuukausi", String(month));
     url.searchParams.set("kohteet", comparisonIds.join(","));
+    const mode = stay.query();
+    for (const key of ["matka","kk","ala","yot"]) {
+      if (mode[key]) url.searchParams.set(key,mode[key]);
+      else url.searchParams.delete(key);
+    }
     for (const [key, value] of [
       ["nakyma", app.dataset.view === "practices" ? "arki" : ""],
       ["pari", comparisonIds.length > 2 ? mobilePair.value : ""],
@@ -1219,7 +1215,7 @@ function initializeComparison() {
   renderComparison();
   setView(location.hash === "#practical-panel" || (location.hash !== "#comparison-results" && params.get("nakyma") === "arki") ? "practices" : "comparison");
   source.open = Boolean(hashTarget && source.contains(hashTarget));
-  if (params.has("kohteet")) rememberComparison(comparisonIds, month);
+  if (params.has("kohteet")) rememberComparison(comparisonIds, month, stay.query());
   document.addEventListener("travel:restore", () => {
     if (!trip.month || month === trip.month) return;
     monthSelect.value = String(trip.month);

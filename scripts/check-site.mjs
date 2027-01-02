@@ -83,6 +83,10 @@ import {
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicRoot = path.join(projectRoot, "public");
+import { hotelRates, airports as stayAirports } from "../public/assets/stay-data.mjs";
+const staySource = JSON.parse(readFileSync(new URL("./ine-46298.json",import.meta.url),"utf8"));
+assert.deepEqual(hotelRates,Object.fromEntries(Object.entries(staySource).map(([id,row])=>[id,row[2]])));
+assert.deepEqual(stayAirports,JSON.parse(readFileSync(path.join(publicRoot,"talvehtiminen-espanjassa/index.html"),"utf8").match(/data-airports='([^']+)'/)[1]));
 {
   const destinations = new Set();
   for (const {id} of trips) {

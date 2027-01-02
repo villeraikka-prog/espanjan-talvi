@@ -9,6 +9,12 @@ const validMonth = m => Number.isInteger(m) && m >= 1 && m <= 12;
 const validIds = ids => Array.isArray(ids)
   ? [...new Set(ids.filter(id => typeof id === "string" && /^[a-z-]+$/.test(id)))].slice(0, 24) : [];
 import {readJourney} from "./journey.mjs";
+function stayOptions(mode) {
+  if (mode?.matka === "loma" && /^[1-9]$|^1[0-9]$|^2[0-8]$/.test(mode.yot)) return {matka:"loma",yot:String(mode.yot)};
+  if (mode?.matka === "pitka" && /^[1-6]$/.test(mode.kk) && ["40","60"].includes(mode.ala))
+    return {matka:"pitka",kk:String(mode.kk),ala:mode.ala};
+  return null;
+}
 const last = read("sessionStorage", key);
 const journey=readJourney();
 if(journey && !Object.keys(last).length){
@@ -22,6 +28,7 @@ export const trip = {
   duration: typeof last.duration === "string" ? last.duration : "week",
   remember: saved.enabled === true,
   favorites: validIds(saved.enabled === true ? saved.favorites : last.favorites),
+  stay: stayOptions(last.stay),
   comparison: validIds(last.comparison).slice(0, 4),
   preferences: last.preferences && typeof last.preferences === "object" ? last.preferences : {},
 };
@@ -29,7 +36,7 @@ export function saveTrip({ forgetDevice = false } = {}) {
   let tab = true;
   try {
     sessionStorage.setItem(key, JSON.stringify({
-      month: trip.month, duration: trip.duration, comparison: trip.comparison,
+      month: trip.month, duration: trip.duration, comparison: trip.comparison, stay: trip.stay,
       favorites: trip.favorites, preferences: trip.preferences,
     }));
   } catch { tab = false; }
@@ -49,14 +56,16 @@ export function changeMonth(value) {
   saveTrip();
 }
 
-export function rememberComparison(ids, month) {
+export function rememberComparison(ids, month, mode) {
+  trip.stay = stayOptions(mode);
   if (validMonth(Number(month))) trip.month = Number(month);
   trip.comparison = validIds(ids).slice(0, 4);
   saveTrip();
 }
 
-export function compareLink(ids, month) {
-  return `/?kuukausi=${month}&kohteet=${ids.slice(0, 4).join(",")}#comparison-results`;
+export function compareLink(ids, month, mode) {
+  const options = new URLSearchParams(stayOptions(mode) || {}).toString();
+  return `/?kuukausi=${month}&kohteet=${ids.slice(0, 4).join(",")}${options ? "&"+options : ""}#comparison-results`;
 }
 
 export function refreshTrip() {
@@ -64,6 +73,7 @@ export function refreshTrip() {
   const recent = read("sessionStorage", key);
   trip.remember = local.enabled === true;
   trip.favorites = validIds(trip.remember ? local.favorites : recent.favorites);
+  trip.stay = stayOptions(recent.stay);
   trip.comparison = validIds(recent.comparison).slice(0, 4);
   trip.month = validMonth(recent.month) ? recent.month : validMonth(local.month) ? local.month : null;
   trip.duration = recent.duration || "week";

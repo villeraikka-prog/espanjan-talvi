@@ -49,3 +49,41 @@
   }
   body #comparison-app .comparison-hero .eyebrow {color:#ffe0a2;text-shadow:0 1px 4px #042d33}
 }
+
+#comparison-app .stay-controls {
+  display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:.6rem 0 .85rem;
+}
+#comparison-app .stay-controls [hidden],#comparison-app .stay-controls[hidden],
+#stay-quotes[hidden],#stay-guide [hidden],#comparison-weeks[hidden] {display:none}
+.stay-tabs {display:flex;gap:.2rem;padding:.2rem;border-radius:.85rem;background:#e1ebe6}
+.stay-tabs button {
+  min-height:44px;background:transparent;color:#174745;cursor:pointer;border:none;
+  font:650 1.04rem/1.2 "Source Sans 3",sans-serif;border-radius:.65rem;padding:.5rem 1rem;
+}
+.stay-tabs button[aria-pressed=true] {color:white;background:#105953}
+.stay-tabs button:focus-visible {outline:3px solid #ad542e;outline-offset:1px}
+.stay-controls label {display:flex;align-items:center;gap:.45rem;color:#214843;font-weight:600}
+.stay-controls select,#quote-inputs input {
+  min-height:44px;min-width:0;border:1px solid #a2b9ae;border-radius:.55rem;
+  padding:.4rem .6rem;color:#0a393d;background:#fffefa;font-size:1rem;
+}
+#stay-quotes {margin:.3rem 0 .8rem;border-block:1px solid #c8d6cf}
+#stay-quotes summary {padding:.6rem 0;cursor:pointer;min-height:44px;color:#0b554d;font-weight:650}
+#quote-inputs {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.8rem;margin-bottom:.75rem}
+#quote-inputs label {display:grid;min-width:0;font-weight:600;gap:.2rem}
+#quote-inputs input[aria-invalid=true] {border-color:#9c3815}
+#quote-error {color:#932f12}
+#quote-error:empty {display:none}
+#stay-guide > div {display:flex;align-items:center;flex-wrap:wrap;gap:.3rem 1.4rem;margin:1rem 0}
+#stay-guide p,#quote-help {font-size:.96rem;line-height:1.55;max-width:85ch;margin:0 0 .5rem;flex-basis:100%}
+#stay-guide > div > a {display:flex;align-items:center;min-height:44px;font-weight:650}
+#comparison-table tr[data-row-type=stay] td a {display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:760px) {
+  #comparison-app .stay-controls {gap:.4rem}
+  .stay-tabs {width:100%}
+  .stay-tabs button {flex:1;padding:.45rem .25rem;font-size:1rem}
+  .stay-controls label {flex:1;justify-content:space-between;font-size:.95rem;gap:.2rem}
+  .stay-controls select {padding-inline:.4rem;flex:1}
+  #comparison-results .comparison-section-heading > p {display:none}
+  #comparison-table tr[data-row-type=stay] td a {line-height:1.25}
+}

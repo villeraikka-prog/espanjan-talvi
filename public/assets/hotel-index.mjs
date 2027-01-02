@@ -74,5 +74,14 @@ $("#hi-reset").onclick=()=>{clear(form);compare()};
 $(".hi-controls").hidden=false;
 $("#tarjoukset").hidden=false;
 window.addEventListener("pageshow",()=>{preventDuplicates();render()});
+const incoming = new URLSearchParams(location.search);
+const m = Number(incoming.get("kuukausi"));
+if (Number.isInteger(m) && m>=1 && m<=12) month.value=String(m-1);
+const count = incoming.get("yot");
+if ([...nights.options].some(o=>o.value===count)) nights.value=count;
+const pair = incoming.get("kohteet")?.split(",") || [];
+if (pair.length===2 && pair[0]!==pair[1] && pair.every(id=>Object.hasOwn(data,id))) {
+  groups.forEach((g,i)=>g.elements.city.value=pair[i]);
+}
 preventDuplicates();
 render();

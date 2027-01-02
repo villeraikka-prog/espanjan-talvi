@@ -53,7 +53,7 @@ if (main && document.querySelector('link[rel="canonical"]')) {
     resume.textContent = trip.month ? `Jatka vertailua · ${months[trip.month - 1].toLowerCase()}` : "Jatka vertailua";
     saved.textContent = `${trip.favorites.length ? "♥" : "♡"} Oma matka (${trip.favorites.length})`;
     resume.hidden = trip.comparison.length < 2;
-    resume.href = compareLink(trip.comparison, trip.month ?? new Date().getMonth()+1);
+    resume.href = compareLink(trip.comparison, trip.month ?? new Date().getMonth()+1, trip.stay);
     refreshButtons();
   }
   let timer;
