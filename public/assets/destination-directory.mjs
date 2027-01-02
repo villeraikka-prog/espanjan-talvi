@@ -12,7 +12,7 @@ const groups = [...document.querySelectorAll("[data-destination-group]")];
 const searchNames = {
   "javea-xabia":"xabia javea", "la-manga-del-mar-menor":"mar menor la manga",
   "los-alcazares":"mar menor", "san-pedro-del-pinatar":"mar menor lo pagan",
-  "vera":"vera playa vera pueblo", "orihuela-costa":"la zenia",
+  "calp":"calpe", "vera":"vera playa vera pueblo", "orihuela-costa":"la zenia",
 };
 
 function normalize(value) {
@@ -40,7 +40,7 @@ if (controls && search && status && cards.length) {
       group.querySelector(".section-heading .eyebrow").textContent = countText(total);
     }
     const map = document.getElementById("menor-map");
-    if (map) map.hidden = !term.includes("mar menor");
+    if (map) map.hidden = !visibleCount || !term.includes("mar menor");
     reset.hidden = !term && region === "all";
     status.textContent = visibleCount ? `Näytetään ${countText(visibleCount)}.` : "Ei osumia.";
     suggestion.hidden = visibleCount > 0;
@@ -93,10 +93,55 @@ if (atlas && regionFilter) {
   window.addEventListener("hashchange",showLinkedGroup);
   window.addEventListener("pageshow",showLinkedGroup);
   const views = [...atlas.querySelectorAll("[data-view]")];
+  const place = document.getElementById("atlas-place");
+  const result = document.getElementById("atlas-result");
+  const guide = document.getElementById("atlas-guide");
+  const compare = result.querySelector("[data-pair]");
   function showMap(id) {
+    place.value = "";
+    result.hidden = true;
+    for (const mark of atlas.querySelectorAll("[aria-current]")) mark.removeAttribute("aria-current");
     const active = views.find(v => v.dataset.view === id) || views[0];
     for (const view of views) view.hidden = view !== active;
     return active;
+  }
+  function locate(id) {
+    const card = cards.find(c=>c.dataset.savePlace===id);
+    const region = card?.dataset.region;
+    search.value = "";
+    regionFilter.value = region && region !== "other-spain" ? region : "all";
+    regionFilter.dispatchEvent(new Event("change"));
+    if (!card) return;
+    place.value = id;
+    const marks = atlas.querySelectorAll(`[data-town-link="${id}"]`);
+    for (const mark of marks) mark.setAttribute("aria-current","location");
+    const number = marks[0].querySelector("span").textContent;
+    const area = region === "other-spain"
+      ? {cadiz:"Atlantin rannikko",huelva:"Lounais-Espanja",murcia:"Sisämaa",valencia:"Välimeren rannikko"}[id]
+      : regionFilter.selectedOptions[0].textContent + " · numero " + number;
+    result.hidden = false;
+    result.querySelector("p").textContent = area+" · "+card.querySelector(".destination-directory-type").textContent;
+    guide.textContent = card.dataset.name+" – kohdeopas";
+    const original = card.querySelector("[data-pair]");
+    compare.dataset.pair = original.dataset.pair;
+    compare.textContent = original.textContent;
+    updateGuide();
+  }
+  function updateGuide() {
+    const url = id => "/kohteet/"+id+"/?kuukausi="+month.value;
+    if (place.value) guide.href = url(place.value);
+    for (const link of atlas.querySelectorAll("[data-town-link]")) link.href = url(link.dataset.townLink);
+  }
+  place.parentElement.hidden = false;
+  place.addEventListener("change",()=>locate(place.value));
+  for (const link of document.querySelectorAll("[data-locate]")) {
+    link.hidden = false;
+    link.addEventListener("click",event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      locate(link.dataset.locate);
+      place.focus({preventScroll:true});
+      atlas.scrollIntoView();
+    });
   }
   function chooseRegion(id) {
     search.value = "";
@@ -132,6 +177,7 @@ if (atlas && regionFilter) {
   reset.addEventListener("click",()=>showMap("all"));
   const month = document.getElementById("atlas-month");
   function refreshClimate() {
+    updateGuide();
     for (const card of document.querySelectorAll(".destination-directory-card[data-save-place]")) {
       setFigure(card.querySelector("figure"),card.dataset.savePlace,month.selectedIndex+1);
     }
@@ -142,7 +188,8 @@ if (atlas && regionFilter) {
     }
     document.getElementById("atlas-caption").textContent=month.selectedOptions[0].textContent+" · päivän ylimmän lämpötilan ja meriveden keskiarvot";
   }
+  updateGuide();
   month.addEventListener("change",refreshClimate);
   month.parentElement.hidden=false;
-  window.addEventListener("pageshow",()=>{refreshClimate();showMap(regionFilter.value);});
+  window.addEventListener("pageshow",()=>{refreshClimate();if(!place.value)showMap(regionFilter.value);});
 }

@@ -44,6 +44,7 @@ def test(br,base,width,js=True):
     assert L("#kohdepari table").is_visible()
     if not js:
         assert not L(".pair-form").is_visible() and not L("[data-pair]:visible").count()
+        assert not L("#atlas-place").is_visible() and not L("[data-locate]:visible").count()
         assert L(".pick-topic:visible").count()==8
         assert L("#pair-weather").is_visible() and L("#pair-budget").is_visible()
         c.close();print('No JS OK',flush=True);return
@@ -62,7 +63,27 @@ def test(br,base,width,js=True):
     L("#lomatoiveet nav a").last.click();months(10)
     L("#atlas-month").select_option("3");months(3)
     L("#pick-month").select_option("2");months(2)
-    for name,total in [("Lo Pagan",1),("Mar Menor",3),("alikante",1),("Aurinkorannikko",2),("Xàbia",1),("zzzz",0)]:
+    locator=L("#atlas-place")
+    assert locator.locator("option").count()==25
+    if width in (320,390,1366):
+        for key in L("[data-locate]").evaluate_all("aa=>aa.map(a=>a.dataset.locate)"):
+            locator.select_option(key)
+            pin=L(".atlas-pin[aria-current]:visible")
+            assert pin.get_attribute("data-town-link")==key
+            assert pin.get_attribute("href")==L("#atlas-guide").get_attribute("href")==f"/kohteet/{key}/?kuukausi=2"
+            assert L("#atlas-result [data-pair]").get_attribute("data-pair").startswith(key+",")
+            assert "undefined" not in L("#atlas-result").inner_text()
+            size()
+    locator.select_option(value="")
+    L("#destination-search").fill("xabia")
+    link=L("[data-locate=javea-xabia]")
+    if mobile:link.tap()
+    else:link.press("Enter")
+    assert locator.input_value()=="javea-xabia"
+    L("#atlas-result [data-pair]").click();chosen("javea-xabia","denia");months(2)
+    L("[data-overview]:visible").click()
+    assert not L("#atlas-result").is_visible() and not L(".atlas-pin[aria-current]").count()
+    for name,total in [("Calpe",1),("Lo Pagan",1),("Mar Menor",3),("alikante",1),("Aurinkorannikko",2),("Xàbia",1),("zzzz",0)]:
         L("#destination-search").fill(name)
         assert L("[data-destination-card]:visible").count()==total,name
     L(".atlas-menu [data-coast=costa-blanca]").click()

@@ -1,4 +1,5 @@
 import {holidayGuide} from "./holiday-guide.mjs";
+import { pairs } from "../public/assets/directory-choices.mjs";
 import { shortcut } from "./directory-pair.mjs";
 import land from "./directory-land.json" with { type: "json" };
 import { trips } from "../public/assets/trip-data.mjs";
@@ -90,6 +91,12 @@ const coastPairs = {
   "costa-de-almeria":["roquetas-de-mar","almerimar"],
   "costa-del-sol":["malaga","fuengirola"],
 };
+function coastGuide(id) {
+  if (id==="costa-del-sol") return '<a href="/kohteet/fuengirola/">Fuengirolan rannat ja majoitusalueet</a>';
+  const [a,b]=coastPairs[id];
+  const [, ,url]=pairs.find(([first,second])=>first===a && second===b);
+  return `<a href="${url}">${places[a].name} vai ${places[b].name}?</a>`;
+}
 function pairLink(id) {
   const [a,b]=coastPairs[id];
   return shortcut(a,b,`${places[a].name} vai ${places[b].name}?`);
@@ -98,13 +105,21 @@ function pairLink(id) {
 export function atlas(groups) {
   const names=Object.fromEntries(groups.map(g=>[g.id,g.name]));
   return `<section class="atlas" id="kartta" aria-label="Lomakohteet kartalla">
+    <div class="atlas-locator" hidden>
+      <label for="atlas-place">Näytä kartalla</label>
+      <select id="atlas-place" autocomplete="off"><option value="">Valitse kohde</option>${groups.flatMap(g=>g.destinations).sort((a,b)=>a.name.localeCompare(b.name,"fi")).map(t=>`<option value="${t.id}">${t.name}</option>`).join("")}</select>
+      <div id="atlas-result" hidden>
+        <p role="status"></p>
+        <div><a id="atlas-guide"></a><a href="#kohdepari" hidden data-pair></a></div>
+      </div>
+    </div>
     <svg width="0" height="0" aria-hidden="true" class="atlas-defs"><defs><g id="atlas-land">
       ${Object.entries(land).map(([country,d])=>`<path fill="${country==="Spain"?"#f6edd6":"#dfdfc9"}" stroke="#fffdf3" stroke-width="2" vector-effect="non-scaling-stroke" d="${d}"/>`).join("")}
     </g></defs></svg>
     <div class="atlas-view" data-view="all">${map("all",names)}
       <div class="atlas-menu"><h2 tabindex="-1">Valitse rannikko</h2>
-      <p>Valitse alue kartalta tai luettelosta. Numero kertoo, montako kohdetta oppaassa on tältä rannikolta.</p>
-      ${Object.entries(regions).map(([id,r])=>`<a href="#region-${id}" data-coast="${id}" style="--tone:${r.color}"><b>${r.ids.length}</b><span class="atlas-area-name">${names[id]}<small>${({ "costa-blanca":"Alicante, Torrevieja ja Jávea", "costa-calida":"Mar Menor ja Cartagena", "costa-de-almeria":"Almería, Roquetas de Mar ja Vera", "costa-del-sol":"Aurinkorannikko · Málaga ja Fuengirola" })[id]}</small></span><span aria-hidden="true">→</span></a>`).join("")}
+      <p>Avaa rannikko kartalta tai luettelosta. Numero kertoo kohteiden määrän.</p>
+      ${Object.entries(regions).map(([id,r])=>`<a href="#region-${id}" data-coast="${id}" style="--tone:${r.color}"><b>${r.ids.length}</b><span class="atlas-area-name">${names[id]}<small>${({ "costa-blanca":"Alicante, Torrevieja ja Jávea · rantoja ja kaupunkielämää", "costa-calida":"Mar Menorin laguuni ja Cartagenan vanhakaupunki", "costa-de-almeria":"Almerían linnoitus ja Roquetas de Marin rannat", "costa-del-sol":"Aurinkorannikko · junalla Málagasta Fuengirolaan" })[id]}</small></span><span aria-hidden="true">→</span></a>`).join("")}
       <a href="#region-other-spain" data-coast="other-spain"><b>4</b><span class="atlas-area-name">Muut kaupungit<small>Valencia, Murcia, Cádiz ja Huelva</small></span><span aria-hidden="true">↓</span></a>
       </div>
     </div>
@@ -133,10 +148,11 @@ export function coastChoices(groups) {
         <h3>${name}</h3><p class="coast-city">Esimerkkikohde · ${t.name}</p><p>${r.copy}</p>
         <dl><div><dt>Päivä</dt><dd>${fi(t.year[4][0])} °C</dd></div><div><dt>Meri</dt><dd>${fi(t.year[4][2])} °C</dd></div><div><dt>Vuokra €/m²/kk</dt><dd>${fi(Math.min(...rents))}–${fi(Math.max(...rents))}</dd></div></dl>
         <p class="small-note">Sääasema · ${id==="costa-calida"?"Murcia (sisämaassa, rannikolla voi olla viileämpää)":t.station}<br>Meri · ${t.name} · <a href="${profile(t.id)}#${t.id}-sources-title">Lähteet</a></p>
-        ${pairLink(id)}<a href="/artikkelit/${r.route}/">${r.label} →</a>
+        ${coastGuide(id)}
+        ${shortcut(...coastPairs[id],"Vertaa säätä ja liikkumista")}<a href="/artikkelit/${r.route}/">${r.label} →</a>
       </article>`;
     }).join("")}</div>
     <p class="small-note">Vuokraväli kertoo alueen edullisimman ja kalleimman vertailukohteen neliövuokran syyskuussa 2026. Pitkäaikaisvuokrien pyyntihinnat eivät kerro viikon lomamajoituksen hintaa. <a href="/vuokraus/">Katso kohdekohtaiset vuokrat</a>.</p>
-    <p><a href="/artikkelit/costa-blanca-vai-aurinkorannikko/">Costa Blanca vai Aurinkorannikko?</a> · <a href="/artikkelit/costa-blanca-vai-costa-calida/">Costa Blanca vai Costa Cálida?</a></p>
+    <p>Jos haluat liikkua <a href="/espanja-ilman-autoa/">Espanjassa ilman autoa</a>, tarkista myös matka asemalta rannalle. <a href="/artikkelit/costa-blanca-vai-aurinkorannikko/">Costa Blanca vai Aurinkorannikko?</a> · <a href="/artikkelit/costa-blanca-vai-costa-calida/">Costa Blanca vai Costa Cálida?</a></p>
   </section>`;
 }

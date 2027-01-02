@@ -356,7 +356,7 @@ function renderCatalogCard(destination) {
     : `<p class="destination-profile-status">Profiilia ei ole vielä julkaistu.</p>`;
   return `<article class="destination-directory-card" data-destination-card data-save-place="${destination.id}" data-name="${escapeHtml(destination.name)}" data-region="${escapeHtml(destination.regionId)}">
     <figure class="destination-directory-photo"><picture class="responsive-picture">${renderModernImageSources(destination.image.srcset, sizes)}<img src="${escapeHtml(destination.image.src)}" srcset="${escapeHtml(destination.image.srcset)}" sizes="${sizes}" alt="${escapeHtml(destination.image.alt)}" width="${destination.image.width}" height="${destination.image.height}" loading="lazy" decoding="async"></picture><figcaption><details><summary>Kuvan lähde ja lisenssi</summary><p>${escapeHtml(credit.display)} · <a href="${escapeHtml(credit.sourceUrl)}" rel="noopener">kuvan lähdesivu</a>.${licenseText}${modification}</p></details></figcaption></figure>
-    <div class="destination-directory-card__body"><p class="eyebrow">${escapeHtml(destination.regionName)}</p><h3>${profileLink}</h3><p class="destination-directory-type">${escapeHtml(holidayFit[destination.id][0])}</p><p>${escapeHtml(holidayFit[destination.id][1])}</p>${shortcut(destination.id,travelNotes[destination.id].alternative)}</div>
+    <div class="destination-directory-card__body"><div class="catalog-location"><p class="eyebrow">${escapeHtml(destination.regionName)}</p><a hidden href="#kartta" data-locate="${destination.id}" aria-label="${escapeHtml(destination.name)} kartalla">Kartalle</a></div><h3>${profileLink}</h3><p class="destination-directory-type">${escapeHtml(holidayFit[destination.id][0])}</p><p>${escapeHtml(holidayFit[destination.id][1])}</p>${shortcut(destination.id,travelNotes[destination.id].alternative)}</div>
   </article>`;
 }
 
@@ -378,8 +378,8 @@ function renderDirectory(groups) {
         <div class="directory-lead">
           <p class="eyebrow">${publishedCount} kohdetta Manner-Espanjassa</p>
           <h1>Espanjan lomakohteet kartalla</h1>
-          <p class="lede">Rantaviikko Alicantessa vai kaupunkiloma Málagassa? Valitse kartalta rannikko tai vertaa kahta kohdetta omalle matkakuukaudellesi.</p>
-          <nav class="directory-quick-links" aria-label="Lomakohteiden haku ja vertailu"><a href="#kohdepari">Vertaa kahta</a><a href="#kohdelista">Hae nimellä</a><a href="#rannikot">Rannikot</a><a href="#lomatoiveet">Lomatyypit</a><a href="/espanjan-halvimmat-lomakohteet/">Halvimmat hotelliyöt</a></nav>
+          <p class="lede">Idässä Costa Blancalla voit yhdistää rannan ja kaupunkiloman Alicantessa. Etelässä Aurinkorannikolla voit yöpyä Fuengirolassa ja käydä junalla Málagassa.</p>
+          <nav class="directory-quick-links" aria-label="Lomakohteiden haku ja vertailu"><a href="#kartta">Avaa kartta</a><a href="#kohdepari">Vertaa kahta</a><a href="#kohdelista">Kohdelista</a><a href="#rannikot">Rannikot</a><a href="#lomatoiveet">Lomatyypit</a><a href="/espanjan-halvimmat-lomakohteet/">Halvimmat hotelliyöt</a></nav>
         </div>
         ${renderImage(cover,{className:"directory-cover",eager:false})}
       </header>
