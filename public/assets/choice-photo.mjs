@@ -1,18 +1,21 @@
+import {seasonalPhoto} from "./season-photos.mjs";
 import {credits} from "./choice-credits.mjs";
 
 // A destination view, never a photo of the room being offered.
-export function showPlace(container,trip){
+export function showPlace(container,trip,month){
   const current=container.querySelector(".choice-photo");
   if(!trip){current?.remove();return}
-  if(current?.dataset.place===trip.id)return;
-  const [alt,credit]=credits[trip.id];
+  const photo=month && seasonalPhoto(trip.id,month);
+  if(current?.dataset.place===trip.id && current.dataset.scene===(photo?.key || ""))return;
+  const [alt,credit]=photo?[photo.alt,{...photo,display:photo.author,modification:"Rajattu ja pienennetty samalla lisenssillä."}]:credits[trip.id];
   const figure=document.createElement("figure");
   figure.className="choice-photo";
   figure.dataset.place=trip.id;
+  figure.dataset.scene=photo?.key || "";
   const image=document.createElement("img");
   image.loading="lazy";
   image.decoding="async";
-  image.src=trip.photo;
+  image.src=photo?photo.image.replace(".jpg","-700.jpg"):trip.photo;
   image.alt=alt;
   const caption=document.createElement("figcaption");
   const source=document.createElement("details");

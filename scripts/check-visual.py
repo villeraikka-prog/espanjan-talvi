@@ -83,7 +83,7 @@ with sync_playwright() as pw:
                 assert 'Ei osumia' in L('.guide-search [role=status]').inner_text()
                 L('.guide-search button').click()
             if w==390 and path=='/':
-                assert L('.comparison-hero img').evaluate('e=>e.naturalWidth>0 && e.src.includes("granadella")')
+                p.wait_for_function("document.querySelector('.comparison-hero img').naturalWidth>0")
                 L('#comparison-month').select_option('5')
                 assert L('#comparison-month').input_value()=='5'
             if w==390 and path in ['/lomaviikon-saa/','/budjetti/']:

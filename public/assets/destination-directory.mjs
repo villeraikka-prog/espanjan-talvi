@@ -1,3 +1,4 @@
+import {setFigure} from "./season-photos.mjs";
 import { trips } from "./trip-data.mjs";
 const controls = document.getElementById("destination-directory-controls");
 const search = document.getElementById("destination-search");
@@ -131,6 +132,9 @@ if (atlas && regionFilter) {
   reset.addEventListener("click",()=>showMap("all"));
   const month = document.getElementById("atlas-month");
   function refreshClimate() {
+    for (const card of document.querySelectorAll(".destination-directory-card[data-save-place]")) {
+      setFigure(card.querySelector("figure"),card.dataset.savePlace,month.selectedIndex+1);
+    }
     for (const panel of document.querySelectorAll("[data-climate]")) {
       const [day,,water] = trips.find(t=>t.id===panel.dataset.climate).year[month.selectedIndex];
       const cells = panel.querySelectorAll("dd");

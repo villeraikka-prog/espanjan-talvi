@@ -1,3 +1,4 @@
+import {setFigure} from "./season-photos.mjs";
 import { trip, changeMonth } from "./trip-state.mjs";
 const comparison = document.getElementById("kuukausivertailu");
 
@@ -30,6 +31,8 @@ if (comparison) {
   }
 
   function renderMonths() {
+    const id = location.pathname.split("/")[2];
+    setFigure(document.querySelector(".destination-profile-photo"),id,Number(selected[0]));
     pickers.forEach((picker, column) => {
       picker.value = selected[column];
       const source = months.get(picker.value);

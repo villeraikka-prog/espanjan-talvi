@@ -1,3 +1,4 @@
+import { season, scene, seasonalPhoto, credit, setFigure } from "./season-photos.mjs";
 import { holidayFit } from "./holiday-fit.mjs";
 import {weekLinks} from "./week-links.mjs";
 import { trip, rememberComparison } from "./trip-state.mjs";
@@ -586,7 +587,58 @@ function initializeComparison() {
     { key: "sea", icon: "wave", label: "Meriveden pintalämpötila", short: "Merivesi", value: (destination) => formatSeaTemperature(seaTemperatureForMonth(destination.sea, month)), source: seaSource },
   ];
 
+  function displayPhoto(destination) {
+    return seasonalPhoto(destination.id,month) ?? destination;
+  }
+
+  function updateSeason() {
+    const period = season(month);
+    const hero = app.querySelector(".comparison-hero");
+    if (hero.dataset.period === period) return;
+    hero.dataset.period = period;
+    const [key, title] = {
+      winter:["fuengirola-kavely","Fuengirola"],
+      spring:["denia-kevat","Les Rotes, Dénia"],
+      summer:[null,"Granadella, Jávea"],
+      autumn:["xabia-meri","Cala del Tangó, Jávea"]
+    }[period];
+    const photo = scene(key);
+    const image = hero.querySelector("img");
+    const place = hero.querySelector(".coast-place");
+    const attribution = createCell("a",photo?.author ?? "Diego Delso");
+    if (photo) attribution.addEventListener("click", () => { document.getElementById("season-credits").open = true; });
+    attribution.href = photo ? "#season-credits" : "#kansikuva";
+    place.replaceChildren(title + " · ",attribution);
+    const cover = photo ?? {
+      image:"/assets/granadella-960.jpg",srcset:"/assets/granadella-960.jpg 960w, /assets/granadella-1920.jpg 1920w",
+      imageWidth:1920,imageHeight:467,alt:"Granadellan turkoosi lahti ja rantavarjoja Jáveassa"
+    };
+    image.alt = cover.alt;
+    image.width = cover.imageWidth;
+    image.height = cover.imageHeight;
+    image.srcset = cover.srcset;
+    image.src = cover.image;
+    const credits = new Map();
+    if (photo) credits.set(key, [title,photo]);
+    for (const d of destinations) {
+      const current = seasonalPhoto(d.id,month);
+      if (!current) continue;
+      credits.set(current.key,[d.name,current]);
+    }
+    const list = document.querySelector("#season-credits ul");
+    list.replaceChildren();
+    for (const [name,item] of credits.values()) {
+      const row = createCell("li",name+" · ");
+      row.append(credit(item));
+      list.append(row);
+    }
+    for (const d of destinations) {
+      setFigure(document.getElementById(d.id)?.querySelector(".destination-photo"),d.id,month);
+    }
+  }
+
   function updateMonthDisplay() {
+    updateSeason();
     document.getElementById("comparison-weeks")?.replaceChildren(weekLinks(month,monthName(),true));
     setText("comparison-card-month", monthName());
     monthButtons.forEach((button, index) => button.setAttribute("aria-pressed", String(index === month - 1)));
@@ -631,15 +683,16 @@ function initializeComparison() {
       const image = document.createElement("img");
       image.loading = "lazy";
       image.decoding = "async";
-      image.alt = destination.alt;
-      image.width = destination.imageWidth;
-      image.height = destination.imageHeight;
+      const visual = displayPhoto(destination);
+      image.alt = visual.alt;
+      image.width = visual.imageWidth;
+      image.height = visual.imageHeight;
       const sizes = "(max-width: 640px) calc(100vw - 1.4rem), (max-width: 1020px) 44vw, 29vw";
       image.sizes = sizes;
       picture.append(image);
-      updatePictureSources(picture, destination.srcset, sizes);
-      if (destination.srcset) image.srcset = destination.srcset;
-      image.src = destination.image;
+      updatePictureSources(picture, visual.srcset, sizes);
+      if (visual.srcset) image.srcset = visual.srcset;
+      image.src = visual.image;
       photo.append(picture, createCell("span", destination.regionName, "comparison-place__region"));
       const body = createCell("div", "", "comparison-place__body");
       const actions = createCell("div", "", "comparison-place__actions");
@@ -719,13 +772,14 @@ function initializeComparison() {
     setText("selected-destination-description", destination.description);
     setText("selected-destination-badge", `${destination.name} · ${destination.regionName}`);
     renderSelectedClimate(destination);
-    updatePictureSources(selectedPicture, destination.srcset, selectedImageSizes);
-    selectedImage.src = destination.image;
-    if (destination.srcset) selectedImage.srcset = destination.srcset;
+    const visual = displayPhoto(destination);
+    updatePictureSources(selectedPicture, visual.srcset, selectedImageSizes);
+    selectedImage.src = visual.image;
+    if (visual.srcset) selectedImage.srcset = visual.srcset;
     selectedImage.sizes = selectedImageSizes;
-    selectedImage.alt = destination.alt;
-    selectedImage.width = destination.imageWidth;
-    selectedImage.height = destination.imageHeight;
+    selectedImage.alt = visual.alt;
+    selectedImage.width = visual.imageWidth;
+    selectedImage.height = visual.imageHeight;
     const profileLink = document.getElementById("selected-destination-link");
     profileLink.href = destination.profileUrl;
     let slot = document.getElementById("selected-save");
@@ -764,15 +818,16 @@ function initializeComparison() {
       picture.className = "responsive-picture";
       const image = document.createElement("img");
       image.sizes = "(max-width: 760px) 45vw, 25vw";
+      const visual = displayPhoto(destination);
       image.alt = "";
-      image.width = destination.imageWidth;
-      image.height = destination.imageHeight;
+      image.width = visual.imageWidth;
+      image.height = visual.imageHeight;
       image.loading = "lazy";
       image.decoding = "async";
       picture.append(image);
-      updatePictureSources(picture, destination.srcset, image.sizes);
-      if (destination.srcset) image.srcset = destination.srcset;
-      image.src = destination.image;
+      updatePictureSources(picture, visual.srcset, image.sizes);
+      if (visual.srcset) image.srcset = visual.srcset;
+      image.src = visual.image;
       card.append(picture);
       const label = document.createElement("span");
       label.className = "comparison-destination-head__label";
@@ -860,7 +915,6 @@ function initializeComparison() {
       return {
         name: d.name, id: d.id, high: climateValue(d,"high"), low: climateValue(d,"low"),
         rain: climateValue(d,"rain"), sea: Number.isFinite(sea) ? Math.round(sea) : null,
-        rent: d.rent?.value
       };
     });
     const lines = [];
@@ -868,17 +922,14 @@ function initializeComparison() {
       ["high", 1.5, -1, "Lämpimimmät päivät"],
       ["rain", 15, 1, "Vähiten sadetta"],
       ["sea", 2, -1, "Lämpimin merivesi"],
-      ["low", 1.5, -1, "Leudoimmat yöt"],
-      ["rent", 0.1, 1, "Pitkäaikainen vuokra · 60 m² (arvio)"]
+      ["low", 1.5, -1, "Leudoimmat yöt"]
     ]) {
       if (values.some(d => !Number.isFinite(d[key]))) continue;
       if (stationCount === 1 && ["high", "low", "rain"].includes(key)) continue;
       const sorted = [...values].sort((a,b) => direction * (a[key] - b[key]));
       const first = sorted[0], last = sorted.at(-1);
       const delta = Math.abs(first[key] - last[key]);
-      const rent = key === "rent";
-      const limit = rent ? threshold * last.rent : threshold;
-      if (delta + 1e-8 < limit) {
+      if (delta + 1e-8 < threshold) {
         if (key === "high" && stationCount > 1) {
           const range = delta ? `${formatTemperature(last.high).split(" ")[0]}–${formatTemperature(first.high)}` : formatTemperature(first.high);
           lines.push([delta ? "Päivälämpötiloissa on vain pieni ero" : "Sama päivälämpötila", `Päivän ylin lämpötila on keskimäärin ${range}.`]);
@@ -889,14 +940,32 @@ function initializeComparison() {
       for (const cell of comparisonBody.querySelectorAll(`tr[data-metric="${key}"] td`)) {
         if (leaders.some(d => d.id === cell.dataset.destinationId)) cell.classList.add("stands-out");
       }
-      if (!rent && lines.length >= 2) continue;
-      const format = d => rent ? calculateIndexedRent(d.rent,60).toLocaleString("fi-FI") + " €/kk"
-        : key === "rain" ? formatRainfall(d.rain) : key === "sea" ? formatSeaTemperature(d.sea) : formatTemperature(d[key]);
+      if (lines.length >= 2) continue;
+      const format = d => key === "rain" ? formatRainfall(d.rain) : key === "sea" ? formatSeaTemperature(d.sea) : formatTemperature(d[key]);
       const group = value => new Intl.ListFormat("fi").format(sorted.filter(d => d[key] === value).map(d => d.name));
       lines.push([label,
         `${group(first[key])} ${format(first)}, ${group(last[key])} ${format(last)}.`]);
     }
-    if (!lines.length) lines.push(["Erot ovat pieniä", "Katso tarkat luvut taulukosta ja tutustu kohdeoppaisiin."]);
+    // Weather follows the visible pair. Rent always covers the entire selection.
+    const priced = comparisonIds.map(id => byId.get(id)).filter(d => Number.isFinite(d.rent?.value));
+    if (priced.length >= 2) {
+      const amount = d => calculateIndexedRent(d.rent.value, 60);
+      const rates = priced.map(amount);
+      const min = Math.min(...rates), max = Math.max(...rates);
+      const names = price => new Intl.ListFormat("fi").format(priced.filter(d => amount(d) === price).map(d => d.name));
+      const scope = priced.length === comparisonIds.length ? "kaikki " + priced.length : priced.length + "/" + comparisonIds.length;
+      const label = `Pitkäaikainen vuokra · ${scope} kohdetta`;
+      const euros = n => n.toLocaleString("fi-FI") + " €/kk";
+      lines.push([label, min === max ? `60 m²:n arvio on kaikissa sama, ${euros(min)}.` :
+        `Edullisin arvio (60 m²) on ${euros(min)} (${names(min)}), kallein ${euros(max)} (${names(max)}).`]);
+      if (max - min >= 0.1 * max) {
+        for (const cell of comparisonBody.querySelectorAll('tr[data-metric="rent"] td')) {
+          const place = priced.find(d => d.id === cell.dataset.destinationId);
+          if (place && amount(place) === min) cell.classList.add("stands-out");
+        }
+      }
+    }
+    if (!lines.length) lines.push(["Säävertailu", "Katso mittaustiedot taulukosta."]);
     for (const [label, detail] of lines) {
       const line = createCell("p", "");
       line.append(createCell("strong", label), document.createTextNode(detail));
@@ -1028,9 +1097,16 @@ function initializeComparison() {
   }
 
   function changeMonth() {
+    const previousSeason = season(month);
     month = Number(monthSelect.value);
     saveComparisonUrl();
     const selected = byId.get(selectedId);
+    if (previousSeason !== season(month)) {
+      renderSelectedDestination();
+      renderDiscovery();
+      renderComparison();
+      return;
+    }
     if (selected) renderSelectedClimate(selected);
     renderComparisonRows(comparisonIds.map((id) => byId.get(id)).filter(Boolean));
     updateMobileColumns();

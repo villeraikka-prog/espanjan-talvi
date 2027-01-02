@@ -1,3 +1,4 @@
+import { seasonalPhoto, credit } from "./season-photos.mjs";
 import { holidayFit } from "./holiday-fit.mjs";
 import { trips } from "./trip-data.mjs";
 import { trip, saveTrip, changeMonth, compareLink } from "./trip-state.mjs";
@@ -102,7 +103,8 @@ function card(result, index, prefs) {
   const item = make("article", "", "trip-choice");
   const img = new Image(700,315);
   if (index >= 3) img.loading="lazy";
-  img.src = d.photo;
+  const photo = seasonalPhoto(d.id,prefs.month);
+  img.src = photo ? photo.image.replace(".jpg","-700.jpg") : d.photo;
   img.alt = "";
   const inner = make("div", "", "trip-description");
   const href = `/kohteet/${d.id}/?kuukausi=${prefs.month}`;
@@ -126,6 +128,11 @@ function card(result, index, prefs) {
   for (const f of factors) breakdown.append(make("li",`${f.label} · ${f.text} · paino ${f.weight}`));
   const seaNote = d.id === "murcia" ? "" : ` Merialue ${d.water} (1991–2020).`;
   more.append(breakdown,make("p",`Sääasema ${d.station} (${d.period}).${seaNote} Vuokratason alue ${d.rentArea} (9/2026).`),link("Avaa mittaus- ja vuokralähteet",href+"#"+d.id+"-sources-title"));
+  if (photo) {
+    const note = make("p","Kuva · ");
+    note.append(credit(photo));
+    more.append(note);
+  }
   const caveat = make("p", "", "trip-tradeoff");
   caveat.append(make("strong","Hyvä tietää ennen varausta"),d.drawback);
   inner.append(top,h3,make("strong",fit,"holiday-fit"),make("p",detail,"fit-detail"),reasons,caveat,more);

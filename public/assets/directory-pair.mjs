@@ -45,7 +45,7 @@ function update() {
     const values=[degrees(day),degrees(night),offCoast.has(id)?"—":degrees(sea),rain+" mm",
       ...["walkability","public-transport"].map(k=>String(t.scores[k]).replace(".",",")+" / 5")];
     root.querySelectorAll("tbody tr").forEach((row,j)=>row.cells[i+1].textContent=values[j]);
-    showPlace(panel,t);
+    showPlace(panel,t,m);
     panel.querySelector("h3").textContent=t.name;
     panel.querySelector(":scope > p").textContent=t.good;
     panel.querySelector(":scope > a").href=profile+"?kuukausi="+m+"#majoitusalueet";

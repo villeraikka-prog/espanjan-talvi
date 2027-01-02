@@ -46,11 +46,12 @@ with sync_playwright() as pw:
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
         assert L("#help-choose").is_visible()
         assert L("#comparison-table").bounding_box()["y"] < L("#comparison-cards").bounding_box()["y"]
-        assert ("498" in summary.inner_text()) == (width > 760), width
+        assert all(v in summary.inner_text() for v in ("Águilas", "498", "990", "kaikki 3")), width
         assert not L('tr[data-metric="high"] .stands-out').count()
         assert L('tr[data-metric="rain"] .stands-out').get_attribute("data-destination-id") == "torrevieja"
         print(engine, width, round(L("#comparison-table").bounding_box()["y"]), flush=True)
     page.set_viewport_size({"width":390, "height":844})
+    L(".compact-compare").wait_for()
     pair.select_option("malaga,aguilas")
     assert "498" in summary.inner_text() and "Torrevieja" not in summary.inner_text()
     L("#comparison-mobile-toggle").click()
@@ -62,6 +63,13 @@ with sync_playwright() as pw:
     assert L(".compact-compare button").evaluate("e => e === document.activeElement")
     for month in range(1,13):
         L("#comparison-month").select_option(str(month))
+        key = ("fuengirola-kavely" if month in (1,2,3,11,12) else "denia-kevat" if month<=6 else "granadella" if month<=9 else "xabia-meri")
+        page.wait_for_function("key=>{const img=document.querySelector('.comparison-hero img');return img.complete && img.naturalWidth>0 && img.currentSrc.includes(key)}",arg=key)
+        card=L('.comparison-place[data-destination-id="torrevieja"] img')
+        expected="torrevieja-homes" if 7<=month<=9 else "torrevieja-syys" if month==10 else "torrevieja-talvi"
+        assert expected in card.get_attribute("src")
+        assert expected in L('#comparison-table-head [data-destination-id="torrevieja"] img').get_attribute("src")
+        assert "498" in summary.inner_text()
         assert "kuukausi=" + str(month) + "#" in L("#help-choose").get_attribute("href")
         assert "kuukausi=" + str(month) in L("#comparison-cards a").first.get_attribute("href")
         assert summary.inner_text()
@@ -86,6 +94,26 @@ with sync_playwright() as pw:
     L('[data-view="comparison"].comparison-view').click()
     L("#comparison-expand").click()
     assert L("#comparison-cards article").count() == 24
+    page.goto(base+"/?kuukausi=1&kohteet=torrevieja,malaga,alicante,aguilas",timeout=60000)
+    summary.wait_for()
+    assert "kaikki 4" in summary.inner_text() and "Águilas" in summary.inner_text()
+    L("#comparison-table-head button").first.click()
+    assert "kaikki 3" in summary.inner_text()
+    page.goto(base+"/kohteet/torrevieja/?kuukausi=1",timeout=60000)
+    photo = L(".destination-profile-photo").first
+    L("#quick-month").wait_for()
+    assert "torrevieja-talvi" in photo.locator("img").get_attribute("src")
+    assert "Ximonic" in photo.text_content()
+    L("#quick-month").select_option("8")
+    assert "torrevieja-homes" in photo.locator("img").get_attribute("src")
+    assert "Jrv73" in photo.text_content()
+    page.goto(base+"/kohteet/",timeout=60000)
+    L("#atlas-month").select_option("1")
+    directory = L('.destination-directory-card[data-save-place="torrevieja"]')
+    assert "torrevieja-talvi" in directory.locator("img").get_attribute("src")
+    assert "Ximonic" in directory.text_content()
+    L("#atlas-month").select_option("8")
+    assert "torrevieja-homes" in directory.locator("img").get_attribute("src")
     assert not errors, errors
     browser.close()
     print(engine, base, "OK")

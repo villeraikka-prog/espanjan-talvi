@@ -2352,3 +2352,10 @@ body .site-header .site-nav .trip-tools a:last-child {
   body .site-header .site-nav .trip-tools {padding-top:.6rem}
   body .site-header .site-nav .trip-tools a:last-child {width:100%;justify-content:center}
 }
+
+/* Keep the shoreline and buildings in shallow card and table crops. */
+body main img[src*="opas-torrevieja-talvi"] {object-position:50% 20%}
+body main .page-hero > figure.destination-profile-photo > picture.responsive-picture img[src*="opas-torrevieja-talvi"] {object-position:50% 15%}
+body main .comparison-hero[data-period=winter] .comparison-hero__image img {object-position:50% 60%}
+#season-credits summary {cursor:pointer;min-height:44px;display:list-item;padding-block:.5rem;font-weight:650}
+#season-credits li {margin-block:.5rem}
