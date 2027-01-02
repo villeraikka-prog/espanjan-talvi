@@ -96,10 +96,11 @@ if (atlas && regionFilter) {
   const place = document.getElementById("atlas-place");
   const result = document.getElementById("atlas-result");
   const guide = document.getElementById("atlas-guide");
-  const compare = result.querySelector("[data-pair]");
+  // Cached HTML from the previous release has a map without a locator.
+  const compare = result?.querySelector("[data-pair]");
   function showMap(id) {
-    place.value = "";
-    result.hidden = true;
+    if (place) place.value = "";
+    if (result) result.hidden = true;
     for (const mark of atlas.querySelectorAll("[aria-current]")) mark.removeAttribute("aria-current");
     const active = views.find(v => v.dataset.view === id) || views[0];
     for (const view of views) view.hidden = view !== active;
@@ -129,11 +130,11 @@ if (atlas && regionFilter) {
   }
   function updateGuide() {
     const url = id => "/kohteet/"+id+"/?kuukausi="+month.value;
-    if (place.value) guide.href = url(place.value);
+    if (place?.value) guide.href = url(place.value);
     for (const link of atlas.querySelectorAll("[data-town-link]")) link.href = url(link.dataset.townLink);
   }
-  place.parentElement.hidden = false;
-  place.addEventListener("change",()=>locate(place.value));
+  if (place) place.parentElement.hidden = false;
+  place?.addEventListener("change",()=>locate(place.value));
   for (const link of document.querySelectorAll("[data-locate]")) {
     link.hidden = false;
     link.addEventListener("click",event=>{
@@ -191,5 +192,5 @@ if (atlas && regionFilter) {
   updateGuide();
   month.addEventListener("change",refreshClimate);
   month.parentElement.hidden=false;
-  window.addEventListener("pageshow",()=>{refreshClimate();if(!place.value)showMap(regionFilter.value);});
+  window.addEventListener("pageshow",()=>{refreshClimate();if(!place?.value)showMap(regionFilter.value);});
 }

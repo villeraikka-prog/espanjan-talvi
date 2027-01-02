@@ -27,7 +27,7 @@ def test(br,base,width,js=True):
             return route.continue_()
         return route.abort()
     c.route('**/*',intercept)
-    p.on('pageerror',lambda e: errors.append(str(e)))
+    p.on('pageerror',lambda e: errors.append(e.stack or str(e)))
     p.on('response',lambda r: errors.append((r.status,r.url)) if r.status>=400 else None)
     a=p.goto(base+path,wait_until='domcontentloaded')
     assert a.status==200;print(width,"loaded",flush=True);p.wait_for_load_state("networkidle",timeout=55000)
@@ -172,7 +172,12 @@ def test(br,base,width,js=True):
             else:a.press("Enter")
         p.wait_for_timeout(350)
         keys=[key for key in expected if key.endswith(("-alicante","-malaga"))]
-        assert sorted(hits)==sorted(seen)==sorted(keys),(hits,seen,keys)
+        assert len(keys)==4
+        if live:
+            # site.js deliberately suppresses WebDriver traffic in production.
+            assert not hits and not seen,(hits,seen)
+        else:
+            assert sorted(hits)==sorted(seen)==sorted(keys),(hits,seen,keys)
         shot("hotels")
     size()
     print(width,"OK",len(hits),"opens",len(seen),"views",flush=True)
